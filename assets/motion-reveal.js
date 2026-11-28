@@ -1,4 +1,4 @@
-/* PREVIEW (29 Nov 2026, not approved): runs the overview reveal in assets/motion-depth.css once
+/* Approved by the owner 29 Nov 2026 (DIRECTION.md, Motion): runs the overview reveal in assets/motion-depth.css once
  * per page visit. The overview is re-rendered by live data refreshes, so the reveal is keyed to
  * the route and is not replayed when the same page redraws. No effect with reduced motion. */
 (function () {

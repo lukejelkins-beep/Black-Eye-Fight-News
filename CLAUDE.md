@@ -15,4 +15,4 @@ Left alone, Claude drifts toward a generic template look. On BEFN the current di
 - Commit to the hierarchy: one light page surface and dark bands, with the single accent colour used sharply for active states. Use big jumps in size and weight for headlines and stats, not small steps.
 - Depth comes from photography and the dark bands, not decoration. A subtle gradient or texture inside a dark band is fine; keep light page surfaces flat.
 - Do not invent a new look for a new page. Reuse the DIRECTION.md patterns (page header, result row, athlete profile, event card) before designing anything new.
-- Motion is not part of the approved direction. Add no animation unless the owner has approved it. If proposing some, suggest one page-load reveal (cards fading in one after another, CSS only, under 400 ms) rather than many small effects, and respect `prefers-reduced-motion`.
+- Motion: the only approved animation is the overview page-load reveal described in DIRECTION.md. Reuse it rather than adding new effects; any other animation needs the owner's approval first, and every animation respects `prefers-reduced-motion`.

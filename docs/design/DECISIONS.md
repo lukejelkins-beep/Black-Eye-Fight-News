@@ -2,6 +2,9 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-29 — Page-load reveal and dark-band depth approved
+- Built as a preview (`befn-motion-preview.onrender.com`, PR for branch preview/motion-depth-20261129) to try the two parts of Anthropic's frontend aesthetics guide BEFN did not use: one staggered page-load reveal on the front page and sport Overviews, and a faint glow and grain inside the dark bands. Owner, asked which to ship: "Ship both". DIRECTION.md now lists both; CLAUDE.md's motion rule points to it, so no other animation is added without the owner. — Owner; Claude.
+
 ## 2026-11-29 — Result colours join the palette
 - The green "W" and grey "NC" result chips (Fighters, Analysis, Results) were in use but not in DIRECTION.md, so the live-site check against the Front-end look rules flagged them. Owner, asked whether to add them as they are or change them: "Yes, add them". DIRECTION.md now lists win green `#2e7d32` (`#3cba71` on dark bands), loss blood red and draw/NC grey `#8a8490`, for results only. Same PR also tidies leftover old red, gold and fonts. — Owner; Claude — PR for branch style/design-rules-cleanup-20261129.
 
