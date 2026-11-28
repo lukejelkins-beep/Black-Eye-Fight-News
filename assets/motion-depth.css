@@ -1,0 +1,35 @@
+/* PREVIEW (29 Nov 2026, not approved): the two parts of Anthropic's frontend aesthetics guide
+ * that BEFN does not use yet. Owner to compare against the live site before anything ships.
+ * 1. One page-load reveal: the overview sections rise and fade in one after another, once per
+ *    page visit (assets/motion-reveal.js adds .is-revealing). CSS only, 320 ms each, 60 ms apart,
+ *    and none at all when the device asks for reduced motion.
+ * 2. Depth inside the dark bands only: a faint blood-red glow and a fine diagonal grain on the
+ *    hero band and the top bar. Light page surfaces stay flat. Colours come from the tokens. */
+@media (prefers-reduced-motion: no-preference) {
+  #main .sov.is-revealing > * {
+    animation: befn-rise 320ms cubic-bezier(.2, .7, .2, 1) both;
+  }
+  #main .sov.is-revealing > :nth-child(2) { animation-delay: 60ms }
+  #main .sov.is-revealing > :nth-child(3) { animation-delay: 120ms }
+  #main .sov.is-revealing > :nth-child(4) { animation-delay: 180ms }
+  #main .sov.is-revealing > :nth-child(5) { animation-delay: 240ms }
+  #main .sov.is-revealing > :nth-child(n+6) { animation-delay: 300ms }
+  #main .sov.is-revealing .fp-next3 > * { animation: befn-rise 320ms cubic-bezier(.2, .7, .2, 1) both }
+  #main .sov.is-revealing .fp-next3 > :nth-child(2) { animation-delay: 50ms }
+  #main .sov.is-revealing .fp-next3 > :nth-child(3) { animation-delay: 100ms }
+}
+@keyframes befn-rise {
+  from { opacity: 0; transform: translateY(10px) }
+  to { opacity: 1; transform: none }
+}
+
+/* Dark bands: glow from the lower left in the accent, plus a 1 px grain every 4 px. */
+#main .sov-hero {
+  background-color: var(--dark, #14181c);
+  background-image:
+    radial-gradient(120% 90% at 0% 100%, rgba(179, 0, 27, .30) 0%, rgba(179, 0, 27, 0) 55%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .028) 0 1px, transparent 1px 4px);
+}
+.sh {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 4px);
+}
