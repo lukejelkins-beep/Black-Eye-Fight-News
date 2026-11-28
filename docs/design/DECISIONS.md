@@ -7,7 +7,8 @@ Format: date — decision — who — where it shows up.
 - The Stats tab names both comparison groups in one line ("Better than 87 in 100 rated UFC men · 88 in 100 featherweights").
 - The Ratings key says what 84% and 87 mean, and that the official UFC ranking is a media vote, so BEFN's order can differ.
 - Phones: the first two boards of each group are stacked in full view and only the rest scroll sideways, under "4 more boards · swipe ›" (35 of 50 still missed the side-scrolling boards).
-- After the fourth panel round: "Who wins?" moves up to sit right after the BEFN rating board (second in full view on phones, second card on wider screens, under the head of the full table). Below all six boards, 44 of 50 never reached it. — Owner; Claude.
+- After the fourth panel round: "Who wins?" moves up to sit right after the BEFN rating board (second in full view on phones, second card on wider screens, under the head of the full table). Below all six boards, 44 of 50 never reached it.
+- Also after round 4: the Ratings key has no example numbers ("84%" and "87" were read as a real fighter's figures), and with a time window pressed the Ratings head says the buttons change Who moved and the statistics, never the ratings. — Owner; Claude.
 
 ## 2026-11-28 — Panel fixes on the scoring preview (not merged)
 - Owner ("Yep") to the ten fixes from the 50-tester panel (report: claude.ai/artifact/P4xxCMxuZr9FKnjCoUEwYR), on `preview/consistent-scoring`:

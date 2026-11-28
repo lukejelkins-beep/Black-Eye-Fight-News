@@ -1120,10 +1120,12 @@
    escapeHTML(boardData.windows[rw]+" · "+scopeLabel(s.division))+'</span></div><p class="befn-bgroup-key">How much each BEFN rating rose or fell since '+
    escapeHTML(boardData.ratingChange[rw].from)+', in points of win chance, for fighters who fought since. The ratings below always use the whole UFC career.</p>'+
    '<div class="befn-bgrid" style="--cols:1">'+boardCardHTML("overall",{...s,ratingWindow:rw},10)+'</div></section>':'';
-  const key='<ul class="befn-bgroup-key befn-bgroup-legend"><li><b>84%</b> chance to beat an average UFC fighter (50% is average)</li>'+
-   '<li><b>87</b> better than 87 in 100 rated UFC fighters</li><li><em class="befn-early">Early</em> rated on 3 or 4 UFC fights</li>'+
-   '<li><i>UFC #7</i> the official UFC ranking, a media vote. BEFN rates from results and statistics, so the order can differ</li></ul>';
-  return moved+sec("Ratings",scopeLabel(s.division)+" · UFC career",ratingCards,{key})+
+  // No example numbers in the key (panel round 4: "84%" and "87" were read as a real fighter's figures).
+  const key='<ul class="befn-bgroup-key befn-bgroup-legend"><li><b>Numbers with %</b> chance to beat an average UFC fighter; 50% is average</li>'+
+   '<li><b>Plain numbers, 1 to 99</b> better than that many in 100 rated UFC fighters</li><li><em class="befn-early">Early</em> rated on 3 or 4 UFC fights</li>'+
+   '<li><i>UFC #</i> the official UFC ranking, a media vote. BEFN rates from results and statistics, so the order can differ</li></ul>';
+  // With a window pressed, the head says plainly that the ratings did not change (panel round 4: 41 of 50 asked).
+  return moved+sec("Ratings",scopeLabel(s.division)+" · UFC career"+(rw!=="career"?" · the time buttons change Who moved and the statistics, never the ratings":""),ratingCards,{key})+
    Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,s,10)))).join("");
  }
  // Who wins: the head-to-head chance from two career ratings (panel, 28 Nov 2026: the one task nobody could do from the
