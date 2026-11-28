@@ -2,6 +2,9 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-29 — Front-end look rules for Claude
+- `CLAUDE.md` gains a "Front-end look" section, adapted from Anthropic's frontend aesthetics prompting guide (claude-cookbooks, `coding/prompting_for_frontend_aesthetics.ipynb`). It does not copy the guide's "be surprising, vary themes and fonts" advice, which would work against an approved direction. Instead it tells Claude to take every colour and font from the DIRECTION.md tokens, names the generic AI defaults to avoid, keeps depth to photography and dark bands, and reuses existing patterns. Values are not copied into CLAUDE.md, so it stays right when DIRECTION.md changes. Motion is recorded as not approved: Claude may propose one short CSS page-load reveal that respects `prefers-reduced-motion`, but adds none without the owner. — Owner asked for the draft and the PR; Claude.
+
 ## 2026-11-28 — More boxer photos: what the approved sources have, and the list for the owner
 - Owner: "We need more boxer headshots", then from the selector: run it from GitHub ("GitHub workflow") and "Give me the list".
 - Of the 69 boxers on the site with no photo, the intake found none on the Matchroom, BOXXER, Salita or Top Rank rosters. PBC answers with HTTP 403, MVP's robots.txt disallows ClaudeBot, and Queensberry has no roster.

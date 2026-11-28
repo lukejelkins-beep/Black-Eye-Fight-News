@@ -5,3 +5,14 @@
 - Nothing is merged to `main` until the owner says "Merge N". Sumo is built and deployed through `main` like every other sport: there is no separate Sumo preview branch or site. Open a PR, say how it was verified and what was not, then wait.
 - Check visual changes in a real browser at 390 px and 1280 px, not only with tests.
 - Record decisions in `docs/design/DECISIONS.md`.
+
+## Front-end look
+
+Left alone, Claude drifts toward a generic template look. On BEFN the current direction in `docs/design/DIRECTION.md` decides the design, not taste or variety. It changes (the palette and fonts last changed on 28 Nov 2026), so read its Tokens section each time rather than relying on memory or older pages.
+
+- Take colours, fonts, radius and spacing only from the DIRECTION.md tokens, through the CSS variables. Never hard-code a new value, and never copy colours from an older page that predates the current palette.
+- Avoid the generic AI look DIRECTION.md does not allow: fonts outside its two families, purple or blue-violet gradients, glassmorphism, glows, emoji or icon-only navigation, and warm tones it has ruled out.
+- Commit to the hierarchy: one light page surface and dark bands, with the single accent colour used sharply for active states. Use big jumps in size and weight for headlines and stats, not small steps.
+- Depth comes from photography and the dark bands, not decoration. A subtle gradient or texture inside a dark band is fine; keep light page surfaces flat.
+- Do not invent a new look for a new page. Reuse the DIRECTION.md patterns (page header, result row, athlete profile, event card) before designing anything new.
+- Motion is not part of the approved direction. Add no animation unless the owner has approved it. If proposing some, suggest one page-load reveal (cards fading in one after another, CSS only, under 400 ms) rather than many small effects, and respect `prefers-reduced-motion`.
