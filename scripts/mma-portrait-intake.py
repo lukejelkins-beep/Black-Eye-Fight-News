@@ -65,6 +65,7 @@ RIGHTS_NOTE = (f"Owner attestation of 2026-11-24, answering \"{QUESTION}\": PFL,
 # Photographs fetched, looked at by eye and not used (slug -> reason), so a later run does
 # not take them back. Written by `scripts/photo-runner.py approve --reject`.
 REVIEWED_OUT = {
+    "mathilde-aschenbrenner": "a silhouette: her face is in shadow",
     "yahaya-yahuza": "PFL silhouette placeholder, not a photo",
     "thimna-mhlauli": "PFL silhouette placeholder, not a photo",
     "shane-campbell": "PFL silhouette placeholder, not a photo",

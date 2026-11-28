@@ -34,3 +34,14 @@ Hosts that turned the runner away (not worked around):
 - boxing: Queensberry: not fetched, queensberry.co.uk is the merchandise store and carries no fighter roster; queensberrypromotions.com is a parked domain (checked 2026-11-24)
 - ufc: site.web.api.espn.com: robots.txt unreadable: HTTP Error 403: Forbidden (the name search is not used; only ESPN ids already in BEFN data)
 - mma: Cage Warriors: www.cagewarriors.com: robots.txt unreadable: HTTP Error 403: Forbidden
+
+## Left out after the owner's look (28 Nov 2026)
+
+Owner: "go", to Claude's review of this run. Removed from this branch (files, register row and cut-out) and
+named, with the reason, in the pipeline's reviewed-out list so they are not fetched again:
+
+- Joe Cordina (Matchroom): side-on profile, his face turned away; the head reads small and off-centre beside every other boxer.
+- Robeisy Ramirez (Wikimedia Commons): an arena photograph; he is a tiny figure on the big screen.
+- Mathilde Aschenbrenner (PFL): a silhouette; her face is in shadow.
+
+19 photographs remain: 6 boxers (Ezra Taylor, Gleb Bakshi, Mauricio Lara, Mirco Cuello, Odel Kamara, Tenshin Nasukawa) and 13 MMA fighters.
