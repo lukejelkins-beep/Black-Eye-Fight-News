@@ -317,6 +317,7 @@ NOT_FETCHED = {
 # ringside. These were looked at and rejected, so a later run does not take them back.
 # A boxer listed here keeps the tile until a usable photograph exists.
 REVIEWED_OUT = {
+    "robeisy-ramirez": "an arena photograph: he is a tiny figure on the big screen",
     "charly-suarez": "cropped casual selfie, not a portrait",
     "robin-sirwan-safar": "in-ring arena shot, not a portrait",
     "keith-thurman": "the lead photograph is two fighters mid-exchange; which one he is cannot be told from a thumbnail",
@@ -330,6 +331,7 @@ REVIEWED_OUT = {
 
 # Press-kit photographs fetched, looked at and not used (same reasons as above).
 REVIEWED_OUT_PRESS = {
+    "joe-cordina": "side-on profile, his face turned away: the head reads small and off-centre beside every other boxer",
     # 2026-11-24 (Top Rank run): clear studio portraits, but the roster's file name does
     # not name the boxer, so nothing but the roster's link ties the photograph to him.
     "andy-cruz": "the roster's file name (PJAF6801-copy.jpeg) does not name him",
