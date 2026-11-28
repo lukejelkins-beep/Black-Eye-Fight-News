@@ -44,3 +44,8 @@
 #main #upcoming-cards-root .upcoming-expanded .befn-snapshot-extra>div+div{border-left:1px solid #dee4ea}
 #main #upcoming-cards-root .upcoming-expanded .befn-snapshot-extra .befn-credential-empty{color:#64686b;font-size:12px}
 #main #upcoming-cards-root .upcoming-expanded .befn-snapshot-disclaimer{color:#64686b;font-size:12px}
+/* Head to head as a chance (scoring rule book, owner 28 Nov 2026). */
+#main #upcoming-cards-root .st-scores .st-h2h{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;gap:8px;align-items:center;font-size:13px;color:#14181c}
+#main #upcoming-cards-root .st-scores .st-h2h-bar{height:10px;border-radius:5px;background:#c5ccd3;overflow:hidden}
+#main #upcoming-cards-root .st-scores .st-h2h-bar span{display:block;height:100%;background:#b3001b}
+#main #upcoming-cards-root .st-scores .st-h2h+.st-note{margin:6px 0 14px}

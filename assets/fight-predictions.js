@@ -91,7 +91,7 @@
     const rank = d => d.rank ? '#' + d.rank + ' of ' + d.rankOf + ' ' + poolWord(bout.pool) : 'Unranked';
     const ends = Object.entries(s.cells).sort((x, y) => y[1] - x[1]).map(([k, v]) => { const who = k[0] === 'a' ? a : b, how = METHODS.find(m => m[0] === k.slice(2))[1];
       return '<div class="fp-end"><span>' + esc(surname(who.name)) + ' ' + esc(how === 'Decision' ? 'decision' : how) + '</span><i style="width:' + Math.max(v * 2.4, 2) + '%" class="' + (k[0] === 'a' ? 'is-a' : 'is-b') + '"></i><b>' + v + '%</b></div>'; }).join('');
-    const detail = [['BEFN rating', d => d.rating.toFixed(1)], ['Rank', rank], ['Age', d => d.age == null ? 'Not known' : Math.floor(d.age)], ['UFC fights', d => d.ufcFights]]
+    const detail = [['BEFN rating', d => d.rating.toFixed(1) + '%'], ['Rank', rank], ['Age', d => d.age == null ? 'Not known' : Math.floor(d.age)], ['UFC fights', d => d.ufcFights]]
       .map(([k, f]) => '<tr><td>' + esc(f(da)) + '</td><th scope="row">' + k + '</th><td>' + esc(f(db)) + '</td></tr>').join('');
     return '<details class="fp-bout fp-t-' + t + (main ? ' is-main' : '') + '" id="' + esc(anchor(event.id, bout.id)) + '" aria-label="' + esc(a.name + ' versus ' + b.name) + '">' +
       '<summary class="fp-row"><span class="fp-row-h"><span>' + esc((main ? 'Main event · ' : '') + (bout.division || '') + (bout.title ? ' · Title fight' : '')) + '</span>' + badge(t) + '</span>' +

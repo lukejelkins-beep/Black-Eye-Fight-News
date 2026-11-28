@@ -82,7 +82,7 @@ test("Top 15 sort: natural order per column, blanks last, champion first by rank
  ctx.st.sort={key:"name",dir:1};
  assert.deepEqual(api.sortLadder(list).map(x=>x.name),["A","B","C","Champ"]);
 });
-test("skill and Results boards use the 2-decimal score column when the file has it",()=>{
+test("skill and Results boards order by the fine score and print a whole percentage (scoring rule book)",()=>{
  const b=boards();
  const fine=JSON.parse(JSON.stringify(data));
  fine.ratingFields.push("strikingScore","grapplingScore","wrestlingScore","resultsScore");
@@ -91,9 +91,8 @@ test("skill and Results boards use the 2-decimal score column when the file has 
  b.set(fine);
  const v=b.boardRows({metric:"striking",window:"l36",division:"men"});
  assert.deepEqual(v.rows.map(r=>[r.f,r.rank,r.v]),[[2,1,99.92],[0,2,99.41],[3,3,60.1]]);
- assert.equal(v.unit,"score","printed as a plain number to 2 decimals, not '99th'");
+ assert.equal(v.unit,"pctile","a percentile, printed as a whole percentage");
  const html=b.boardCardHTML("striking",{metric:"striking",window:"l36",division:"men"},3);
- assert.match(html,/>99\.92</);assert.doesNotMatch(html,/99th/);
- b.set(data);
- assert.equal(b.boardRows({metric:"striking",window:"l36",division:"men"}).unit,"ordinal","an older file keeps the whole percentile");
+ assert.match(html,/>99%</);assert.doesNotMatch(html,/99th|99\.92/);
+ assert.match(html,/Percentile · career/,"labelled as a percentile");
 });

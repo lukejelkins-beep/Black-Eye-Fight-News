@@ -28,14 +28,14 @@
   if(!hits.length)return '<p class="fh-note">No UFC fighter matches “'+esc(st.q)+'”.</p>';
   return '<ul class="fh-hits">'+hits.slice(0,12).map(f=>'<li><a href="'+url(f)+'"><span class="fh-hit-pic">'+img(f)+'</span><span class="fh-hit-body"><b>'+esc(f.name)+'</b>'+
    '<span class="fh-meta">'+esc(SHORT(f.division)||"")+(f.champion?" · Champion":f.rank?" · #"+f.rank:"")+(rec(f)?" · "+rec(f):"")+'</span></span>'+
-   '<span class="fh-hit-num"><b class="fh-red">'+form(f)+'</b><small>form</small></span><span class="fh-hit-num"><b>'+ovr(f)+'</b><small>overall</small></span></a></li>').join("")+"</ul>"+
+   '<span class="fh-hit-num"><b class="fh-red">'+form(f)+'</b><small>form</small></span><span class="fh-hit-num"><b>'+ovr(f)+'</b><small>rating</small></span></a></li>').join("")+"</ul>"+
    (hits.length>12?'<p class="fh-note">'+hits.length+' matches; showing 12. Type more of the name.</p>':"");
  }
  // Top 15 sort (owner, 28 Nov 2026: "when looking at champ and top 15 can we sort the columns?").
  // dir 1 is the natural order of each column: UFC rank and form rank low first, Form and Overall high first.
  const STAGE_ORDER=["Champion","Title contender","Contender","Breakout","Rising star","Prospect","Established","Slipping","Inactive"];
  const SORTS=[["rank","Rank",f=>f.rank,1],["name","Fighter",f=>f.name,1],["stage","Stage",f=>f.certified?STAGE_ORDER.indexOf(f.stage):null,1],
-  ["form","Form",f=>formShownF(f)?f.form:null,-1],["overall","Overall",f=>f.overall,-1],["formRank","Form #",f=>f.formRank||null,1]];
+  ["form","Form",f=>formShownF(f)?f.form:null,-1],["overall","Rating",f=>f.overall,-1],["formRank","Form #",f=>f.formRank||null,1]];
  const formShownF=f=>window.BEFNFormRule?window.BEFNFormRule.shown(f):(f.certified===true&&Number.isFinite(f.form));
  function sortLadder(list){
   const [key,,get,nat]=SORTS.find(x=>x[0]===st.sort.key)||SORTS[0];
@@ -54,7 +54,8 @@
  const url=f=>"#fighter/ufc--"+encodeURIComponent(f.slug);
  // Form and Overall to 2 decimal places (assets/form-rule.js score()), the same on every page.
  const dec2=v=>window.BEFNFormRule?.score?window.BEFNFormRule.score(v):Number(v).toFixed(2);
- const ovr=f=>f.overall==null?"new":dec2(f.overall);
+ // The BEFN rating is a chance to beat an average UFC fighter of the same sex (scoring rule book, 28 Nov 2026).
+ const ovr=f=>f.overall==null?"not rated yet":Number(f.overall).toFixed(1)+"%";
  const form=f=>(window.BEFNFormRule?window.BEFNFormRule.shown(f):(f.certified===true&&Number.isFinite(f.form)))?dec2(f.form):"–";
  const rec=f=>{const r=f.record;if(!r)return "";return r[0]+"–"+r[1]+(r[2]?"–"+r[2]:"")+(r[3]?" ("+r[3]+" NC)":"");};
  const dateText=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}):"";
@@ -88,7 +89,7 @@
  }
  const last5=f=>'<span class="fh-l5" aria-label="Last five: '+esc((f.last5||[]).join(" "))+'">'+
   (f.last5||[]).map(o=>'<b class="is-'+(o==="W"?"w":o==="L"?"l":"d")+'">'+esc(o==="NC"?"N":o)+"</b>").join("")+"</span>";
- const nums=f=>'<span class="fh-nums">Form <b class="fh-red">'+form(f)+"</b> · Overall <b>"+ovr(f)+"</b></span>";
+ const nums=f=>'<span class="fh-nums">Form <b class="fh-red">'+form(f)+"</b> · Rating <b>"+ovr(f)+"</b></span>";
  const chip=f=>'<span class="fh-chip '+(STAGE[f.stage]||"")+'">'+esc(f.stage)+"</span>";
 
  // ---- selections (section 6). Certified fighters only; the Overall tab has no champions.
@@ -123,7 +124,7 @@
   const order=list.length===3?[list[1],list[0],list[2]]:list;
   return '<section class="fh-panel fh-podium"><span class="fh-kicker">Hottest right now</span><div class="fh-podium-row">'+
    order.map(f=>'<a class="fh-pod'+(f===list[0]?" is-top":"")+'" href="'+url(f)+'">'+
-    '<span class="fh-big">'+form(f)+'</span><span class="fh-soft">form · overall '+ovr(f)+"</span>"+
+    '<span class="fh-big">'+form(f)+'</span><span class="fh-soft">form · rating '+ovr(f)+"</span>"+
     '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-soft">'+esc(SHORT(f.division))+" · "+(f.rank?"#"+f.rank:"unranked")+"</span>"+
     img(f)+"</a>").join("")+"</div></section>";
  }
@@ -135,7 +136,7 @@
   return '<section class="fh-sec">'+head("On fire","",FLAME)+'<div class="fh-rail fh-fire">'+
    list.map(f=>'<a class="fh-card" href="'+url(f)+'"><span class="fh-pic">'+img(f)+'</span><span class="fh-body">'+
     '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta">'+esc(SHORT(f.division))+" · "+(f.rank?"#"+f.rank:"Unranked")+"</span>"+
-    '<span class="fh-mid"><b class="fh-red">'+form(f)+'</b> <small>form</small></span><span class="fh-meta">Overall '+ovr(f)+"</span></span></a>").join("")+
+    '<span class="fh-mid"><b class="fh-red">'+form(f)+'</b> <small>form</small></span><span class="fh-meta">Rating '+ovr(f)+"</span></span></a>").join("")+
    "</div></section>";
  }
 
@@ -146,7 +147,7 @@
    '<span class="fh-rv-top"><b>'+esc(f.name)+'</b><span>'+(up?"▲ ":"▼ ")+gap+" places</span></span>"+
    '<span class="fh-track" aria-hidden="true"><i class="fh-line"></i><i class="fh-span" style="left:'+pos(lo)+";width:"+(gap/14*100).toFixed(2)+'%"></i>'+
    '<i class="fh-ring" style="left:'+pos(f.rank)+'"></i><i class="fh-dot" style="left:'+pos(f.formRank)+'"></i></span>'+
-   '<span class="fh-soft">'+esc(SHORT(f.division))+" · UFC #"+f.rank+" → form #"+f.formRank+" · overall "+ovr(f)+"</span></span></a>";
+   '<span class="fh-soft">'+esc(SHORT(f.division))+" · UFC #"+f.rank+" → form #"+f.formRank+" · rating "+ovr(f)+"</span></span></a>";
  }
  function rankVsFormHTML(ahead,behind){
   if(!ahead.length&&!behind.length)return "";
@@ -170,7 +171,7 @@
   return '<section class="fh-sec fh-padded">'+head("Breakout","Unranked, winning their way towards the top 15")+'<div class="fh-list">'+
    list.map(f=>'<a class="fh-row" href="'+url(f)+'"><span class="fh-row-pic">'+img(f)+'</span><span class="fh-row-body"><span>'+
     '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta">'+esc(SHORT(f.division))+" · "+rec(f)+" UFC</span>"+last5(f)+"</span>"+
-    '<span class="fh-row-score"><b class="fh-red">'+form(f)+'</b><small>form</small><span class="fh-meta">Overall '+ovr(f)+"</span></span></span></a>").join("")+
+    '<span class="fh-row-score"><b class="fh-red">'+form(f)+'</b><small>form</small><span class="fh-meta">Rating '+ovr(f)+"</span></span></span></a>").join("")+
    "</div></section>";
  }
  function slippingHTML(list){
@@ -178,7 +179,7 @@
   return '<section class="fh-sec">'+head("Slipping","In the UFC top 15, failing the form check")+'<div class="fh-rail fh-slip">'+
    list.map(f=>'<a class="fh-card is-slip" href="'+url(f)+'"><span class="fh-pic">'+img(f,"is-dim")+'</span><span class="fh-body">'+
     '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta is-blue">'+esc(SHORT(f.division))+" · UFC #"+f.rank+"</span>"+
-    '<span class="fh-meta">'+esc(f.why?.[0]||"")+'</span><span class="fh-meta">Form '+form(f)+" · Overall "+ovr(f)+"</span></span></a>").join("")+
+    '<span class="fh-meta">'+esc(f.why?.[0]||"")+'</span><span class="fh-meta">Form '+form(f)+" · Rating "+ovr(f)+"</span></span></a>").join("")+
    "</div></section>";
  }
  function pulseHTML(list){
@@ -209,7 +210,7 @@
    '<a class="fh-champ-name" href="'+url(champ)+'">'+esc(champ.name)+"</a>"+
    '<span class="fh-soft">'+rec(champ)+" in the UFC</span>"+last5(champ)+
    '<span class="fh-champ-form"><b class="fh-red">'+form(champ)+'</b><span class="fh-soft">Form</span></span>'+
-   '<span class="fh-champ-ovr">Overall <b>'+ovr(champ)+"</b></span>"+badgesHTML(champ)+"</div>"+
+   '<span class="fh-champ-ovr">Rating <b>'+ovr(champ)+"</b></span>"+badgesHTML(champ)+"</div>"+
    '<a class="fh-champ-pic is-fit" href="'+url(champ)+'">'+fitImg(champ,"champion",{head:58,crown:16})+"</a></section>";
   // The champion sits in the table as "C" so the champion and the top 15 sort together.
   if(ladder.length)h+='<section class="fh-sec fh-padded">'+head((champ?"Champion and top 15":"Top 15"),"")+ladderSortHTML()+
@@ -264,14 +265,14 @@
    '<span class="fh-lstage">'+chip(f)+"</span>"+
    '<span class="fh-lbar"><i><i class="'+bar+'" style="width:'+(f.form||0)+'%"></i></i><span class="'+(fire?"fh-red":cool?"is-blue":"")+'">'+
     (fire?"On fire · ":cool?"Cooling · ":"")+"Form "+form(f)+'<span class="fh-ovr-inline"> · Ovr '+ovr(f)+"</span></span></span>"+
-   '<span class="fh-lovr">'+ovr(f)+'<small> overall</small></span>'+
+   '<span class="fh-lovr">'+ovr(f)+'<small> rating</small></span>'+
    '<span class="fh-lfr">'+(f.formRank?(glyph?'<span class="fh-mv'+mvClass+'">'+glyph+"</span>":"")+"Form #"+f.formRank:f.champion?"champion":f.injured?"injured":"–")+"</span></a>";
  }
 
  function render(mount){
   const d=st.data;
   if(!d){mount.innerHTML='<p class="fh-note">'+(st.loading?"Loading Form…":"Form data is unavailable right now.")+"</p>";return;}
-  const pills=[["overall","Overall"],...DIVS.filter(([s])=>Object.values(d.fighters).some(f=>f.division===s&&(f.champion||f.rank)))];
+  const pills=[["overall","Rating"],...DIVS.filter(([s])=>Object.values(d.fighters).some(f=>f.division===s&&(f.champion||f.rank)))];
   let h='<div class="fh-top"><h2>Fighters hub</h2><span class="fh-links"><a class="fh-find" href="#analysis" data-board-division="'+(st.view==="overall"?st.sex:esc(st.view))+'">Leaderboards&nbsp;›</a>'+
    '</span></div>'+
    '<label class="fh-search"><span class="fh-sr">Find a UFC fighter</span><input type="search" data-fh-q autocomplete="off" placeholder="Find any of '+Object.keys(d.fighters).length+' UFC fighters" value="'+esc(st.q)+'"></label>'+
@@ -287,8 +288,8 @@
     slippingHTML(o.slipping)+pulseHTML(o.pulse);
   }else h+=divisionHTML(st.view);
   h+='<p class="fh-foot">BEFN data of '+esc(dateText(d.asOf))+(d.rankingDate?" · UFC ranks of "+esc(dateText(d.rankingDate)):"")+
-   ". Form (out of 100) is how a fighter is going right now: 90 means going better than 90% of active UFC fighters. "+
-   "Overall is their BEFN rating. Neither is a prediction.</p>";
+   ". Form is a percentile of how a fighter is going right now: 90 means going better than 90% of active UFC fighters. "+
+   "Rating is the BEFN rating: the chance to beat an average UFC fighter of the same sex.</p>";
   mount.innerHTML=h;
  }
 

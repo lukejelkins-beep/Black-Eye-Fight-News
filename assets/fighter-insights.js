@@ -361,7 +361,10 @@
  }
  // Rating model 2026-11: the headline is a rating (1500 = median established UFC fighter), not out of 100. Its bar
  // and colour use the fighter's percentile on that rating; the number itself is shown as is.
- const RATING_HINT="50 is the average UFC fighter of the same sex: women and men are rated as separate pools. Built from results against opponent strength, plus measured skills.";
+ const RATING_HINT="The chance to beat an average UFC fighter of the same sex: 50% is average. Women and men are rated as separate pools. Built from results against opponent strength and measured skills, adjusted for age and height.";
+ // One rule text for every ratings board (scoring rule book, owner 28 Nov 2026).
+ const RATING_RULE=()=>"A fighter is rated after 3 UFC fights with full round-by-round statistics, on every board and profile; Early marks 3 or 4. "+
+  "A time window shows how far each rating moved, for everyone who fought in it. Skill and Results numbers are career percentiles; Form is right now.";
  // Women and men are rated as separate pools (2026-11-26): ranks, percentiles and the 50 mark are each within the fighter's pool.
  const poolWord=p=>p==="women"?"women":p==="men"?"men":"fighters";
  const RESULTS_HINT="Who they beat and how: stronger opponents and finishes count more";
@@ -403,7 +406,7 @@
  const hasFine=(r,id)=>id==='results'?Number.isFinite(r?.results?.score):Number.isFinite(r?.skills?.[id]?.score);
  // Overall and Form to 2 decimal places on every page (assets/form-rule.js score()).
  const dec2=v=>window.BEFNFormRule?.score?window.BEFNFormRule.score(v):Number(v).toFixed(2);
- const headlineHTML=v=>dec2(v)+'<small>/100</small>';
+ const headlineHTML=v=>Number(v).toFixed(1)+'<small>%</small>';
  const rankHTML=r=>Number.isInteger(r?.overallRank)&&Number.isInteger(r?.rankOf)?
   '<p class="befn-pro-standing"><strong>#'+r.overallRank+'</strong> of '+r.rankOf+' rated UFC '+poolWord(r.pool)+'</p>':'';
  function scoreTier(value){
@@ -507,7 +510,7 @@
   for(const row of boardData.ratings||[]){
    const who=boardData.fighters[row[at("fighter")]];if(!who)continue;
    const v=k=>Number.isFinite(row[at(k)])?row[at(k)]:null;
-   ratingIndex.set(T.fold(who[1]),{slug:who[0],results:v("resultsScore"),striking:v("strikingScore"),wrestling:v("wrestlingScore"),grappling:v("grapplingScore")});
+   ratingIndex.set(T.fold(who[1]),{slug:who[0],chance:v("overall"),pool:row[at("pool")]||null,results:v("resultsScore"),striking:v("strikingScore"),wrestling:v("wrestlingScore"),grappling:v("grapplingScore")});
   }
   return ratingIndex;
  }
@@ -524,7 +527,11 @@
    return {...r,form:formShown(e)?e.form:null};
   });
   const power=cardScores?T.lookupScores(cardScores,card.dataset.upcomingCard||"",names):null;
-  return T.ratingsHTML({sides,power},names,{esc:escapeHTML});
+  // Rule 6: head to head is always a chance. Each published rating is a chance against the pool average, so the chance
+  // A beats B is the logistic of the difference of their log-odds (the pool slope cancels). Same pool only.
+  const lo=c=>Math.log(c/(100-c)),[a,b]=sides;
+  const h2h=a&&b&&Number.isFinite(a.chance)&&Number.isFinite(b.chance)&&a.pool&&a.pool===b.pool?100/(1+Math.exp(-(lo(a.chance)-lo(b.chance)))):null;
+  return T.ratingsHTML({sides,power,h2h},names,{esc:escapeHTML});
  }
  function tilePair(article,names){
   const T=window.BEFNSnapshotTiles;
@@ -943,9 +950,10 @@
   boardState.division=a.dataset.boardDivision;boardState.query="";boardState.jump=true;
   if(a.dataset.boardMetric){boardState.metric=a.dataset.boardMetric;boardState.view="table";}else boardState.view="grid";
  });
- // Rating boards rank whole careers, so they ask for more evidence than a window's stat board.
- const BOARD_RATING_MIN_FIGHTS=5;
- const BOARD_RATINGS=[["overall","BEFN rating","score"],["results","Results rating","pct"],["striking","Striking rating","pct"],
+ // Scoring rule book (owner, 28 Nov 2026): one minimum everywhere. A rating needs 3 UFC fights with full statistics on
+ // profiles and every board alike; 3 or 4 is marked Early (walk-forward test: 3-4 fights predict almost as well as 5+).
+ const BOARD_RATING_MIN_FIGHTS=3,EARLY_UNDER=5;
+ const BOARD_RATINGS=[["overall","BEFN rating","chance"],["results","Results rating","pct"],["striking","Striking rating","pct"],
   ["grappling","Grappling rating","pct"],["wrestling","Wrestling rating","pct"],["form","Form","score"]];
  // Card order for the Top 10s view and the hub: the headline ratings first.
  const BOARD_RATING_ORDER=["overall","form","results","striking","grappling","wrestling"];
@@ -954,6 +962,9 @@
   if(unit==="pct")return Math.round(v*100)+"%";
   if(unit==="signed")return (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2);
   if(unit==="score")return dec2(v);
+  if(unit==="chance")return v.toFixed(1)+"%";
+  if(unit==="pctile")return Math.max(1,Math.min(99,Math.round(v)))+"%";
+  if(unit==="change")return (v>0?"+":v<0?"−":"±")+Math.abs(v).toFixed(1);
   if(unit==="ordinal")return ordinal(Math.round(v));
   return v.toFixed(2);
  }
@@ -964,7 +975,18 @@
   const fighters=d.fighters,rating=BOARD_RATINGS.find(r=>r[0]===st.metric);
   let rows,unit,lower=false,label,sampleIndex;
   // Form is "right now" whatever the window, and an older file without ratingWindows has only the career rating.
-  const ratingWindow=rating&&st.metric!=="form"&&st.ratingWindow&&st.ratingWindow!=="career"&&d.ratingWindows?.[st.ratingWindow]?st.ratingWindow:"career";
+  // Rule 4: a time window shows how far the one tested rating moved (ratingChange), never a second rating built from the
+  // window. Percentiles stay career and Form stays right now, whatever window is pressed.
+  const ratingWindow=rating&&st.metric==="overall"&&st.ratingWindow&&st.ratingWindow!=="career"&&d.ratingChange?.[st.ratingWindow]?st.ratingWindow:"career";
+  if(rating&&ratingWindow!=="career"){
+   const ch=d.ratingChange[ratingWindow];
+   rows=ch.rows.map(r=>({f:r[0],v:r[1],n:r[2]}));
+   const mov=rows.filter(r=>inBoardScope(fighters[r.f][2],st.division));
+   mov.sort((a,b)=>b.v-a.v||String(fighters[a.f][1]).localeCompare(fighters[b.f][1]));
+   let rank=0,prev=null;
+   mov.forEach((r,i)=>{if(prev===null||r.v!==prev)rank=i+1;r.rank=rank;prev=r.v;});
+   return {rows:mov,unit:"change",lower:false,label:"Biggest movers",total:mov.length,isRating:true,isChange:true,ratingWindow,from:ch.from,minimum:1,formLoading:false};
+  }
   if(rating){
    const col=d.ratingFields.indexOf(st.metric);
    sampleIndex=d.ratingFields.indexOf("statFights");
@@ -976,7 +998,8 @@
    // who share a whole percentile no longer tie; an older file falls back to the whole percentile.
    const fineCol=rating[2]==="pct"?d.ratingFields.indexOf(st.metric+"Score"):-1;
    rows=(ratingWindow==="career"?d.ratings:d.ratingWindows[ratingWindow]).map(r=>({f:r[0],v:st.metric==="form"?(formData?formOf(r[0]):null):fineCol>=0&&Number.isFinite(r[fineCol])?r[fineCol]:r[col],n:r[sampleIndex],k:st.metric==="overall"&&rankCol>=0?r[rankCol]:null,p:poolCol>=0?r[poolCol]:null}));
-   unit=rating[2]==="pct"&&fineCol<0?"ordinal":"score";label=rating[1];
+   // Rule 2: every rating board but the BEFN rating is a percentile, shown as a whole percentage (order keeps the fine value).
+   unit=rating[2]==="chance"?"chance":"pctile";label=rating[1];
   }else{
    const stat=d.stats.find(s=>s.id===st.metric)||d.stats[0];
    const col=d.rowFields.indexOf(stat.id);
@@ -1010,7 +1033,7 @@
    (found.length?'<ol class="befn-board-list is-search">'+found.slice(0,30).map(f=>'<li><span class="befn-board-place"></span>'+
     boardPhoto(f.name)+'<span class="befn-board-name">'+boardLink(f.slug,f.name)+
     (boardData.divisions[f.div]?'<small>'+escapeHTML(boardData.divisions[f.div])+'</small>':'')+'</span>'+
-    '<strong class="befn-board-value">'+(Number.isFinite(f.score)?dec2(f.score):'Unrated')+'</strong></li>').join("")+'</ol>':
+    '<strong class="befn-board-value">'+(Number.isFinite(f.score)?f.score.toFixed(1)+'%':'Not rated yet')+'</strong></li>').join("")+'</ol>':
     '<p class="befn-board-placeholder">No UFC fighter with statistics matches that name.</p>');
  }
  function boardRowHTML(r,unit){
@@ -1021,7 +1044,7 @@
    '<b class="befn-board-tag">#'+officialRank+'</b>':'';
   return '<li class="'+(r.rank<=3?'befn-board-podium':r.rank<=10?'befn-board-topten':'')+'">'+
    '<span class="befn-board-place">'+r.rank+'</span>'+boardPhoto(name)+
-   '<span class="befn-board-name">'+who+tag+'<small>'+r.n+' UFC fights with full stats'+(division?' · <a href="#fighters" data-hub-division="'+escapeHTML(div)+'">'+escapeHTML(division)+'</a>':'')+'</small></span>'+
+   '<span class="befn-board-name">'+who+tag+(unit==="chance"&&r.n<EARLY_UNDER?'<em class="befn-early">Early</em>':'')+'<small>'+(unit==="change"?r.n+' UFC '+(r.n===1?'fight':'fights')+' since then':r.n+' UFC fights with full stats')+(division?' · <a href="#fighters" data-hub-division="'+escapeHTML(div)+'">'+escapeHTML(division)+'</a>':'')+'</small></span>'+
    '<strong class="befn-board-value">'+escapeHTML(boardValue(r.v,unit))+'</strong></li>';
  }
  const shortDivision=div=>String(boardData.divisions[div]||"").replace("Women's ","W ").replace("Light Heavyweight","Light heavy");
@@ -1032,14 +1055,17 @@
   const view=boardRows({...s,metric});
   const stat=boardData.stats.find(x=>x.id===metric);
   const single=s.division!=="all"&&s.division!=="men"&&s.division!=="women";
-  const note=view.isRating?(metric==="overall"||metric==="form"?"Out of 100":"Percentile")+(metric==="form"?" · right now":view.ratingWindow==="career"?" · career":" · "+String(boardData.windows[view.ratingWindow]||"").toLowerCase()):
+  const note=view.isRating?(view.isChange?"Change in win chance, points · "+String(boardData.windows[view.ratingWindow]||"").toLowerCase():
+   metric==="overall"?"Chance to beat an average UFC "+(s.division==="women"||String(s.division).startsWith("womens-")?"woman":s.division==="all"?"fighter":"man"):
+   "Percentile"+(metric==="form"?" · right now":" · career")):
    (stat?.unit==="pct"?"Share":stat?.unit==="signed"?"Per minute, + is better":"Rate")+(view.lower?" · lower is better":"");
   const rows=view.rows.slice(0,n);
   const body=rows.length?'<ol>'+rows.map(r=>{
    const [slug,name,div,officialRank,champion]=boardData.fighters[r.f];
    const tag=single?(champion?'<i class="is-champ">C</i>':Number.isInteger(officialRank)&&officialRank>0?'<i>#'+officialRank+'</i>':''):
     '<a class="befn-bc-div" href="#fighters" data-hub-division="'+escapeHTML(div)+'">'+escapeHTML(shortDivision(div))+'</a>';
-   return '<li'+(r.rank<=3?' class="is-top"':'')+'><span class="befn-bc-place">'+r.rank+'</span><span class="befn-bc-name">'+boardLink(slug,name)+tag+'</span>'+
+   const early=metric==="overall"&&!view.isChange&&Number.isFinite(r.n)&&r.n<EARLY_UNDER?'<em class="befn-early">Early</em>':'';
+   return '<li'+(r.rank<=3?' class="is-top"':'')+'><span class="befn-bc-place">'+r.rank+'</span><span class="befn-bc-name">'+boardLink(slug,name)+tag+early+'</span>'+
     '<b class="befn-bc-value">'+escapeHTML(boardValue(r.v,view.unit))+'</b></li>';
   }).join("")+'</ol>':'<p class="befn-bc-empty">'+(view.formLoading?'Loading Form…':'No fighters qualify yet.')+'</p>';
   const more=view.total>n?(opts.link?'<a class="befn-bc-more" href="#analysis" data-board-division="'+escapeHTML(s.division)+'" data-board-metric="'+escapeHTML(metric)+'">All '+view.total+' ›</a>':
@@ -1053,8 +1079,8 @@
   const win=boardData.windows[s.window]||"";
   const sec=(title,sub,ids)=>'<section class="befn-bgroup"><div class="befn-bgroup-head"><h3>'+escapeHTML(title)+'</h3><span>'+escapeHTML(sub)+'</span></div>'+
    '<div class="befn-bgrid" style="--cols:'+(ids.length>5?3:ids.length)+'">'+ids.map(id=>boardCardHTML(id,s,10)).join("")+'</div></section>';
-  const rw=s.ratingWindow&&s.ratingWindow!=="career"&&boardData.ratingWindows?.[s.ratingWindow]?s.ratingWindow:"career";
-  return sec("Ratings",scopeLabel(s.division)+" · "+(rw==="career"?"UFC career":boardData.windows[rw]),BOARD_RATING_ORDER)+
+  const rw=s.ratingWindow&&s.ratingWindow!=="career"&&boardData.ratingChange?.[s.ratingWindow]?s.ratingWindow:"career";
+  return sec("Ratings",scopeLabel(s.division)+" · "+(rw==="career"?"UFC career":boardData.windows[rw]+": who moved"),BOARD_RATING_ORDER)+
    Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids)).join("");
  }
  function showBoard(root){
@@ -1069,21 +1095,19 @@
   if(found){results.innerHTML=searchHTML(found);return;}
   root.querySelectorAll("[data-board-window]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.boardWindow===boardState.window)));
   if(grid){
-   results.innerHTML=boardGridHTML(boardState)+'<p class="befn-board-rule">Career ratings need '+Math.max(boardData.minFights,BOARD_RATING_MIN_FIGHTS)+
-    ' UFC fights with full round-by-round statistics. In a time window the ratings and the stat boards are rebuilt from only the fights in that window and need '+boardData.minFights+' of them and '+Math.round(boardData.minCageSeconds/60)+
-    ' minutes in the cage; Form is always right now. Updated '+escapeHTML(boardData.asOf)+'.</p>';
+   results.innerHTML=boardGridHTML(boardState)+'<p class="befn-board-rule">'+RATING_RULE()+' Updated '+escapeHTML(boardData.asOf)+'.</p>';
    return;
   }
   const scope=scopeLabel(boardState.division);
-  const when=view.isRating?(view.ratingWindow==="career"?"Whole UFC career, recent fights count most":boardData.windows[view.ratingWindow]+", from only those fights"):boardData.windows[boardState.window];
+  const when=view.isRating?(view.isChange?"Change since "+view.from+", fighters who fought since":view.ratingWindow==="career"?"Whole UFC career, recent fights count most":"UFC career"):boardData.windows[boardState.window];
   const display=view.rows.slice(0,30);
   results.innerHTML='<div class="befn-board-result-head"><h3>'+escapeHTML(view.label)+'</h3><p>'+
    escapeHTML(scope)+' · '+escapeHTML(when)+' · '+view.total+' qualifying fighters'+(view.lower?' · Lower is better':'')+'</p>'+
    (boardState.metric==="overall"?'<p>'+RATING_HINT+'</p>':'')+'</div>'+
    (display.length?'<ol class="befn-board-list">'+display.map(r=>boardRowHTML(r,view.unit)).join("")+'</ol>':
     (view.formLoading?'<p class="befn-board-placeholder">Loading Form…</p>':'<p class="befn-board-placeholder">No fighters qualify for this board yet.</p>'))+
-   '<p class="befn-board-rule">A fighter needs '+view.minimum+' UFC fights with full round-by-round statistics'+
-   (view.isRating&&view.ratingWindow==='career'?'':' and '+Math.round(boardData.minCageSeconds/60)+' minutes in the cage in this window')+'. Updated '+escapeHTML(boardData.asOf)+'.</p>';
+   '<p class="befn-board-rule">'+(view.isRating?RATING_RULE():'A fighter needs '+view.minimum+' UFC fights with full round-by-round statistics and '+
+    Math.round(boardData.minCageSeconds/60)+' minutes in the cage in this window.')+' Updated '+escapeHTML(boardData.asOf)+'.</p>';
  }
  // Shared with the Fighters hub: the rating cards for one division, from the same data and rules as the Analysis page.
  if(typeof window!=="undefined")window.BEFNBoards={
@@ -1657,7 +1681,10 @@
   if(e?.stage)about.push("Stage (for example “Title contender”) and Form are BEFN’s own, from UFC results only; they are not predictions.");
   return {ufc:true,division:stats?.division||f.division||"",
    rating:v2&&Number.isFinite(v2.overall)?{value:v2.overall,rank:Number.isInteger(v2.overallRank)?v2.overallRank:null,
-    of:Number.isInteger(v2.rankOf)?v2.rankOf:null,pool:v2.pool||null,provisional:!!v2.provisional}:null,
+    of:Number.isInteger(v2.rankOf)?v2.rankOf:null,pool:v2.pool||null,provisional:!!v2.provisional,
+    // Scoring rule book: the build-up in points of win chance, the 12-month move, and the measured fights behind it.
+    parts:v2.winParts||null,change:Number.isFinite(v2.change?.l12)?v2.change.l12:null,
+    fights:Number.isInteger(v2.sample?.statFights)?v2.sample.statFights:null}:null,
    form:recent.map(x=>x.outcome),formLabel:recent.length===1?"Last UFC fight":"Last "+recent.length+" UFC fights",
    keyNumbers,recent,skills,pills,about,credentials:credentialsHTML(f),
    statsReady:!!stats||!ratedByBuild(f)};

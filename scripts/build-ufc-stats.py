@@ -978,6 +978,7 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
     priors = pre_ufc_priors()
     ratings = ufc_ratings.rate_roster(rate_inputs, bouts, as_of.isoformat(), priors)
     rating_windows = windowed_ratings(rate_inputs, bouts, priors, as_of)
+    changes = rating_changes(ratings, as_of)
 
     if parity_out:  # inputs + Python raw composites for tests/ufc-ratings-parity.cjs
         rows = []
@@ -996,6 +997,8 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
     for slug, c in computed.items():
         entry, history, windows, listed, division = c["entry"], c["history"], c["windows"], c["listed"], c["division"]
         rating = ratings.get(slug)
+        if rating is not None:
+            rating = {**rating, "change": {k: (v["fighters"].get(slug) or [None])[0] for k, v in changes.items()}}
         profile = {"schema": SCHEMA, "asOf": as_of.isoformat(), "slug": slug, "name": entry["name"],
                    "division": division, "divisionSlug": c["divisionSlug"], "divisionSource": c["divisionSource"],
                    "officialRank": listed.get("rank"), "champion": bool(listed.get("champion")),
@@ -1058,7 +1061,7 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
                                                    separators=(",", ":"), sort_keys=True), encoding="utf-8")
     (out_dir / "divisions.json").write_text(json.dumps(division_averages(index_rows, as_of), separators=(",", ":")),
                                             encoding="utf-8")
-    (out_dir / "leaderboards.json").write_text(json.dumps(build_leaderboards(computed, ratings, as_of, rating_windows),
+    (out_dir / "leaderboards.json").write_text(json.dumps(build_leaderboards(computed, ratings, as_of, rating_windows, changes),
                                                           separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     return index
 
@@ -1123,6 +1126,40 @@ def windowed_ratings(rate_inputs: dict, bouts: list[dict], priors: dict, as_of: 
     return out
 
 
+RATING_HISTORY = DATA / "ufc-stats" / "rating-history.json"
+CHANGE_WINDOWS = {"l12": 12, "l24": 24, "l36": 36}
+
+
+def rating_changes(ratings: dict, as_of: dt.date) -> dict:
+    """Rule 4 of the scoring rule book (owner, 28 Nov 2026): a time window shows how far each fighter's one tested
+    rating moved, not a second rating built from the window. data/ufc-stats/rating-history.json holds point-in-time
+    career ratings (scripts/build-ufc-rating-history.py). For each window: slug -> [change in win chance, points;
+    measured fights since]. Only fighters rated both then and now who have fought since; none if no snapshot is close."""
+    try:
+        hist = json.loads(RATING_HISTORY.read_text(encoding="utf-8")).get("snapshots") or {}
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for key, months in CHANGE_WINDOWS.items():
+        target = as_of - dt.timedelta(days=round(months * 30.44))
+        best = min(hist, key=lambda d: abs((dt.date.fromisoformat(d) - target).days), default=None)
+        if not best or abs((dt.date.fromisoformat(best) - target).days) > 45:
+            continue
+        then, rows = hist[best], {}
+        for slug, r in ratings.items():
+            old = then.get(slug)
+            if not (r and r.get("eligible") and old and r.get("overallRating") is not None and old[0] is not None):
+                continue
+            since = r["sample"]["statFights"] - old[1]
+            if since <= 0:
+                continue
+            pool = r.get("pool") or "men"
+            delta = ufc_ratings.win_chance(r["overallRating"], pool, 4) - ufc_ratings.win_chance(old[0], pool, 4)
+            rows[slug] = [round(delta, 1), since]
+        out[key] = {"from": best, "fighters": rows}
+    return out
+
+
 def board_value(window: dict, source: str, stat: str):
     if source == "rate":
         value = (window.get("rates") or {}).get(stat)
@@ -1142,7 +1179,8 @@ def rating_row(position: int, r: dict) -> list:
             *[r["skills"][k].get("score") for k in ufc_ratings.SKILLS], (r.get("results") or {}).get("score")]
 
 
-def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_windows: dict | None = None) -> dict:
+def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_windows: dict | None = None,
+                       changes: dict | None = None) -> dict:
     """Compact leaderboard file: fighters once, then per-window rows of values (null = not measured)."""
     slugs = sorted(computed)
     position = {slug: i for i, slug in enumerate(slugs)}
@@ -1198,6 +1236,12 @@ def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_win
         "ratings": rated,
         # Same fields as ratings, one list per window; the career list above is the headline BEFN rating.
         "ratingWindows": rated_windows,
+        # Rule 4: per window, [fighter, change in win chance (points), measured fights since] for everyone rated then and
+        # now who fought in the window; "from" is the snapshot date it is measured against.
+        "ratingChangeFields": ["fighter", "change", "fightsSince"],
+        "ratingChange": {k: {"from": v["from"], "rows": [[position[s], *v["fighters"][s]] for s in slugs if s in v["fighters"]]}
+                         for k, v in (changes or {}).items()},
+        "winChance": {"centre": ufc_ratings.HEADLINE_CENTRE, "k": ufc_ratings.WIN_K},
     }
 
 
