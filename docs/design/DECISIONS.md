@@ -2,6 +2,15 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-28 — UFC scoring rule book (preview, not merged)
+- Owner, after the ratings review: "ALL - mock them up - i want consistency - I want a really consistent approach to scoring that is reasonable and always data driven", then asked for a 50-person panel on the current site and on a preview branch.
+- **Headline:** the BEFN rating is shown as a chance to beat an average rated UFC man or woman, to 1 decimal ("84.0%"), from the calibrated win slope in `data/ufc-prediction-model.json`. The underlying rating, ranks and win probabilities are unchanged; the old 0–100 number stays in the files as `overallScore`.
+- **One minimum:** 3 UFC fights with full statistics for every rating board and profile; 3–4 fights carry an "Early" tag (the walk-forward test: Brier .2224 for 3–4 fights against .2180 for 5+). Under 3 shows "Not rated yet" with the count to 3.
+- **Windows:** the 12 / 24 / 36-month buttons on the rating board show how far each fighter's career rating moved since that date (fighters who fought since only), not a rating rebuilt from those fights alone, which predicted worse on the same fights. Snapshots in `data/ufc-stats/rating-history.json` (`scripts/build-ufc-rating-history.py`).
+- **Profiles:** "How the rating is built" (results and skills, age, height, adding up to the headline), a 12-month move, and a "Why this number moves without a fight" note. Skills are shown as whole percentiles, 1–99.
+- **Fight cards:** head to head shown as a chance from the two ratings, the same model as Predictions.
+- Branch `preview/consistent-scoring`, PR #604, waiting for the owner. — Owner; Claude.
+
 ## 2026-11-29 — Result colours join the palette
 - The green "W" and grey "NC" result chips (Fighters, Analysis, Results) were in use but not in DIRECTION.md, so the live-site check against the Front-end look rules flagged them. Owner, asked whether to add them as they are or change them: "Yes, add them". DIRECTION.md now lists win green `#2e7d32` (`#3cba71` on dark bands), loss blood red and draw/NC grey `#8a8490`, for results only. Same PR also tidies leftover old red, gold and fonts. — Owner; Claude — PR for branch style/design-rules-cleanup-20261129.
 
