@@ -21,6 +21,7 @@ Modern, fast and confident, in the spirit of the official UFC site: big photogra
 - Headlines and big numbers: **Oswald** 600–700, sentence case (owner, 28 Nov 2026, "Blood and steel"; was Unbounded). Body and UI: **Inter** (was DM Sans). Two families only. **Barlow Condensed** is being phased out of headings: until the site-wide theme ships, existing pages keep it. Russo One is still imported in `index.html` and is probably unused; remove it once confirmed.
 - Fighter names are plain text or a plain link: no photo pop-up and no dotted underline (owner, 28 Nov 2026).
 - Sport colours: boxing red (the blood red `#b3001b`), MMA amber `#e0a400`, sumo blue `#2a4a8f`.
+- Result colours (owner, 29 Nov 2026): win green `#2e7d32` (W chips on light surfaces; `#3cba71` for the winner tick and ring on dark bands), loss is the blood red `#b3001b`, draw and no contest grey `#8a8490`. Used only to mark a result, never as decoration or accent.
 - Radius 8–12 px. One shadow level. Spacing in multiples of 4.
 
 ## Patterns

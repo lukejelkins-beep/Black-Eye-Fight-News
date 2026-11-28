@@ -2,6 +2,9 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-29 — Result colours join the palette
+- The green "W" and grey "NC" result chips (Fighters, Analysis, Results) were in use but not in DIRECTION.md, so the live-site check against the Front-end look rules flagged them. Owner, asked whether to add them as they are or change them: "Yes, add them". DIRECTION.md now lists win green `#2e7d32` (`#3cba71` on dark bands), loss blood red and draw/NC grey `#8a8490`, for results only. Same PR also tidies leftover old red, gold and fonts. — Owner; Claude — PR for branch style/design-rules-cleanup-20261129.
+
 ## 2026-11-29 — Front-end look rules for Claude
 - `CLAUDE.md` gains a "Front-end look" section, adapted from Anthropic's frontend aesthetics prompting guide (claude-cookbooks, `coding/prompting_for_frontend_aesthetics.ipynb`). It does not copy the guide's "be surprising, vary themes and fonts" advice, which would work against an approved direction. Instead it tells Claude to take every colour and font from the DIRECTION.md tokens, names the generic AI defaults to avoid, keeps depth to photography and dark bands, and reuses existing patterns. Values are not copied into CLAUDE.md, so it stays right when DIRECTION.md changes. Motion is recorded as not approved: Claude may propose one short CSS page-load reveal that respects `prefers-reduced-motion`, but adds none without the owner. — Owner asked for the draft and the PR; Claude.
 
