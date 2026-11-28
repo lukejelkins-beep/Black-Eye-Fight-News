@@ -56,7 +56,8 @@
  const dec2=v=>window.BEFNFormRule?.score?window.BEFNFormRule.score(v):Number(v).toFixed(2);
  // The BEFN rating is a chance to beat an average UFC fighter of the same sex (scoring rule book, 28 Nov 2026).
  const ovr=f=>f.overall==null?"not rated yet":Number(f.overall).toFixed(1)+"%";
- const form=f=>(window.BEFNFormRule?window.BEFNFormRule.shown(f):(f.certified===true&&Number.isFinite(f.form)))?dec2(f.form):"–";
+ // Scoring rule book, rule 2: Form is a percentile, printed as a whole percentage like every other percentile (panel, 28 Nov 2026).
+ const form=f=>(window.BEFNFormRule?window.BEFNFormRule.shown(f):(f.certified===true&&Number.isFinite(f.form)))?Math.max(1,Math.min(99,Math.round(f.form)))+"%":"–";
  const rec=f=>{const r=f.record;if(!r)return "";return r[0]+"–"+r[1]+(r[2]?"–"+r[2]:"")+(r[3]?" ("+r[3]+" NC)":"");};
  const dateText=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}):"";
 

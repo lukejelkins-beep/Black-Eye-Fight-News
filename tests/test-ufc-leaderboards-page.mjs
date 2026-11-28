@@ -93,7 +93,7 @@ test("a chosen window shows how far the rating moved (ratingChange); percentiles
  assert.equal(view.ratingWindow,"l12");
  assert.equal(view.isChange,true);
  assert.deepEqual(view.rows.map(r=>[r.f,r.v]),[[3,4.2],[0,-1.5]],"ordered by the move, biggest rise first");
- assert.equal(api.boardValue(4.2,"change"),"+4.2");
+ assert.equal(api.boardValue(4.2,"change"),"+4.2 pts");
  api.state.metric="striking";
  assert.equal(api.boardRows().ratingWindow,"career","percentiles are career whatever the window");
  api.state.metric="form";

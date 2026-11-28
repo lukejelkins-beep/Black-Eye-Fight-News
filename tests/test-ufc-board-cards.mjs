@@ -38,7 +38,7 @@ test("a card shows the top N, links to the full table only when there is more, a
  assert.equal((html.match(/<li/g)||[]).length,2);
  assert.match(html,/data-board-open="overall">All 3 ›/);
  assert.match(html,/Charlie Three<\/a><\/span>|Charlie Three<\/a>/);
- assert.match(html,/<i>#2<\/i>/,"official rank tag inside a division");
+ assert.match(html,/<i>UFC #2<\/i>/,"official rank tag inside a division, said as the UFC ranking");
  assert.doesNotMatch(b.boardCardHTML("overall",s,5),/All 3/,"no 'All' link when every row is shown");
  const hubCard=b.boardCardHTML("overall",s,1,{link:true});
  assert.match(hubCard,/href="#analysis" data-board-division="lightweight" data-board-metric="overall"/);

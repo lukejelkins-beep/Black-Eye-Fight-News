@@ -242,7 +242,9 @@
    const ch=Number.isFinite(r.change)?'<span class="befn-pa-move'+(r.change>0?' is-up':r.change<0?' is-down':'')+'">12 months '+(r.change>0?'+':r.change<0?'−':'±')+Math.abs(r.change).toFixed(1)+'</span>':'';
    return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN rating"><span class="befn-pa-label">BEFN rating'+(Number.isInteger(r.fights)&&r.fights<5?' · <em class="befn-early">Early</em>':'')+'</span>'+
     '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(Number.isFinite(r.value)?r.value.toFixed(1):r.value)+'<small>%</small></strong>'+
-    '<p class="befn-pa-standing">Chance to beat an average UFC '+who+'</p>'+
+    // Panel, 28 Nov 2026: the 50% mark sits beside the number, and Early says what it means where it appears.
+    '<p class="befn-pa-standing">Chance to beat an average UFC '+who+' · 50% is average</p>'+
+    (Number.isInteger(r.fights)&&r.fights<5?'<p class="befn-pa-standing befn-pa-early-note">Early: rated on '+esc(r.fights)+' UFC fights with full statistics, so it can move more</p>':'')+
     (r.rank&&r.of?'<p class="befn-pa-standing">#'+esc(r.rank)+' of '+esc(r.of)+' rated UFC '+group+ch+'</p>':ch?'<p class="befn-pa-standing">'+ch+'</p>':'')+'</div>'+
     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
   }
@@ -275,6 +277,7 @@
   return '<section class="befn-pa-sec befn-pa-skills"><h3>'+(pct?'Percentiles <small>better than this share of rated UFC '+group+'</small>':'BEFN ratings')+'</h3>'+
    m.skills.map(s=>'<div class="befn-pa-meter"><div><span>'+esc(s.label)+'</span><b>'+(pct?esc(Math.max(1,Math.min(99,Math.round(+s.score))))+'%':esc(s.score)+' / 100')+'</b></div>'+
     '<i role="meter" aria-label="'+esc(s.label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+esc(s.score)+'"><s style="width:'+Math.max(2,Math.min(100,+s.score))+'%"></s></i></div>').join("")+
+   (pct&&m.skills.some(s=>s.label==="Form")?'<p class="befn-pa-note">Form is how well they have gone in their recent UFC fights; the BEFN rating is their whole UFC career.</p>':'')+
    (pct?'<p class="befn-pa-note"><button type="button" class="befn-pa-link" data-pa-tab="stats" data-pa-open-how>How the rating works</button></p>':
     '<p class="befn-pa-note">BEFN’s estimate from the record and results on file.</p>')+'</section>';
  }
