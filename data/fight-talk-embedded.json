@@ -1,13 +1,13 @@
 {
-  "attemptedAt": "2026-11-28T20:17:20.086Z",
-  "checkedAt": "2026-11-28T20:17:20.086Z",
+  "attemptedAt": "2026-11-28T21:14:28.997Z",
+  "checkedAt": "2026-11-28T21:14:28.997Z",
   "windowDays": 28,
-  "articlesChecked": 30,
+  "articlesChecked": 27,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 1,
   "rssArticleCandidates": 15,
-  "publisherSourcesConfigured": 33,
-  "linksFound": 25,
+  "publisherSourcesConfigured": 32,
+  "linksFound": 48,
   "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
@@ -18,6 +18,27 @@
   "curatedRejected": 0,
   "curatedPublisherLinked": 2,
   "posts": [
+    {
+      "type": "post",
+      "platform": "X",
+      "sport": "mma",
+      "name": "Cage Warriors",
+      "role": "promoter",
+      "handle": "@CageWarriors",
+      "nativeEmbed": true,
+      "originalDateUnverified": false,
+      "postedAt": "2026-11-14T21:29:45.422Z",
+      "sourceLinkedAt": "2026-11-28T18:00:00+00:00",
+      "discoveredAt": "2026-11-28T21:14:28.997Z",
+      "sourcePublisher": "MMA Fighting",
+      "evidenceUrl": "https://www.mmafighting.com/videos/523653/missed-fists-fighter-inexplicably-continues-attacking-opponent-after-final-bell",
+      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 55,
+      "url": "https://x.com/CageWarriors/status/2121717244820353198"
+    },
     {
       "type": "post",
       "platform": "Instagram",
@@ -2308,25 +2329,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/Df9tnj2OiwO/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-11-23T12:18:59+00:00",
-      "discoveredAt": "2026-11-23T12:31:38.809Z",
-      "sourcePublisher": "ONE Championship",
-      "evidenceUrl": "https://www.onefc.com/news/i-enjoyed-it-ubaid-hussain-relishes-quarterfinal-win-prepares-for-showdown-with-asadula-imangazaliev/",
-      "summary": "Original social post linked in ONE Championship coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/reel/Df9yFfbubYS/"
     }
   ],
   "seenOriginals": [
@@ -3917,6 +3919,10 @@
     {
       "url": "https://www.instagram.com/p/DeOIhMMD8KS/",
       "firstSeen": "2026-11-28T03:45:53.994Z"
+    },
+    {
+      "url": "https://x.com/CageWarriors/status/2121717244820353198",
+      "firstSeen": "2026-11-28T21:14:28.997Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
