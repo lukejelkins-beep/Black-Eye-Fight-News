@@ -2,6 +2,13 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-28 — More boxer photos: what the approved sources have, and the list for the owner
+- Owner: "We need more boxer headshots", then from the selector: run it from GitHub ("GitHub workflow") and "Give me the list".
+- Of the 69 boxers on the site with no photo, the intake found none on the Matchroom, BOXXER, Salita or Top Rank rosters. PBC answers with HTTP 403, MVP's robots.txt disallows ClaudeBot, and Queensberry has no roster.
+- Six had Wikimedia Commons candidates, looked at by eye. Picked: Mirco Cuello, Shakhram Giyasov and Tenshin Nasukawa (`COMMONS_PICKS`). Not used, with reasons in `REVIEWED_OUT_FILES`: Charly Suárez (two group ceremony photos), Andrés Cortes (a studio shot not tied to him) and Vito Mielnicki Jr. (his face hidden in a gym shot).
+- This cloud machine was refused by Wikimedia (HTTP 429, a shared address). The existing weekly photo runner (`.github/workflows/photo-runner.yml`) was started by hand on `main` instead. It stages what it finds and opens a draft PR with contact sheets; merging that PR is the approval.
+- The 66 still without a photo are listed in `docs/design/BOXING-PHOTOS-WANTED.md`, champions first, for the owner to supply. — Owner; Claude.
+
 ## 2026-11-28 — Athlete pictures shown consistently
 - Owner: "Can you please make sure athletes pictures are appearing consistently and arent displaying poorly across the site".
 - **Audit:** I measured every athlete photo (about 770 images) on 26 pages at 390 px in Chromium, after scrolling each page so lazy images load: broken, enlarged past 2x, stretched and letterboxed images. Then I looked at a crop of each one.
