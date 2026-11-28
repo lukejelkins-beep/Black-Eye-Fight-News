@@ -1111,7 +1111,11 @@
   // A window adds its own "Who moved" section above the Ratings, which stay on the whole career (panels, 28 Nov 2026:
   // replacing the rating board lost the ranking for 45 of 50; tucking the movers into the phone swipe row hid them).
   const career={...s,ratingWindow:"career"};
+  // "Who wins?" sits right after the BEFN rating board: second in full view on phones, second card on wider screens
+  // (panel round 4: below all six boards, 44 of 50 never reached it).
   const ratingCards=BOARD_RATING_ORDER.map(id=>boardCardHTML(id,career,10));
+  const cmp=compareHTML(s);
+  if(cmp)ratingCards.splice(1,0,cmp);
   const moved=rw!=="career"?'<section class="befn-bgroup befn-bgroup-moved"><div class="befn-bgroup-head"><h3>Who moved</h3><span>'+
    escapeHTML(boardData.windows[rw]+" · "+scopeLabel(s.division))+'</span></div><p class="befn-bgroup-key">How much each BEFN rating rose or fell since '+
    escapeHTML(boardData.ratingChange[rw].from)+', in points of win chance, for fighters who fought since. The ratings below always use the whole UFC career.</p>'+
@@ -1119,7 +1123,7 @@
   const key='<ul class="befn-bgroup-key befn-bgroup-legend"><li><b>84%</b> chance to beat an average UFC fighter (50% is average)</li>'+
    '<li><b>87</b> better than 87 in 100 rated UFC fighters</li><li><em class="befn-early">Early</em> rated on 3 or 4 UFC fights</li>'+
    '<li><i>UFC #7</i> the official UFC ranking, a media vote. BEFN rates from results and statistics, so the order can differ</li></ul>';
-  return moved+sec("Ratings",scopeLabel(s.division)+" · UFC career",ratingCards,{key,after:compareHTML(s)})+
+  return moved+sec("Ratings",scopeLabel(s.division)+" · UFC career",ratingCards,{key})+
    Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,s,10)))).join("");
  }
  // Who wins: the head-to-head chance from two career ratings (panel, 28 Nov 2026: the one task nobody could do from the
@@ -1176,9 +1180,9 @@
   results.innerHTML='<div class="befn-board-result-head"><h3>'+escapeHTML(view.label)+'</h3><p>'+
    escapeHTML(scope)+' · '+escapeHTML(when)+' · '+view.total+' qualifying fighters'+(view.lower?' · Lower is better':'')+'</p>'+
    (boardState.metric==="overall"?'<p>'+(view.isChange?'Biggest movers: points of win chance gained or lost. For the best rated, press UFC career.':RATING_HINT)+'</p>':'')+'</div>'+
+   (boardState.metric==="overall"&&!view.isChange?compareHTML(boardState):'')+
    (display.length?'<ol class="befn-board-list">'+display.map(r=>boardRowHTML(r,view.unit)).join("")+'</ol>':
     (view.formLoading?'<p class="befn-board-placeholder">Loading Form…</p>':'<p class="befn-board-placeholder">No fighters qualify for this board yet.</p>'))+
-   (boardState.metric==="overall"&&!view.isChange?compareHTML(boardState):'')+
    '<p class="befn-board-rule">'+(view.isRating?RATING_RULE():'A fighter needs '+view.minimum+' UFC fights with full round-by-round statistics and '+
     Math.round(boardData.minCageSeconds/60)+' minutes in the cage in this window.')+' Updated '+escapeHTML(boardData.asOf)+'.</p>';
  }

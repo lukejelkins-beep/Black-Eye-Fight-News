@@ -102,15 +102,19 @@
 .befn-bgroup-key i{font:700 12px 'Inter',sans-serif;font-style:normal;color:var(--fp-ink,#14181c)}
 .befn-bgroup-key .befn-early{margin-left:0}
 .befn-bgroup-head .befn-bgroup-swipe{display:none}
-.befn-compare{margin:14px 0 0;background:#fff;border:1px solid var(--fp-line,#d1d9e1);border-top:3px solid var(--fp-red,#b3001b);border-radius:12px;padding:12px 14px}
+.befn-compare{margin:0;min-width:0;background:#fff;border:1px solid var(--fp-line,#d1d9e1);border-top:3px solid var(--fp-red,#b3001b);border-radius:12px;padding:12px 14px}
 .befn-compare h4{margin:0 0 10px;font:800 14px/1.2 'Inter',sans-serif;color:var(--fp-ink,#14181c)}
 .befn-compare-picks{display:flex;flex-wrap:wrap;gap:8px 12px}
 .befn-compare-picks label{flex:1 1 220px;display:grid;gap:4px;min-width:0}
 .befn-compare-picks span{font:600 12px 'Inter',sans-serif;color:var(--fp-mute,#5c5660)}
 .befn-compare-picks select{width:100%;min-width:0}
-.befn-compare-bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(80px,2fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:14px 0 6px}
-.befn-compare-bar b{font:700 13px/1.2 'Inter',sans-serif;color:var(--fp-ink,#14181c);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.befn-compare-bar b:last-child{text-align:right}
+/* Names and chances on one line, the bar under them: fits a grid card as well as a phone. */
+.befn-compare-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"an bn" "ap bp" "bar bar";gap:4px 12px;align-items:end;margin:14px 0 6px}
+.befn-compare-bar>b:first-child{grid-area:an}.befn-compare-bar>strong:nth-of-type(1){grid-area:ap}
+.befn-compare-bar>i{grid-area:bar}.befn-compare-bar>strong:nth-of-type(2){grid-area:bp}.befn-compare-bar>b:last-child{grid-area:bn}
+.befn-v3-board-results>.befn-compare{margin:12px 0}
+.befn-compare-bar b{font:700 13px/1.25 'Inter',sans-serif;color:var(--fp-ink,#14181c);min-width:0;overflow-wrap:anywhere}
+.befn-compare-bar b:last-child,.befn-compare-bar strong:nth-of-type(2){text-align:right}
 .befn-compare-bar strong{font:700 22px/1 Oswald,'Inter',sans-serif;font-variant-numeric:tabular-nums;color:var(--fp-ink,#14181c)}
 .befn-compare-bar i{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--fp-red,#b3001b) var(--w),#c5ccd3 var(--w))}
 .befn-compare-note{margin:4px 0 0;font:500 12px/1.5 'Inter',sans-serif;color:var(--fp-mute,#5c5660)}
@@ -125,9 +129,6 @@
  .befn-bgroup .befn-brail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 0 4px;scrollbar-width:none}
  .befn-bgroup .befn-brail::-webkit-scrollbar{display:none}
  .befn-bgroup .befn-brail>.befn-bcard{flex:0 0 82%;scroll-snap-align:start}
- .befn-compare-bar{grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-areas:"an ap bp bn" "bar bar bar bar"}
- .befn-compare-bar>b:first-child{grid-area:an}.befn-compare-bar>strong:nth-of-type(1){grid-area:ap}
- .befn-compare-bar>i{grid-area:bar}.befn-compare-bar>strong:nth-of-type(2){grid-area:bp}.befn-compare-bar>b:last-child{grid-area:bn}
 }
 /* "Who moved": one card, never in a swipe row; the legend is a list, one item per tag. */
 .befn-bgroup-moved .befn-bgrid{grid-template-columns:minmax(0,560px)!important;display:grid!important}
