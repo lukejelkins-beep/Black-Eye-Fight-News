@@ -265,7 +265,10 @@ async function checkProfile(page,profile,screen){
     // Design A: classification and the Fighters hub stage are pills under the record.
     renderedClassification:d?.querySelector(".befn-pa-pills")?.textContent||"",
     formStage:d?.querySelector(".befn-pa-pills .befn-form-chip")?.textContent||"",
-    placeholderText:["Not rated","No credentials listed","No title history listed","Unassessed"].filter(w=>(d?.innerText||"").includes(w)),
+    // Scoring rule book (28 Nov 2026): a fighter with 1-2 measured fights says "Not rated yet" with the count to 3;
+    // any other "Not rated" is still a placeholder.
+    placeholderText:["Not rated","No credentials listed","No title history listed","Unassessed"].filter(w=>
+     (d?.innerText||"").replace(/Not rated yet(?=[\s\S]{0,120}of 3 UFC fights with full statistics)/g,"").includes(w)),
     championshipBelt:!!d?.querySelector(".befn-title-belts"),
     clippedElements:[...(d?.querySelectorAll(".befn-pro-card h3,.befn-pro-hero h2,.befn-pro-meter-head,.befn-profile-block h3,.befn-classifier-indices strong")||[])]
       .filter(x=>{const c=getComputedStyle(x);return (x.scrollWidth>x.clientWidth+5&&c.overflowX==="hidden")||
@@ -498,10 +501,10 @@ try{
    }
    const rows=await page.locator(".befn-board-list > li").count();
    assert(rows>=1&&rows<=30,"Expected 1–30 qualified leaderboard athletes");
-   // Default board is the BEFN rating, which needs 5 fights with full stats.
+   // Default board is the BEFN rating, which needs 3 fights with full stats (scoring rule book, 28 Nov 2026).
    const unqualified=await board.evaluate(el=>[...el.querySelectorAll(".befn-board-name small")]
-    .some(node=>{const m=(node.textContent||"").match(/\b(\d+) UFC fights with full stats\b/);return !m||Number(m[1])<5;}));
-   assert(!unqualified,"A rating leaderboard row shows fewer than 5 UFC fights with full stats");
+    .some(node=>{const m=(node.textContent||"").match(/\b(\d+) UFC fights with full stats\b/);return !m||Number(m[1])<3;}));
+   assert(!unqualified,"A rating leaderboard row shows fewer than 3 UFC fights with full stats");
    const overflowing=await board.evaluate(el=>el.scrollWidth>el.clientWidth+3);
    assert(!overflowing,"UFC leaderboard horizontally overflows "+screen);
    await page.screenshot({path:path.join(screenshots,"ufc-leaderboards-"+screen+".png"),animations:"disabled",timeout:12000});
