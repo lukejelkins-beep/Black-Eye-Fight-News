@@ -37,7 +37,7 @@ summary:focus-visible,[role="button"]:focus-visible {
 /* Header / navigation — bold black field, logo-red underline and gold selection */
 .topline {background:#14181c;color:#c6ccd3}
 .topline-right {color:#f0f3f6}
-.live-point {background:var(--brand-red);box-shadow:0 0 0 3px rgba(207,24,36,.22)}
+.live-point {background:var(--brand-red);box-shadow:0 0 0 3px rgba(179,0,27,.22)}
 .masthead {background:#14181c}
 .navrail {background:#14181c;border-bottom:3px solid var(--brand-red);color:#f5f6f8}
 .mainnav a {color:#e5eaef}
@@ -57,7 +57,7 @@ summary:focus-visible,[role="button"]:focus-visible {
   background:var(--brand-gold);border-color:var(--brand-gold);color:#14181c
 }
 .befn-install-button:hover,.befn-install-button:focus-visible {
-  background:#ffe177;color:#14181c;outline-color:var(--brand-red)
+  background:var(--brand-gold-soft);color:#14181c;outline-color:var(--brand-red)
 }
 .befn-mobile-tabs {
   background:#14181c;border-top:3px solid var(--brand-red);
@@ -92,7 +92,7 @@ summary:focus-visible,[role="button"]:focus-visible {
 .btn {border-color:#a6b0b9;color:#f6f8f9}
 .btn:hover {border-color:var(--brand-gold)}
 .btn-primary {background:var(--brand-gold);border-color:var(--brand-gold);color:#161a1f}
-.btn-primary:hover {background:#ffdb59;border-color:#ffdb59;color:#161a1f}
+.btn-primary:hover {background:var(--brand-gold-soft);border-color:var(--brand-gold-soft);color:#161a1f}
 /* Editorial topic ticker: preserve the existing portrait grid and landscape row. */
 .ticker {background:var(--brand-gold);color:#181d23}
 .ticker .ticker-label {background:#ae162d;color:#f6f8fa}
@@ -119,9 +119,9 @@ summary:focus-visible,[role="button"]:focus-visible {
 .news-card p,.fighter-body p {color:#586067}
 .feature-box {background:#181d22}
 .feature-box:nth-child(2) {background:#262e36}
-.feature-box .eyebrow {color:#ffd15b}
+.feature-box .eyebrow {color:var(--brand-gold)}
 .feature-box p {color:#d7dee6}
-.feature-box a {color:#ffd15b}
+.feature-box a {color:var(--brand-gold)}
 .segment {background:#dae1e8}
 .segment button {color:#505a65}
 .segment button:hover {background:#dce2e9;color:#5c2029}
@@ -168,7 +168,7 @@ summary:focus-visible,[role="button"]:focus-visible {
 .result-feature {background:#14181c;color:#f4f6f8}
 .result-cover {background:#232a31}
 .result-faceoff {background:radial-gradient(ellipse at bottom,#343e49,#14181c)}
-.result-feature .result-eyebrow {color:#ffd050}
+.result-feature .result-eyebrow {color:var(--brand-gold)}
 .result-card-tab {border-color:#b3bbc3}
 .result-card-tab.is-active {background:var(--brand-gold);color:#181d23;border-color:var(--brand-gold)}
 .result-table-title {background:#14181c;color:#f5f6f8}
@@ -289,7 +289,7 @@ summary:focus-visible,[role="button"]:focus-visible {
 .result-watch {background:var(--brand-gold);color:#181c21}
 .result-bouts-note {background:#e6ebef;color:#4e565e}
 .results-sync {background:#e6ebef;border-left-color:#bd243b;color:#37424e}
-.results-sync::before {background:var(--brand-red);box-shadow:0 0 0 4px rgba(207,24,36,.1)}
+.results-sync::before {background:var(--brand-red);box-shadow:0 0 0 4px rgba(179,0,27,.1)}
 .result-card-tabs {background:#14181c}
 .result-card-tab:hover {background:#262e36}
 .result-card-tab.is-active {border-bottom-color:var(--brand-gold)}
