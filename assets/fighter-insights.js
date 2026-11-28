@@ -302,7 +302,7 @@
   const v2Meters=v2?V2_METERS.map(([id,label])=>{
    const sc=v2Score(id),d=SKILL_IDS.includes(id)?v2.skills?.[id]?.division:null;
    const hint=id==='form'?formHint(stats):id==='results'?RESULTS_HINT:
-    Number.isFinite(d)&&stats.division?betterThanIn(d,stats.division):null;
+    Number.isFinite(d)&&stats.division?betterThanIn(sc,v2.pool,d,stats.division):null;
    return proMeter(label,sc,'pctile',scoreTier(sc),hint,SKILL_IDS.includes(id)?driversHTML(v2.skills?.[id]?.drivers):'');
   }).join(''):'';
   const matched=SP&&stats?fights.map(x=>SP.findFight(stats,{date:x.date,opponent:x.opponent})?.boutId).filter(Boolean):[];
@@ -364,12 +364,12 @@
  const RATING_HINT="The chance to beat an average UFC fighter of the same sex: 50% is average. Women and men are rated as separate pools. Built from results against opponent strength and measured skills, adjusted for age and height.";
  // One rule text for every ratings board (scoring rule book, owner 28 Nov 2026).
  const RATING_RULE=()=>"A fighter is rated after 3 UFC fights with full round-by-round statistics, on every board and profile; Early marks a rating built on 3 or 4. "+
-  "A time window shows the best rated and how far each rating moved, for everyone who fought in it. Skill and Results numbers are career percentiles. "+
-  "Form is how well a fighter has gone in their recent UFC fights, as a percentile. UFC #7 is the official UFC ranking.";
+  "A time window shows how far each rating moved, for everyone who fought in it. Skill, Results and Form numbers are percentiles: 87 means better than 87 in 100 "+
+  "rated UFC fighters of the same sex (Form: active fighters, recent fights). Only win chances use %. UFC #7 is the official UFC ranking, a media vote; BEFN rates from results and statistics, so the order can differ.";
  // Women and men are rated as separate pools (2026-11-26): ranks, percentiles and the 50 mark are each within the fighter's pool.
  const poolWord=p=>p==="women"?"women":p==="men"?"men":"fighters";
  // Form in one line (panel, 28 Nov 2026: Form was the least clear number on every round).
- const FORM_LINE="Form is how well a fighter has gone in their recent UFC fights; the BEFN rating is their whole UFC career";
+ const FORM_LINE="Form is how well a fighter has gone in their recent UFC fights, against other active fighters; the BEFN rating is their whole UFC career";
  const RESULTS_HINT="Who they beat and how: stronger opponents and finishes count more";
  // Each skill includes its own defence (2026-11-24), so there is no separate Defence bar for rated fighters.
  const SKILL_IDS=['striking','wrestling','grappling'];
@@ -388,7 +388,7 @@
   if(!e)return FORM_LINE;
   if(e.certified!==true)return 'Form not shown until this record is certified';
   if(!formShown(e))return 'Limited data: fewer than 2 UFC fights in 36 months';
-  return 'Going better right now than '+pctileText(e.form)+' of active UFC fighters. '+FORM_LINE;
+  return 'Going better right now than '+pctileText(e.form)+' in 100 active UFC fighters. '+FORM_LINE;
  };
  const STAGE_CLASS={"Champion":"champ","Title contender":"title","Contender":"contender","Slipping":"slipping",
   "Rising star":"rising","Prospect":"prospect","Breakout":"breakout","Inactive":"inactive","Established":"established"};
@@ -406,10 +406,13 @@
  }
  const headlineBar=r=>Number.isFinite(r?.overall)?r.overall:null;
  // A skill or results rating printed as a 2-decimal score ("99.92"), not "99th" (owner, 28 Nov 2026).
- // Scoring rule book, rule 2 (owner, 28 Nov 2026): every number that is not the rating is a percentile, printed the same
- // way on every tab and board: a whole percentage from 1 to 99 ("87%"), never "87.25" or "88th".
- const pctileText=v=>Math.max(1,Math.min(99,Math.round(v)))+'%';
- const betterThanIn=(d,division)=>'Better than '+pctileText(d)+' of '+String(division).toLowerCase().replace(/(weight)$/,'$1s');
+ // Scoring rule book, rule 2 (owner, 28 Nov 2026; format changed by the owner after the third panel round): every number
+ // that is not the rating is a percentile, printed the same way on every tab and board as a plain whole number from 1 to
+ // 99 ("87" = better than 87 in 100). Only a win chance carries "%", so the two can no longer be confused.
+ const pctileText=v=>String(Math.max(1,Math.min(99,Math.round(v))));
+ const divPlural=division=>String(division).toLowerCase().replace(/(weight)$/,'$1s');
+ // Both comparison groups in one line, so the roster number and the division number are never read as a contradiction.
+ const betterThanIn=(roster,pool,d,division)=>'Better than '+pctileText(roster)+' in 100 rated UFC '+poolWord(pool)+' · '+pctileText(d)+' in 100 '+divPlural(division);
  const hasFine=(r,id)=>id==='results'?Number.isFinite(r?.results?.score):Number.isFinite(r?.skills?.[id]?.score);
  // Overall and Form to 2 decimal places on every page (assets/form-rule.js score()).
  const dec2=v=>window.BEFNFormRule?.score?window.BEFNFormRule.score(v):Number(v).toFixed(2);
@@ -831,7 +834,7 @@
     let hint=id==='form'&&v2?formHint(stats):id==='form'&&ctx.opponents?'Weighted to recent fights and opponent strength':id==='results'?RESULTS_HINT:null;
     if(v2&&SKILL_IDS.includes(id)){
      const d=v2.skills?.[id]?.division;
-     if(Number.isFinite(d)&&divisionLabel)hint=betterThanIn(d,divisionLabel);
+     if(Number.isFinite(d)&&divisionLabel)hint=betterThanIn(s,v2.pool,d,divisionLabel);
     }
     return proMeter(label,s,isPercentile(id),scoreTier(s),hint,v2&&SKILL_IDS.includes(id)?driversHTML(v2.skills?.[id]?.drivers):'');
    }).join('')+'</div>'+
@@ -979,7 +982,7 @@
   if(unit==="signed")return (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2);
   if(unit==="score")return dec2(v);
   if(unit==="chance")return v.toFixed(1)+"%";
-  if(unit==="pctile")return Math.max(1,Math.min(99,Math.round(v)))+"%";
+  if(unit==="pctile")return String(Math.max(1,Math.min(99,Math.round(v))));
   if(unit==="change")return (v>0?"+":v<0?"−":"±")+Math.abs(v).toFixed(1)+" pts";
   if(unit==="ordinal")return ordinal(Math.round(v));
   return v.toFixed(2);
@@ -1073,7 +1076,7 @@
   const single=s.division!=="all"&&s.division!=="men"&&s.division!=="women";
   const note=view.isRating?(view.isChange?"Points of win chance gained or lost since "+view.from+", fighters who fought since":
    metric==="overall"?"Chance to beat an average UFC "+(s.division==="women"||String(s.division).startsWith("womens-")?"woman":s.division==="all"?"fighter":"man"):
-   (metric==="form"?"How well they have gone in recent fights · percentile":"Percentile · career")):
+   (metric==="form"?"Recent fights · better than this many in 100":"Career · better than this many in 100")):
    (stat?.unit==="pct"?"Share":stat?.unit==="signed"?"Per minute, + is better":"Rate")+(view.lower?" · lower is better":"");
   const rows=view.rows.slice(0,n);
   const body=rows.length?'<ol>'+rows.map(r=>{
@@ -1093,10 +1096,17 @@
   // Finishing (2 boards) and Pace (1) share a row so no group is a lone card.
   for(const x of boardData.stats){const g=x.group==="Finishing"||x.group==="Pace"?"Finishing and pace":x.group;(groups[g]=groups[g]||[]).push(x.id);}
   const win=boardData.windows[s.window]||"";
-  // On phones the cards scroll sideways; the head says how many there are (panel: 36 of 50 missed the swipe).
-  const sec=(title,sub,cards,extra)=>'<section class="befn-bgroup"><div class="befn-bgroup-head"><h3>'+escapeHTML(title)+'</h3><span>'+escapeHTML(sub)+'</span>'+
-   '<span class="befn-bgroup-swipe" aria-hidden="true">'+cards.length+' boards · swipe ›</span></div>'+(extra&&extra.key||'')+
-   '<div class="befn-bgrid" style="--cols:'+(cards.length>5?(cards.length%4===0||cards.length===7?4:3):cards.length)+'">'+cards.join("")+'</div>'+(extra&&extra.after||'')+'</section>';
+  // Phones (panel, 28 Nov 2026: 35 of 50 missed boards off to the side): the first two boards of a group stack in full
+  // view and only the rest scroll sideways, under a line saying how many more there are. On wider screens the two
+  // wrappers are display:contents, so every card sits in the one grid as before.
+  const sec=(title,sub,cards,extra)=>{
+   const lead=cards.slice(0,2),rest=cards.slice(2);
+   return '<section class="befn-bgroup"><div class="befn-bgroup-head"><h3>'+escapeHTML(title)+'</h3><span>'+escapeHTML(sub)+'</span></div>'+(extra&&extra.key||'')+
+    '<div class="befn-bgrid" style="--cols:'+(cards.length>5?(cards.length%4===0||cards.length===7?4:3):cards.length)+'">'+
+    '<div class="befn-blead">'+lead.join("")+'</div>'+
+    (rest.length?'<p class="befn-brail-hint" aria-hidden="true">'+rest.length+' more '+(rest.length===1?'board':'boards')+' · swipe ›</p><div class="befn-brail">'+rest.join("")+'</div>':'')+
+    '</div>'+(extra&&extra.after||'')+'</section>';
+  };
   const rw=s.ratingWindow&&s.ratingWindow!=="career"&&boardData.ratingChange?.[s.ratingWindow]?s.ratingWindow:"career";
   // A window adds its own "Who moved" section above the Ratings, which stay on the whole career (panels, 28 Nov 2026:
   // replacing the rating board lost the ranking for 45 of 50; tucking the movers into the phone swipe row hid them).
@@ -1106,8 +1116,9 @@
    escapeHTML(boardData.windows[rw]+" · "+scopeLabel(s.division))+'</span></div><p class="befn-bgroup-key">How much each BEFN rating rose or fell since '+
    escapeHTML(boardData.ratingChange[rw].from)+', in points of win chance, for fighters who fought since. The ratings below always use the whole UFC career.</p>'+
    '<div class="befn-bgrid" style="--cols:1">'+boardCardHTML("overall",{...s,ratingWindow:rw},10)+'</div></section>':'';
-  const key='<ul class="befn-bgroup-key befn-bgroup-legend"><li><em class="befn-early">Early</em> rated on 3 or 4 UFC fights</li>'+
-   '<li><i>UFC #7</i> the official UFC ranking</li><li><b>50%</b> an average UFC fighter</li></ul>';
+  const key='<ul class="befn-bgroup-key befn-bgroup-legend"><li><b>84%</b> chance to beat an average UFC fighter (50% is average)</li>'+
+   '<li><b>87</b> better than 87 in 100 rated UFC fighters</li><li><em class="befn-early">Early</em> rated on 3 or 4 UFC fights</li>'+
+   '<li><i>UFC #7</i> the official UFC ranking, a media vote. BEFN rates from results and statistics, so the order can differ</li></ul>';
   return moved+sec("Ratings",scopeLabel(s.division)+" · UFC career",ratingCards,{key,after:compareHTML(s)})+
    Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,s,10)))).join("");
  }

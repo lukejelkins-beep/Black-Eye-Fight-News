@@ -274,10 +274,11 @@
   // Rule 2: everything that is not the rating is a percentile and says so. Rule 3: none under 3 measured fights.
   const group=m.rating?.pool==="women"?"women":"men";
   if(pct&&m.rating?.provisional)return '<section class="befn-pa-sec befn-pa-skills"><h3>Percentiles</h3><p class="befn-pa-note">Striking, wrestling, grappling and results percentiles appear after 3 UFC fights with full statistics.</p></section>';
-  return '<section class="befn-pa-sec befn-pa-skills"><h3>'+(pct?'Percentiles <small>better than this share of rated UFC '+group+'</small>':'BEFN ratings')+'</h3>'+
-   m.skills.map(s=>'<div class="befn-pa-meter"><div><span>'+esc(s.label)+'</span><b>'+(pct?esc(Math.max(1,Math.min(99,Math.round(+s.score))))+'%':esc(s.score)+' / 100')+'</b></div>'+
+  // Percentiles print as a plain number (87 = better than 87 in 100); only the win chance carries "%" (owner, 28 Nov 2026).
+  return '<section class="befn-pa-sec befn-pa-skills"><h3>'+(pct?'Percentiles <small>better than this many in 100 rated UFC '+group+'</small>':'BEFN ratings')+'</h3>'+
+   m.skills.map(s=>'<div class="befn-pa-meter"><div><span>'+esc(s.label)+'</span><b>'+(pct?esc(Math.max(1,Math.min(99,Math.round(+s.score)))):esc(s.score)+' / 100')+'</b></div>'+
     '<i role="meter" aria-label="'+esc(s.label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+esc(s.score)+'"><s style="width:'+Math.max(2,Math.min(100,+s.score))+'%"></s></i></div>').join("")+
-   (pct&&m.skills.some(s=>s.label==="Form")?'<p class="befn-pa-note">Form is how well they have gone in their recent UFC fights; the BEFN rating is their whole UFC career.</p>':'')+
+   (pct&&m.skills.some(s=>s.label==="Form")?'<p class="befn-pa-note">Form is how well they have gone in their recent UFC fights, against other active fighters; the BEFN rating is their whole UFC career.</p>':'')+
    (pct?'<p class="befn-pa-note"><button type="button" class="befn-pa-link" data-pa-tab="stats" data-pa-open-how>How the rating works</button></p>':
     '<p class="befn-pa-note">BEFN’s estimate from the record and results on file.</p>')+'</section>';
  }

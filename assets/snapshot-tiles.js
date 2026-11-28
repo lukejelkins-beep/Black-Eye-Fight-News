@@ -155,9 +155,9 @@
       '<div class="st-row" role="group" aria-label="' + esc(label) + '">' +
       '<span class="st-num">' + (a === null ? '—' : esc(fmt(a))) + '</span>' + bar(a, 'a', bands && bands[0]) + '<span class="st-label">' + esc(label) + '</span>' +
       bar(b, 'b', bands && bands[1]) + '<span class="st-num">' + (b === null ? '—' : esc(fmt(b))) + '</span></div>';
-    // Scoring rule book (owner, 28 Nov 2026): these are percentiles, shown as whole percentages; the head-to-head chance
+    // Scoring rule book (owner, 28 Nov 2026): these are percentiles, shown as plain whole numbers (only a chance carries %); the head-to-head chance
     // from the two BEFN ratings leads the tab.
-    const main = RATING_ROWS.map(([k, label]) => line(label, num(entry.sides[0] && entry.sides[0][k]), num(entry.sides[1] && entry.sides[1][k]), v => Math.max(1, Math.min(99, Math.round(v))) + '%')).join('');
+    const main = RATING_ROWS.map(([k, label]) => line(label, num(entry.sides[0] && entry.sides[0][k]), num(entry.sides[1] && entry.sides[1][k]), v => String(Math.max(1, Math.min(99, Math.round(v)))))).join('');
     const hp = Number.isFinite(entry.h2h) ? Math.round(entry.h2h) : null;
     const who = hp === null ? '' : '<div class="st-h2h"><b>' + esc((names && names[0]) || '') + ' ' + hp + '%</b>' +
       '<span class="st-h2h-bar" aria-hidden="true"><span style="width:' + hp + '%"></span></span><b>' + (100 - hp) + '% ' + esc((names && names[1]) || '') + '</b></div>' +
@@ -176,7 +176,7 @@
       '<div class="st-rows">' + main + '</div>' +
       (power ? '<details class="st-more"><summary>More scores</summary><div class="st-rows">' + power + '</div>' +
         '<p class="st-note">Power: knockdowns and KO/TKO wins in the last five UFC fights, 1 to 99 against ' + esc(pool) + '.</p></details>' : '') +
-      '<p class="st-note">The same percentiles as each fighter\'s profile: better than this share of rated UFC fighters of the same sex.</p></section>';
+      '<p class="st-note">The same percentiles as each fighter\'s profile: 87 means better than 87 in 100 rated UFC fighters of the same sex.</p></section>';
   }
 
   const api = { fold, ROWS, show, recordText, status, widths, lookup, html, scoresEnabled, lookupScores, scoresHTML, ratingsHTML, RATING_ROWS, SCORE_MAIN, SCORE_MORE };

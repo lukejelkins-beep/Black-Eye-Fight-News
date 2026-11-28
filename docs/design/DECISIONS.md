@@ -2,6 +2,12 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-28 — Percentiles without "%", and phone boards (scoring preview, not merged)
+- After the third panel round the top complaint was "too many percentages". Owner ("Yes please do both"): only a win chance carries "%". Every percentile (Results, Striking, Wrestling, Grappling, Form, on profiles, boards, the hub and fight cards) prints as a plain whole number from 1 to 99, explained as "better than 87 in 100 rated UFC men". This changes rule 2 of the rule book, which had whole percentages. Real shares (takedown accuracy, finish rate) keep "%".
+- The Stats tab names both comparison groups in one line ("Better than 87 in 100 rated UFC men · 88 in 100 featherweights").
+- The Ratings key says what 84% and 87 mean, and that the official UFC ranking is a media vote, so BEFN's order can differ.
+- Phones: the first two boards of each group are stacked in full view and only the rest scroll sideways, under "4 more boards · swipe ›" (35 of 50 still missed the side-scrolling boards). — Owner; Claude.
+
 ## 2026-11-28 — Panel fixes on the scoring preview (not merged)
 - Owner ("Yep") to the ten fixes from the 50-tester panel (report: claude.ai/artifact/P4xxCMxuZr9FKnjCoUEwYR), on `preview/consistent-scoring`:
   1. The Analysis boards open on "UFC career" for every board, so the pressed button matches what is shown (it opened on "Last 36 months" while the Ratings showed career; this replaces the 28 Nov note that the page opens with 36 months pressed).
