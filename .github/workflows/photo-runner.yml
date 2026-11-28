@@ -7,6 +7,22 @@ name: Weekly photo runner (draft PR)
 # ("Merge N") is the approval; closing it discards the run. If nothing new is found, no PR is opened.
 on:
   workflow_dispatch:
+    # Owner, 28 Nov 2026: "find all the photos we need". A hand-started run can look again at people
+    # tried recently (a 429 from Wikimedia or a roster that was down is not a final answer) and take more
+    # than the weekly 120 per sport. The scheduled run keeps the defaults.
+    inputs:
+      retry:
+        description: 'Look again at people tried in the last 6 days'
+        type: boolean
+        default: false
+      limit:
+        description: 'At most this many people per sport (0 = everyone missing)'
+        type: number
+        default: 120
+      names:
+        description: 'Only these people, comma-separated (blank = everyone missing)'
+        type: string
+        default: ''
   schedule:
     # Thursdays 02:43 UTC: a quiet hour, clear of the Monday certification job and the sumo jobs.
     - cron: '43 2 * * 4'
@@ -19,7 +35,7 @@ concurrency:
 jobs:
   photos:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,9 +56,16 @@ jobs:
           python -m unittest tests/test_photo_runner.py tests/test_pull_ufc_hires_photos.py tests/test_ufc_cutouts.py
       - name: Who is missing, and stage what the approved sources have
         id: stage
+        env:
+          RETRY: ${{ inputs.retry }}
+          LIMIT: ${{ inputs.limit }}
+          NAMES: ${{ inputs.names }}
         run: |
           python scripts/photo-runner.py missing --sport all
-          python scripts/photo-runner.py fetch --sport all --limit 120 | tee "$RUNNER_TEMP/fetch.txt"
+          args=(--sport all --limit "${LIMIT:-120}")
+          [ "${RETRY:-false}" = "true" ] && args+=(--retry)
+          [ -n "${NAMES:-}" ] && args+=(--names "$NAMES")
+          python scripts/photo-runner.py fetch "${args[@]}" | tee "$RUNNER_TEMP/fetch.txt"
           run=$(python -c "import json;print(json.load(open('qa/photo-runner/state.json'))['lastRun'])")
           staged=$(python -c "import json,sys;print(len(json.load(open('qa/photo-runner/staging/$run/manifest.json'))['entries']))")
           echo "run=$run" >> "$GITHUB_OUTPUT"
