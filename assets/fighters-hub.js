@@ -184,7 +184,7 @@
  function pulseHTML(list){
   if(!list.length)return "";
   const d=list.map(p=>p.top5Form),lo=Math.min(...d),hi=Math.max(...d);
-  const mix=t=>{const a=[42,30,34],b=[207,24,36];return "rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")+")";};
+  const mix=t=>{const a=[42,30,34],b=[179,0,27];return "rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")+")";};
   return '<section class="fh-sec fh-padded">'+head("Division pulse","Average form of each division's top 5")+'<div class="fh-pulse">'+
    list.map((p,i)=>{
     const t=hi===lo?1:(p.top5Form-lo)/(hi-lo),h=p.hottest,f=h&&st.data.fighters[h.slug];
