@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-11-28T21:36:47.624Z",
-  "checkedAt": "2026-11-28T21:36:47.624Z",
-  "updatedAt": "2026-11-28T20:02:05.766871Z",
+  "attemptedAt": "2026-11-28T23:24:21.410Z",
+  "checkedAt": "2026-11-28T23:24:21.410Z",
+  "updatedAt": "2026-11-28T22:49:58.710214Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 3,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 3,
+      "checked": 6,
       "failed": 0,
-      "configured": 3,
-      "message": "3 of 3 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 18,
+      "configured": 34,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 53,
+      "configured": 36,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 0,
+      "configured": 1,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,21 +55,118 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 1,
+    "batchIndex": 4,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 5,
     "nominalCycleMinutes": 30,
     "scheduledByPlatform": {
-      "Instagram": 53,
-      "X": 18,
-      "Bluesky": 3,
-      "Threads": 10
+      "Instagram": 36,
+      "X": 34,
+      "Bluesky": 6,
+      "Threads": 7,
+      "Reddit": 1
     },
-    "directlyChecked": 3,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3frznzwmq2t",
+      "cid": "bafyreihpngssyngj3m3sfmdf3ez6ooawc44ggwapnmq63dgbgo4nenfn7u",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Baisangur Susurkaev is out of his #UFC335 fight, and Damian Pinas is not happy",
+      "postedAt": "2026-11-28T22:49:58.710214Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3frznzwmq2t",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3fq4x7fyg2o",
+      "cid": "bafyreif56xgquev7uwfahpdml52yrsdzfw6sfdioz46qpi34ed7fujydca",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "A winning start for the next generation of the Fury family. 🇮🇲\n\nFifteen-year-old Prince Fury scored a split-decision victory in his amateur boxing debut at the Villa Marina on the Isle of Man tonight, forcing two standing counts to get his hand raised.",
+      "postedAt": "2026-11-28T22:16:05Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3fq4x7fyg2o",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3fo5dboxj2l",
+      "cid": "bafyreig24kc4lfuk6hsrnntk4xe5iaqnzxuml6xav7fajojixjhoh4hymq",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "In 2011, a 20-year-old Canelo Álvarez was willing to drop to 147 pounds to face Juan Manuel Márquez, according to Golden Boy Promotions.\n\nMárquez instead pursued a third fight with Manny Pacquiao.\n\nOne of Mexican boxing's great fights that never happened. 🇲🇽🥊",
+      "postedAt": "2026-11-28T21:40:30Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3fo5dboxj2l",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3fnoqdjhj2q",
+      "cid": "bafyreiejiolhtlk6bzcwnzbo5skw76szgpzv7nmx3nhepxr4umzsctvnv4",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Floyd Mayweather’s Fifth Fight of 2026 Unravels, Promoter Exits #boxing #boxingnews",
+      "postedAt": "2026-11-28T21:32:20Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3fnoqdjhj2q",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3finfuhw72t",
       "cid": "bafyreibjl46qe66q7ezzvpygb4f5gzf3yaay6fmqdvg7lhlohbop6tp7ia",
@@ -91,7 +188,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -115,7 +212,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -139,7 +236,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -163,7 +260,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -187,7 +284,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -235,7 +332,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -259,7 +356,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -283,7 +380,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -331,7 +428,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -355,7 +452,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -403,7 +500,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -455,30 +552,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3e4zxbmiw2h",
-      "cid": "bafyreiegwellyvp5f5tapfmtb5e23ad6exbdvtgum7kkalcjwfmd4syi7m",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Prince Fury makes his amateur boxing debut today on the Isle of Man alongside his younger brother Tyson Jnr.\n\nFans can watch the event live for £4.99, with the stream helping to raise funds for amateur boxing. 🥊🇬🇧",
-      "postedAt": "2026-11-28T07:01:43Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3e4zxbmiw2h",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3dwfq2nfs2t",
       "cid": "bafyreiadlv5cnmy2ewu57ngat764cdkkxbqpo5z7ptb5632per5wxo67nq",
       "platform": "Bluesky",
@@ -499,7 +572,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -595,31 +668,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3d4tro73w2o",
-      "cid": "bafyreiftepickv5xblk4a7lzuykyo33eta7rrac37xrooy4uqolkny7pfa",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Olympic gold to world champion — Andy Cruz claims the IBF lightweight crown with a gritty 12-round split decision victory over Artur Subkhankulov in Ufa! 🇨🇺🏆🥊\n\nBoth fighters hit the canvas in a dramatic championship battle before Cruz got his hand raised.",
-      "postedAt": "2026-11-27T21:25:36Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3d4tro73w2o",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -667,31 +716,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3d253il5d2k",
-      "cid": "bafyreickefetuajll7q76kgigu7tn34zrdu24hpcxecpybzy4xapxysa6e",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Bill Haney believes Devin Haney would have dominated boxing in both the 80s and 90s, even with legends like Sugar Ray Leonard and Pernell Whitaker around. 🥊",
-      "postedAt": "2026-11-27T20:37:07Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3d253il5d2k",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -715,7 +740,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -763,31 +788,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3cksfen322g",
-      "cid": "bafyreibj7xolimwd6p7ppxatcv327dpaozn74u3leakhof774u4nrzfqca",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Report: Tyson Fury cleared for Anthony Joshua fight, wife retracts schizophrenia claim www.mmafighting.com/boxing/52362...",
-      "postedAt": "2026-11-27T16:02:41.305633Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3cksfen322g",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T20:22:37.623Z",
+      "engagementCheckedAt": "2026-11-28T23:24:21.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
