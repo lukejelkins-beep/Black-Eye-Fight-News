@@ -239,7 +239,7 @@
     '<div class="befn-pa-scoreline"><strong class="befn-v3-score befn-pa-notyet">Not rated yet</strong>'+
     '<p class="befn-pa-standing">'+esc(Number.isInteger(r.fights)?r.fights:0)+' of 3 UFC fights with full statistics</p></div>'+
     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
-   const ch=Number.isFinite(r.change)?'<span class="befn-pa-move'+(r.change>0?' is-up':r.change<0?' is-down':'')+'">12 months '+(r.change>0?'+':r.change<0?'−':'±')+Math.abs(r.change).toFixed(1)+'</span>':'';
+   const ch=Number.isFinite(r.change)?'<span class="befn-pa-move'+(r.change>0?' is-up':r.change<0?' is-down':'')+'">12 months '+(r.change>0?'+':r.change<0?'−':'±')+Math.abs(r.change).toFixed(1)+' pts</span>':'';
    return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN rating"><span class="befn-pa-label">BEFN rating'+(Number.isInteger(r.fights)&&r.fights<5?' · <em class="befn-early">Early</em>':'')+'</span>'+
     '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(Number.isFinite(r.value)?r.value.toFixed(1):r.value)+'<small>%</small></strong>'+
     // Panel, 28 Nov 2026: the 50% mark sits beside the number, and Early says what it means where it appears.

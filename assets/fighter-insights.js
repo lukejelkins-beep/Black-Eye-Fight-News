@@ -1098,13 +1098,17 @@
    '<span class="befn-bgroup-swipe" aria-hidden="true">'+cards.length+' boards · swipe ›</span></div>'+(extra&&extra.key||'')+
    '<div class="befn-bgrid" style="--cols:'+(cards.length>5?(cards.length%4===0||cards.length===7?4:3):cards.length)+'">'+cards.join("")+'</div>'+(extra&&extra.after||'')+'</section>';
   const rw=s.ratingWindow&&s.ratingWindow!=="career"&&boardData.ratingChange?.[s.ratingWindow]?s.ratingWindow:"career";
-  // A window keeps the best-rated board first and puts Biggest movers beside it (panel: 45 of 50 lost the ranking when
-  // a window replaced it with the movers).
+  // A window adds its own "Who moved" section above the Ratings, which stay on the whole career (panels, 28 Nov 2026:
+  // replacing the rating board lost the ranking for 45 of 50; tucking the movers into the phone swipe row hid them).
   const career={...s,ratingWindow:"career"};
   const ratingCards=BOARD_RATING_ORDER.map(id=>boardCardHTML(id,career,10));
-  if(rw!=="career")ratingCards.splice(1,0,boardCardHTML("overall",{...s,ratingWindow:rw},10));
-  const key='<p class="befn-bgroup-key"><em class="befn-early">Early</em> rated on 3 or 4 UFC fights · <i>UFC #7</i> official UFC ranking · 50% is an average UFC fighter</p>';
-  return sec("Ratings",scopeLabel(s.division)+" · "+(rw==="career"?"UFC career":"UFC career, and who moved in the "+String(boardData.windows[rw]).toLowerCase()),ratingCards,{key,after:compareHTML(s)})+
+  const moved=rw!=="career"?'<section class="befn-bgroup befn-bgroup-moved"><div class="befn-bgroup-head"><h3>Who moved</h3><span>'+
+   escapeHTML(boardData.windows[rw]+" · "+scopeLabel(s.division))+'</span></div><p class="befn-bgroup-key">How much each BEFN rating rose or fell since '+
+   escapeHTML(boardData.ratingChange[rw].from)+', in points of win chance, for fighters who fought since. The ratings below always use the whole UFC career.</p>'+
+   '<div class="befn-bgrid" style="--cols:1">'+boardCardHTML("overall",{...s,ratingWindow:rw},10)+'</div></section>':'';
+  const key='<ul class="befn-bgroup-key befn-bgroup-legend"><li><em class="befn-early">Early</em> rated on 3 or 4 UFC fights</li>'+
+   '<li><i>UFC #7</i> the official UFC ranking</li><li><b>50%</b> an average UFC fighter</li></ul>';
+  return moved+sec("Ratings",scopeLabel(s.division)+" · UFC career",ratingCards,{key,after:compareHTML(s)})+
    Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,s,10)))).join("");
  }
  // Who wins: the head-to-head chance from two career ratings (panel, 28 Nov 2026: the one task nobody could do from the

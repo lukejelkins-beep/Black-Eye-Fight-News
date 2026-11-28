@@ -14,7 +14,8 @@ Format: date — decision — who — where it shows up.
   8. Every percentile prints the same way on every tab: a whole percentage, 1 to 99 ("87%"), and the division line reads "Better than 88% of featherweights" (was 87.25 and "88th in Featherweight"). This replaces the 28 Nov two-decimal skill display.
   9. On phones each board group says how many boards it holds and "swipe ›".
   10. The official rank says "UFC #7" on boards and profile pills.
-- Also: the prediction bar's red share follows the favourite, not the left-hand fighter. — Owner; Claude.
+- Also: the prediction bar's red share follows the favourite, not the left-hand fighter.
+- After the third panel round: item 5 changed. A time window now adds its own "Who moved" section above the Ratings (one card, never in the phone swipe row) and the Ratings stay on the whole career; in the swipe row the movers were missed by every phone tester. The Ratings key is a list of three items, and the profile's 12-month move says "pts". — Owner; Claude.
 
 ## 2026-11-28 — UFC scoring rule book (preview, not merged)
 - Owner, after the ratings review: "ALL - mock them up - i want consistency - I want a really consistent approach to scoring that is reasonable and always data driven", then asked for a 50-person panel on the current site and on a preview branch.

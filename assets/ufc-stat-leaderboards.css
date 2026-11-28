@@ -120,3 +120,9 @@
  .befn-compare-bar>b:first-child{grid-area:an}.befn-compare-bar>strong:nth-of-type(1){grid-area:ap}
  .befn-compare-bar>i{grid-area:bar}.befn-compare-bar>strong:nth-of-type(2){grid-area:bp}.befn-compare-bar>b:last-child{grid-area:bn}
 }
+/* "Who moved": one card, never in a swipe row; the legend is a list, one item per tag. */
+.befn-bgroup-moved .befn-bgrid{grid-template-columns:minmax(0,560px)!important;display:grid!important}
+.befn-bgroup-moved .befn-bcard{flex-basis:auto}
+.befn-bgroup-legend{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.befn-bgroup-legend li{margin:0;padding:0;background:none}
+.befn-bgroup-legend b{font:700 12px 'Inter',sans-serif;color:var(--fp-ink,#14181c)}
