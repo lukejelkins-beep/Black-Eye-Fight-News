@@ -171,7 +171,8 @@ test("last-five tiles keep KO and TKO apart; an unclassified stoppage stays KO/T
  const m=PA.model({id:"x",name:"A B",sport:"Boxing",record:"3-1",latest:[]},null,{...data,today:"2026-11-25"});
  m.form=["W","L","W","W"];m.formMethods=["KO · R1 2:10","TKO · R3 3:01","KO/TKO · R2 4:58","KO (punch)"];
  const html=PA.shellHTML({id:"x"},m,h);
- const tiles=[...html.matchAll(/class="befn-pa-tile is-[a-z]+">([^<]*)</g)].map(x=>x[1]);
+ const tiles=[...html.matchAll(/class="befn-pa-tile is-[a-z]+(?: is-wrap)?">(.*?)<\/span>/g)].map(x=>x[1].replace("<wbr>",""));
+ assert.equal((html.match(/is-wrap">KO\/<wbr>TKO</g)||[]).length,2,"only the lumped label may wrap, after the slash");
  assert.deepEqual(tiles,["KO","TKO","KO/TKO","KO/TKO"],"only the stats build's own KO or TKO wording is split");
  assert.match(html,/Win by KO, Loss by TKO, Win by KO or TKO, Win by KO or TKO/);
 });

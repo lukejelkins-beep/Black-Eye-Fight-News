@@ -2,6 +2,9 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-29 — "KO/TKO" result tile wraps instead of clipping
+- Owner, 29 Nov 2026 (picked "Fix KO/TKO tile clipping"): in the profile's last-five strip a "KO/TKO" tile (a stoppage not yet classified) was cut to "KO/TK" at phone width. Now it breaks after the slash onto two lines inside the same 32 px tile ("KO/" over "TKO"). No new size, colour or font; KO, TKO, SUB and DEC tiles are unchanged. Shows on UFC fighter profiles.
+
 ## 2026-11-29 — UFC stoppages shown as KO or TKO, not one "KO/TKO"
 - Research (Muse, all 1,604 UFC bouts the provider lumps as `ko_tko`, 2008-01-23 to 2026-11-14) re-checked on 29 Nov against the current Wikipedia event page for every bout, read directly (no search excerpts): 1,595 agree, 7 follow the page instead of the research (six TKO→KO: Jackson–Simón, Guskov–Pauga, Curtis–Hawes, Nzechukwu–Ulberg, Kara-France–Bontorin, Tuivasa–Struve; one KO→TKO: Giles–Braga Neto). Result: KO 581, TKO 1,021, unresolved 2. Kept in `data/ko-tko-classifications.json` (each row has `recheck`; changed rows keep `museClassification`).
 - Rulings used: KO = knocked out; TKO = stopped by referee, doctor or corner (doctor stoppage, corner stoppage, retirement and RTD are TKO). The Wikipedia event page breaks ties over headlines, prose, fighter pages and UFC.com scorecards.

@@ -223,7 +223,9 @@
  const methodShort=t=>{t=String(t||"").trim();const split=/^(KO|TKO)(?=$| ·)/.exec(t);return split?split[1]:/\bdq\b|disqualif/i.test(t)?"DQ":/sub/i.test(t)?"SUB":/ko|tko|stoppage|doctor/i.test(t)?"KO/TKO":/dec/i.test(t)?"DEC":"";};
  const tile=(o,method)=>{const k=o==="W"?"w":o==="L"?"l":o==="NC"?"nc":"d",how=(o==="W"||o==="L")?methodShort(method):"";
   // Colour says win or loss (owner, 29 Nov 2026), so the tile shows only how: DEC, KO/TKO, SUB; DRAW and NC say themselves.
-  return '<span class="befn-pa-tile is-'+k+'">'+esc(k==="d"?"DRAW":k==="nc"?"NC":how||o)+'</span>';};
+  // "KO/TKO" is too wide for a phone-width tile, so it may break after the slash onto two lines (is-wrap).
+  const text=k==="d"?"DRAW":k==="nc"?"NC":how||o,wrap=text==="KO/TKO";
+  return '<span class="befn-pa-tile is-'+k+(wrap?' is-wrap':'')+'">'+(wrap?'KO/<wbr>TKO':esc(text))+'</span>';};
  const tileWords=(o,method)=>(o==="W"?"Win":o==="L"?"Loss":o==="NC"?"No contest":"Draw")+((o==="W"||o==="L")&&methodShort(method)?" by "+({DEC:"decision",SUB:"submission",KO:"KO",TKO:"TKO","KO/TKO":"KO or TKO",DQ:"disqualification"}[methodShort(method)]):"");
  function oppFace(name,h){
   const url=(h.localImage&&h.localImage(name,"thumb"))||"";
