@@ -46,8 +46,11 @@ test('Stage3 preserves strict certified careers across midnight without fabricat
  for(const decision of pending.filter(d=>!documentedDuplicateIdentity.has(d.slug))){
   const proof=independentlyVerified.fighters[decision.slug];
   const latestProvenBout=proof.bouts.map(b=>b.date).sort().at(-1);
-  assert.ok(decision.newestSavedUfcFight>latestProvenBout,
-   `${decision.slug} must remain uncertified when a newer saved UFC bout lacks independent proof`);
+  // A fighter with proof stays uncertified only for a newer UFC fight the proof does not cover: either a newer saved
+  // bout, or a newer fight the roster already lists that is not saved yet (e.g. Aleksandre Topuria's 21 Nov 2026 bout).
+  const newestKnown=[decision.newestSavedUfcFight,decision.rosterLastUfcFight].filter(Boolean).sort().at(-1);
+  assert.ok(newestKnown>latestProvenBout,
+   `${decision.slug} must remain uncertified only when a newer UFC bout lacks independent proof`);
  }
  for(const slug of ['shannon-ross','sean-sharaf']){
   assert.equal(next.careerVerificationDecisions.find(x=>x.slug===slug)?.independentlyVerifiedFullCareer,true);

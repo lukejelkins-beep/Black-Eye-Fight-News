@@ -27,13 +27,16 @@ const curatedFeeder=(slug,row)=>curated.some(x=>
  x.fighterSlug===slug&&String(x.boutId)===String(row.boutId)&&
  x.date===row.date&&x.opponent===row.opponent&&
  String(x.sourceUrl).startsWith('https://www.ufc.com/'));
+// Pinned to its certification date (2026-11-16): later fights (e.g. 21 Nov 2026 bouts) are the pipeline's next job, not part of this frozen proof.
+const CUTOFF='2026-11-16';
+const rosterLastAt=slug=>{const c=roster.fighters.find(x=>x.slug===slug);return c?.lastUfcFight<=CUTOFF?c.lastUfcFight:(c?.recent||[]).map(r=>r.date).filter(d=>d<=CUTOFF).sort().at(-1);};
 const history=slug=>(profiles[slug]?.recentHistory||[]).filter(row=>
- row.source==='native'&&row.promotion==='ufc'&&row.boutId&&
+ row.source==='native'&&row.promotion==='ufc'&&String(row.date).slice(0,10)<=CUTOFF&&row.boutId&&
  !/contender series|road to ufc|\bdwcs\b/i.test(cache.bouts[row.boutId]?.event||'')&&
  !curatedFeeder(slug,row));
 const verify=(slug,proof)=>evaluateCareerEvidence(
  profiles[slug],history(slug),
- roster.fighters.find(x=>x.slug===slug).lastUfcFight,
+ rosterLastAt(slug),
  approval.rosterAsOf,proof,cache.bouts).independentlyVerified;
 
 test('Wave92 13 exhaustive independent UFCStats career listings reproduce 132 exact original Octagon fights with positive measured rounds',()=>{

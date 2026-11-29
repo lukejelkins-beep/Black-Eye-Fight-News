@@ -10,8 +10,11 @@ const census=read('ufc-36-month-candidates.json');
 const profiles=read('ufcalendar-fighter-research.json').profiles;
 const cache=read('ufcalendar-rich-progress.json');
 const cases=Object.entries(source.fighters);
-const history=slug=>profiles[slug].recentHistory.filter(h=>h.promotion==='ufc'&&h.boutId&&!/contender series|road to ufc|\\bdwcs\\b/i.test(cache.bouts[h.boutId]?.event||''));
-const gate=(slug,e)=>evaluateCareerEvidence(profiles[slug],history(slug),census.fighters.find(x=>x.slug===slug)?.lastUfcFight,approval.rosterAsOf,e,cache.bouts).independentlyVerified;
+// Pinned to its certification date (2026-11-15): later fights (e.g. 21 Nov 2026 bouts) are the pipeline's next job, not part of this frozen proof.
+const CUTOFF=source.asOf;
+const rosterLastAt=slug=>{const c=census.fighters.find(x=>x.slug===slug);return c?.lastUfcFight<=CUTOFF?c.lastUfcFight:(c?.recent||[]).map(r=>r.date).filter(d=>d<=CUTOFF).sort().at(-1);};
+const history=slug=>profiles[slug].recentHistory.filter(h=>h.promotion==='ufc'&&String(h.date).slice(0,10)<=CUTOFF&&h.boutId&&!/contender series|road to ufc|\\bdwcs\\b/i.test(cache.bouts[h.boutId]?.event||''));
+const gate=(slug,e)=>evaluateCareerEvidence(profiles[slug],history(slug),rosterLastAt(slug),approval.rosterAsOf,e,cache.bouts).independentlyVerified;
 test('Ikram and Loneer: 12 independently sourced Octagon fights reconcile to native corners and measured rounds',()=>{
  assert.equal(approval.approvedFighters.length,783);
  assert.equal(source.certificationGranted,false);

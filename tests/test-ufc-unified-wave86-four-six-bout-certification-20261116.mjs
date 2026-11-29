@@ -3,8 +3,11 @@ import {evaluateCareerEvidence} from '../scripts/ufc-36-month-stage3-progress.mj
 const read=n=>JSON.parse(readFileSync(new URL('../data/'+n,import.meta.url),'utf8'));
 const roster=read('ufc-36-month-roster-approval.json'),census=read('ufc-36-month-candidates.json'),profiles=read('ufcalendar-fighter-research.json').profiles,cache=read('ufcalendar-rich-progress.json'),reg=read('ufc-independent-full-career-verification.json').fighters;
 const cases={'jhonata-diniz':['182','84120'],'jose-delgado':['436','83991'],'mansur-abdul-malik':['359','83988'],'navajo-stirling':['116','88273']};
-const hist=s=>profiles[s].recentHistory.filter(h=>h.source==='native'&&h.promotion==='ufc'&&h.boutId&&!/contender series|road to ufc|\bdwcs\b/i.test(cache.bouts[h.boutId]?.event||''));
-const check=(s,x)=>evaluateCareerEvidence(profiles[s],hist(s),census.fighters.find(f=>f.slug===s).lastUfcFight,roster.rosterAsOf,x,cache.bouts).independentlyVerified;
+// Pinned to its certification date (2026-11-16): later fights (e.g. 21 Nov 2026 bouts) are the pipeline's next job, not part of this frozen proof.
+const CUTOFF='2026-11-16';
+const rosterLastAt=slug=>{const c=census.fighters.find(x=>x.slug===slug);return c?.lastUfcFight<=CUTOFF?c.lastUfcFight:(c?.recent||[]).map(r=>r.date).filter(d=>d<=CUTOFF).sort().at(-1);};
+const hist=s=>profiles[s].recentHistory.filter(h=>h.source==='native'&&h.promotion==='ufc'&&String(h.date).slice(0,10)<=CUTOFF&&h.boutId&&!/contender series|road to ufc|\bdwcs\b/i.test(cache.bouts[h.boutId]?.event||''));
+const check=(s,x)=>evaluateCareerEvidence(profiles[s],hist(s),rosterLastAt(s),roster.rosterAsOf,x,cache.bouts).independentlyVerified;
 test('wave86 four complete six-bout UFC histories preserve 24 exact independent source IDs, original corners, measured rounds, one draw and DWCS exclusions',()=>{
 assert.equal(roster.approvedFighters.length,783);const sourceUrls=new Set();
 for(const [s,[id,feeder]] of Object.entries(cases)){const x=reg[s];assert.ok(roster.approvedFighters.includes(s));assert.equal(x.sourceCoverageAttested,true);assert.equal(x.scope,'complete_official_ufc_career');assert.equal(x.officialUfcCareerBoutCount,6);assert.equal(x.bouts.length,6);assert.equal(hist(s).length,6);assert.deepEqual(x.verifiedNumericFighterIds,[id]);assert.equal(x.sourceSnapshot.fightResultsBlobSha,'699c9b6cebb542bf458807563d93ed2406d8728f');

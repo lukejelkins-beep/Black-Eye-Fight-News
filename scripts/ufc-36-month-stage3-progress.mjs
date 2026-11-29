@@ -717,6 +717,13 @@ export function auditApprovedStage3(approval,census,progress,research,archive={}
     // still block any new saved UFC fights not covered by the independent proof.
     const proof=evaluateCareerEvidence(profile,history,
       current.get(slug)?.lastUfcFight,census.asOf,independentRegistry[slug],bouts,approval.rosterAsOf);
+    // The same proof judged only on fights up to the approved cutoff. It does not certify anyone here: the rolling
+    // certification audit uses it as the base a rolled-forward career starts from, because a fighter who has fought
+    // since the cutoff is (rightly) no longer certified above, while that newer fight is the roll-forward's job.
+    const cutoffHistory=history.filter(r=>date(r.date)&&date(r.date)<=approval.rosterAsOf);
+    const cutoffLatest=cutoffHistory.map(r=>date(r.date)).sort().at(-1)||null;
+    const proofAtCutoff=independentRegistry[slug]&&cutoffLatest?evaluateCareerEvidence(profile,cutoffHistory,cutoffLatest,
+      approval.rosterAsOf,independentRegistry[slug],bouts,approval.rosterAsOf):null;
     // Round statistics affect metric completeness but never full-career status.
     // Reject duplicate dates/opponents and malformed official history instead.
     const uniqueRows=new Set();
@@ -801,7 +808,9 @@ export function auditApprovedStage3(approval,census,progress,research,archive={}
       numericIdHistoryChecked:progress?.ufcFullCareerHistoryChecks?.[slug]?.status==='checked',
       providerTimelineObservedOn:date(profile.ufcTimeline?.observedOn),
       rosterLastUfcFight:date(current.get(slug)?.lastUfcFight),
-      newestSavedUfcFight:proof.newestSavedUfcFight
+      newestSavedUfcFight:proof.newestSavedUfcFight,
+      verifiedAtEvidenceCutoff:Boolean(proofAtCutoff?.independentlyVerified),
+      verifiedAtEvidenceCutoffBouts:proofAtCutoff?.independentlyVerified?arr(independentRegistry[slug]?.bouts).length:null
     });
     const latestFive=samples.slice(0,5),latestTen=samples.slice(0,10);
     if(observed.length>=5)fightersWithFive++;

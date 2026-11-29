@@ -159,8 +159,10 @@ const cases={
     "aliases": []
   }
 };
+// Pinned to its certification date (2026-11-16): later fights (e.g. 21 Nov 2026 bouts) are the pipeline's next job, not part of this frozen proof.
+const CUTOFF='2026-11-16';
 const history=slug=>(profiles[slug]?.recentHistory||[]).filter(h=>
- h.promotion==='ufc'&&h.source==='native'&&rich.bouts[h.boutId]?.org==='ufc'&&
+ h.promotion==='ufc'&&h.source==='native'&&String(h.date).slice(0,10)<=CUTOFF&&rich.bouts[h.boutId]?.org==='ufc'&&
  !/Dana White|Road to UFC/i.test(rich.bouts[h.boutId]?.event||''));
 const gate=(slug,entry)=>{
  const h=history(slug);
