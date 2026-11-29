@@ -1,0 +1,34 @@
+name: Check the Capacitor web build
+on:
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/build-mobile.mjs'
+      - 'scripts/build-site.mjs'
+      - 'scripts/release-manifest.mjs'
+      - '.github/workflows/mobile-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Build from the locked dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - name: Check the bundle contains only reader data
+        run: |
+          test -f www/index.html
+          test -f www/data/news-live.json
+          test -f www/push/OneSignalSDKWorker.js
+          test ! -e www/editions
+          test ! -e www/data/ufc-research-archive.json

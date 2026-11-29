@@ -10,8 +10,7 @@
     "cap:add:android": "npm run build && cap add android",
     "cap:add:ios": "npm run build && cap add ios",
     "cap:open:android": "cap open android",
-    "cap:open:ios": "cap open ios",
-    "build:site": "node scripts/build-site.mjs"
+    "cap:open:ios": "cap open ios"
   },
   "dependencies": {
     "@capacitor/core": "^8.0.0"
@@ -22,6 +21,6 @@
     "@capacitor/ios": "^8.0.0"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.0.0 <23"
   }
 }
