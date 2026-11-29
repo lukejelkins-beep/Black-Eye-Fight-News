@@ -5,6 +5,7 @@ on:
     # is detected, the runner polls official sources every 30 seconds for
     # up to four minutes; the next scheduled run resumes the checks.
     - cron: '23 * * * *'
+    - cron: '53 * * * *' # Extra check only when an enrolled card is in its reporting window
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,19 +18,36 @@ permissions:
   contents: write
 concurrency:
   group: fight-results-refresh
-  cancel-in-progress: false
+  queue: max
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -p 'test_results.py'
-      - run: python -m unittest discover -s tests -p 'test_fighter_records.py'
+      - name: Check whether this extra tick falls inside an enrolled reporting window
+        id: due
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          if [[ "$SCHEDULE" == '53 * * * *' ]] && ! python scripts/refresh-results.py --has-reporting-window; then
+            echo 'No enrolled live coverage window for the extra refresh.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.due.outputs.run == 'true'
+        run: python -m unittest discover -s tests -p 'test_results.py'
+      - if: steps.due.outputs.run == 'true'
+        run: python -m unittest discover -s tests -p 'test_fighter_records.py'
       - name: Check sourced results every 30 seconds during live cards
+        if: steps.due.outputs.run == 'true'
         shell: bash
         run: |
           set -euo pipefail

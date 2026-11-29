@@ -23,7 +23,7 @@ permissions:
   contents: write
 concurrency:
   group: fight-results-refresh
-  cancel-in-progress: false
+  queue: max
 jobs:
   import:
     runs-on: ubuntu-latest
