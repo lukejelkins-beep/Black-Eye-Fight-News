@@ -82,6 +82,15 @@
 #fighterDialog.befn-pa-dialog .befn-pa-form .befn-pa-chip{background:#34373a;color:#eee}
 #fighterDialog.befn-pa-dialog .befn-pa-form .befn-pa-chip.is-w{background:#1f3b2c;color:#9fe2b8}
 #fighterDialog.befn-pa-dialog .befn-pa-form .befn-pa-chip.is-l{background:#4a1f25;color:#ffb3be}
+/* Last-five result tiles (owner, 29 Nov 2026). Result colours from DIRECTION.md: win green, loss blood red, draw grey;
+   a no contest is the grey outline only, so it is not read as a draw. */
+#fighterDialog.befn-pa-dialog .befn-pa-form{gap:5px;flex-wrap:nowrap;max-width:280px}
+#fighterDialog.befn-pa-dialog .befn-pa-tile{display:inline-grid;place-items:center;align-content:center;flex:1 1 0;min-width:0;height:32px;padding:0 2px;border-radius:8px;color:#fff;
+ font:800 11px/1 'Inter',sans-serif;letter-spacing:.02em;white-space:nowrap;border:1px solid transparent}
+#fighterDialog.befn-pa-dialog .befn-pa-tile.is-w{background:#2e7d32}
+#fighterDialog.befn-pa-dialog .befn-pa-tile.is-l{background:#b3001b}
+#fighterDialog.befn-pa-dialog .befn-pa-tile.is-d{background:#8a8490}
+#fighterDialog.befn-pa-dialog .befn-pa-tile.is-nc{background:transparent;border-color:#8a8490;color:#c5ccd3}
 
 /* Tabs */
 #fighterDialog.befn-pa-dialog .befn-pa-tabs{position:sticky;top:67px;z-index:5;display:flex;gap:4px;margin:0;padding:6px 16px;background:var(--pa-ink);

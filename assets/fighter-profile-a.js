@@ -179,7 +179,8 @@
   const unbeaten=rec&&rec.l===0&&rec.w>0&&!(rec.d>0)?[{text:"Unbeaten",gold:!gold.length}]:[];
   const pills=gold.concat(unbeaten,plain);
   const next=nextFightFor(slug,kind,x.upcoming,today);
-  const form=recent.map(r=>r.outcome).filter(Boolean);
+  const formRows=recent.filter(r=>r.outcome);
+  const form=formRows.map(r=>r.outcome),formMethods=formRows.map(r=>r.method||"");
   // Key numbers: four at most, each only when the data holds it.
   let keys=[];
   if(ufc)keys=ins.keyNumbers.slice(0,4);
@@ -209,13 +210,20 @@
    crumb:[kind==="boxing"?"Boxing":"MMA",kind==="boxing"?"":promotion,division].filter(Boolean).join(" · "),
    eyebrow:[kind==="boxing"?"Boxing":promotion||"MMA",division].filter(Boolean).join(" · "),
    record:rec?rec.text:"",recordSmall:rec&&rec.kos!==null?rec.kos+" KOs":rec?recordLabel:"",
-   pills,next,rating:ufc?ins.rating:null,form,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
+   pills,next,rating:ufc?ins.rating:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
    keyNumbers:keys,recent,fights,skills:ufc?ins.skills:(ins&&ins.ratings||[]).map(r=>({label:r.label,score:r.score})),
    credentials:ins&&ins.credentials||"",about};
  }
 
  // ---------- HTML ----------
- const chip=o=>'<b class="befn-pa-chip is-'+(o==="W"?"w":o==="L"?"l":"d")+'">'+esc(o)+'</b>';
+ const chip=o=>'<b class="befn-pa-chip is-'+(o==="W"?"w":o==="L"?"l":o==="NC"?"nc":"d")+'">'+esc(o)+'</b>';
+ // Result tile for the last-five strip (owner, 29 Nov 2026): green win, red loss, grey draw, outlined no contest, with
+ // the method under W and L. UFCStats does not split KO from TKO, so both read KO/TKO.
+ const methodShort=t=>{t=String(t||"");return /\bdq\b|disqualif/i.test(t)?"DQ":/sub/i.test(t)?"SUB":/ko|tko|stoppage|doctor/i.test(t)?"KO/TKO":/dec/i.test(t)?"DEC":"";};
+ const tile=(o,method)=>{const k=o==="W"?"w":o==="L"?"l":o==="NC"?"nc":"d",how=(o==="W"||o==="L")?methodShort(method):"";
+  // Colour says win or loss (owner, 29 Nov 2026), so the tile shows only how: DEC, KO/TKO, SUB; DRAW and NC say themselves.
+  return '<span class="befn-pa-tile is-'+k+'">'+esc(k==="d"?"DRAW":k==="nc"?"NC":how||o)+'</span>';};
+ const tileWords=(o,method)=>(o==="W"?"Win":o==="L"?"Loss":o==="NC"?"No contest":"Draw")+((o==="W"||o==="L")&&methodShort(method)?" by "+({DEC:"decision",SUB:"submission","KO/TKO":"KO or TKO",DQ:"disqualification"}[methodShort(method)]):"");
  function oppFace(name,h){
   const url=(h.localImage&&h.localImage(name,"thumb"))||"";
   return '<span class="befn-pa-face" aria-hidden="true"><i>'+esc(initials(name))+'</i>'+
@@ -230,7 +238,7 @@
  }
  function sideHTML(m){
   if(!m.rating&&!m.form.length)return "";
-  const chips=m.form.length?'<div class="befn-pa-form" role="img" aria-label="'+esc(m.formLabel+", newest first: "+m.form.join(" "))+'">'+m.form.map(chip).join("")+'</div>':"";
+  const chips=m.form.length?'<div class="befn-pa-form" role="img" aria-label="'+esc(m.formLabel+", newest first: "+m.form.map((o,i)=>tileWords(o,(m.formMethods||[])[i])).join(", "))+'">'+m.form.map((o,i)=>tile(o,(m.formMethods||[])[i])).join("")+'</div>':"";
   if(m.rating){
    const r=m.rating,who=r.pool==="women"?"woman":"man",group=r.pool==="women"?"women":r.pool==="men"?"men":"fighters";
    // Scoring rule book (owner, 28 Nov 2026): the rating is the chance to beat an average UFC fighter of the same sex;
