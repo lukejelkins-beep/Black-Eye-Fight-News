@@ -1,13 +1,13 @@
-name: Refresh UFC rating history (monthly)
+name: Refresh UFC rating history (weekly)
 # Adds the newest UFC events to the score-history chart on profiles (data/ufc-stats/rating-timeline.json,
 # scripts/build-ufc-rating-timeline.py). Reads saved files only: no provider requests, no cost.
 # Normal run: rebuild the event dates from the last 40 days (about 1 minute). If the rating model has changed since
 # the file was written, --since refuses, and the job rebuilds every event date instead (about 45 minutes).
 # Then the stats build adds each fighter's points to their file, and both are committed to main the same way the
-# hourly stats build commits (owner, 29 Nov 2026).
+# hourly stats build commits (owner, 29 Nov 2026: weekly).
 on:
   schedule:
-    - cron: '41 4 2 * *'   # 04:41 UTC on the 2nd of each month
+    - cron: '41 4 * * 2'   # 04:41 UTC every Tuesday, the day after the Monday certification job
   workflow_dispatch:
     inputs:
       full:

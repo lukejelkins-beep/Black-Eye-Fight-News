@@ -2,11 +2,11 @@
 
 Format: date — decision — who — where it shows up.
 
-## 2026-11-29 — Score history refreshes itself monthly
-- `.github/workflows/refresh-ufc-rating-timeline.yml` runs at 04:41 UTC on the 2nd of each month (and by hand). It rebuilds the event dates from the last 40 days with `scripts/build-ufc-rating-timeline.py --since`, then runs the stats build so each fighter file gets its new points, and commits `data/ufc-stats` to `main` the way the hourly stats build does. Saved files only: no provider requests, no cost.
+## 2026-11-29 — Score history refreshes itself weekly
+- `.github/workflows/refresh-ufc-rating-timeline.yml` runs at 04:41 UTC every Tuesday, the day after the Monday certification job (and by hand). It rebuilds the event dates from the last 40 days with `scripts/build-ufc-rating-timeline.py --since`, then runs the stats build so each fighter file gets its new points, and commits `data/ufc-stats` to `main` the way the hourly stats build does. Saved files only: no provider requests, no cost.
 - If the rating model has changed since the timeline was written, `--since` refuses and the job rebuilds every event date instead (about 45 minutes). A full rebuild can also be started by hand (`full` input).
-- A top-up on 29 Nov took 17 seconds locally and reproduced the saved file exactly, so a month with no new UFC events commits nothing.
-- Owner chose "Monthly history refresh" — PR for branch feat/rating-timeline-monthly-20261129.
+- A top-up on 29 Nov took 17 seconds locally and reproduced the saved file exactly, so a week with no new UFC events commits nothing.
+- Owner chose "Monthly history refresh", then asked for weekly — PR for branch feat/rating-timeline-monthly-20261129.
 
 ## 2026-11-29 — Next fight is a box in the profile hero, shown only when a bout is booked
 - Testers' most-requested change was a next-fight box with "Not booked yet". The owner kept the 28 Nov rule (no line when nothing is booked) and chose "Box, booked only".
