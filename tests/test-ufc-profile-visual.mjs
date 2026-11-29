@@ -9,6 +9,7 @@
  *   node scripts/build-ufc-last-five-coverage.mjs && node scripts/build-ufc-fighter-v3.mjs
  *   npm install --no-save --no-package-lock playwright@1.56.1 && npx playwright install chromium
  *   node tests/test-ufc-profile-visual.mjs
+ * With BEFN_PROFILE_QA_BASE set, build dist/ from the deployed checkout first.
  * Without Playwright in node_modules it stops with ERR_MODULE_NOT_FOUND, which is not a test failure.
  */
 import assert from "node:assert/strict";
@@ -17,7 +18,7 @@ import path from "node:path";
 import {spawn} from "node:child_process";
 import {setTimeout as delay} from "node:timers/promises";
 import {chromium} from "playwright";
-import {checkDeploymentFreshness} from "../scripts/ufc-qa-freshness.mjs";
+import {checkBuiltDeploymentFreshness} from "../scripts/ufc-qa-freshness.mjs";
 
 const root=process.cwd();
 const port=Number(process.env.BEFN_PROFILE_QA_PORT||8765);
@@ -106,10 +107,10 @@ async function ready(){
  for(let i=0;i<(isLive?8:40);i++){
   try{
    if(isLive){
-    const result=await checkDeploymentFreshness({base,root});
+    const result=await checkBuiltDeploymentFreshness({base,root});
     if(result.ok){
      console.log("Production HTML, JS, CSS and cohort data are current:",
-      result.checked,"assets match this GitHub checkout");
+      result.checked,"assets match this build output");
      return;
     }
     throw Error("PRODUCTION OUT OF DATE: "+result.stale.map(x=>
