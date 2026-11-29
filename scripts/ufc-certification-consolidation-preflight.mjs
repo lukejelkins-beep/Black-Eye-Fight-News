@@ -27,14 +27,18 @@ function isUfcStatsProof(proof) {
     proof.bouts.every(b => !b?.nativeBoutId && !b?.nativeFighterId);
 }
 
-function validEntries(document, label, approved, extension = null) {
+function validEntries(document, label, approved, extension = null, rolling = null) {
   if (!document || !document.fighters || typeof document.fighters !== 'object' ||
       Array.isArray(document.fighters)) throw Error(label + ': invalid fighter register');
   const entries = Object.entries(document.fighters);
   for (const [slug, proof] of entries) {
     // An owner-approved extension-cohort entry (24 Nov 2026) must carry that cohort's tag.
     const inExtension = !approved.has(slug) && extension?.slugs.has(slug) && proof?.cohort === extension.cohort;
-    if (!approved.has(slug) && !inExtension) throw Error(label + ': unapproved fighter ' + slug);
+    // A weekly-job newcomer under the owner's standing rule (24 Nov 2026): tagged with the rolling cohort and listed as a
+    // member of the rolling state, never one of the 783 or the extension.
+    const inRolling = !approved.has(slug) && !extension?.slugs.has(slug) && rolling?.members.has(slug) &&
+      proof?.cohort === rolling.cohort;
+    if (!approved.has(slug) && !inExtension && !inRolling) throw Error(label + ': unapproved fighter ' + slug);
     if (proof?.sourceCoverageAttested !== true ||
         !['complete_official_ufc_career', 'full_ufc_career_from_debut_to_snapshot'].includes(proof?.scope) ||
         !Array.isArray(proof?.bouts) || !proof.bouts.length)
@@ -110,7 +114,7 @@ export function sourceNativeSignature(proof) {
   ].join('|')).sort().join(';;');
 }
 
-export function preflight(canonical, approvedSlugs, candidates = [], extensionApproval = null) {
+export function preflight(canonical, approvedSlugs, candidates = [], extensionApproval = null, rollingApproval = null) {
   if (!Array.isArray(approvedSlugs) || approvedSlugs.length !== 783 ||
       new Set(approvedSlugs).size !== 783)
     throw Error('Refusing preflight: immutable 783 approved fighter list required');
@@ -118,7 +122,12 @@ export function preflight(canonical, approvedSlugs, candidates = [], extensionAp
   const ext = extensionApproval?.scope === 'ufc-extension-cohort' && extensionApproval?.status === 'approved' &&
     Array.isArray(extensionApproval.approvedFighters) && extensionApproval.approvedFighters.every(s => !approved.has(s))
     ? { cohort: extensionApproval.cohort, slugs: new Set(extensionApproval.approvedFighters) } : null;
-  const current = new Map(validEntries(canonical, 'canonical', approved, ext));
+  // Rolling newcomers count only with the owner's standing approval and the rolling state that names them.
+  const standing = rollingApproval?.standing, state = rollingApproval?.state;
+  const roll = standing?.scope === 'ufc-standing-certification-rule' && standing?.status === 'approved' &&
+    standing?.approvedBy === 'user' && state?.scope === 'ufc-rolling-certification' && state?.cohort === standing.cohort
+    ? { cohort: standing.cohort, members: new Set(Object.keys(state.members || {})) } : null;
+  const current = new Map(validEntries(canonical, 'canonical', approved, ext, roll));
   const seenNew = new Map();
   const result = {
     schema: 1,
@@ -169,7 +178,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (roster.status !== 'approved') throw Error('Unapproved roster');
   const candidates = process.argv.slice(2).map(p => ({ label: p, document: read(p) }));
   const result = preflight(read(canonicalPath), roster.approvedFighters, candidates,
-    read('data/ufc-extension-cohort-approval-20261124.json'));
+    read('data/ufc-extension-cohort-approval-20261124.json'),
+    { standing: read('data/ufc-standing-certification-approval.json'), state: read('data/ufc-rolling-certification.json') });
   console.log('BEFN_CERTIFICATION_CONSOLIDATION=' + JSON.stringify(result));
   if (!result.safeToReview) {
     console.error('BLOCKED: overlapping histories contradict canonical native/source evidence; resolve manually. Nothing imported.');
