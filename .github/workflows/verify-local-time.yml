@@ -10,7 +10,6 @@ on:
       - 'assets/results.js'
       - 'assets/fight-film.js'
       - 'index.html'
-      - 'assets/fighter-hover.js'
       - 'tests/test-no-fighter-photo-popup.cjs'
       - 'sw.js'
   workflow_dispatch:
@@ -31,7 +30,6 @@ jobs:
           node --check assets/fight-film.js
           node --check assets/live-desk.inc.js
           node --check tests/test-local-time.cjs
-          node --check assets/fighter-hover.js
           node --check tests/test-no-fighter-photo-popup.cjs
       - name: Test local time conversions and HTML scripts
         run: |
