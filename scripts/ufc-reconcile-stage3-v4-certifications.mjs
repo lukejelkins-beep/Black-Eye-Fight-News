@@ -9,7 +9,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const invariant=(test,message)=>{if(!test)throw Error('BEFN_UNIFIED_CERTIFICATION_RECONCILIATION_BLOCKED: '+message);};
 
-export function reconcileStage3V4(approval,stage3,allEvidence,manifest,extension=null){
+export function reconcileStage3V4(approval,stage3,allEvidence,manifest,extension=null,rolling=null){
  invariant(approval?.status==='approved'&&Array.isArray(approval.approvedFighters)&&
   approval.approvedFighters.length===783&&new Set(approval.approvedFighters).size===783,
   'immutable_783_roster_missing');
@@ -25,10 +25,17 @@ export function reconcileStage3V4(approval,stage3,allEvidence,manifest,extension
  // cohort and listed in its approval. They are audited separately; this reconciliation covers the 783 only.
  const extSlugs=new Set(extension?.scope==='ufc-extension-cohort'&&extension?.status==='approved'&&
   Array.isArray(extension.approvedFighters)?extension.approvedFighters:[]);
+ // And weekly-job newcomers under the owner's standing rule (24 Nov 2026): tagged with the rolling cohort and members of
+ // the rolling state, accepted only with the owner's standing approval. Also reconciled by their own audit.
+ const standing=rolling?.standing,state=rolling?.state;
+ const rollOk=standing?.scope==='ufc-standing-certification-rule'&&standing?.status==='approved'&&standing?.approvedBy==='user'&&
+  state?.scope==='ufc-rolling-certification'&&state?.cohort===standing.cohort;
+ const rollCohort=rollOk?standing.cohort:null,rollMembers=new Set(rollOk?Object.keys(state.members||{}):[]);
  invariant(allEvidence?.schema===1&&allEvidence?.scope==='ufc-independent-full-career-verification'&&
   allEvidence.rosterAsOf===approval.rosterAsOf&&
   Object.entries(allEvidence.fighters||{}).every(([slug,e])=>approved.has(slug)||
-   (extSlugs.has(slug)&&!approved.has(slug)&&e?.cohort===extension.cohort)),
+   (extSlugs.has(slug)&&!approved.has(slug)&&e?.cohort===extension.cohort)||
+   (rollMembers.has(slug)&&!approved.has(slug)&&!extSlugs.has(slug)&&e?.cohort===rollCohort)),
   'canonical_evidence_registry_invalid');
  const evidence={...allEvidence,fighters:Object.fromEntries(Object.entries(allEvidence.fighters).filter(([slug])=>approved.has(slug)))};
  invariant(manifest?.scope==='ufc-stage3-v4-evidence-consolidation'&&
@@ -105,7 +112,8 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   read('qa/ufc-36-month-stage3-progress.json'),
   read('data/ufc-independent-full-career-verification.json'),
   read('data/ufc-stage3-v4-consolidation-manifest-20261114.json'),
-  read('data/ufc-extension-cohort-approval-20261124.json'));
+  read('data/ufc-extension-cohort-approval-20261124.json'),
+  {standing:read('data/ufc-standing-certification-approval.json'),state:read('data/ufc-rolling-certification.json')});
  const qa=path.join(root,'qa');fs.mkdirSync(qa,{recursive:true});
  fs.writeFileSync(path.join(qa,'ufc-stage3-v4-reconciliation.json'),JSON.stringify(result,null,2)+'\n');
  console.log('BEFN_STAGE3_V4_RECONCILIATION='+JSON.stringify({
