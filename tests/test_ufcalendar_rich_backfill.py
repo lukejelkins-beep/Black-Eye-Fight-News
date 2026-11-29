@@ -1,3 +1,4 @@
+import json
 import datetime as dt
 import importlib.util
 import unittest
@@ -368,6 +369,90 @@ class RichBackfillTests(unittest.TestCase):
         self.assertEqual(m.verify_short_ufc_careers(
             client,state,research,coverage,today),0)
         self.assertEqual(client.calls,1)
+
+def odds_payload(p=0.62):
+    point={"a":{"american":-163,"decimal":1.61,"implied_probability":0.62},"b":{"american":135},
+           "favourite":"a","fair_probability_a":p,"sources":7,"recorded_at":"2026-12-04T10:00:00Z"}
+    return {"data":{"fights":[{"fight_id":900,"status":"announced",
+                               "fighter_a":{"id":13,"slug":"first-fighter","name":"First Fighter"},
+                               "fighter_b":{"id":24,"slug":"second-fighter","name":"Second Fighter"},
+                               "consensus":point,"opening":dict(point,fair_probability_a=0.55),"closing":None,
+                               "props":{"method":"x"}},
+                              {"fight_id":901,"status":"announced",
+                               "fighter_a":{"id":15,"slug":"third","name":"Third"},
+                               "fighter_b":{"id":16,"slug":"fourth","name":"Fourth"},
+                               "consensus":None,"opening":None,"closing":None,"points":0}]},
+            "meta":{"checked_at":"2026-12-04T10:05:00Z"}}
+
+class MarketOddsTests(unittest.TestCase):
+    def setUp(self):
+        self.today=dt.date(2026,12,1)
+        self.now=dt.datetime(2026,12,1,12,tzinfo=dt.timezone.utc)
+        self.state=m.default_progress()
+        self.state["eventIndex"]={
+            "ufc:1":{"id":"1","org":"ufc","date":"2026-12-05","startAt":"2026-12-05T17:00:00Z","upcoming":True,"title":"UFC A"},
+            "ufc:2":{"id":"2","org":"ufc","date":"2027-02-07","upcoming":True,"title":"UFC far"},
+            "ufc:3":{"id":"3","org":"ufc","date":"2026-11-21","upcoming":True,"title":"UFC held"},
+            "ufc:4":{"id":"4","org":"ufc","date":"2023-06-01","upcoming":False,"title":"UFC too old"},
+            "pfl:5":{"id":"5","org":"pfl","date":"2026-12-06","upcoming":True,"title":"PFL"}}
+        self.routes=[]
+    def client(self,remaining=100):
+        def fetch(route):
+            self.routes.append(route);return odds_payload()
+        c=m.Client("fake",self.state,self.today,fetch=fetch,max_calls=500)
+        c.remaining=remaining;c.calls=1
+        return c
+
+    def test_reads_upcoming_ufc_cards_in_window_and_settled_history(self):
+        market,history={"events":{}},{"events":{}}
+        spent=m.collect_odds(self.client(),self.state,market,history,self.today,self.now)
+        self.assertEqual(self.routes,["/events/1/odds","/events/3/odds"])
+        self.assertEqual(spent,{"upcoming":1,"history":1})
+        self.assertEqual(list(market["events"]),["ufc:1"])
+        self.assertEqual(list(history["events"]),["ufc:3"])
+
+    def test_publishes_only_the_margin_free_probability(self):
+        market,history={"events":{}},{"events":{}}
+        m.collect_odds(self.client(),self.state,market,history,self.today,self.now)
+        bouts=market["events"]["ufc:1"]["bouts"]
+        self.assertEqual(bouts[0],{"fightId":"900","a":{"name":"First Fighter","slug":"first-fighter"},
+                                   "b":{"name":"Second Fighter","slug":"second-fighter"},
+                                   "pA":0.62,"sources":7,"recordedAt":"2026-12-04T10:00:00Z"})
+        self.assertIsNone(bouts[1]["pA"])
+        text=json.dumps(market)
+        for word in ("american","decimal","implied","props","opening"):
+            self.assertNotIn(word,text)
+
+    def test_upcoming_card_is_not_reread_before_it_is_due(self):
+        market,history={"events":{}},{"events":{"ufc:3":{}}}
+        m.collect_odds(self.client(),self.state,market,history,self.today,self.now)
+        m.collect_odds(self.client(),self.state,market,history,self.today,self.now+dt.timedelta(hours=11))
+        self.assertEqual(self.routes,["/events/1/odds"])
+        m.collect_odds(self.client(),self.state,market,history,self.today,self.now+dt.timedelta(hours=12))
+        self.assertEqual(len(self.routes),2)
+
+    def test_fight_week_refresh_every_two_hours(self):
+        e=self.state["eventIndex"]["ufc:1"]
+        near=dt.datetime(2026,12,4,18,tzinfo=dt.timezone.utc)
+        self.assertFalse(m.odds_due((near-dt.timedelta(hours=1)).isoformat(),e,near))
+        self.assertTrue(m.odds_due((near-dt.timedelta(hours=2)).isoformat(),e,near))
+
+    def test_no_calls_without_budget_and_held_cards_are_dropped(self):
+        market={"events":{"ufc:old":{"date":"2026-11-28"},"ufc:keep":{"date":"2026-11-30"}}}
+        spent=m.collect_odds(self.client(remaining=0),self.state,market,{"events":{}},self.today,self.now)
+        self.assertEqual(self.routes,[])
+        self.assertEqual(spent,{"upcoming":0,"history":0})
+        self.assertEqual(list(market["events"]),["ufc:keep"])
+
+    def test_bad_probabilities_are_rejected(self):
+        for p in (0,1,1.2,"0.5",None):
+            self.assertIsNone(m.odds_point({"fair_probability_a":p}))
+        self.assertIsNone(m.odds_card({"data":{"fights":"nope"}}))
+
+    def test_history_is_private(self):
+        ignore=(Path(__file__).resolve().parents[1]/".gitignore").read_text()
+        self.assertIn("/.cache/",ignore)
+        self.assertTrue(str(m.ODDS_HISTORY).endswith(".cache/ufc-odds-history.json") or "BEFN_ODDS_HISTORY" in __import__("os").environ)
 
 if __name__=="__main__":
     unittest.main()
