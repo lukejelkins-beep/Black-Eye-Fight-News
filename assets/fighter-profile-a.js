@@ -83,6 +83,25 @@
   }
   return out.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  }
+ // Whole days from one "YYYY-MM-DD" to another; null when either is not a plain date.
+ function daysBetween(a,b){
+  const t=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||""));return m?Date.UTC(+m[1],m[2]-1,+m[3]):NaN;};
+  const d=Math.round((t(b)-t(a))/864e5);return Number.isFinite(d)?d:null;
+ }
+ // "Sat 5 Dec 2026" for a plain date, else dateText.
+ const WEEKDAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+ function dayDateText(v){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||""));
+  return m?WEEKDAYS[new Date(Date.UTC(+m[1],m[2]-1,+m[3])).getUTCDay()]+" "+dateText(v):dateText(v);
+ }
+ // "Today", "Tomorrow", "In 6 days", "In 3 weeks", "In 2 months"; "" when unknown.
+ function countdownText(days){
+  if(days==null||days<0)return "";
+  if(days===0)return "Today";if(days===1)return "Tomorrow";
+  if(days<14)return "In "+days+" days";
+  if(days<60)return "In "+Math.round(days/7)+" weeks";
+  return "In "+Math.round(days/30.44)+" months";
+ }
  // The next announced bout on or after today, from data/upcoming-cards.json.
  function nextFightFor(slug,kind,upcoming,today){
   let best=null;
@@ -91,7 +110,7 @@
    for(const b of e.bouts||[]){
     const i=(b.fighters||[]).findIndex(n=>slugOf(n)===slug);
     if(i<0)continue;
-    if(!best||String(e.date)<best.date)best={date:String(e.date),opponent:b.fighters[1-i]||"",event:e.title||"",
+    if(!best||String(e.date)<best.date)best={date:String(e.date),days:daysBetween(today,String(e.date)),opponent:b.fighters[1-i]||"",event:e.title||"",
      promotion:promoName(e.promotion),division:b.division||"",reported:b.status==="reported",
      name:b.fighters[i],record:(b.records||[])[i]||"",recordSource:(b.recordSources||[])[i]||""};
    }
@@ -267,12 +286,21 @@
   const pills=m.pills.map(p=>'<span class="befn-pa-pill'+(p.gold?' is-gold':'')+(p.stage?' befn-form-chip is-'+esc(p.stage):'')+'">'+esc(p.text)+'</span>').join("");
   return (pills||h.belts)?'<div class="befn-pa-pills">'+pills+(h.belts||"")+'</div>':"";
  }
+ // Next-fight box in the hero, only when a bout is booked (owner, 28 Nov 2026: no line when nothing is booked;
+ // 29 Nov 2026: a box rather than a line). Opponent big, then the day and a countdown, then the card.
  function nextHTML(m){
   const n=m.next;
-  // Nothing booked: no line (owner, 28 Nov 2026: cut the noise).
   if(!n)return "";
-  return '<p class="befn-pa-next">Next fight: <b>vs '+esc(n.opponent)+' · '+esc(dateText(n.date))+'</b>'+
-   (n.event&&!(slugOf(n.event).includes(slugOf(n.opponent).split("-").pop()))?'<span> · '+esc(n.event)+'</span>':'')+(n.reported?'<span> · reported</span>':'')+'</p>';
+  // The event title is shown unless it only repeats this matchup ("Adesanya vs Magomedov"); then the promotion.
+  const repeats=n.event&&slugOf(n.event).includes(slugOf(n.opponent).split("-").pop());
+  const card=repeats?(n.promotion||""):(n.event||n.promotion||"");
+  const when=[dayDateText(n.date),countdownText(n.days)].filter(Boolean).join(" · ");
+  return '<section class="befn-pa-next" aria-label="Next fight">'+
+   '<p class="befn-pa-next-head"><span>Next fight</span>'+(n.reported?'<em>Reported, not confirmed</em>':'')+'</p>'+
+   '<p class="befn-pa-next-opp">vs '+esc(n.opponent)+'</p>'+
+   '<p class="befn-pa-next-when">'+esc(when)+'</p>'+
+   (card||n.division?'<p class="befn-pa-next-card">'+esc([card,n.division].filter(Boolean).join(" · "))+'</p>':'')+
+   '</section>';
  }
  function keysHTML(m){
   return m.keyNumbers.length?'<div class="befn-pa-keys">'+m.keyNumbers.map(k=>'<div><b>'+esc(k.value)+'</b><span>'+esc(k.label)+'</span></div>').join("")+'</div>':"";
@@ -375,6 +403,8 @@
    '<header class="befn-pro-hero befn-pa-hero">'+
     '<div class="befn-pro-photo befn-pa-pic" data-pa-pic>'+h.portrait+'</div>'+
     '<div class="befn-pro-id befn-pa-who" data-pa-who>'+whoHTML(m,h)+'</div>'+
+    // The next-fight box is its own hero cell so a phone can give it the full width under the picture row.
+    '<div class="befn-pa-nextslot" data-pa-next>'+nextHTML(m)+'</div>'+
     '<div class="befn-pro-rating befn-pa-side" data-befn-pro-rating data-pa-side>'+sideHTML(m)+'</div>'+
    '</header>'+
    '<nav class="befn-pa-tabs" role="tablist" aria-label="Profile sections">'+TABS.map(([k,l],i)=>
@@ -402,7 +432,7 @@
  function whoHTML(m,h){
   return '<small class="befn-pro-eyebrow befn-pa-eyebrow">'+esc(m.eyebrow)+'</small><h2 data-profile-name>'+esc(m.name)+'</h2>'+
    (m.record?'<div class="befn-pa-record"><strong>'+esc(m.record)+'</strong><span>'+esc(m.recordSmall)+'</span></div>':'')+
-   pillsHTML(m,h)+gymHTML(m)+nextHTML(m)+'<div class="befn-top-credentials" data-befn-top-credentials></div>';
+   pillsHTML(m,h)+gymHTML(m)+'<div class="befn-top-credentials" data-befn-top-credentials></div>';
  }
 
  // ---------- browser ----------
@@ -506,6 +536,8 @@
   }
   const sideNew=sideHTML(m);
   if(side.dataset.paHtml!==sideNew){side.innerHTML=sideNew;side.dataset.paHtml=sideNew;}
+  const nextSlot=pa.querySelector("[data-pa-next]"),nextNew=nextHTML(m);
+  if(nextSlot&&nextSlot.dataset.paHtml!==nextNew){nextSlot.innerHTML=nextNew;nextSlot.dataset.paHtml=nextNew;}
   const pic=pictureFor(f,m),hero=pa.querySelector(".befn-pa-hero");
   if(pic&&hero.dataset.paPicSrc!==pic.src){
    hero.dataset.paPicSrc=pic.src;hero.classList.toggle("has-cutout",pic.cut);
@@ -669,7 +701,7 @@
    e.preventDefault();select(tab.closest(".befn-pa"),tabs[next].dataset.paTab,true);
   });
  }
- const api={slugOf,promoName,sportOfId,parseRecord,dateText,dropInitials,fightsFor,nextFightFor,boxingBelts,basicProfile,idFor,model,shellHTML,
+ const api={slugOf,promoName,sportOfId,parseRecord,dateText,daysBetween,countdownText,dayDateText,nextHTML,dropInitials,fightsFor,nextFightFor,boxingBelts,basicProfile,idFor,model,shellHTML,
   render,layout,absorb,basicFor,load,select,_data:data};
  root.BEFNProfileA=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
