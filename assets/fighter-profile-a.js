@@ -245,7 +245,7 @@
     // Panel, 28 Nov 2026: the 50% mark sits beside the number, and Early says what it means where it appears.
     '<p class="befn-pa-standing">Chance to beat an average UFC '+who+' · 50% is average</p>'+
     (Number.isInteger(r.fights)&&r.fights<5?'<p class="befn-pa-standing befn-pa-early-note">Early: rated on '+esc(r.fights)+' UFC fights with full statistics, so it can move more</p>':'')+
-    (r.rank&&r.of?'<p class="befn-pa-standing">#'+esc(r.rank)+' of '+esc(r.of)+' rated UFC '+group+ch+'</p>':ch?'<p class="befn-pa-standing">'+ch+'</p>':'')+'</div>'+
+    (r.rank&&r.of?'<p class="befn-pa-standing">BEFN rating rank #'+esc(r.rank)+' of '+esc(r.of)+' UFC '+group+ch+'</p>':ch?'<p class="befn-pa-standing">'+ch+'</p>':'')+'</div>'+
     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
   }
   return '<aside class="befn-pro-score befn-pa-score is-form" aria-label="Recent form"><span class="befn-pa-label">Recent form</span>'+

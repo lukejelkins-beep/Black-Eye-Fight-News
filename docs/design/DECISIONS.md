@@ -1034,3 +1034,12 @@ Owner-approved plan (`Befn Research Runner/WORK-PLAN-20261124.md`). The owner de
 - The news list under the top stories is headed "Newest first · Today", so it is clear it starts again.
 - A story from an MMA outlet with "boxing" in the title and no MMA term is filed under Boxing (`scripts/refresh-news.py`).
 - Not done, owner to decide: a News tab in the phone bar (it has five tabs now).
+
+## 29 Nov 2026 · MMA recheck fixes (third batch)
+- Title defences: Ciryl Gane and Kayla Harrison each have 1. Both retained their titles at UFC 334 on 14 Nov (sources in `defencesSource` in `assets/app-inline-1.js`).
+- A jiu-jitsu belt credential says what it is ("BJJ black belt"). On its own the belt icon read as an empty button.
+- The profile's rating line reads "BEFN rating rank #25 of 592 UFC men", so a champion does not look 25th in the UFC rankings.
+- Event and venue text that read as internal notes is reworded: "RIZIN 55" (not "— verified main-card results") and "Riyadh, Saudi Arabia · venue TBC".
+- The overview poster's credit sits on a line below the poster, not over it.
+- News card pictures show the light grey loading colour (as row thumbnails already do) until they arrive.
+- Phone bottom bar (owner, 29 Nov 2026): six tabs, Overview · News · Fights · Fighters · Analysis · Fight Talk. Overview takes the house icon and News the newspaper icon. At 360 px "Fight Talk" wraps to two lines.

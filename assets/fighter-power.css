@@ -159,6 +159,8 @@
   color:#b8c0c7;vertical-align:middle;flex:0 0 40px;
   font-size:24px;line-height:1;text-decoration:none;
 }
+.befn-credential[data-kind="bjj"]{width:auto;flex:0 0 auto;grid-auto-flow:column;gap:8px;padding:0 10px}
+.befn-credential .befn-credential-text{font:700 12px 'Inter',sans-serif;color:#d1d9e1;white-space:nowrap}
 .befn-credential[data-kind="bjj"] .befn-belt{
  display:block;width:30px;height:11px;border:1px solid rgba(255,255,255,.55);
  border-radius:3px;background:var(--belt,#7e42bf);

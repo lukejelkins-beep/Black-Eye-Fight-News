@@ -77,7 +77,8 @@
    olympics:"Olympic boxing "+c.medal+" medal",
    champion:"Former boxing world champion"
   }[c.kind]||"Verified credential");
-  const content=c.kind==="bjj"?'<span class="befn-belt" style="--belt:'+beltColors[c.belt]+'"></span>':
+  // The belt says what it is in words: an icon on its own read as an empty button (MMA panel, 29 Nov 2026).
+  const content=c.kind==="bjj"?'<span class="befn-belt" style="--belt:'+beltColors[c.belt]+'"></span><small class="befn-credential-text">BJJ '+escapeHTML(c.belt)+' belt</small>':
    c.kind==="ncaa"?'<span class="befn-credential-ncaa"><small>NCAA</small><b>DIV '+escapeHTML(c.division)+'</b></span>'+
      (medalIcon[c.medal]?'<em class="befn-credential-medal is-'+c.medal+'" aria-hidden="true">'+
       ({gold:"1",silver:"2",bronze:"3"}[c.medal])+'</em>':''):

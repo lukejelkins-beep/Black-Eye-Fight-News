@@ -180,7 +180,7 @@ for (const tz of [TZ, 'UTC', 'America/New_York']) {
   assert(/x\.dataset\.nav===\(navGroup\[key\]\|\|key\)/.test(site), 'the section bar marks the current page, News included');
   const mobile = fs.readFileSync(path.join(__dirname, '..', 'assets', 'mobile-app.js'), 'utf8');
   assert(mobile.includes("['#news','News']"), 'News is in the phone menu sheet');
-  assert(!mobile.includes("['news','News','news']"), 'no sixth bottom tab');
+  assert(mobile.includes("['news','News','news']"), 'News is also a bottom tab (owner, 29 Nov 2026: six tabs)');
   for (const f of ['sumo.html', 'sumo-stables.html', 'sumo-stories.html']) {
     assert(fs.readFileSync(path.join(__dirname, '..', f), 'utf8').includes('<a href="index.html#news/sumo" data-sumo-section="news">News</a>'), f + ' lists News beside its sections');
   }

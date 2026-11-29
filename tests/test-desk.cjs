@@ -13,8 +13,8 @@ const installedAppSource=fs.readFileSync('assets/mobile-app.js','utf8');
 assert(fullSite.includes('function newsFeedItems()'),'Home and News share the same underlying article feed');
 assert(fullSite.includes('function renderNews(){return renderHome();}'),'Old news links use unified home');
 assert((fullSite.match(/data-nav="news"/g)||[]).length===1,'News is one section in the section bar (owner, 25 Nov 2026)');
-assert(!installedAppSource.includes("['news','News','news']"),'Mobile duplicate News tab removed');
-assert(installedAppSource.includes("['#news','News']")&&installedAppSource.includes('const key=groupOf[route]||route;'),'News is in the phone menu; no bottom tab claims #news');
+assert((installedAppSource.match(/\['news','News','news'\]/g)||[]).length===1,'One News tab on mobile (owner, 29 Nov 2026)');
+assert(installedAppSource.includes("['#news','News']")&&installedAppSource.includes('const key=groupOf[route]||route;'),'News is in the phone menu and has its own bottom tab');
 assert(!installedAppSource.includes('Newsletter editions'),'Private newsletter remains separate from public website');
 
 assert(!fullSite.includes('THE FIGHT<br>WORLD'),'Promotional home hero removed');
@@ -50,9 +50,9 @@ assert(home.includes('id="news-feed"'),'Featured stories and full news feed are 
 assert((fullSite.match(/data-nav="news"/g)||[]).length===1,'No duplicate desktop News link');
 assert(fullSite.includes('pages={home:renderLanding,news:renderHome,'),'#home is the landing page and #news still opens the news page');
 const mobileNav=fs.readFileSync('assets/mobile-app.js','utf8');
-assert(['Home','Fights','Fighters','Analysis','Fight Talk'].every(l=>mobileNav.includes("'"+l+"'")),'Mobile tabs are the five primary items');
+assert(['Home','News','Fights','Fighters','Analysis','Fight Talk'].every(l=>mobileNav.includes("'"+l+"'")),'Mobile tabs are the six primary items (News added by the owner, 29 Nov 2026)');
 assert(!mobileNav.includes("['highlights','Film','film']"),'Fight film lives inside Fights, not as a tab');
-assert(!mobileNav.includes("['news','News','news']"),'Only one News tab on mobile');
+assert((mobileNav.match(/\['news','News','news'\]/g)||[]).length===1,'Exactly one News tab on mobile');
 assert(home.includes('Important MMA fight announced'),'Significant verified news is prioritised');
 assert(home.indexOf('Regular boxing update')<home.indexOf('Important MMA fight announced'),'First lead is the newest story, second is the next best');
 assert(home.indexOf('Newest')>-1&&!home.includes('Main Card Results'),'Lead is labelled and routine results stay out');
