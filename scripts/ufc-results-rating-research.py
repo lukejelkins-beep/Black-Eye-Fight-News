@@ -72,7 +72,7 @@ def all_bouts(stats_mod, end: dt.date) -> list:
 def margin(row, p) -> float:
     if row["outcome"] in ("D",) or row["method"] == "draw":
         return 1.0
-    if row["method"] in ("ko", "sub"):
+    if row["method"] in ("ko", "tko", "ko_tko", "sub"):
         return p["finish"]
     if row["method"] == "dec" and row["detail"] in ("split", "majority"):
         return p["split"]

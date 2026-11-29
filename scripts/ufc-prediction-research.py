@@ -48,6 +48,11 @@ F = {k: i for i, k in enumerate(
      "gndL", "gndA", "kd", "td", "tdA", "subA", "rev", "ctrl", "disT", "cliT", "gndT"])}
 
 
+def method_family(method):
+    """KO, TKO and the still-lumped KO/TKO are one class here (the models predict a stoppage by strikes)."""
+    return "ko" if method in ("ko", "tko", "ko_tko") else method
+
+
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
@@ -92,7 +97,7 @@ def fighter_state(fights, born, height, when, today_title):
         w = 0.5 ** (days(f["date"], when) / 30.44 / HALF_LIFE_MONTHS)
         R["w"] += w
         won = f["outcome"] == "W"
-        meth = f.get("method")
+        meth = method_family(f.get("method"))
         R["win"] += w * (1.0 if won else 0.5 if f["outcome"] == "D" else 0.0)
         if won:
             R["ko"] += w * (meth == "ko")
@@ -158,7 +163,7 @@ def population_prior(files, until):
             if f["date"] >= until:
                 continue
             tot["fights"] += 1
-            won, meth = f["outcome"] == "W", f.get("method")
+            won, meth = f["outcome"] == "W", method_family(f.get("method"))
             tot["ko"] += won and meth == "ko"; tot["subw"] += won and meth == "sub"; tot["dec"] += won and meth == "dec"
             tot["koL"] += f["outcome"] == "L" and meth == "ko"; tot["subL"] += f["outcome"] == "L" and meth == "sub"
             if won and meth in ("ko", "sub"):
@@ -221,7 +226,7 @@ def build_rows():
                 continue
             seen.add(bout)
             rows.append({"id": bout, "date": f["date"], "y": 1 if f["outcome"] == "W" else 0, "a": a, "b": b,
-                         "method": f.get("method"), "round": f.get("endRound"), "div": meta[slug]["div"],
+                         "method": method_family(f.get("method")), "round": f.get("endRound"), "div": meta[slug]["div"],
                          "eloA": r[slug], "eloB": r[opp], "title": 1.0 if f.get("titleFight") else 0.0,
                          "women": 1.0 if meta[slug]["women"] else 0.0})
     rows.sort(key=lambda r: (r["date"], r["id"]))
