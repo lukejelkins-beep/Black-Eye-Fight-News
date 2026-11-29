@@ -324,7 +324,8 @@ async function checkProfile(page,profile,screen){
    assert.deepEqual(details.recentRows.map(r=>r.slice(0,3)),shown.map(f=>[f.date,f.opponent,f.outcome]),
     "V3 fight rows differ from the fighter's stats file");
    details.recentRows.forEach((r,i)=>assert(
-    String(r[3])===STATS_METHOD_LABEL[shown[i].method]||String(r[3]).startsWith((STATS_METHOD_LABEL[shown[i].method]||"\u0000")+" ·"),
+    // the label must start the text and not run on into "/TKO", so a "KO" bout never passes as "KO/TKO" or back
+    ((label,text)=>!!label&&text.startsWith(label)&&text[label.length]!=="/")(STATS_METHOD_LABEL[shown[i].method],String(r[3])),
     "method text '"+r[3]+"' does not match the stats file's "+shown[i].method+" for "+shown[i].opponent));
    const oldestShown=shown.at(-1)?.date||"";
    for(const r of profile.latest.slice(0,5)){
