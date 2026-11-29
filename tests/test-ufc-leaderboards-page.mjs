@@ -84,10 +84,11 @@ test("rating boards use the one minimum of three full-stat fights (scoring rule 
  assert.equal(view.unit,"chance");
  assert.equal(api.boardValue(84.04,"chance"),"84.0");
 });
-test("a chosen window shows how far the rating moved (ratingChange); percentiles, Form and an older file stay on career",()=>{
+test("a chosen window moves the BEFN score board to the movers, rebuilds the skill boards and keeps Form on right now",()=>{
  const {api}=sandbox();
  api.set({...data,windows:{last5:"Last 5 fights",l12:"Last 12 months",l36:"Last 36 months",career:"UFC career"},
-  ratingChangeFields:["fighter","change","fightsSince"],ratingChange:{l12:{from:"2025-11-21",rows:[[3,4.2,2],[0,-1.5,1]]}}});
+  ratingChangeFields:["fighter","change","fightsSince"],ratingChange:{l12:{from:"2025-11-21",rows:[[3,4.2,2],[0,-1.5,1]]}},
+  ratingWindows:{l12:[[0,60,40,50,50,50,null,3],[3,55,95,50,50,50,null,3]],last5:[[3,55,70,50,50,50,null,5]]}});
  Object.assign(api.state,{metric:"overall",window:"l12",ratingWindow:"l12",division:"all"});
  let view=api.boardRows();
  assert.equal(view.ratingWindow,"l12");
@@ -95,7 +96,14 @@ test("a chosen window shows how far the rating moved (ratingChange); percentiles
  assert.deepEqual(view.rows.map(r=>[r.f,r.v]),[[3,4.2],[0,-1.5]],"ordered by the move, biggest rise first");
  assert.equal(api.boardValue(4.2,"change"),"+4.2 pts");
  api.state.metric="striking";
- assert.equal(api.boardRows().ratingWindow,"career","percentiles are career whatever the window");
+ view=api.boardRows();
+ assert.equal(view.ratingWindow,"l12","skill boards follow the window (owner, 29 Nov 2026)");
+ assert.deepEqual(view.rows.map(r=>[r.f,r.v]),[[3,95],[0,40]],"from the fights inside the window");
+ api.state.ratingWindow="last5";
+ assert.equal(api.boardRows().ratingWindow,"last5","Last 5 fights rebuilds the skill boards too");
+ api.state.metric="overall";
+ assert.equal(api.boardRows().ratingWindow,"career","no movers for Last 5, so the BEFN score stays on career");
+ api.state.ratingWindow="l12";
  api.state.metric="form";
  assert.equal(api.boardRows().ratingWindow,"career","Form is right now whatever the window");
  api.state.metric="overall";api.state.ratingWindow="career";

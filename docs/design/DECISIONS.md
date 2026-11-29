@@ -2,6 +2,12 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-29 — Skill top 10s beside the BEFN score, and the time buttons change them
+- Owner: "Can i get the top 10 tables for the striking, wrestling, grappling levels ... next to this main befn one as well? And have it filter over the 5 fights 12, 24 and 36 months as well - also those filters dont seem to be effecting every table."
+- Analysis Top 10s, Ratings group: BEFN score, Striking, Wrestling, Grappling now come first (one row of four on desktop; stacked in full view on phones), then "Who wins?" (still in full view on phones), then Form and Results in the swipe row. Hub order is unchanged (it passes its own list).
+- The window buttons (Last 5 fights, 12, 24, 36 months) now rebuild the Striking, Wrestling, Grappling and Results boards from the fights inside the window, from `ratingWindows` already in `data/ufc-stats/leaderboards.json`. Cards say "Last 12 months · better than this many in 100"; the group head says which cards follow the window. The same 3-fight minimum applies inside the window, so short windows list fewer fighters (Last 12 months: 76).
+- Unchanged on purpose: the BEFN score stays the whole career (rule 4 of the 28 Nov rule book: a rating rebuilt from a window predicted worse), with "Who moved" above it for 12/24/36 months; there is no movers list for Last 5 fights. Form is always "right now". — Owner; Claude.
+
 ## 2026-11-29 — Next fight is a box in the profile hero, shown only when a bout is booked
 - Testers' most-requested change was a next-fight box with "Not booked yet". The owner kept the 28 Nov rule (no line when nothing is booked) and chose "Box, booked only".
 - The one-line "Next fight: vs X · date" becomes a raised dark panel with the sport's accent on its left edge: "Next fight" label, "vs Opponent" in Oswald, "Sat 5 Dec 2026 · In 6 days", then the card (the event title, or the promotion when the title only repeats the matchup) and the division. It is its own cell in the hero grid: under the name on desktop, and full width under the picture row on a phone, where the name column was too narrow for it. A reported bout carries a "Reported, not confirmed" tag. Still from `data/upcoming-cards.json` on or after today (`nextFightFor`, `nextHTML` in `assets/fighter-profile-a.js`).

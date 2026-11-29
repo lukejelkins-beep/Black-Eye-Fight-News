@@ -49,9 +49,14 @@ test("the Top 10s grid leads with ratings and folds Finishing and Pace into one 
  const html=b.boardGridHTML({metric:"overall",window:"l36",division:"all"});
  const heads=[...html.matchAll(/<div class="befn-bgroup-head"><h3>([^<]+)</g)].map(m=>m[1]);
  assert.deepEqual(heads,["Ratings","Striking","Finishing and pace"]);
- // Six rating cards plus "Who wins?" (second, after the BEFN rating) sit in rows of four and three.
+ // The BEFN score and the three skill levels fill the first row of four; "Who wins?" follows, before Form and Results.
  assert.match(html,/--cols:4/,"six rating cards and Who wins? sit in rows of four and three");
- assert.ok(html.indexOf('befn-compare')<html.indexOf('<h4>Form</h4>'),"Who wins? comes before the Form card");
+ const at=t=>html.indexOf(t);
+ assert.ok(at('<h4>BEFN score</h4>')<at('<h4>Striking rating</h4>')&&at('<h4>Striking rating</h4>')<at('<h4>Wrestling rating</h4>')&&
+  at('<h4>Wrestling rating</h4>')<at('<h4>Grappling rating</h4>')&&at('<h4>Grappling rating</h4>')<at('befn-compare'),"skills sit next to the BEFN score");
+ assert.ok(at('befn-compare')<at('<h4>Form</h4>'),"Who wins? comes before the Form card");
+ const lead=html.slice(at('befn-blead'),at('befn-brail-hint'));
+ assert.match(lead,/Grappling rating/);assert.match(lead,/befn-compare/,"Who wins? stays in full view on phones");
 });
 test("Top 15 rows write the move out: UFC #5 → Form #1, arrow only when it differs by 3 or more",()=>{
  const start=hub.indexOf(" function ladderRow(f){"),end=hub.indexOf(" function render(mount){");

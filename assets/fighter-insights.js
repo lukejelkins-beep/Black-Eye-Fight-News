@@ -984,8 +984,15 @@
  const BOARD_RATING_MIN_FIGHTS=3,EARLY_UNDER=5;
  const BOARD_RATINGS=[["overall","BEFN score","chance"],["results","Results rating","pct"],["striking","Striking rating","pct"],
   ["grappling","Grappling rating","pct"],["wrestling","Wrestling rating","pct"],["form","Form","pctile"]];
- // Card order for the Top 10s view and the hub: the headline ratings first.
- const BOARD_RATING_ORDER=["overall","form","results","striking","grappling","wrestling"];
+ // Card order for the Top 10s view and the hub: the BEFN score, then the three skill levels beside it (owner, 29 Nov 2026:
+ // "top 10 tables for the striking, wrestling, grappling levels ... next to this main befn one").
+ const BOARD_RATING_ORDER=["overall","striking","wrestling","grappling","form","results"];
+ // Boards rebuilt for a time window from the fights inside it (data ratingWindows), owner, 29 Nov 2026: the window
+ // buttons should change every table. The BEFN score keeps rule 4 (a window shows how far it moved) and Form is always
+ // "right now", so neither is in this list.
+ const WINDOWED_RATINGS=["striking","wrestling","grappling","results"];
+ const windowFor=(d,metric,w)=>!w||w==="career"?"career":metric==="overall"?(d.ratingChange?.[w]?w:"career"):
+  WINDOWED_RATINGS.includes(metric)&&Array.isArray(d.ratingWindows?.[w])?w:"career";
  function boardValue(v,unit){
   if(!Number.isFinite(v))return "—";
   if(unit==="pct")return Math.round(v*100)+"%";
@@ -1007,8 +1014,8 @@
   // Form is "right now" whatever the window, and an older file without ratingWindows has only the career rating.
   // Rule 4: a time window shows how far the one tested rating moved (ratingChange), never a second rating built from the
   // window. Percentiles stay career and Form stays right now, whatever window is pressed.
-  const ratingWindow=rating&&st.metric==="overall"&&st.ratingWindow&&st.ratingWindow!=="career"&&d.ratingChange?.[st.ratingWindow]?st.ratingWindow:"career";
-  if(rating&&ratingWindow!=="career"){
+  const ratingWindow=rating?windowFor(d,st.metric,st.ratingWindow):"career";
+  if(rating&&st.metric==="overall"&&ratingWindow!=="career"){
    const ch=d.ratingChange[ratingWindow];
    rows=ch.rows.map(r=>({f:r[0],v:r[1],n:r[2]}));
    const mov=rows.filter(r=>inBoardScope(fighters[r.f][2],st.division));
@@ -1087,7 +1094,7 @@
   const single=s.division!=="all"&&s.division!=="men"&&s.division!=="women";
   const note=view.isRating?(view.isChange?"Points of win chance gained or lost since "+view.from+", fighters who fought since":
    metric==="overall"?"Out of 100 · 50 is an average UFC "+(s.division==="women"||String(s.division).startsWith("womens-")?"woman":s.division==="all"?"fighter":"man"):
-   (metric==="form"?"Recent fights · better than this many in 100":"Career · better than this many in 100")):
+   (metric==="form"?"Recent fights · better than this many in 100":(view.ratingWindow!=="career"?boardData.windows[view.ratingWindow]:"Career")+" · better than this many in 100")):
    (stat?.unit==="pct"?"Share":stat?.unit==="signed"?"Per minute, + is better":"Rate")+(view.lower?" · lower is better":"");
   const rows=view.rows.slice(0,n);
   const body=rows.length?'<ol>'+rows.map(r=>{
@@ -1111,32 +1118,34 @@
   // view and only the rest scroll sideways, under a line saying how many more there are. On wider screens the two
   // wrappers are display:contents, so every card sits in the one grid as before.
   const sec=(title,sub,cards,extra)=>{
-   const lead=cards.slice(0,2),rest=cards.slice(2);
+   const n=extra&&extra.lead||2,lead=cards.slice(0,n),rest=cards.slice(n);
    return '<section class="befn-bgroup"><div class="befn-bgroup-head"><h3>'+escapeHTML(title)+'</h3><span>'+escapeHTML(sub)+'</span></div>'+(extra&&extra.key||'')+
     '<div class="befn-bgrid" style="--cols:'+(cards.length>5?(cards.length%4===0||cards.length===7?4:3):cards.length)+'">'+
     '<div class="befn-blead">'+lead.join("")+'</div>'+
     (rest.length?'<p class="befn-brail-hint" aria-hidden="true">'+rest.length+' more '+(rest.length===1?'board':'boards')+' · swipe ›</p><div class="befn-brail">'+rest.join("")+'</div>':'')+
     '</div>'+(extra&&extra.after||'')+'</section>';
   };
-  const rw=s.ratingWindow&&s.ratingWindow!=="career"&&boardData.ratingChange?.[s.ratingWindow]?s.ratingWindow:"career";
-  // A window adds its own "Who moved" section above the Ratings, which stay on the whole career (panels, 28 Nov 2026:
+  const rw=windowFor(boardData,"overall",s.ratingWindow),sw=windowFor(boardData,"striking",s.ratingWindow);
+  // A window adds its own "Who moved" section above the Ratings; the BEFN score stays on the whole career (panels, 28 Nov 2026:
   // replacing the rating board lost the ranking for 45 of 50; tucking the movers into the phone swipe row hid them).
+  // The skill and Results cards follow the window (owner, 29 Nov 2026).
   const career={...s,ratingWindow:"career"};
-  // "Who wins?" sits right after the BEFN rating board: second in full view on phones, second card on wider screens
-  // (panel round 4: below all six boards, 44 of 50 never reached it).
-  const ratingCards=BOARD_RATING_ORDER.map(id=>boardCardHTML(id,career,10));
+  // The BEFN score and the three skill levels come first, then "Who wins?": all five in full view on phones, so
+  // "Who wins?" never drops into the swipe row (panel round 4: below all six boards, 44 of 50 never reached it).
+  const ratingCards=BOARD_RATING_ORDER.map(id=>boardCardHTML(id,WINDOWED_RATINGS.includes(id)?s:career,10));
   const cmp=compareHTML(s);
-  if(cmp)ratingCards.splice(1,0,cmp);
+  if(cmp)ratingCards.splice(4,0,cmp);
   const moved=rw!=="career"?'<section class="befn-bgroup befn-bgroup-moved"><div class="befn-bgroup-head"><h3>Who moved</h3><span>'+
    escapeHTML(boardData.windows[rw]+" · "+scopeLabel(s.division))+'</span></div><p class="befn-bgroup-key">How much each BEFN rating rose or fell since '+
-   escapeHTML(boardData.ratingChange[rw].from)+', in points of win chance, for fighters who fought since. The ratings below always use the whole UFC career.</p>'+
+   escapeHTML(boardData.ratingChange[rw].from)+', in points of win chance, for fighters who fought since. The BEFN score below always uses the whole UFC career.</p>'+
    '<div class="befn-bgrid" style="--cols:1">'+boardCardHTML("overall",{...s,ratingWindow:rw},10)+'</div></section>':'';
   // No example numbers in the key (panel round 4: "84%" and "87" were read as a real fighter's figures).
   const key='<ul class="befn-bgroup-key befn-bgroup-legend"><li><b>BEFN score</b> out of 100; 50 is an average UFC fighter of the same sex</li>'+
    '<li><b>Other plain numbers, 1 to 99</b> better than that many in 100 rated UFC fighters</li><li><em class="befn-early">Early</em> rated on 3 or 4 UFC fights</li>'+
    '<li><i>UFC #</i> the official UFC ranking, a media vote. BEFN rates from results and statistics, so the order can differ</li></ul>';
-  // With a window pressed, the head says plainly that the ratings did not change (panel round 4: 41 of 50 asked).
-  return moved+sec("Ratings",scopeLabel(s.division)+" · UFC career"+(rw!=="career"?" · the time buttons change Who moved and the statistics, never the ratings":""),ratingCards,{key})+
+  // With a window pressed, the head says plainly which cards follow it (panel round 4: 41 of 50 asked).
+  const head=sw==="career"?" · UFC career":" · BEFN score: UFC career · Striking, wrestling, grappling and Results: "+boardData.windows[sw]+" only";
+  return moved+sec("Ratings",scopeLabel(s.division)+head,ratingCards,{key,lead:cmp?5:4})+
    Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,s,10)))).join("");
  }
  // Who wins: the head-to-head chance from two career ratings (panel, 28 Nov 2026: the one task nobody could do from the
@@ -1197,7 +1206,7 @@
    return;
   }
   const scope=scopeLabel(boardState.division);
-  const when=view.isRating?(view.isChange?"Change since "+view.from+", fighters who fought since":view.ratingWindow==="career"?"Whole UFC career, recent fights count most":"UFC career"):boardData.windows[boardState.window];
+  const when=view.isRating?(view.isChange?"Change since "+view.from+", fighters who fought since":view.ratingWindow==="career"?"Whole UFC career, recent fights count most":boardData.windows[view.ratingWindow]+" only"):boardData.windows[boardState.window];
   const display=view.rows.slice(0,30);
   results.innerHTML='<div class="befn-board-result-head"><h3>'+escapeHTML(view.label)+'</h3><p>'+
    escapeHTML(scope)+' · '+escapeHTML(when)+' · '+view.total+' qualifying fighters'+(view.lower?' · Lower is better':'')+'</p>'+
