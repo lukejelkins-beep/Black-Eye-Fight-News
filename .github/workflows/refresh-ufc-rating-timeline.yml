@@ -1,0 +1,61 @@
+name: Refresh UFC rating history (monthly)
+# Adds the newest UFC events to the score-history chart on profiles (data/ufc-stats/rating-timeline.json,
+# scripts/build-ufc-rating-timeline.py). Reads saved files only: no provider requests, no cost.
+# Normal run: rebuild the event dates from the last 40 days (about 1 minute). If the rating model has changed since
+# the file was written, --since refuses, and the job rebuilds every event date instead (about 45 minutes).
+# Then the stats build adds each fighter's points to their file, and both are committed to main the same way the
+# hourly stats build commits (owner, 29 Nov 2026).
+on:
+  schedule:
+    - cron: '41 4 2 * *'   # 04:41 UTC on the 2nd of each month
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Rebuild every event date (about 45 minutes), not just the last 40 days'
+        type: boolean
+        default: false
+concurrency:
+  group: refresh-ufc-rating-timeline
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  timeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the rating timeline (new events, or everything after a model change)
+        shell: bash
+        run: |
+          set -euo pipefail
+          since=$(date -u -d '40 days ago' +%Y-%m-%d)
+          if [ "${{ inputs.full }}" = "true" ]; then
+            python scripts/build-ufc-rating-timeline.py --workers 4
+          elif ! python scripts/build-ufc-rating-timeline.py --since "$since" --workers 4; then
+            echo "Top-up refused (rating model changed?); rebuilding every event date"
+            python scripts/build-ufc-rating-timeline.py --workers 4
+          fi
+          cp data/ufc-stats/rating-timeline.json "$RUNNER_TEMP/rating-timeline.json"
+      - name: Commit the timeline and fighter files (rebuild on a fresh main, never rebase generated files)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'BEFN stats calculator'
+          git config user.email 'befn-stats-calculator@users.noreply.github.com'
+          branch="${GITHUB_REF_NAME}"
+          for i in 1 2 3; do
+            git fetch -q origin "$branch"
+            git reset -q --hard "origin/$branch"
+            cp "$RUNNER_TEMP/rating-timeline.json" data/ufc-stats/rating-timeline.json
+            python scripts/build-ufc-stats.py
+            git add -A data/ufc-stats
+            if git diff --cached --quiet; then echo 'No rating history changed'; exit 0; fi
+            git commit -q -m 'Refresh UFC rating history with the newest events'
+            if git push -q origin "HEAD:$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
