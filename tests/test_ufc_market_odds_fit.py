@@ -62,6 +62,12 @@ class Fitting(unittest.TestCase):
         self.assertGreater(allp["blend"]["gain"], 0)
         self.assertEqual(allp["from"][:4], "2024")
 
+    def test_fixed_rating_shares_cost_accuracy_when_the_market_is_better(self):
+        out = fit.score_shares(self.synthetic(), {}, [0.0, 0.25, 0.5])["all"]
+        self.assertEqual(set(out) - {"bouts"}, {"rating", "fitted", "share0", "share0.25", "share0.5"})
+        self.assertLess(out["share0"]["brier"], out["share0.5"]["brier"])      # more rating, worse here
+        self.assertLess(out["share0.5"]["brier"], out["rating"]["brier"])      # still better than the rating alone
+
     def test_too_few_lines_means_no_weights(self):
         rows = self.synthetic(n=150)
         weights, _, n = fit.fit(rows, {})

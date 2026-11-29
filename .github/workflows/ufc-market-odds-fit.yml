@@ -5,6 +5,12 @@ name: UFC market odds fit (draft PR)
 # Run by hand after the history has filled, and again when the rating engine changes materially.
 on:
   workflow_dispatch:
+    inputs:
+      shares:
+        description: 'Report only: fixed BEFN rating shares to score (e.g. 0.1,0.25,0.4). Nothing is committed.'
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: write
   pull-requests: write
@@ -18,10 +24,15 @@ jobs:
     env:
       BRANCH: auto/ufc-market-odds-fit
     steps:
+      # The ref the run was started on: main for a fit, a branch for a report-only run of new code.
       - uses: actions/checkout@v4
         with:
-          ref: main
           fetch-depth: 0
+      - name: Fits open PRs only from main
+        if: inputs.shares == '' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Run the fit from main; other branches may only use report-only mode (shares)."
+          exit 1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -43,12 +54,37 @@ jobs:
         run: python -m unittest tests/test_ufc_market_odds_fit.py tests/test_ufc_fight_predictions.py
       - name: Walk-forward ratings (no API calls, a few minutes)
         run: UFC_VARIANTS_DIR="$RUNNER_TEMP/variants" python scripts/ufc-rating-variants.py run current
+      - name: Score fixed rating shares (report only)
+        if: inputs.shares != ''
+        env:
+          SHARES: ${{ inputs.shares }}
+        run: |
+          python scripts/ufc-market-odds-fit.py --rows "$RUNNER_TEMP/variants/current.json" \
+            --history .cache/ufc-odds-history.json --shares "$SHARES" | tee "$RUNNER_TEMP/shares.json"
+          python - "$RUNNER_TEMP/shares.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          text = open(sys.argv[1]).read()
+          r = json.loads(text[text.index("{"):])["shares"]
+          for p in ("all", "men", "women"):
+              if p not in r:
+                  continue
+              x = r[p]
+              print(f"\n**{p}**, {x['bouts']} bouts from 2024\n")
+              print("| Pick | Brier | Accuracy | Brier change vs free fit (95%) |")
+              print("|---|---:|---:|---|")
+              for k, v in x.items():
+                  if k == "bouts":
+                      continue
+                  print(f"| {k} | {v['brier']} | {v['accuracy']} | {v['gain']:+.4f} ({v['interval'][0]:+.4f} to {v['interval'][1]:+.4f}) |")
+          PY
       - name: Fit and score the blend
+        if: inputs.shares == ''
         run: |
           python scripts/ufc-market-odds-fit.py --rows "$RUNNER_TEMP/variants/current.json" \
             --history .cache/ufc-odds-history.json --write | tee "$RUNNER_TEMP/fit.json"
       # The hourly stats workflow rebuilds data/ufc-fight-predictions.json with the new weights after the merge.
       - name: Open or update the draft PR
+        if: inputs.shares == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -140,8 +140,50 @@ def score(R, rows):
     return out
 
 
+def score_shares(rows, women, shares):
+    """Owner question (29 Nov 2026): what does keeping a fixed share of the BEFN rating in the pick cost?
+    For a share s the pick is logistic(c * ((1 - s) * logit(market) + s * k_pool * rating difference)), with only the overall
+    sharpness c fitted on earlier quarters, so s alone sets how much of the pick is the rating. s = 0 is the market
+    (sharpened); the free fit is the "fitted" row. Same walk-forward and test window as score()."""
+    R = research()
+    pools = {"men": [r for r in rows if not women.get(r["a"])], "women": [r for r in rows if women.get(r["a"])]}
+    out = {}
+    for p, rs in (("men", pools["men"]), ("women", pools["women"]), ("all", rows)):
+        if not rs:
+            continue
+        rs, A = R.pool_arrays(rs)
+        pm = np.array([np.nan if r.get("pm") is None else r["pm"] for r in rs], float)
+        have = ~np.isnan(pm)
+        q = np.clip(np.where(have, pm, 0.5), 1e-4, 1 - 1e-4)
+        lm = np.log(q / (1 - q))
+        names = ["rating", "fitted"] + [f"share{s:g}" for s in shares]
+        P = {k: np.full(len(rs), np.nan) for k in names}
+        for f in sorted(set(A["fold"])):
+            tr, te = A["fold"] < f, A["fold"] == f
+            if tr.sum() < 60:
+                continue
+            k = R.fit_k(A["d"][tr], A["y"][tr])
+            P["rating"][te] = R.lg(k * A["d"][te])
+            t2, tb = tr & have, te & have
+            if t2.sum() < 60:
+                continue
+            w = R.fit_blend(lm[t2], k * A["d"][t2], A["y"][t2])
+            P["fitted"][tb] = R.lg(np.c_[lm[tb], k * A["d"][tb]] @ w)
+            for s in shares:
+                x_tr = (1 - s) * lm[t2] + s * k * A["d"][t2]
+                c = R.fit_k(x_tr, A["y"][t2])
+                P[f"share{s:g}"][tb] = R.lg(c * ((1 - s) * lm[tb] + s * k * A["d"][tb]))
+        m = (A["date"] >= R.TEST_FROM) & have & ~np.isnan(P["fitted"])
+        if m.sum() < 30:
+            continue
+        res = R.compare({k: v[m] for k, v in P.items()}, A["y"][m], "fitted")
+        out[p] = {"bouts": int(m.sum()), **{k: {x: res[k][x] for x in ("brier", "accuracy", "gain", "interval")} for k in names}}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--shares", help="report only: comma-separated fixed rating shares to score, e.g. 0.1,0.25,0.4")
     ap.add_argument("--rows", required=True, type=Path)
     ap.add_argument("--history", required=True, type=Path)
     ap.add_argument("--write", action="store_true", help="update data/ufc-prediction-model.json")
@@ -152,6 +194,10 @@ def main():
     history = json.loads(args.history.read_text())
     matched = attach(rows, history_index(history))
     women = research().women_slugs()
+    if args.shares:
+        shares = [float(x) for x in args.shares.split(",") if x.strip()]
+        print(json.dumps({"matchedBouts": matched, "shares": score_shares(rows, women, shares)}, indent=1))
+        return
     weights, report, n = fit(rows, women)
     market = {"schema": 1, "source": "UFCalendar consensus closing line (mean across tracked sportsbooks), margin removed",
               "historyCards": len(history.get("events") or {}), "matchedBouts": matched, "fittedOn": n,
