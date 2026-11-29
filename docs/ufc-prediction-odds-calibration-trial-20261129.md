@@ -57,11 +57,10 @@ The plan keeps to AGENTS.md: one paid UFCalendar collector, a fail-closed budget
 
 **PR A: research record (no site change).** This note, `scripts/ufc-market-odds-research.py`, which reads a local copy of the mdabbert CSV (never committed), and two small additions to the rating backtest rows (fighter slugs and fight counts, plus a `UFC_VARIANTS_DIR` override). Add a DECISIONS.md entry for the owner's choice.
 
-**PR B: collect odds within the existing budget.** In `scripts/refresh-ufcalendar-budget.py` (the one collector), add an `odds` category: one `GET /v1/events/{slug}/odds` per upcoming UFC card, about 4 a month, taken from the 12-request reserve (reserve 12 → 8, total still 100). Fail closed:
-- First test call, made by hand: confirm the free plan returns closing or consensus lines for an upcoming card. If it doesn't, stop and come back to the owner.
-- Store only derived numbers in `data/ufc-market-odds.json`: event and bout key, de-vigged probability for each fighter, fetched-at time, and source label. No raw payload, no American prices, no props.
-- Timing: the weekly Monday run gives a line about five days out, not the closing line. Optionally, add a Friday slot to the same workflow for fight-week cards (still the same collector, inside the same budget).
-- Update `docs/ufcalendar-budget.md`.
+**PR B: collect odds in `ufcalendar-rich-backfill` (owner's choice, 29 Nov).** The account is on the Hobby plan, which this collector already budgets (27,000 a month ceiling). `/v1/events/{id}/odds`, one call per card:
+- Upcoming UFC cards in the next 3 weeks, re-read every 12 hours, and every 2 hours in the last 2 days (at most 6 a run). They are written to `data/ufc-market-odds.json`: event, bout, corners, de-vigged probability for corner a, source count and time. No prices, no props. Each card is dropped two days after it is held. No page reads it, so the site build doesn't publish it.
+- Closing lines for settled UFC cards from 2023-10-01, newest first, at most 30 a run (about 190 cards in all). These go to `.cache/ufc-odds-history.json`, kept in the workflow's private Actions cache and listed in .gitignore: the repository is public, and UFCalendar's terms forbid a downloadable dataset.
+- It fails closed like the rest of the collector: no key, quota guard or HTTP errors mean no calls, and a missing line is kept as null.
 
 **PR C: model and page.**
 - `scripts/ufc-prediction-calibrate.py` gets a market part. It fits the blend weights per pool, walk-forward, on the research CSV, and writes them to `data/ufc-prediction-model.json` with their gains and intervals.
@@ -75,5 +74,5 @@ The plan keeps to AGENTS.md: one paid UFCalendar collector, a fail-closed budget
 
 ## Owner decisions (29 Nov 2026)
 1. Plan market odds into the winner model: yes ("Yes, plan it").
-2. Live odds source: UFCalendar's odds endpoint, 4 requests a month taken from the reserve (12 → 8). Free, total cap unchanged.
+2. Live odds source: UFCalendar's odds endpoint in `ufcalendar-rich-backfill` on the existing Hobby plan, plus a one-off closing-line history for past cards (private cache). This replaces the earlier "4 a month from the 100-request reserve" choice, which was made before the Hobby plan was found.
 3. Display: one blended estimate with a note that it includes betting-market prices. The market's own number is not shown.
