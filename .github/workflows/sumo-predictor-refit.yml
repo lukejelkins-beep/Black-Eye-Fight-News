@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: '22'
       - name: Restore the research cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ env.CACHE }}
           key: sumo-model-cache-${{ github.run_id }}
