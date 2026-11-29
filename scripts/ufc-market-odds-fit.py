@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Fit and score the market-odds blend for the UFC winner model (29 Nov 2026; plan in
+docs/ufc-prediction-odds-calibration-trial-20261129.md). Writes the "market" part of data/ufc-prediction-model.json.
+
+Runs only in GitHub Actions (.github/workflows/ufc-market-odds-fit.yml), because its input is the UFCalendar
+closing-line history that scripts/ufcalendar-rich-backfill.py keeps in a private Actions cache: the repository is public
+and UFCalendar's terms forbid passing the data on as a dataset. Only model outputs are committed: the blend weights and
+the walk-forward scores. No odds.
+
+  p(A wins) = logistic(w_market * logit(market p_A) + w_rating * k_pool * rating difference)
+
+Same walk-forward as scripts/ufc-prediction-calibrate.py (quarterly, each quarter predicted from earlier quarters only,
+scored from 2024-01-01). The production weights are fitted on every bout with a closing line, both pools together (the
+women's pool alone is too small); each pool keeps its own rating slope k.
+
+  UFC_VARIANTS_DIR=<dir> python3 scripts/ufc-rating-variants.py run current
+  python3 scripts/ufc-market-odds-fit.py --rows <dir>/current.json --history .cache/ufc-odds-history.json [--write]
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import importlib.util
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+MODEL = ROOT / "data/ufc-prediction-model.json"
+MAX_AGE_DAYS = 10   # an upcoming card's line older than this is not used (scripts/build-ufc-fight-predictions.py)
+MIN_FIT = 200       # fewer matched bouts than this and no weights are written
+
+
+def research():
+    spec = importlib.util.spec_from_file_location("ufc_market_research", ROOT / "scripts/ufc-market-odds-research.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def fold(text):
+    text = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]", "", text)
+
+
+def history_index(history):
+    """(date, frozenset of both folded identities) -> (folded corner-a identities, p_a). Closing line, else the
+    latest consensus. Dates within a day either side match (results are dated in local time, cards in UTC)."""
+    out = {}
+    for ev in (history.get("events") or {}).values():
+        try:
+            day = dt.date.fromisoformat(ev["date"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        for b in ev.get("bouts") or []:
+            point = b.get("closing") or b.get("consensus")
+            p = (point or {}).get("pA")
+            if type(p) not in (int, float) or not 0 < p < 1:
+                continue
+            ids = [{fold(x.get("slug")), fold(x.get("name"))} - {""} for x in (b.get("a") or {}, b.get("b") or {})]
+            if not all(ids):
+                continue
+            for ia in ids[0]:
+                for ib in ids[1]:
+                    for shift in (-1, 0, 1):
+                        out[(str(day + dt.timedelta(shift)), frozenset((ia, ib)))] = (ids[0], float(p))
+    return out
+
+
+def attach(rows, index):
+    """Market p for corner a of each backtest row (None when the bout has no line)."""
+    hit = 0
+    for r in rows:
+        r["pm"] = None
+        m = index.get((r["date"], frozenset((fold(r.get("a")), fold(r.get("b"))))))
+        if m:
+            r["pm"] = m[1] if fold(r["a"]) in m[0] else 1 - m[1]
+            hit += 1
+    return hit
+
+
+def fit(rows, women):
+    R = research()
+    pools = {"men": [r for r in rows if not women.get(r["a"])], "women": [r for r in rows if women.get(r["a"])]}
+    report = {}
+    # Walk-forward scores per pool and for all bouts, on the closing lines.
+    for p, rs in (("men", pools["men"]), ("women", pools["women"]), ("all", rows)):
+        report[p] = score(R, rs)
+    # Production weights: every matched bout, each pool's own k on its rating difference.
+    lm, rz, ys = [], [], []
+    for p, rs in pools.items():
+        d = np.array([r["d"] for r in rs], float); y = np.array([r["y"] for r in rs], float)
+        k = R.fit_k(d, y)
+        for r, kd in zip(rs, k * d):
+            if r.get("pm") is not None:
+                q = min(max(r["pm"], 1e-4), 1 - 1e-4)
+                lm.append(np.log(q / (1 - q))); rz.append(kd); ys.append(r["y"])
+    if len(ys) < MIN_FIT:
+        return None, report, len(ys)
+    w = R.fit_blend(np.array(lm), np.array(rz), np.array(ys, float))
+    return {"market": round(float(w[0]), 4), "rating": round(float(w[1]), 4)}, report, len(ys)
+
+
+def score(R, rows):
+    """Walk-forward rating / market / blend scores on the bouts that have a closing line."""
+    if not rows:
+        return {"bouts": 0}
+    rows, A = R.pool_arrays(rows)
+    pm = np.array([np.nan if r.get("pm") is None else r["pm"] for r in rows], float)
+    have = ~np.isnan(pm)
+    q = np.clip(np.where(have, pm, 0.5), 1e-4, 1 - 1e-4)
+    lm = np.log(q / (1 - q))
+    P = {k: np.full(len(rows), np.nan) for k in ("rating", "market", "blend")}
+    for f in sorted(set(A["fold"])):
+        tr, te = A["fold"] < f, A["fold"] == f
+        if tr.sum() < 60:
+            continue
+        k = R.fit_k(A["d"][tr], A["y"][tr])
+        P["rating"][te] = R.lg(k * A["d"][te])
+        P["market"][te] = pm[te]
+        t2 = tr & have
+        if t2.sum() < 60:
+            continue
+        w = R.fit_blend(lm[t2], k * A["d"][t2], A["y"][t2])
+        tb = te & have
+        P["blend"][tb] = R.lg(np.c_[lm[tb], k * A["d"][tb]] @ w)
+    m = (A["date"] >= R.TEST_FROM) & have & ~np.isnan(P["blend"])
+    if m.sum() < 30:
+        return {"bouts": int(m.sum())}
+    res = R.compare({k: v[m] for k, v in P.items()}, A["y"][m], "rating")
+    dates = sorted(A["date"][m].tolist())
+    out = {"bouts": int(m.sum()), "from": dates[0], "to": dates[-1]}
+    for k in ("rating", "market", "blend"):
+        out[k] = {x: res[k][x] for x in ("brier", "accuracy", "gain", "interval")}
+    vs = R.compare({"market": P["market"][m], "blend": P["blend"][m]}, A["y"][m], "market")["blend"]
+    out["blendVsMarket"] = {x: vs[x] for x in ("gain", "interval")}
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rows", required=True, type=Path)
+    ap.add_argument("--history", required=True, type=Path)
+    ap.add_argument("--write", action="store_true", help="update data/ufc-prediction-model.json")
+    args = ap.parse_args()
+    rows = json.loads(args.rows.read_text())
+    if not rows or not all("a" in r for r in rows[:5]):
+        raise SystemExit("rows lack fighter slugs: re-run scripts/ufc-rating-variants.py run current")
+    history = json.loads(args.history.read_text())
+    matched = attach(rows, history_index(history))
+    women = research().women_slugs()
+    weights, report, n = fit(rows, women)
+    market = {"schema": 1, "source": "UFCalendar consensus closing line (mean across tracked sportsbooks), margin removed",
+              "historyCards": len(history.get("events") or {}), "matchedBouts": matched, "fittedOn": n,
+              "maxAgeDays": MAX_AGE_DAYS, "weights": weights, "walkForward": report,
+              "fittedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+    print(json.dumps(market, indent=1))
+    if weights is None:
+        raise SystemExit(f"only {n} bouts with a closing line (need {MIN_FIT}); weights not written")
+    if args.write:
+        model = json.loads(MODEL.read_text())
+        model["market"] = market
+        MODEL.write_text(json.dumps(model, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,90 @@
+name: UFC market odds fit (draft PR)
+# Fits the market-odds blend for the UFC winner model and scores it walk-forward (scripts/ufc-market-odds-fit.py).
+# No UFCalendar calls: the input is the closing-line history that ufcalendar-rich-backfill.yml keeps in a private Actions
+# cache. Only model outputs (blend weights and scores) are committed, through a draft PR merged by the owner ("Merge N").
+# Run by hand after the history has filled, and again when the rating engine changes materially.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: befn-ufc-market-odds-fit
+  cancel-in-progress: false
+jobs:
+  fit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BRANCH: auto/ufc-market-odds-fit
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numpy
+        run: python -m pip install numpy
+      - name: Restore UFC odds history (private cache)
+        id: history
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/ufc-odds-history.json
+          key: ufc-odds-history-none
+          restore-keys: ufc-odds-history-
+      - name: Stop when there is no history yet
+        if: steps.history.outputs.cache-matched-key == ''
+        run: |
+          echo "::error::No UFC odds history cache: run ufcalendar-rich-backfill.yml first."
+          exit 1
+      - name: Tests (offline)
+        run: python -m unittest tests/test_ufc_market_odds_fit.py tests/test_ufc_fight_predictions.py
+      - name: Walk-forward ratings (no API calls, a few minutes)
+        run: UFC_VARIANTS_DIR="$RUNNER_TEMP/variants" python scripts/ufc-rating-variants.py run current
+      - name: Fit and score the blend
+        run: |
+          python scripts/ufc-market-odds-fit.py --rows "$RUNNER_TEMP/variants/current.json" \
+            --history .cache/ufc-odds-history.json --write | tee "$RUNNER_TEMP/fit.json"
+      # The hourly stats workflow rebuilds data/ufc-fight-predictions.json with the new weights after the merge.
+      - name: Open or update the draft PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/ufc-prediction-model.json
+          if git diff --cached --quiet; then
+            echo "No change to the fitted blend." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'befn-market-fit-bot'
+          git config user.email 'befn-market-fit-bot@users.noreply.github.com'
+          git commit -q -m "Fit the UFC market-odds blend"
+          # The branch belongs to this job and is rebuilt from main on each run.
+          git push -q --force origin "HEAD:$BRANCH"
+          python - "$RUNNER_TEMP/fit.json" > "$RUNNER_TEMP/body.md" <<'PY'
+          import json, sys
+          text = open(sys.argv[1]).read()
+          m = json.loads(text[text.index("{"):])
+          w, wf = m["weights"], m["walkForward"]
+          print(f"Market-odds blend fitted on **{m['fittedOn']}** bouts with a closing line "
+                f"({m['historyCards']} cards in the private history, {m['matchedBouts']} backtest bouts matched).")
+          print(f"\nWeights: market {w['market']}, rating {w['rating']}.\n")
+          print("| Walk-forward from 2024 | Bouts | Rating Brier | Market Brier | Blend Brier | Blend gain vs rating (95%) |")
+          print("|---|---:|---:|---:|---:|---|")
+          for p in ("men", "women", "all"):
+              x = wf.get(p) or {}
+              if "blend" in x:
+                  print(f"| {p} | {x['bouts']} | {x['rating']['brier']} | {x['market']['brier']} | {x['blend']['brier']} | "
+                        f"{x['blend']['gain']:+.4f} ({x['blend']['interval'][0]:+.4f} to {x['blend']['interval'][1]:+.4f}) |")
+          print('\nOnly weights and scores are committed, no odds. Merge with "Merge N" as usual.')
+          PY
+          if [ "$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')" != "0" ]; then
+            gh pr edit "$BRANCH" --title "Fit the UFC market-odds blend" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --draft --base main --head "$BRANCH" \
+              --title "Fit the UFC market-odds blend" --body-file "$RUNNER_TEMP/body.md" || {
+              echo "::error::Could not open the draft PR. Open one from branch $BRANCH."
+              exit 1; }
+          fi
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"

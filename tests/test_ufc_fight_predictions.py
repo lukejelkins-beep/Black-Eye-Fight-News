@@ -64,10 +64,6 @@ class Committed(unittest.TestCase):
         self.assertGreater(MODEL["method"]["logLossGain"], 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class Log(unittest.TestCase):
     """scripts/update-ufc-prediction-log.py: frozen before the fight, scored after, never rewritten."""
 
@@ -115,3 +111,64 @@ class Log(unittest.TestCase):
         self.assertEqual(len(keys), len(set(keys)))
         for e in log["entries"]:
             self.assertLess(e["loggedOn"], e["date"])                          # always saved before the card's day
+
+
+class Market(unittest.TestCase):
+    """The market-odds blend (29 Nov 2026): used only with fitted weights and a recent line, otherwise the rating."""
+
+    def odds(self, fetched="2026-11-29", p=0.6):
+        return {"events": {"ufc:1": {"date": "2026-12-05", "fetchedAt": fetched + "T02:00:00+00:00", "bouts": [
+            {"a": {"name": "Israel Adesanya", "slug": "israel-adesanya"}, "b": {"name": "Shara Magomedov", "slug": "shara-magomedov"}, "pA": p},
+            {"a": {"name": "No Price", "slug": "no-price"}, "b": {"name": "Other One", "slug": "other-one"}, "pA": None}]}}}
+
+    def test_matches_by_name_or_slug_in_either_order_and_a_day_either_side(self):
+        idx = gen.market_index(self.odds(), gen.dt.date(2026, 11, 30), 10)
+        self.assertAlmostEqual(gen.market_p(idx, "2026-12-05", [{"slug": "israel-adesanya"}, {"name": "Shara Magomedov"}]), 0.6)
+        self.assertAlmostEqual(gen.market_p(idx, "2026-12-06", [{"name": "Shara Magomedov"}, {"slug": "israel-adesanya"}]), 0.4)
+        self.assertIsNone(gen.market_p(idx, "2026-12-05", [{"slug": "no-price"}, {"slug": "other-one"}]))
+        self.assertIsNone(gen.market_p(idx, "2026-12-09", [{"slug": "israel-adesanya"}, {"slug": "shara-magomedov"}]))
+
+    def test_a_stale_line_is_not_used(self):
+        self.assertEqual(gen.market_index(self.odds(fetched="2026-11-15"), gen.dt.date(2026, 11, 30), 10), {})
+        self.assertEqual(gen.market_index(self.odds(fetched="2026-12-02"), gen.dt.date(2026, 11, 30), 10), {})   # future-dated
+
+    def test_blend(self):
+        self.assertAlmostEqual(gen.blend(0.6, 0.0, {"market": 1.0, "rating": 0.0}), 0.6, places=6)
+        self.assertAlmostEqual(gen.blend(0.5, 0.8, {"market": 1.0, "rating": 0.25}), 1 / (1 + gen.math.exp(-0.2)), places=6)
+        self.assertGreater(gen.blend(0.6, 0.5, {"market": 1.0, "rating": 0.3}), 0.6)          # the rating pushes the same way
+        self.assertLess(gen.blend(0.9999999, 0, {"market": 1, "rating": 0}), 1)
+
+    def test_committed_predictions_say_what_they_are_based_on(self):
+        has_weights = bool((MODEL.get("market") or {}).get("weights"))
+        for e in PRED["events"]:
+            for b in e["bouts"]:
+                if b["status"] != "ok" or "basis" not in b:
+                    continue
+                self.assertIn(b["basis"], ("rating", "market+rating"))
+                self.assertAlmostEqual(sum(b["ratingWinProbability"]), 1.0, places=3)
+                if b["basis"] == "rating":
+                    self.assertEqual(b["winProbability"], b["ratingWinProbability"])
+                else:
+                    self.assertTrue(has_weights)
+
+    def test_no_odds_are_published_in_predictions(self):
+        text = json.dumps(PRED)
+        for word in ("marketProbability", "american", '"pA"'):
+            self.assertNotIn(word, text)
+
+
+class LogBasis(unittest.TestCase):
+    def test_rating_only_pick_is_frozen_with_the_blend(self):
+        s = importlib.util.spec_from_file_location("ufc_prediction_log2", ROOT / "scripts/update-ufc-prediction-log.py")
+        log = importlib.util.module_from_spec(s)
+        s.loader.exec_module(log)
+        bout = {"id": "b1", "status": "ok", "pool": "men", "fighters": [{"name": "A"}, {"name": "B"}], "winProbability": [0.6, 0.4],
+                "ratingWinProbability": [0.55, 0.45], "basis": "market+rating", "finishProbability": 0.4, "confidence": "normal"}
+        out = log.update({}, {"statsAsOf": "x", "events": [{"id": "e", "title": "T", "date": "2026-12-05", "bouts": [bout]}]},
+                         {"results": []}, "2026-11-30")
+        e = out["entries"][0]
+        self.assertEqual((e["basis"], e["ratingWinProbability"], e["winProbability"]), ("market+rating", [0.55, 0.45], [0.6, 0.4]))
+
+
+if __name__ == "__main__":
+    unittest.main()

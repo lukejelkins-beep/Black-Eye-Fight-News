@@ -6,6 +6,7 @@ What the site shows: for each bout on an announced UFC card, a **model estimate*
 | Part | Model | Measured against | Result (walk-forward, from 2024) |
 |---|---|---|---|
 | Winner | `logistic(k_pool x BEFN rating difference)`; k fitted per pool | coin flip | men 64.5% of 1,039, Brier 0.2242; women 68.3% of 145, Brier 0.2087 (small sample) |
+| Winner, with a market line (from 29 Nov 2026) | `logistic(w_m x logit(market p) + w_r x k_pool x difference)`, weights fitted on UFCalendar closing lines | the rating alone | free-data trial: Brier 0.1969 against 0.2126 on 719 bouts (`docs/ufc-prediction-odds-calibration-trial-20261129.md`); the fitted figures are in `market.walkForward` |
 | Finish or distance | logistic regression on 23 pairing features (point-in-time, 18-month half-life, exposure-shrunk rates), L2 chosen on 2021-2023 | the division's finish rate | Brier gain men +0.0037 (range -0.0015 to +0.0089: not clear), women +0.0144 (+0.0059 to +0.0227) |
 | Method given the winner | multinomial on the winner's offence against the loser's defence | the division's method rates | log-loss gain men +0.043 (+0.023 to +0.064), women +0.069 (+0.026 to +0.115) |
 
@@ -20,7 +21,10 @@ The finish and method models are scored separately, so their product does not ad
 ## Confidence and gaps
 - `low` confidence when a fighter has under 3 UFC fights, a provisional rating or no birth date.
 - No estimate when a fighter has no UFC record here yet, or the two are in different pools.
-- Market odds are not used. UFCalendar sells a UFC odds API (closing and opening lines, props, history from 2012); using it needs a paid plan, because BEFN's free 100 requests a month are already allocated (`docs/ufcalendar-budget.md`), and a check of the provider's terms for showing market probabilities.
+- Market odds (owner, 29 Nov 2026). `scripts/ufcalendar-rich-backfill.py` reads UFCalendar's consensus line for upcoming UFC cards into `data/ufc-market-odds.json` (de-vigged probability only; no page reads it), and keeps closing lines of past cards in a private Actions cache, never committed (the repo is public; UFCalendar's terms forbid a downloadable dataset).
+- `.github/workflows/ufc-market-odds-fit.yml` (by hand, no API calls) fits the blend weights on that cache with `scripts/ufc-market-odds-fit.py` and opens a draft PR that changes only `market` in `data/ufc-prediction-model.json`: weights and walk-forward scores, no odds. `scripts/ufc-prediction-calibrate.py` keeps that part when it rewrites the file.
+- The generator blends only with fitted weights and a line fetched in the last 10 days (`maxAgeDays`). Otherwise the bout is rating-only. Each bout has `basis` (`market+rating` or `rating`) and `ratingWinProbability`, and the page says which: "Includes betting-market prices." The market's own number is never shown.
+- The live log freezes `basis` and `ratingWinProbability` with each pick, so the blend and the rating are scored on the same fights.
 
 ## Live record (prediction history)
 `scripts/update-ufc-prediction-log.py` runs hourly in the stats workflow after the generator. It writes each predicted bout on a not-yet-held card once, frozen, to `data/ufc-prediction-log.json` (never changed or removed, and only for cards dated after today), then scores an entry when `data/results.json` has the same event and the same two fighters: winner (as an index into the logged fighters) and how it ended. Draws and no contests are kept but not scored. The Predictions page shows the record per pool ("N of M winners picked", finish call, latest 20 results) and says "too few fights to judge yet" under 30 fights. The log started 26 Nov 2026, with the 17 bouts on the four announced cards.

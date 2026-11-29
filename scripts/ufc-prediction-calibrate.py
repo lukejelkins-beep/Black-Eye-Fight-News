@@ -203,6 +203,10 @@ def main():
                      "methodLogLoss": m_["logLoss"], "methodDivisionLogLoss": m_["divisionLogLoss"], "methodBouts": m_["bouts"]}
     out = {"schema": 1, "statsAsOf": as_of, "testFrom": m.TEST_FROM, "winner": winner, "finish": finish, "method": method,
            "separateFitCheck": sep}
+    # The market blend is fitted separately, in Actions, on private closing lines (scripts/ufc-market-odds-fit.py): keep it.
+    prior = json.loads(OUT.read_text()) if OUT.exists() else {}
+    if prior.get("market"):
+        out["market"] = prior["market"]
     OUT.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     print(json.dumps(out, indent=1, sort_keys=True))
 

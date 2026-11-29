@@ -61,10 +61,17 @@ def update(log: dict, predictions: dict, results: dict, today: str) -> dict:
             if key in seen:
                 continue
             seen.add(key)
-            entries.append({"key": key, "eventId": ev["id"], "event": ev["title"], "date": ev["date"], "fighters": names,
-                            "pool": b["pool"], "loggedOn": today, "statsAsOf": predictions["statsAsOf"],
-                            "winProbability": b["winProbability"], "finishProbability": b["finishProbability"],
-                            "confidence": b["confidence"], "result": None})
+            entry = {"key": key, "eventId": ev["id"], "event": ev["title"], "date": ev["date"], "fighters": names,
+                     "pool": b["pool"], "loggedOn": today, "statsAsOf": predictions["statsAsOf"],
+                     "winProbability": b["winProbability"], "finishProbability": b["finishProbability"],
+                     "confidence": b["confidence"], "result": None}
+            # From the market-odds blend (29 Nov 2026): what the pick was based on, and the rating-only pick, frozen too,
+            # so the rating and the blend are scored on the same fights.
+            if b.get("basis"):
+                entry["basis"] = b["basis"]
+            if b.get("ratingWinProbability"):
+                entry["ratingWinProbability"] = b["ratingWinProbability"]
+            entries.append(entry)
     by_key = {}
     for r in results.get("results", []):
         if r.get("sport") == "MMA" and r.get("status") == "completed" and len(r.get("fighters") or []) == 2:
