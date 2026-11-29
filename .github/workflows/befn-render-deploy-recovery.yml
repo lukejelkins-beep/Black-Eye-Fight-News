@@ -1,20 +1,12 @@
 name: BEFN conditional Render recovery
-# Runs independently of the five UFC research automations.
-# One-time setup: add RENDER_DEPLOY_HOOK_URL as a GitHub Actions repository secret.
 on:
   schedule:
-    # Every two hours, UTC; offset from top-of-hour GitHub scheduler congestion.
-    - cron: '31 */2 * * *'
+    - cron: '31,57 * * * *'
   workflow_dispatch:
   workflow_run:
     workflows: ["BEFN release readiness"]
     types: [completed]
     branches: [main]
-  # Exercise the controller when its implementation changes.
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/befn-render-deploy-recovery.yml'
 permissions:
   contents: read
   actions: write
@@ -23,319 +15,142 @@ concurrency:
   cancel-in-progress: false
 jobs:
   reconcile:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
-    timeout-minutes: 17
+    timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
-      RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
-      BASE_URL: https://black-eye-fight-news.onrender.com
+      ORIGIN_URL: https://black-eye-fight-news.onrender.com
+      PUBLIC_URL: https://blackeyefightnews.com.au
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           persist-credentials: false
-      - name: Check production asset hashes against source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare built output with the public release
         id: drift
-        shell: bash
         run: |
           set -euo pipefail
-          # Only public-facing files: avoid redeploys for research notes,
-          # CI scripts, worker worklogs or other non-displayed source changes.
-          files=(
-            index.html sw.js
-            assets/fighter-insights.js assets/fighter-power-index.js
-            assets/fighter-power.css assets/ufc-prospect-contender.js
-            assets/fighter-profile-v3-layout-preview.css
-            assets/performance-highlights-preview.css
-            assets/upcoming-cards.js assets/upcoming-cards.css
-            assets/results.js assets/results.css assets/fight-talk.css
-            assets/fight-film.js assets/news-dedupe.js
-            data/results.json data/upcoming-cards.json
-            data/fight-talk-live.json data/news-live.json
-            data/fight-film.json data/fighter-intelligence.json
-            data/ufc-champion-profiles.json data/ufc-contender-profiles.json
-            data/ufc-prospect-profiles.json data/ufc-roster-profiles.json
-            data/ufc-postfight-metrics.json
-            # Public files the profile pages request. Added 2026-11-23: a change to only these (a flag flip,
-            # a stats rebuild, a new photo map) used to look like "no drift" and never deployed.
-            assets/fighter-stats-profile.js assets/local-images.js assets/ufc-stat-leaderboards.css
-            data/ufc-v4-flags.json data/ufc-v4-certified-careers.json data/ufc-overall-records.json
-            data/ufc-stats/index.json data/ufc-stats/names.json
-            data/ufc-stats/leaderboards.json data/ufc-stats/divisions.json
-            # Sumo pages and the data they load. Added 2026-11-24: Sumo merges only went live when a
-            # watched news or results file happened to change too.
-            sumo.html sumo-stables.html sumo-stories.html
-            assets/sumo.js assets/sumo-site-nav.js assets/sumo-area-nav.css assets/site-header.css
-            assets/sumo-home.css assets/sumo-home.mjs assets/sumo-home-data.mjs
-            assets/sumo-review.mjs assets/sumo-review-data.mjs
-            assets/sumo-banzuke-view.mjs assets/sumo-banzuke-changes.mjs
-            assets/sumo-insights.mjs assets/sumo-insights-data.mjs assets/sumo-live.mjs assets/sumo-live-data.mjs
-            assets/sumo-predict.mjs assets/sumo-model-features.mjs assets/sumo-analysis.mjs assets/sumo-analysis-data.mjs assets/sumo-predictor-view.mjs
-            assets/sumo-storylines.mjs assets/sumo-facts.mjs assets/sumo-stories.css data/sumo/predictor.json
-            assets/sumo-prediction-log.mjs data/sumo/prediction-log.json
-            data/sumo/basho-archive/index.json data/sumo/banzuke-release-dates.json
-          )
-          # A banzuke saved by the daily release watch (data/sumo/banzuke-release/YYYYMM.json) is new on
-          # release day, so it must count as drift then.
-          for release in data/sumo/banzuke-release/*.json; do
-            if [[ -f "$release" ]]; then files+=("$release"); fi
-          done
-          # The V3 file is created by the offline calculator after this source
-          # release. Monitor it once present; never fail a pre-build deployment.
-          if [[ -f data/ufc-fighter-v3.json ]]; then
-            files+=(data/ufc-fighter-v3.json)
+          node scripts/build-site.mjs
+          manifest=dist/release-manifest.json
+          origin=$(node scripts/release-manifest.mjs compare "$manifest" "$ORIGIN_URL" "$RUNNER_TEMP/previous-release.json")
+          public=$(node scripts/release-manifest.mjs compare "$manifest" "$PUBLIC_URL")
+          if [[ "$origin" == current ]]; then
+            if [[ "$public" != current ]]; then
+              echo "::error::Render already serves the desired output. The custom domain still needs to converge."
+              exit 1
+            fi
+            echo 'Current: both hostnames already serve the candidate output.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
-          printf '%s\n' "${files[@]}" > /tmp/befn-watch-files
-          differences=0
-          : > /tmp/befn-drift-files
-          for file in "${files[@]}"; do
-            if [[ ! -f "$file" ]]; then
-              echo "Missing expected source file: $file" >&2
-              exit 1
-            fi
-            remote=$(mktemp)
-            # An undeployed new asset legitimately returns 404. Treat that as
-            # source drift, not a transport failure, so recovery can publish it.
-            # Any other non-200 response or network failure still fails closed.
-            if ! status=$(curl --location --silent --show-error --retry 2 \
-                --connect-timeout 8 --max-time 35 -w '%{http_code}' \
-                -H 'Cache-Control: no-cache' \
-                "$BASE_URL/$file?befn_reconcile=$GITHUB_RUN_ID" -o "$remote"); then
-              echo "Cannot determine live asset state for $file; fail closed" >&2
-              rm -f "$remote"
-              exit 1
-            fi
-            if [[ "$status" == 404 ]]; then
-              echo "New asset not yet deployed: $file"
-              echo "$file" >> /tmp/befn-drift-files
-              differences=$((differences + 1))
-              rm -f "$remote"
-              continue
-            fi
-            if [[ "$status" != 200 ]]; then
-              echo "Unexpected HTTP $status for $file; fail closed" >&2
-              rm -f "$remote"
-              exit 1
-            fi
-            if ! cmp -s "$file" "$remote"; then
-              echo "Not yet live: $file"
-              echo "$file" >> /tmp/befn-drift-files
-              differences=$((differences + 1))
-            fi
-            rm -f "$remote"
-          done
-          echo "differences=$differences" >> "$GITHUB_OUTPUT"
-          {
-            echo "## BEFN two-hour deployment reconciliation"
-            echo "Source checkout: \$GITHUB_SHA"
-            echo "Public assets differing on Render: $differences"
-            echo "Only source validation and changed public assets can trigger recovery."
-          } >> "$GITHUB_STEP_SUMMARY"
-      - name: Gate recovery on exact commit CI and avoid an overlapping push
+          echo 'needed=true' >> "$GITHUB_OUTPUT"
+      - name: Validate the exact candidate
         id: gate
-        if: steps.drift.outputs.differences != '0'
-        shell: bash
+        if: steps.drift.outputs.needed == 'true'
         run: |
           set -euo pipefail
-          source_sha=$(git rev-parse HEAD)
-          remote_sha=$(git ls-remote https://github.com/"$GITHUB_REPOSITORY".git refs/heads/main | cut -f1)
-          if [[ "$source_sha" != "$remote_sha" ]]; then
-            echo "Newer main commit appeared; next run will assess it"
-            exit 0
-          fi
-          # GitHub Actions commits made with GITHUB_TOKEN do not cause a
-          # second push workflow run. The checked release commit may therefore
-          # be followed by strictly machine-generated data revisions.
-          validated_sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/befn-release-readiness.yml/runs?branch=main&status=success&per_page=10" \
-            --jq '.workflow_runs[0].head_sha // ""')
-          if [[ -z "$validated_sha" ]]; then
-            echo 'No successful release-readiness commit; deployment blocked'
-            exit 0
-          fi
-          if [[ "$source_sha" != "$validated_sha" ]]; then
-            comparison=$(mktemp)
-            if ! gh api "repos/$GITHUB_REPOSITORY/compare/$validated_sha...$source_sha" > "$comparison"; then
-              echo 'Cannot establish history from the last checked commit; blocked'
-              rm -f "$comparison"; exit 0
-            fi
-            relationship=$(jq -r '.status // ""' "$comparison")
-            file_count=$(jq '.files | length' "$comparison")
-            # GitHub's compare endpoint may truncate file lists at 300.
-            # An incomplete diff MUST NOT be interpreted as safe.
-            if [[ "$relationship" != ahead || "$file_count" -ge 300 ]]; then
-              echo 'Unchecked or truncated commit comparison; blocked'
-              rm -f "$comparison"; exit 0
-            fi
-            while IFS= read -r changed; do
-              case "$changed" in
-                # Machine-written collector output only: any JSON under data/ or qa/.
-                # Code, workflows, tests and non-JSON files are never auto-validated here.
-                data/*.json|qa/*.json)
-                  ;;
-                *)
-                  echo "Unvalidated non-collector change: $changed; deployment blocked"
-                  rm -f "$comparison"; exit 0 ;;
-              esac
-            done < <(jq -r '.files[].filename' "$comparison")
-            rm -f "$comparison"
-            echo "Using successful release-readiness $validated_sha plus verified collector-only changes"
-          fi
-          echo "GitHub source validated: $validated_sha" >> "$GITHUB_STEP_SUMMARY"
-          if [[ -z "$RENDER_DEPLOY_HOOK_URL" ]]; then
-            echo 'One-time configuration required: GitHub Actions secret RENDER_DEPLOY_HOOK_URL'
-            echo 'Deployment not attempted: missing RENDER_DEPLOY_HOOK_URL secret.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          # A short second observation avoids racing a normal Render auto-deploy.
-          # We deliberately do NOT require the newest data commit to be ten
-          # minutes old: regular five-minute result refreshes would starve
-          # deployment forever. The two-hour schedule is the primary debounce.
-          echo 'Allowing normal Render automatic deployment time to converge'
-          sleep 90
-          # Fetch once and verify that precise fetched commit. A separate
-          # ls-remote followed by fetch can race the five-minute data workers.
-          git fetch --quiet --no-tags origin main
-          new_main=$(git rev-parse FETCH_HEAD)
-          if [[ "$new_main" != "$source_sha" ]]; then
-            # An ongoing archive collector can update *only cached data* while
-            # the grace check sleeps. Establish and verify that narrow case
-            # instead of starving every UI fix or re-deploying old source.
-            transition=$(mktemp)
-            if ! gh api "repos/$GITHUB_REPOSITORY/compare/$source_sha...$new_main" > "$transition"; then
-              echo 'Cannot verify source advance during grace; blocked'
-              rm -f "$transition"; exit 0
-            fi
-            transition_status=$(jq -r '.status // ""' "$transition")
-            transition_count=$(jq -r '.files | length' "$transition")
-            if [[ "$transition_status" != ahead || "$transition_count" -ge 300 ]]; then
-              echo 'Non-linear or truncated source advance during grace; blocked'
-              rm -f "$transition"; exit 0
-            fi
-            while IFS= read -r changed; do
-              case "$changed" in
-                # Machine-written collector output only: any JSON under data/ or qa/.
-                # Code, workflows, tests and non-JSON files are never auto-validated here.
-                data/*.json|qa/*.json)
-                  ;;
-                *)
-                  echo "Code or unvalidated data changed during grace: $changed; blocked"
-                  rm -f "$transition"; exit 0 ;;
-              esac
-            done < <(jq -r '.files[].filename' "$transition")
-            rm -f "$transition"
-            # The snapshot under review is exactly FETCH_HEAD; future pushes
-            # are checked independently by the immediately following deploy
-            # stage, which still refuses any unvalidated intervening commit.
-            git reset --hard "$new_main"
-            source_sha="$new_main"
-            echo "Using validated source plus verified data-only advance $source_sha"
-          fi
-          still_different=0
-          while IFS= read -r file; do
-            remote=$(mktemp)
-            if ! status=$(curl --location --silent --show-error --max-time 35 \
-              -w '%{http_code}' "$BASE_URL/$file?befn_predeploy_recheck=$GITHUB_RUN_ID" -o "$remote"); then
-              echo 'Production transport unavailable; aborting rather than adding a deploy' >&2
-              rm -f "$remote"
+          sha=$(git rev-parse HEAD)
+          runs="repos/$GITHUB_REPOSITORY/actions/workflows/befn-release-readiness.yml/runs"
+          if [[ "$(gh api "$runs?branch=main&head_sha=$sha&status=success&per_page=1" --jq '.total_count')" == 0 ]]; then
+            validated=$(gh api "$runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
+            if [[ -z "$validated" ]]; then
+              echo '::error::Publication blocked. No successful main release-readiness run is available.'
               exit 1
             fi
-            if [[ "$status" == 404 ]]; then
-              # A new public file still missing after the grace period IS
-              # continued drift, not a site outage. Recovery may proceed.
-              still_different=$((still_different + 1))
-              rm -f "$remote"
-              continue
-            fi
-            if [[ "$status" != 200 ]]; then
-              echo "Unexpected HTTP $status on recheck; fail closed" >&2
-              rm -f "$remote"
+            relationship=$(gh api "repos/$GITHUB_REPOSITORY/compare/$validated...$sha" --jq '.status')
+            if [[ "$relationship" != ahead ]]; then
+              echo '::error::Publication blocked. Candidate does not descend from the validated revision.'
               exit 1
             fi
-            if ! cmp -s "$file" "$remote"; then
-              still_different=$((still_different + 1))
-            fi
-            rm -f "$remote"
-          done < /tmp/befn-drift-files
-          if [[ "$still_different" -eq 0 ]]; then
-            echo 'Normal Render auto-deploy caught up; no recovery needed'
-            exit 0
+            git fetch --depth=1 origin "$validated"
+            diff="$RUNNER_TEMP/release-files"
+            git diff --no-renames --name-only -z "$validated" "$sha" > "$diff"
+            # Actions-token updates do not start the ordinary push gate. Only
+            # offline-generated data and approved Sumo photo intake may use it.
+            while IFS= read -r -d '' file; do
+              case "$file" in
+                data/ufc-v4-flags.json|data/ufc-36-month-roster-approval.json)
+                  echo "::error::Publication blocked. $file requires an exact CI pass."
+                  exit 1 ;;
+                data/*.json|qa/*.json|assets/sumo-photos/*.jpg|assets/sumo-photos/*.jpeg|assets/sumo-photos/*.png|assets/sumo-photos/*.webp)
+                  ;;
+                *)
+                  echo "::error::Publication blocked. $file requires an exact CI pass."
+                  exit 1 ;;
+              esac
+            done < "$diff"
+            bash scripts/test-release-readiness.sh
           fi
-          echo "approved=true" >> "$GITHUB_OUTPUT"
-          echo "sha=$source_sha" >> "$GITHUB_OUTPUT"
-      - name: Trigger exactly one fallback deployment
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Validated candidate: `$sha`." >> "$GITHUB_STEP_SUMMARY"
+      - name: Request one Render deploy
         id: deploy
-        if: steps.gate.outputs.approved == 'true'
-        shell: bash
+        if: steps.gate.outputs.sha != ''
+        env:
+          EXPECTED_SHA: ${{ steps.gate.outputs.sha }}
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
         run: |
           set -euo pipefail
-          expected="${{ steps.gate.outputs.sha }}"
-          latest=$(git ls-remote https://github.com/"$GITHUB_REPOSITORY".git refs/heads/main | cut -f1)
-          if [[ "$latest" != "$expected" ]]; then
-            echo 'Main changed since source validation; aborting recovery'
+          latest=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [[ "$latest" != "$EXPECTED_SHA" ]]; then
+            echo 'Deferred: main advanced during validation. The next run will assess it.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          # The secret is NEVER written to logs or saved in the repository.
-          curl --fail --silent --show-error --max-time 35 \
-            --request POST "$RENDER_DEPLOY_HOOK_URL" --output /dev/null
-          echo 'triggered=true' >> "$GITHUB_OUTPUT"
-          echo "Recovery deploy requested for $expected" >> "$GITHUB_STEP_SUMMARY"
-      - name: Confirm public assets converge and initiate separate live QA
-        if: steps.deploy.outputs.triggered == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          expected="${{ steps.gate.outputs.sha }}"
-          # A deploy-hook HTTP response is only acceptance, NOT a live release.
-          success=false
-          for attempt in {1..12}; do
-            differences=0
-            while IFS= read -r file; do
-              remote=$(mktemp)
-              if ! curl --fail --location --silent --show-error \
-                --connect-timeout 8 --max-time 30 \
-                "$BASE_URL/$file?befn_release_qa=$GITHUB_RUN_ID-$attempt" -o "$remote" \
-                || ! cmp -s "$file" "$remote"; then
-                differences=$((differences + 1))
-              fi
-              rm -f "$remote"
-            done < /tmp/befn-watch-files
-            if [[ "$differences" -eq 0 ]]; then success=true; break; fi
-            echo "Render still catching up: $differences assets (attempt $attempt)"
-            sleep 25
-          done
-          if [[ "$success" != true ]]; then
-            echo 'Render did not converge to verified assets in the check window' >&2
+          origin=$(node scripts/release-manifest.mjs compare dist/release-manifest.json "$ORIGIN_URL")
+          if [[ "$origin" == current ]]; then
+            public=$(node scripts/release-manifest.mjs compare dist/release-manifest.json "$PUBLIC_URL")
+            if [[ "$public" != current ]]; then
+              echo '::error::Render caught up during validation. The custom domain still needs to converge.'
+              exit 1
+            fi
+            echo 'Render auto-deploy caught up during validation on both hostnames.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ -n "$RENDER_API_KEY" ]]; then
+            curl --fail --silent --show-error --max-time 35 --output /dev/null \
+              --header "Authorization: Bearer $RENDER_API_KEY" \
+              --header 'Content-Type: application/json' \
+              --data "$(jq -cn --arg sha "$EXPECTED_SHA" '{commitId:$sha}')" \
+              'https://api.render.com/v1/services/srv-dbnftjqjnfac73c9746g/deploys'
+          elif [[ -n "$RENDER_DEPLOY_HOOK_URL" ]]; then
+            # A hook ref would disable Render auto-deploy. With the existing
+            # branch hook, recheck main immediately before sending the request.
+            if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$EXPECTED_SHA" ]]; then
+              echo 'Deferred: main advanced before the branch hook.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            curl --fail --silent --show-error --max-time 35 --output /dev/null \
+              --request POST "$RENDER_DEPLOY_HOOK_URL"
+          else
+            echo '::error::Publication blocked. Configure a Render deploy credential.'
             exit 1
           fi
-          echo 'Render hostname now matches checked public assets' >> "$GITHUB_STEP_SUMMARY"
-          latest=$(git ls-remote https://github.com/"$GITHUB_REPOSITORY".git refs/heads/main | cut -f1)
-          if [[ "$latest" == "$expected" ]]; then
-            # Custom-domain CDN can lag Render; avoid triggering browser QA
-            # until the main public assets have reached visitors too.
-            custom_ready=false
-            for attempt in {1..6}; do
-              stale=0
-              for file in index.html assets/fighter-insights.js assets/fighter-power.css data/ufc-prospect-profiles.json; do
-                body=$(mktemp)
-                if ! curl --fail --location --silent --show-error --max-time 35 \
-                  "https://blackeyefightnews.com.au/$file?befn_custom_qa=$GITHUB_RUN_ID-$attempt" -o "$body" \
-                  || ! cmp -s "$file" "$body"; then
-                  stale=$((stale + 1))
-                fi
-                rm -f "$body"
-              done
-              if [[ "$stale" -eq 0 ]]; then custom_ready=true; break; fi
-              sleep 25
-            done
-            if [[ "$custom_ready" == true ]]; then
-              gh api --method POST \
-                "repos/$GITHUB_REPOSITORY/actions/workflows/verify-live-ufc-profiles.yml/dispatches" \
-                -f ref=main > /dev/null
-              echo 'Started independent post-deploy UFC desktop/mobile QA. Pending result.' >> "$GITHUB_STEP_SUMMARY"
-            else
-              echo 'Custom-domain CDN still converging; hourly production QA will recheck.' >> "$GITHUB_STEP_SUMMARY"
-            fi
-          else
-            echo 'Newer HEAD arrived; hourly live QA will evaluate the next release' >> "$GITHUB_STEP_SUMMARY"
+          echo 'requested=true' >> "$GITHUB_OUTPUT"
+          echo "Deploy requested for `$EXPECTED_SHA`." >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify the deployed revision on both public hostnames
+        if: steps.deploy.outputs.requested == 'true'
+        run: |
+          set -euo pipefail
+          manifest=dist/release-manifest.json
+          previous=()
+          if [[ -f "$RUNNER_TEMP/previous-release.json" ]]; then
+            previous=("$RUNNER_TEMP/previous-release.json")
           fi
+          for attempt in {1..12}; do
+            if node scripts/release-manifest.mjs verify "$manifest" "$ORIGIN_URL" "${previous[@]}" &&
+               node scripts/release-manifest.mjs verify "$manifest" "$PUBLIC_URL" "${previous[@]}"; then
+              echo 'Published: the candidate and built asset checks passed on both hostnames.' >> "$GITHUB_STEP_SUMMARY"
+              gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/verify-live-ufc-profiles.yml/dispatches" -f ref=main > /dev/null
+              exit 0
+            fi
+            sleep 20
+          done
+          echo '::error::Deployment did not match the validated candidate on both hostnames.'
+          exit 1
