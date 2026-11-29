@@ -1770,7 +1770,9 @@
     fights:Number.isInteger(v2.sample?.statFights)?v2.sample.statFights:null,
     // Place in their own division (owner, 29 Nov 2026): rank, size and chance to beat that division's average.
     divRank:Number.isInteger(v2.divisionRank)?v2.divisionRank:null,divOf:Number.isInteger(v2.divisionOf)?v2.divisionOf:null,
-    divWin:Number.isFinite(v2.divisionWin)?v2.divisionWin:null}:null,
+    divWin:Number.isFinite(v2.divisionWin)?v2.divisionWin:null,
+    // Score after each UFC fight and the peak (data/ufc-stats/rating-timeline.json via the stats build).
+    history:stats?.ratingHistory||null}:null,
    form:recent.map(x=>x.outcome),formLabel:recent.length===1?"Last UFC fight":"Last "+recent.length+" UFC fights",
    keyNumbers,recent,skills,pills,about,credentials:credentialsHTML(f),
    statsReady:!!stats||!ratedByBuild(f)};
