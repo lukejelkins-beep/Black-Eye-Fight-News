@@ -108,8 +108,25 @@ test("a boxing champion without a roster entry opens from the title tracker and 
 
 test("next fight comes from upcoming cards on or after today, else not announced",()=>{
  const n=PA.nextFightFor("agit-kabayel","boxing",data.upcoming,"2026-11-25");
- assert.equal(n.date,"2026-11-28");
+ assert.equal(n.date,"2026-11-28");assert.equal(n.days,3);
  assert.equal(PA.nextFightFor("agit-kabayel","boxing",data.upcoming,"2026-11-29"),null);
+});
+
+test("next-fight box: opponent, day and countdown, card; nothing when not booked",()=>{
+ assert.equal(PA.daysBetween("2026-11-29","2026-12-05"),6);assert.equal(PA.daysBetween("2026-11-29","x"),null);
+ assert.equal(PA.countdownText(0),"Today");assert.equal(PA.countdownText(1),"Tomorrow");
+ assert.equal(PA.countdownText(6),"In 6 days");assert.equal(PA.countdownText(21),"In 3 weeks");
+ assert.equal(PA.countdownText(62),"In 2 months");assert.equal(PA.countdownText(null),"");
+ assert.equal(PA.dayDateText("2026-12-05"),"Sat 5 Dec 2026");
+ const next={date:"2026-12-05",days:6,opponent:"Sharabutdin Magomedov",event:"UFC Fight Night: Adesanya vs Magomedov",promotion:"UFC",division:"Middleweight"};
+ const html=PA.nextHTML({next});
+ assert.match(html,/<section class="befn-pa-next" aria-label="Next fight">/);
+ assert.match(html,/>vs Sharabutdin Magomedov</);assert.match(html,/Sat 5 Dec 2026 · In 6 days/);
+ // The event title only repeats the matchup, so the box names the promotion instead.
+ assert.match(html,/>UFC · Middleweight</);assert.doesNotMatch(html,/Reported/);
+ const other=PA.nextHTML({next:{...next,opponent:"Someone Else",event:"UFC 335: Oliveira vs Lopes",division:"",reported:true}});
+ assert.match(other,/>UFC 335: Oliveira vs Lopes</);assert.match(other,/Reported, not confirmed/);
+ assert.equal(PA.nextHTML({next:null}),"");
 });
 
 test("deep links: the route puts the sport's Fighters hub behind a profile and closing lands there",()=>{
