@@ -218,12 +218,13 @@
  // ---------- HTML ----------
  const chip=o=>'<b class="befn-pa-chip is-'+(o==="W"?"w":o==="L"?"l":o==="NC"?"nc":"d")+'">'+esc(o)+'</b>';
  // Result tile for the last-five strip (owner, 29 Nov 2026): green win, red loss, grey draw, outlined no contest, with
- // the method under W and L. UFCStats does not split KO from TKO, so both read KO/TKO.
- const methodShort=t=>{t=String(t||"");return /\bdq\b|disqualif/i.test(t)?"DQ":/sub/i.test(t)?"SUB":/ko|tko|stoppage|doctor/i.test(t)?"KO/TKO":/dec/i.test(t)?"DEC":"";};
+ // the method under W and L. A UFC stoppage the stats build has classified arrives as "KO" or "TKO" (alone or before " · R2 4:58") and keeps
+ // that word (owner, 29 Nov 2026); any other stoppage wording, including UFCStats' own, still reads KO/TKO.
+ const methodShort=t=>{t=String(t||"").trim();const split=/^(KO|TKO)(?=$| ·)/.exec(t);return split?split[1]:/\bdq\b|disqualif/i.test(t)?"DQ":/sub/i.test(t)?"SUB":/ko|tko|stoppage|doctor/i.test(t)?"KO/TKO":/dec/i.test(t)?"DEC":"";};
  const tile=(o,method)=>{const k=o==="W"?"w":o==="L"?"l":o==="NC"?"nc":"d",how=(o==="W"||o==="L")?methodShort(method):"";
   // Colour says win or loss (owner, 29 Nov 2026), so the tile shows only how: DEC, KO/TKO, SUB; DRAW and NC say themselves.
   return '<span class="befn-pa-tile is-'+k+'">'+esc(k==="d"?"DRAW":k==="nc"?"NC":how||o)+'</span>';};
- const tileWords=(o,method)=>(o==="W"?"Win":o==="L"?"Loss":o==="NC"?"No contest":"Draw")+((o==="W"||o==="L")&&methodShort(method)?" by "+({DEC:"decision",SUB:"submission","KO/TKO":"KO or TKO",DQ:"disqualification"}[methodShort(method)]):"");
+ const tileWords=(o,method)=>(o==="W"?"Win":o==="L"?"Loss":o==="NC"?"No contest":"Draw")+((o==="W"||o==="L")&&methodShort(method)?" by "+({DEC:"decision",SUB:"submission",KO:"KO",TKO:"TKO","KO/TKO":"KO or TKO",DQ:"disqualification"}[methodShort(method)]):"");
  function oppFace(name,h){
   const url=(h.localImage&&h.localImage(name,"thumb"))||"";
   return '<span class="befn-pa-face" aria-hidden="true"><i>'+esc(initials(name))+'</i>'+

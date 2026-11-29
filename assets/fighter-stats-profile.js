@@ -10,7 +10,8 @@
  const eventTitle=t=>(scope.BEFNEventTitle||(x=>x))(t);
  const WINDOWS=[["last5","Last 5"],["l12","12 months"],["l36","36 months"],["career","Career"]];
  const PERIOD_VIEWS=[["last5","Last 5"],["last10","Last 10"],["career","Career"]];
- const METHOD={ko:"KO/TKO",sub:"Submission",dec:"Decision",draw:"Draw",nc:"No contest",dq:"DQ"};
+ // ko = knocked out, tko = stopped by referee/doctor/corner, ko_tko = a stoppage not yet classified as either
+ const METHOD={ko:"KO",tko:"TKO",ko_tko:"KO/TKO",sub:"Submission",dec:"Decision",draw:"Draw",nc:"No contest",dq:"DQ"};
  const cache=new Map();      // slug -> stats file (for the window switcher)
  const selected=new Map();   // slug -> chosen window
 
@@ -212,7 +213,8 @@
   const w=stats.windows?.[key]||{};const r=w.rates||{};
   const div=divisionOf(stats);
   const first=(stats.name||"").split(/\s+/)[0]||"Fighter";
-  const summary=w.fights?[record(w),(w.winsBy?.ko??0)+" KO/TKO",(w.winsBy?.sub??0)+" sub",
+  const by=w.winsBy||{};
+  const summary=w.fights?[record(w),(by.ko??0)+" KO",(by.tko??0)+" TKO",by.ko_tko?by.ko_tko+" KO/TKO":"",(by.sub??0)+" sub",
    w.statFights?(w.fights>w.statFights?w.statFights+" of "+w.fights+" with stats":""):"no stats"].filter(Boolean).join(" · "):"No fights in this window";
   const row=([k,name,unit,lower,sub])=>{
    const v=r[k],a=div?div.avg(k):null,show=unit==="pct"?pct:num;

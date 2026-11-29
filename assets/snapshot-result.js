@@ -18,6 +18,7 @@
   const f1 = v => v.toFixed(1);
   const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 
+  const STRIKE = ['ko', 'tko', 'ko_tko'];  // knocked out, stopped by referee/doctor/corner, not yet classified
   const FORM_GAP = 1.0;      // strike differential per minute needed to call one fighter the form fighter
   const MIN_PRIOR = 3;       // earlier stat-complete fights each fighter needs for the comparison
   const PRIOR_N = 5;         // earlier fights compared
@@ -70,8 +71,8 @@
       W: 0, L: 0, other: 0, koWins: 0, stopped: 0
     };
     for (const x of fights) {
-      if (x.outcome === 'W') { out.W++; if (x.method === 'ko') out.koWins++; }
-      else if (x.outcome === 'L') { out.L++; if (x.method === 'ko' || x.method === 'sub') out.stopped++; }
+      if (x.outcome === 'W') { out.W++; if (STRIKE.includes(x.method)) out.koWins++; }
+      else if (x.outcome === 'L') { out.L++; if (STRIKE.includes(x.method) || x.method === 'sub') out.stopped++; }
       else out.other++;
     }
     return out;
@@ -107,13 +108,13 @@
   }
 
   // The newest five fights up to and including the fight day (any fight with a result, stats or not), for the last-five strip.
-  const METHOD = { ko: 'KO', sub: 'SUB', dec: 'DEC', draw: 'DRAW', nc: 'NC', dq: 'DQ' };
+  const METHOD = { ko: 'KO', tko: 'TKO', ko_tko: 'KO/TKO', sub: 'SUB', dec: 'DEC', draw: 'DRAW', nc: 'NC', dq: 'DQ' };
   function lastFive(d, dateISO) {
     if (!d || !Array.isArray(d.fights)) return null;
     const rows = d.fights.filter(x => x && x.date && x.date <= dateISO && x.opponent).sort(byDateDesc).slice(0, 5).map(x => ({
       outcome: x.outcome === 'W' ? 'W' : x.outcome === 'L' ? 'L' : x.method === 'nc' ? 'NC' : 'D',
       opponent: surname(x.opponent),
-      method: (METHOD[x.method] || '') + ((x.method === 'ko' || x.method === 'sub') && x.endRound ? ' R' + x.endRound : '')
+      method: (METHOD[x.method] || '') + ((STRIKE.includes(x.method) || x.method === 'sub') && x.endRound ? ' R' + x.endRound : '')
     }));
     return rows.length ? rows : null;
   }
@@ -248,7 +249,7 @@
           rows: [
             ['Record', P[0].W + '–' + P[0].L + (P[0].other ? '–' + P[0].other : ''), P[1].W + '–' + P[1].L + (P[1].other ? '–' + P[1].other : '')],
             ['Strike diff / min', diffText(P[0].diffPm), diffText(P[1].diffPm)],
-            ['KO wins', String(P[0].koWins), String(P[1].koWins)],
+            ['KO/TKO wins', String(P[0].koWins), String(P[1].koWins)],
             ['Stopped', String(P[0].stopped), String(P[1].stopped)],
             ['Knockdowns, for–against', P[0].kd + '–' + P[0].kdAbs, P[1].kd + '–' + P[1].kdAbs]
           ] } });
@@ -282,8 +283,8 @@
     }
     // 4. The finish
     {
-      const mWord = fight.method === 'ko' ? 'KO/TKO' : fight.method === 'sub' ? 'Submission' : fight.method === 'dec' ? 'Decision' : '';
-      const finished = fight.method === 'ko' || fight.method === 'sub';
+      const mWord = fight.method === 'ko' ? 'KO' : fight.method === 'tko' ? 'TKO' : fight.method === 'ko_tko' ? 'KO/TKO' : fight.method === 'sub' ? 'Submission' : fight.method === 'dec' ? 'Decision' : '';
+      const finished = STRIKE.includes(fight.method) || fight.method === 'sub';
       const kdW = T[w].knockdowns, kdL = T[l].knockdowns, subW = T[w].subAttempts;
       const head = finished ? mWord + ' in round ' + fight.endRound + ' at ' + fight.endTime + '.' : mWord ? 'Went the distance: ' + plural(fight.rounds.length, 'round') + '.' : '';
       if (head) {

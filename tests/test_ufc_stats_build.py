@@ -348,7 +348,7 @@ class FreeResultsPath(unittest.TestCase):
         fights = m.results_only_fights(rows, self.BOUTS, {}, dt.date(2026, 1, 10), skipped)
         self.assertEqual([f["date"] for f in fights], ["2026-02-07"])
         self.assertEqual(fights[0]["resultSource"], "results")
-        self.assertEqual(fights[0]["method"], "ko")
+        self.assertEqual(fights[0]["method"], "ko_tko", "a bout not in the KO/TKO research stays lumped")
         self.assertEqual(fights[0]["winner"], "a")
         self.assertEqual(fights[0]["rounds"], [], "no measured rounds without the archive")
         self.assertFalse(fights[0]["statsComplete"])
@@ -546,7 +546,7 @@ class CertifiedResultOnlyBouts(unittest.TestCase):
         self.assertEqual(len(out), 1)
         f = out[0]
         self.assertEqual((f["winner"], f["method"], f["rounds"], f["statsComplete"], f["endRound"], f["seconds"]),
-                         ("a", "ko", [], False, None, None))
+                         ("a", "ko_tko", [], False, None, None))
         view = m.side_view(f, "a")
         self.assertEqual(view["outcome"], "W")
         self.assertFalse(m.is_rated(view), "a certified result-only win never feeds a rating")
@@ -659,3 +659,72 @@ def test_rating_timeline_ends_at_todays_score():
             m._timeline.clear()
     assert h["points"][-1] == ["2026-11-21", 70.0, 1, None, 0, None]
     assert len(same_day["points"]) == 1
+
+class KoTkoSplitTest(unittest.TestCase):
+    """data/ko-tko-classifications.json splits the provider's lumped ko_tko into KO and TKO, bout by bout."""
+
+    def bout(self, bout_id, method="ko_tko"):
+        return {"id": bout_id, "status": "completed", "eventDate": "2020-01-01", "event": "UFC Test",
+                "a": {"id": "1", "name": "Alpha One", "slug": "alpha-one"},
+                "b": {"id": "2", "name": "Bravo Two", "slug": "bravo-two"},
+                "result": {"method": method, "winnerId": "1", "round": 1, "time": "1:00"}}
+
+    def test_classified_bouts_become_ko_or_tko_and_unresolved_ones_stay_lumped(self):
+        split = m.ko_tko_split()
+        rows = json.loads((ROOT / "data/ko-tko-classifications.json").read_text())["rows"]
+        ko = next(r["boutId"] for r in rows if r["classification"] == "KO")
+        tko = next(r["boutId"] for r in rows if r["classification"] == "TKO")
+        archive = {"fighterA": "Alpha One", "rounds": []}
+        self.assertEqual(m.build_fight(archive, self.bout(ko), None)["method"], "ko")
+        self.assertEqual(m.build_fight(archive, self.bout(tko), None)["method"], "tko")
+        for unresolved in ("58870", "65115"):   # Poirier vs Pettis 2017, Saint Preux vs Jimmo: owner to rule
+            self.assertNotIn(unresolved, split)
+            self.assertEqual(m.build_fight(archive, self.bout(unresolved), None)["method"], "ko_tko")
+        self.assertEqual(m.build_fight(archive, self.bout("not-researched"), None)["method"], "ko_tko")
+        self.assertEqual(m.build_fight(archive, self.bout(ko, "submission"), None)["method"], "sub",
+                         "only the lumped code is ever split")
+
+    def test_the_split_covers_the_whole_research_file(self):
+        split = m.ko_tko_split()
+        rows = json.loads((ROOT / "data/ko-tko-classifications.json").read_text())["rows"]
+        self.assertEqual(len(split), sum(r["classification"] in ("KO", "TKO") for r in rows))
+        for r in rows:
+            if r["classification"] in ("KO", "TKO"):
+                self.assertEqual(split[str(r["boutId"])], r["classification"].lower())
+
+    def test_spot_checks_from_the_research(self):
+        split = m.ko_tko_split()
+        rows = json.loads((ROOT / "data/ko-tko-classifications.json").read_text())["rows"]
+        self.assertTrue(rows)
+        self.assertEqual(split["93635"], "tko", "Cortes Acosta vs Walker: event page over KO headlines")
+        self.assertEqual(split["62751"], "ko", "UFC 203 Miocic vs Overeem: event page over UFC.com prose")
+
+    def test_wins_and_losses_count_ko_and_tko_apart_but_the_rating_share_keeps_them_together(self):
+        def f(outcome, method):
+            return {"outcome": outcome, "method": method, "titleFight": False, "statsComplete": False, "rounds": [],
+                    "scorecards": None}
+        agg = m.aggregate([f("W", "ko"), f("W", "tko"), f("W", "tko"), f("W", "ko_tko"), f("W", "sub"),
+                           f("L", "tko"), f("L", "dec"), f("L", "ko")])
+        self.assertEqual(agg["winsBy"], {"ko": 1, "tko": 2, "ko_tko": 1, "sub": 1, "dec": 0, "dq": 0})
+        self.assertEqual(agg["lossesBy"], {"ko": 1, "tko": 1, "ko_tko": 0, "sub": 0, "dec": 1, "dq": 0})
+        self.assertEqual(agg["koWinShare"], 0.5, "KO, TKO and lumped KO/TKO wins per fight, as the ratings use")
+        self.assertEqual((agg["knockoutWinShare"], agg["tkoWinShare"]), (0.125, 0.25))
+        self.assertEqual(agg["koLossShare"], 0.25)
+        self.assertEqual((agg["knockoutLossShare"], agg["tkoLossShare"]), (0.125, 0.125))
+        self.assertEqual(agg["finishRate"], 1.0)
+        self.assertEqual(agg["finishedLosses"], 2)
+
+    def test_the_published_fighter_files_match_the_research_bout_for_bout(self):
+        rows = json.loads((ROOT / "data/ko-tko-classifications.json").read_text())["rows"]
+        want = {str(r["boutId"]): {"KO": "ko", "TKO": "tko"}.get(r["classification"], "ko_tko") for r in rows}
+        seen = {}
+        for path in (ROOT / "data/ufc-stats/fighters").glob("*.json"):
+            for fight in json.loads(path.read_text()).get("fights") or []:
+                if fight.get("boutId") in want:
+                    seen.setdefault(fight["boutId"], set()).add(fight["method"])
+                elif fight.get("method") in ("ko", "tko"):
+                    self.fail(f"{path.name} {fight.get('boutId')}: KO or TKO without a classification")
+        self.assertTrue(seen, "no researched bout found in the built files")
+        for bout_id, methods in seen.items():
+            self.assertEqual(methods, {want[bout_id]}, bout_id)
+

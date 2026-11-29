@@ -56,7 +56,9 @@ def durability_raw(window: dict):
     better for all. The first two must be measured."""
     r = ur.bounded(window.get("rates"), window)
     fights = window.get("fights") or 0
-    ko_losses = (window.get("lossesBy") or {}).get("ko")
+    by = window.get("lossesBy") or {}
+    counts = [by.get(m) for m in ur.STRIKE_FINISHES if m in by]
+    ko_losses = sum(counts) if counts and all(isinstance(c, (int, float)) for c in counts) else None
     ko_share = ko_losses / fights if fights and isinstance(ko_losses, (int, float)) else None
     parts = [(ur._between(r.get("kdAbs15"), 1.0, 0), .40), (ur._between(ko_share, .34, 0), .40),
              (ur._between(r.get("sapm"), 6.0, 1.2), .20)]

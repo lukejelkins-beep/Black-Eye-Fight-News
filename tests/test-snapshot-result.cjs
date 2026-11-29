@@ -14,7 +14,7 @@ assert.ok(m, 'model built');
 assert.deepStrictEqual(m.short, ['Procházka', 'Stirling']);
 assert.strictEqual(m.fight.T[0].sigLanded, 23); assert.strictEqual(m.fight.T[1].sigLanded, 48);
 assert.strictEqual(m.fight.T[1].legLanded, 31); assert.strictEqual(m.fight.T[0].legLanded, 12);
-assert.strictEqual(m.fight.method, 'ko'); assert.strictEqual(m.fight.endRound, 2); assert.strictEqual(m.fight.endTime, '4:58');
+assert.strictEqual(m.fight.method, 'ko_tko', 'newer than the KO/TKO research, so still lumped'); assert.strictEqual(m.fight.endRound, 2); assert.strictEqual(m.fight.endTime, '4:58');
 assert.deepStrictEqual(m.chips.slice(0, 4).map(c => c.big), ['+25', '1–0', '31–12', '9–0']);
 assert.ok(m.chips[0].small.includes('Stirling'));
 // form: Stirling came in ahead (about +4.2 a minute against about -0.3) and the result followed it
@@ -43,7 +43,7 @@ assert.ok(!/^Form/.test(m3.verdict.lead) && m3.verdict.mark.includes('out-landed
 assert.strictEqual(R.analyse(jp, ns, names, '2020-01-01', 1), null);
 // last five up to and including the fight, newest first
 const l5 = R.lastFive(jp, '2026-11-21');
-assert.deepStrictEqual(l5.map(x => x.outcome + ' ' + x.opponent + ' ' + x.method), ['L Stirling KO R2', 'L Ulberg KO R1', 'W Rountree KO R3', 'W Hill KO R3', 'L Pereira KO R2']);
+assert.deepStrictEqual(l5.map(x => x.outcome + ' ' + x.opponent + ' ' + x.method), ['L Stirling KO/TKO R2', 'L Ulberg KO R1', 'W Rountree KO R3', 'W Hill TKO R3', 'L Pereira TKO R2']);
 assert.strictEqual(R.lastFive(jp, '2025-01-18')[0].opponent, 'Hill', 'as of an earlier day, later fights are not included');
 
 // ---- synthetic files: build a stats file whose fights have chosen totals ----
