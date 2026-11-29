@@ -12,10 +12,11 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: fight-film-video-updates
-  cancel-in-progress: false
+  group: fight-results-refresh
+  queue: max
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

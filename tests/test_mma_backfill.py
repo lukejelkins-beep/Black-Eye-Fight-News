@@ -15,6 +15,11 @@ class ArchiveBackfillTests(unittest.TestCase):
         self.event={'id':'pfl-test','name':'PFL test','date':'2026-10-16',
                     'status':'completed','source':'https://www.ufcalendar.com/events/pfl-2026-10-16',
                     'expectedBouts':2,'partialCoverage':True}
+    def test_coverage_uses_the_saved_event_range(self):
+        message = m.coverage_summary([{"date":"2026-11-28"}, {"date":"2026-05-11"}])
+        self.assertIn("2026-05-11 to 2026-11-28", message)
+        self.assertNotIn("2026", m.coverage_summary([]))
+
     def test_date_windows(self):
         self.assertEqual(m.date_in('Fri 15 May ONE Friday Fights 154'),dt.date(2026,5,15) if False else None)
         self.assertEqual(m.date_in('Fri 15 May 2026 ONE Friday Fights 154'),dt.date(2026,5,15))
