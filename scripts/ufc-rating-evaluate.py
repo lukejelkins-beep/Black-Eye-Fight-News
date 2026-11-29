@@ -94,7 +94,8 @@ def snapshot(build, engine, cut):
                     "skills": r["skillsComposite"] if r.get("skillsComposite") is not None else
                               sum(pcts[k] * w[k] for k in have) / sum(w[k] for k in have) if len(have) >= 3 else None,
                     "pcts": pcts,
-                    "winrate": c["W"] / (c["W"] + c["L"]) if c["W"] + c["L"] else None}
+                    "winrate": c["W"] / (c["W"] + c["L"]) if c["W"] + c["L"] else None,
+                    "n": c["W"] + c["L"]}
             return out
     finally:
         build.ufc_ratings = real
