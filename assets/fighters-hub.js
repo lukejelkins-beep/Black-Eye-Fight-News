@@ -88,7 +88,7 @@
   s.innerHTML='<svg viewBox="0 0 90 120"><circle cx="45" cy="38" r="22"/><path d="M4 120c0-30 18-50 41-50s41 20 41 50z"/></svg>';
   return s;
  }
- const last5=f=>'<span class="fh-l5" aria-label="Last five: '+esc((f.last5||[]).join(" "))+'">'+
+ const last5=f=>'<span class="fh-l5" title="Last five fights, newest on the left" aria-label="Last five, newest first: '+esc((f.last5||[]).join(" "))+'">'+
   (f.last5||[]).map(o=>'<b class="is-'+(o==="W"?"w":o==="L"?"l":"d")+'">'+esc(o==="NC"?"N":o)+"</b>").join("")+"</span>";
  const nums=f=>'<span class="fh-nums">Form <b class="fh-red">'+form(f)+"</b> · Rating <b>"+ovr(f)+"</b></span>";
  const chip=f=>'<span class="fh-chip '+(STAGE[f.stage]||"")+'">'+esc(f.stage)+"</span>";
@@ -290,7 +290,7 @@
   }else h+=divisionHTML(st.view);
   h+='<p class="fh-foot">BEFN data of '+esc(dateText(d.asOf))+(d.rankingDate?" · UFC ranks of "+esc(dateText(d.rankingDate)):"")+
    ". Form is a percentile of how a fighter is going right now: 90 means going better than 90% of active UFC fighters. "+
-   "Rating is the BEFN rating: the chance to beat an average UFC fighter of the same sex.</p>";
+   "Rating is the BEFN rating: the chance to beat an average UFC fighter of the same sex. Last five results read newest on the left.</p>";
   mount.innerHTML=h;
  }
 
@@ -311,7 +311,7 @@
     mount.querySelector((inPhoneRow?".fh-sortrow ":".fh-ladder-head ")+'[data-fh-sort="'+k+'"]')?.focus({preventScroll:true});
     return;
    }
-   if(div){st.view=div.dataset.fhDiv;st.sort={key:"rank",dir:1};render(mount);mount.scrollIntoView({block:"start"});}
+   if(div){/* A division choice starts fresh: an old search would leave its results above the new page. */st.q="";st.view=div.dataset.fhDiv;st.sort={key:"rank",dir:1};render(mount);mount.scrollIntoView({block:"start"});}
    else if(sex){st.sex=sex.dataset.fhSex;render(mount);}
   });
  }

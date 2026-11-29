@@ -215,6 +215,10 @@
 #main .fp-row .fp-pcts{font-size:18px}
 #main .is-main .fp-row .fp-pcts{font-size:28px}#main .is-main .fp-row-vs{font-size:17px}
 #main .fp-bout[open] .fp-row{border-bottom:1px dashed var(--line,#d2dae2)}
+/* Says the card opens (MMA panel, 29 Nov 2026). The chevron flips with no transition: no new motion. */
+#main .fp-more{display:block;margin-top:8px;font:800 12px 'Inter',sans-serif;color:var(--ac,#b3001b)}
+#main .fp-more-open{display:none}#main .fp-bout[open] .fp-more-open{display:inline}#main .fp-bout[open] .fp-more-shut{display:none}
+#main .fp-more-chev{display:inline-block}#main .fp-bout[open] .fp-more-chev{transform:rotate(180deg)}
 #main .fp-body{padding:12px}
 #main .fp-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #main .fp-tiles div{background:#f2f4f6;border-radius:8px;padding:10px 12px;min-width:0}
