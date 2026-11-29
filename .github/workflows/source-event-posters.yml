@@ -75,7 +75,7 @@ jobs:
           done
       - name: Upload poster research audit
         if: always() && (github.event_name != 'schedule' || steps.cadence.outputs.due == 'true')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: missing-fight-poster-check
           path: qa/missing-poster-discovery.json

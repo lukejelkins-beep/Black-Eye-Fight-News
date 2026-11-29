@@ -23,7 +23,7 @@ jobs:
       - name: Certify both native fight corners, UFC outcomes and full round metric archives offline
         run: node scripts/verify-ufc-v4-baku-debut-certification.mjs
       - name: Retain independently certified fighter proofs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: befn-ufc-v4-baku-paired-full-career-certificates
           path: qa/ufc-v4-baku-tahir-jefferson-paired-certificates.json

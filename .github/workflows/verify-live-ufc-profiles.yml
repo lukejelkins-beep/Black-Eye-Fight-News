@@ -70,7 +70,7 @@ jobs:
         run: node "$GITHUB_WORKSPACE/tests/test-ufc-profile-visual.mjs"
       - name: Upload per-fighter desktop/mobile screenshots and reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: befn-live-ufc-profile-qa
           path: ${{ runner.temp }}/befn-live-release/qa/ufc-profile-screenshots/
