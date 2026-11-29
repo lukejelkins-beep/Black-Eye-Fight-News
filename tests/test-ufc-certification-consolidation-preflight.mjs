@@ -152,3 +152,16 @@ test('extension-cohort entries are accepted only when tagged and listed in the e
   const overlapping = { ...ext, approvedFighters: ['fighter-0'] };
   assert.throws(() => preflight(register({ newcomer: tagged }), approved, [], overlapping), /unapproved fighter/);
 });
+
+test('a weekly newcomer is accepted only as a tagged member of the owner-approved rolling state', () => {
+  const standing = { scope: 'ufc-standing-certification-rule', status: 'approved', approvedBy: 'user', cohort: 'ufc-rolling' };
+  const state = { scope: 'ufc-rolling-certification', cohort: 'ufc-rolling', members: { newcomer: { since: '2026-11-21' } } };
+  const tagged = { ...proof('200'), cohort: 'ufc-rolling' };
+  assert.equal(preflight(register({ newcomer: tagged }), approved, [], null, { standing, state }).canonicalEvidenceEntries, 1);
+  // not a member, untagged, no standing approval, or approved by anyone but the owner: refused
+  assert.throws(() => preflight(register({ stranger: tagged }), approved, [], null, { standing, state }), /unapproved fighter stranger/);
+  assert.throws(() => preflight(register({ newcomer: proof('200') }), approved, [], null, { standing, state }), /unapproved fighter newcomer/);
+  assert.throws(() => preflight(register({ newcomer: tagged }), approved, []), /unapproved fighter newcomer/);
+  assert.throws(() => preflight(register({ newcomer: tagged }), approved, [], null, { standing: { ...standing, approvedBy: 'bot' }, state }),
+    /unapproved fighter newcomer/);
+});
