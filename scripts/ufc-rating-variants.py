@@ -14,13 +14,14 @@ import datetime as dt
 import importlib.util
 import json
 import math
+import os
 import sys
 import tempfile
 import types
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path("/tmp/ufc-variants")
+OUT = Path(os.environ.get("UFC_VARIANTS_DIR", "/tmp/ufc-variants"))
 VARIANTS = {
     "current": {},   # the engine exactly as committed (scripts/ufc-prediction-calibrate.py uses this)
     # TITLE_NO_DRIFT is on in the engine since 26 Nov; "base" is the engine without it, as tested that day.
@@ -72,7 +73,9 @@ def run(names):
                 if not (x and z) or x["overall"] is None or z["overall"] is None:
                     continue
                 rows.append({"id": str(b["boutId"]), "fold": i, "date": b["date"], "y": 1 if b["outcome"] == "W" else 0,
-                             "d": x["overall"] - z["overall"]})
+                             "d": x["overall"] - z["overall"],
+                             # for scripts/ufc-market-odds-research.py: odds matching and the fight-count calibration test
+                             "a": b["a"], "b": b["b"], "na": x.get("n"), "nb": z.get("n")})
             print(name, cut, len(rows), file=sys.stderr, flush=True)
         (OUT / (name + ".json")).write_text(json.dumps(rows))
 
