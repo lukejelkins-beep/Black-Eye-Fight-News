@@ -51,8 +51,11 @@ const targets={
   }
 };
 const norm=s=>String(s||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
-function hist(slug){return profiles[slug].recentHistory.filter(h=>h.promotion==='ufc'&&h.boutId&&cache.bouts[h.boutId]?.org==='ufc'&&!/contender series/i.test(cache.bouts[h.boutId]?.event||''));}
-function gate(slug,e){return evaluateCareerEvidence(profiles[slug],hist(slug),census.fighters.find(x=>x.slug===slug)?.lastUfcFight,approval.rosterAsOf,e,cache.bouts,approval.rosterAsOf).independentlyVerified;}
+// Pinned to its certification date (2026-11-15): later fights (e.g. 21 Nov 2026 bouts) are the pipeline's next job, not part of this frozen proof.
+const CUTOFF='2026-11-15';
+const rosterLastAt=slug=>{const c=census.fighters.find(x=>x.slug===slug);return c?.lastUfcFight<=CUTOFF?c.lastUfcFight:(c?.recent||[]).map(r=>r.date).filter(d=>d<=CUTOFF).sort().at(-1);};
+function hist(slug){return profiles[slug].recentHistory.filter(h=>h.promotion==='ufc'&&String(h.date).slice(0,10)<=CUTOFF&&h.boutId&&cache.bouts[h.boutId]?.org==='ufc'&&!/contender series/i.test(cache.bouts[h.boutId]?.event||''));}
+function gate(slug,e){return evaluateCareerEvidence(profiles[slug],hist(slug),rosterLastAt(slug),approval.rosterAsOf,e,cache.bouts,approval.rosterAsOf).independentlyVerified;}
 test('wave65 four UFC careers preserve 16 exact pinned fighter/fight IDs, both original corners, outcomes and measured rounds',()=>{
  assert.equal(approval.approvedFighters.length,783);
  const fightURLs=[];

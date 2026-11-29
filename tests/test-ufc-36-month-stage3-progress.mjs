@@ -852,12 +852,14 @@ test('Park five-bout career reconciles both UFC Vancouver native representations
   'The duplicate must come from the exact same official event');
 });
 
-test('Aleksandre Topuria has exactly two completed UFC fights with native 373 and independent source identity',()=>{
+test('Aleksandre Topuria has exactly two completed UFC fights in the certification window with native 373 and independent source identity',()=>{
  const load=p=>JSON.parse(readFileSync(new URL('../data/'+p,import.meta.url),'utf8'));
  const evidence=load('ufc-independent-full-career-verification.json').fighters['aleksandre-topuria'];
  const fighter=load('ufcalendar-fighter-research.json').profiles['aleksandre-topuria'];
  const index=load('ufcalendar-rich-progress.json').bouts;
- const rows=fighter.recentHistory.filter(x=>x.promotion==='ufc');
+ // Only fights inside the window this proof covers (to 14 Nov 2026): a later fight in the research file (his 21 Nov 2026
+ // bout, not yet saved or proven) is the pipeline's next job and must not change this frozen check.
+ const rows=fighter.recentHistory.filter(x=>x.promotion==='ufc'&&String(x.date).slice(0,10)<='2026-11-14');
  const verified=(source,cache=index)=>evaluateCareerEvidence(fighter,rows,
   '2025-11-22','2026-11-14',source,cache).independentlyVerified;
  assert.equal(rows.length,2);
