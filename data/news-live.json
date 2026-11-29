@@ -1,13 +1,14 @@
 {
-  "attemptedAt": "2026-11-29T16:36:13.999637+00:00",
-  "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00",
+  "attemptedAt": "2026-11-29T17:26:32.322340+00:00",
+  "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00",
   "sources": [
     {
       "name": "World Boxing News",
       "sport": "boxing",
-      "ok": false,
-      "lastSuccessfulAt": "2026-11-29T15:52:09.970721+00:00",
-      "error": "www.worldboxingnews.net: mismatched tag: line 93, column 2"
+      "ok": true,
+      "items": 10,
+      "feedUrl": "https://www.worldboxingnews.net/feed/",
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "MMA Fighting",
@@ -15,15 +16,15 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmafighting.com/rss/index.xml",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "MMA Junkie",
       "sport": "mma",
       "ok": true,
-      "items": 8,
+      "items": 9,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Ammajunkie.usatoday.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "Sherdog",
@@ -31,7 +32,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.sherdog.com/rss/news.xml",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "UFC",
@@ -39,7 +40,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.ufc.com/rss/news",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "ONE MMA",
@@ -47,7 +48,7 @@
       "ok": true,
       "items": 8,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "ONE Submission Grappling",
@@ -62,7 +63,7 @@
       "ok": true,
       "items": 8,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Acagewarriors.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "RIZIN",
@@ -70,7 +71,7 @@
       "ok": true,
       "items": 5,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Ajp.rizinff.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "KSW",
@@ -78,14 +79,14 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Akswmma.com%2Fen&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "ADCC",
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "adcombat.com: mismatched tag: line 93, column 2 | www.bing.com: No recent, source-verified articles"
+      "error": "adcombat.com: No recent, source-verified articles | www.bing.com: No recent, source-verified articles"
     },
     {
       "name": "NCAA Division I Wrestling",
@@ -93,7 +94,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.ncaa.com/news/wrestling-men/d1/rss.xml",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "NCAA Division II Wrestling",
@@ -114,7 +115,7 @@
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.bing.com: No recent, source-verified articles"
+      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "IBJJF",
@@ -126,10 +127,9 @@
     {
       "name": "FloGrappling",
       "sport": "grappling",
-      "ok": true,
-      "items": 3,
-      "feedUrl": "https://www.bing.com/news/search?q=site%3Aflograppling.com%2Farticles&format=rss",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "ok": false,
+      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00",
+      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "Real American Freestyle",
@@ -151,7 +151,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.onefc.com/category/live-results/feed/",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "Bloody Elbow",
@@ -159,7 +159,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bloodyelbow.com/feed",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "MMA Weekly",
@@ -167,7 +167,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmaweekly.com/feed",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "GracieMag",
@@ -175,14 +175,15 @@
       "ok": true,
       "items": 8,
       "feedUrl": "https://www.graciemag.com/feed/",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "D3 Wrestle",
       "sport": "grappling",
-      "ok": false,
-      "lastSuccessfulAt": "2026-11-29T15:52:09.970721+00:00",
-      "error": "d3wrestle.com: mismatched tag: line 93, column 2"
+      "ok": true,
+      "items": 8,
+      "feedUrl": "https://d3wrestle.com/feed",
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "BoxingScene",
@@ -190,7 +191,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingscene.com/feed",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "BBC Sport Boxing",
@@ -198,7 +199,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://feeds.bbci.co.uk/sport/boxing/rss.xml",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "Boxing News 24",
@@ -206,7 +207,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingnews24.com/feed/",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "Boxing Insider",
@@ -214,7 +215,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxinginsider.com/feed/",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "The Guardian Boxing",
@@ -222,7 +223,7 @@
       "ok": true,
       "items": 7,
       "feedUrl": "https://www.theguardian.com/sport/boxing/rss",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "BBC Sport MMA",
@@ -230,7 +231,7 @@
       "ok": true,
       "items": 5,
       "feedUrl": "https://www.bbc.co.uk/sport/mixed-martial-arts/rss.xml",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "MMA News",
@@ -238,7 +239,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmanews.com/feed",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     },
     {
       "name": "Cageside Press",
@@ -246,10 +247,50 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.cagesidepress.com/feed/",
-      "lastSuccessfulAt": "2026-11-29T16:36:13.999637+00:00"
+      "lastSuccessfulAt": "2026-11-29T17:26:32.322340+00:00"
     }
   ],
   "articles": [
+    {
+      "id": "afb87fc0639a9ab055f7",
+      "title": "Matt Brown offers advice to Navajo Stirling amid calls for him to fight Carlos Ulberg next",
+      "url": "https://www.mmafighting.com/ufc/523365/matt-brown-offers-advice-to-navajo-stirling-amid-calls-for-him-to-fight-carlos-ulberg-next",
+      "source": "MMA Fighting",
+      "sport": "mma",
+      "publishedAt": "2026-11-29T17:00:00+00:00",
+      "score": 1,
+      "image": {
+        "url": "https://platform.mmafighting.com/wp-content/uploads/sites/109/2026/11/gettyimages-2306254347.jpg?quality=90&strip=all&crop=0,0,100,100",
+        "alt": "Article image: Matt Brown offers advice to Navajo Stirling amid calls for him to fight Carlos Ulberg next",
+        "credit": "",
+        "sourceUrl": "https://www.mmafighting.com/ufc/523365/matt-brown-offers-advice-to-navajo-stirling-amid-calls-for-him-to-fight-carlos-ulberg-next",
+        "kind": "publisher",
+        "checkedAt": "2026-11-29T17:26:32.322340+00:00"
+      },
+      "summaryCheckedAt": "2026-11-29T17:26:32.322340+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Navajo Stirling might soon find himself in a tough position.",
+        "“Every guy I’ve ever trained with in my weight class, I’m like if you’re my friend, I wouldn’t fight you for $10 million or $50 million.",
+        "My friends are my friends and I’m as loyal as can be."
+      ],
+      "firstSeenAt": "2026-11-29T17:26:32.322340+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "5d3c24fbd1b68a367ee1",
+      "title": "Joe Cordina Wants Main Card Slot on Fury vs. Joshua",
+      "url": "https://www.boxingnews24.com/2026/11/joe-cordina-wants-main-card-slot-on-fury-vs-joshua/",
+      "source": "Boxing News 24",
+      "sport": "boxing",
+      "publishedAt": "2026-11-29T16:51:01+00:00",
+      "score": 0,
+      "image": null,
+      "summaryCheckedAt": "2026-11-29T17:26:32.322340+00:00",
+      "summaryQualityVersion": 3,
+      "firstSeenAt": "2026-11-29T17:26:32.322340+00:00",
+      "coverage": 1
+    },
     {
       "id": "e8c925c4ec16225347b9",
       "title": "Artem Lobov blames Khabib Nurmagomedov for escalating infamous confrontation: ‘He came back with 10 people’",
@@ -266,13 +307,13 @@
         "kind": "publisher",
         "checkedAt": "2026-11-29T16:36:13.999637+00:00"
       },
-      "summaryCheckedAt": "2026-11-29T16:36:13.999637+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Artem Lobov still remembers the part he played in one of the ugliest incidents in UFC history.",
         "Nurmagomedov and McGregor eventually settled their feud at UFC 229, with Nurmagomedov submitting McGregor in the fourth round.",
         "Years later, Lobov later broke ties with McGregor over a whiskey business dispute that Lobov claims also involved acts and threats of violence on McGregor’s part."
       ],
+      "summaryCheckedAt": "2026-11-29T16:36:13.999637+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T16:36:13.999637+00:00",
       "coverage": 1
     },
@@ -331,13 +372,13 @@
         "kind": "publisher",
         "checkedAt": "2026-11-29T15:52:09.970721+00:00"
       },
-      "summaryCheckedAt": "2026-11-29T15:52:09.970721+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Tyson Fury’s sons Prince and Tyson Jnr impressed on their boxing debuts on the Isle of Man, eleven years to the day after their father became world heavyweight champion.",
         "Prince, 15, and ten-year-old Tyson Jnr, known affectionately as ‘Tutty’ by the Fury family, appeared on the same amateur boxing show on Saturday night.",
         "The pair represented Manx ABC in front of a sold-out crowd at the Villa Marina in Douglas, with their mother, Paris Fury, there to support them."
       ],
+      "summaryCheckedAt": "2026-11-29T15:52:09.970721+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T15:52:09.970721+00:00",
       "coverage": 1
     },
@@ -573,6 +614,56 @@
       "coverage": 1
     },
     {
+      "id": "f29472638f634cf10381",
+      "title": "UFC 335: Baisangur Susurkaev out, but Damian Pinas still will fight, manager says",
+      "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/11/29/ufc-335-damian-pinas-needs-new-opponent-baisangur-susurkaev-out/93006517007/",
+      "source": "MMA Junkie",
+      "sport": "mma",
+      "publishedAt": "2026-11-29T08:37:00+00:00",
+      "score": 1,
+      "sourceMethod": "Bing News indexed MMA Junkie original",
+      "timeBasis": "Bing News feed timestamp",
+      "image": null,
+      "summaryCheckedAt": "2026-11-29T17:26:32.322340+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Damian Pinas (11-1 MMA, 3-0 UFC) was scheduled to fight Baisangur Susurkaev (12-0 MMA, 3-0 UFC), a matchup that was booked after each accused the other of previously ducking the booking."
+      ],
+      "firstSeenAt": "2026-11-29T17:26:32.322340+00:00",
+      "coverage": 1,
+      "fighterImage": {
+        "url": "assets/img/ufc/baisangur-susurkaev-card.webp",
+        "name": "Baisangur Susurkaev",
+        "kind": "cached-fighter",
+        "credit": "File photo of Baisangur Susurkaev (owner-cleared)"
+      }
+    },
+    {
+      "id": "d3557b72317c953eaf05",
+      "title": "Jon Anik believes in his heart that Josh Hokit will become UFC champion",
+      "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/11/29/jon-anik-dubs-josh-hokit-future-ufc-champion/92977267007/",
+      "source": "MMA Junkie",
+      "sport": "mma",
+      "publishedAt": "2026-11-29T07:15:00+00:00",
+      "score": 4,
+      "sourceMethod": "Bing News indexed MMA Junkie original",
+      "timeBasis": "Bing News feed timestamp",
+      "image": null,
+      "summaryCheckedAt": "2026-11-29T17:26:32.322340+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Hokit (10-1 MMA, 4-1 UFC) fell short in his title fight against heavyweight champion Ciryl Gane (15-2 MMA, 12-2 UFC) earlier this month at Madison Square Garden in New York."
+      ],
+      "firstSeenAt": "2026-11-29T17:26:32.322340+00:00",
+      "coverage": 1,
+      "fighterImage": {
+        "url": "assets/img/ufc/josh-hokit-card.webp",
+        "name": "Josh Hokit",
+        "kind": "cached-fighter",
+        "credit": "File photo of Josh Hokit (owner-cleared)"
+      }
+    },
+    {
       "id": "e8b52d25e77e0d9db7d1",
       "title": "Fury and Joshua Have Zero Reason to Fight Agit Kabayel",
       "url": "https://www.boxingnews24.com/2026/11/fury-and-joshua-have-zero-reason-to-fight-agit-kabayel/",
@@ -701,7 +792,7 @@
       "publishedAt": "2026-11-29T04:34:33+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-11-29T04:40:55.689905+00:00",
+      "summaryCheckedAt": "2026-11-29T17:26:32.322340+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T04:40:55.689905+00:00",
       "coverage": 1
@@ -1837,10 +1928,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryPoints": [
-        "Ulberg, 36, won the title in April by knocking out Jiri Prochazka, but hasn't had the opportunity to defend the title yet due to injury."
-      ],
-      "summaryCheckedAt": "2026-11-29T04:40:55.689905+00:00",
+      "summaryCheckedAt": "2026-11-29T17:26:32.322340+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-28T16:27:14.547075+00:00",
       "coverage": 1,
@@ -1849,7 +1937,10 @@
         "name": "Cody Garbrandt",
         "kind": "cached-fighter",
         "credit": "File photo of Cody Garbrandt (owner-cleared)"
-      }
+      },
+      "summaryPoints": [
+        "Ulberg, 36, won the title in April by knocking out Jiri Prochazka, but hasn't had the opportunity to defend the title yet due to injury."
+      ]
     },
     {
       "id": "f7380f9cfd8f07d713a0",
@@ -2818,12 +2909,12 @@
       "publishedAt": "2026-11-27T14:19:51+00:00",
       "score": 0,
       "image": null,
+      "summaryCheckedAt": "2026-11-29T17:26:32.322340+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Not Hearn, Warren or Dana White: the BBBoC confirms former sailing veteran Ross Daniel of Sela is the licensed promoter for Fury vs Joshua in Cardiff.",
         "The official promoter of the December 11 Tyson Fury-Anthony Joshua event has been confirmed to BoxingScene by the British Boxing Board of Control."
       ],
-      "summaryCheckedAt": "2026-11-29T04:40:55.689905+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-27T14:59:15.223915+00:00",
       "coverage": 1
     },
@@ -2957,7 +3048,7 @@
         "credit": "",
         "sourceUrl": "https://www.worldboxingnews.com/junior-butterbean-jamie-campbell/",
         "kind": "publisher",
-        "checkedAt": "2026-11-28T16:27:14.547075+00:00"
+        "checkedAt": "2026-11-29T17:26:32.322340+00:00"
       },
       "summaryPoints": [
         "A heavyweight going by the name of Junior Butterbean lasted just 74 seconds against a man he described as a “mountain of muscle” in the bizarre world of celebrity boxing.",
@@ -3084,11 +3175,11 @@
       "publishedAt": "2026-11-27T12:13:15+00:00",
       "score": 1,
       "image": null,
+      "summaryCheckedAt": "2026-11-29T17:26:32.322340+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Tyson Fury is medically cleared to fight Anthony Joshua in December after the bout was put in jeopardy by claims of a schizophrenia diagnosis."
       ],
-      "summaryCheckedAt": "2026-11-29T04:40:55.689905+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-27T12:36:00.706464+00:00",
       "updatedAt": "2026-11-27T14:59:15.223915+00:00",
       "coverage": 1
@@ -3377,7 +3468,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-11-29T04:40:55.689905+00:00",
+      "summaryCheckedAt": "2026-11-29T17:26:32.322340+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-27T14:59:15.223915+00:00",
       "coverage": 1,
@@ -4349,7 +4440,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-11-29T04:40:55.689905+00:00",
+      "summaryCheckedAt": "2026-11-29T17:26:32.322340+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-27T02:10:13.627309+00:00",
       "coverage": 1,
@@ -5055,7 +5146,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-11-29T04:40:55.689905+00:00",
+      "summaryCheckedAt": "2026-11-29T17:26:32.322340+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-26T13:54:19.740031+00:00",
       "coverage": 1,
@@ -5352,7 +5443,7 @@
       "publishedAt": "2026-11-26T00:05:47+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-11-29T04:40:55.689905+00:00",
+      "summaryCheckedAt": "2026-11-29T17:26:32.322340+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-26T00:28:40.898613+00:00",
       "coverage": 1,
@@ -6433,100 +6524,6 @@
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-25T11:32:31.018174+00:00",
       "coverage": 1
-    },
-    {
-      "id": "4c4c7f6b845d9d501f47",
-      "title": "Elijah Smith details quick UFC re-signing after fighting out contract: 'I played my cards right'",
-      "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/11/25/ufc-news-elijah-smith-gilbert-re-signing/92944983007/",
-      "source": "MMA Junkie",
-      "sport": "mma",
-      "publishedAt": "2026-11-25T11:26:00+00:00",
-      "score": 1,
-      "sourceMethod": "Bing News indexed MMA Junkie original",
-      "timeBasis": "Bing News feed timestamp",
-      "image": null,
-      "summaryCheckedAt": "2026-11-29T13:00:36.831381+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-11-25T19:24:38.893559+00:00",
-      "coverage": 1,
-      "fighterImage": {
-        "url": "assets/img/ufc/elijah-smith-card.webp",
-        "name": "Elijah Smith",
-        "kind": "cached-fighter",
-        "credit": "File photo of Elijah Smith (owner-cleared)"
-      },
-      "summaryPoints": [
-        "Elijah Smith gathered a lot of attention when he revealed the UFC made him fight out his contract despite his 3-0 record."
-      ]
-    },
-    {
-      "id": "56fb55a36dc7a703dc36",
-      "title": "Oleksandr Usyk’s former promoter advises against David Benavidez clash",
-      "url": "https://www.boxingscene.com/articles/oleksandr-usyks-former-promoter-advises-against-david-benavidez-clash",
-      "source": "BoxingScene",
-      "sport": "boxing",
-      "publishedAt": "2026-11-25T11:23:29+00:00",
-      "score": 0,
-      "image": null,
-      "summaryCheckedAt": "2026-11-29T04:40:55.689905+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-11-25T11:32:31.018174+00:00",
-      "coverage": 1,
-      "summaryPoints": [
-        "Usyk's former promoter Alex Krassyuk says a cruiserweight clash with David Benavidez isn't worth the risk as the Ukrainian legend nears 40."
-      ]
-    },
-    {
-      "id": "41cb2f6d124ea95ac2cf",
-      "title": "Ryan Garcia Hounds Devin Haney With Victor Conte VADA Conspiracy",
-      "url": "https://www.worldboxingnews.com/ryan-garcia-devin-haney-vada-conte/",
-      "source": "World Boxing News",
-      "sport": "boxing",
-      "publishedAt": "2026-11-25T11:01:40+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://www.worldboxingnews.com/wp-content/uploads/2026/11/haneys-garcia.jpg",
-        "alt": "Ryan Garcia Hounds Devin Haney With Victor Conte VADA Conspiracy",
-        "credit": "",
-        "sourceUrl": "https://www.worldboxingnews.com/ryan-garcia-devin-haney-vada-conte/",
-        "kind": "publisher",
-        "checkedAt": "2026-11-27T12:36:00.706464+00:00"
-      },
-      "summaryPoints": [
-        "Ryan Garcia intensifies his pursuit of Devin Haney over VADA testing, pushing a Victor Conte conspiracy theory and offering $100k for evidence.",
-        "Garcia has since called for an investigation into the Haneys, offered a cash reward for evidence, and even volunteered to take Devin’s place in his upcoming fight.",
-        "Garcia believes there’s more to the Haneys’ change of heart over VADA following the death of Conte."
-      ],
-      "summaryCheckedAt": "2026-11-25T11:32:31.018174+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-11-25T11:32:31.018174+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "054ed0d4f439ff777ec0",
-      "title": "‘Elevate My Name’ – Detchawalit Hunts Contract-Clinching Win Against Yodkhunpon At The Inner Circle 40",
-      "url": "https://www.onefc.com/news/elevate-my-name-detchawalit-hunts-contract-clinching-win-against-yodkhunpon-at-the-inner-circle-40/",
-      "source": "ONE MMA",
-      "sport": "mma",
-      "publishedAt": "2026-11-25T10:34:48+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://cdn.onefc.com/wp-content/uploads/2026/07/Detchawalit-Silkmuaythai-Tom-Casse-The-Inner-Circle-21-6-1200x800.jpg",
-        "alt": "Detchawalit Silkmuaythai throws a head kick on Tom Casse at The Inner Circle 21",
-        "credit": "",
-        "sourceUrl": "https://www.onefc.com/news/elevate-my-name-detchawalit-hunts-contract-clinching-win-against-yodkhunpon-at-the-inner-circle-40/",
-        "kind": "publisher",
-        "checkedAt": "2026-11-26T12:22:51.870512+00:00"
-      },
-      "summaryPoints": [
-        "Five straight wins have put a main roster deal in his crosshairs.",
-        "Every young contender eventually meets his true measuring stick.",
-        "For Detchawalit Silkmuaythai , it arrives in the form of a two-time K-1 Champion."
-      ],
-      "summaryCheckedAt": "2026-11-25T11:32:31.018174+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-11-25T11:32:31.018174+00:00",
-      "coverage": 1
     }
   ],
   "resultReports": [
@@ -7355,11 +7352,11 @@
     }
   ],
   "leads": {
-    "newest": "https://www.mmafighting.com/ufc/523880/artem-lobov-blames-khabib-nurmagomedov-for-escalating-infamous-confrontation-he-came-back-with-10-people",
+    "newest": "https://www.mmafighting.com/ufc/523365/matt-brown-offers-advice-to-navajo-stirling-amid-calls-for-him-to-fight-carlos-ulberg-next",
     "mostCovered": null
   },
   "deduplication": {
-    "checkedAt": "2026-11-29T16:36:13.999637+00:00",
+    "checkedAt": "2026-11-29T17:26:32.322340+00:00",
     "removedArticles": 2,
     "removedResultReports": 0,
     "examples": [
