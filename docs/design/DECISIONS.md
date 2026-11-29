@@ -2,6 +2,9 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-29 — Why a prediction is low confidence (scoring preview, not merged)
+- Owner, from the selector: "Add the reason". A low-confidence pick says why in one line under the bar, from the build's own rule (a fighter with fewer than 3 UFC fights or no known birth date): "Low confidence: Tuchalov has 1 UFC fight. Picks are surer with 3 UFC fights and a known age for both." Panel round 4 asked why a 64% pick was low and a 65% one was not. — Owner; Claude.
+
 ## 2026-11-28 — Percentiles without "%", and phone boards (scoring preview, not merged)
 - After the third panel round the top complaint was "too many percentages". Owner ("Yes please do both"): only a win chance carries "%". Every percentile (Results, Striking, Wrestling, Grappling, Form, on profiles, boards, the hub and fight cards) prints as a plain whole number from 1 to 99, explained as "better than 87 in 100 rated UFC men". This changes rule 2 of the rule book, which had whole percentages. Real shares (takedown accuracy, finish rate) keep "%".
 - The Stats tab names both comparison groups in one line ("Better than 87 in 100 rated UFC men · 88 in 100 featherweights").
