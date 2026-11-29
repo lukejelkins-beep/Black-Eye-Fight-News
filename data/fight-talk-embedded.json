@@ -1,13 +1,13 @@
 {
-  "attemptedAt": "2026-11-29T09:24:28.306Z",
-  "checkedAt": "2026-11-29T09:24:28.306Z",
+  "attemptedAt": "2026-11-29T17:59:16.103Z",
+  "checkedAt": "2026-11-29T17:59:16.103Z",
   "windowDays": 28,
-  "articlesChecked": 29,
+  "articlesChecked": 30,
   "publisherFeedsChecked": 3,
-  "publisherFeedsFailed": 0,
-  "rssArticleCandidates": 44,
+  "publisherFeedsFailed": 1,
+  "rssArticleCandidates": 15,
   "publisherSourcesConfigured": 33,
-  "linksFound": 16,
+  "linksFound": 12,
   "newEmbedsVerified": 0,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
@@ -95,6 +95,25 @@
       "embedVerified": true,
       "linkPriority": 55,
       "url": "https://x.com/CageWarriors/status/2121717244820353198"
+    },
+    {
+      "type": "post",
+      "platform": "Instagram",
+      "sport": "mma",
+      "name": "Original Instagram post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-11-28T15:14:16+00:00",
+      "discoveredAt": "2026-11-29T12:15:10.858Z",
+      "sourcePublisher": "ONE Championship",
+      "evidenceUrl": "https://www.onefc.com/features/the-best-pictures-from-the-inner-circle-40/",
+      "summary": "Original social post linked in ONE Championship coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://www.instagram.com/reel/DgPxt9luhlM/"
     },
     {
       "type": "post",
@@ -2310,25 +2329,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/Df4cdtsupCJ/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-11-23T13:14:46+00:00",
-      "discoveredAt": "2026-11-23T15:06:54.199Z",
-      "sourcePublisher": "ONE Championship",
-      "evidenceUrl": "https://www.onefc.com/news/i-can-climb-back-jarred-brooks-praises-pacio-plots-return-to-strawweight-gold/",
-      "summary": "Original social post linked in ONE Championship coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/reel/Df4v2N_TCVB/"
     }
   ],
   "seenOriginals": [
@@ -3935,6 +3935,10 @@
     {
       "url": "https://www.instagram.com/reel/DXqxWRwkeZZ/",
       "firstSeen": "2026-11-29T02:46:29.169Z"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgPxt9luhlM/",
+      "firstSeen": "2026-11-29T12:15:10.858Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."

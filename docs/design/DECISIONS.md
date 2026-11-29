@@ -9,6 +9,8 @@ Format: date — decision — who — where it shows up.
 - It commits by itself rather than opening a draft PR each week (owner: "Itself"), because it only recalculates data already on `main`.
 - Owner chose "Monthly history refresh", then asked for weekly — PR for branch feat/rating-timeline-monthly-20261129.
 
+## 2026-11-29 — "KO/TKO" result tile wraps instead of clipping
+- Owner, 29 Nov 2026 (picked "Fix KO/TKO tile clipping"): in the profile's last-five strip a "KO/TKO" tile (a stoppage not yet classified) was cut to "KO/TK" at phone width. Now it breaks after the slash onto two lines inside the same 32 px tile ("KO/" over "TKO"). No new size, colour or font; KO, TKO, SUB and DEC tiles are unchanged. Shows on UFC fighter profiles.
 ## 2026-11-29 — Next fight is a box in the profile hero, shown only when a bout is booked
 - Testers' most-requested change was a next-fight box with "Not booked yet". The owner kept the 28 Nov rule (no line when nothing is booked) and chose "Box, booked only".
 - The one-line "Next fight: vs X · date" becomes a raised dark panel with the sport's accent on its left edge: "Next fight" label, "vs Opponent" in Oswald, "Sat 5 Dec 2026 · In 6 days", then the card (the event title, or the promotion when the title only repeats the matchup) and the division. It is its own cell in the hero grid: under the name on desktop, and full width under the picture row on a phone, where the name column was too narrow for it. A reported bout carries a "Reported, not confirmed" tag. Still from `data/upcoming-cards.json` on or after today (`nextFightFor`, `nextHTML` in `assets/fighter-profile-a.js`).

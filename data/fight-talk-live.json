@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-11-29T09:03:50.411Z",
-  "checkedAt": "2026-11-29T09:03:50.411Z",
-  "updatedAt": "2026-11-29T05:15:01.297506Z",
+  "attemptedAt": "2026-11-29T17:28:14.645Z",
+  "checkedAt": "2026-11-29T13:16:48.410Z",
+  "updatedAt": "2026-11-29T12:04:03Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 6,
+  "sourcesChecked": 0,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
-      "state": "connected",
-      "checked": 6,
+      "state": "not-scheduled",
+      "checked": 0,
       "failed": 0,
-      "configured": 6,
-      "message": "6 of 6 scheduled sources checked."
+      "configured": 0,
+      "message": "0 of 0 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 27,
+      "configured": 9,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 43,
+      "configured": 17,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -54,22 +54,69 @@
   "failures": [],
   "rollingScan": {
     "directoryEntries": 449,
-    "scheduledEntries": 84,
-    "batchIndex": 0,
+    "scheduledEntries": 29,
+    "batchIndex": 5,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 5,
     "nominalCycleMinutes": 30,
     "scheduledByPlatform": {
-      "Instagram": 43,
-      "Bluesky": 6,
-      "X": 27,
-      "Threads": 8
+      "Instagram": 17,
+      "X": 9,
+      "Threads": 3
     },
-    "directlyChecked": 6,
+    "directlyChecked": 0,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3h6fifp5o2d",
+      "cid": "bafyreidoyhttxky2spkcz4gwuaqqitr7jsecogmxr4mkobkoctjkul7uji",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Navajo Stirling urged to leave City Kickboxing after coach blocked Carlos Ulberg fight",
+      "postedAt": "2026-11-29T12:04:03Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3h6fifp5o2d",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3gz4sat2k24",
+      "cid": "bafyreieojjfsutfrh7wkcarongyvlpeb325toeqseppwe6lerezpj6itpe",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "UFC 335 takes big hit as Khamzat Chimaev’s undefeated teammate pulls out of clash against soaring star",
+      "postedAt": "2026-11-29T10:29:43Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3gz4sat2k24",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3ghk4erjo2g",
       "cid": "bafyreicrvluukioukc4tziuvisyddvmvcp6kraf5uioga7letkony5oely",
@@ -92,6 +139,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3gh2qy4z22q",
+      "cid": "bafyreigrcjihujfhdzvilifyqqvlaqjf6wtruehozt2qz6lg7ftipyfq7q",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Arman Tsarukyan and Henry Cejudo both call for RAF Wrestling title match despite massive weight disparity",
+      "postedAt": "2026-11-29T05:06:27Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3gh2qy4z22q",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -167,6 +238,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3gf3c5sfr22",
+      "cid": "bafyreidr7xf5tvhjzljw2crl34lndl7c4uo7uib3ew37l2u7edsig72d6u",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Henry Cejudo exacts revenge in massive rematch with Song Yadong at RAF Wrestling in Chicago",
+      "postedAt": "2026-11-29T04:30:58Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3gf3c5sfr22",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n3gegpltac25",
       "cid": "bafyreiaekxuaxdg5gn7uhb5v4ckb6gfqp6gu4t5rl7zwcm7jr3f7dljc5u",
       "platform": "Bluesky",
@@ -187,7 +282,31 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3ged5siqg2c",
+      "cid": "bafyreibuohfb2khzylrr6tojbuspbxh3dbdhrw7hok4uu3r7bfhv553vvq",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Arman Tsarukyan returns with 42-second win over UFC legend Anthony Pettis at RAF Wrestling",
+      "postedAt": "2026-11-29T04:17:28Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3ged5siqg2c",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -239,6 +358,54 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3gc2nt3lg2w",
+      "cid": "bafyreigz7y2qyfocpnfxk3t7g2ek2p5y7ss22xo7mjer4utq4qg4uchnpq",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Cody Garbrandt dominates Sergio Pettis at RAF Wrestling days after confirming UFC retirement",
+      "postedAt": "2026-11-29T03:36:55Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3gc2nt3lg2w",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3g4rblt5t2z",
+      "cid": "bafyreiblbbgjiyfwuqoo6e6x25ylzj7bglms5t5rjbt3s2zm4pvvchjqwi",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Charles Oliveira’s plan to challenge Justin Gaethje after UFC 335 splits fans: ‘Past his prime’",
+      "postedAt": "2026-11-29T02:02:11Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3g4rblt5t2z",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3fzw73db72q",
       "cid": "bafyreiavwrj46p3temgffjgzbnqqngjgnwxc3zodifzrgsibnuxzpquzc4",
       "platform": "Bluesky",
@@ -263,6 +430,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3fvzvw3yg2k",
+      "cid": "bafyreib6bcufklpuknocwqzuxlj6radcmy72qiu67spvjimnwizy7jd7pa",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Who is the brightest UFC prospect heading into 2027? Tommy McMillen’s hype questioned by fans",
+      "postedAt": "2026-11-29T00:01:45Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3fvzvw3yg2k",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3fulx6rqi25",
       "cid": "bafyreigxkecrkvs7nopeax2yauqznczcnbn6v7wljqzcogklueyhbiipea",
       "platform": "Bluesky",
@@ -284,6 +475,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3fsrnpds52q",
+      "cid": "bafyreidrt3wi2aythnxp57p3lnpzh6fvbhx33n2lriwjt326xticffshfu",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Josh Hokit pitches light heavyweight title fight against Alex Pereira if one thing happens",
+      "postedAt": "2026-11-28T23:03:27Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3fsrnpds52q",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -332,6 +547,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3fpyvi62c22",
+      "cid": "bafyreignxn3d6znfvqg2m2x2qikmybv65h3lcwefohgth37qwv5vq7ls24",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Tyson Fury’s son Prince Fury is bloodied but lands dominant win in boxing debut at 15 years old",
+      "postedAt": "2026-11-28T22:13:49Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3fpyvi62c22",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -403,7 +642,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -547,7 +786,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -619,7 +858,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -647,30 +886,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3er77rqrk2e",
-      "cid": "bafyreihjgwrcobukhxo2o55divwuslngnckqrqjsngdae7l7gxu6275ogi",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Ex-kickboxing champion could be UFC bound after his fifth straight first-round knockout",
-      "postedAt": "2026-11-28T13:02:35Z",
-      "date": "29 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3er77rqrk2e",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3eq236x7l2d",
       "cid": "bafyreihbg6nhoqawer3tsdngtw4nbrd6df7n32o5dxmvpi2g5vtyyafvja",
       "platform": "Bluesky",
@@ -691,7 +906,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -715,127 +930,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3dwf4v6jq24",
-      "cid": "bafyreieepzkyx2l4qulddvbsiason7yft4mobm2ryyq7jz2nvmuoj5du7m",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Islam Makhachev’s manager says call for UFC to strip him from former champion is ‘sad to see’",
-      "postedAt": "2026-11-28T05:02:42Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3dwf4v6jq24",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3dt5ex6bp2k",
-      "cid": "bafyreib54vmezjkbnvufrrujpjcqxuprf4kdsuqz32in4ciyetfo5wetnq",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Jon Jones advised ex-UFC fighter’s promotion on how to stand out after partnering with them",
-      "postedAt": "2026-11-28T04:04:41Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3dt5ex6bp2k",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3dix3wmlu2w",
-      "cid": "bafyreibmtsf372vkpab73hbrdgrm3ltsybhevkrz3qib3oseukk3v34idy",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Cody Garbrandt names dream opponent for final UFC fight after booking expected last bout",
-      "postedAt": "2026-11-28T01:02:13Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3dix3wmlu2w",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3d3o4hs3l27",
-      "cid": "bafyreibqtx7ljo7nsunr4plvsqynkyquckz5si7k4wp4n3ii3i6c4pujca",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Josh Hokit’s eye poke complaint sparks new policy suggestion from UFC veteran",
-      "postedAt": "2026-11-27T21:04:33Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3d3o4hs3l27",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3cuvhtapk2d",
-      "cid": "bafyreibi46gqapq7n4yvux5a6q5jrhllkozirwa2qmiekxtpdyfor73nda",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "UFC fans only got two dream fights from their 2026 wish list with 18 picks yet to happen or ruled out",
-      "postedAt": "2026-11-27T19:03:23Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3cuvhtapk2d",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -859,55 +954,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3chdqqhxt2m",
-      "cid": "bafyreihqgvztjh5jwbcpjzhrfw65m6nqg7dthrk6j2gagbv4wzujgmrjou",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "UFC legend Tyron Woodley reveals final fight is likely in 2027 – and names iconic dream opponent",
-      "postedAt": "2026-11-27T15:00:50Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3chdqqhxt2m",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3ce3fzwxs2e",
-      "cid": "bafyreigv2pe3e7pwpygdsprs4fao36mgqbg63m5tinun2xul35qtuczjfq",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "UFC legend Andrei Arlovski wants Ciryl Gane fight and Tom Aspinall rematch after Misfits Boxing return",
-      "postedAt": "2026-11-27T14:02:29Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3ce3fzwxs2e",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -931,55 +978,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3caruipdp2g",
-      "cid": "bafyreidz3zyvfjuxpx2joczs7us4c5hvzl23i272vsxig46e5v4pns4ad4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Rappers Russ Millions and Kirky book new fight date for next week after Unhinged Promotions chaos",
-      "postedAt": "2026-11-27T13:03:27Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3caruipdp2g",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3bjalekwg2w",
-      "cid": "bafyreiat4iy6lzuf5fi3ixn2hpaceyxdqmhr5j6ofbopnw7bbveb5mwcgy",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Dricus du Plessis wanted a Khamzat Chimaev rematch in 2027 but the UFC said ‘no’",
-      "postedAt": "2026-11-27T06:02:11Z",
-      "date": "27 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3bjalekwg2w",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1003,7 +1002,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1027,7 +1026,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1051,7 +1050,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1075,7 +1074,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1099,7 +1098,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1123,7 +1122,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1147,7 +1146,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1171,7 +1170,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1195,7 +1194,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1219,7 +1218,7 @@
         "comments": 0,
         "shares": 1
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1243,7 +1242,7 @@
         "comments": 2,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1267,7 +1266,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1291,7 +1290,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1315,7 +1314,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1363,7 +1362,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1387,7 +1386,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1411,7 +1410,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1435,7 +1434,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1459,7 +1458,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1483,7 +1482,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1507,7 +1506,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
+      "engagementCheckedAt": "2026-11-29T10:04:34.004Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1723,7 +1722,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1867,7 +1866,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1891,7 +1890,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1915,7 +1914,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1939,7 +1938,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1963,7 +1962,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1987,7 +1986,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -2011,7 +2010,7 @@
         "comments": 3,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -2455,7 +2454,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
+      "engagementCheckedAt": "2026-11-29T13:16:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
