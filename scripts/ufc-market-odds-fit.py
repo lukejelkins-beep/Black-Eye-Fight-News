@@ -82,13 +82,22 @@ def attach(rows, index):
     return hit
 
 
-def fit(rows, women):
+def blend_weights(R, lm, rz, y, share=None):
+    """Free fit (share None): both weights fitted. Fixed share s (owner, 29 Nov 2026: 25%): only the overall sharpness c is
+    fitted on c * ((1 - s) * market logit + s * rating term), so the weights are market c(1-s), rating c*s."""
+    if share is None:
+        return R.fit_blend(lm, rz, y)
+    c = R.fit_k((1 - share) * lm + share * rz, y)
+    return np.array([c * (1 - share), c * share])
+
+
+def fit(rows, women, share=None):
     R = research()
     pools = {"men": [r for r in rows if not women.get(r["a"])], "women": [r for r in rows if women.get(r["a"])]}
     report = {}
     # Walk-forward scores per pool and for all bouts, on the closing lines.
     for p, rs in (("men", pools["men"]), ("women", pools["women"]), ("all", rows)):
-        report[p] = score(R, rs)
+        report[p] = score(R, rs, share)
     # Production weights: every matched bout, each pool's own k on its rating difference.
     lm, rz, ys = [], [], []
     for p, rs in pools.items():
@@ -100,11 +109,11 @@ def fit(rows, women):
                 lm.append(np.log(q / (1 - q))); rz.append(kd); ys.append(r["y"])
     if len(ys) < MIN_FIT:
         return None, report, len(ys)
-    w = R.fit_blend(np.array(lm), np.array(rz), np.array(ys, float))
+    w = blend_weights(R, np.array(lm), np.array(rz), np.array(ys, float), share)
     return {"market": round(float(w[0]), 4), "rating": round(float(w[1]), 4)}, report, len(ys)
 
 
-def score(R, rows):
+def score(R, rows, share=None):
     """Walk-forward rating / market / blend scores on the bouts that have a closing line."""
     if not rows:
         return {"bouts": 0}
@@ -124,7 +133,7 @@ def score(R, rows):
         t2 = tr & have
         if t2.sum() < 60:
             continue
-        w = R.fit_blend(lm[t2], k * A["d"][t2], A["y"][t2])
+        w = blend_weights(R, lm[t2], k * A["d"][t2], A["y"][t2], share)
         tb = te & have
         P["blend"][tb] = R.lg(np.c_[lm[tb], k * A["d"][tb]] @ w)
     m = (A["date"] >= R.TEST_FROM) & have & ~np.isnan(P["blend"])
@@ -140,8 +149,52 @@ def score(R, rows):
     return out
 
 
+def score_shares(rows, women, shares):
+    """Owner question (29 Nov 2026): what does keeping a fixed share of the BEFN rating in the pick cost?
+    For a share s the pick is logistic(c * ((1 - s) * logit(market) + s * k_pool * rating difference)), with only the overall
+    sharpness c fitted on earlier quarters, so s alone sets how much of the pick is the rating. s = 0 is the market
+    (sharpened); the free fit is the "fitted" row. Same walk-forward and test window as score()."""
+    R = research()
+    pools = {"men": [r for r in rows if not women.get(r["a"])], "women": [r for r in rows if women.get(r["a"])]}
+    out = {}
+    for p, rs in (("men", pools["men"]), ("women", pools["women"]), ("all", rows)):
+        if not rs:
+            continue
+        rs, A = R.pool_arrays(rs)
+        pm = np.array([np.nan if r.get("pm") is None else r["pm"] for r in rs], float)
+        have = ~np.isnan(pm)
+        q = np.clip(np.where(have, pm, 0.5), 1e-4, 1 - 1e-4)
+        lm = np.log(q / (1 - q))
+        names = ["rating", "fitted"] + [f"share{s:g}" for s in shares]
+        P = {k: np.full(len(rs), np.nan) for k in names}
+        for f in sorted(set(A["fold"])):
+            tr, te = A["fold"] < f, A["fold"] == f
+            if tr.sum() < 60:
+                continue
+            k = R.fit_k(A["d"][tr], A["y"][tr])
+            P["rating"][te] = R.lg(k * A["d"][te])
+            t2, tb = tr & have, te & have
+            if t2.sum() < 60:
+                continue
+            w = R.fit_blend(lm[t2], k * A["d"][t2], A["y"][t2])
+            P["fitted"][tb] = R.lg(np.c_[lm[tb], k * A["d"][tb]] @ w)
+            for s in shares:
+                x_tr = (1 - s) * lm[t2] + s * k * A["d"][t2]
+                c = R.fit_k(x_tr, A["y"][t2])
+                P[f"share{s:g}"][tb] = R.lg(c * ((1 - s) * lm[tb] + s * k * A["d"][tb]))
+        m = (A["date"] >= R.TEST_FROM) & have & ~np.isnan(P["fitted"])
+        if m.sum() < 30:
+            continue
+        res = R.compare({k: v[m] for k, v in P.items()}, A["y"][m], "fitted")
+        out[p] = {"bouts": int(m.sum()), **{k: {x: res[k][x] for x in ("brier", "accuracy", "gain", "interval")} for k in names}}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--rating-share", type=float, default=None,
+                    help="fix the BEFN rating's share of the pick (owner: 0.25); omit for a free fit")
+    ap.add_argument("--shares", help="report only: comma-separated fixed rating shares to score, e.g. 0.1,0.25,0.4")
     ap.add_argument("--rows", required=True, type=Path)
     ap.add_argument("--history", required=True, type=Path)
     ap.add_argument("--write", action="store_true", help="update data/ufc-prediction-model.json")
@@ -152,10 +205,16 @@ def main():
     history = json.loads(args.history.read_text())
     matched = attach(rows, history_index(history))
     women = research().women_slugs()
-    weights, report, n = fit(rows, women)
+    if args.shares:
+        shares = [float(x) for x in args.shares.split(",") if x.strip()]
+        print(json.dumps({"matchedBouts": matched, "shares": score_shares(rows, women, shares)}, indent=1))
+        return
+    if args.rating_share is not None and not 0 <= args.rating_share < 1:
+        raise SystemExit("--rating-share must be from 0 to below 1")
+    weights, report, n = fit(rows, women, args.rating_share)
     market = {"schema": 1, "source": "UFCalendar consensus closing line (mean across tracked sportsbooks), margin removed",
               "historyCards": len(history.get("events") or {}), "matchedBouts": matched, "fittedOn": n,
-              "maxAgeDays": MAX_AGE_DAYS, "weights": weights, "walkForward": report,
+              "maxAgeDays": MAX_AGE_DAYS, "ratingShare": args.rating_share, "weights": weights, "walkForward": report,
               "fittedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
     print(json.dumps(market, indent=1))
     if weights is None:
