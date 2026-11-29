@@ -79,6 +79,22 @@ export function buildExtension(audit,approval,base){
 /* Weekly rolling certification (owner standing rule, 24 Nov 2026): newcomers certified by the weekly job and
  * certified fighters rolled forward after a new fight. Each slug carries its own count and cutoff, which override the
  * 783 and extension figures for that fighter. Only the audit's certified lane is listed; any exception blocks the build. */
+/* A frozen-cohort fighter rolled forward after a new fight leaves the live certified lane (rightly: the new fight is not
+ * in their frozen proof), but their 783 certificate as of the cutoff still holds and is the base the roll-forward starts
+ * from. Keep it in the 783 block at the count it certified, so that block reads as before the fight and the rolling
+ * block carries the current count (owner standing rule, 24 Nov 2026). Only careers the rolling audit certified. */
+export function keepRolledBases(out,audit,state){
+ for(const c of audit?.lanes?.certified||[]){
+  const career=state?.careers?.[c.slug];
+  if(career?.base!=='ufc-36-month-roster'||out.certified[c.slug]!=null)continue;
+  if(career.baseThrough!==out.certifiedThrough||!Number.isSafeInteger(career.baseCount)||career.baseCount<1)
+   throw new Error('rolled-forward base for '+c.slug+' is not a 783 certificate at '+out.certifiedThrough);
+  out.certified[c.slug]=career.baseCount;
+ }
+ out.certified=Object.fromEntries(Object.entries(out.certified).sort(([a],[b])=>a<b?-1:a>b?1:0));
+ out.certifiedCount=Object.keys(out.certified).length;
+ return out;
+}
 export function buildRolling(audit,state,out){
  if(audit?.schema!==1||audit?.scope!=='ufc-rolling-certification-audit')throw new Error('not a rolling audit');
  if(audit.lastRun!==state?.lastRun||audit.evidenceCutoff!==state?.evidenceCutoff)throw new Error('rolling audit is not for the committed state');
@@ -108,7 +124,9 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
  // Run node scripts/ufc-extension-stage3-audit.mjs first.
  out.extension=buildExtension(read('qa/ufc-extension-stage3-audit.json'),read('data/ufc-extension-cohort-approval-20261124.json'),out);
  // Run node scripts/ufc-rolling-certification-audit.mjs first.
- out.rolling=buildRolling(read('qa/ufc-rolling-certification-audit.json'),read('data/ufc-rolling-certification.json'),out);
+ const rollingAudit=read('qa/ufc-rolling-certification-audit.json'),rollingState=read('data/ufc-rolling-certification.json');
+ out.rolling=buildRolling(rollingAudit,rollingState,out);
+ keepRolledBases(out,rollingAudit,rollingState);
  const text=JSON.stringify(out,null,1)+'\n';
  if(process.argv.includes('--check')){
   if(!fs.existsSync(OUT)||fs.readFileSync(OUT,'utf8')!==text){console.error('data/ufc-v4-certified-careers.json is out of date');process.exit(1);}
