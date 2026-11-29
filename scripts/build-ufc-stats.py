@@ -1135,6 +1135,10 @@ BOARD_WINDOWS = ("last5", "l12", "l24", "l36", "career")
 # Windows the BEFN rating can be rebuilt for (owner, 28 Nov 2026): the same blend of results and skills, from only the
 # fights in the window. Career is the headline rating and is not repeated here. last5 is the fighter's own last five.
 RATING_WINDOWS = {"last5": None, "l12": 12, "l24": 24, "l36": 36}
+# Fights a window rating needs (complete-stat fights and decided fights in the window). Everywhere 3, as for the career
+# rating, except 12 months (owner, 29 Nov 2026, after docs/ufc-window-minimum-study-20261129.md): most fighters have only
+# two or three fights a year, so 3 left 76 men and no women; 2 fights tested no worse. The page tags them Early.
+WINDOW_MIN_FIGHTS = {"l12": 2}
 
 
 def window_fights(history: list[dict], as_of: dt.date, key: str) -> list[dict]:
@@ -1165,7 +1169,12 @@ def windowed_ratings(rate_inputs: dict, bouts: list[dict], priors: dict, as_of: 
                 window, ids[slug] = aggregate([]), set()
             inputs[slug] = {**f, "window": window}
         results = ufc_ratings.results_in_window(pre, ids, as_of.isoformat())
-        out[key] = {"ratings": ufc_ratings.rate_roster(inputs, None, as_of.isoformat(), None, results=results)}
+        saved = ufc_ratings.MIN_STAT_FIGHTS, ufc_ratings.RESULTS_MIN_FIGHTS
+        ufc_ratings.MIN_STAT_FIGHTS = ufc_ratings.RESULTS_MIN_FIGHTS = WINDOW_MIN_FIGHTS.get(key, saved[0])
+        try:
+            out[key] = {"ratings": ufc_ratings.rate_roster(inputs, None, as_of.isoformat(), None, results=results)}
+        finally:
+            ufc_ratings.MIN_STAT_FIGHTS, ufc_ratings.RESULTS_MIN_FIGHTS = saved
     return out
 
 
@@ -1315,6 +1324,8 @@ def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_win
         "ratings": rated,
         # Same fields as ratings, one list per window; the career list above is the headline BEFN rating.
         "ratingWindows": rated_windows,
+        # Fights each window list needs, where it is not minFights (the page reads it for the minimum and the Early tag).
+        "ratingWindowMinimum": {k: v for k, v in WINDOW_MIN_FIGHTS.items() if k in rated_windows},
         # Rule 4: per window, [fighter, change in win chance (points), measured fights since] for everyone rated then and
         # now who fought in the window; "from" is the snapshot date it is measured against.
         "ratingChangeFields": ["fighter", "change", "fightsSince"],

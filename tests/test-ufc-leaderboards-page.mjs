@@ -111,6 +111,22 @@ test("a chosen window moves the BEFN score board to the movers, rebuilds the ski
  api.set(data);api.state.ratingWindow="l12";
  assert.equal(api.boardRows().ratingWindow,"career","a file without ratingChange falls back to career");
 });
+test("the 12-month lists take 2 fights from the file and tag them Early; other windows keep 3",()=>{
+ const {api}=sandbox();
+ api.set({...data,windows:{last5:"Last 5 fights",l12:"Last 12 months",l36:"Last 36 months",career:"UFC career"},
+  ratingWindowMinimum:{l12:2},
+  ratingWindows:{l12:[[0,60,40,50,50,50,null,2],[3,55,95,50,50,50,null,3]],last5:[[0,60,40,50,50,50,null,2],[3,55,70,50,50,50,null,5]]}});
+ Object.assign(api.state,{metric:"striking",window:"l12",ratingWindow:"l12",division:"all"});
+ let view=api.boardRows();
+ assert.equal(view.minimum,2);
+ assert.deepEqual(view.rows.map(r=>r.f),[3,0],"a 2-fight fighter is listed for 12 months");
+ assert.equal(view.earlyUnder,3,"and tagged Early");
+ api.state.ratingWindow="last5";view=api.boardRows();
+ assert.equal(view.minimum,3);assert.deepEqual(view.rows.map(r=>r.f),[3],"Last 5 fights still needs 3");
+ assert.equal(view.earlyUnder,0);
+ api.set(data);api.state.ratingWindow="career";api.state.metric="overall";
+ assert.equal(api.boardRows().earlyUnder,5,"the career BEFN score keeps Early for 3 or 4 fights");
+});
 test("the window buttons set the Ratings window and the hub keeps asking for career",()=>{
  assert.match(block,/boardState\.ratingWindow=w\.dataset\.boardWindow/);
  assert.match(block,/window:"l36",ratingWindow:"career"\};\s*return \(metrics/);
