@@ -642,3 +642,20 @@ def test_rating_timeline_scores_and_peak():
     assert h["peak"][0] == "2022-01-01"          # the higher, unrated 2020 point is not the peak
     assert h["peak"][1] == m.ufc_ratings.win_chance(1700.0, "men")
     assert h["points"][2][3:] == ["W", 1, "Y"] and h["points"][1][3:] == [None, 0, None]
+
+
+def test_rating_timeline_ends_at_todays_score():
+    """The line ends at the current score (the profile's number) when the stats date is after the last fight."""
+    with tempfile.TemporaryDirectory() as tmp:
+        f = pathlib.Path(tmp) / "rating-timeline.json"
+        f.write_text(json.dumps({"fighters": {"x": [["2024-01-01", 1700.0, 5, 1]]}}))
+        saved, m.RATING_TIMELINE = m.RATING_TIMELINE, f
+        m._timeline.clear()
+        try:
+            h = m.rating_timeline("x", "men", [], ("2026-11-21", 70.0))
+            same_day = m.rating_timeline("x", "men", [], ("2024-01-01", 70.0))
+        finally:
+            m.RATING_TIMELINE = saved
+            m._timeline.clear()
+    assert h["points"][-1] == ["2026-11-21", 70.0, 1, None, 0, None]
+    assert len(same_day["points"]) == 1

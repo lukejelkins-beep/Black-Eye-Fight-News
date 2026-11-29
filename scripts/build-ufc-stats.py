@@ -1005,7 +1005,8 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
                    "officialRank": listed.get("rank"), "champion": bool(listed.get("champion")),
                    "lastFight": history[0]["date"], "roundFields": list(COUNTS),
                    "ratings": rating,
-                   "ratingHistory": rating_timeline(slug, (rating or {}).get("pool"), history),
+                   "ratingHistory": rating_timeline(slug, (rating or {}).get("pool"), history,
+                                                    (as_of.isoformat(), (rating or {}).get("overall") if (rating or {}).get("eligible") else None)),
                    "windows": {k: public_window(v) for k, v in windows.items()},
                    "fights": [compact_fight(f) for f in history]}
         (fighter_dir / f"{slug}.json").write_text(json.dumps(profile, separators=(",", ":")), encoding="utf-8")
@@ -1133,7 +1134,7 @@ RATING_TIMELINE = DATA / "ufc-stats" / "rating-timeline.json"
 _timeline = {}
 
 
-def rating_timeline(slug: str, pool: str | None, fights: list | None = None) -> dict | None:
+def rating_timeline(slug: str, pool: str | None, fights: list | None = None, now: tuple | None = None) -> dict | None:
     """The fighter's BEFN score after each UFC fight and their peak, for the profile chart (owner, 29 Nov 2026).
     data/ufc-stats/rating-timeline.json (scripts/build-ufc-rating-timeline.py) holds the headline rating after every
     fight; here it becomes the 0-100 score the site shows. Points before the fighter was rated (fewer than 3 measured
@@ -1156,6 +1157,10 @@ def rating_timeline(slug: str, pool: str | None, fights: list | None = None) -> 
         f = by_date.get(d) or {}
         out.append([d, ufc_ratings.win_chance(r, pool or "men"), rated, f.get("outcome"), 1 if f.get("titleFight") else 0,
                     f.get("opponent")])
+    # The score keeps moving between fights (age, and the rest of the pool), so the line ends at today's score, the one
+    # the profile shows: now = (stats date, current score), a point with no fight (no result dot on the chart).
+    if now and now[1] is not None and now[0] > out[-1][0]:
+        out.append([now[0], now[1], 1, None, 0, None])
     rated = [p for p in out if p[2]]
     peak = max(rated, key=lambda p: (p[1], p[0])) if rated else None
     return {"points": out, "peak": [peak[0], peak[1]] if peak else None}

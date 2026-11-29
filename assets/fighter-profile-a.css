@@ -247,7 +247,9 @@
 #fighterDialog.befn-pa-dialog .befn-pa-peak{margin:0 0 8px;font-size:13px;color:var(--pa-muted)}
 #fighterDialog.befn-pa-dialog .befn-pa-peak b{font:700 20px 'Oswald',sans-serif;color:var(--pa-text)}
 #fighterDialog.befn-pa-dialog .befn-pa-peak span{margin-left:8px}
-#fighterDialog.befn-pa-dialog .befn-pa-chart{position:relative;height:140px;margin:8px 0 0;touch-action:pan-y;cursor:crosshair}
+/* Inset 8px so the first and last dots are not clipped; 32px above for the hover readout, clear of the Peak line. */
+#fighterDialog.befn-pa-dialog .befn-pa-hist{max-width:720px}
+#fighterDialog.befn-pa-dialog .befn-pa-chart{position:relative;height:140px;margin:32px 8px 0;touch-action:pan-y;cursor:crosshair}
 #fighterDialog.befn-pa-dialog .befn-pa-chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #fighterDialog.befn-pa-dialog .befn-pa-chart polyline,#fighterDialog.befn-pa-dialog .befn-pa-chart line{fill:none;vector-effect:non-scaling-stroke}
 #fighterDialog.befn-pa-dialog .befn-pa-hline{stroke:#b3001b;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -259,7 +261,7 @@
 #fighterDialog.befn-pa-dialog .befn-pa-hguide{position:absolute;top:0;bottom:0;width:1px;background:var(--pa-text);opacity:.35;pointer-events:none}
 #fighterDialog.befn-pa-dialog .befn-pa-htip{position:absolute;top:-6px;transform:translate(-50%,-100%);padding:4px 8px;border-radius:8px;background:var(--pa-ink);color:#fff;
  font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none}
-#fighterDialog.befn-pa-dialog .befn-pa-haxis{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--pa-muted)}
+#fighterDialog.befn-pa-dialog .befn-pa-haxis{display:flex;justify-content:space-between;margin:6px 0 0;font-size:11px;color:var(--pa-muted)}
 #fighterDialog.befn-pa-dialog .befn-pa-rdot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;box-shadow:0 0 0 2px var(--pa-cream)}
 #fighterDialog.befn-pa-dialog .befn-pa-rdot.is-w{background:#2e7d32}
 #fighterDialog.befn-pa-dialog .befn-pa-rdot.is-l{background:#b3001b}
