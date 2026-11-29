@@ -943,6 +943,15 @@
    const c=e.target.closest?.("[data-cmp]");
    if(!c||!boardState.compare)return;
    boardState.compare[c.dataset.cmp]=Number(c.value);
+   // Changing the first fighter into another division (or to the current opponent) rebuilds the opponent list and resets the opponent to that
+   // division's top-rated other fighter; changing only the opponent just updates the result.
+   if(c.dataset.cmp==="a"){
+    const rows=compareRows(boardState),opp=cmpOpp(rows,boardState.compare.a);
+    if((cmpDiv(boardState.compare.a)!==cmpDiv(boardState.compare.b)||boardState.compare.a===boardState.compare.b)&&opp.length)boardState.compare.b=opp[0].f;
+    const sec=c.closest(".befn-compare");
+    if(sec){sec.outerHTML=compareHTML(boardState);root.querySelector("#befn-cmp-a")?.focus();}
+    return;
+   }
    const out=c.closest(".befn-compare")?.querySelector(".befn-compare-out");
    if(out)out.innerHTML=compareOut(boardState.compare.a,boardState.compare.b);
   });
@@ -1136,20 +1145,28 @@
  function compareRows(s){
   return boardRows({...s,metric:"overall",ratingWindow:"career"}).rows;
  }
+ // Fighters only meet inside their own division: a heavyweight against a flyweight is not a fight, so the second list
+ // holds only the first fighter's division (owner, 29 Nov 2026: "this makes no sense").
+ function cmpDiv(f){return boardData.fighters[f][2];}
+ function cmpOpp(rows,a){return rows.filter(r=>r.f!==a&&cmpDiv(r.f)===cmpDiv(a)&&r.p===rows.find(x=>x.f===a)?.p);}
  function compareHTML(s){
   const rows=compareRows(s);
   if(rows.length<2)return "";
   const c=boardState.compare;
-  // The opening pair is the top two of one pool (an all-divisions board mixes women and men).
-  if(!c||c.scope!==s.division||!rows.some(r=>r.f===c.a)||!rows.some(r=>r.f===c.b)){
-   const second=rows.slice(1).find(r=>r.p===rows[0].p)||rows[1];
-   boardState.compare={scope:s.division,a:rows[0].f,b:second.f};
+  // The opening pair is the top two of one division (an all-divisions board mixes weight classes, women and men).
+  const okPair=c&&c.scope===s.division&&rows.some(r=>r.f===c.a)&&rows.some(r=>r.f===c.b)&&cmpDiv(c.a)===cmpDiv(c.b);
+  if(!okPair){
+   let a=rows[0].f,opp=cmpOpp(rows,a);
+   if(!opp.length){const first=rows.find(r=>cmpOpp(rows,r.f).length);if(!first)return "";a=first.f;opp=cmpOpp(rows,a);}
+   boardState.compare={scope:s.division,a,b:opp[0].f};
   }
   const {a,b}=boardState.compare;
-  const opts=sel=>rows.map(r=>'<option value="'+r.f+'"'+(r.f===sel?' selected':'')+'>'+escapeHTML(boardData.fighters[r.f][1])+' · '+r.v.toFixed(1)+'%</option>').join("");
-  return '<section class="befn-compare" aria-label="Who wins: compare two rated fighters"><h4>Who wins? Compare two fighters</h4>'+
-   '<div class="befn-compare-picks"><label><span>Fighter</span><select id="befn-cmp-a" class="field" data-cmp="a">'+opts(a)+'</select></label>'+
-   '<label><span>Against</span><select id="befn-cmp-b" class="field" data-cmp="b">'+opts(b)+'</select></label></div>'+
+  const label=r=>escapeHTML(boardData.fighters[r.f][1])+' · '+escapeHTML(boardData.divisions[cmpDiv(r.f)]||"")+' · '+r.v.toFixed(1)+'%';
+  const optsA=rows.map(r=>'<option value="'+r.f+'"'+(r.f===a?' selected':'')+'>'+label(r)+'</option>').join("");
+  const optsB=cmpOpp(rows,a).map(r=>'<option value="'+r.f+'"'+(r.f===b?' selected':'')+'>'+label(r)+'</option>').join("");
+  return '<section class="befn-compare" aria-label="Who wins: compare two rated fighters in the same division"><h4>Who wins? Compare two fighters</h4>'+
+   '<div class="befn-compare-picks"><label><span>Fighter</span><select id="befn-cmp-a" class="field" data-cmp="a">'+optsA+'</select></label>'+
+   '<label><span>Against (same division)</span><select id="befn-cmp-b" class="field" data-cmp="b">'+optsB+'</select></label></div>'+
    '<div class="befn-compare-out" aria-live="polite">'+compareOut(a,b)+'</div></section>';
  }
  function compareOut(a,b){
@@ -1157,6 +1174,7 @@
   const ra=boardData.ratings.find(r=>r[0]===a),rb=boardData.ratings.find(r=>r[0]===b);
   if(!ra||!rb)return "";
   if(a===b)return '<p class="befn-compare-note">Pick two different fighters.</p>';
+  if(cmpDiv(a)!==cmpDiv(b))return '<p class="befn-compare-note">Different weight classes, so BEFN gives no chance for this pair.</p>';
   if(pc>=0&&ra[pc]!==rb[pc])return '<p class="befn-compare-note">Women and men are rated as separate pools, so BEFN gives no chance for this pair.</p>';
   const lo=p=>Math.log(p/(100-p)),pa=100/(1+Math.exp(-(lo(ra[col])-lo(rb[col])))),A=Math.round(pa),B=100-A;
   const na=boardData.fighters[a][1],nb=boardData.fighters[b][1];
