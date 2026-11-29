@@ -80,3 +80,24 @@ test('bases come from the 783 queue and the extension audit',()=>{
   {cohort:'ext',evidenceCutoff:'2026-11-24',lanes:{certified:[{slug:'b',knownUfcBouts:2}]}});
  assert.deepEqual(b,{a:{base:'ufc-36-month-roster',through:'2026-11-14',count:3},b:{base:'ext',through:'2026-11-24',count:2}});
 });
+
+test('a frozen certificate still holds at its cutoff only when a later fight is what took the fighter out of the live lane',()=>{
+ const progress={summary:{certificationEvidenceCutoff:'2026-11-14'},careerVerificationDecisions:[
+  // fought on 21 Nov: no longer in the live lane, proof passes on fights to 14 Nov -> base as of the cutoff
+  {slug:'later-fight',status:'all_known_fights_complete_historical_unverified',verifiedAtEvidenceCutoff:true,
+   verifiedAtEvidenceCutoffBouts:25,newestSavedUfcFight:'2026-11-21',rosterLastUfcFight:'2026-11-21'},
+  // an identity or source problem with no newer fight never becomes a base
+  {slug:'identity-problem',status:'provider_history_discrepancy',verifiedAtEvidenceCutoff:true,
+   verifiedAtEvidenceCutoffBouts:4,newestSavedUfcFight:'2025-05-17',rosterLastUfcFight:'2025-05-17'},
+  // source confirms missing bouts: never a base, even after a newer fight
+  {slug:'missing-bouts',status:'official_source_confirms_missing_historical_bouts',verifiedAtEvidenceCutoff:true,
+   verifiedAtEvidenceCutoffBouts:6,newestSavedUfcFight:'2026-11-21',rosterLastUfcFight:'2026-11-21'},
+  // the proof does not pass at the cutoff
+  {slug:'no-proof',status:'all_known_fights_complete_historical_unverified',verifiedAtEvidenceCutoff:false,
+   verifiedAtEvidenceCutoffBouts:null,newestSavedUfcFight:'2026-11-21',rosterLastUfcFight:'2026-11-21'}]};
+ const live={lanes:{certified:[{slug:'still-live',knownUfcBouts:9}]}};
+ const b=basesFrom(live,progress,{lanes:{certified:[]}});
+ assert.deepEqual(Object.keys(b).sort(),['later-fight','still-live']);
+ assert.deepEqual(b['later-fight'],{base:'ufc-36-month-roster',through:'2026-11-14',count:25,atCutoff:true});
+ assert.equal(b['still-live'].count,9);
+});

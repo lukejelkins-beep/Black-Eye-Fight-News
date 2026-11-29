@@ -91,6 +91,15 @@ export function auditRolling({standing,state,frozen,extension,bases,aliases={},c
 /** The current certificates: the 783 queue's certified lane and the extension audit. */
 export function basesFrom(queue,progress,extAudit){
  const out={};
+ // A frozen-cohort fighter who has fought since the cutoff drops out of the live certified lane by design; their
+ // certificate as of the cutoff still holds when the same proof passes on fights up to that date. Only a rolled-forward
+ // career can start from it, and every later bout must still pass the two-source checks below.
+ const cutoff=progress?.summary?.certificationEvidenceCutoff;
+ for(const d of arr(progress?.careerVerificationDecisions))
+  if(d?.verifiedAtEvidenceCutoff===true&&Number.isSafeInteger(d.verifiedAtEvidenceCutoffBouts)&&date(cutoff)&&
+     // only when a fight after the cutoff is what keeps them out of the live lane (never an identity or source problem)
+     [d.newestSavedUfcFight,d.rosterLastUfcFight].some(x=>date(x)&&x>cutoff)&&d.status!=='official_source_confirms_missing_historical_bouts')
+   out[d.slug]={base:'ufc-36-month-roster',through:cutoff,count:d.verifiedAtEvidenceCutoffBouts,atCutoff:true};
  for(const c of arr(queue?.lanes?.certified))
   out[c.slug]={base:'ufc-36-month-roster',through:progress?.summary?.certificationEvidenceCutoff,count:c.knownUfcBouts};
  for(const c of arr(extAudit?.lanes?.certified))
