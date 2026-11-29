@@ -39,6 +39,26 @@ class GrapplingCalendarTests(unittest.TestCase):
  def test_no_unsourced_competitors_or_random_dates(self):
   page="<html><p>RAF19 opponents announced soon</p><p>Nov 24, 2026</p></html>"
   self.assertEqual(mod.extract_raf(page,TODAY),{})
+ def bjj(self, date="2026-12-03", number=14):
+  return f"""<section><h2 class="c-tabs__title">UFC BJJ Event Schedule</h2>
+  <div class="c-tabs__pane"><h3 class="c-tabs__pane-title">
+  <time datetime="{date}T12:00:00Z">December</time></h3>
+  <h4 class="event__title"><a href="https://example.test">UFC BJJ {number}: A vs B</a></h4></div>
+  </section><aside><time datetime="2027-01-29"></time><h4 class="event__title">UFC BJJ 20</h4></aside>"""
+ def test_ufc_bjj_publishes_only_dated_official_schedule_entries(self):
+  audit=mod.reconcile(self.current,{mod.SOURCES["UFC BJJ"]:self.bjj()},TODAY)
+  self.assertEqual(audit["added"],["ufc-bjj-14-2026-12-03"])
+  event=self.current["events"][-1]
+  self.assertEqual(event["source"],mod.SOURCES["UFC BJJ"])
+  self.assertEqual(event["discipline"],"UFC BJJ")
+  self.assertNotIn("start",event)
+  self.assertEqual(mod.extract_ufc_bjj(self.bjj("invalid"),TODAY),{})
+ def test_ufc_bjj_date_changes_keep_the_original_entry(self):
+  mod.reconcile(self.current,{mod.SOURCES["UFC BJJ"]:self.bjj()},TODAY)
+  audit=mod.reconcile(self.current,{mod.SOURCES["UFC BJJ"]:self.bjj("2026-12-10")},TODAY)
+  self.assertEqual(audit["added"],[])
+  self.assertEqual(audit["potentialChanges"][0]["organiserValue"],"2026-12-10")
+  self.assertEqual(self.current["events"][-1]["date"],"2026-12-03")
  def test_trust_and_unsafe_urls(self):
   self.assertTrue(mod.trusted("https://www.ufc.com/ufcbjj"))
   self.assertFalse(mod.trusted("http://ibjjf.com/events"))

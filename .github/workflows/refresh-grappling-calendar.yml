@@ -6,6 +6,12 @@ on:
     - cron: '12 20 * * *'
     - cron: '12 21 * * *'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/refresh-grappling-calendar.yml'
+      - 'scripts/refresh-grappling-calendar.py'
+      - 'tests/test_grappling_calendar.py'
+      - 'data/grappling-events.json'
   push:
     branches: [main]
     paths:
@@ -26,6 +32,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check beautifulsoup4==4.14.3
       - name: Select Melbourne seven-AM window across daylight-saving time
         id: melbourne
         env:
@@ -44,13 +51,17 @@ jobs:
           print("local_window=" + now.strftime("%Y-%m-%d %Z"))
           PY
       - name: Validate stable IDs, official sources and conservative discovery
-        if: steps.melbourne.outputs.due == 'true'
         run: python -m unittest discover -s tests -p 'test_grappling_calendar.py' -v
-      - name: Check official organisers and derive strictly confirmed future RAF events
-        if: steps.melbourne.outputs.due == 'true'
-        run: python scripts/refresh-grappling-calendar.py
+      - name: Check official organisers and derive RAF and UFC BJJ events
+        if: github.ref == 'refs/heads/main' && steps.melbourne.outputs.due == 'true'
+        run: |
+          python scripts/refresh-grappling-calendar.py
+          jq -r '"Checked at " + .checkedAt + ". " + (.eventSourceChecks.reachable | tostring)
+            + " of " + (.eventSourceChecks.total | tostring) + " sources reachable. "
+            + (.added | length | tostring) + " additions. "
+            + (.potentialChanges | length | tostring) + " changes for editorial review."' qa/grappling-calendar-source-audit.json >> "$GITHUB_STEP_SUMMARY"
       - name: Publish confirmed event changes only
-        if: steps.melbourne.outputs.due == 'true'
+        if: github.ref == 'refs/heads/main' && steps.melbourne.outputs.due == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -69,7 +80,7 @@ jobs:
           done
           exit 1
       - name: Upload organizer checks and review-needed discrepancies
-        if: always() && steps.melbourne.outputs.due == 'true'
+        if: always() && github.ref == 'refs/heads/main' && steps.melbourne.outputs.due == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: grappling-source-audit
