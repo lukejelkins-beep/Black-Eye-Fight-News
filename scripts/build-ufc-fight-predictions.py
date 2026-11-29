@@ -10,7 +10,10 @@ record, from scripts/ufc-prediction-calibrate.py).
 
 Three parts, one pool at a time (women and men have separate rating scales, so a bout is only predicted when both fighters
 are in the same pool, and each pool has its own slope and its own record):
-  winner  p(A) = logistic(k_pool * BEFN rating difference).
+  winner  p(A) = logistic(k_pool * BEFN rating difference), or, when the card has a recent UFCalendar consensus line
+          (data/ufc-market-odds.json, scripts/ufcalendar-rich-backfill.py) and the model file has fitted blend weights
+          (scripts/ufc-market-odds-fit.py), logistic(w_market * logit(market p) + w_rating * k_pool * difference).
+          Each bout says which ("basis") and keeps the rating-only probability for the live record.
   finish  P(KO/TKO or submission), a logistic regression fitted on every earlier UFC bout (point-in-time features).
   method  how each fighter would win if they win: a multinomial fitted the same way.
 The two models are scored separately, so their six-way product does not add up to the finish probability. The card shows the
@@ -23,9 +26,13 @@ A bout is flagged `low` confidence when either fighter has fewer than 3 UFC figh
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import importlib.util
 import json
+import math
+import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -76,6 +83,56 @@ def reconcile(p_a, meth_a, meth_b, finish):
     return {k: v * (d_scale if k[1] == "dec" else f_scale) for k, v in cells.items()}
 
 
+def fold(text) -> str:
+    text = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]", "", text)
+
+
+def market_index(odds: dict, today: dt.date, max_age_days: int) -> dict:
+    """(card date, frozenset of both folded identities) -> (folded corner-a identities, p_a) for lines fetched in the
+    last max_age_days. Dates within a day either side match (BEFN cards and UFCalendar events can differ by time zone)."""
+    out = {}
+    for ev in (odds.get("events") or {}).values():
+        try:
+            day = dt.date.fromisoformat(ev["date"])
+            fetched = dt.date.fromisoformat(str(ev.get("fetchedAt") or "")[:10])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not 0 <= (today - fetched).days <= max_age_days:
+            continue
+        for b in ev.get("bouts") or []:
+            p = b.get("pA")
+            if type(p) not in (int, float) or not 0 < p < 1:
+                continue
+            ids = [{fold(x.get("slug")), fold(x.get("name"))} - {""} for x in (b.get("a") or {}, b.get("b") or {})]
+            if not all(ids):
+                continue
+            for ia in ids[0]:
+                for ib in ids[1]:
+                    for shift in (-1, 0, 1):
+                        out[(str(day + dt.timedelta(shift)), frozenset((ia, ib)))] = (ids[0], float(p))
+    return out
+
+
+def market_p(index: dict, date: str, entries: list):
+    """Market probability for the first fighter of a bout, or None."""
+    ids = [{fold(x.get("slug")), fold(x.get("name"))} - {""} for x in entries]
+    if len(ids) != 2 or not all(ids):
+        return None
+    for ia in ids[0]:
+        for ib in ids[1]:
+            hit = index.get((date, frozenset((ia, ib))))
+            if hit:
+                return hit[1] if ia in hit[0] else 1 - hit[1]
+    return None
+
+
+def blend(p_market: float, rating_z: float, weights: dict) -> float:
+    q = min(max(p_market, 1e-4), 1 - 1e-4)
+    z = weights["market"] * math.log(q / (1 - q)) + weights["rating"] * rating_z
+    return 1 / (1 + math.exp(-max(-30.0, min(30.0, z))))
+
+
 def build(as_of_override=None):
     m = load("ufc_method", "scripts/ufc-method-research.py")
     pred = m.pred
@@ -85,6 +142,14 @@ def build(as_of_override=None):
     born = json.loads((DATA / "ufc-fighter-born.json").read_text())
     heights, births = born.get("heightInches") or {}, born["fighters"]
     title_by_bout = {(e["id"], b.get("id")): is_title(b) for e in cards["events"] for b in e.get("bouts", [])}
+    market = model.get("market") or {}
+    weights = market.get("weights") if isinstance(market.get("weights"), dict) else None
+    if weights and not all(isinstance(weights.get(k), (int, float)) and math.isfinite(weights[k]) for k in ("market", "rating")):
+        weights = None
+    odds_path = DATA / "ufc-market-odds.json"
+    today = dt.datetime.now(dt.timezone.utc).date()
+    odds = market_index(json.loads(odds_path.read_text()), today, int(market.get("maxAgeDays") or 10)) \
+        if weights and odds_path.exists() else {}
 
     rows = [r for r in pred.build_rows() if r["method"] in ("ko", "sub", "dec")]
     Xp = np.array([m.pair_features(r["a"], r["b"], r) for r in rows]); mu, sd = Xp.mean(0), Xp.std(0) + 1e-9
@@ -130,7 +195,10 @@ def build(as_of_override=None):
                 continue
             a, c = sts
             title = title_by_bout.get((e["id"], b["id"]), False)
-            p_a = float(m.logistic(model["winner"][pool]["k"] * (rts[0]["overallRating"] - rts[1]["overallRating"])))
+            z_rating = model["winner"][pool]["k"] * (rts[0]["overallRating"] - rts[1]["overallRating"])
+            p_rating = float(m.logistic(z_rating))
+            p_mkt = market_p(odds, e["date"], entries) if odds else None
+            p_a = blend(p_mkt, z_rating, weights) if p_mkt is not None else p_rating
             row = {"eloA": rts[0]["results"]["rating"], "eloB": rts[1]["results"]["rating"], "title": 1.0 if title else 0.0, "women": 1.0 if pool == "women" else 0.0}
             f_prob = float(m.logistic(np.append((np.array(m.pair_features(a, c, row)) - mu) / sd, 1.0) @ w_fin))
             meth = []
@@ -142,6 +210,8 @@ def build(as_of_override=None):
             out_bouts.append({
                 **base, "status": "ok", "pool": pool, "title": title,
                 "winProbability": [round(p_a, 4), round(1 - p_a, 4)],
+                "basis": "market+rating" if p_mkt is not None else "rating",
+                "ratingWinProbability": [round(p_rating, 4), round(1 - p_rating, 4)],
                 "finishProbability": round(f_prob, 4),
                 "outcomes": {f"{s}-{c_}": round(v, 4) for (s, c_), v in cells.items()},
                 "confidence": "low" if low else "normal",

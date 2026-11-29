@@ -4,6 +4,8 @@
  * Data: data/ufc-fight-predictions.json (scripts/build-ufc-fight-predictions.py) and data/ufc-prediction-model.json (the
  * public track record, scripts/ufc-prediction-calibrate.py). Women and men are separate rating pools, each with its own
  * record. Always labelled a model estimate, never advice; the BEFN rating itself stays descriptive (docs/design/DECISIONS.md).
+ * Market odds (owner, 29 Nov 2026): where a card has a recent betting-market line, the winner estimate blends it with the
+ * rating (bout.basis "market+rating"). Readers see one estimate and a note saying so, never the market's own number.
  * Pure builders are exported for tests. Fills [data-befn-predictions] and the .fp-ref placeholders on fight cards. */
 (function (root) {
   'use strict';
@@ -84,7 +86,7 @@
       return '<div class="fp-drv-row"><div class="fp-drv-top"><b>' + f(da[k]) + '</b><span>' + label + '</span><b>' + f(db[k]) + '</b></div>' +
         '<div class="fp-drv-bar"><span class="fp-drv-l"><i style="width:' + w(da[k]) + '%"></i></span><span class="fp-drv-r"><i style="width:' + w(db[k]) + '%"></i></span></div></div>'; }).join('');
     return rows ? '<details class="fp-drv"><summary>What decides it</summary><div class="fp-drv-names"><span>' + esc(sn[0]) + '</span><span>' + esc(sn[1]) + '</span></div>' + rows +
-      '<p class="fp-note">These show each fighter’s edge on that stat. The winner estimate comes from the overall rating, which already uses them.</p></details>' : '';
+      '<p class="fp-note">These show each fighter’s edge on that stat. The winner estimate ' + (MARKET(bout) ? 'combines betting-market prices with the overall rating, which already uses them.' : 'comes from the overall rating, which already uses them.') + '</p></details>' : '';
   }
 
   /* Compact reference on a fight card. */
@@ -97,6 +99,8 @@
       '<span class="fp-ref-foot"><span class="fp-chip">' + s.finish + '% ends early</span><span class="fp-ref-go">Full breakdown</span></span></a>';
   }
 
+  const MARKET = b => b.basis === 'market+rating';
+  const basisText = b => MARKET(b) ? 'Includes betting-market prices.' : 'From the BEFN rating only: no betting-market price for this fight yet.';
   const poolWord = p => p === 'women' ? 'women’s' : 'men’s';
   function boutHTML(event, bout, main) {
     const s = summary(bout), [a, b] = bout.fighters, [da, db] = bout.details, t = tier(bout);
@@ -115,7 +119,7 @@
       '<div class="fp-sec-k">How it could end</div><div class="fp-ends">' + ends + '</div>' +
       driversHTML(bout) +
       '<table class="fp-tbl fp-det"><thead><tr><th scope="col">' + esc(sn[0]) + '</th><th></th><th scope="col">' + esc(sn[1]) + '</th></tr></thead><tbody>' + detail + '</tbody></table>' +
-      '<p class="fp-note">' + (bout.pool === 'women' ? 'Women’s' : 'Men’s') + ' rankings.' + (s.low ? ' Less than three UFC fights or no birth date on file for ' + esc(s.lowFor.join(' and ')) + ', so treat this one with extra care.' : '') + '</p></div></details>';
+      '<p class="fp-note">' + esc(basisText(bout)) + ' ' + (bout.pool === 'women' ? 'Women’s' : 'Men’s') + ' rankings.' + (s.low ? ' Less than three UFC fights or no birth date on file for ' + esc(s.lowFor.join(' and ')) + ', so treat this one with extra care.' : '') + '</p></div></details>';
   }
 
   const pct = v => (v * 100).toFixed(1).replace(/\.0$/, '') + '%';
@@ -133,11 +137,14 @@
       return '<li><b>' + (p === 'women' ? 'Women' : 'Men') + ':</b> ' + gainText(x.brierGain, x.gainInterval, 'Brier') + (clear ? ', better than the division finish rate.' : ', not clearly better than the division finish rate.') + '</li>'; }).join('');
     const methRows = ['men', 'women'].filter(p => me.byPool && me.byPool[p]).map(p => { const x = me.byPool[p];
       return '<li><b>' + (p === 'women' ? 'Women' : 'Men') + ':</b> ' + gainText(x.logLossGain, x.gainInterval, 'log loss') + (x.gainInterval[0] > 0 ? ', better than the division method rates.' : ', not clearly better than the division method rates.') + '</li>'; }).join('');
+    const mk = m.market && m.market.weights && m.market.walkForward && m.market.walkForward.all, mkOk = mk && mk.blend && mk.rating;
+    const mkt = mkOk ? '<div class="fp-rec-card"><h3>With betting-market prices</h3><p>On the ' + mk.bouts.toLocaleString('en-GB') + ' fights since 2024 that had a closing line, the estimate with market prices scored a Brier score of ' +
+      mk.blend.brier.toFixed(4) + ' against ' + mk.rating.brier.toFixed(4) + ' for the rating alone: ' + gainText(mk.blend.gain, mk.blend.interval, 'Brier') + '. It picked ' + pct(mk.blend.accuracy) + ' of winners.</p></div>' : '';
     return '<section class="fp-rec" id="fp-record"><h2>Track record</h2><p class="fp-lede">Every fight below was predicted using only what was known before it, from 2024 onward, then compared with what happened. Women and men have separate ratings, so each has its own record.</p>' +
-      '<div class="fp-rec-grid">' + win + '</div>' +
+      '<div class="fp-rec-grid">' + win + '</div>' + mkt +
       '<div class="fp-rec-card"><h3>Finish or distance</h3><p>Compared with the finish rate of the division, over ' + f.bouts.toLocaleString('en-GB') + ' fights (higher gain is better):</p><ul>' + finRows + '</ul></div>' +
       '<div class="fp-rec-card"><h3>How the winner wins</h3><p>Compared with the division’s method rates, over ' + me.bouts.toLocaleString('en-GB') + ' fights:</p><ul>' + methRows + '</ul></div>' +
-      '<p class="fp-foot">Ratings, fight statistics and the models are rebuilt as results come in. These are estimates from past UFC results and statistics, not betting advice, and a fighter with little UFC history is flagged because the model knows less about them.</p></section>';
+      '<p class="fp-foot">Ratings, fight statistics and the models are rebuilt as results come in. These are estimates from past UFC results and statistics, plus betting-market prices where a fight has one, not betting advice, and a fighter with little UFC history is flagged because the model knows less about them.</p></section>';
   }
 
   /* The live record: predictions logged before each fight (scripts/update-ufc-prediction-log.py), scored afterwards. */
@@ -192,7 +199,7 @@
     }).join('');
     const records = liveHTML(log) + recordHTML(model);
     return '<div class="fp"><a class="fp-back" href="#analysis">Analysis</a><h1 class="fa-h1">Fight predictions</h1>' +
-      '<p class="fp-lede">Model picks for every announced UFC card. <span class="fp-key">' + badge('high') + ' favourite at 70% or more</span> Not betting advice.</p>' + stripHTML(model, log) +
+      '<p class="fp-lede">Model picks for every announced UFC card. <span class="fp-key">' + badge('high') + ' favourite at 70% or more</span> Where a fight has a betting-market price, the estimate includes it. Not betting advice.</p>' + stripHTML(model, log) +
       (body || '<p class="fp-skip">No announced UFC cards to estimate right now.</p>') +
       (records ? '<details class="fp-more" id="fp-how"><summary>See how it did</summary>' + records + '</details>' : '') + '</div>';
   }
@@ -229,7 +236,7 @@
     load().then(fill);
   }
   if (typeof document !== 'undefined') document.addEventListener('error', e => { const t = e.target; if (t && t.matches && t.matches('.fp-ph img')) t.remove(); }, true);
-  const api = { tier, stripHTML, driversHTML, fold, wholePercents, lookup, summary, refHTML, boutHTML, recordHTML, liveSummary, liveHTML, pageHTML, anchor };
+  const api = { basisText, tier, stripHTML, driversHTML, fold, wholePercents, lookup, summary, refHTML, boutHTML, recordHTML, liveSummary, liveHTML, pageHTML, anchor };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.BEFNPredictions = api;
   if (typeof document !== 'undefined') {

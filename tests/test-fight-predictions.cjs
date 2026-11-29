@@ -73,4 +73,19 @@ const live = P.liveHTML(log);
 assert(/1 of 2<\/b> winners picked/.test(live) && /too few fights to judge yet/.test(live)); assert(/1 saved and waiting/.test(live));
 assert(/Right/.test(live) && /Wrong/.test(live)); assert.strictEqual(P.liveHTML(null), '');
 assert(/id="fp-live"/.test(P.pageHTML(data, model, now, log)) && !/id="fp-live"/.test(P.pageHTML(data, model, now, null)));
+
+// Market odds (29 Nov 2026): each bout says what its estimate is based on; the market's own number is never shown.
+const mb = { ...data.events[0].bouts[0], basis: 'market+rating', ratingWinProbability: [.41, .59] };
+const rb = { ...data.events[0].bouts[0], basis: 'rating', ratingWinProbability: [.35, .65] };
+assert.strictEqual(P.basisText(mb), 'Includes betting-market prices.');
+assert(/rating only/.test(P.basisText(rb)) && /rating only/.test(P.basisText(data.events[0].bouts[0])), 'no basis means rating only');
+const mh = P.boutHTML(data.events[0], mb, true);
+assert(/Includes betting-market prices\./.test(mh) && !/41%/.test(mh), 'the rating-only number is not shown either');
+assert(/rating only/.test(P.boutHTML(data.events[0], rb, true)));
+assert(/Where a fight has a betting-market price, the estimate includes it/.test(P.pageHTML(data, model, now, log)));
+const withMarket = { ...model, market: { weights: { market: 1.04, rating: 0.26 }, walkForward: { all: { bouts: 1180,
+  rating: { brier: .2126, accuracy: .67 }, blend: { brier: .1969, accuracy: .708, gain: .0157, interval: [.0075, .0236] } } } } };
+const rec = P.recordHTML(withMarket);
+assert(/With betting-market prices/.test(rec) && /1,180 fights/.test(rec) && /0\.1969 against 0\.2126/.test(rec) && /70\.8%/.test(rec));
+assert(!/With betting-market prices/.test(P.recordHTML(model)), 'no card before the blend is fitted');
 console.log('fight predictions: ok');
