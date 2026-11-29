@@ -1,10 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { buildChanges, winning, tableRows } from '../assets/sumo-banzuke-changes.mjs';
 import { renderChanges, releaseCard } from '../assets/sumo-banzuke-view.mjs';
 import { position, bashoStart } from '../assets/sumo-home-data.mjs';
-import { isPublished, nextBashoId } from '../scripts/sumo-check-banzuke-release.mjs';
+import { isPublished, nextBashoId, syncReleaseIndex } from '../scripts/sumo-check-banzuke-release.mjs';
 import { bashoStart as calendarStart } from '../scripts/sumo-basho-calendar.mjs';
 import { DATA_DIRS } from '../scripts/build-site.mjs';
 
@@ -76,4 +78,17 @@ test('day 1 rule matches the existing calendar', () => {
 test('the site build publishes the archive and release folders the pages load by computed path', () => {
   assert.ok(DATA_DIRS.includes('data/sumo/basho-archive'));
   assert.ok(DATA_DIRS.includes('data/sumo/banzuke-release'));
+});
+
+test('the release index lists only saved banzuke files, in order', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'befn-banzuke-releases-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const read = () => JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8'));
+  await syncReleaseIndex(dir);
+  assert.deepEqual(read(), { schemaVersion: 1, releases: [] });
+  writeFileSync(join(dir, '202703.json'), '{}');
+  writeFileSync(join(dir, '202701.json'), '{}');
+  writeFileSync(join(dir, '202705.json.tmp'), '{}');
+  await syncReleaseIndex(dir);
+  assert.deepEqual(read().releases, ['202701', '202703']);
 });

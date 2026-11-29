@@ -2,6 +2,10 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-30 — Sumo reads only published banzuke releases
+- The banzuke watch maintains a public index of saved releases. Home and Banzuke Changes consult that index before fetching a tournament file, so a future release no longer produces a missing-file request.
+- The separate Sumo career-research worker moves from twice hourly to a weekly checkpoint after the 190 histories, official rank reviews and permitted independent crosschecks completed. Manual dispatch and the existing checkpoint guard remain available.
+
 ## 2026-11-29 — Score history refreshes itself weekly
 - `.github/workflows/refresh-ufc-rating-timeline.yml` runs at 04:41 UTC every Tuesday, the day after the Monday certification job (and by hand). It rebuilds the event dates from the last 40 days with `scripts/build-ufc-rating-timeline.py --since`, then runs the stats build so each fighter file gets its new points, and commits `data/ufc-stats` to `main` the way the hourly stats build does. Saved files only: no provider requests, no cost.
 - If the rating model has changed since the timeline was written, `--since` refuses and the job rebuilds every event date instead (about 45 minutes). A full rebuild can also be started by hand (`full` input).
