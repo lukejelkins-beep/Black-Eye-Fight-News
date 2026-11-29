@@ -37,6 +37,139 @@
   "l2": 200,
   "logLoss": 0.6681
  },
+ "market": {
+  "fittedAt": "2026-11-29T03:47:05+00:00",
+  "fittedOn": 1229,
+  "historyCards": 161,
+  "matchedBouts": 1229,
+  "maxAgeDays": 10,
+  "ratingShare": 0.25,
+  "schema": 1,
+  "source": "UFCalendar consensus closing line (mean across tracked sportsbooks), margin removed",
+  "walkForward": {
+   "all": {
+    "blend": {
+     "accuracy": 0.716,
+     "brier": 0.1915,
+     "gain": 0.0276,
+     "interval": [
+      0.0204,
+      0.035
+     ]
+    },
+    "blendVsMarket": {
+     "gain": -0.0009,
+     "interval": [
+      -0.0037,
+      0.002
+     ]
+    },
+    "bouts": 1097,
+    "from": "2024-04-06",
+    "market": {
+     "accuracy": 0.719,
+     "brier": 0.1906,
+     "gain": 0.0285,
+     "interval": [
+      0.021,
+      0.0356
+     ]
+    },
+    "rating": {
+     "accuracy": 0.655,
+     "brier": 0.2191,
+     "gain": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "to": "2026-11-21"
+   },
+   "men": {
+    "blend": {
+     "accuracy": 0.707,
+     "brier": 0.1967,
+     "gain": 0.0243,
+     "interval": [
+      0.0164,
+      0.0322
+     ]
+    },
+    "blendVsMarket": {
+     "gain": -0.0015,
+     "interval": [
+      -0.0048,
+      0.0017
+     ]
+    },
+    "bouts": 924,
+    "from": "2024-04-06",
+    "market": {
+     "accuracy": 0.709,
+     "brier": 0.1952,
+     "gain": 0.0258,
+     "interval": [
+      0.018,
+      0.0338
+     ]
+    },
+    "rating": {
+     "accuracy": 0.65,
+     "brier": 0.221,
+     "gain": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "to": "2026-11-21"
+   },
+   "women": {
+    "blend": {
+     "accuracy": 0.792,
+     "brier": 0.1493,
+     "gain": 0.052,
+     "interval": [
+      0.0309,
+      0.0711
+     ]
+    },
+    "blendVsMarket": {
+     "gain": 0.0061,
+     "interval": [
+      -0.0018,
+      0.0135
+     ]
+    },
+    "bouts": 125,
+    "from": "2025-01-11",
+    "market": {
+     "accuracy": 0.8,
+     "brier": 0.1554,
+     "gain": 0.046,
+     "interval": [
+      0.0256,
+      0.0659
+     ]
+    },
+    "rating": {
+     "accuracy": 0.712,
+     "brier": 0.2014,
+     "gain": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "to": "2026-11-14"
+   }
+  },
+  "weights": {
+   "market": 1.0261,
+   "rating": 0.342
+  }
+ },
  "method": {
   "bouts": 1255,
   "byPool": {
