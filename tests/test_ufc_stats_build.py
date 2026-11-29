@@ -633,7 +633,7 @@ def test_rating_timeline_scores_and_peak():
         saved, m.RATING_TIMELINE = m.RATING_TIMELINE, f
         m._timeline.clear()
         try:
-            h = m.rating_timeline("x", "men")
+            h = m.rating_timeline("x", "men", [{"date": "2022-01-01", "outcome": "W", "titleFight": True, "opponent": "Y"}])
             assert m.rating_timeline("nobody", "men") is None
         finally:
             m.RATING_TIMELINE = saved
@@ -641,3 +641,4 @@ def test_rating_timeline_scores_and_peak():
     assert len(h["points"]) == 4 and h["points"][0][2] == 0
     assert h["peak"][0] == "2022-01-01"          # the higher, unrated 2020 point is not the peak
     assert h["peak"][1] == m.ufc_ratings.win_chance(1700.0, "men")
+    assert h["points"][2][3:] == ["W", 1, "Y"] and h["points"][1][3:] == [None, 0, None]

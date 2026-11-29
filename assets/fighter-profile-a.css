@@ -260,3 +260,12 @@
 #fighterDialog.befn-pa-dialog .befn-pa-htip{position:absolute;top:-6px;transform:translate(-50%,-100%);padding:4px 8px;border-radius:8px;background:var(--pa-ink);color:#fff;
  font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none}
 #fighterDialog.befn-pa-dialog .befn-pa-haxis{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--pa-muted)}
+#fighterDialog.befn-pa-dialog .befn-pa-rdot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;box-shadow:0 0 0 2px var(--pa-cream)}
+#fighterDialog.befn-pa-dialog .befn-pa-rdot.is-w{background:#2e7d32}
+#fighterDialog.befn-pa-dialog .befn-pa-rdot.is-l{background:#b3001b}
+#fighterDialog.befn-pa-dialog .befn-pa-rdot.is-d{background:#8a8490}
+#fighterDialog.befn-pa-dialog .befn-pa-rdot.is-title{box-shadow:0 0 0 2px var(--pa-cream),0 0 0 4px var(--pa-text)}
+#fighterDialog.befn-pa-dialog .befn-pa-hdot.is-peak{width:14px;height:14px;margin:-7px 0 0 -7px;background:transparent;border:2px solid #b3001b;box-shadow:none}
+#fighterDialog.befn-pa-dialog .befn-pa-hkey{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:11px;color:var(--pa-muted)}
+#fighterDialog.befn-pa-dialog .befn-pa-hkey span{display:inline-flex;align-items:center;gap:6px}
+#fighterDialog.befn-pa-dialog .befn-pa-hkey i{position:static;display:inline-block;margin:0}

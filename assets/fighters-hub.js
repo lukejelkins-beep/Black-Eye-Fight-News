@@ -274,7 +274,7 @@
  function render(mount){
   const d=st.data;
   if(!d){mount.innerHTML='<p class="fh-note">'+(st.loading?"Loading Form…":"Form data is unavailable right now.")+"</p>";return;}
-  const pills=[["overall","Rating"],...DIVS.filter(([s])=>Object.values(d.fighters).some(f=>f.division===s&&(f.champion||f.rank)))];
+  const pills=[["overall","Score"],...DIVS.filter(([s])=>Object.values(d.fighters).some(f=>f.division===s&&(f.champion||f.rank)))];
   let h='<div class="fh-top"><h2>Fighters hub</h2><span class="fh-links"><a class="fh-find" href="#analysis" data-board-division="'+(st.view==="overall"?st.sex:esc(st.view))+'">Leaderboards&nbsp;›</a>'+
    '</span></div>'+
    '<label class="fh-search"><span class="fh-sr">Find a UFC fighter</span><input type="search" data-fh-q autocomplete="off" placeholder="Find any of '+Object.keys(d.fighters).length+' UFC fighters" value="'+esc(st.q)+'"></label>'+

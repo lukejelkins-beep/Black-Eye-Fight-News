@@ -1005,7 +1005,7 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
                    "officialRank": listed.get("rank"), "champion": bool(listed.get("champion")),
                    "lastFight": history[0]["date"], "roundFields": list(COUNTS),
                    "ratings": rating,
-                   "ratingHistory": rating_timeline(slug, (rating or {}).get("pool")),
+                   "ratingHistory": rating_timeline(slug, (rating or {}).get("pool"), history),
                    "windows": {k: public_window(v) for k, v in windows.items()},
                    "fights": [compact_fight(f) for f in history]}
         (fighter_dir / f"{slug}.json").write_text(json.dumps(profile, separators=(",", ":")), encoding="utf-8")
@@ -1133,7 +1133,7 @@ RATING_TIMELINE = DATA / "ufc-stats" / "rating-timeline.json"
 _timeline = {}
 
 
-def rating_timeline(slug: str, pool: str | None) -> dict | None:
+def rating_timeline(slug: str, pool: str | None, fights: list | None = None) -> dict | None:
     """The fighter's BEFN score after each UFC fight and their peak, for the profile chart (owner, 29 Nov 2026).
     data/ufc-stats/rating-timeline.json (scripts/build-ufc-rating-timeline.py) holds the headline rating after every
     fight; here it becomes the 0-100 score the site shows. Points before the fighter was rated (fewer than 3 measured
@@ -1146,7 +1146,16 @@ def rating_timeline(slug: str, pool: str | None) -> dict | None:
     pts = _timeline["f"].get(slug)
     if not pts:
         return None
-    out = [[d, ufc_ratings.win_chance(r, pool or "men"), rated] for d, r, _n, rated in pts]
+    # Each point also carries that night's fight, for the chart's result dots and title markers:
+    # [date, score, rated, outcome, title fight (1/0), opponent].
+    by_date = {}
+    for f in fights or []:
+        by_date.setdefault(str(f.get("date") or "")[:10], f)
+    out = []
+    for d, r, _n, rated in pts:
+        f = by_date.get(d) or {}
+        out.append([d, ufc_ratings.win_chance(r, pool or "men"), rated, f.get("outcome"), 1 if f.get("titleFight") else 0,
+                    f.get("opponent")])
     rated = [p for p in out if p[2]]
     peak = max(rated, key=lambda p: (p[1], p[0])) if rated else None
     return {"points": out, "peak": [peak[0], peak[1]] if peak else None}
