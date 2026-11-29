@@ -239,16 +239,13 @@
     '<div class="befn-pa-scoreline"><strong class="befn-v3-score befn-pa-notyet">Not rated yet</strong>'+
     '<p class="befn-pa-standing">'+esc(Number.isInteger(r.fights)?r.fights:0)+' of 3 UFC fights with full statistics</p></div>'+
     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
-   const ch=Number.isFinite(r.change)?'<span class="befn-pa-move'+(r.change>0?' is-up':r.change<0?' is-down':'')+'">12 months '+(r.change>0?'+':r.change<0?'−':'±')+Math.abs(r.change).toFixed(1)+' pts</span>':'';
-   return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN rating"><span class="befn-pa-label">BEFN rating'+(Number.isInteger(r.fights)&&r.fights<5?' · <em class="befn-early">Early</em>':'')+'</span>'+
-    '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(Number.isFinite(r.value)?r.value.toFixed(1):r.value)+'<small>%</small></strong>'+
-    // Panel, 28 Nov 2026: the 50% mark sits beside the number, and Early says what it means where it appears.
-    '<p class="befn-pa-standing">Chance to beat an average UFC '+who+' · 50% is average</p>'+
-    (Number.isInteger(r.fights)&&r.fights<5?'<p class="befn-pa-standing befn-pa-early-note">Early: rated on '+esc(r.fights)+' UFC fights with full statistics, so it can move more</p>':'')+
-    // Division first (owner, 29 Nov 2026): "#2 of 48 heavyweights" reads at a glance; the all-UFC rank stays, smaller.
-    (r.divRank&&r.divOf&&m.division?'<p class="befn-pa-standing befn-pa-divrank"><b>#'+esc(r.divRank)+' of '+esc(r.divOf)+' '+esc(divWord(m.division,true))+'</b>'+
-     (Number.isFinite(r.divWin)?' · beats an average one about '+Math.max(1,Math.min(9,Math.round(r.divWin/10)))+' in 10':'')+'</p>':'')+
-    (r.rank&&r.of?'<p class="befn-pa-standing">#'+esc(r.rank)+' of '+esc(r.of)+' UFC '+group+' overall'+ch+'</p>':ch?'<p class="befn-pa-standing">'+ch+'</p>':'')+'</div>'+
+   // One score (owner, 29 Nov 2026: "Gane is an 80"): the BEFN rating as a whole number out of 100, with the fighter's
+   // place in their division under it. What the number means is in "How the rating works", not repeated here.
+   const score=Number.isFinite(r.value)?Math.round(r.value):r.value;
+   return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN score '+esc(score)+' out of 100"><span class="befn-pa-label">BEFN score'+(Number.isInteger(r.fights)&&r.fights<5?' · <em class="befn-early">Early</em>':'')+'</span>'+
+    '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(score)+'<small>/100</small></strong>'+
+    (r.divRank&&r.divOf&&m.division?'<p class="befn-pa-standing befn-pa-divrank"><b>#'+esc(r.divRank)+' of '+esc(r.divOf)+' '+esc(divWord(m.division,true))+'</b></p>':'')+
+    (Number.isInteger(r.fights)&&r.fights<5?'<p class="befn-pa-standing befn-pa-early-note">Early: '+esc(r.fights)+' UFC fights with full statistics, so it can move more</p>':'')+'</div>'+
     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
   }
   return '<aside class="befn-pro-score befn-pa-score is-form" aria-label="Recent form"><span class="befn-pa-label">Recent form</span>'+
