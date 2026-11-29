@@ -24,3 +24,12 @@
 
 ## Publishing boundary
 This repository and its Render deployment are intended only for the public live website. Do not commit private editorial publications, dated standalone reports, internal subscriber lists, private contact details or email-only materials. Related private work may use the same factual sources and visual conventions without becoming part of the public website.
+
+## Weekly boxing title and roster review
+
+The site editor owns the [Boxing editorial review](.github/workflows/boxing-editorial-review.yml) each Monday. The Actions summary links the sanctioning bodies and lists each published belt and roster profile for comparison. Review title changes after major cards as well.
+
+- Compare sanctioning body listings and rulings when a title is won, stripped, vacated or reclassified. A bout announcement can describe an interim title even when a later official ruling elevates its holder. Cite the statement that supports the current status.
+- Check affected boxers' last fight, record, division and advertised next bout against primary source evidence. Keep uncertain fields marked for verification.
+- Update the relevant date in `qa/boxing-editorial-review.json` after completing the full titleholder or roster review. Record the evidence in the relevant PR. Partial checks leave the full-review timestamp as it was.
+- Put an official source and a verified reign start date on new titleholder records. The site uses the date to calculate time as champion.
