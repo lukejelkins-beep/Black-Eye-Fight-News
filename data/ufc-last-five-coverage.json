@@ -6,22 +6,22 @@
   "activityMonths": 18,
   "eligibilityNote": "A qualifying fighter must have an official UFC bout as their latest known completed professional MMA appearance within the rolling period. Later professional MMA elsewhere, documented retirement, and confirmed UFC departure exclude; feeder fights do not qualify. Unknown rulesets or contract status require independent review.",
   "summary": {
-    "recentUfcActivityCandidates": 884,
-    "excludedWithoutRecentOfficialUfc": 149,
+    "recentUfcActivityCandidates": 886,
+    "excludedWithoutRecentOfficialUfc": 148,
     "excludedLaterNonUfcMma": 21,
     "excludedConfirmedRetired": 0,
     "excludedConfirmedUfcExit": 0,
     "excludedOfficialNotFighting": 0,
-    "latestPromotionReviewRequired": 34,
-    "noKnownLaterMmaOrUnknown": 680,
-    "activeFighters": 714,
-    "withFiveKnown": 436,
-    "withFiveLinkedIds": 436,
-    "withThreeMeasured": 543,
+    "latestPromotionReviewRequired": 33,
+    "noKnownLaterMmaOrUnknown": 684,
+    "activeFighters": 717,
+    "withFiveKnown": 439,
+    "withFiveLinkedIds": 439,
+    "withThreeMeasured": 545,
     "withShortUfcTimelineReconciled": 0,
-    "withUfcHistoryLinkedAndMeasured": 383,
+    "withUfcHistoryLinkedAndMeasured": 386,
     "evidenceStages": {
-      "fiveLinkedMeasured": 383,
+      "fiveLinkedMeasured": 386,
       "fiveLinkedStatsGap": 53,
       "fiveUnlinked": 0,
       "shortLinkedMeasuredDepthConfirmed": 0,
@@ -33,7 +33,7 @@
     "needHistoryCheck": 278,
     "needStats": 83,
     "shiftedDateAliasesJoined": 343,
-    "uniqueKnownBoutIds": 1726
+    "uniqueKnownBoutIds": 1727
   },
   "eligibilityExcluded": [
     {
@@ -153,18 +153,6 @@
         "date": "2026-08-25",
         "opponent": "Ronald Humphrey",
         "event": "Dana White's Contender Series 89",
-        "source": "ufcalendar-feeder-event"
-      }
-    },
-    {
-      "name": "Alik Lorenz",
-      "slug": "alik-lorenz",
-      "lastUfcFight": null,
-      "reason": "no_official_ufc_fight_in_18_months",
-      "evidence": {
-        "date": "2026-08-18",
-        "opponent": "Mahamed Aly",
-        "event": "Dana White's Contender Series 88",
         "source": "ufcalendar-feeder-event"
       }
     },
@@ -2078,17 +2066,6 @@
     }
   ],
   "eligibilityReview": [
-    {
-      "name": "Asu Almabayev",
-      "slug": "asu-almabayev",
-      "lastUfcFight": "2026-06-27",
-      "evidence": {
-        "date": "2026-08-30",
-        "promotion": null,
-        "opponent": "Khalim Nazruloev",
-        "source": "fighter-career-history"
-      }
-    },
     {
       "name": "Austin Hubbard",
       "slug": "austin-hubbard",
@@ -4564,6 +4541,260 @@
           "opponent": "Ange Loosa",
           "boutId": "61068",
           "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Aleksandre Topuria",
+      "slug": "aleksandre-topuria",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 3,
+      "measuredCount": 3,
+      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": true,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Santiago Luna",
+          "boutId": "93257",
+          "method": "decision_split",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-11-22",
+          "opponent": "Bekzat Almakhan",
+          "boutId": "60414",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-02-08",
+          "opponent": "Colby Thicknesse",
+          "boutId": "60987",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Alik Lorenz",
+      "slug": "alik-lorenz",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 1,
+      "measuredCount": 1,
+      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": true,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Diyar Nurgozhay",
+          "boutId": "93820",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Dom Mar Fan",
+      "slug": "dom-mar-fan",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 3,
+      "measuredCount": 3,
+      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": true,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Nikolas Motta",
+          "boutId": "93819",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-05-02",
+          "opponent": "Kody Steele",
+          "boutId": "66075",
+          "method": "submission",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-01-31",
+          "opponent": "Sangwook Kim",
+          "boutId": "65857",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "John Mitchell",
+      "slug": "john-mitchell",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 1,
+      "measuredCount": 1,
+      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": true,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Shoaib Yousaf",
+          "boutId": "93886",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Santiago Luna",
+      "slug": "santiago-luna",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 4,
+      "measuredCount": 4,
+      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": true,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Aleksandre Topuria",
+          "boutId": "93257",
+          "method": "decision_split",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-06-06",
+          "opponent": "Bryce Mitchell",
+          "boutId": "66470",
+          "method": "submission",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-02-28",
+          "opponent": "Angel Pacheco",
+          "boutId": "60678",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-09-13",
+          "opponent": "Quang Le",
+          "boutId": "38225",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Shoaib Yousaf",
+      "slug": "shoaib-yousaf",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 1,
+      "measuredCount": 1,
+      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": true,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "John Mitchell",
+          "boutId": "93886",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Tahir Abdullayev",
+      "slug": "tahir-abdullayev",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 2,
+      "measuredCount": 2,
+      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": true,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Jake Matthews",
+          "boutId": "93256",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-06-27",
+          "opponent": "Jefferson Nascimento",
+          "boutId": "82871",
+          "method": "ko_tko",
           "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
@@ -9533,59 +9764,6 @@
       ]
     },
     {
-      "name": "Diyar Nurgozhay",
-      "slug": "diyar-nurgozhay",
-      "lastUfcFight": "2026-08-08",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 4,
-      "measuredCount": 4,
-      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": true,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-08-08",
-          "opponent": "Bruno Lopes",
-          "boutId": "83093",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2026-03-07",
-          "opponent": "Rafael Tobias",
-          "boutId": "60696",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-08-23",
-          "opponent": "Uran Satybaldiev",
-          "boutId": "65922",
-          "method": "submission",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-03-15",
-          "opponent": "Brendson Ribeiro",
-          "boutId": "60359",
-          "method": "submission",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
       "name": "Gianni Vazquez",
       "slug": "gianni-vazquez",
       "lastUfcFight": "2026-08-08",
@@ -11012,32 +11190,6 @@
       ]
     },
     {
-      "name": "Tahir Abdullayev",
-      "slug": "tahir-abdullayev",
-      "lastUfcFight": "2026-06-27",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 1,
-      "measuredCount": 1,
-      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": true,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-06-27",
-          "opponent": "Jefferson Nascimento",
-          "boutId": "82871",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
       "name": "Levan Chokheli",
       "slug": "levan-chokheli",
       "lastUfcFight": "2026-06-20",
@@ -11128,50 +11280,6 @@
           "boutId": "60761",
           "method": "submission",
           "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Santiago Luna",
-      "slug": "santiago-luna",
-      "lastUfcFight": "2026-06-06",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 3,
-      "measuredCount": 3,
-      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": true,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-06-06",
-          "opponent": "Bryce Mitchell",
-          "boutId": "66470",
-          "method": "submission",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2026-02-28",
-          "opponent": "Angel Pacheco",
-          "boutId": "60678",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-09-13",
-          "opponent": "Quang Le",
-          "boutId": "38225",
-          "method": "ko_tko",
-          "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
         }
@@ -11319,59 +11427,6 @@
           "date": "2026-05-30",
           "opponent": "Zhu Kangjie",
           "boutId": "66458",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Tallison Teixeira",
-      "slug": "tallison-teixeira",
-      "lastUfcFight": "2026-05-30",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 4,
-      "measuredCount": 4,
-      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": true,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-05-30",
-          "opponent": "Sergei Pavlovich",
-          "boutId": "66103",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2026-01-31",
-          "opponent": "Tai Tuivasa",
-          "boutId": "65850",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-07-13",
-          "opponent": "Derrick Lewis",
-          "boutId": "60829",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-02-08",
-          "opponent": "Justin Tafa",
-          "boutId": "60981",
           "method": "ko_tko",
           "outcome": "W",
           "origin": "ufc-bout-index",
@@ -11856,41 +11911,6 @@
           "opponent": "Elisha Ellison",
           "boutId": "38219",
           "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Dom Mar Fan",
-      "slug": "dom-mar-fan",
-      "lastUfcFight": "2026-05-02",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 2,
-      "measuredCount": 2,
-      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": true,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-05-02",
-          "opponent": "Kody Steele",
-          "boutId": "66075",
-          "method": "submission",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2026-01-31",
-          "opponent": "Sangwook Kim",
-          "boutId": "65857",
-          "method": "decision_unanimous",
           "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
@@ -12574,59 +12594,6 @@
           "opponent": "Luan Lacerda",
           "boutId": "60723",
           "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Kevin Vallejos",
-      "slug": "kevin-vallejos",
-      "lastUfcFight": "2026-03-14",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 4,
-      "measuredCount": 4,
-      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": true,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-03-14",
-          "opponent": "Josh Emmett",
-          "boutId": "60711",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-12-14",
-          "opponent": "Giga Chikadze",
-          "boutId": "60648",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-08-03",
-          "opponent": "Danny Silva",
-          "boutId": "60757",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-03-15",
-          "opponent": "SeungWoo Choi",
-          "boutId": "60360",
-          "method": "ko_tko",
           "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
@@ -13552,41 +13519,6 @@
           "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": false
-        }
-      ]
-    },
-    {
-      "name": "Aleksandre Topuria",
-      "slug": "aleksandre-topuria",
-      "lastUfcFight": "2025-11-22",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 2,
-      "measuredCount": 2,
-      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": true,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-11-22",
-          "opponent": "Bekzat Almakhan",
-          "boutId": "60414",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-02-08",
-          "opponent": "Colby Thicknesse",
-          "boutId": "60987",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
         }
       ]
     },
@@ -15001,6 +14933,1060 @@
           "boutId": "59947",
           "method": "decision_split",
           "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Alessandro Costa",
+      "slug": "alessandro-costa",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Amir Albazi",
+          "boutId": "93259",
+          "method": "submission",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-07-11",
+          "opponent": "Cody Durden",
+          "boutId": "82941",
+          "method": "submission",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-06-06",
+          "opponent": "Matt Schnell",
+          "boutId": "66472",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-04-04",
+          "opponent": "Stewart Nicoll",
+          "boutId": "60705",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-09-13",
+          "opponent": "Alden Coria",
+          "boutId": "38232",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Aljamain Sterling",
+      "slug": "aljamain-sterling",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Kevin Vallejos",
+          "boutId": "93291",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-04-25",
+          "opponent": "Youssef Zalal",
+          "boutId": "66076",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-08-23",
+          "opponent": "Brian Ortega",
+          "boutId": "65912",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2024-12-07",
+          "opponent": "Movsar Evloev",
+          "boutId": "60784",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2024-04-13",
+          "opponent": "Calvin Kattar",
+          "boutId": "53793",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Amir Albazi",
+      "slug": "amir-albazi",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Alessandro Costa",
+          "boutId": "93259",
+          "method": "submission",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-02-07",
+          "opponent": "Kyoji Horiguchi",
+          "boutId": "60726",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2024-11-02",
+          "opponent": "Brandon Moreno",
+          "boutId": "61128",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2023-06-03",
+          "opponent": "Kai Kara-France",
+          "boutId": "61307",
+          "method": "decision_split",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2022-12-17",
+          "opponent": "Alessandro Costa",
+          "boutId": "61285",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Asu Almabayev",
+      "slug": "asu-almabayev",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Kyoji Horiguchi",
+          "boutId": "93258",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-06-27",
+          "opponent": "Charles Johnson",
+          "boutId": "66374",
+          "method": "submission",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-11-22",
+          "opponent": "Alex Perez",
+          "boutId": "60412",
+          "method": "submission",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-07-26",
+          "opponent": "Jose Ochoa",
+          "boutId": "60820",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-03-01",
+          "opponent": "Manel Kape",
+          "boutId": "60331",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Brian Ortega",
+      "slug": "brian-ortega",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Dan Hooker",
+          "boutId": "93292",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-08-23",
+          "opponent": "Aljamain Sterling",
+          "boutId": "65912",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2024-09-14",
+          "opponent": "Diego Lopes",
+          "boutId": "60219",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2024-02-25",
+          "opponent": "Yair Rodriguez",
+          "boutId": "39030",
+          "method": "submission",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2022-07-16",
+          "opponent": "Yair Rodriguez",
+          "boutId": "61503",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Dan Hooker",
+      "slug": "dan-hooker",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Brian Ortega",
+          "boutId": "93292",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-09-05",
+          "opponent": "Salahdine Parnasse",
+          "boutId": "83280",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-01-31",
+          "opponent": "Benoit Saint Denis",
+          "boutId": "65848",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-11-22",
+          "opponent": "Arman Tsarukyan",
+          "boutId": "60404",
+          "method": "submission",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2024-08-17",
+          "opponent": "Mateusz Gamrot",
+          "boutId": "65947",
+          "method": "decision_split",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Diyar Nurgozhay",
+      "slug": "diyar-nurgozhay",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Alik Lorenz",
+          "boutId": "93820",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-08-08",
+          "opponent": "Bruno Lopes",
+          "boutId": "83093",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-03-07",
+          "opponent": "Rafael Tobias",
+          "boutId": "60696",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-08-23",
+          "opponent": "Uran Satybaldiev",
+          "boutId": "65922",
+          "method": "submission",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-03-15",
+          "opponent": "Brendson Ribeiro",
+          "boutId": "60359",
+          "method": "submission",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Ikram Aliskerov",
+      "slug": "ikram-aliskerov",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Jared Cannonier",
+          "boutId": "93255",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-06-27",
+          "opponent": "Brunno Ferreira",
+          "boutId": "66367",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-10-25",
+          "opponent": "JunYong Park",
+          "boutId": "60464",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-04-26",
+          "opponent": "Andre Muniz",
+          "boutId": "60879",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2024-06-22",
+          "opponent": "Robert Whittaker",
+          "boutId": "38806",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Jake Matthews",
+      "slug": "jake-matthews",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Tahir Abdullayev",
+          "boutId": "93256",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-05-30",
+          "opponent": "Carlston Harris",
+          "boutId": "66456",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-09-28",
+          "opponent": "Neil Magny",
+          "boutId": "38212",
+          "method": "submission",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-07-13",
+          "opponent": "Chidi Njokuani",
+          "boutId": "60836",
+          "method": "submission",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-02-08",
+          "opponent": "Francisco Prado",
+          "boutId": "60983",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Jared Cannonier",
+      "slug": "jared-cannonier",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Ikram Aliskerov",
+          "boutId": "93255",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-07-18",
+          "opponent": "Christian Leroy Duncan",
+          "boutId": "82671",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-08-17",
+          "opponent": "Michael Page",
+          "boutId": "60499",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-02-15",
+          "opponent": "Gregory Rodrigues",
+          "boutId": "60991",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2024-08-24",
+          "opponent": "Caio Borralho",
+          "boutId": "60227",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Jiri Prochazka",
+      "slug": "jiri-prochazka",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Navajo Stirling",
+          "boutId": "93290",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-04-11",
+          "opponent": "Carlos Ulberg",
+          "boutId": "65985",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-10-05",
+          "opponent": "Khalil Rountree Jr.",
+          "boutId": "60740",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-01-18",
+          "opponent": "Jamahal Hill",
+          "boutId": "60943",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2024-06-29",
+          "opponent": "Alex Pereira",
+          "boutId": "61041",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Kevin Vallejos",
+      "slug": "kevin-vallejos",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Aljamain Sterling",
+          "boutId": "93291",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-03-14",
+          "opponent": "Josh Emmett",
+          "boutId": "60711",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-12-14",
+          "opponent": "Giga Chikadze",
+          "boutId": "60648",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-08-03",
+          "opponent": "Danny Silva",
+          "boutId": "60757",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-03-15",
+          "opponent": "SeungWoo Choi",
+          "boutId": "60360",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Kyoji Horiguchi",
+      "slug": "kyoji-horiguchi",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Asu Almabayev",
+          "boutId": "93258",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-06-20",
+          "opponent": "Manel Kape",
+          "boutId": "65999",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-02-07",
+          "opponent": "Amir Albazi",
+          "boutId": "60726",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-11-22",
+          "opponent": "Tagir Ulanbekov",
+          "boutId": "60409",
+          "method": "submission",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2016-11-19",
+          "opponent": "Ali Bagautinov",
+          "boutId": "62791",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Navajo Stirling",
+      "slug": "navajo-stirling",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Jiri Prochazka",
+          "boutId": "93290",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-08-01",
+          "opponent": "Jan Blachowicz",
+          "boutId": "83092",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-06-20",
+          "opponent": "Ion Cuțelaba",
+          "boutId": "66001",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-03-28",
+          "opponent": "Bruno Lopes",
+          "boutId": "60633",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-09-28",
+          "opponent": "Rodolfo Bellato",
+          "boutId": "38214",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Nikolas Motta",
+      "slug": "nikolas-motta",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Dom Mar Fan",
+          "boutId": "93819",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-06-21",
+          "opponent": "Nazim Sadykhov",
+          "boutId": "60275",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2024-11-23",
+          "opponent": "Maheshate",
+          "boutId": "38597",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2024-01-13",
+          "opponent": "Tom Nolan",
+          "boutId": "59923",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2023-11-18",
+          "opponent": "Trey Ogden",
+          "boutId": "59985",
+          "method": "no_contest",
+          "outcome": "NC",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Shamil Gaziev",
+      "slug": "shamil-gaziev",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Tallison Teixeira",
+          "boutId": "93293",
+          "method": "decision_unanimous",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-08-22",
+          "opponent": "Kennedy Nzechukwu",
+          "boutId": "82991",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-05-02",
+          "opponent": "Brando Pericic",
+          "boutId": "66067",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-11-22",
+          "opponent": "Waldo Cortes Acosta",
+          "boutId": "60408",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-02-01",
+          "opponent": "Thomas Petersen",
+          "boutId": "38558",
+          "method": "ko_tko",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        }
+      ]
+    },
+    {
+      "name": "Tallison Teixeira",
+      "slug": "tallison-teixeira",
+      "lastUfcFight": "2026-11-21",
+      "eligibilityStatus": "latest_observed_mma_ufc",
+      "champion": false,
+      "upcoming": false,
+      "ranked": false,
+      "recentCount": 5,
+      "measuredCount": 5,
+      "evidenceStage": "fiveLinkedMeasured",
+      "ufcTimelineDepthConfirmed": false,
+      "needsHistoryCheck": false,
+      "needsStats": false,
+      "recent": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Shamil Gaziev",
+          "boutId": "93293",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-05-30",
+          "opponent": "Sergei Pavlovich",
+          "boutId": "66103",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2026-01-31",
+          "opponent": "Tai Tuivasa",
+          "boutId": "65850",
+          "method": "decision_unanimous",
+          "outcome": "W",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-07-13",
+          "opponent": "Derrick Lewis",
+          "boutId": "60829",
+          "method": "ko_tko",
+          "outcome": "L",
+          "origin": "ufc-bout-index",
+          "hasMeasuredTotals": true
+        },
+        {
+          "date": "2025-02-08",
+          "opponent": "Justin Tafa",
+          "boutId": "60981",
+          "method": "ko_tko",
+          "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
         }
@@ -24431,68 +25417,6 @@
       ]
     },
     {
-      "name": "Dan Hooker",
-      "slug": "dan-hooker",
-      "lastUfcFight": "2026-09-05",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-09-05",
-          "opponent": "Salahdine Parnasse",
-          "boutId": "83280",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2026-01-31",
-          "opponent": "Benoit Saint Denis",
-          "boutId": "65848",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-11-22",
-          "opponent": "Arman Tsarukyan",
-          "boutId": "60404",
-          "method": "submission",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-08-17",
-          "opponent": "Mateusz Gamrot",
-          "boutId": "65947",
-          "method": "decision_split",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-07-08",
-          "opponent": "Jalin Turner",
-          "boutId": "60131",
-          "method": "decision_split",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
       "name": "Farès Ziam",
       "slug": "fares-ziam",
       "lastUfcFight": "2026-09-05",
@@ -26787,68 +27711,6 @@
       ]
     },
     {
-      "name": "Shamil Gaziev",
-      "slug": "shamil-gaziev",
-      "lastUfcFight": "2026-08-22",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-08-22",
-          "opponent": "Kennedy Nzechukwu",
-          "boutId": "82991",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2026-05-02",
-          "opponent": "Brando Pericic",
-          "boutId": "66067",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-11-22",
-          "opponent": "Waldo Cortes Acosta",
-          "boutId": "60408",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-02-01",
-          "opponent": "Thomas Petersen",
-          "boutId": "38558",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-08-03",
-          "opponent": "Don'Tale Mayes",
-          "boutId": "61099",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
       "name": "Vitor Petrino",
       "slug": "vitor-petrino",
       "lastUfcFight": "2026-08-22",
@@ -28957,68 +29819,6 @@
       ]
     },
     {
-      "name": "Navajo Stirling",
-      "slug": "navajo-stirling",
-      "lastUfcFight": "2026-08-01",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-08-01",
-          "opponent": "Jan Blachowicz",
-          "boutId": "83092",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2026-06-20",
-          "opponent": "Ion Cuțelaba",
-          "boutId": "66001",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2026-03-28",
-          "opponent": "Bruno Lopes",
-          "boutId": "60633",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-09-28",
-          "opponent": "Rodolfo Bellato",
-          "boutId": "38214",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-05-11",
-          "opponent": "Ivan Erslan",
-          "boutId": "60896",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
       "name": "Oban Elliott",
       "slug": "oban-elliott",
       "lastUfcFight": "2026-08-01",
@@ -29949,68 +30749,6 @@
       ]
     },
     {
-      "name": "Jared Cannonier",
-      "slug": "jared-cannonier",
-      "lastUfcFight": "2026-07-18",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-07-18",
-          "opponent": "Christian Leroy Duncan",
-          "boutId": "82671",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-08-17",
-          "opponent": "Michael Page",
-          "boutId": "60499",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-02-15",
-          "opponent": "Gregory Rodrigues",
-          "boutId": "60991",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-08-24",
-          "opponent": "Caio Borralho",
-          "boutId": "60227",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-06-08",
-          "opponent": "Nassourdine Imavov",
-          "boutId": "61027",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
       "name": "Kamaru Usman",
       "slug": "kamaru-usman",
       "lastUfcFight": "2026-07-18",
@@ -30191,68 +30929,6 @@
           "boutId": "60012",
           "method": "ko_tko",
           "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Alessandro Costa",
-      "slug": "alessandro-costa",
-      "lastUfcFight": "2026-07-11",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-07-11",
-          "opponent": "Cody Durden",
-          "boutId": "82941",
-          "method": "submission",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2026-06-06",
-          "opponent": "Matt Schnell",
-          "boutId": "66472",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2026-04-04",
-          "opponent": "Stewart Nicoll",
-          "boutId": "60705",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-09-13",
-          "opponent": "Alden Coria",
-          "boutId": "38232",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-05-04",
-          "opponent": "Kevin Borjas",
-          "boutId": "60928",
-          "method": "ko_tko",
-          "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
         }
@@ -30810,130 +31486,6 @@
           "opponent": "Jasmine Jasudavicius",
           "boutId": "60050",
           "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Asu Almabayev",
-      "slug": "asu-almabayev",
-      "lastUfcFight": "2026-06-27",
-      "eligibilityStatus": "review_required",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-06-27",
-          "opponent": "Charles Johnson",
-          "boutId": "66374",
-          "method": "submission",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-11-22",
-          "opponent": "Alex Perez",
-          "boutId": "60412",
-          "method": "submission",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-07-26",
-          "opponent": "Jose Ochoa",
-          "boutId": "60820",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-03-01",
-          "opponent": "Manel Kape",
-          "boutId": "60331",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-10-19",
-          "opponent": "Matheus Nicolau",
-          "boutId": "65939",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Ikram Aliskerov",
-      "slug": "ikram-aliskerov",
-      "lastUfcFight": "2026-06-27",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-06-27",
-          "opponent": "Brunno Ferreira",
-          "boutId": "66367",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-10-25",
-          "opponent": "JunYong Park",
-          "boutId": "60464",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-04-26",
-          "opponent": "Andre Muniz",
-          "boutId": "60879",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-06-22",
-          "opponent": "Robert Whittaker",
-          "boutId": "38806",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-10-21",
-          "opponent": "Warlley Alves",
-          "boutId": "60000",
-          "method": "ko_tko",
           "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
@@ -31741,68 +32293,6 @@
           "boutId": "59931",
           "method": "decision_unanimous",
           "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Kyoji Horiguchi",
-      "slug": "kyoji-horiguchi",
-      "lastUfcFight": "2026-06-20",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-06-20",
-          "opponent": "Manel Kape",
-          "boutId": "65999",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2026-02-07",
-          "opponent": "Amir Albazi",
-          "boutId": "60726",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-11-22",
-          "opponent": "Tagir Ulanbekov",
-          "boutId": "60409",
-          "method": "submission",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2016-11-19",
-          "opponent": "Ali Bagautinov",
-          "boutId": "62791",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2016-05-08",
-          "opponent": "Neil Seery",
-          "boutId": "62637",
-          "method": "decision_unanimous",
-          "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
         }
@@ -32855,68 +33345,6 @@
           "date": "2023-03-11",
           "opponent": "Jared Gooden",
           "boutId": "59679",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Jake Matthews",
-      "slug": "jake-matthews",
-      "lastUfcFight": "2026-05-30",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-05-30",
-          "opponent": "Carlston Harris",
-          "boutId": "66456",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-09-28",
-          "opponent": "Neil Magny",
-          "boutId": "38212",
-          "method": "submission",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-07-13",
-          "opponent": "Chidi Njokuani",
-          "boutId": "60836",
-          "method": "submission",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-02-08",
-          "opponent": "Francisco Prado",
-          "boutId": "60983",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-06-01",
-          "opponent": "Phil Rowe",
-          "boutId": "60256",
           "method": "decision_unanimous",
           "outcome": "W",
           "origin": "ufc-bout-index",
@@ -34227,68 +34655,6 @@
       ]
     },
     {
-      "name": "Aljamain Sterling",
-      "slug": "aljamain-sterling",
-      "lastUfcFight": "2026-04-25",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-04-25",
-          "opponent": "Youssef Zalal",
-          "boutId": "66076",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-08-23",
-          "opponent": "Brian Ortega",
-          "boutId": "65912",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-12-07",
-          "opponent": "Movsar Evloev",
-          "boutId": "60784",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-04-13",
-          "opponent": "Calvin Kattar",
-          "boutId": "53793",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-08-19",
-          "opponent": "Sean O'Malley",
-          "boutId": "61153",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
       "name": "Jafel Filho",
       "slug": "jafel-filho",
       "lastUfcFight": "2026-04-25",
@@ -34903,68 +35269,6 @@
           "boutId": "61202",
           "method": "ko_tko",
           "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Jiri Prochazka",
-      "slug": "jiri-prochazka",
-      "lastUfcFight": "2026-04-11",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-04-11",
-          "opponent": "Carlos Ulberg",
-          "boutId": "65985",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-10-05",
-          "opponent": "Khalil Rountree Jr.",
-          "boutId": "60740",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-01-18",
-          "opponent": "Jamahal Hill",
-          "boutId": "60943",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-06-29",
-          "opponent": "Alex Pereira",
-          "boutId": "61041",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-04-13",
-          "opponent": "Aleksandar Rakic",
-          "boutId": "53792",
-          "method": "ko_tko",
-          "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
         }
@@ -36390,68 +36694,6 @@
           "opponent": "Court McGee",
           "boutId": "61254",
           "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Amir Albazi",
-      "slug": "amir-albazi",
-      "lastUfcFight": "2026-02-07",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2026-02-07",
-          "opponent": "Kyoji Horiguchi",
-          "boutId": "60726",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-11-02",
-          "opponent": "Brandon Moreno",
-          "boutId": "61128",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-06-03",
-          "opponent": "Kai Kara-France",
-          "boutId": "61307",
-          "method": "decision_split",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2022-12-17",
-          "opponent": "Alessandro Costa",
-          "boutId": "61285",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2022-08-20",
-          "opponent": "Francisco Figueiredo",
-          "boutId": "59848",
-          "method": "submission",
           "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
@@ -38939,68 +39181,6 @@
       ]
     },
     {
-      "name": "Brian Ortega",
-      "slug": "brian-ortega",
-      "lastUfcFight": "2025-08-23",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-08-23",
-          "opponent": "Aljamain Sterling",
-          "boutId": "65912",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-09-14",
-          "opponent": "Diego Lopes",
-          "boutId": "60219",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-02-25",
-          "opponent": "Yair Rodriguez",
-          "boutId": "39030",
-          "method": "submission",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2022-07-16",
-          "opponent": "Yair Rodriguez",
-          "boutId": "61503",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2021-09-25",
-          "opponent": "Alexander Volkanovski",
-          "boutId": "61859",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
       "name": "Jessica Andrade",
       "slug": "jessica-andrade",
       "lastUfcFight": "2025-08-17",
@@ -39801,68 +39981,6 @@
           "boutId": "61280",
           "method": "decision_unanimous",
           "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Nikolas Motta",
-      "slug": "nikolas-motta",
-      "lastUfcFight": "2025-06-21",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-06-21",
-          "opponent": "Nazim Sadykhov",
-          "boutId": "60275",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-11-23",
-          "opponent": "Maheshate",
-          "boutId": "38597",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-01-13",
-          "opponent": "Tom Nolan",
-          "boutId": "59923",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-11-18",
-          "opponent": "Trey Ogden",
-          "boutId": "59985",
-          "method": "no_contest",
-          "outcome": "NC",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-06-17",
-          "opponent": "Manuel Torres",
-          "boutId": "60170",
-          "method": "ko_tko",
-          "outcome": "L",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
         }
