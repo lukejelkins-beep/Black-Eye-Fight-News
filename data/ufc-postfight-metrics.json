@@ -3,8 +3,8 @@
   "scope": "ufc-only",
   "source": "Saved UFCalendar-derived UFC research observations with completed bout IDs",
   "note": "Tracked UFC bouts ONLY, not career totals. Per-metric sample counts differ when upstream round fields are absent. Fights with missing rounds, conflicting sources or unverifiable clocks are excluded rather than estimated.",
-  "processedCompletedBouts": 4545,
-  "metricBouts": 4499,
+  "processedCompletedBouts": 4557,
+  "metricBouts": 4511,
   "pending": [
     {
       "boutId": "59836",
@@ -5164,71 +5164,97 @@
       "name": "Aleksandre Topuria",
       "slug": "aleksandre-topuria",
       "scope": "ufc-only",
-      "trackedBouts": 2,
-      "lastFightDate": "2025-11-22",
+      "trackedBouts": 3,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 120,
-          "coveredBouts": 2
+          "value": 187,
+          "coveredBouts": 3
         },
         "totalAttempted": {
-          "value": 199,
-          "coveredBouts": 2
+          "value": 350,
+          "coveredBouts": 3
         },
         "sigLanded": {
-          "value": 88,
-          "coveredBouts": 2
+          "value": 153,
+          "coveredBouts": 3
         },
         "sigAttempted": {
-          "value": 160,
-          "coveredBouts": 2
+          "value": 309,
+          "coveredBouts": 3
         },
         "controlSec": {
-          "value": 442,
-          "coveredBouts": 2
+          "value": 448,
+          "coveredBouts": 3
         },
         "knockdowns": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 3
         },
         "takedowns": {
           "value": 3,
-          "coveredBouts": 2
+          "coveredBouts": 3
         },
         "takedownAttempts": {
           "value": 9,
-          "coveredBouts": 2
+          "coveredBouts": 3
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 3
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 3
         },
         "totalStrikeDifferential": {
-          "value": 38,
-          "coveredBouts": 2
+          "value": -54,
+          "coveredBouts": 3
         },
         "sigStrikeDifferential": {
-          "value": 11,
-          "coveredBouts": 2
+          "value": -66,
+          "coveredBouts": 3
         },
         "controlDifferentialSec": {
-          "value": 441,
-          "coveredBouts": 2
+          "value": 447,
+          "coveredBouts": 3
         },
         "sigAbsorbed": {
-          "value": 77,
-          "coveredBouts": 2
+          "value": 219,
+          "coveredBouts": 3
         },
         "totalAbsorbed": {
-          "value": 82,
-          "coveredBouts": 2
+          "value": 241,
+          "coveredBouts": 3
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93257",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Santiago Luna",
+          "cageSec": 900,
+          "outcome": "L",
+          "finishMethod": "decision_split",
+          "metrics": {
+            "totalLanded": 67,
+            "totalAttempted": 151,
+            "sigLanded": 65,
+            "sigAttempted": 149,
+            "controlSec": 6,
+            "knockdowns": 0,
+            "takedowns": 0,
+            "takedownAttempts": 0,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": -92,
+            "sigStrikeDifferential": -77,
+            "controlDifferentialSec": 6,
+            "sigAbsorbed": 142,
+            "totalAbsorbed": 159
+          }
+        },
         {
           "boutId": "60414",
           "date": "2025-11-22",
@@ -5533,71 +5559,97 @@
       "name": "Alessandro Costa",
       "slug": "alessandro-costa",
       "scope": "ufc-only",
-      "trackedBouts": 8,
-      "lastFightDate": "2026-07-11",
+      "trackedBouts": 9,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 353,
-          "coveredBouts": 8
+          "value": 410,
+          "coveredBouts": 9
         },
         "totalAttempted": {
-          "value": 664,
-          "coveredBouts": 8
+          "value": 770,
+          "coveredBouts": 9
         },
         "sigLanded": {
-          "value": 277,
-          "coveredBouts": 8
+          "value": 290,
+          "coveredBouts": 9
         },
         "sigAttempted": {
-          "value": 562,
-          "coveredBouts": 8
+          "value": 608,
+          "coveredBouts": 9
         },
         "controlSec": {
-          "value": 395,
-          "coveredBouts": 8
+          "value": 504,
+          "coveredBouts": 9
         },
         "knockdowns": {
-          "value": 4,
-          "coveredBouts": 8
+          "value": 5,
+          "coveredBouts": 9
         },
         "takedowns": {
-          "value": 4,
-          "coveredBouts": 8
+          "value": 9,
+          "coveredBouts": 9
         },
         "takedownAttempts": {
-          "value": 15,
-          "coveredBouts": 8
+          "value": 20,
+          "coveredBouts": 9
         },
         "subAttempts": {
           "value": 4,
-          "coveredBouts": 8
+          "coveredBouts": 9
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 8
+          "coveredBouts": 9
         },
         "totalStrikeDifferential": {
-          "value": -7,
-          "coveredBouts": 8
+          "value": -30,
+          "coveredBouts": 9
         },
         "sigStrikeDifferential": {
-          "value": 9,
-          "coveredBouts": 8
+          "value": -7,
+          "coveredBouts": 9
         },
         "controlDifferentialSec": {
-          "value": -578,
-          "coveredBouts": 8
+          "value": -848,
+          "coveredBouts": 9
         },
         "sigAbsorbed": {
-          "value": 268,
-          "coveredBouts": 8
+          "value": 297,
+          "coveredBouts": 9
         },
         "totalAbsorbed": {
-          "value": 360,
-          "coveredBouts": 8
+          "value": 440,
+          "coveredBouts": 9
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93259",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Amir Albazi",
+          "cageSec": 874,
+          "outcome": "L",
+          "finishMethod": "submission",
+          "metrics": {
+            "totalLanded": 57,
+            "totalAttempted": 106,
+            "sigLanded": 13,
+            "sigAttempted": 46,
+            "controlSec": 109,
+            "knockdowns": 1,
+            "takedowns": 5,
+            "takedownAttempts": 5,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": -23,
+            "sigStrikeDifferential": -16,
+            "controlDifferentialSec": -270,
+            "sigAbsorbed": 29,
+            "totalAbsorbed": 80
+          }
+        },
         {
           "boutId": "82941",
           "date": "2026-07-11",
@@ -5700,32 +5752,6 @@
             "controlDifferentialSec": -114,
             "sigAbsorbed": 42,
             "totalAbsorbed": 77
-          }
-        },
-        {
-          "boutId": "60928",
-          "date": "2024-05-04",
-          "event": "UFC 301: Pantoja vs Erceg",
-          "opponent": "Kevin Borjas",
-          "cageSec": 395,
-          "outcome": "W",
-          "finishMethod": "ko_tko",
-          "metrics": {
-            "totalLanded": 60,
-            "totalAttempted": 104,
-            "sigLanded": 46,
-            "sigAttempted": 86,
-            "controlSec": 43,
-            "knockdowns": 1,
-            "takedowns": 0,
-            "takedownAttempts": 2,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": 42,
-            "sigStrikeDifferential": 28,
-            "controlDifferentialSec": 43,
-            "sigAbsorbed": 18,
-            "totalAbsorbed": 18
           }
         }
       ]
@@ -10389,6 +10415,103 @@
         }
       ]
     },
+    "alik-lorenz": {
+      "name": "Alik Lorenz",
+      "slug": "alik-lorenz",
+      "scope": "ufc-only",
+      "trackedBouts": 1,
+      "lastFightDate": "2026-11-21",
+      "totals": {
+        "totalLanded": {
+          "value": 22,
+          "coveredBouts": 1
+        },
+        "totalAttempted": {
+          "value": 45,
+          "coveredBouts": 1
+        },
+        "sigLanded": {
+          "value": 18,
+          "coveredBouts": 1
+        },
+        "sigAttempted": {
+          "value": 39,
+          "coveredBouts": 1
+        },
+        "controlSec": {
+          "value": 0,
+          "coveredBouts": 1
+        },
+        "knockdowns": {
+          "value": 0,
+          "coveredBouts": 1
+        },
+        "takedowns": {
+          "value": 0,
+          "coveredBouts": 1
+        },
+        "takedownAttempts": {
+          "value": 0,
+          "coveredBouts": 1
+        },
+        "subAttempts": {
+          "value": 0,
+          "coveredBouts": 1
+        },
+        "reversals": {
+          "value": 0,
+          "coveredBouts": 1
+        },
+        "totalStrikeDifferential": {
+          "value": -39,
+          "coveredBouts": 1
+        },
+        "sigStrikeDifferential": {
+          "value": -19,
+          "coveredBouts": 1
+        },
+        "controlDifferentialSec": {
+          "value": -171,
+          "coveredBouts": 1
+        },
+        "sigAbsorbed": {
+          "value": 37,
+          "coveredBouts": 1
+        },
+        "totalAbsorbed": {
+          "value": 61,
+          "coveredBouts": 1
+        }
+      },
+      "recentBouts": [
+        {
+          "boutId": "93820",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Diyar Nurgozhay",
+          "cageSec": 324,
+          "outcome": "L",
+          "finishMethod": "ko_tko",
+          "metrics": {
+            "totalLanded": 22,
+            "totalAttempted": 45,
+            "sigLanded": 18,
+            "sigAttempted": 39,
+            "controlSec": 0,
+            "knockdowns": 0,
+            "takedowns": 0,
+            "takedownAttempts": 0,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": -39,
+            "sigStrikeDifferential": -19,
+            "controlDifferentialSec": -171,
+            "sigAbsorbed": 37,
+            "totalAbsorbed": 61
+          }
+        }
+      ]
+    },
     "alistair-overeem": {
       "name": "Alistair Overeem",
       "slug": "alistair-overeem",
@@ -10568,71 +10691,97 @@
       "name": "Aljamain Sterling",
       "slug": "aljamain-sterling",
       "scope": "ufc-only",
-      "trackedBouts": 23,
-      "lastFightDate": "2026-04-25",
+      "trackedBouts": 24,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 2289,
-          "coveredBouts": 23
+          "value": 2363,
+          "coveredBouts": 24
         },
         "totalAttempted": {
-          "value": 3663,
-          "coveredBouts": 23
+          "value": 3801,
+          "coveredBouts": 24
         },
         "sigLanded": {
-          "value": 1407,
-          "coveredBouts": 23
+          "value": 1439,
+          "coveredBouts": 24
         },
         "sigAttempted": {
-          "value": 2675,
-          "coveredBouts": 23
+          "value": 2768,
+          "coveredBouts": 24
         },
         "controlSec": {
-          "value": 6584,
-          "coveredBouts": 23
+          "value": 6796,
+          "coveredBouts": 24
         },
         "knockdowns": {
           "value": 0,
-          "coveredBouts": 23
+          "coveredBouts": 24
         },
         "takedowns": {
-          "value": 56,
-          "coveredBouts": 23
+          "value": 57,
+          "coveredBouts": 24
         },
         "takedownAttempts": {
-          "value": 174,
-          "coveredBouts": 23
+          "value": 186,
+          "coveredBouts": 24
         },
         "subAttempts": {
           "value": 14,
-          "coveredBouts": 23
+          "coveredBouts": 24
         },
         "reversals": {
           "value": 4,
-          "coveredBouts": 23
+          "coveredBouts": 24
         },
         "totalStrikeDifferential": {
-          "value": 986,
-          "coveredBouts": 23
+          "value": 999,
+          "coveredBouts": 24
         },
         "sigStrikeDifferential": {
-          "value": 697,
-          "coveredBouts": 23
+          "value": 692,
+          "coveredBouts": 24
         },
         "controlDifferentialSec": {
-          "value": 3218,
-          "coveredBouts": 23
+          "value": 3372,
+          "coveredBouts": 24
         },
         "sigAbsorbed": {
-          "value": 710,
-          "coveredBouts": 23
+          "value": 747,
+          "coveredBouts": 24
         },
         "totalAbsorbed": {
-          "value": 1303,
-          "coveredBouts": 23
+          "value": 1364,
+          "coveredBouts": 24
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93291",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Kevin Vallejos",
+          "cageSec": 900,
+          "outcome": "L",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 74,
+            "totalAttempted": 138,
+            "sigLanded": 32,
+            "sigAttempted": 93,
+            "controlSec": 212,
+            "knockdowns": 0,
+            "takedowns": 1,
+            "takedownAttempts": 12,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": 13,
+            "sigStrikeDifferential": -5,
+            "controlDifferentialSec": 154,
+            "sigAbsorbed": 37,
+            "totalAbsorbed": 61
+          }
+        },
         {
           "boutId": "66076",
           "date": "2026-04-25",
@@ -10735,32 +10884,6 @@
             "controlDifferentialSec": 638,
             "sigAbsorbed": 8,
             "totalAbsorbed": 19
-          }
-        },
-        {
-          "boutId": "61153",
-          "date": "2023-08-19",
-          "event": "UFC 292: Sterling vs O'Malley",
-          "opponent": "Sean O'Malley",
-          "cageSec": 351,
-          "outcome": "L",
-          "finishMethod": "ko_tko",
-          "metrics": {
-            "totalLanded": 24,
-            "totalAttempted": 46,
-            "sigLanded": 17,
-            "sigAttempted": 35,
-            "controlSec": 34,
-            "knockdowns": 0,
-            "takedowns": 0,
-            "takedownAttempts": 2,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": -2,
-            "sigStrikeDifferential": -8,
-            "controlDifferentialSec": 16,
-            "sigAbsorbed": 25,
-            "totalAbsorbed": 26
           }
         }
       ]
@@ -12214,71 +12337,97 @@
       "name": "Amir Albazi",
       "slug": "amir-albazi",
       "scope": "ufc-only",
-      "trackedBouts": 7,
-      "lastFightDate": "2026-02-07",
+      "trackedBouts": 8,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 354,
-          "coveredBouts": 7
+          "value": 434,
+          "coveredBouts": 8
         },
         "totalAttempted": {
-          "value": 869,
-          "coveredBouts": 7
+          "value": 981,
+          "coveredBouts": 8
         },
         "sigLanded": {
-          "value": 251,
-          "coveredBouts": 7
+          "value": 280,
+          "coveredBouts": 8
         },
         "sigAttempted": {
-          "value": 743,
-          "coveredBouts": 7
+          "value": 794,
+          "coveredBouts": 8
         },
         "controlSec": {
-          "value": 1478,
-          "coveredBouts": 7
+          "value": 1857,
+          "coveredBouts": 8
         },
         "knockdowns": {
           "value": 2,
-          "coveredBouts": 7
+          "coveredBouts": 8
         },
         "takedowns": {
-          "value": 8,
-          "coveredBouts": 7
+          "value": 15,
+          "coveredBouts": 8
         },
         "takedownAttempts": {
-          "value": 32,
-          "coveredBouts": 7
+          "value": 42,
+          "coveredBouts": 8
         },
         "subAttempts": {
-          "value": 3,
-          "coveredBouts": 7
+          "value": 4,
+          "coveredBouts": 8
         },
         "reversals": {
-          "value": 0,
-          "coveredBouts": 7
+          "value": 1,
+          "coveredBouts": 8
         },
         "totalStrikeDifferential": {
-          "value": -141,
-          "coveredBouts": 7
+          "value": -118,
+          "coveredBouts": 8
         },
         "sigStrikeDifferential": {
-          "value": -143,
-          "coveredBouts": 7
+          "value": -127,
+          "coveredBouts": 8
         },
         "controlDifferentialSec": {
-          "value": 1309,
-          "coveredBouts": 7
+          "value": 1579,
+          "coveredBouts": 8
         },
         "sigAbsorbed": {
-          "value": 394,
-          "coveredBouts": 7
+          "value": 407,
+          "coveredBouts": 8
         },
         "totalAbsorbed": {
-          "value": 495,
-          "coveredBouts": 7
+          "value": 552,
+          "coveredBouts": 8
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93259",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Alessandro Costa",
+          "cageSec": 874,
+          "outcome": "W",
+          "finishMethod": "submission",
+          "metrics": {
+            "totalLanded": 80,
+            "totalAttempted": 112,
+            "sigLanded": 29,
+            "sigAttempted": 51,
+            "controlSec": 379,
+            "knockdowns": 0,
+            "takedowns": 7,
+            "takedownAttempts": 10,
+            "subAttempts": 1,
+            "reversals": 1,
+            "totalStrikeDifferential": 23,
+            "sigStrikeDifferential": 16,
+            "controlDifferentialSec": 270,
+            "sigAbsorbed": 13,
+            "totalAbsorbed": 57
+          }
+        },
         {
           "boutId": "60726",
           "date": "2026-02-07",
@@ -12381,32 +12530,6 @@
             "controlDifferentialSec": 354,
             "sigAbsorbed": 17,
             "totalAbsorbed": 38
-          }
-        },
-        {
-          "boutId": "59848",
-          "date": "2022-08-20",
-          "event": "UFC 278: Usman vs Edwards 2",
-          "opponent": "Francisco Figueiredo",
-          "cageSec": 274,
-          "outcome": "W",
-          "finishMethod": "submission",
-          "metrics": {
-            "totalLanded": 23,
-            "totalAttempted": 29,
-            "sigLanded": 12,
-            "sigAttempted": 18,
-            "controlSec": 156,
-            "knockdowns": 0,
-            "takedowns": 2,
-            "takedownAttempts": 4,
-            "subAttempts": 1,
-            "reversals": 0,
-            "totalStrikeDifferential": 9,
-            "sigStrikeDifferential": 1,
-            "controlDifferentialSec": 156,
-            "sigAbsorbed": 11,
-            "totalAbsorbed": 14
           }
         }
       ]
@@ -20896,71 +21019,97 @@
       "name": "Asu Almabayev",
       "slug": "asu-almabayev",
       "scope": "ufc-only",
-      "trackedBouts": 8,
-      "lastFightDate": "2026-06-27",
+      "trackedBouts": 9,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 505,
-          "coveredBouts": 8
+          "value": 527,
+          "coveredBouts": 9
         },
         "totalAttempted": {
-          "value": 830,
-          "coveredBouts": 8
+          "value": 879,
+          "coveredBouts": 9
         },
         "sigLanded": {
-          "value": 238,
-          "coveredBouts": 8
+          "value": 246,
+          "coveredBouts": 9
         },
         "sigAttempted": {
-          "value": 463,
-          "coveredBouts": 8
+          "value": 494,
+          "coveredBouts": 9
         },
         "controlSec": {
-          "value": 3063,
-          "coveredBouts": 8
+          "value": 3646,
+          "coveredBouts": 9
         },
         "knockdowns": {
           "value": 1,
-          "coveredBouts": 8
+          "coveredBouts": 9
         },
         "takedowns": {
-          "value": 33,
-          "coveredBouts": 8
+          "value": 40,
+          "coveredBouts": 9
         },
         "takedownAttempts": {
-          "value": 72,
-          "coveredBouts": 8
+          "value": 81,
+          "coveredBouts": 9
         },
         "subAttempts": {
           "value": 10,
-          "coveredBouts": 8
+          "coveredBouts": 9
         },
         "reversals": {
           "value": 1,
-          "coveredBouts": 8
+          "coveredBouts": 9
         },
         "totalStrikeDifferential": {
-          "value": 39,
-          "coveredBouts": 8
+          "value": -97,
+          "coveredBouts": 9
         },
         "sigStrikeDifferential": {
-          "value": 36,
-          "coveredBouts": 8
+          "value": 27,
+          "coveredBouts": 9
         },
         "controlDifferentialSec": {
-          "value": 2742,
-          "coveredBouts": 8
+          "value": 3276,
+          "coveredBouts": 9
         },
         "sigAbsorbed": {
-          "value": 202,
-          "coveredBouts": 8
+          "value": 219,
+          "coveredBouts": 9
         },
         "totalAbsorbed": {
-          "value": 466,
-          "coveredBouts": 8
+          "value": 624,
+          "coveredBouts": 9
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93258",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Kyoji Horiguchi",
+          "cageSec": 900,
+          "outcome": "L",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 22,
+            "totalAttempted": 49,
+            "sigLanded": 8,
+            "sigAttempted": 31,
+            "controlSec": 583,
+            "knockdowns": 0,
+            "takedowns": 7,
+            "takedownAttempts": 9,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": -136,
+            "sigStrikeDifferential": -9,
+            "controlDifferentialSec": 534,
+            "sigAbsorbed": 17,
+            "totalAbsorbed": 158
+          }
+        },
         {
           "boutId": "66374",
           "date": "2026-06-27",
@@ -21063,32 +21212,6 @@
             "controlDifferentialSec": -29,
             "sigAbsorbed": 61,
             "totalAbsorbed": 62
-          }
-        },
-        {
-          "boutId": "65939",
-          "date": "2024-10-19",
-          "event": "UFC Fight Night: Hernandez vs Pereira",
-          "opponent": "Matheus Nicolau",
-          "cageSec": 900,
-          "outcome": "W",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 55,
-            "totalAttempted": 112,
-            "sigLanded": 22,
-            "sigAttempted": 54,
-            "controlSec": 317,
-            "knockdowns": 1,
-            "takedowns": 1,
-            "takedownAttempts": 6,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": 17,
-            "sigStrikeDifferential": 6,
-            "controlDifferentialSec": 317,
-            "sigAbsorbed": 16,
-            "totalAbsorbed": 38
           }
         }
       ]
@@ -32492,71 +32615,97 @@
       "name": "Brian Ortega",
       "slug": "brian-ortega",
       "scope": "ufc-only",
-      "trackedBouts": 13,
-      "lastFightDate": "2025-08-23",
+      "trackedBouts": 14,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 849,
-          "coveredBouts": 13
+          "value": 922,
+          "coveredBouts": 14
         },
         "totalAttempted": {
-          "value": 2114,
-          "coveredBouts": 13
+          "value": 2303,
+          "coveredBouts": 14
         },
         "sigLanded": {
-          "value": 739,
-          "coveredBouts": 13
+          "value": 809,
+          "coveredBouts": 14
         },
         "sigAttempted": {
-          "value": 1981,
-          "coveredBouts": 13
+          "value": 2167,
+          "coveredBouts": 14
         },
         "controlSec": {
-          "value": 925,
-          "coveredBouts": 13
+          "value": 1027,
+          "coveredBouts": 14
         },
         "knockdowns": {
           "value": 5,
-          "coveredBouts": 13
+          "coveredBouts": 14
         },
         "takedowns": {
-          "value": 11,
-          "coveredBouts": 13
+          "value": 13,
+          "coveredBouts": 14
         },
         "takedownAttempts": {
-          "value": 45,
-          "coveredBouts": 13
+          "value": 56,
+          "coveredBouts": 14
         },
         "subAttempts": {
-          "value": 10,
-          "coveredBouts": 13
+          "value": 11,
+          "coveredBouts": 14
         },
         "reversals": {
           "value": 2,
-          "coveredBouts": 13
+          "coveredBouts": 14
         },
         "totalStrikeDifferential": {
-          "value": -572,
-          "coveredBouts": 13
+          "value": -659,
+          "coveredBouts": 14
         },
         "sigStrikeDifferential": {
-          "value": -488,
-          "coveredBouts": 13
+          "value": -564,
+          "coveredBouts": 14
         },
         "controlDifferentialSec": {
-          "value": -401,
-          "coveredBouts": 13
+          "value": -299,
+          "coveredBouts": 14
         },
         "sigAbsorbed": {
-          "value": 1227,
-          "coveredBouts": 13
+          "value": 1373,
+          "coveredBouts": 14
         },
         "totalAbsorbed": {
-          "value": 1421,
-          "coveredBouts": 13
+          "value": 1581,
+          "coveredBouts": 14
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93292",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Dan Hooker",
+          "cageSec": 900,
+          "outcome": "L",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 73,
+            "totalAttempted": 189,
+            "sigLanded": 70,
+            "sigAttempted": 186,
+            "controlSec": 102,
+            "knockdowns": 0,
+            "takedowns": 2,
+            "takedownAttempts": 11,
+            "subAttempts": 1,
+            "reversals": 0,
+            "totalStrikeDifferential": -87,
+            "sigStrikeDifferential": -76,
+            "controlDifferentialSec": 102,
+            "sigAbsorbed": 146,
+            "totalAbsorbed": 160
+          }
+        },
         {
           "boutId": "65912",
           "date": "2025-08-23",
@@ -32659,32 +32808,6 @@
             "controlDifferentialSec": 144,
             "sigAbsorbed": 23,
             "totalAbsorbed": 48
-          }
-        },
-        {
-          "boutId": "61859",
-          "date": "2021-09-25",
-          "event": "UFC 266: Volkanovski vs Ortega",
-          "opponent": "Alexander Volkanovski",
-          "cageSec": 1500,
-          "outcome": "L",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 101,
-            "totalAttempted": 250,
-            "sigLanded": 88,
-            "sigAttempted": 234,
-            "controlSec": 54,
-            "knockdowns": 0,
-            "takedowns": 2,
-            "takedownAttempts": 5,
-            "subAttempts": 3,
-            "reversals": 1,
-            "totalStrikeDifferential": -128,
-            "sigStrikeDifferential": -126,
-            "controlDifferentialSec": -177,
-            "sigAbsorbed": 214,
-            "totalAbsorbed": 229
           }
         }
       ]
@@ -56159,71 +56282,97 @@
       "name": "Dan Hooker",
       "slug": "dan-hooker",
       "scope": "ufc-only",
-      "trackedBouts": 25,
-      "lastFightDate": "2026-09-05",
+      "trackedBouts": 26,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 1637,
-          "coveredBouts": 25
+          "value": 1797,
+          "coveredBouts": 26
         },
         "totalAttempted": {
-          "value": 2933,
-          "coveredBouts": 25
+          "value": 3230,
+          "coveredBouts": 26
         },
         "sigLanded": {
-          "value": 1185,
-          "coveredBouts": 25
+          "value": 1331,
+          "coveredBouts": 26
         },
         "sigAttempted": {
-          "value": 2436,
-          "coveredBouts": 25
+          "value": 2717,
+          "coveredBouts": 26
         },
         "controlSec": {
           "value": 2560,
-          "coveredBouts": 25
+          "coveredBouts": 26
         },
         "knockdowns": {
           "value": 9,
-          "coveredBouts": 25
+          "coveredBouts": 26
         },
         "takedowns": {
           "value": 11,
-          "coveredBouts": 25
+          "coveredBouts": 26
         },
         "takedownAttempts": {
           "value": 33,
-          "coveredBouts": 25
+          "coveredBouts": 26
         },
         "subAttempts": {
           "value": 9,
-          "coveredBouts": 25
+          "coveredBouts": 26
         },
         "reversals": {
           "value": 2,
-          "coveredBouts": 25
+          "coveredBouts": 26
         },
         "totalStrikeDifferential": {
-          "value": 131,
-          "coveredBouts": 25
+          "value": 218,
+          "coveredBouts": 26
         },
         "sigStrikeDifferential": {
-          "value": -28,
-          "coveredBouts": 25
+          "value": 48,
+          "coveredBouts": 26
         },
         "controlDifferentialSec": {
-          "value": 390,
-          "coveredBouts": 25
+          "value": 288,
+          "coveredBouts": 26
         },
         "sigAbsorbed": {
-          "value": 1213,
-          "coveredBouts": 25
+          "value": 1283,
+          "coveredBouts": 26
         },
         "totalAbsorbed": {
-          "value": 1506,
-          "coveredBouts": 25
+          "value": 1579,
+          "coveredBouts": 26
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93292",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Brian Ortega",
+          "cageSec": 900,
+          "outcome": "W",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 160,
+            "totalAttempted": 297,
+            "sigLanded": 146,
+            "sigAttempted": 281,
+            "controlSec": 0,
+            "knockdowns": 0,
+            "takedowns": 0,
+            "takedownAttempts": 0,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": 87,
+            "sigStrikeDifferential": 76,
+            "controlDifferentialSec": -102,
+            "sigAbsorbed": 70,
+            "totalAbsorbed": 73
+          }
+        },
         {
           "boutId": "83280",
           "date": "2026-09-05",
@@ -56326,32 +56475,6 @@
             "controlDifferentialSec": -211,
             "sigAbsorbed": 64,
             "totalAbsorbed": 88
-          }
-        },
-        {
-          "boutId": "60131",
-          "date": "2023-07-08",
-          "event": "UFC 290: Volkanovski vs Rodriguez",
-          "opponent": "Jalin Turner",
-          "cageSec": 900,
-          "outcome": "W",
-          "finishMethod": "decision_split",
-          "metrics": {
-            "totalLanded": 172,
-            "totalAttempted": 247,
-            "sigLanded": 125,
-            "sigAttempted": 197,
-            "controlSec": 189,
-            "knockdowns": 1,
-            "takedowns": 0,
-            "takedownAttempts": 2,
-            "subAttempts": 1,
-            "reversals": 0,
-            "totalStrikeDifferential": 59,
-            "sigStrikeDifferential": 25,
-            "controlDifferentialSec": 171,
-            "sigAbsorbed": 100,
-            "totalAbsorbed": 113
           }
         }
       ]
@@ -68391,71 +68514,97 @@
       "name": "Diyar Nurgozhay",
       "slug": "diyar-nurgozhay",
       "scope": "ufc-only",
-      "trackedBouts": 4,
-      "lastFightDate": "2026-08-08",
+      "trackedBouts": 5,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 181,
-          "coveredBouts": 4
+          "value": 242,
+          "coveredBouts": 5
         },
         "totalAttempted": {
-          "value": 281,
-          "coveredBouts": 4
+          "value": 375,
+          "coveredBouts": 5
         },
         "sigLanded": {
-          "value": 166,
-          "coveredBouts": 4
+          "value": 203,
+          "coveredBouts": 5
         },
         "sigAttempted": {
-          "value": 263,
-          "coveredBouts": 4
+          "value": 319,
+          "coveredBouts": 5
         },
         "controlSec": {
-          "value": 163,
-          "coveredBouts": 4
+          "value": 334,
+          "coveredBouts": 5
         },
         "knockdowns": {
-          "value": 2,
-          "coveredBouts": 4
+          "value": 3,
+          "coveredBouts": 5
         },
         "takedowns": {
-          "value": 3,
-          "coveredBouts": 4
+          "value": 5,
+          "coveredBouts": 5
         },
         "takedownAttempts": {
-          "value": 4,
-          "coveredBouts": 4
+          "value": 9,
+          "coveredBouts": 5
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 4
+          "coveredBouts": 5
         },
         "reversals": {
           "value": 1,
-          "coveredBouts": 4
+          "coveredBouts": 5
         },
         "totalStrikeDifferential": {
-          "value": 83,
-          "coveredBouts": 4
+          "value": 122,
+          "coveredBouts": 5
         },
         "sigStrikeDifferential": {
-          "value": 83,
-          "coveredBouts": 4
+          "value": 102,
+          "coveredBouts": 5
         },
         "controlDifferentialSec": {
-          "value": -75,
-          "coveredBouts": 4
+          "value": 96,
+          "coveredBouts": 5
         },
         "sigAbsorbed": {
-          "value": 83,
-          "coveredBouts": 4
+          "value": 101,
+          "coveredBouts": 5
         },
         "totalAbsorbed": {
-          "value": 98,
-          "coveredBouts": 4
+          "value": 120,
+          "coveredBouts": 5
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93820",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Alik Lorenz",
+          "cageSec": 324,
+          "outcome": "W",
+          "finishMethod": "ko_tko",
+          "metrics": {
+            "totalLanded": 61,
+            "totalAttempted": 94,
+            "sigLanded": 37,
+            "sigAttempted": 56,
+            "controlSec": 171,
+            "knockdowns": 1,
+            "takedowns": 2,
+            "takedownAttempts": 5,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": 39,
+            "sigStrikeDifferential": 19,
+            "controlDifferentialSec": 171,
+            "sigAbsorbed": 18,
+            "totalAbsorbed": 22
+          }
+        },
         {
           "boutId": "83093",
           "date": "2026-08-08",
@@ -69408,71 +69557,97 @@
       "name": "Dom Mar Fan",
       "slug": "dom-mar-fan",
       "scope": "ufc-only",
-      "trackedBouts": 2,
-      "lastFightDate": "2026-05-02",
+      "trackedBouts": 3,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 138,
-          "coveredBouts": 2
+          "value": 249,
+          "coveredBouts": 3
         },
         "totalAttempted": {
-          "value": 216,
-          "coveredBouts": 2
+          "value": 398,
+          "coveredBouts": 3
         },
         "sigLanded": {
-          "value": 100,
-          "coveredBouts": 2
+          "value": 159,
+          "coveredBouts": 3
         },
         "sigAttempted": {
-          "value": 175,
-          "coveredBouts": 2
+          "value": 285,
+          "coveredBouts": 3
         },
         "controlSec": {
-          "value": 215,
-          "coveredBouts": 2
+          "value": 576,
+          "coveredBouts": 3
         },
         "knockdowns": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 3
         },
         "takedowns": {
-          "value": 1,
-          "coveredBouts": 2
+          "value": 5,
+          "coveredBouts": 3
         },
         "takedownAttempts": {
-          "value": 4,
-          "coveredBouts": 2
+          "value": 13,
+          "coveredBouts": 3
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 3
         },
         "reversals": {
           "value": 2,
-          "coveredBouts": 2
+          "coveredBouts": 3
         },
         "totalStrikeDifferential": {
-          "value": 27,
-          "coveredBouts": 2
+          "value": 119,
+          "coveredBouts": 3
         },
         "sigStrikeDifferential": {
-          "value": 31,
-          "coveredBouts": 2
+          "value": 76,
+          "coveredBouts": 3
         },
         "controlDifferentialSec": {
-          "value": -219,
-          "coveredBouts": 2
+          "value": 136,
+          "coveredBouts": 3
         },
         "sigAbsorbed": {
-          "value": 69,
-          "coveredBouts": 2
+          "value": 83,
+          "coveredBouts": 3
         },
         "totalAbsorbed": {
-          "value": 111,
-          "coveredBouts": 2
+          "value": 130,
+          "coveredBouts": 3
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93819",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Nikolas Motta",
+          "cageSec": 900,
+          "outcome": "W",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 111,
+            "totalAttempted": 182,
+            "sigLanded": 59,
+            "sigAttempted": 110,
+            "controlSec": 361,
+            "knockdowns": 0,
+            "takedowns": 4,
+            "takedownAttempts": 9,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": 92,
+            "sigStrikeDifferential": 45,
+            "controlDifferentialSec": 355,
+            "sigAbsorbed": 14,
+            "totalAbsorbed": 19
+          }
+        },
         {
           "boutId": "66075",
           "date": "2026-05-02",
@@ -98418,71 +98593,97 @@
       "name": "Ikram Aliskerov",
       "slug": "ikram-aliskerov",
       "scope": "ufc-only",
-      "trackedBouts": 6,
-      "lastFightDate": "2026-06-27",
+      "trackedBouts": 7,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 346,
-          "coveredBouts": 6
+          "value": 416,
+          "coveredBouts": 7
         },
         "totalAttempted": {
-          "value": 517,
-          "coveredBouts": 6
+          "value": 631,
+          "coveredBouts": 7
         },
         "sigLanded": {
-          "value": 233,
-          "coveredBouts": 6
+          "value": 272,
+          "coveredBouts": 7
         },
         "sigAttempted": {
-          "value": 384,
-          "coveredBouts": 6
+          "value": 463,
+          "coveredBouts": 7
         },
         "controlSec": {
-          "value": 934,
-          "coveredBouts": 6
+          "value": 1349,
+          "coveredBouts": 7
         },
         "knockdowns": {
           "value": 3,
-          "coveredBouts": 6
+          "coveredBouts": 7
         },
         "takedowns": {
-          "value": 10,
-          "coveredBouts": 6
+          "value": 14,
+          "coveredBouts": 7
         },
         "takedownAttempts": {
-          "value": 13,
-          "coveredBouts": 6
+          "value": 19,
+          "coveredBouts": 7
         },
         "subAttempts": {
-          "value": 1,
-          "coveredBouts": 6
+          "value": 4,
+          "coveredBouts": 7
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 6
+          "coveredBouts": 7
         },
         "totalStrikeDifferential": {
-          "value": 173,
-          "coveredBouts": 6
+          "value": 218,
+          "coveredBouts": 7
         },
         "sigStrikeDifferential": {
-          "value": 77,
-          "coveredBouts": 6
+          "value": 96,
+          "coveredBouts": 7
         },
         "controlDifferentialSec": {
-          "value": 905,
-          "coveredBouts": 6
+          "value": 1317,
+          "coveredBouts": 7
         },
         "sigAbsorbed": {
-          "value": 156,
-          "coveredBouts": 6
+          "value": 176,
+          "coveredBouts": 7
         },
         "totalAbsorbed": {
-          "value": 173,
-          "coveredBouts": 6
+          "value": 198,
+          "coveredBouts": 7
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93255",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Jared Cannonier",
+          "cageSec": 900,
+          "outcome": "W",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 70,
+            "totalAttempted": 114,
+            "sigLanded": 39,
+            "sigAttempted": 79,
+            "controlSec": 415,
+            "knockdowns": 0,
+            "takedowns": 4,
+            "takedownAttempts": 6,
+            "subAttempts": 3,
+            "reversals": 0,
+            "totalStrikeDifferential": 45,
+            "sigStrikeDifferential": 19,
+            "controlDifferentialSec": 412,
+            "sigAbsorbed": 20,
+            "totalAbsorbed": 25
+          }
+        },
         {
           "boutId": "66367",
           "date": "2026-06-27",
@@ -98585,32 +98786,6 @@
             "controlDifferentialSec": -3,
             "sigAbsorbed": 14,
             "totalAbsorbed": 14
-          }
-        },
-        {
-          "boutId": "60000",
-          "date": "2023-10-21",
-          "event": "UFC 294: Makhachev vs Volkanovski 2",
-          "opponent": "Warlley Alves",
-          "cageSec": 127,
-          "outcome": "W",
-          "finishMethod": "ko_tko",
-          "metrics": {
-            "totalLanded": 26,
-            "totalAttempted": 36,
-            "sigLanded": 26,
-            "sigAttempted": 36,
-            "controlSec": 0,
-            "knockdowns": 1,
-            "takedowns": 0,
-            "takedownAttempts": 0,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": 14,
-            "sigStrikeDifferential": 14,
-            "controlDifferentialSec": 0,
-            "sigAbsorbed": 12,
-            "totalAbsorbed": 12
           }
         }
       ]
@@ -105508,71 +105683,97 @@
       "name": "Jake Matthews",
       "slug": "jake-matthews",
       "scope": "ufc-only",
-      "trackedBouts": 23,
-      "lastFightDate": "2026-05-30",
+      "trackedBouts": 24,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 1364,
-          "coveredBouts": 23
+          "value": 1416,
+          "coveredBouts": 24
         },
         "totalAttempted": {
-          "value": 2574,
-          "coveredBouts": 23
+          "value": 2685,
+          "coveredBouts": 24
         },
         "sigLanded": {
-          "value": 920,
-          "coveredBouts": 23
+          "value": 938,
+          "coveredBouts": 24
         },
         "sigAttempted": {
-          "value": 2066,
-          "coveredBouts": 23
+          "value": 2137,
+          "coveredBouts": 24
         },
         "controlSec": {
-          "value": 4373,
-          "coveredBouts": 23
+          "value": 4405,
+          "coveredBouts": 24
         },
         "knockdowns": {
           "value": 6,
-          "coveredBouts": 23
+          "coveredBouts": 24
         },
         "takedowns": {
-          "value": 25,
-          "coveredBouts": 23
+          "value": 26,
+          "coveredBouts": 24
         },
         "takedownAttempts": {
-          "value": 60,
-          "coveredBouts": 23
+          "value": 61,
+          "coveredBouts": 24
         },
         "subAttempts": {
-          "value": 13,
-          "coveredBouts": 23
+          "value": 14,
+          "coveredBouts": 24
         },
         "reversals": {
           "value": 4,
-          "coveredBouts": 23
+          "coveredBouts": 24
         },
         "totalStrikeDifferential": {
-          "value": 243,
-          "coveredBouts": 23
+          "value": 232,
+          "coveredBouts": 24
         },
         "sigStrikeDifferential": {
-          "value": 234,
-          "coveredBouts": 23
+          "value": 220,
+          "coveredBouts": 24
         },
         "controlDifferentialSec": {
-          "value": 2093,
-          "coveredBouts": 23
+          "value": 1583,
+          "coveredBouts": 24
         },
         "sigAbsorbed": {
-          "value": 686,
-          "coveredBouts": 23
+          "value": 718,
+          "coveredBouts": 24
         },
         "totalAbsorbed": {
-          "value": 1121,
-          "coveredBouts": 23
+          "value": 1184,
+          "coveredBouts": 24
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93256",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Tahir Abdullayev",
+          "cageSec": 900,
+          "outcome": "L",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 52,
+            "totalAttempted": 111,
+            "sigLanded": 18,
+            "sigAttempted": 71,
+            "controlSec": 32,
+            "knockdowns": 0,
+            "takedowns": 1,
+            "takedownAttempts": 1,
+            "subAttempts": 1,
+            "reversals": 0,
+            "totalStrikeDifferential": -11,
+            "sigStrikeDifferential": -14,
+            "controlDifferentialSec": -510,
+            "sigAbsorbed": 32,
+            "totalAbsorbed": 63
+          }
+        },
         {
           "boutId": "66456",
           "date": "2026-05-30",
@@ -105675,32 +105876,6 @@
             "controlDifferentialSec": -96,
             "sigAbsorbed": 59,
             "totalAbsorbed": 64
-          }
-        },
-        {
-          "boutId": "60256",
-          "date": "2024-06-01",
-          "event": "UFC 302: Makhachev vs Poirier",
-          "opponent": "Phil Rowe",
-          "cageSec": 900,
-          "outcome": "W",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 89,
-            "totalAttempted": 188,
-            "sigLanded": 66,
-            "sigAttempted": 164,
-            "controlSec": 184,
-            "knockdowns": 0,
-            "takedowns": 1,
-            "takedownAttempts": 1,
-            "subAttempts": 0,
-            "reversals": 1,
-            "totalStrikeDifferential": 49,
-            "sigStrikeDifferential": 32,
-            "controlDifferentialSec": 74,
-            "sigAbsorbed": 34,
-            "totalAbsorbed": 40
           }
         }
       ]
@@ -108696,71 +108871,97 @@
       "name": "Jared Cannonier",
       "slug": "jared-cannonier",
       "scope": "ufc-only",
-      "trackedBouts": 21,
-      "lastFightDate": "2026-07-18",
+      "trackedBouts": 22,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 1500,
-          "coveredBouts": 21
+          "value": 1525,
+          "coveredBouts": 22
         },
         "totalAttempted": {
-          "value": 2810,
-          "coveredBouts": 21
+          "value": 2890,
+          "coveredBouts": 22
         },
         "sigLanded": {
-          "value": 1245,
-          "coveredBouts": 21
+          "value": 1265,
+          "coveredBouts": 22
         },
         "sigAttempted": {
-          "value": 2522,
-          "coveredBouts": 21
+          "value": 2595,
+          "coveredBouts": 22
         },
         "controlSec": {
-          "value": 2185,
-          "coveredBouts": 21
+          "value": 2188,
+          "coveredBouts": 22
         },
         "knockdowns": {
           "value": 7,
-          "coveredBouts": 21
+          "coveredBouts": 22
         },
         "takedowns": {
           "value": 15,
-          "coveredBouts": 21
+          "coveredBouts": 22
         },
         "takedownAttempts": {
           "value": 33,
-          "coveredBouts": 21
+          "coveredBouts": 22
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 21
+          "coveredBouts": 22
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 21
+          "coveredBouts": 22
         },
         "totalStrikeDifferential": {
-          "value": -20,
-          "coveredBouts": 21
+          "value": -65,
+          "coveredBouts": 22
         },
         "sigStrikeDifferential": {
-          "value": -32,
-          "coveredBouts": 21
+          "value": -51,
+          "coveredBouts": 22
         },
         "controlDifferentialSec": {
-          "value": 16,
-          "coveredBouts": 21
+          "value": -396,
+          "coveredBouts": 22
         },
         "sigAbsorbed": {
-          "value": 1277,
-          "coveredBouts": 21
+          "value": 1316,
+          "coveredBouts": 22
         },
         "totalAbsorbed": {
-          "value": 1520,
-          "coveredBouts": 21
+          "value": 1590,
+          "coveredBouts": 22
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93255",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Ikram Aliskerov",
+          "cageSec": 900,
+          "outcome": "L",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 25,
+            "totalAttempted": 80,
+            "sigLanded": 20,
+            "sigAttempted": 73,
+            "controlSec": 3,
+            "knockdowns": 0,
+            "takedowns": 0,
+            "takedownAttempts": 0,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": -45,
+            "sigStrikeDifferential": -19,
+            "controlDifferentialSec": -412,
+            "sigAbsorbed": 39,
+            "totalAbsorbed": 70
+          }
+        },
         {
           "boutId": "82671",
           "date": "2026-07-18",
@@ -108863,32 +109064,6 @@
             "controlDifferentialSec": -119,
             "sigAbsorbed": 153,
             "totalAbsorbed": 156
-          }
-        },
-        {
-          "boutId": "61027",
-          "date": "2024-06-08",
-          "event": "UFC Fight Night: Cannonier vs Imavov",
-          "opponent": "Nassourdine Imavov",
-          "cageSec": 994,
-          "outcome": "L",
-          "finishMethod": "ko_tko",
-          "metrics": {
-            "totalLanded": 102,
-            "totalAttempted": 152,
-            "sigLanded": 64,
-            "sigAttempted": 109,
-            "controlSec": 378,
-            "knockdowns": 0,
-            "takedowns": 1,
-            "takedownAttempts": 1,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": -4,
-            "sigStrikeDifferential": -18,
-            "controlDifferentialSec": 308,
-            "sigAbsorbed": 82,
-            "totalAbsorbed": 106
           }
         }
       ]
@@ -116205,71 +116380,97 @@
       "name": "Jiri Prochazka",
       "slug": "jiri-prochazka",
       "scope": "ufc-only",
-      "trackedBouts": 9,
-      "lastFightDate": "2026-04-11",
+      "trackedBouts": 10,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 574,
-          "coveredBouts": 9
+          "value": 600,
+          "coveredBouts": 10
         },
         "totalAttempted": {
-          "value": 996,
-          "coveredBouts": 9
+          "value": 1044,
+          "coveredBouts": 10
         },
         "sigLanded": {
-          "value": 518,
-          "coveredBouts": 9
+          "value": 541,
+          "coveredBouts": 10
         },
         "sigAttempted": {
-          "value": 933,
-          "coveredBouts": 9
+          "value": 978,
+          "coveredBouts": 10
         },
         "controlSec": {
-          "value": 674,
-          "coveredBouts": 9
+          "value": 692,
+          "coveredBouts": 10
         },
         "knockdowns": {
           "value": 5,
-          "coveredBouts": 9
+          "coveredBouts": 10
         },
         "takedowns": {
           "value": 3,
-          "coveredBouts": 9
+          "coveredBouts": 10
         },
         "takedownAttempts": {
           "value": 5,
-          "coveredBouts": 9
+          "coveredBouts": 10
         },
         "subAttempts": {
           "value": 1,
-          "coveredBouts": 9
+          "coveredBouts": 10
         },
         "reversals": {
           "value": 4,
-          "coveredBouts": 9
+          "coveredBouts": 10
         },
         "totalStrikeDifferential": {
-          "value": -30,
-          "coveredBouts": 9
+          "value": -55,
+          "coveredBouts": 10
         },
         "sigStrikeDifferential": {
-          "value": -5,
-          "coveredBouts": 9
+          "value": -30,
+          "coveredBouts": 10
         },
         "controlDifferentialSec": {
-          "value": 24,
-          "coveredBouts": 9
+          "value": 34,
+          "coveredBouts": 10
         },
         "sigAbsorbed": {
-          "value": 523,
-          "coveredBouts": 9
+          "value": 571,
+          "coveredBouts": 10
         },
         "totalAbsorbed": {
-          "value": 604,
-          "coveredBouts": 9
+          "value": 655,
+          "coveredBouts": 10
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93290",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Navajo Stirling",
+          "cageSec": 598,
+          "outcome": "L",
+          "finishMethod": "ko_tko",
+          "metrics": {
+            "totalLanded": 26,
+            "totalAttempted": 48,
+            "sigLanded": 23,
+            "sigAttempted": 45,
+            "controlSec": 18,
+            "knockdowns": 0,
+            "takedowns": 0,
+            "takedownAttempts": 0,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": -25,
+            "sigStrikeDifferential": -25,
+            "controlDifferentialSec": 10,
+            "sigAbsorbed": 48,
+            "totalAbsorbed": 51
+          }
+        },
         {
           "boutId": "65985",
           "date": "2026-04-11",
@@ -116372,32 +116573,6 @@
             "controlDifferentialSec": 68,
             "sigAbsorbed": 38,
             "totalAbsorbed": 49
-          }
-        },
-        {
-          "boutId": "53792",
-          "date": "2024-04-13",
-          "event": "UFC 300: Pereira vs Hill",
-          "opponent": "Aleksandar Rakic",
-          "cageSec": 497,
-          "outcome": "W",
-          "finishMethod": "ko_tko",
-          "metrics": {
-            "totalLanded": 69,
-            "totalAttempted": 118,
-            "sigLanded": 69,
-            "sigAttempted": 118,
-            "controlSec": 38,
-            "knockdowns": 0,
-            "takedowns": 1,
-            "takedownAttempts": 1,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": 11,
-            "sigStrikeDifferential": 11,
-            "controlDifferentialSec": 38,
-            "sigAbsorbed": 58,
-            "totalAbsorbed": 58
           }
         }
       ]
@@ -120551,6 +120726,103 @@
             "controlDifferentialSec": -1,
             "sigAbsorbed": 10,
             "totalAbsorbed": 10
+          }
+        }
+      ]
+    },
+    "john-mitchell": {
+      "name": "John Mitchell",
+      "slug": "john-mitchell",
+      "scope": "ufc-only",
+      "trackedBouts": 1,
+      "lastFightDate": "2026-11-21",
+      "totals": {
+        "totalLanded": {
+          "value": 28,
+          "coveredBouts": 1
+        },
+        "totalAttempted": {
+          "value": 37,
+          "coveredBouts": 1
+        },
+        "sigLanded": {
+          "value": 26,
+          "coveredBouts": 1
+        },
+        "sigAttempted": {
+          "value": 35,
+          "coveredBouts": 1
+        },
+        "controlSec": {
+          "value": 46,
+          "coveredBouts": 1
+        },
+        "knockdowns": {
+          "value": 1,
+          "coveredBouts": 1
+        },
+        "takedowns": {
+          "value": 0,
+          "coveredBouts": 1
+        },
+        "takedownAttempts": {
+          "value": 1,
+          "coveredBouts": 1
+        },
+        "subAttempts": {
+          "value": 0,
+          "coveredBouts": 1
+        },
+        "reversals": {
+          "value": 0,
+          "coveredBouts": 1
+        },
+        "totalStrikeDifferential": {
+          "value": 8,
+          "coveredBouts": 1
+        },
+        "sigStrikeDifferential": {
+          "value": 10,
+          "coveredBouts": 1
+        },
+        "controlDifferentialSec": {
+          "value": 33,
+          "coveredBouts": 1
+        },
+        "sigAbsorbed": {
+          "value": 16,
+          "coveredBouts": 1
+        },
+        "totalAbsorbed": {
+          "value": 20,
+          "coveredBouts": 1
+        }
+      },
+      "recentBouts": [
+        {
+          "boutId": "93886",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Shoaib Yousaf",
+          "cageSec": 230,
+          "outcome": "W",
+          "finishMethod": "ko_tko",
+          "metrics": {
+            "totalLanded": 28,
+            "totalAttempted": 37,
+            "sigLanded": 26,
+            "sigAttempted": 35,
+            "controlSec": 46,
+            "knockdowns": 1,
+            "takedowns": 0,
+            "takedownAttempts": 1,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": 8,
+            "sigStrikeDifferential": 10,
+            "controlDifferentialSec": 33,
+            "sigAbsorbed": 16,
+            "totalAbsorbed": 20
           }
         }
       ]
@@ -140409,71 +140681,97 @@
       "name": "Kevin Vallejos",
       "slug": "kevin-vallejos",
       "scope": "ufc-only",
-      "trackedBouts": 4,
-      "lastFightDate": "2026-03-14",
+      "trackedBouts": 5,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 182,
-          "coveredBouts": 4
+          "value": 243,
+          "coveredBouts": 5
         },
         "totalAttempted": {
-          "value": 372,
-          "coveredBouts": 4
+          "value": 491,
+          "coveredBouts": 5
         },
         "sigLanded": {
-          "value": 160,
-          "coveredBouts": 4
+          "value": 197,
+          "coveredBouts": 5
         },
         "sigAttempted": {
-          "value": 343,
-          "coveredBouts": 4
+          "value": 437,
+          "coveredBouts": 5
         },
         "controlSec": {
-          "value": 205,
-          "coveredBouts": 4
+          "value": 263,
+          "coveredBouts": 5
         },
         "knockdowns": {
           "value": 4,
-          "coveredBouts": 4
+          "coveredBouts": 5
         },
         "takedowns": {
           "value": 2,
-          "coveredBouts": 4
+          "coveredBouts": 5
         },
         "takedownAttempts": {
-          "value": 6,
-          "coveredBouts": 4
+          "value": 7,
+          "coveredBouts": 5
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 4
+          "coveredBouts": 5
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 4
+          "coveredBouts": 5
         },
         "totalStrikeDifferential": {
-          "value": 71,
-          "coveredBouts": 4
+          "value": 58,
+          "coveredBouts": 5
         },
         "sigStrikeDifferential": {
-          "value": 60,
-          "coveredBouts": 4
+          "value": 65,
+          "coveredBouts": 5
         },
         "controlDifferentialSec": {
-          "value": 183,
-          "coveredBouts": 4
+          "value": 29,
+          "coveredBouts": 5
         },
         "sigAbsorbed": {
-          "value": 100,
-          "coveredBouts": 4
+          "value": 132,
+          "coveredBouts": 5
         },
         "totalAbsorbed": {
-          "value": 111,
-          "coveredBouts": 4
+          "value": 185,
+          "coveredBouts": 5
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93291",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Aljamain Sterling",
+          "cageSec": 900,
+          "outcome": "W",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 61,
+            "totalAttempted": 119,
+            "sigLanded": 37,
+            "sigAttempted": 94,
+            "controlSec": 58,
+            "knockdowns": 0,
+            "takedowns": 0,
+            "takedownAttempts": 1,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": -13,
+            "sigStrikeDifferential": 5,
+            "controlDifferentialSec": -154,
+            "sigAbsorbed": 32,
+            "totalAbsorbed": 74
+          }
+        },
         {
           "boutId": "60711",
           "date": "2026-03-14",
@@ -144964,71 +145262,97 @@
       "name": "Kyoji Horiguchi",
       "slug": "kyoji-horiguchi",
       "scope": "ufc-only",
-      "trackedBouts": 11,
-      "lastFightDate": "2026-06-20",
+      "trackedBouts": 12,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 875,
-          "coveredBouts": 11
+          "value": 1033,
+          "coveredBouts": 12
         },
         "totalAttempted": {
-          "value": 1533,
-          "coveredBouts": 11
+          "value": 1718,
+          "coveredBouts": 12
         },
         "sigLanded": {
-          "value": 555,
-          "coveredBouts": 11
+          "value": 572,
+          "coveredBouts": 12
         },
         "sigAttempted": {
-          "value": 1166,
-          "coveredBouts": 11
+          "value": 1206,
+          "coveredBouts": 12
         },
         "controlSec": {
-          "value": 1990,
-          "coveredBouts": 11
+          "value": 2039,
+          "coveredBouts": 12
         },
         "knockdowns": {
           "value": 6,
-          "coveredBouts": 11
+          "coveredBouts": 12
         },
         "takedowns": {
-          "value": 17,
-          "coveredBouts": 11
+          "value": 18,
+          "coveredBouts": 12
         },
         "takedownAttempts": {
-          "value": 42,
-          "coveredBouts": 11
+          "value": 43,
+          "coveredBouts": 12
         },
         "subAttempts": {
-          "value": 1,
-          "coveredBouts": 11
+          "value": 3,
+          "coveredBouts": 12
         },
         "reversals": {
-          "value": 0,
-          "coveredBouts": 11
+          "value": 1,
+          "coveredBouts": 12
         },
         "totalStrikeDifferential": {
-          "value": 384,
-          "coveredBouts": 11
+          "value": 520,
+          "coveredBouts": 12
         },
         "sigStrikeDifferential": {
-          "value": 238,
-          "coveredBouts": 11
+          "value": 247,
+          "coveredBouts": 12
         },
         "controlDifferentialSec": {
-          "value": 358,
-          "coveredBouts": 11
+          "value": -176,
+          "coveredBouts": 12
         },
         "sigAbsorbed": {
-          "value": 317,
-          "coveredBouts": 11
+          "value": 325,
+          "coveredBouts": 12
         },
         "totalAbsorbed": {
-          "value": 491,
-          "coveredBouts": 11
+          "value": 513,
+          "coveredBouts": 12
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93258",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Asu Almabayev",
+          "cageSec": 900,
+          "outcome": "W",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 158,
+            "totalAttempted": 185,
+            "sigLanded": 17,
+            "sigAttempted": 40,
+            "controlSec": 49,
+            "knockdowns": 0,
+            "takedowns": 1,
+            "takedownAttempts": 1,
+            "subAttempts": 2,
+            "reversals": 1,
+            "totalStrikeDifferential": 136,
+            "sigStrikeDifferential": 9,
+            "controlDifferentialSec": -534,
+            "sigAbsorbed": 8,
+            "totalAbsorbed": 22
+          }
+        },
         {
           "boutId": "65999",
           "date": "2026-06-20",
@@ -145131,32 +145455,6 @@
             "controlDifferentialSec": 102,
             "sigAbsorbed": 36,
             "totalAbsorbed": 48
-          }
-        },
-        {
-          "boutId": "62637",
-          "date": "2016-05-08",
-          "event": "UFC Fight Night: Overeem vs Arlovski",
-          "opponent": "Neil Seery",
-          "cageSec": 900,
-          "outcome": "W",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 83,
-            "totalAttempted": 158,
-            "sigLanded": 72,
-            "sigAttempted": 145,
-            "controlSec": 347,
-            "knockdowns": 2,
-            "takedowns": 6,
-            "takedownAttempts": 8,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": 32,
-            "sigStrikeDifferential": 32,
-            "controlDifferentialSec": 323,
-            "sigAbsorbed": 40,
-            "totalAbsorbed": 51
           }
         }
       ]
@@ -186000,71 +186298,97 @@
       "name": "Navajo Stirling",
       "slug": "navajo-stirling",
       "scope": "ufc-only",
-      "trackedBouts": 6,
-      "lastFightDate": "2026-08-01",
+      "trackedBouts": 7,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 509,
-          "coveredBouts": 6
+          "value": 560,
+          "coveredBouts": 7
         },
         "totalAttempted": {
-          "value": 898,
-          "coveredBouts": 6
+          "value": 996,
+          "coveredBouts": 7
         },
         "sigLanded": {
-          "value": 419,
-          "coveredBouts": 6
+          "value": 467,
+          "coveredBouts": 7
         },
         "sigAttempted": {
-          "value": 773,
-          "coveredBouts": 6
+          "value": 867,
+          "coveredBouts": 7
         },
         "controlSec": {
-          "value": 736,
-          "coveredBouts": 6
+          "value": 744,
+          "coveredBouts": 7
         },
         "knockdowns": {
-          "value": 2,
-          "coveredBouts": 6
+          "value": 3,
+          "coveredBouts": 7
         },
         "takedowns": {
           "value": 4,
-          "coveredBouts": 6
+          "coveredBouts": 7
         },
         "takedownAttempts": {
           "value": 11,
-          "coveredBouts": 6
+          "coveredBouts": 7
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 6
+          "coveredBouts": 7
         },
         "reversals": {
           "value": 2,
-          "coveredBouts": 6
+          "coveredBouts": 7
         },
         "totalStrikeDifferential": {
-          "value": 250,
-          "coveredBouts": 6
+          "value": 275,
+          "coveredBouts": 7
         },
         "sigStrikeDifferential": {
-          "value": 258,
-          "coveredBouts": 6
+          "value": 283,
+          "coveredBouts": 7
         },
         "controlDifferentialSec": {
-          "value": 31,
-          "coveredBouts": 6
+          "value": 21,
+          "coveredBouts": 7
         },
         "sigAbsorbed": {
-          "value": 161,
-          "coveredBouts": 6
+          "value": 184,
+          "coveredBouts": 7
         },
         "totalAbsorbed": {
-          "value": 259,
-          "coveredBouts": 6
+          "value": 285,
+          "coveredBouts": 7
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93290",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Jiri Prochazka",
+          "cageSec": 598,
+          "outcome": "W",
+          "finishMethod": "ko_tko",
+          "metrics": {
+            "totalLanded": 51,
+            "totalAttempted": 98,
+            "sigLanded": 48,
+            "sigAttempted": 94,
+            "controlSec": 8,
+            "knockdowns": 1,
+            "takedowns": 0,
+            "takedownAttempts": 0,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": 25,
+            "sigStrikeDifferential": 25,
+            "controlDifferentialSec": -10,
+            "sigAbsorbed": 23,
+            "totalAbsorbed": 26
+          }
+        },
         {
           "boutId": "83092",
           "date": "2026-08-01",
@@ -186167,32 +186491,6 @@
             "controlDifferentialSec": 90,
             "sigAbsorbed": 43,
             "totalAbsorbed": 62
-          }
-        },
-        {
-          "boutId": "60896",
-          "date": "2025-05-11",
-          "event": "UFC 315: Muhammad vs Della Maddalena",
-          "opponent": "Ivan Erslan",
-          "cageSec": 900,
-          "outcome": "W",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 124,
-            "totalAttempted": 243,
-            "sigLanded": 110,
-            "sigAttempted": 225,
-            "controlSec": 181,
-            "knockdowns": 1,
-            "takedowns": 3,
-            "takedownAttempts": 5,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": 61,
-            "sigStrikeDifferential": 74,
-            "controlDifferentialSec": 80,
-            "sigAbsorbed": 36,
-            "totalAbsorbed": 63
           }
         }
       ]
@@ -188876,71 +189174,97 @@
       "name": "Nikolas Motta",
       "slug": "nikolas-motta",
       "scope": "ufc-only",
-      "trackedBouts": 7,
-      "lastFightDate": "2025-06-21",
+      "trackedBouts": 8,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 252,
-          "coveredBouts": 7
+          "value": 271,
+          "coveredBouts": 8
         },
         "totalAttempted": {
-          "value": 589,
-          "coveredBouts": 7
+          "value": 679,
+          "coveredBouts": 8
         },
         "sigLanded": {
-          "value": 231,
-          "coveredBouts": 7
+          "value": 245,
+          "coveredBouts": 8
         },
         "sigAttempted": {
-          "value": 559,
-          "coveredBouts": 7
+          "value": 644,
+          "coveredBouts": 8
         },
         "controlSec": {
-          "value": 122,
-          "coveredBouts": 7
+          "value": 128,
+          "coveredBouts": 8
         },
         "knockdowns": {
-          "value": 5,
-          "coveredBouts": 7
+          "value": 6,
+          "coveredBouts": 8
         },
         "takedowns": {
           "value": 0,
-          "coveredBouts": 7
+          "coveredBouts": 8
         },
         "takedownAttempts": {
           "value": 0,
-          "coveredBouts": 7
+          "coveredBouts": 8
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 7
+          "coveredBouts": 8
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 7
+          "coveredBouts": 8
         },
         "totalStrikeDifferential": {
-          "value": -95,
-          "coveredBouts": 7
+          "value": -187,
+          "coveredBouts": 8
         },
         "sigStrikeDifferential": {
-          "value": -64,
-          "coveredBouts": 7
+          "value": -109,
+          "coveredBouts": 8
         },
         "controlDifferentialSec": {
-          "value": -270,
-          "coveredBouts": 7
+          "value": -625,
+          "coveredBouts": 8
         },
         "sigAbsorbed": {
-          "value": 295,
-          "coveredBouts": 7
+          "value": 354,
+          "coveredBouts": 8
         },
         "totalAbsorbed": {
-          "value": 347,
-          "coveredBouts": 7
+          "value": 458,
+          "coveredBouts": 8
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93819",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Dom Mar Fan",
+          "cageSec": 900,
+          "outcome": "L",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 19,
+            "totalAttempted": 90,
+            "sigLanded": 14,
+            "sigAttempted": 85,
+            "controlSec": 6,
+            "knockdowns": 1,
+            "takedowns": 0,
+            "takedownAttempts": 0,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": -92,
+            "sigStrikeDifferential": -45,
+            "controlDifferentialSec": -355,
+            "sigAbsorbed": 59,
+            "totalAbsorbed": 111
+          }
+        },
         {
           "boutId": "60275",
           "date": "2025-06-21",
@@ -189043,32 +189367,6 @@
             "controlDifferentialSec": -268,
             "sigAbsorbed": 58,
             "totalAbsorbed": 96
-          }
-        },
-        {
-          "boutId": "60170",
-          "date": "2023-06-17",
-          "event": "UFC Fight Night: Vettori vs Cannonier",
-          "opponent": "Manuel Torres",
-          "cageSec": 110,
-          "outcome": "L",
-          "finishMethod": "ko_tko",
-          "metrics": {
-            "totalLanded": 7,
-            "totalAttempted": 14,
-            "sigLanded": 7,
-            "sigAttempted": 14,
-            "controlSec": 0,
-            "knockdowns": 0,
-            "takedowns": 0,
-            "takedownAttempts": 0,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": -6,
-            "sigStrikeDifferential": -6,
-            "controlDifferentialSec": -1,
-            "sigAbsorbed": 13,
-            "totalAbsorbed": 13
           }
         }
       ]
@@ -218002,71 +218300,97 @@
       "name": "Santiago Luna",
       "slug": "santiago-luna",
       "scope": "ufc-only",
-      "trackedBouts": 3,
-      "lastFightDate": "2026-06-06",
+      "trackedBouts": 4,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 284,
-          "coveredBouts": 3
+          "value": 443,
+          "coveredBouts": 4
         },
         "totalAttempted": {
-          "value": 429,
-          "coveredBouts": 3
+          "value": 812,
+          "coveredBouts": 4
         },
         "sigLanded": {
-          "value": 155,
-          "coveredBouts": 3
+          "value": 297,
+          "coveredBouts": 4
         },
         "sigAttempted": {
-          "value": 292,
-          "coveredBouts": 3
+          "value": 655,
+          "coveredBouts": 4
         },
         "controlSec": {
           "value": 324,
-          "coveredBouts": 3
+          "coveredBouts": 4
         },
         "knockdowns": {
           "value": 2,
-          "coveredBouts": 3
+          "coveredBouts": 4
         },
         "takedowns": {
           "value": 5,
-          "coveredBouts": 3
+          "coveredBouts": 4
         },
         "takedownAttempts": {
-          "value": 7,
-          "coveredBouts": 3
+          "value": 8,
+          "coveredBouts": 4
         },
         "subAttempts": {
           "value": 2,
-          "coveredBouts": 3
+          "coveredBouts": 4
         },
         "reversals": {
           "value": 1,
-          "coveredBouts": 3
+          "coveredBouts": 4
         },
         "totalStrikeDifferential": {
-          "value": 140,
-          "coveredBouts": 3
+          "value": 232,
+          "coveredBouts": 4
         },
         "sigStrikeDifferential": {
-          "value": 65,
-          "coveredBouts": 3
+          "value": 142,
+          "coveredBouts": 4
         },
         "controlDifferentialSec": {
-          "value": -426,
-          "coveredBouts": 3
+          "value": -432,
+          "coveredBouts": 4
         },
         "sigAbsorbed": {
-          "value": 90,
-          "coveredBouts": 3
+          "value": 155,
+          "coveredBouts": 4
         },
         "totalAbsorbed": {
-          "value": 144,
-          "coveredBouts": 3
+          "value": 211,
+          "coveredBouts": 4
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93257",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Aleksandre Topuria",
+          "cageSec": 900,
+          "outcome": "W",
+          "finishMethod": "decision_split",
+          "metrics": {
+            "totalLanded": 159,
+            "totalAttempted": 383,
+            "sigLanded": 142,
+            "sigAttempted": 363,
+            "controlSec": 0,
+            "knockdowns": 0,
+            "takedowns": 0,
+            "takedownAttempts": 1,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": 92,
+            "sigStrikeDifferential": 77,
+            "controlDifferentialSec": -6,
+            "sigAbsorbed": 65,
+            "totalAbsorbed": 67
+          }
+        },
         {
           "boutId": "66470",
           "date": "2026-06-06",
@@ -222919,71 +223243,97 @@
       "name": "Shamil Gaziev",
       "slug": "shamil-gaziev",
       "scope": "ufc-only",
-      "trackedBouts": 6,
-      "lastFightDate": "2026-08-22",
+      "trackedBouts": 7,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 222,
-          "coveredBouts": 6
+          "value": 253,
+          "coveredBouts": 7
         },
         "totalAttempted": {
-          "value": 390,
-          "coveredBouts": 6
+          "value": 449,
+          "coveredBouts": 7
         },
         "sigLanded": {
-          "value": 143,
-          "coveredBouts": 6
+          "value": 158,
+          "coveredBouts": 7
         },
         "sigAttempted": {
-          "value": 296,
-          "coveredBouts": 6
+          "value": 338,
+          "coveredBouts": 7
         },
         "controlSec": {
-          "value": 1073,
-          "coveredBouts": 6
+          "value": 1235,
+          "coveredBouts": 7
         },
         "knockdowns": {
           "value": 2,
-          "coveredBouts": 6
+          "coveredBouts": 7
         },
         "takedowns": {
           "value": 3,
-          "coveredBouts": 6
+          "coveredBouts": 7
         },
         "takedownAttempts": {
           "value": 5,
-          "coveredBouts": 6
+          "coveredBouts": 7
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 6
+          "coveredBouts": 7
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 6
+          "coveredBouts": 7
         },
         "totalStrikeDifferential": {
-          "value": 15,
-          "coveredBouts": 6
+          "value": -34,
+          "coveredBouts": 7
         },
         "sigStrikeDifferential": {
-          "value": -13,
-          "coveredBouts": 6
+          "value": -45,
+          "coveredBouts": 7
         },
         "controlDifferentialSec": {
-          "value": 1037,
-          "coveredBouts": 6
+          "value": 1199,
+          "coveredBouts": 7
         },
         "sigAbsorbed": {
-          "value": 156,
-          "coveredBouts": 6
+          "value": 203,
+          "coveredBouts": 7
         },
         "totalAbsorbed": {
-          "value": 207,
-          "coveredBouts": 6
+          "value": 287,
+          "coveredBouts": 7
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93293",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Tallison Teixeira",
+          "cageSec": 900,
+          "outcome": "L",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 31,
+            "totalAttempted": 59,
+            "sigLanded": 15,
+            "sigAttempted": 42,
+            "controlSec": 162,
+            "knockdowns": 0,
+            "takedowns": 0,
+            "takedownAttempts": 0,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": -49,
+            "sigStrikeDifferential": -32,
+            "controlDifferentialSec": 162,
+            "sigAbsorbed": 47,
+            "totalAbsorbed": 80
+          }
+        },
         {
           "boutId": "82991",
           "date": "2026-08-22",
@@ -223086,32 +223436,6 @@
             "controlDifferentialSec": -7,
             "sigAbsorbed": 19,
             "totalAbsorbed": 19
-          }
-        },
-        {
-          "boutId": "61099",
-          "date": "2024-08-03",
-          "event": "UFC Fight Night: Sandhagen vs Nurmagomedov",
-          "opponent": "Don'Tale Mayes",
-          "cageSec": 900,
-          "outcome": "W",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 89,
-            "totalAttempted": 114,
-            "sigLanded": 31,
-            "sigAttempted": 46,
-            "controlSec": 718,
-            "knockdowns": 0,
-            "takedowns": 2,
-            "takedownAttempts": 3,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": 32,
-            "sigStrikeDifferential": 4,
-            "controlDifferentialSec": 718,
-            "sigAbsorbed": 27,
-            "totalAbsorbed": 57
           }
         }
       ]
@@ -225664,6 +225988,103 @@
             "controlDifferentialSec": -4,
             "sigAbsorbed": 12,
             "totalAbsorbed": 18
+          }
+        }
+      ]
+    },
+    "shoaib-yousaf": {
+      "name": "Shoaib Yousaf",
+      "slug": "shoaib-yousaf",
+      "scope": "ufc-only",
+      "trackedBouts": 1,
+      "lastFightDate": "2026-11-21",
+      "totals": {
+        "totalLanded": {
+          "value": 20,
+          "coveredBouts": 1
+        },
+        "totalAttempted": {
+          "value": 42,
+          "coveredBouts": 1
+        },
+        "sigLanded": {
+          "value": 16,
+          "coveredBouts": 1
+        },
+        "sigAttempted": {
+          "value": 38,
+          "coveredBouts": 1
+        },
+        "controlSec": {
+          "value": 13,
+          "coveredBouts": 1
+        },
+        "knockdowns": {
+          "value": 0,
+          "coveredBouts": 1
+        },
+        "takedowns": {
+          "value": 0,
+          "coveredBouts": 1
+        },
+        "takedownAttempts": {
+          "value": 1,
+          "coveredBouts": 1
+        },
+        "subAttempts": {
+          "value": 0,
+          "coveredBouts": 1
+        },
+        "reversals": {
+          "value": 0,
+          "coveredBouts": 1
+        },
+        "totalStrikeDifferential": {
+          "value": -8,
+          "coveredBouts": 1
+        },
+        "sigStrikeDifferential": {
+          "value": -10,
+          "coveredBouts": 1
+        },
+        "controlDifferentialSec": {
+          "value": -33,
+          "coveredBouts": 1
+        },
+        "sigAbsorbed": {
+          "value": 26,
+          "coveredBouts": 1
+        },
+        "totalAbsorbed": {
+          "value": 28,
+          "coveredBouts": 1
+        }
+      },
+      "recentBouts": [
+        {
+          "boutId": "93886",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "John Mitchell",
+          "cageSec": 230,
+          "outcome": "L",
+          "finishMethod": "ko_tko",
+          "metrics": {
+            "totalLanded": 20,
+            "totalAttempted": 42,
+            "sigLanded": 16,
+            "sigAttempted": 38,
+            "controlSec": 13,
+            "knockdowns": 0,
+            "takedowns": 0,
+            "takedownAttempts": 1,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": -8,
+            "sigStrikeDifferential": -10,
+            "controlDifferentialSec": -33,
+            "sigAbsorbed": 26,
+            "totalAbsorbed": 28
           }
         }
       ]
@@ -231081,71 +231502,97 @@
       "name": "Tahir Abdullayev",
       "slug": "tahir-abdullayev",
       "scope": "ufc-only",
-      "trackedBouts": 1,
-      "lastFightDate": "2026-06-27",
+      "trackedBouts": 2,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 60,
-          "coveredBouts": 1
+          "value": 123,
+          "coveredBouts": 2
         },
         "totalAttempted": {
-          "value": 111,
-          "coveredBouts": 1
+          "value": 224,
+          "coveredBouts": 2
         },
         "sigLanded": {
-          "value": 37,
-          "coveredBouts": 1
+          "value": 69,
+          "coveredBouts": 2
         },
         "sigAttempted": {
-          "value": 87,
-          "coveredBouts": 1
+          "value": 159,
+          "coveredBouts": 2
         },
         "controlSec": {
-          "value": 192,
-          "coveredBouts": 1
+          "value": 734,
+          "coveredBouts": 2
         },
         "knockdowns": {
           "value": 0,
-          "coveredBouts": 1
+          "coveredBouts": 2
         },
         "takedowns": {
-          "value": 2,
-          "coveredBouts": 1
+          "value": 7,
+          "coveredBouts": 2
         },
         "takedownAttempts": {
-          "value": 6,
-          "coveredBouts": 1
+          "value": 13,
+          "coveredBouts": 2
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 1
+          "coveredBouts": 2
         },
         "reversals": {
-          "value": 0,
-          "coveredBouts": 1
+          "value": 1,
+          "coveredBouts": 2
         },
         "totalStrikeDifferential": {
-          "value": 6,
-          "coveredBouts": 1
+          "value": 17,
+          "coveredBouts": 2
         },
         "sigStrikeDifferential": {
-          "value": 2,
-          "coveredBouts": 1
+          "value": 16,
+          "coveredBouts": 2
         },
         "controlDifferentialSec": {
-          "value": 159,
-          "coveredBouts": 1
+          "value": 669,
+          "coveredBouts": 2
         },
         "sigAbsorbed": {
-          "value": 35,
-          "coveredBouts": 1
+          "value": 53,
+          "coveredBouts": 2
         },
         "totalAbsorbed": {
-          "value": 54,
-          "coveredBouts": 1
+          "value": 106,
+          "coveredBouts": 2
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93256",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Jake Matthews",
+          "cageSec": 900,
+          "outcome": "W",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 63,
+            "totalAttempted": 113,
+            "sigLanded": 32,
+            "sigAttempted": 72,
+            "controlSec": 542,
+            "knockdowns": 0,
+            "takedowns": 5,
+            "takedownAttempts": 7,
+            "subAttempts": 0,
+            "reversals": 1,
+            "totalStrikeDifferential": 11,
+            "sigStrikeDifferential": 14,
+            "controlDifferentialSec": 510,
+            "sigAbsorbed": 18,
+            "totalAbsorbed": 52
+          }
+        },
         {
           "boutId": "82871",
           "date": "2026-06-27",
@@ -232519,71 +232966,97 @@
       "name": "Tallison Teixeira",
       "slug": "tallison-teixeira",
       "scope": "ufc-only",
-      "trackedBouts": 4,
-      "lastFightDate": "2026-05-30",
+      "trackedBouts": 5,
+      "lastFightDate": "2026-11-21",
       "totals": {
         "totalLanded": {
-          "value": 129,
-          "coveredBouts": 4
+          "value": 209,
+          "coveredBouts": 5
         },
         "totalAttempted": {
-          "value": 163,
-          "coveredBouts": 4
+          "value": 313,
+          "coveredBouts": 5
         },
         "sigLanded": {
-          "value": 62,
-          "coveredBouts": 4
+          "value": 109,
+          "coveredBouts": 5
         },
         "sigAttempted": {
-          "value": 92,
-          "coveredBouts": 4
+          "value": 206,
+          "coveredBouts": 5
         },
         "controlSec": {
           "value": 431,
-          "coveredBouts": 4
+          "coveredBouts": 5
         },
         "knockdowns": {
           "value": 1,
-          "coveredBouts": 4
+          "coveredBouts": 5
         },
         "takedowns": {
           "value": 3,
-          "coveredBouts": 4
+          "coveredBouts": 5
         },
         "takedownAttempts": {
-          "value": 10,
-          "coveredBouts": 4
+          "value": 11,
+          "coveredBouts": 5
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 4
+          "coveredBouts": 5
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 4
+          "coveredBouts": 5
         },
         "totalStrikeDifferential": {
-          "value": 53,
-          "coveredBouts": 4
+          "value": 102,
+          "coveredBouts": 5
         },
         "sigStrikeDifferential": {
-          "value": 4,
-          "coveredBouts": 4
+          "value": 36,
+          "coveredBouts": 5
         },
         "controlDifferentialSec": {
-          "value": 176,
-          "coveredBouts": 4
+          "value": 14,
+          "coveredBouts": 5
         },
         "sigAbsorbed": {
-          "value": 58,
-          "coveredBouts": 4
+          "value": 73,
+          "coveredBouts": 5
         },
         "totalAbsorbed": {
-          "value": 76,
-          "coveredBouts": 4
+          "value": 107,
+          "coveredBouts": 5
         }
       },
       "recentBouts": [
+        {
+          "boutId": "93293",
+          "date": "2026-11-21",
+          "event": "UFC Fight Night: Prochazka vs Stirling",
+          "opponent": "Shamil Gaziev",
+          "cageSec": 900,
+          "outcome": "W",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 80,
+            "totalAttempted": 150,
+            "sigLanded": 47,
+            "sigAttempted": 114,
+            "controlSec": 0,
+            "knockdowns": 0,
+            "takedowns": 0,
+            "takedownAttempts": 1,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": 49,
+            "sigStrikeDifferential": 32,
+            "controlDifferentialSec": -162,
+            "sigAbsorbed": 15,
+            "totalAbsorbed": 31
+          }
+        },
         {
           "boutId": "66103",
           "date": "2026-05-30",
