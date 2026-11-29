@@ -1005,6 +1005,8 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
                    "officialRank": listed.get("rank"), "champion": bool(listed.get("champion")),
                    "lastFight": history[0]["date"], "roundFields": list(COUNTS),
                    "ratings": rating,
+                   "ratingHistory": rating_timeline(slug, (rating or {}).get("pool"), history,
+                                                    (as_of.isoformat(), (rating or {}).get("overall") if (rating or {}).get("eligible") else None)),
                    "windows": {k: public_window(v) for k, v in windows.items()},
                    "fights": [compact_fight(f) for f in history]}
         (fighter_dir / f"{slug}.json").write_text(json.dumps(profile, separators=(",", ":")), encoding="utf-8")
@@ -1128,6 +1130,42 @@ def windowed_ratings(rate_inputs: dict, bouts: list[dict], priors: dict, as_of: 
 
 
 RATING_HISTORY = DATA / "ufc-stats" / "rating-history.json"
+RATING_TIMELINE = DATA / "ufc-stats" / "rating-timeline.json"
+_timeline = {}
+
+
+def rating_timeline(slug: str, pool: str | None, fights: list | None = None, now: tuple | None = None) -> dict | None:
+    """The fighter's BEFN score after each UFC fight and their peak, for the profile chart (owner, 29 Nov 2026).
+    data/ufc-stats/rating-timeline.json (scripts/build-ufc-rating-timeline.py) holds the headline rating after every
+    fight; here it becomes the 0-100 score the site shows. Points before the fighter was rated (fewer than 3 measured
+    fights) are kept but flagged, and never count as the peak. None when the file has no points for them."""
+    if "f" not in _timeline:
+        try:
+            _timeline["f"] = json.loads(RATING_TIMELINE.read_text(encoding="utf-8")).get("fighters") or {}
+        except (OSError, ValueError):
+            _timeline["f"] = {}
+    pts = _timeline["f"].get(slug)
+    if not pts:
+        return None
+    # Each point also carries that night's fight, for the chart's result dots and title markers:
+    # [date, score, rated, outcome, title fight (1/0), opponent].
+    by_date = {}
+    for f in fights or []:
+        by_date.setdefault(str(f.get("date") or "")[:10], f)
+    out = []
+    for d, r, _n, rated in pts:
+        f = by_date.get(d) or {}
+        out.append([d, ufc_ratings.win_chance(r, pool or "men"), rated, f.get("outcome"), 1 if f.get("titleFight") else 0,
+                    f.get("opponent")])
+    # The score keeps moving between fights (age, and the rest of the pool), so the line ends at today's score, the one
+    # the profile shows: now = (stats date, current score), a point with no fight (no result dot on the chart).
+    if now and now[1] is not None and now[0] > out[-1][0]:
+        out.append([now[0], now[1], 1, None, 0, None])
+    rated = [p for p in out if p[2]]
+    peak = max(rated, key=lambda p: (p[1], p[0])) if rated else None
+    return {"points": out, "peak": [peak[0], peak[1]] if peak else None}
+
+
 CHANGE_WINDOWS = {"l12": 12, "l24": 24, "l36": 36}
 
 

@@ -622,3 +622,40 @@ class StrikeBreakdowns(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_rating_timeline_scores_and_peak():
+    """The timeline file becomes 0-100 scores; the peak ignores points before the fighter was rated."""
+    with tempfile.TemporaryDirectory() as tmp:
+        f = pathlib.Path(tmp) / "rating-timeline.json"
+        f.write_text(json.dumps({"fighters": {"x": [["2020-01-01", 1900.0, 1, 0], ["2021-01-01", 1600.0, 3, 1],
+                                                    ["2022-01-01", 1700.0, 5, 1], ["2023-01-01", 1650.0, 7, 1]]}}))
+        saved, m.RATING_TIMELINE = m.RATING_TIMELINE, f
+        m._timeline.clear()
+        try:
+            h = m.rating_timeline("x", "men", [{"date": "2022-01-01", "outcome": "W", "titleFight": True, "opponent": "Y"}])
+            assert m.rating_timeline("nobody", "men") is None
+        finally:
+            m.RATING_TIMELINE = saved
+            m._timeline.clear()
+    assert len(h["points"]) == 4 and h["points"][0][2] == 0
+    assert h["peak"][0] == "2022-01-01"          # the higher, unrated 2020 point is not the peak
+    assert h["peak"][1] == m.ufc_ratings.win_chance(1700.0, "men")
+    assert h["points"][2][3:] == ["W", 1, "Y"] and h["points"][1][3:] == [None, 0, None]
+
+
+def test_rating_timeline_ends_at_todays_score():
+    """The line ends at the current score (the profile's number) when the stats date is after the last fight."""
+    with tempfile.TemporaryDirectory() as tmp:
+        f = pathlib.Path(tmp) / "rating-timeline.json"
+        f.write_text(json.dumps({"fighters": {"x": [["2024-01-01", 1700.0, 5, 1]]}}))
+        saved, m.RATING_TIMELINE = m.RATING_TIMELINE, f
+        m._timeline.clear()
+        try:
+            h = m.rating_timeline("x", "men", [], ("2026-11-21", 70.0))
+            same_day = m.rating_timeline("x", "men", [], ("2024-01-01", 70.0))
+        finally:
+            m.RATING_TIMELINE = saved
+            m._timeline.clear()
+    assert h["points"][-1] == ["2026-11-21", 70.0, 1, None, 0, None]
+    assert len(same_day["points"]) == 1

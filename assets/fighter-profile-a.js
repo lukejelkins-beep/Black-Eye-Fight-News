@@ -306,12 +306,53 @@
    'A year or more out of the cage pulls a rating back toward average, the age effect grows each birthday, and new results for past opponents change what beating them was worth.</p></details></section>';
  }
  function ordinal(n){n=+n;const t=n%100,o=n%10;return n+(t>=11&&t<=13?"th":o===1?"st":o===2?"nd":o===3?"rd":"th");}
+ // Score history (owner, 29 Nov 2026): the BEFN score after every UFC fight, on a time axis, with the peak marked.
+ // One series, so no legend; the heading names it. Points before the fighter was rated (under 3 measured fights) are a
+ // grey dashed line and never the peak. The line is drawn in a 100x100 box stretched to fit; dots and labels are HTML so
+ // they stay round and readable at any width. A list of the points is there for screen readers.
+ const monthYear=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"});
+ function historyHTML(m){
+  const hst=m.rating&&m.rating.history,pts=(hst&&hst.points||[]).filter(p=>Number.isFinite(p[1]));
+  if(pts.length<2)return "";
+  const t=pts.map(p=>Date.parse(p[0]+"T12:00:00Z")),t0=t[0],t1=t[t.length-1],span=Math.max(1,t1-t0);
+  const vals=pts.map(p=>p[1]),lo=Math.max(0,Math.min(46,Math.floor(Math.min(...vals))-4)),hi=Math.min(100,Math.max(54,Math.ceil(Math.max(...vals))+4));
+  const X=i=>((t[i]-t0)/span)*100,Y=v=>(1-(v-lo)/(hi-lo))*100;
+  const line=(idx)=>idx.map(i=>X(i).toFixed(2)+","+Y(pts[i][1]).toFixed(2)).join(" ");
+  const firstRated=pts.findIndex(p=>p[2]);
+  const pre=firstRated===-1?pts.map((_,i)=>i):pts.slice(0,firstRated+1).map((_,i)=>i);
+  const post=firstRated===-1?[]:pts.map((_,i)=>i).slice(firstRated);
+  const peak=hst.peak,pi=peak?pts.findIndex(p=>p[0]===peak[0]&&p[1]===peak[1]):-1,last=pts.length-1;
+  const dot=(i,cls)=>'<span class="befn-pa-hdot '+cls+'" style="left:'+X(i).toFixed(2)+'%;top:'+Y(pts[i][1]).toFixed(2)+'%"></span>';
+  const word={W:"W",L:"L",D:"Draw",NC:"NC"};
+  const data=pts.map((p,i)=>[X(i).toFixed(2),Y(p[1]).toFixed(2),monthYear(p[0]),p[1].toFixed(1),p[2]?1:0,
+   (p[3]?(word[p[3]]||p[3])+(p[5]?" vs "+p[5]:""):i===pts.length-1?"today":"")+(p[4]?" · title fight":"")]);
+  // A dot per fight (owner, 29 Nov 2026): green win, red loss, grey draw or no contest; a dark ring marks a title fight.
+  const rdots=pts.map((p,i)=>!p[3]?'':'<span class="befn-pa-rdot is-'+(p[3]==="W"?"w":p[3]==="L"?"l":"d")+(p[4]?" is-title":"")+'" style="left:'+X(i).toFixed(2)+'%;top:'+Y(p[1]).toFixed(2)+'%"></span>').join("");
+  const anyTitle=pts.some(p=>p[4]);
+  return '<section class="befn-pa-sec befn-pa-hist"><h3>BEFN score after each UFC fight</h3>'+
+   (peak?'<p class="befn-pa-peak">Peak <b>'+esc(peak[1].toFixed(1))+'</b> · '+esc(monthYear(peak[0]))+' <span>Now '+esc(pts[last][1].toFixed(1))+'</span></p>':'')+
+   '<div class="befn-pa-chart" data-pa-chart=\''+esc(JSON.stringify(data))+'\' aria-hidden="true">'+
+    '<svg viewBox="0 0 100 100" preserveAspectRatio="none">'+
+     (lo<50&&hi>50?'<line class="befn-pa-havg" x1="0" x2="100" y1="'+Y(50).toFixed(2)+'" y2="'+Y(50).toFixed(2)+'"/>':'')+
+     (pre.length>1?'<polyline class="befn-pa-hpre" points="'+line(pre)+'"/>':'')+
+     (post.length>1?'<polyline class="befn-pa-hline" points="'+line(post)+'"/>':'')+
+    '</svg>'+
+    (lo<50&&hi>50?'<span class="befn-pa-havg-k" style="top:'+Y(50).toFixed(2)+'%">50 avg</span>':'')+
+    rdots+(pi>-1?dot(pi,"is-peak"):'')+(!pts[last][3]&&pi!==last?dot(last,"is-now"):'')+
+    '<span class="befn-pa-hguide" hidden></span><span class="befn-pa-htip" hidden></span>'+
+   '</div>'+
+   '<div class="befn-pa-haxis"><span>'+esc(monthYear(pts[0][0]))+'</span><span>'+esc(monthYear(pts[last][0]))+'</span></div>'+
+   '<p class="befn-pa-hkey"><span><i class="befn-pa-rdot is-w"></i>Win</span><span><i class="befn-pa-rdot is-l"></i>Loss</span>'+
+    (pts.some(p=>p[3]&&p[3]!=="W"&&p[3]!=="L")?'<span><i class="befn-pa-rdot is-d"></i>Draw or no contest</span>':'')+
+    (anyTitle?'<span><i class="befn-pa-rdot is-w is-title"></i>Title fight</span>':'')+'<span><i class="befn-pa-hdot is-peak"></i>Peak</span></p>'+
+   '<ul class="befn-sr">'+pts.map((p,i)=>'<li>'+esc(monthYear(p[0]))+': '+esc(p[1].toFixed(1))+(data[i][5]?', '+esc(data[i][5]):'')+(p[2]?'':' (not yet rated)')+'</li>').join("")+'</ul></section>';
+ }
  function overviewHTML(m,h){
   // One latest fight; the rest are a tap away on the Fights tab (owner, 28 Nov 2026: no double-up).
   const more=fightsPanelHTML(m,h)?'<button type="button" class="befn-pa-more" data-pa-tab="fights">All fights ›</button>':"";
   const fights=m.recent.length?'<section class="befn-pa-sec befn-pa-recent"><h3>Latest fight'+more+'</h3><ul class="befn-pa-fights">'+fightRow(m.recent[0],h)+'</ul></section>':"";
   const skills=buildHTML(m)+skillsHTML(m);
-  return keysHTML(m)+(fights||skills?'<div class="befn-pa-two'+(fights&&skills?'':' is-one')+'">'+fights+skills+'</div>':"")+
+  return keysHTML(m)+historyHTML(m)+(fights||skills?'<div class="befn-pa-two'+(fights&&skills?'':' is-one')+'">'+fights+skills+'</div>':"")+
    (h.newsOne?'<div class="befn-pa-news1">'+h.newsOne+(h.news&&h.news!==h.newsOne?'<button type="button" class="befn-pa-more" data-pa-tab="news">All news ›</button>':"")+'</div>':"");
  }
  function fightsPanelHTML(m,h){
@@ -590,6 +631,21 @@
   for(const p of pa.querySelectorAll("[data-pa-panel]"))p.hidden=p.dataset.paPanel!==tab;
  }
  if(root.document){
+  // Score chart hover: a guide line and the nearest fight's month and score. Touch works the same way (pointer events).
+  const hist=e=>{
+   const c=e.target.closest?.(".befn-pa-chart");
+   if(!c)return;
+   let data;try{data=JSON.parse(c.dataset.paChart||"[]");}catch{return}
+   const box=c.getBoundingClientRect(),x=(e.clientX-box.left)/box.width*100;
+   let best=data[0];for(const d of data)if(Math.abs(d[0]-x)<Math.abs(best[0]-x))best=d;
+   const g=c.querySelector(".befn-pa-hguide"),tip=c.querySelector(".befn-pa-htip");
+   g.hidden=tip.hidden=false;g.style.left=best[0]+"%";
+   tip.textContent=best[2]+" · "+best[3]+(best[5]?" · "+best[5]:"")+(best[4]?"":" (not yet rated)");
+   tip.style.left=Math.min(78,Math.max(22,+best[0]))+"%";
+  };
+  root.document.addEventListener("pointermove",hist);
+  root.document.addEventListener("pointerdown",hist);
+  root.document.addEventListener("pointerleave",e=>{const c=e.target.closest?.(".befn-pa-chart");if(c)c.querySelectorAll(".befn-pa-hguide,.befn-pa-htip").forEach(x=>x.hidden=true);},true);
   root.document.addEventListener("click",e=>{
    const b=e.target.closest&&e.target.closest("#fighterDialog [data-pa-tab]");
    if(!b)return;
