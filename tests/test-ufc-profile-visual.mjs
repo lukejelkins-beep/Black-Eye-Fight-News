@@ -66,7 +66,8 @@ const nameWords=x=>String(x||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,""
  .replace(/ł/g,"l").replace(/Ł/g,"L").replace(/ø/g,"o").replace(/Ø/g,"O").replace(/đ/g,"d").replace(/ß/g,"ss")
  .toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>1);
 const sharesNameWord=(a,b)=>{const w=new Set(nameWords(a));return nameWords(b).some(x=>w.has(x))};
-const STATS_METHOD_LABEL={ko:"KO/TKO",sub:"Submission",dec:"Decision",draw:"Draw",nc:"No contest",dq:"DQ"};
+// ko / tko: classified stoppages; ko_tko: a stoppage the KO vs TKO research has not split (shown as KO/TKO)
+const STATS_METHOD_LABEL={ko:"KO",tko:"TKO",ko_tko:"KO/TKO",sub:"Submission",dec:"Decision",draw:"Draw",nc:"No contest",dq:"DQ"};
 // The kind of finish in a reviewed profile's wording ("TKO R1 3:11", "Split decision R3"), or "" when unclear.
 function reviewedMethodKind(text){
  const t=String(text||"").toLowerCase();
@@ -323,7 +324,7 @@ async function checkProfile(page,profile,screen){
    assert.deepEqual(details.recentRows.map(r=>r.slice(0,3)),shown.map(f=>[f.date,f.opponent,f.outcome]),
     "V3 fight rows differ from the fighter's stats file");
    details.recentRows.forEach((r,i)=>assert(
-    String(r[3]).startsWith(STATS_METHOD_LABEL[shown[i].method]||"\u0000"),
+    String(r[3])===STATS_METHOD_LABEL[shown[i].method]||String(r[3]).startsWith((STATS_METHOD_LABEL[shown[i].method]||"\u0000")+" ·"),
     "method text '"+r[3]+"' does not match the stats file's "+shown[i].method+" for "+shown[i].opponent));
    const oldestShown=shown.at(-1)?.date||"";
    for(const r of profile.latest.slice(0,5)){
@@ -334,7 +335,9 @@ async function checkProfile(page,profile,screen){
      Math.abs(Date.parse(f.date)-Date.parse(r.date))<=86400000);
     assert(hit,"reviewed fight is not in the stats file: "+r.date+" "+r.opponent+" "+r.outcome);
     const kind=reviewedMethodKind(r.method);
-    if(kind)assert.equal(hit.method,kind,"reviewed and stats methods disagree for "+r.date+" "+r.opponent);
+    // a reviewed "KO" or "TKO" is one stoppage family here: the stats file's own KO vs TKO split is checked above
+    const family=m=>["ko","tko","ko_tko"].includes(m)?"ko":m;
+    if(kind)assert.equal(family(hit.method),kind,"reviewed and stats methods disagree for "+r.date+" "+r.opponent);
    }
   }
   // On mobile all outcome/method fields must fit within the dialog itself,
