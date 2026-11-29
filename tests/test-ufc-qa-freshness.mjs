@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import {checkDeploymentFreshness,expectedLiveFiles} from "../scripts/ufc-qa-freshness.mjs";
+import {checkBuiltDeploymentFreshness,checkDeploymentFreshness,expectedLiveFiles} from "../scripts/ufc-qa-freshness.mjs";
 
 function fixture(){
  const root=fs.mkdtempSync(path.join(os.tmpdir(),"befn-live-qa-"));
@@ -91,4 +91,18 @@ test("stale PWA worker is detected independently of fresh fighter data",async t=
  const result=await checkDeploymentFreshness({base:"https://example.org",root:f.root,
   fetcher:serve(published),files:expectedLiveFiles(f.root)});
  assert(!result.ok);assert.deepEqual(result.stale.map(x=>x.file),["sw.js"]);
+});
+
+test("both live QA stages can verify the built shell even when raw source bytes differ",async t=>{
+ const f=fixture();t.after(()=>fs.rmSync(f.root,{recursive:true,force:true}));
+ const built=path.join(f.root,"dist");
+ const deployed={...f.contents,"index.html":"<html>bundled stylesheet</html>","sw.js":"// bundled shell files"};
+ for(const [file,body] of Object.entries(deployed)){
+  fs.mkdirSync(path.dirname(path.join(built,file)),{recursive:true});
+  fs.writeFileSync(path.join(built,file),body);
+ }
+ const checked=await checkBuiltDeploymentFreshness({base:"https://example.org",root:f.root,fetcher:serve(deployed)});
+ assert.equal(checked.ok,true);
+ const raw=await checkDeploymentFreshness({base:"https://example.org",root:f.root,fetcher:serve(deployed)});
+ assert.deepEqual(raw.stale.map(row=>row.file),["index.html","sw.js"]);
 });

@@ -57,3 +57,8 @@ export async function checkDeploymentFreshness({base,root,fetcher=fetch,files=ex
  }));
  return {ok:checked.every(x=>x.ok),checked:checked.length,stale:checked.filter(x=>!x.ok)};
 }
+
+// Production checks share the same built output, including CSS bundling.
+export function checkBuiltDeploymentFreshness({base,root,fetcher}){
+ return checkDeploymentFreshness({base,root:path.join(root,"dist"),fetcher});
+}
