@@ -88199,6 +88199,60 @@
           "sourceMethod": "Submission"
         }
       ]
+    },
+    "john-mitchell": {
+      "fighterName": "John Mitchell",
+      "scope": "complete_official_ufc_career",
+      "sourceCoverageAttested": true,
+      "verificationMethod": "full_official_ufc_fight_listing_crosscheck",
+      "verifiedAt": "2026-11-29",
+      "evidenceCutoff": "2026-11-21",
+      "cohort": "ufc-rolling",
+      "fighterUrl": "https://ufcstats.com/fighter-details/ccf25f81fcdaecb4",
+      "sourceSnapshot": {
+        "repository": "https://github.com/Greco1899/scrape_ufc_stats",
+        "fightResultsBlobSha": "2676a4a098f83676c99ec1d143cc681ee4f86870",
+        "fighterDetailsBlobSha": "11ac0127fdb5e26786725331ddedaa8b787c1b6c",
+        "eventDetailsBlobSha": "3d4d5a12f405fa783b9a5db5351051dd8619084c",
+        "evidenceCutoff": "2026-11-21"
+      },
+      "sourceNotes": "Weekly certification (owner standing rule, 24 Nov 2026): complete UFCStats fight list reconciled one to one with saved UFC history; every fight saved UFCalendar history lacks is confirmed by the event's Wikipedia article. Built by scripts/ufc-weekly-certification.py.",
+      "bouts": [
+        {
+          "date": "2026-11-21",
+          "opponent": "Shoaib Yousaf",
+          "result": "win",
+          "fightUrl": "https://ufcstats.com/fight-details/3ea07d2afb794f82",
+          "sourceMethod": "KO/TKO"
+        }
+      ]
+    },
+    "shoaib-yousaf": {
+      "fighterName": "Shoaib Yousaf",
+      "scope": "complete_official_ufc_career",
+      "sourceCoverageAttested": true,
+      "verificationMethod": "full_official_ufc_fight_listing_crosscheck",
+      "verifiedAt": "2026-11-29",
+      "evidenceCutoff": "2026-11-21",
+      "cohort": "ufc-rolling",
+      "fighterUrl": "https://ufcstats.com/fighter-details/5f183a54b8875e61",
+      "sourceSnapshot": {
+        "repository": "https://github.com/Greco1899/scrape_ufc_stats",
+        "fightResultsBlobSha": "2676a4a098f83676c99ec1d143cc681ee4f86870",
+        "fighterDetailsBlobSha": "11ac0127fdb5e26786725331ddedaa8b787c1b6c",
+        "eventDetailsBlobSha": "3d4d5a12f405fa783b9a5db5351051dd8619084c",
+        "evidenceCutoff": "2026-11-21"
+      },
+      "sourceNotes": "Weekly certification (owner standing rule, 24 Nov 2026): complete UFCStats fight list reconciled one to one with saved UFC history; every fight saved UFCalendar history lacks is confirmed by the event's Wikipedia article. Built by scripts/ufc-weekly-certification.py.",
+      "bouts": [
+        {
+          "date": "2026-11-21",
+          "opponent": "John Mitchell",
+          "result": "loss",
+          "fightUrl": "https://ufcstats.com/fight-details/3ea07d2afb794f82",
+          "sourceMethod": "KO/TKO"
+        }
+      ]
     }
   }
 }
