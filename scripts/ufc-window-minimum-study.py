@@ -8,9 +8,9 @@ complete-stat UFC fights in it (ufc_ratings.MIN_STAT_FIGHTS), so few fighters qu
 Point-in-time builds every quarter (each sees only fights before its cut), once with the minimum at 3 and once at 2.
 Three questions, on the 12-month window only:
 
-  1. Next fight. With the minimum at 2, does the gap between two fighters' 12-month percentiles pick the winner of
-     their next fight as well when one of them qualified on only 2 fights as when both had 3 or more? Walk-forward:
-     the logistic slope for each board is fitted on earlier quarters only; bouts from 2024 are scored.
+  1. Next fight. With the minimum at 2, does a fighter's 12-month percentile say as much about whether they win their
+     next fight when they qualified on only 2 fights as on 3 or more? Walk-forward: the logistic slope for each board
+     is fitted on earlier quarters only; fights from 2024 are scored.
   2. Does it hold up? A fighter's 12-month percentile at a cut against their percentile 12 months later (two windows
      that share no fights), as a rank correlation, for fighters who qualified on 2 fights and on 3 or more.
   3. Who is added. Board sizes for men and women at the latest cut, and how many top-10 places go to 2-fight fighters.
@@ -41,13 +41,15 @@ def load(name, path):
 
 def board_at(build, cut, minimum, before=True):
     """slug -> {board: fine percentile, n: window fights, pool} for the 12-month rating window as of cut."""
-    build.ufc_ratings.MIN_STAT_FIGHTS = minimum
+    # Both minimums: a window rating needs MIN_STAT_FIGHTS complete-stat fights and RESULTS_MIN_FIGHTS decided fights
+    # in the window (results_in_window), so lowering only the first adds almost no one.
+    build.ufc_ratings.MIN_STAT_FIGHTS = build.ufc_ratings.RESULTS_MIN_FIGHTS = minimum
     try:
         with tempfile.TemporaryDirectory() as tmp:
             build.build(cut, Path(tmp), None, True, before=cut if before else None)
             lb = json.loads((Path(tmp) / "leaderboards.json").read_text(encoding="utf-8"))
     finally:
-        build.ufc_ratings.MIN_STAT_FIGHTS = 3
+        build.ufc_ratings.MIN_STAT_FIGHTS = build.ufc_ratings.RESULTS_MIN_FIGHTS = 3
     rf, slugs = lb["ratingFields"], [f[0] for f in lb["fighters"]]
     out = {}
     for row in lb["ratingWindows"].get("l12", []):
@@ -105,11 +107,14 @@ def main():
         for b in bouts:
             if not (cut.isoformat() <= b["date"] < stop.isoformat()) or b["outcome"] not in ("W", "L"):
                 continue
-            x, z = two.get(b["a"]), two.get(b["b"])
-            if not (x and z) or x["pool"] != z["pool"]:
-                continue
-            rows.append({"id": str(b["boutId"]), "fold": i, "date": b["date"], "y": 1 if b["outcome"] == "W" else 0,
-                         "minN": min(x["n"], z["n"]), **{k: x[k] - z[k] for k in BOARDS if x[k] is not None and z[k] is not None}})
+            # Each board fighter in the bout, against whoever they met: does a higher 12-month percentile win more?
+            # (Two board fighters rarely meet inside one quarter, so a gap between two board fighters scores too few bouts.)
+            for me, them, won in ((b["a"], b["b"], b["outcome"] == "W"), (b["b"], b["a"], b["outcome"] == "L")):
+                x = two.get(me)
+                if not x:
+                    continue
+                rows.append({"id": str(b["boutId"]) + me, "fold": i, "date": b["date"], "y": 1 if won else 0,
+                             "minN": x["n"], **{k: x[k] - 50 for k in BOARDS if x[k] is not None}})
     (OUT / "bouts.json").write_text(json.dumps(rows))
 
     pairs = []
@@ -128,10 +133,10 @@ def report(ev, rows, pairs, latest, snaps):
     lines = ["# Two fights for the 12-month skill boards: study\n",
              f"Quarterly point-in-time builds from {FIRST}; each sees only fights before its cut. Minimum at 2 in every build "
              "below unless it says 3. Results is the 12-month Results board; the others are the skill boards.\n",
-             "## 1. Next fight: does the board gap pick the winner?\n",
-             f"Decided UFC bouts from 2024 where both fighters were on the 12-month board (minimum 2): {len(test)}. "
-             "Slope fitted on earlier quarters only. Coin flip: Brier 0.2500, accuracy 50%.\n",
-             "| Board | Both had 3+ fights: bouts, accuracy, Brier | One had only 2: bouts, accuracy, Brier |", "|---|---|---|"]
+             "## 1. Next fight: does a high 12-month percentile win the next fight?\n",
+             f"Each fighter on the 12-month board (minimum 2) in their next decided UFC fight in the following quarter, from 2024: "
+             f"{len(test)} fighter-fights. Slope fitted on earlier quarters only. Coin flip: Brier 0.2500, accuracy 50%.\n",
+             "| Board | Qualified on 3+ fights: fights, accuracy, Brier | Qualified on 2 fights: fights, accuracy, Brier |", "|---|---|---|"]
     for k in BOARDS:
         got = {"3": [], "2": []}
         for f in sorted({r["fold"] for r in rows}):
