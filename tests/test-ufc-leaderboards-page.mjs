@@ -82,7 +82,7 @@ test("rating boards use the one minimum of three full-stat fights (scoring rule 
  assert.equal(view.isRating,true);
  assert.equal(view.minimum,3);
  assert.equal(view.unit,"chance");
- assert.equal(api.boardValue(84.04,"chance"),"84.0%");
+ assert.equal(api.boardValue(84.04,"chance"),"84.0");
 });
 test("a chosen window shows how far the rating moved (ratingChange); percentiles, Form and an older file stay on career",()=>{
  const {api}=sandbox();
