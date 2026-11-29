@@ -280,6 +280,8 @@ def sport_for_article(article, default_sport):
     if re.search(r'\bmma\s+(?:and|&)\s+submission grappling\b|\bsubmission grappling\s+(?:and|&)\s+mma\b',title,re.I):return 'mma'
     if GRAPPLING_TERMS.search(title):return 'grappling'
     if BOXING_TERMS.search(title) and (source=='UFC' or 'boxing' in title.lower()):return 'boxing'
+    # An MMA outlet's boxing story (e.g. a boxing debut) is boxing when the title names no MMA term (MMA panel, 29 Nov 2026).
+    if default_sport=='mma' and re.search(r'\bboxing\b',title,re.I) and not MMA_TERMS.search(title):return 'boxing'
     if STRIKING_ONLY.search(title) and not re.search(r'\b(?:mma|mixed martial arts|submission grappling|bjj|jiu[\s-]*jitsu)\b',title,re.I):
         if source.startswith('ONE') or source=='RIZIN':return None
     if source.startswith('ONE') and re.search(r'\b(?:mma|mixed martial arts|mma title|mma world)\b',title,re.I):

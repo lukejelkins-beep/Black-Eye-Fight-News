@@ -1025,3 +1025,12 @@ Owner-approved plan (`Befn Research Runner/WORK-PLAN-20261124.md`). The owner de
 - "Full breakdown" re-aims at its bout once photos have loaded, unless the reader has scrolled.
 - Prediction rows end with "How it could end ⌄" (accent colour, "Hide detail" when open) so they read as openable. The chevron flips with no transition: no new motion.
 - Last five results are labelled newest on the left. The Analysis champions strip spells Natalia Silva as the rest of the site's data does.
+
+## 29 Nov 2026 · MMA panel fixes (second batch)
+- A current champion's profile shows the word "Champion" beside the belt (the belt alone read as a weight class).
+- Hub records always say "UFC" ("12–2 (1 NC) UFC"), so they are not mistaken for the pro record on the profile.
+- Reign lines read "Champion for 76 days · No defences yet" (Champions page) and "champion 76 days · no defences yet" (Analysis strip), not "Current: 76 days · 0 Defences".
+- The Analysis jump bar starts with "Who wins? Compare two", which jumps to the compare box (it sat about 2,500 px down on a phone).
+- The news list under the top stories is headed "Newest first · Today", so it is clear it starts again.
+- A story from an MMA outlet with "boxing" in the title and no MMA term is filed under Boxing (`scripts/refresh-news.py`).
+- Not done, owner to decide: a News tab in the phone bar (it has five tabs now).
