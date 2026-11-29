@@ -68,6 +68,13 @@ class Fitting(unittest.TestCase):
         self.assertLess(out["share0"]["brier"], out["share0.5"]["brier"])      # more rating, worse here
         self.assertLess(out["share0.5"]["brier"], out["rating"]["brier"])      # still better than the rating alone
 
+    def test_fixed_rating_share_keeps_the_ratio(self):
+        weights, report, _ = fit.fit(self.synthetic(), {}, share=0.25)
+        self.assertAlmostEqual(weights["rating"] / (weights["market"] + weights["rating"]), 0.25, places=3)
+        free, free_report, _ = fit.fit(self.synthetic(), {})
+        self.assertLess(free_report["all"]["blend"]["brier"], report["all"]["blend"]["brier"] + 0.01)
+        self.assertGreater(report["all"]["blend"]["gain"], 0)                  # still beats the rating alone here
+
     def test_too_few_lines_means_no_weights(self):
         rows = self.synthetic(n=150)
         weights, _, n = fit.fit(rows, {})

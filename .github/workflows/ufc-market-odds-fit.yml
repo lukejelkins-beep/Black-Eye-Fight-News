@@ -6,6 +6,11 @@ name: UFC market odds fit (draft PR)
 on:
   workflow_dispatch:
     inputs:
+      rating_share:
+        description: "BEFN rating's fixed share of the pick (owner, 29 Nov 2026: 0.25). Empty = free fit."
+        required: false
+        type: string
+        default: '0.25'
       shares:
         description: 'Report only: fixed BEFN rating shares to score (e.g. 0.1,0.25,0.4). Nothing is committed.'
         required: false
@@ -79,9 +84,11 @@ jobs:
           PY
       - name: Fit and score the blend
         if: inputs.shares == ''
+        env:
+          SHARE: ${{ inputs.rating_share }}
         run: |
           python scripts/ufc-market-odds-fit.py --rows "$RUNNER_TEMP/variants/current.json" \
-            --history .cache/ufc-odds-history.json --write | tee "$RUNNER_TEMP/fit.json"
+            --history .cache/ufc-odds-history.json --write ${SHARE:+--rating-share "$SHARE"} | tee "$RUNNER_TEMP/fit.json"
       # The hourly stats workflow rebuilds data/ufc-fight-predictions.json with the new weights after the merge.
       - name: Open or update the draft PR
         if: inputs.shares == ''
@@ -105,7 +112,9 @@ jobs:
           w, wf = m["weights"], m["walkForward"]
           print(f"Market-odds blend fitted on **{m['fittedOn']}** bouts with a closing line "
                 f"({m['historyCards']} cards in the private history, {m['matchedBouts']} backtest bouts matched).")
-          print(f"\nWeights: market {w['market']}, rating {w['rating']}.\n")
+          share = m.get("ratingShare")
+          print(f"\nWeights: market {w['market']}, rating {w['rating']}"
+                + (f" (BEFN rating fixed at {share:.0%} of the pick)." if share is not None else " (free fit).") + "\n")
           print("| Walk-forward from 2024 | Bouts | Rating Brier | Market Brier | Blend Brier | Blend gain vs rating (95%) |")
           print("|---|---:|---:|---:|---:|---|")
           for p in ("men", "women", "all"):
