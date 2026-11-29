@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-11-29T04:12:06.051Z",
-  "checkedAt": "2026-11-29T04:12:06.051Z",
-  "updatedAt": "2026-11-28T23:36:00.858738Z",
+  "attemptedAt": "2026-11-29T05:23:42.885Z",
+  "checkedAt": "2026-11-29T05:23:42.885Z",
+  "updatedAt": "2026-11-29T05:15:01.297506Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 4,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 4,
+      "checked": 6,
       "failed": 0,
-      "configured": 4,
-      "message": "4 of 4 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 26,
+      "configured": 34,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 43,
+      "configured": 36,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 2,
+      "configured": 1,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,22 +55,190 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 2,
+    "batchIndex": 4,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 5,
     "nominalCycleMinutes": 30,
     "scheduledByPlatform": {
-      "Instagram": 43,
-      "X": 26,
-      "Bluesky": 4,
-      "Threads": 9,
-      "Reddit": 2
+      "Instagram": 36,
+      "X": 34,
+      "Bluesky": 6,
+      "Threads": 7,
+      "Reddit": 1
     },
-    "directlyChecked": 4,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3ghk4erjo2g",
+      "cid": "bafyreicrvluukioukc4tziuvisyddvmvcp6kraf5uioga7letkony5oely",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Henry Cejudo vs. Arman Tsarukyan headlines RAF 17 www.mmafighting.com/raf-wrestlin...",
+      "postedAt": "2026-11-29T05:15:01.297506Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3ghk4erjo2g",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3ggvonygz2w",
+      "cid": "bafyreihpotb6tj6hjay6exlbrgehxbdre5wvspkcenzju6nj2tqu6mmwde",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "RAF co-founder Chad Bronstein confirms Henry Cejudo vs. Arman Tsarukyan HEADLINES RAF 17 in Charlotte! 💥🤼‍♂️\n\nWho ya got??",
+      "postedAt": "2026-11-29T05:03:35.842976Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3ggvonygz2w",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3gfliyug42j",
+      "cid": "bafyreicn6dnf5wcphf4e5eer3gtlru5swnswqls7gtqtfalifw2olo5x3q",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "RAF 15 results: Arman Tsarukyan pins Anthony Pettis just 45 seconds into opening round www.mmafighting.com/raf-wrestlin...",
+      "postedAt": "2026-11-29T04:40:00.881633Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3gfliyug42j",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3gflizuu72t",
+      "cid": "bafyreih45krdj6qapdtwvlzyxpoardahuxl2hvuuhmxcs65bnrx3dszmiu",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Henry Cejudo calls out Arman Tsarukyan after quick technical fall victory over Song Yadong in RAF 15 main event www.mmafighting.com/ufc/523865/h...",
+      "postedAt": "2026-11-29T04:40:00.805492Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3gflizuu72t",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3ge6tdaqv23",
+      "cid": "bafyreig7vaeqcv7n2mm3cv6gz54rvctqr2iygay4wv627l7vpe4e5lz6fi",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "RAF 15 live blog: Arman Tsarukyan vs. Anthony Pettis www.mmafighting.com/raf-wrestlin...",
+      "postedAt": "2026-11-29T04:15:01.533867Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3ge6tdaqv23",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3ge6tpzwn23",
+      "cid": "bafyreiegmvwqdgkpnqx7jmkmrvfbpeynozye4mkukuokh27jegkalajc5q",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "RAF 15 live blog: Henry Cejudo vs. Song Yadong www.mmafighting.com/raf-wrestlin...",
+      "postedAt": "2026-11-29T04:15:01.330547Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3ge6tpzwn23",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3fzw73db72q",
+      "cid": "bafyreiavwrj46p3temgffjgzbnqqngjgnwxc3zodifzrgsibnuxzpquzc4",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Deontay Wilder has a route back to heavyweight glory. 🇺🇸\n\nWBN understands that beating Martin Bakole on December 11 would set up a fight with Murat Gassiev for the WBA regular heavyweight title in Russia next spring.\n\nThe Fury vs. Joshua winner could then be waiting as WBA super champion in 2027.",
+      "postedAt": "2026-11-29T01:11:15Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3fzw73db72q",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3fulx6rqi25",
       "cid": "bafyreigxkecrkvs7nopeax2yauqznczcnbn6v7wljqzcogklueyhbiipea",
@@ -92,7 +260,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -116,7 +284,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -140,7 +308,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -164,7 +332,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -188,7 +356,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -236,7 +404,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -260,7 +428,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -284,7 +452,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -308,7 +476,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -332,7 +500,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -380,31 +548,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3f3izvmcd2t",
-      "cid": "bafyreic6qmvr2ykcmudrpnoqesxi2dbjocknnnyqjeppgsy7vatqy5k3iu",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Video: Song Yadong wants Merab Dvalishvili next, reacts to Usman Nurmagomedov incident www.mmafighting.com/ufc/523663/v...",
-      "postedAt": "2026-11-28T16:07:00.580058Z",
-      "date": "29 Nov 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3f3izvmcd2t",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -428,7 +572,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -456,30 +600,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3euovxnet2f",
-      "cid": "bafyreihioitnrc3dhvw7girkoogb53zceraq7ya536uhcwlu4wckzyoble",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Arman Tsarukyan rejects Alexander Volkanovski skipping over him for lightweight title: ‘This is only bullsh*t’ www.mmafighting.com/ufc/523670/a...",
-      "postedAt": "2026-11-28T14:05:00.755287Z",
-      "date": "29 Nov 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3euovxnet2f",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3etzti7tj2a",
       "cid": "bafyreid3lwsbsx3anyae22tdmqs7uwryy45mthqm6l3otrgzmz35ntl4za",
       "platform": "Bluesky",
@@ -500,7 +620,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
+      "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -525,30 +645,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3eq23mbff24",
-      "cid": "bafyreif6yf5xufqx7ri7oxdrvq7mrh4hsf5gw5sk7g3wty4spgvak2qzcu",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Fans Renew Saudi Concerns After WWE Star Bronson Reed’s Death #boxing #boxingnews",
-      "postedAt": "2026-11-28T12:41:49Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3eq23mbff24",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -597,30 +693,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3dwfq2nfs2t",
-      "cid": "bafyreiadlv5cnmy2ewu57ngat764cdkkxbqpo5z7ptb5632per5wxo67nq",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "RAF 15 Results: Cejudo vs. Song www.mmafighting.com/raf-wrestlin...",
-      "postedAt": "2026-11-28T05:03:00.892334Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3dwfq2nfs2t",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -696,30 +768,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3dcbyxv7w2d",
-      "cid": "bafyreieqzm6i2a2bfu7aafwm55mvolkpojsueu7ejcdkh7ofbwzt6zwyxq",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Henry Cejudo reflects on passing of Eddie Cha: ‘Master Cha, you will always be remembered’ www.mmafighting.com/ufc/523655/h...",
-      "postedAt": "2026-11-27T23:03:00.884467Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3dcbyxv7w2d",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3d3o4hs3l27",
       "cid": "bafyreibqtx7ljo7nsunr4plvsqynkyquckz5si7k4wp4n3ii3i6c4pujca",
       "platform": "Bluesky",
@@ -741,54 +789,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-11-28T13:15:21.746Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3d3lg4zl52g",
-      "cid": "bafyreiefc3v7h6rmwekbk2ldzfxachbormdjfj4kcegkuy7aqiqmian7yu",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Former City Kickboxing fighter slams team for wanting ‘to talk sh*t and lie,’ compares coach to pig www.mmafighting.com/ufc/523624/f...",
-      "postedAt": "2026-11-27T21:03:00.917728Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3d3lg4zl52g",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3cuwn6d7s23",
-      "cid": "bafyreiahfyqknk66di62o45r3hzzkxtz63bxzapohsuy4x3uz7fhhn5yx4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Cody Garbrandt announces retirement bout to take place at UFC Cleveland www.mmafighting.com/ufc/523641/c...",
-      "postedAt": "2026-11-27T19:04:00.749679Z",
-      "date": "28 Nov 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3cuwn6d7s23",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-29T00:24:33.252Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
