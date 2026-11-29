@@ -15,12 +15,13 @@ on:
         type: boolean
         default: false
 concurrency:
-  group: refresh-ufc-rating-timeline
-  cancel-in-progress: false
+  group: befn-ufc-derived-data-${{ github.ref }}
+  queue: max
 permissions:
   contents: write
 jobs:
   timeline:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -28,6 +29,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install the prediction build dependency
+        run: python -m pip install "numpy>=2,<3"
       - name: Build the rating timeline (new events, or everything after a model change)
         shell: bash
         run: |
@@ -52,7 +55,9 @@ jobs:
             git reset -q --hard "origin/$branch"
             cp "$RUNNER_TEMP/rating-timeline.json" data/ufc-stats/rating-timeline.json
             python scripts/build-ufc-stats.py
-            git add -A data/ufc-stats
+            python scripts/build-ufc-fight-predictions.py
+            python -m unittest discover -s tests -p 'test_ufc_fight_predictions.py'
+            git add -A data/ufc-stats data/ufc-fight-predictions.json
             if git diff --cached --quiet; then echo 'No rating history changed'; exit 0; fi
             git commit -q -m 'Refresh UFC rating history with the newest events'
             if git push -q origin "HEAD:$branch"; then exit 0; fi
