@@ -16,4 +16,15 @@ class ResultsTests(unittest.TestCase):
   data={'events':[{'id':'a','date':'2026-11-08','feeds':['bad'],'expectedBouts':1,'status':'completed'}],'results':[{'eventId':'a','status':'completed','fighters':[]}]}
   def fail(_):raise OSError()
   out=m.refresh(data,fail,dt.datetime(2026,11,8,tzinfo=dt.timezone.utc));self.assertEqual(out['results'],data['results']);self.assertTrue(out['events'][0]['feedDelayed'])
+ def test_extra_checks_require_an_enrolled_current_window(self):
+  now=dt.datetime(2026,11,30,4,tzinfo=dt.timezone.utc)
+  enrolled={'date':'2026-11-30','status':'upcoming','feeds':['official'],'liveUntil':'2026-11-30T08:00:00Z'}
+  data={'events':[enrolled]}
+  self.assertEqual(m.reporting_windows(data,now),[enrolled])
+  self.assertEqual(m.live_events(data,now),[])
+  enrolled['status']='underway'
+  self.assertEqual(m.live_events(data,now),[enrolled])
+  self.assertEqual(m.reporting_windows(data,now+dt.timedelta(hours=5)),[])
+  enrolled['status']='completed'
+  self.assertEqual(m.reporting_windows(data,now),[])
 if __name__=='__main__':unittest.main()

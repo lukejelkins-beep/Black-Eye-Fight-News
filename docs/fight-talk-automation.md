@@ -4,8 +4,8 @@ Updated 13 November 2026. This is the production workflow for the **public**, vi
 
 ## Inputs and schedules
 
-- GitHub Actions [Refresh live Fight Talk](https://github.com/lukejelkins-beep/Black-Eye-Fight-News/actions/workflows/refresh-fight-talk.yml): best-effort every 10 minutes. This reads pinned **Bluesky author feeds** via the free public API and writes original post URLs to `data/fight-talk-live.json`. Optional Instagram/Facebook/Reddit credentials may be used only for their respective allowed APIs. Unauthorised queries do not invent missing content.
-- GitHub Actions [Discover official Instagram, Threads and X post embeds](https://github.com/lukejelkins-beep/Black-Eye-Fight-News/actions/workflows/refresh-meta-embeds.yml): best-effort every **10 minutes**, at minutes 6, 16, 26, 36, 46 and 56. Every run checks five official organisation homepages, the newest eight articles and a rotating batch of additional publisher articles, as well as the configured free RSS feeds. The broader publisher article pool rotates through five ten-minute slots to protect free-source rate limits. Each run writes original source links to `data/fight-talk-embedded.json`.
+- GitHub Actions [Refresh live Fight Talk](https://github.com/lukejelkins-beep/Black-Eye-Fight-News/actions/workflows/refresh-fight-talk.yml): best-effort every 30 minutes. This reads pinned **Bluesky author feeds** via the free public API and writes original post URLs to `data/fight-talk-live.json`. Optional Instagram/Facebook/Reddit credentials may be used only for their respective allowed APIs. Unauthorised queries do not invent missing content.
+- GitHub Actions [Discover official Instagram, Threads and X post embeds](https://github.com/lukejelkins-beep/Black-Eye-Fight-News/actions/workflows/refresh-meta-embeds.yml): best-effort every **10 minutes**, at minutes 6, 16, 26, 36, 46 and 56. Every run checks five official organisation homepages, the newest eight articles and a rotating batch of additional publisher articles, as well as the configured free RSS feeds. The broader publisher article pool rotates across five runs to protect free-source rate limits. Each run writes original source links to `data/fight-talk-embedded.json`.
 - Selected manually fact-checked links and the verified social account watchlist remain in `data/fight-talk-selected.json` and `data/fight-talk-sources.json`.
 - `index.html` loads these feeds, prioritises fighters/promoters where the original account is verifiably identified, deduplicates posts, and displays official Instagram, Threads, X, and Bluesky embed widgets with direct-source fallback links.
 
@@ -30,7 +30,7 @@ Each post link is normalised to an HTTPS canonical platform permalink and dedupl
 3. **Bluesky:** pinned accounts are checked by DID against the public author-feed API, then their original post URI, CID and text are shown.
 4. **Curated records:** explicitly selected canonical URLs are retained without inventing new captions, author names or dates.
 
-Do not use an article timestamp or homepage observation as proof of when the original Instagram/Threads post was published. The public interface says `Discovered in coverage` where the original post time is not available. The current 7-day Latest view and 28-day Highlights window operate on source-linked discovery dates where required. Old homepage links cannot re-enter the feed as newly posted items simply because they were rediscovered. The candidates are capped and rotated: five official homepages, eight recent articles and at most 22 additional articles per ten-minute run, with four page workers. The broader pool is covered over approximately 50 minutes when all scheduled runs occur.
+Do not use an article timestamp or homepage observation as proof of when the original Instagram/Threads post was published. The public interface says `Discovered in coverage` where the original post time is not available. The current 7-day Latest view and 28-day Highlights window operate on source-linked discovery dates where required. Old homepage links cannot re-enter the feed as newly posted items simply because they were rediscovered. The candidates are capped and rotated: five official homepages, eight recent articles and at most 22 additional articles per ten-minute run, with four page workers. The broader pool is covered over five completed runs, nominally 50 minutes.
 
 ## Optional TwitterAPI.io original-post discovery — strict US$2 project limit
 
@@ -49,15 +49,15 @@ A **separate**, read-only TwitterAPI.io worker is now installed:
 
 **Critical:** the GitHub ledger is a software guard, **not a guaranteed provider billing cap**. Actual charging rules could change, and separate keys or workflows could spend outside this ledger. Keep only a small **prepaid balance** on TwitterAPI.io with **automatic top-ups disabled**, confirm your account settings yourself, and stop the workflow if prices change.
 
-**Activation state, 13 Nov 2026:** the new workflow tests passed, but its first triggered run reported **no key** in `TWITTERAPI_IO_API_KEY`, so the paid request was skipped. Until a valid repository Actions secret is present, the public original X source-link collector remains active and the third-party API collector makes **zero calls**.
+**Activation state, 30 Nov 2026:** the public X cache showed connected and the saved ledger recorded completed requests. Check the current source-health summary for the last completed call and for pauses. The publisher-link collector also runs independently.
 
 ## Ten-minute end-to-end freshness
 
-- **Bluesky:** author feeds are polled every ten minutes using the free public API.
+- **Bluesky:** author feeds are checked in batches by the half-hour Fight Talk job using the free public API. Batch selection follows workflow run numbers so start delays do not repeat a fixed clock slot.
 - **Instagram, Threads, X:** each ten-minute discovery run searches vetted fight coverage and official publisher links for original public posts. This is **link discovery** and not permission to query every account's timeline. New posts not indexed or linked publicly may take longer to be found or may be missed.
-- **Facebook and Reddit:** the underlying live collector runs every ten minutes too, but automatic account-feed collection requires supported access and configured sources. Unconfigured/unauthorised sources cannot produce new posts simply by polling more often.
+- **Facebook and Reddit:** the underlying live collector is scheduled every 30 minutes, but automatic account-feed collection requires supported access and configured sources. Unconfigured/unauthorised sources cannot produce new posts simply by polling more often.
 - **Open Fight Talk webpage:** while the view is open, it refreshes every ten minutes and now compares the statically deployed Render JSON with the latest GitHub JSON for direct posts, publisher-linked embeds **and the optional X API feed**. The newer GitHub version wins; new embeds no longer require a manual Render deploy. A viewer can also reload the page.
-- GitHub Actions scheduled runs are **best-effort**, and external platforms may delay, rate-limit or block discovery. Ten minutes is the intended *check interval*, not a guarantee that every new post on every site will appear within ten minutes.
+- GitHub Actions scheduled runs are **best-effort**, and external platforms may delay, rate-limit or block discovery. Collector cadence, source check time and browser polling are separate. The repository health workflow reports when saved checks or public feeds exceed their freshness targets.
 - The official X paid API remains disabled. Optional TwitterAPI.io read-only searches have separate 90-minute rotation and a conservative US$2 project budget. With no accessible API secret, these searches remain disabled and cost US$0.
 
 ## Source quality and priority

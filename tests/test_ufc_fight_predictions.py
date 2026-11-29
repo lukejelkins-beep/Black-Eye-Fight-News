@@ -25,6 +25,13 @@ class Reconcile(unittest.TestCase):
         a = sum(v for (s, c), v in cells.items() if s == "a")
         self.assertLess(a, 0.5)
 
+    def test_a_finisher_keeps_his_win_probability(self):
+        # Pinas v Susurkaev, 30 Nov 2026: a KO-heavy side and a high finish chance used to move side a from 0.443 to 0.475
+        cells = gen.reconcile(0.4426, [0.75, 0.05, 0.20], [0.30, 0.15, 0.55], 0.6769)
+        self.assertAlmostEqual(sum(v for (s, c), v in cells.items() if s == "a"), 0.4426, places=9)
+        self.assertAlmostEqual(sum(v for (s, c), v in cells.items() if c != "dec"), 0.6769, places=9)
+        self.assertAlmostEqual(sum(cells.values()), 1.0, places=9)
+
     def test_title_marker(self):
         self.assertTrue(gen.is_title({"division": "Lightweight", "note": "BMF title"}))
         self.assertTrue(gen.is_title({"division": "Flyweight", "note": "Interim title · card placement TBC"}))

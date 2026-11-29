@@ -377,6 +377,16 @@ def run(data,portraits,fetcher=fetch):
             else:
                 LAST_AUDIT['unmatched'].append({'org':org,'url':url})
     return changes
+def coverage_summary(events):
+    dates = sorted(dt.date.fromisoformat(event['date']) for event in events if event.get('date'))
+    span = f" ({dates[0].isoformat()} to {dates[-1].isoformat()})" if dates else ""
+    return (
+        f"Saved event results{span}. Verified outcomes link to an event source. "
+        "Incomplete cards, missing records and missing portraits are identified. "
+        "Archive records describe the event listing unless marked as post-fight."
+    )
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--dry-run',action='store_true')
@@ -385,7 +395,7 @@ def main():
     before=path.read_text()
     data=json.loads(before)
     changes=run(data,portrait_map())
-    data['coverage']='Six-month historical UFC, PFL and ONE results (11 May–11 Nov 2026). Verified outcomes are linked to an event source; incomplete cards, missing records and missing portraits are explicitly identified. Records from archive listings are labelled, not assumed to be post-fight.'
+    data['coverage']=coverage_summary(data['events'])
     data['reviewedAt']=dt.datetime.now(dt.timezone.utc).date().isoformat()
     LAST_AUDIT['changes']=changes
     LAST_AUDIT['totalEvents']=len(data['events'])

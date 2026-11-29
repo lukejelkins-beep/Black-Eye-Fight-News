@@ -1,32 +1,26 @@
 # BEFN safe Render deployments
 
-Repository: `lukejelkins-beep/Black-Eye-Fight-News`. Render static site: `srv-dbnftjqjnfac73c9746g`.
+Production serves `main` on [Render](https://dashboard.render.com/static/srv-dbnftjqjnfac73c9746g). The build publishes `dist/` and generates `release-manifest.json` with the source revision and SHA-256 hashes of the files in the built site.
 
-## What is automated
+## Publication and verification
 
-- `.github/workflows/befn-release-readiness.yml`: source-only tests on **every** `main` commit. No external fight-data API calls. A green result is source-validation, not a verified production release.
-- `.github/workflows/befn-render-deploy-recovery.yml`: checks critical public asset hashes against Render at **31 minutes past every second UTC hour**, plus manual dispatch. It skips releases when everything already matches, when GitHub main changed during the check, when the exact source revision has no passing BEFN release-readiness run, or when Render converges while the check is running.
-- If approved and configured, the recovery workflow uses one **secret deploy hook**, waits for the Render static assets to match its source checkout, and requests the separate production browser QA workflow.
-- `.github/workflows/verify-live-ufc-profiles.yml`: independent **hourly** or manually dispatched live profile QA. It must not run as a prerequisite GitHub check for undeployed new code, because this would deadlock conditional auto-deployment.
+- **Release readiness** runs offline tests on normal main pushes. Render is configured for **After CI Checks Pass**.
+- **Render recovery** checks at minutes 31 and 57 UTC, after successful release readiness and on dispatch. It compares the complete built output with the release manifests on both public hostnames. Changes confined to unpublished files leave the public digest stable.
+- Actions-token collector pushes can bypass normal push workflows. Recovery starts from the last passing readiness revision, checks the complete Git tree diff, and runs offline readiness tests against the exact candidate. Unchecked code, certification flag or approval-anchor changes, and assets outside the Sumo portrait intake path require a passing exact-revision readiness run.
+- If the Render origin already has the expected output, recovery leaves the deploy alone. A lagging custom hostname is reported as a delivery issue. If recovery requests a deployment, it verifies the candidate manifest on both hostnames and probes the built shell and a bounded sample of changed public files before dispatching browser QA.
+- **Live UFC profile QA** checks out the revision reported by both hostnames and verifies the built files for that revision before running the browser checks. Changes still waiting on main belong to ingestion or deployment freshness monitoring.
 
-## One-time secret configuration
+## Deploy credentials
 
-1. In [Render Dashboard](https://dashboard.render.com/static/srv-dbnftjqjnfac73c9746g), open **Settings**, locate **Deploy Hook**, and copy its private URL.
-2. In [GitHub Actions secrets](https://github.com/lukejelkins-beep/Black-Eye-Fight-News/settings/secrets/actions), create a **repository secret** named exactly `RENDER_DEPLOY_HOOK_URL` containing the entire private URL.
-3. **Never** commit the hook URL to GitHub files, issue comments, logs, or chat messages.
+The current installation uses the repository secret `RENDER_DEPLOY_HOOK_URL`. Recovery rechecks main immediately before using the branch hook and detects a revision mismatch after deployment. A branch update between those operations can still cause Render to choose a later head.
 
-If this secret is absent, the recovery workflow checks drift and reports the setup gap, but **does not deploy**.
+For exact-revision fallback, configure a Render API credential as the GitHub Actions secret `RENDER_API_KEY` for the production service. Recovery then sends the validated commit ID to the Render API. Render's hook `ref` option disables automatic deploys. The API commit-ID request preserves the Render auto-deploy setting. Keep credentials in [GitHub Actions secrets](https://github.com/lukejelkins-beep/Black-Eye-Fight-News/settings/secrets/actions). [Render deploy methods](https://render.com/docs/deploys#deploying-a-specific-commit)
 
-## Main auto-deploy settings
+## First release checks
 
-For a *connected* GitHub provider, select Render **Settings → Auto-Deploy → After CI Checks Pass**. Render then deploys commits with passing GitHub checks; the two-hour recovery workflow is a backup. If this mode is unavailable because the Render service uses an unlinked public repository, establish a proper GitHub integration or use the deployment hook. In that alternative, switch Render auto-deploy off to avoid racing two independent deploy systems, leaving the scheduled GitHub workflow as the publisher.
+1. Confirm both hostnames serve `/release-manifest.json` and agree on the revision.
+2. Run conditional recovery on matching output and confirm the summary says **Current**.
+3. After an ordinary feed-only update, confirm the public digest changes and then converges. Repeat for the next editorially approved photo-only update.
+4. Confirm the live profile job selected the deployed SHA and ran its browser step. Scheduled start and publish gaps still need separate monitoring.
 
-**Do not** change auto-deploy modes in a way that disables both paths before the deploy hook is configured and its first release verified.
-
-## Safety boundaries and limitations
-
-- Deploy checks watch the published HTML, service worker, main CSS/JS, results, upcoming fight cards, Fight Talk, Fight Film, news, and UFC profile JSON. Non-displayed research worklogs and scripts do not trigger a deployment. Review the watch list when adding new public-facing pages or data feeds.
-- The hook deploys the then-current GitHub branch; the controller checks source HEAD immediately before requesting it, but a simultaneous new commit is still a race to consider. QA detects drift; no automatic rollback is attempted.
-- A hook success means **deploy requested**, not **deploy completed**. Source integrity, actual Render asset freshness, custom-domain CDN convergence, browser layout QA, and independent fight-data truth are distinct checks.
-- The public CDN can lag the Render hostname. Diagnose a stale custom domain before creating a second deployment.
-- The controller does not spend UFCalendar API quota and does not occupy any of the five ChatGPT UFC research automation slots.
+Recovery does not make sports-provider calls. Keep Render source validation, production QA and editorial source review as separate checks.

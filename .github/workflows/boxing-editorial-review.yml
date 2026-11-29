@@ -1,0 +1,28 @@
+name: Boxing editorial review
+on:
+  schedule:
+    - cron: '51 2 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/boxing-editorial-review.yml'
+      - 'assets/app-inline-1.js'
+      - 'qa/boxing-editorial-review.json'
+      - 'scripts/boxing-editorial-review.mjs'
+permissions:
+  contents: read
+jobs:
+  checklist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare the site snapshot with the review calendar
+        run: |
+          set -o pipefail
+          args=()
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then args+=(--report-only); fi
+          node scripts/boxing-editorial-review.mjs "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1619,11 +1619,14 @@ function nextBanzukeCard(next){
   return '<section class="shome-block">'+releaseCard(homeHelpers(),{next,released:!!RELEASES.files[next.id],date:dates?.date||null,status:dates?.status||null,
     day1:bashoStart(y,m),latest:STATE.details?.bashoId,now:Date.now()})+'</section>';
 }
-const RELEASES={dates:null,files:{},loading:new Set()};
+const RELEASES={dates:null,index:null,files:{},loading:new Set()};
 function loadRelease(id){
   if(RELEASES.loading.has(id))return;
   RELEASES.loading.add(id);
-  loadJson('data/sumo/banzuke-release/'+id+'.json').then(x=>{RELEASES.files[id]=x;}).catch(()=>{RELEASES.files[id]=null;})
+  RELEASES.index??=loadJson('data/sumo/banzuke-release/index.json');
+  RELEASES.index.then(index=>index?.schemaVersion===1&&Array.isArray(index.releases)&&index.releases.includes(id)?
+    loadJson('data/sumo/banzuke-release/'+id+'.json'):null)
+    .then(x=>{RELEASES.files[id]=x;}).catch(()=>{RELEASES.files[id]=null;})
     .finally(()=>{RELEASES.loading.delete(id);const page=location.hash.slice(1).split('/')[0];
       /* The changes page waits for this answer either way; the home only changes if it is out. */
       if(page==='changes'||(RELEASES.files[id]&&(page===''||page==='home')))render();});

@@ -583,7 +583,14 @@ function previousReignsLine(c){
  const divisions=[...new Set(arr.map(r=>r.division).filter(Boolean))].join(', ');
  return `<small class="reign-line">Previous (${label}): ${days.toLocaleString('en-AU')} days · ${suffix}${src}</small>`;
 }
-function champsTable(){if(state.champions==='boxing')return `<div class="champ-table-wrap"><table class="champ-table"><thead><tr><th>Division</th>${['WBA','WBC','IBF','WBO','The Ring'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${D.champions.boxing.map(row=>`<tr><td class="division-head">${esc(row.division)}</td>${['WBA','WBC','IBF','WBO','Ring'].map(b=>`<td>${(row.belts[b]||[]).map(c=>`<div class="champ-cell">${c.name.toLowerCase()==='vacant'?'':champThumb(c.name,c.photo)}<div><b>${c.name.toLowerCase()==='vacant'?esc(c.name):champPeek(c.name,c.photo)}</b>${c.days?`<small class="reign-line">Current: ${esc(c.days)} · ${defenceLabel(c.defences)}${c.status?` ${esc(c.status)}`:''}</small>${previousReignsLine(c)}`:(c.status?`<small>${esc(c.status)}</small>`:'')}</div></div>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function boxingReignLine(c){
+ const held=c.start?reignDays(c):null;
+ const label=held===null?c.days:held.toLocaleString('en-AU')+' days';
+ if(!label)return c.status?`<small>${esc(c.status)}</small>`:'';
+ const source=c.source&&/^https:\/\//.test(c.source)?` <a class="reign-source" href="${esc(c.source)}" target="_blank" rel="noopener noreferrer" aria-label="View title source">↗</a>`:'';
+ return `<small class="reign-line">Current: ${esc(label)} · ${defenceLabel(c.defences)}${c.status?` ${esc(c.status)}`:''}${source}</small>${previousReignsLine(c)}`;
+}
+function champsTable(){if(state.champions==='boxing')return `<div class="champ-table-wrap"><table class="champ-table"><thead><tr><th>Division</th>${['WBA','WBC','IBF','WBO','The Ring'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${D.champions.boxing.map(row=>`<tr><td class="division-head">${esc(row.division)}</td>${['WBA','WBC','IBF','WBO','Ring'].map(b=>`<td>${(row.belts[b]||[]).map(c=>`<div class="champ-cell">${c.name.toLowerCase()==='vacant'?'':champThumb(c.name,c.photo)}<div><b>${c.name.toLowerCase()==='vacant'?esc(c.name):champPeek(c.name,c.photo)}</b>${boxingReignLine(c)}</div></div>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 return `<div class="champ-table-wrap"><table class="champ-table"><thead><tr><th>Division</th><th>Titleholder</th><th>Reign began</th></tr></thead><tbody>${D.champions.mma.map(row=>`<tr><td class="division-head">${esc(row.division)}</td><td><div class="champ-cell">${champThumb(row.name,row.photo)}<div><b>${champPeek(row.name,row.photo)}</b><button type="button" class="befn-champion-profile-link" data-fighter="mma-champion--${row.name.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}" aria-label="Open researched fighter profile for ${esc(row.name)}">Full fighter profile</button><small class="reign-line">Champion for ${esc(reignDays(row)??row.days)} days · ${defenceLabel(row.defences)}</small>${previousReignsLine(row)}</div></div></td><td>${esc(row.start)}</td></tr>`).join('')}</tbody></table></div>`;}
 function renderChampions(){
  const sport=state.champions;let listing='';
@@ -696,14 +703,15 @@ function originalTalkPost(p){
   // The official Bluesky widget needs the post's AT URI and CID; resolve missing CIDs
   // from Bluesky's public API in one batch when older collected posts are displayed.
   const cls=validCid?'bluesky-embed':'talk-bsky-pending';
-  const attributes='data-bluesky-uri="'+esc(uri)+'"'+(validCid?' data-bluesky-cid="'+esc(cached)+'"':'')+' data-bluesky-embed-color-mode="light"';
+  const attributes=(validCid?'data-bluesky-uri':'data-befn-bluesky-uri')+'="'+esc(uri)+'"'+(validCid?' data-bluesky-cid="'+esc(cached)+'"':'')+' data-bluesky-embed-color-mode="light"';
   const content=knownText?'<p>'+esc(knownText)+'</p>':'<p>View the original Bluesky post.</p>';
   return '<div class="talk-original talk-bluesky"><blockquote class="'+cls+'" '+attributes+'>'+content+'<p>'+open+'</p></blockquote></div>';
  }
  return '<div class="talk-native-static">'+fallback+'</div>';
 }
 function hydrateTalkEmbeds(skipAuto){
- if(!document.getElementById('talk-results'))return;
+ const results=document.getElementById('talk-results');
+ if(!results)return;
  if(!skipAuto)talkAutoOpen();
  ++talkEmbedRender;
  const renderToken=talkEmbedRender;
@@ -736,19 +744,23 @@ function hydrateTalkEmbeds(skipAuto){
  }
  const showBluesky=()=>{
   if(renderToken!==talkEmbedRender||!document.querySelector('blockquote.bluesky-embed'))return;
-  // Bluesky's script scans the DOM when executed, so re-execute after feed pagination.
-  document.getElementById('talk-bsky-widgets')?.remove();
+  // The official SDK has a scan method for content added after its first load.
+  if(window.bluesky?.scan){
+   window.bluesky.scan(results);
+   return;
+  }
+  if(document.getElementById('talk-bsky-widgets'))return;
   const script=document.createElement('script');script.id='talk-bsky-widgets';
   script.src='https://embed.bsky.app/static/embed.js';script.async=true;
   script.onerror=()=>script.remove();document.head.appendChild(script);
  };
- const pending=[...document.querySelectorAll('blockquote.talk-bsky-pending[data-bluesky-uri]')];
+ const pending=[...document.querySelectorAll('blockquote.talk-bsky-pending[data-befn-bluesky-uri]')];
  if(!pending.length){showBluesky();return}
  const groups=[];
  for(let i=0;i<pending.length;i+=25)groups.push(pending.slice(i,i+25));
  Promise.all(groups.map(async group=>{
   const params=new URLSearchParams();
-  group.forEach(el=>params.append('uris',el.getAttribute('data-bluesky-uri')));
+  group.forEach(el=>params.append('uris',el.getAttribute('data-befn-bluesky-uri')));
   try{
    const response=await fetch('https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?'+params,{signal:AbortSignal.timeout(7000)});
    if(!response.ok)return;
@@ -762,8 +774,10 @@ function hydrateTalkEmbeds(skipAuto){
   if(renderToken!==talkEmbedRender)return;
   for(const el of pending){
    if(!el.isConnected)return;
-   const cid=talkBlueskyCidCache.get(el.getAttribute('data-bluesky-uri'));
+   const uri=el.getAttribute('data-befn-bluesky-uri');
+   const cid=talkBlueskyCidCache.get(uri);
    if(!cid)continue;
+   el.setAttribute('data-bluesky-uri',uri);
    el.setAttribute('data-bluesky-cid',cid);
    el.classList.remove('talk-bsky-pending');
    el.classList.add('bluesky-embed');

@@ -47,12 +47,19 @@ def apply_result(row, result, source):
             f['recordNote']='Calculated from the sourced pre-fight record and this confirmed result.'
     return True
 
+def reporting_windows(data, now):
+    """Upcoming checks for enrolled cards with a stated deadline and at least one source."""
+    return [event for event in data.get('events', []) if
+            event.get('status') not in ('completed', 'cancelled', 'postponed') and
+            event.get('feeds') and event.get('liveUntil') and
+            now < dt.datetime.fromisoformat(event['liveUntil'].replace('Z', '+00:00')) and
+            now.date() >= dt.date.fromisoformat(event['date'])]
+
+
 def live_events(data, now):
     """Whether the card is inside its explicitly verified live reporting window."""
-    return [event for event in data.get('events', []) if
-            event.get('status') == 'underway' and event.get('liveUntil') and
-            now < dt.datetime.fromisoformat(event['liveUntil'].replace('Z', '+00:00')) and
-            now >= dt.datetime.fromisoformat(event['date'] + 'T00:00:00+00:00')]
+    return [event for event in reporting_windows(data, now) if event.get('status') == 'underway']
+
 
 def refresh(data, fetch, now, all_events=False, live_only=False, publish_heartbeat=True):
     data=copy.deepcopy(data)
@@ -105,11 +112,14 @@ if __name__=='__main__':
     ap.add_argument('--all',action='store_true')
     ap.add_argument('--live-only',action='store_true',help='Poll only cards in an active live window')
     ap.add_argument('--no-heartbeat',action='store_true',help='Commit only material changes')
+    ap.add_argument('--has-reporting-window',action='store_true',help='Exit 0 if an enrolled card is due for a regular source check')
     ap.add_argument('--is-live',action='store_true',help='Exit 0 if an enrolled card is currently live')
     args=ap.parse_args()
     path=ROOT/'data/results.json'
     before=json.loads(path.read_text())
     now=dt.datetime.now(dt.timezone.utc)
+    if args.has_reporting_window:
+        raise SystemExit(0 if reporting_windows(before,now) else 1)
     if args.is_live:
         raise SystemExit(0 if live_events(before,now) else 1)
     after=refresh(before,fetch,now,args.all,args.live_only,not args.no_heartbeat)

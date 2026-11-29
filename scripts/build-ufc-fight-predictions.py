@@ -73,14 +73,23 @@ def is_title(cards_bout) -> bool:
 
 
 def reconcile(p_a, meth_a, meth_b, finish):
-    """Six outcomes (who, how) that add up to 1 and whose finish total equals the finish model's probability."""
+    """Six outcomes (who, how) that add up to 1, whose finish total equals the finish model's probability and whose
+    per-side totals equal the winner probability. Rescaling finishes and decisions alone moved a finisher's win total
+    (Pinas v Susurkaev, 30 Nov 2026: 0.475 against 0.443), so the table is raked to both totals in turn until it fits."""
     cells = {}
     for side, p, meth in (("a", p_a, meth_a), ("b", 1 - p_a, meth_b)):
         for c, v in zip(("ko", "sub", "dec"), meth):
             cells[(side, c)] = p * v
-    raw_fin = sum(v for (s, c), v in cells.items() if c != "dec")
-    f_scale, d_scale = finish / raw_fin, (1 - finish) / (1 - raw_fin)
-    return {k: v * (d_scale if k[1] == "dec" else f_scale) for k, v in cells.items()}
+    side_t = {"a": p_a, "b": 1 - p_a}
+    kind_t = {True: finish, False: 1 - finish}           # True: a finish (ko/sub), False: a decision
+    for _ in range(500):
+        kind_sum = {k: sum(v for (s, c), v in cells.items() if (c != "dec") == k) for k in kind_t}
+        cells = {(s, c): v * kind_t[c != "dec"] / kind_sum[c != "dec"] for (s, c), v in cells.items()}
+        side_sum = {k: sum(v for (s, c), v in cells.items() if s == k) for k in side_t}
+        cells = {(s, c): v * side_t[s] / side_sum[s] for (s, c), v in cells.items()}
+        if abs(sum(v for (s, c), v in cells.items() if c != "dec") - finish) < 1e-12:
+            break
+    return cells
 
 
 def fold(text) -> str:

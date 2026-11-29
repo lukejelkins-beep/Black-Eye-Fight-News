@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Budget-free official-source check and conservative RAF calendar discovery.
+"""Budget-free official-source check and conservative RAF and UFC BJJ calendar discovery.
 
 Every published matchup, cancellation, location and clock must be supported by
 a precise organiser reference. A missing/dead page is never proof of cancellation.
@@ -16,6 +16,8 @@ import re
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 from concurrent.futures import ThreadPoolExecutor
+
+from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/grappling-events.json"
@@ -34,6 +36,7 @@ ALLOWED = {"realamericanfreestyle.com", "ufc.com", "ibjjf.com",
 MONTHS = {dt.date(2000, i, 1).strftime("%b").lower(): i for i in range(1, 13)}
 DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2}),\s*(20\d{2})\b", re.I)
 RAF = re.compile(r"\bRAF\s*(\d{2})\b", re.I)
+UFC_BJJ = re.compile(r"^UFC BJJ[ -]+(\d{1,3})\b", re.I)
 
 class VisibleText(HTMLParser):
  def __init__(self):
@@ -94,8 +97,45 @@ def extract_raf(page,today):
    "verifiedAt":today.isoformat()}
  return result
 
+def extract_ufc_bjj(page, today):
+ """Accept only numbered events next to a machine-dated official schedule entry."""
+ soup=BeautifulSoup(page,"html.parser")
+ heading=next((node for node in soup.select("h2.c-tabs__title")
+               if node.get_text(" ",strip=True)=="UFC BJJ Event Schedule"),None)
+ if heading is None:
+  return {}
+ results={}
+ conflicted=set()
+ for pane in heading.parent.select(".c-tabs__pane"):
+  time=pane.select_one(".c-tabs__pane-title time[datetime]")
+  if time is None:
+   continue
+  try:
+   event_day=dt.date.fromisoformat(time["datetime"][:10])
+  except ValueError:
+   continue
+  if not today <= event_day <= today+dt.timedelta(days=270):
+   continue
+  for title in pane.select(".event__title"):
+   name=title.get_text(" ",strip=True)
+   token=UFC_BJJ.match(name)
+   if not token:
+    continue
+   number=int(token.group(1))
+   event_id=f"ufc-bjj-{number}-{event_day.isoformat()}"
+   item={"id":event_id,"name":name,"date":event_day.isoformat(),"discipline":"UFC BJJ",
+    "location":"See the official UFC BJJ schedule",
+    "competitors":"See the official announcement for the current card",
+    "why":"Official UFC BJJ event listing",
+    "status":"CONFIRMED","source":SOURCES["UFC BJJ"],"verifiedAt":today.isoformat()}
+   if number in results and results[number] != item:
+    conflicted.add(number)
+   results[number]=item
+ return {number:item for number,item in results.items() if number not in conflicted}
+
+
 def reconcile(payload, pages, today):
- """Add only strictly dated official RAF events. Existing edits require review."""
+ """Add only strictly dated official events. Existing edits require review."""
  events=payload.get("events")
  if not isinstance(events,list): raise ValueError("Missing calendar events list")
  ids={e.get("id") for e in events}
@@ -126,6 +166,20 @@ def reconcile(payload, pages, today):
       "source":SOURCES["RAF"],"action":"Review before changing published date"})
     continue
    events.append(item);ids.add(slug);report["added"].append(slug)
+ if SOURCES["UFC BJJ"] in pages:
+  for number,item in extract_ufc_bjj(pages[SOURCES["UFC BJJ"]],today).items():
+   previous=next((event for event in events
+                  if event["id"].startswith(f"ufc-bjj-{number}-") or
+                  (event.get("discipline")=="UFC BJJ" and
+                   (token:=UFC_BJJ.match(event.get("name",""))) and int(token.group(1))==number)),None)
+   if previous:
+    for field in ("date","name"):
+     if previous.get(field)!=item[field]:
+      report["potentialChanges"].append({"id":previous["id"],"field":field,
+       "existing":previous.get(field),"organiserValue":item[field],
+       "source":item["source"],"action":"Review before changing the published listing"})
+    continue
+   events.append(item);ids.add(item["id"]);report["added"].append(item["id"])
  for e in events:
   date=dt.date.fromisoformat(e["date"])
   if date<today and e.get("status") not in {"CANCELLED","POSTPONED"}:
@@ -135,10 +189,13 @@ def reconcile(payload, pages, today):
  return report
 
 def run(payload=None,download=fetch,today=None,write=True):
- today=today or dt.datetime.now(dt.timezone.utc).date()
+ checked_at=dt.datetime.now(dt.timezone.utc)
+ today=today or checked_at.date()
  payload=payload if payload is not None else json.loads(DATA.read_text(encoding="utf-8"))
  before=json.dumps(payload,sort_keys=True,ensure_ascii=False)
- urls=list(dict.fromkeys([*SOURCES.values(),*(e.get("source") for e in payload.get("events",[]) if e.get("source"))]))
+ upcoming_sources=(e["source"] for e in payload.get("events",[]) if
+                   e.get("source") and (e.get("endDate") or e.get("date",""))>=today.isoformat())
+ urls=list(dict.fromkeys([*SOURCES.values(),*upcoming_sources]))
  pages={}
  with ThreadPoolExecutor(max_workers=4) as pool:
   future={url:pool.submit(download,url) for url in urls}
@@ -146,6 +203,7 @@ def run(payload=None,download=fetch,today=None,write=True):
    try: pages[url]=task.result()
    except Exception as exc: print("Official source unavailable:",url,type(exc).__name__)
  report=reconcile(payload,pages,today)
+ report["checkedAt"]=checked_at.isoformat()
  report["eventsCount"]=len(payload["events"])
  report["eventSourceChecks"]={"reachable":sum(u in pages for u in urls),"total":len(urls)}
  if write:

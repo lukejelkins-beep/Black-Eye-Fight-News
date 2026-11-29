@@ -28,11 +28,23 @@ export function isPublished(raw) {
   return rows.length >= 40 && rows.every(r => Number.isInteger(r.rikishiID) && /^\w+ \d+ (East|West)$/.test(r.rank || ''));
 }
 
+export async function syncReleaseIndex(directory = RELEASE_DIR) {
+  await mkdir(directory, { recursive: true });
+  const releases = (await readdir(directory)).filter(name => /^\d{6}\.json$/.test(name))
+    .map(name => name.slice(0, 6)).sort();
+  const path = directory + '/index.json';
+  const fresh = JSON.stringify({ schemaVersion: 1, releases }) + '\n';
+  if (existsSync(path) && await readFile(path, 'utf8') === fresh) return;
+  await writeFile(path + '.tmp', fresh);
+  await rename(path + '.tmp', path);
+}
+
 export async function checkRelease({ client = createSumoClient({ maxCalls: 6 }), now = () => new Date() } = {}) {
   const saved = (await readdir(ARCHIVE_DIR)).filter(f => /^\d{6}\.json$/.test(f)).map(f => f.slice(0, 6)).sort();
   if (!saved.length) throw new Error('No saved tournaments to work from');
   const next = nextBashoId(saved[saved.length - 1]);
   const path = `${RELEASE_DIR}/${next}.json`;
+  await syncReleaseIndex();
   if (existsSync(path)) return { bashoId: next, status: 'already saved' };
   const makuuchi = await client.banzuke(next, 'Makuuchi');
   if (!isPublished(makuuchi)) return { bashoId: next, status: 'not yet published' };
@@ -44,6 +56,7 @@ export async function checkRelease({ client = createSumoClient({ maxCalls: 6 }),
   await mkdir(RELEASE_DIR, { recursive: true });
   await writeFile(path + '.tmp', JSON.stringify(file) + '\n');
   await rename(path + '.tmp', path);
+  await syncReleaseIndex();
   return { bashoId: next, status: 'saved', rows: DIVISIONS.map(d => banzuke[d].rows.length) };
 }
 

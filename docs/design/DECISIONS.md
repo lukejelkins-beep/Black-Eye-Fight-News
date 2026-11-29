@@ -2,6 +2,20 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-30 — Sumo reads only published banzuke releases
+- The banzuke watch maintains a public index of saved releases. Home and Banzuke Changes consult that index before fetching a tournament file, so a future release no longer produces a missing-file request.
+- The separate Sumo career-research worker moves from twice hourly to a weekly checkpoint after the 190 histories, official rank reviews and permitted independent crosschecks completed. Manual dispatch and the existing checkpoint guard remain available.
+
+## 2026-11-29 — Score history refreshes itself weekly
+- `.github/workflows/refresh-ufc-rating-timeline.yml` runs at 04:41 UTC every Tuesday, the day after the Monday certification job (and by hand). It rebuilds the event dates from the last 40 days with `scripts/build-ufc-rating-timeline.py --since`, then runs the stats build so each fighter file gets its new points, and commits `data/ufc-stats` to `main` the way the hourly stats build does. Saved files only: no provider requests, no cost.
+- If the rating model has changed since the timeline was written, `--since` refuses and the job rebuilds every event date instead (about 45 minutes). A full rebuild can also be started by hand (`full` input).
+- A top-up on 29 Nov took 17 seconds locally and reproduced the saved file exactly, so a week with no new UFC events commits nothing.
+- It commits by itself rather than opening a draft PR each week (owner: "Itself"), because it only recalculates data already on `main`.
+- Owner chose "Monthly history refresh", then asked for weekly — PR for branch feat/rating-timeline-monthly-20261129.
+
+## 2026-11-30 — Fight Talk refreshes Bluesky embeds without reloading the SDK
+- Load the official Bluesky script once and use its scanner for newly rendered cards. Old posts waiting for a confirmed CID stay on the original-source fallback until ready.
+
 ## 2026-11-29 — Skill top 10s beside the BEFN score, and the time buttons change them
 - Owner: "Can i get the top 10 tables for the striking, wrestling, grappling levels ... next to this main befn one as well? And have it filter over the 5 fights 12, 24 and 36 months as well - also those filters dont seem to be effecting every table."
 - Analysis Top 10s, Ratings group: BEFN score, Striking, Wrestling, Grappling now come first (one row of four on desktop; stacked in full view on phones), then "Who wins?" (still in full view on phones), then Form and Results in the swipe row. Hub order is unchanged (it passes its own list).
@@ -16,6 +30,9 @@ Format: date — decision — who — where it shows up.
 - The one-line "Next fight: vs X · date" becomes a raised dark panel with the sport's accent on its left edge: "Next fight" label, "vs Opponent" in Oswald, "Sat 5 Dec 2026 · In 6 days", then the card (the event title, or the promotion when the title only repeats the matchup) and the division. It is its own cell in the hero grid: under the name on desktop, and full width under the picture row on a phone, where the name column was too narrow for it. A reported bout carries a "Reported, not confirmed" tag. Still from `data/upcoming-cards.json` on or after today (`nextFightFor`, `nextHTML` in `assets/fighter-profile-a.js`).
 - Known gap: on 29 Nov that file held 21 UFC bouts, so about 42 UFC fighters show the box. Filling more of each card is separate work.
 - Owner: "Box, booked only" — PR for branch feat/next-fight-box-20261129.
+
+## 2026-11-30 — Boxing title time uses a verified reign start where available
+- The title table and boxing carousel calculate days from a verified reign start. The WBC's published light heavyweight ratings support adding Willy Hutchinson and his 7 November reign start. Weekly editorial checks cover the other title and roster rows.
 
 ## 2026-11-29 — UFC stoppages shown as KO or TKO, not one "KO/TKO"
 - Research (Muse, all 1,604 UFC bouts the provider lumps as `ko_tko`, 2008-01-23 to 2026-11-14) re-checked on 29 Nov against the current Wikipedia event page for every bout, read directly (no search excerpts): 1,595 agree, 7 follow the page instead of the research (six TKO→KO: Jackson–Simón, Guskov–Pauga, Curtis–Hawes, Nzechukwu–Ulberg, Kara-France–Bontorin, Tuivasa–Struve; one KO→TKO: Giles–Braga Neto). Result: KO 581, TKO 1,021, unresolved 2. Kept in `data/ko-tko-classifications.json` (each row has `recheck`; changed rows keep `museClassification`).

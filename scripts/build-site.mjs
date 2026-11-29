@@ -19,8 +19,10 @@
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildReleaseManifest, MANIFEST_PATH } from './release-manifest.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outArg = process.argv.indexOf('--out');
@@ -108,7 +110,7 @@ export function bundleStyles(out) {
   return names;
 }
 
-export function build(root = ROOT, out = OUT) {
+export function build(root = ROOT, out = OUT, revision = null) {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
 
@@ -148,12 +150,23 @@ export function build(root = ROOT, out = OUT) {
   }
 
   const styles = bundleStyles(out);
+  if (!missing.length) {
+    writeFileSync(join(out, MANIFEST_PATH), JSON.stringify(buildReleaseManifest(out, revision)) + '\n');
+  }
   const bytes = walk(out).reduce((sum, file) => sum + statSync(file).size, 0);
   return { out: relative(root, out) || '.', files: copied, data, dataDirs, missing, optionalMissing, styles, megabytes: +(bytes / 1048576).toFixed(1) };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const report = build();
+  let revision = process.env.RENDER_GIT_COMMIT || null;
+  if (!revision) {
+    try {
+      revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    } catch {
+      // Local builds from a source archive have no Git revision.
+    }
+  }
+  const report = build(ROOT, OUT, revision);
   console.log(`Built ${report.out}: ${report.files.length} root items, ${report.data.length} data files, ` +
     `${report.dataDirs.length} data folders, ${report.megabytes} MB` + (report.styles.length ? `, ${report.styles.length} stylesheet bundles` : ''));
   if (report.optionalMissing.length) console.log('Optional, not in the repo: ' + report.optionalMissing.join(', '));
