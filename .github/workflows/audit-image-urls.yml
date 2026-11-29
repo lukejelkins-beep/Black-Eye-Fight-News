@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/audit-image-urls.cjs'
+      - 'assets/app-inline-1.js'
       - '.github/workflows/audit-image-urls.yml'
 permissions:
   contents: write
@@ -26,8 +27,16 @@ jobs:
           node-version: '22'
       - name: Check endpoint-audit syntax
         run: node --check scripts/audit-image-urls.cjs
-      - name: Check every indexed external photo URL
+      - name: Verify the current editorial data layout offline
+        run: node scripts/audit-image-urls.cjs --inventory-only
+      - name: Check indexed external photo URLs
         run: node scripts/audit-image-urls.cjs
+      - name: Upload image endpoint report
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-url-audit
+          path: qa/image-url-audit.json
+          if-no-files-found: error
       - name: Commit report
         run: |
           git config user.name "github-actions[bot]"

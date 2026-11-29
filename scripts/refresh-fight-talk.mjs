@@ -1,19 +1,19 @@
 /**
- * Public-source Fight Talk collector with a five-minute rolling source rotation.
+ * Public-source Fight Talk collector with a rolling source rotation.
  * Public author APIs for pinned Bluesky accounts plus verified X/Instagram accounts.
  * Optional Meta Threads keyword search requires explicitly approved API access.
  * No model-generated posts or unattributed invented quotes.
  */
 import fs from 'node:fs';
 import {collectPlatforms} from './fight-talk-platforms.mjs';
-import {buildSocialWatchlist,rollingSocialBatch,scopedSocialConfig} from './fight-talk-rotation.mjs';
+import {buildSocialWatchlist,rollingSocialBatch,scopedSocialConfig,ROLLING_BATCH_SIZE} from './fight-talk-rotation.mjs';
 const now=Date.now();
 const checkedAt=new Date(now).toISOString();
 // Keep post history for the rolling highlights; the Live view filters to seven days.
 const since=now-28*24*60*60*1000;
 const recentApiSince=now-7*24*60*60*1000;
 const config=JSON.parse(fs.readFileSync('data/fight-talk-sources.json','utf8'));
-const rolling=rollingSocialBatch(buildSocialWatchlist(config),now);
+const rolling=rollingSocialBatch(buildSocialWatchlist(config),now,ROLLING_BATCH_SIZE,process.env.GITHUB_RUN_NUMBER);
 const scheduledConfig=scopedSocialConfig(config,rolling);
 const file='data/fight-talk-live.json';
 let previous={posts:[]};
@@ -114,7 +114,7 @@ const output={
    directlyChecked:checked+platformStatus.reduce((n,p)=>n+(p.platform==='Bluesky'?0:(p.checked||0)),0),
    note:'Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks.'},
   posts:selected,
-  message:'Source-linked posts retained for rolling 28-day highlights; the Live view shows the latest seven days. Post claims are not independently fact-checked. Newest-first feed; original posts need no minimum engagement. Directory rotation is scheduled every five minutes, subject to GitHub Actions delays and platform API availability.'
+  message:'Source-linked posts retained for rolling 28-day highlights; the Live view shows the latest seven days. Post claims are not independently fact-checked. Newest-first feed; original posts need no minimum engagement. Directory rotation advances per scheduled run, subject to GitHub Actions delivery and platform API availability.'
 };
 // A scan without new original posts should not cause another GitHub commit,
 // Render redeploy or failure email. Preserve the hourly metadata heartbeat.

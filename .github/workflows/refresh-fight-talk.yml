@@ -2,7 +2,7 @@ name: Refresh live Fight Talk
 
 on:
   schedule:
-    # Rotate up to 84 unique directory entries every five minutes (1000 per hour target).
+    # Rotate up to 84 unique directory entries per run.
     # GitHub Actions scheduling is best effort, not a real-time guarantee.
     - cron: '14,44 * * * *'
   workflow_dispatch:
