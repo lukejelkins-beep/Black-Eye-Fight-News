@@ -156,9 +156,14 @@ console.log('snapshot scores: all checks passed');
  const assert=require("node:assert/strict");
  const R=require("../assets/snapshot-tiles.js");
  const power={division:"Lightweight",basis:{a:"contracted",b:"contracted"},sides:[{power:{score:11,band:"red"}},{power:{score:80,band:"green"}}]};
- const html=R.ratingsHTML({sides:[{results:98.73,striking:41.81,wrestling:89.95,grappling:98.9,form:71.4},{results:92.15,striking:84.21}],power},["A","B"],{});
- assert.match(html,/>98\.73</);assert.match(html,/>98\.90</,"two decimals, like the profile");
- assert.match(html,/aria-label="Form"[^]*?71\.40[^]*?—/,"a missing rating is a dash");
+ const html=R.ratingsHTML({sides:[{results:98.73,striking:41.81,wrestling:89.95,grappling:98.9,form:71.4},{results:92.15,striking:84.21}],power,h2h:61.6},["A","B"],{});
+ // Scoring rule book (28 Nov 2026): percentiles as plain whole numbers, and the head-to-head chance leads the tab.
+ // Percentiles are plain whole numbers (only a chance carries %), like the profile (owner, 28 Nov 2026).
+ assert.match(html,/st-num">99</);assert.match(html,/st-num">42</,"plain whole numbers, like the profile");
+ assert.doesNotMatch(html,/st-num">\d+%/,"no % on a percentile");
+ assert.match(html,/aria-label="Form"[^]*?st-num">71<[^]*?—/,"a missing rating is a dash");
+ assert.match(html,/class="st-h2h"><b>A 62%<\/b>[^]*?<b>38% B<\/b>/,"head to head as a chance");
+ assert.doesNotMatch(R.ratingsHTML({sides:[{results:50},{results:60}],power:null},["A","B"],{}),/st-h2h/,"no chance without both ratings");
  assert.match(html,/<details class="st-more"><summary>More scores<\/summary>[^]*?Power[^]*?against Lightweight fighters/,"Power under More scores, its pool named");
  assert.doesNotMatch(html,/Durability/);
  assert.doesNotMatch(R.ratingsHTML({sides:[{results:50},null],power:null},["A","B"],{}),/More scores/,"no Power, no More scores");

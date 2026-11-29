@@ -75,32 +75,33 @@ test("division filter re-ranks inside the division",()=>{
  const view=api.boardRows();
  assert.deepEqual(view.rows.map(r=>[r.f,r.rank]),[[0,1],[3,2]]);
 });
-test("rating boards ask for five full-stat fights and ignore the window",()=>{
+test("rating boards use the one minimum of three full-stat fights (scoring rule book)",()=>{
  const {api}=sandbox();api.set(data);
  Object.assign(api.state,{metric:"overall",window:"last5",division:"all"});
  const view=api.boardRows();
  assert.equal(view.isRating,true);
- assert.equal(view.minimum,5);
- assert.deepEqual(view.rows.map(r=>r.f),[2],"a four-fight rating is not listed");
+ assert.equal(view.minimum,3);
+ assert.equal(view.unit,"chance");
+ assert.equal(api.boardValue(84.04,"chance"),"84.0%");
 });
-test("a chosen window rebuilds the Ratings boards from that window's own rows; Form and an older file stay on career",()=>{
+test("a chosen window shows how far the rating moved (ratingChange); percentiles, Form and an older file stay on career",()=>{
  const {api}=sandbox();
- // Window rows use the same fields as the career ratings. Fighter 3 has three fights in the window (below the career five).
  api.set({...data,windows:{last5:"Last 5 fights",l12:"Last 12 months",l36:"Last 36 months",career:"UFC career"},
-  ratingWindows:{l12:[[3,66,50,50,50,50,50,3],[0,71,50,50,50,50,50,4]]}});
+  ratingChangeFields:["fighter","change","fightsSince"],ratingChange:{l12:{from:"2025-11-21",rows:[[3,4.2,2],[0,-1.5,1]]}}});
  Object.assign(api.state,{metric:"overall",window:"l12",ratingWindow:"l12",division:"all"});
  let view=api.boardRows();
  assert.equal(view.ratingWindow,"l12");
- assert.equal(view.minimum,3,"a window needs the stat boards' three fights, not the career five");
- assert.deepEqual(view.rows.map(r=>[r.f,r.v]),[[0,71],[3,66]],"ordered by the window's own score");
+ assert.equal(view.isChange,true);
+ assert.deepEqual(view.rows.map(r=>[r.f,r.v]),[[3,4.2],[0,-1.5]],"ordered by the move, biggest rise first");
+ assert.equal(api.boardValue(4.2,"change"),"+4.2 pts");
+ api.state.metric="striking";
+ assert.equal(api.boardRows().ratingWindow,"career","percentiles are career whatever the window");
  api.state.metric="form";
  assert.equal(api.boardRows().ratingWindow,"career","Form is right now whatever the window");
  api.state.metric="overall";api.state.ratingWindow="career";
- view=api.boardRows();
- assert.equal(view.ratingWindow,"career");
- assert.deepEqual(view.rows.map(r=>r.f),[2],"career rating is unchanged");
+ assert.equal(api.boardRows().ratingWindow,"career");
  api.set(data);api.state.ratingWindow="l12";
- assert.equal(api.boardRows().ratingWindow,"career","a file without ratingWindows falls back to career");
+ assert.equal(api.boardRows().ratingWindow,"career","a file without ratingChange falls back to career");
 });
 test("the window buttons set the Ratings window and the hub keeps asking for career",()=>{
  assert.match(block,/boardState\.ratingWindow=w\.dataset\.boardWindow/);
@@ -123,7 +124,7 @@ test("search finds fighters below the board minimum and links every one",()=>{
  const {api}=sandbox();api.set(data);
  const found=api.searchRows("inelig");
  assert.deepEqual(found.map(f=>[f.slug,f.score]),[["ineligible",null]]);
- assert.match(api.searchHTML(found),/#fighter\/ufc--ineligible[\s\S]*Unrated/);
+ assert.match(api.searchHTML(found),/#fighter\/ufc--ineligible[\s\S]*Not rated yet/);
  assert.equal(api.searchRows("i"),null,"one letter is not a search");
 });
 test("only the top thirty rows are displayed",()=>{

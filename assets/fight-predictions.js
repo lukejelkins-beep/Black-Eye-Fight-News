@@ -60,6 +60,19 @@
   const photo = (f, size) => '<span class="fp-ph fp-ph-' + size + '"><span class="fp-ini" aria-hidden="true">' + esc(initials(f.name)) + '</span>' +
     (f.slug ? '<img src="assets/img/ufc/' + esc(f.slug) + '-' + (size === 'l' ? 'card' : 'thumb') + '.webp" alt="Portrait of ' + esc(f.name) + '" loading="lazy" width="' + (size === 'l' ? 56 : 40) + '" height="' + (size === 'l' ? 56 : 40) + '">' : '') + '</span>';
   const TIER_LABEL = { high: 'High confidence', low: 'Low confidence' };
+  /* Why a pick is low confidence, in one line on the pick (panel, 29 Nov 2026: "a 64% pick is low and a 65% one is not").
+   * The flag is the build's own rule (scripts/build-ufc-fight-predictions.py): a fighter with fewer than 3 UFC fights or
+   * no known birth date. */
+  function lowWhy(bout) {
+    const why = (bout.lowConfidenceFor || []).map(n => {
+      const i = bout.fighters.findIndex(f => f.name === n), d = i >= 0 && bout.details ? bout.details[i] : null;
+      if (d && Number.isFinite(d.ufcFights) && d.ufcFights < 3) return surname(n) + ' has ' + d.ufcFights + ' UFC fight' + (d.ufcFights === 1 ? '' : 's');
+      if (d && d.age == null) return 'no birth date is known for ' + surname(n);
+      return surname(n) + ' has little UFC data';
+    });
+    return why.length ? 'Low confidence: ' + why.join('; ') + '. Picks are surer with 3 UFC fights and a known age for both.' : '';
+  }
+  const whyHTML = (bout, t) => t === 'low' && lowWhy(bout) ? '<span class="fp-why">' + esc(lowWhy(bout)) + '</span>' : '';
   const badge = t => TIER_LABEL[t] ? '<span class="fp-tier fp-tier-' + t + '">' + TIER_LABEL[t] + '</span>' : '';
   /* The tug-of-war drivers: each side's bar is its value against the larger of the two. */
   const DRIVERS = [['diffPm', 'Strike differential per min', v => (v > 0 ? '+' : '') + v.toFixed(1)], ['ctrlShare', 'Time in control', v => Math.round(v * 100) + '%'],
@@ -80,7 +93,7 @@
     return '<a class="fp-ref fp-ref-' + t + '" href="#predictions/' + esc(hit.event.id + '--' + hit.bout.id) + '">' +
       '<span class="fp-ref-top"><span class="fp-ref-k">BEFN pick</span>' + badge(t) + '</span>' +
       '<span class="fp-ref-pcts"><b class="' + (s.fav === 0 ? 'is-fav' : '') + '">' + s.win[0] + '%</b><b class="' + (s.fav === 1 ? 'is-fav' : '') + '">' + s.win[1] + '%</b></span>' +
-      '<span class="fp-bar" role="img" aria-label="' + esc(sn[0] + ' ' + s.win[0] + ' percent, ' + sn[1] + ' ' + s.win[1] + ' percent') + '"><i style="width:' + s.win[0] + '%"></i><i style="width:' + s.win[1] + '%"></i></span>' +
+      '<span class="fp-bar" role="img" aria-label="' + esc(sn[0] + ' ' + s.win[0] + ' percent, ' + sn[1] + ' ' + s.win[1] + ' percent') + '"><i style="width:' + s.win[0] + '%"' + (s.fav === 0 ? ' class="is-fav"' : '') + '></i><i style="width:' + s.win[1] + '%"' + (s.fav === 1 ? ' class="is-fav"' : '') + '></i></span>' + whyHTML(hit.bout, t) +
       '<span class="fp-ref-foot"><span class="fp-chip">' + s.finish + '% ends early</span><span class="fp-ref-go">Full breakdown</span></span></a>';
   }
 
@@ -91,13 +104,13 @@
     const rank = d => d.rank ? '#' + d.rank + ' of ' + d.rankOf + ' ' + poolWord(bout.pool) : 'Unranked';
     const ends = Object.entries(s.cells).sort((x, y) => y[1] - x[1]).map(([k, v]) => { const who = k[0] === 'a' ? a : b, how = METHODS.find(m => m[0] === k.slice(2))[1];
       return '<div class="fp-end"><span>' + esc(surname(who.name)) + ' ' + esc(how === 'Decision' ? 'decision' : how) + '</span><i style="width:' + Math.max(v * 2.4, 2) + '%" class="' + (k[0] === 'a' ? 'is-a' : 'is-b') + '"></i><b>' + v + '%</b></div>'; }).join('');
-    const detail = [['BEFN rating', d => d.rating.toFixed(1)], ['Rank', rank], ['Age', d => d.age == null ? 'Not known' : Math.floor(d.age)], ['UFC fights', d => d.ufcFights]]
+    const detail = [['BEFN rating', d => d.rating.toFixed(1) + '%'], ['Rank', rank], ['Age', d => d.age == null ? 'Not known' : Math.floor(d.age)], ['UFC fights', d => d.ufcFights]]
       .map(([k, f]) => '<tr><td>' + esc(f(da)) + '</td><th scope="row">' + k + '</th><td>' + esc(f(db)) + '</td></tr>').join('');
     return '<details class="fp-bout fp-t-' + t + (main ? ' is-main' : '') + '" id="' + esc(anchor(event.id, bout.id)) + '" aria-label="' + esc(a.name + ' versus ' + b.name) + '">' +
       '<summary class="fp-row"><span class="fp-row-h"><span>' + esc((main ? 'Main event · ' : '') + (bout.division || '') + (bout.title ? ' · Title fight' : '')) + '</span>' + badge(t) + '</span>' +
       '<span class="fp-row-names">' + photo(a, size) + '<span class="fp-row-vs"><b>' + esc(sn[0]) + '</b> <i>vs</i> <b>' + esc(sn[1]) + '</b></span>' + photo(b, size) + '</span>' +
       '<span class="fp-pcts"><b class="' + (s.fav === 0 ? 'is-fav' : '') + '">' + s.win[0] + '%</b><b class="' + (s.fav === 1 ? 'is-fav' : '') + '">' + s.win[1] + '%</b></span>' +
-      '<span class="fp-bar" role="img" aria-label="' + esc(sn[0] + ' ' + s.win[0] + ' percent, ' + sn[1] + ' ' + s.win[1] + ' percent') + '"><i style="width:' + s.win[0] + '%"></i><i style="width:' + s.win[1] + '%"></i></span></summary>' +
+      '<span class="fp-bar" role="img" aria-label="' + esc(sn[0] + ' ' + s.win[0] + ' percent, ' + sn[1] + ' ' + s.win[1] + ' percent') + '"><i style="width:' + s.win[0] + '%"' + (s.fav === 0 ? ' class="is-fav"' : '') + '></i><i style="width:' + s.win[1] + '%"' + (s.fav === 1 ? ' class="is-fav"' : '') + '></i></span>' + whyHTML(bout, t) + '</summary>' +
       '<div class="fp-body"><div class="fp-tiles"><div><span>Ends early</span><b>' + s.finish + '%</b></div><div><span>Most likely</span><b>' + esc(surname(s.top.name)) + ' ' + esc(s.top.how === 'Decision' ? 'dec.' : s.top.how) + '</b></div></div>' +
       '<div class="fp-sec-k">How it could end</div><div class="fp-ends">' + ends + '</div>' +
       driversHTML(bout) +

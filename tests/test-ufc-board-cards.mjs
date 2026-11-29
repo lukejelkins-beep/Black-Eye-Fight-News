@@ -38,7 +38,7 @@ test("a card shows the top N, links to the full table only when there is more, a
  assert.equal((html.match(/<li/g)||[]).length,2);
  assert.match(html,/data-board-open="overall">All 3 ›/);
  assert.match(html,/Charlie Three<\/a><\/span>|Charlie Three<\/a>/);
- assert.match(html,/<i>#2<\/i>/,"official rank tag inside a division");
+ assert.match(html,/<i>UFC #2<\/i>/,"official rank tag inside a division, said as the UFC ranking");
  assert.doesNotMatch(b.boardCardHTML("overall",s,5),/All 3/,"no 'All' link when every row is shown");
  const hubCard=b.boardCardHTML("overall",s,1,{link:true});
  assert.match(hubCard,/href="#analysis" data-board-division="lightweight" data-board-metric="overall"/);
@@ -49,7 +49,9 @@ test("the Top 10s grid leads with ratings and folds Finishing and Pace into one 
  const html=b.boardGridHTML({metric:"overall",window:"l36",division:"all"});
  const heads=[...html.matchAll(/<div class="befn-bgroup-head"><h3>([^<]+)</g)].map(m=>m[1]);
  assert.deepEqual(heads,["Ratings","Striking","Finishing and pace"]);
- assert.match(html,/--cols:3/,"six rating cards sit in two rows of three");
+ // Six rating cards plus "Who wins?" (second, after the BEFN rating) sit in rows of four and three.
+ assert.match(html,/--cols:4/,"six rating cards and Who wins? sit in rows of four and three");
+ assert.ok(html.indexOf('befn-compare')<html.indexOf('<h4>Form</h4>'),"Who wins? comes before the Form card");
 });
 test("Top 15 rows write the move out: UFC #5 → Form #1, arrow only when it differs by 3 or more",()=>{
  const start=hub.indexOf(" function ladderRow(f){"),end=hub.indexOf(" function render(mount){");
@@ -82,7 +84,7 @@ test("Top 15 sort: natural order per column, blanks last, champion first by rank
  ctx.st.sort={key:"name",dir:1};
  assert.deepEqual(api.sortLadder(list).map(x=>x.name),["A","B","C","Champ"]);
 });
-test("skill and Results boards use the 2-decimal score column when the file has it",()=>{
+test("skill and Results boards order by the fine score and print a plain whole number (scoring rule book)",()=>{
  const b=boards();
  const fine=JSON.parse(JSON.stringify(data));
  fine.ratingFields.push("strikingScore","grapplingScore","wrestlingScore","resultsScore");
@@ -91,9 +93,8 @@ test("skill and Results boards use the 2-decimal score column when the file has 
  b.set(fine);
  const v=b.boardRows({metric:"striking",window:"l36",division:"men"});
  assert.deepEqual(v.rows.map(r=>[r.f,r.rank,r.v]),[[2,1,99.92],[0,2,99.41],[3,3,60.1]]);
- assert.equal(v.unit,"score","printed as a plain number to 2 decimals, not '99th'");
+ assert.equal(v.unit,"pctile","a percentile, printed as a plain whole number");
  const html=b.boardCardHTML("striking",{metric:"striking",window:"l36",division:"men"},3);
- assert.match(html,/>99\.92</);assert.doesNotMatch(html,/99th/);
- b.set(data);
- assert.equal(b.boardRows({metric:"striking",window:"l36",division:"men"}).unit,"ordinal","an older file keeps the whole percentile");
+ assert.match(html,/befn-bc-value">99</);assert.doesNotMatch(html,/99th|99\.92|99%/);
+ assert.match(html,/Career · better than this many in 100/,"labelled as a percentile in plain words");
 });

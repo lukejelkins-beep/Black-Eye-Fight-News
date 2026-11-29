@@ -214,3 +214,20 @@
 #fighterDialog.befn-pa-dialog .befn-pro-fight-list>li>.befn-finish-video{grid-column:1/-1;grid-row:auto;width:100%;max-width:720px;aspect-ratio:16/9;margin:4px 0 6px;border-radius:10px;overflow:hidden;background:#000}
 #fighterDialog.befn-pa-dialog .befn-finish-video iframe{display:block;width:100%;height:100%;border:0}
 #fighterDialog.befn-pa-dialog .bsp-history>ul>li>.befn-finish-video{max-width:720px;aspect-ratio:16/9;margin:8px 0;border-radius:10px;overflow:hidden;background:#000}
+
+/* Scoring rule book (owner, 28 Nov 2026): Early chip, 12-month move, the rating's build-up, "not rated yet". */
+.befn-early{display:inline-block;font:800 10px/1 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;padding:3px 6px;margin-left:6px;border-radius:4px;background:#e7ebef;color:#4b545d;vertical-align:2px}
+#fighterDialog.befn-pa-dialog .befn-pa-move{display:inline-block;margin-left:8px;font-weight:800;color:#c5ccd3}
+#fighterDialog.befn-pa-dialog .befn-pa-move.is-up{color:#7fd3a4}
+#fighterDialog.befn-pa-dialog .befn-pa-move.is-down{color:#ff8a98}
+#fighterDialog.befn-pa-dialog .befn-pa-notyet{font-size:30px}
+#fighterDialog.befn-pa-dialog .befn-pa-build{border:1px solid var(--line,#d6dbe1);border-radius:10px;padding:12px 14px;background:#fff}
+#fighterDialog.befn-pa-dialog .befn-pa-bu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-bottom:1px dashed #d6dbe1}
+#fighterDialog.befn-pa-dialog .befn-pa-bu span{font-weight:700}
+#fighterDialog.befn-pa-dialog .befn-pa-bu b{font-variant-numeric:tabular-nums}
+#fighterDialog.befn-pa-dialog .befn-pa-bu small{grid-column:1/-1;color:#5b636c;font-size:12px}
+#fighterDialog.befn-pa-dialog .befn-pa-bu.is-total{border-bottom:0;border-top:2px solid #14181c;margin-top:4px}
+#fighterDialog.befn-pa-dialog .befn-pa-bu.is-total b{color:#b3001b;font-size:17px}
+#fighterDialog.befn-pa-dialog .befn-pa-why{margin-top:8px;font-size:13px}
+#fighterDialog.befn-pa-dialog .befn-pa-why p{color:#5b636c;margin:6px 0 0}
+#fighterDialog.befn-pa-dialog .befn-pa-skills h3 small{font:500 12px 'Inter',sans-serif;color:#5b636c;letter-spacing:0;text-transform:none;margin-left:6px}

@@ -31,7 +31,9 @@ The blend weights and results parameters were fitted on fights before 2024 only
 from __future__ import annotations
 
 import datetime as _dt
+import json as _json
 import math
+from pathlib import Path as _Path
 
 # Rated skills. Since 2026-11-24 (owner) each skill includes its own defence, so there is no separate Defence skill:
 # striking counts strikes absorbed, strike defence and knockdowns absorbed; wrestling counts takedown defence and control
@@ -415,6 +417,39 @@ def score_100(rating):
     return round(_clamp(50 + (rating - HEADLINE_CENTRE) / SCORE_DIVISOR, 1, 99.99), 2)
 
 
+# One strength number, one meaning (owner, 28 Nov 2026 rule book: "a really consistent approach to scoring that is
+# reasonable and always data driven"). The headline shown to readers is the chance to beat an average UFC fighter of the
+# same sex: the pool's walk-forward-fitted slope k (data/ufc-prediction-model.json, the same one the Predictions page
+# uses) applied to the rating's distance from the pool centre. Monotone in the rating, so ranks are unchanged; bounded
+# by 0 and 100, so nobody is capped; and the same formula gives any head-to-head chance (k x the rating difference).
+def _win_slopes():
+    try:
+        d = _json.loads((_Path(__file__).resolve().parents[1] / "data/ufc-prediction-model.json").read_text())
+        return {p: float(d["winner"][p]["k"]) for p in ("men", "women")}
+    except (OSError, KeyError, ValueError, TypeError):
+        return {"men": 0.005898, "women": 0.007535}
+
+
+WIN_K = _win_slopes()
+
+
+def win_chance(rating, pool: str = "men", digits: int = 1):
+    """Chance (0-100) to beat the pool's average rated fighter, from a headline rating (1500 = that average)."""
+    if rating is None:
+        return None
+    k = WIN_K.get(pool or "men", WIN_K["men"])
+    return round(100 / (1 + math.exp(-k * (rating - HEADLINE_CENTRE))), digits)
+
+
+def win_parts(rating, age_pts: float, height_pts: float, pool: str = "men") -> dict:
+    """How the headline chance is built, each part in points of win chance and rounded so they add to it as shown:
+    results and skills alone, then the age adjustment, then the height adjustment."""
+    total = win_chance(rating, pool)
+    base = win_chance(rating - age_pts - height_pts, pool)
+    age = round(win_chance(rating - height_pts, pool, 4) - win_chance(rating - age_pts - height_pts, pool, 4), 1)
+    return {"base": base, "age": age, "height": round(total - base - age, 1), "total": total}
+
+
 def overall(scores: dict):
     """The OLD headline (average of skill percentiles and form, 0-100). Kept for the comparison study only."""
     skills = [k for k in SKILLS if scores.get(k) is not None]
@@ -486,12 +521,12 @@ def rate_roster(fighters: dict, bouts: list[dict] | None = None, as_of: str | No
     for pool in POOLS:
         members = {slug: f for slug, f in fighters.items() if pool_of(f) == pool}
         if members:
-            for slug, r in _rate_pool(members, results, as_of).items():
+            for slug, r in _rate_pool(members, results, as_of, pool).items():
                 out[slug] = {**r, "pool": pool}
     return out
 
 
-def _rate_pool(fighters: dict, results: dict, as_of: str | None = None) -> dict:
+def _rate_pool(fighters: dict, results: dict, as_of: str | None = None, pool: str = "men") -> dict:
     """One pool of rate_roster. fighters: slug -> {"window": weighted window, "history": newest-first fights,
     "divisionSlug": str|None, "born": ISO birth date or None (age adjustment), "height": inches or None (height
     adjustment against the division's average on this pool)}. results: slug -> results rating for every fighter (rate_roster
@@ -616,7 +651,9 @@ def _rate_pool(fighters: dict, results: dict, as_of: str | None = None) -> dict:
             "form": {"score": form, "opponents": [
                 {"boutId": fight["boutId"], "opponent": fight["opponent"], "strength": opp.get(fight["boutId"])}
                 for fight in [x for x in f["history"] if x["outcome"] in ("W", "L", "D")][:5]]},
-            "overall": score_100(headline.get(slug)),
+            "overall": win_chance(headline.get(slug), pool),
+            "overallScore": score_100(headline.get(slug)),   # the old 1-99.99 score, kept for comparison only
+            "winParts": win_parts(headline[slug], age_adj(slug), height_adj[slug], pool) if slug in headline else None,
             "overallRating": headline.get(slug),
             "ageAdjustment": round(age_adj(slug), 2) if slug in headline else None,
             "heightAdjustment": round(height_adj[slug], 2) if slug in headline else None,

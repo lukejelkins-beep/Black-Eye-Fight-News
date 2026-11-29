@@ -9,6 +9,41 @@ Format: date — decision — who — where it shows up.
 ## 2026-11-29 — Page-load reveal and dark-band depth approved
 - Built as a preview (`befn-motion-preview.onrender.com`, PR for branch preview/motion-depth-20261129) to try the two parts of Anthropic's frontend aesthetics guide BEFN did not use: one staggered page-load reveal on the front page and sport Overviews, and a faint glow and grain inside the dark bands. Owner, asked which to ship: "Ship both". DIRECTION.md now lists both; CLAUDE.md's motion rule points to it, so no other animation is added without the owner. — Owner; Claude.
 
+## 2026-11-29 — Why a prediction is low confidence (scoring rule book, PR #604)
+- Owner, from the selector: "Add the reason". A low-confidence pick says why in one line under the bar, from the build's own rule (a fighter with fewer than 3 UFC fights or no known birth date): "Low confidence: Tuchalov has 1 UFC fight. Picks are surer with 3 UFC fights and a known age for both." Panel round 4 asked why a 64% pick was low and a 65% one was not. — Owner; Claude.
+
+## 2026-11-28 — Percentiles without "%", and phone boards (scoring rule book, PR #604)
+- After the third panel round the top complaint was "too many percentages". Owner ("Yes please do both"): only a win chance carries "%". Every percentile (Results, Striking, Wrestling, Grappling, Form, on profiles, boards, the hub and fight cards) prints as a plain whole number from 1 to 99, explained as "better than 87 in 100 rated UFC men". This changes rule 2 of the rule book, which had whole percentages. Real shares (takedown accuracy, finish rate) keep "%".
+- The Stats tab names both comparison groups in one line ("Better than 87 in 100 rated UFC men · 88 in 100 featherweights").
+- The Ratings key says what 84% and 87 mean, and that the official UFC ranking is a media vote, so BEFN's order can differ.
+- Phones: the first two boards of each group are stacked in full view and only the rest scroll sideways, under "4 more boards · swipe ›" (35 of 50 still missed the side-scrolling boards).
+- After the fourth panel round: "Who wins?" moves up to sit right after the BEFN rating board (second in full view on phones, second card on wider screens, under the head of the full table). Below all six boards, 44 of 50 never reached it.
+- Also after round 4: the Ratings key has no example numbers ("84%" and "87" were read as a real fighter's figures), and with a time window pressed the Ratings head says the buttons change Who moved and the statistics, never the ratings. — Owner; Claude.
+
+## 2026-11-28 — Panel fixes on the scoring preview (PR #604)
+- Owner ("Yep") to the ten fixes from the 50-tester panel (report: claude.ai/artifact/P4xxCMxuZr9FKnjCoUEwYR), on `preview/consistent-scoring`:
+  1. The Analysis boards open on "UFC career" for every board, so the pressed button matches what is shown (it opened on "Last 36 months" while the Ratings showed career; this replaces the 28 Nov note that the page opens with 36 months pressed).
+  2. Form in one line wherever it appears: how well a fighter has gone in their recent UFC fights; the BEFN rating is their whole career. Form prints as a whole percentile (hub included).
+  3. No "Established" stage pill for a fighter below the 3-fight rating minimum (it sat beside "Not rated yet").
+  4. "Early" is explained in a key above the Ratings cards and on the profile ("rated on 3 UFC fights…").
+  5. A time window keeps the best-rated board first and adds "Biggest movers" beside it; moves print as "+5.5 pts" (points of win chance).
+  6. "Who wins? Compare two fighters" under the Ratings: the head-to-head chance from two career ratings (logistic of the log-odds difference, as on fight cards). Women and men are not compared.
+  7. "50% is average" beside the profile headline.
+  8. Every percentile prints the same way on every tab: a whole percentage, 1 to 99 ("87%"), and the division line reads "Better than 88% of featherweights" (was 87.25 and "88th in Featherweight"). This replaces the 28 Nov two-decimal skill display.
+  9. On phones each board group says how many boards it holds and "swipe ›".
+  10. The official rank says "UFC #7" on boards and profile pills.
+- Also: the prediction bar's red share follows the favourite, not the left-hand fighter.
+- After the third panel round: item 5 changed. A time window now adds its own "Who moved" section above the Ratings (one card, never in the phone swipe row) and the Ratings stay on the whole career; in the swipe row the movers were missed by every phone tester. The Ratings key is a list of three items, and the profile's 12-month move says "pts". — Owner; Claude.
+
+## 2026-11-28 — UFC scoring rule book (PR #604)
+- Owner, after the ratings review: "ALL - mock them up - i want consistency - I want a really consistent approach to scoring that is reasonable and always data driven", then asked for a 50-person panel on the current site and on a preview branch.
+- **Headline:** the BEFN rating is shown as a chance to beat an average rated UFC man or woman, to 1 decimal ("84.0%"), from the calibrated win slope in `data/ufc-prediction-model.json`. The underlying rating, ranks and win probabilities are unchanged; the old 0–100 number stays in the files as `overallScore`.
+- **One minimum:** 3 UFC fights with full statistics for every rating board and profile; 3–4 fights carry an "Early" tag (the walk-forward test: Brier .2224 for 3–4 fights against .2180 for 5+). Under 3 shows "Not rated yet" with the count to 3.
+- **Windows:** the 12 / 24 / 36-month buttons on the rating board show how far each fighter's career rating moved since that date (fighters who fought since only), not a rating rebuilt from those fights alone, which predicted worse on the same fights. Snapshots in `data/ufc-stats/rating-history.json` (`scripts/build-ufc-rating-history.py`).
+- **Profiles:** "How the rating is built" (results and skills, age, height, adding up to the headline), a 12-month move, and a "Why this number moves without a fight" note. Skills are shown as whole percentiles, 1–99.
+- **Fight cards:** head to head shown as a chance from the two ratings, the same model as Predictions.
+- Built on `preview/consistent-scoring` and tested over five rounds of the 50-tester panel (report: claude.ai/artifact/P4xxCMxuZr9FKnjCoUEwYR). Owner: "merge 604" (29 Nov 2026). — Owner; Claude.
+
 ## 2026-11-29 — Result colours join the palette
 - The green "W" and grey "NC" result chips (Fighters, Analysis, Results) were in use but not in DIRECTION.md, so the live-site check against the Front-end look rules flagged them. Owner, asked whether to add them as they are or change them: "Yes, add them". DIRECTION.md now lists win green `#2e7d32` (`#3cba71` on dark bands), loss blood red and draw/NC grey `#8a8490`, for results only. Same PR also tidies leftover old red, gold and fonts. — Owner; Claude — PR for branch style/design-rules-cleanup-20261129.
 

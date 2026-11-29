@@ -211,7 +211,21 @@ class Roster(unittest.TestCase):
         self.assertEqual(established[len(established) // 2], r.HEADLINE_CENTRE)
         self.assertGreater(out["f39"]["overallRating"], r.HEADLINE_CENTRE)
         self.assertLess(out["f00"]["overallRating"], r.HEADLINE_CENTRE)
-        self.assertEqual(out["f39"]["overall"], r.score_100(out["f39"]["overallRating"]))
+        # Scoring rule book (owner, 28 Nov 2026): the shown rating is the chance to beat the pool's average fighter; the
+        # old 1-99.99 score is kept beside it for comparison only.
+        self.assertEqual(out["f39"]["overall"], r.win_chance(out["f39"]["overallRating"], out["f39"]["pool"]))
+        self.assertEqual(out["f39"]["overallScore"], r.score_100(out["f39"]["overallRating"]))
+        median = [v for v in out.values() if v["eligible"] and v["overallRating"] == r.HEADLINE_CENTRE][0]
+        self.assertEqual(median["overall"], 50.0, "the average fighter has a 50% chance against the average")
+
+    def test_win_chance_and_its_build_up(self):
+        self.assertEqual(r.win_chance(r.HEADLINE_CENTRE, "men"), 50.0)
+        self.assertGreater(r.win_chance(1700, "men"), r.win_chance(1650, "men"), "monotone: ranks are unchanged")
+        self.assertLess(r.win_chance(2600, "men"), 100.0, "no ceiling is ever reached")
+        p = r.win_parts(1800, -38.6, -17.3, "men")
+        self.assertAlmostEqual(p["base"] + p["age"] + p["height"], p["total"], places=6, msg="the parts add to the headline")
+        self.assertLess(p["age"], 0)
+        self.assertLess(p["height"], 0)
 
     def test_age_adjustment(self):
         # owner request 25 Nov 2026: age in the headline (tested on 2024+ bouts: 62.7% -> 64.1%)

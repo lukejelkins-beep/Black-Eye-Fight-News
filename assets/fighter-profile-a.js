@@ -232,10 +232,20 @@
   if(!m.rating&&!m.form.length)return "";
   const chips=m.form.length?'<div class="befn-pa-form" role="img" aria-label="'+esc(m.formLabel+", newest first: "+m.form.join(" "))+'">'+m.form.map(chip).join("")+'</div>':"";
   if(m.rating){
-   const r=m.rating;
-   return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN rating"><span class="befn-pa-label">BEFN rating'+(r.provisional?' · provisional':'')+'</span>'+
-    '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(Number.isFinite(r.value)?r.value.toFixed(2):r.value)+'<small>/100</small></strong>'+
-    (r.rank&&r.of?'<p class="befn-pa-standing">#'+esc(r.rank)+' of '+esc(r.of)+' rated UFC '+(r.pool==="women"?"women":r.pool==="men"?"men":"fighters")+'</p>':'')+'</div>'+
+   const r=m.rating,who=r.pool==="women"?"woman":"man",group=r.pool==="women"?"women":r.pool==="men"?"men":"fighters";
+   // Scoring rule book (owner, 28 Nov 2026): the rating is the chance to beat an average UFC fighter of the same sex;
+   // under 3 measured fights nobody is rated (one minimum everywhere); 3 or 4 is marked Early.
+   if(r.provisional)return '<aside class="befn-pro-score befn-pa-score is-unrated" aria-label="BEFN rating"><span class="befn-pa-label">BEFN rating</span>'+
+    '<div class="befn-pa-scoreline"><strong class="befn-v3-score befn-pa-notyet">Not rated yet</strong>'+
+    '<p class="befn-pa-standing">'+esc(Number.isInteger(r.fights)?r.fights:0)+' of 3 UFC fights with full statistics</p></div>'+
+    (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
+   const ch=Number.isFinite(r.change)?'<span class="befn-pa-move'+(r.change>0?' is-up':r.change<0?' is-down':'')+'">12 months '+(r.change>0?'+':r.change<0?'−':'±')+Math.abs(r.change).toFixed(1)+' pts</span>':'';
+   return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN rating"><span class="befn-pa-label">BEFN rating'+(Number.isInteger(r.fights)&&r.fights<5?' · <em class="befn-early">Early</em>':'')+'</span>'+
+    '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(Number.isFinite(r.value)?r.value.toFixed(1):r.value)+'<small>%</small></strong>'+
+    // Panel, 28 Nov 2026: the 50% mark sits beside the number, and Early says what it means where it appears.
+    '<p class="befn-pa-standing">Chance to beat an average UFC '+who+' · 50% is average</p>'+
+    (Number.isInteger(r.fights)&&r.fights<5?'<p class="befn-pa-standing befn-pa-early-note">Early: rated on '+esc(r.fights)+' UFC fights with full statistics, so it can move more</p>':'')+
+    (r.rank&&r.of?'<p class="befn-pa-standing">#'+esc(r.rank)+' of '+esc(r.of)+' rated UFC '+group+ch+'</p>':ch?'<p class="befn-pa-standing">'+ch+'</p>':'')+'</div>'+
     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
   }
   return '<aside class="befn-pro-score befn-pa-score is-form" aria-label="Recent form"><span class="befn-pa-label">Recent form</span>'+
@@ -261,18 +271,37 @@
   if(!m.skills.length)return "";
   const pct=m.ufc;
   // Owner, 28 Nov 2026: "Remove the noise please - just needs to say 'skills'".
-  return '<section class="befn-pa-sec befn-pa-skills"><h3>'+(pct?'Skills':'BEFN ratings')+'</h3>'+
-   m.skills.map(s=>'<div class="befn-pa-meter"><div><span>'+esc(s.label)+'</span><b>'+(pct&&s.percentile===false?esc(Number(s.score).toFixed(2)):pct?esc(ordinal(s.score))+' pct':esc(s.score)+' / 100')+'</b></div>'+
+  // Rule 2: everything that is not the rating is a percentile and says so. Rule 3: none under 3 measured fights.
+  const group=m.rating?.pool==="women"?"women":"men";
+  if(pct&&m.rating?.provisional)return '<section class="befn-pa-sec befn-pa-skills"><h3>Percentiles</h3><p class="befn-pa-note">Striking, wrestling, grappling and results percentiles appear after 3 UFC fights with full statistics.</p></section>';
+  // Percentiles print as a plain number (87 = better than 87 in 100); only the win chance carries "%" (owner, 28 Nov 2026).
+  return '<section class="befn-pa-sec befn-pa-skills"><h3>'+(pct?'Percentiles <small>better than this many in 100 rated UFC '+group+'</small>':'BEFN ratings')+'</h3>'+
+   m.skills.map(s=>'<div class="befn-pa-meter"><div><span>'+esc(s.label)+'</span><b>'+(pct?esc(Math.max(1,Math.min(99,Math.round(+s.score)))):esc(s.score)+' / 100')+'</b></div>'+
     '<i role="meter" aria-label="'+esc(s.label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+esc(s.score)+'"><s style="width:'+Math.max(2,Math.min(100,+s.score))+'%"></s></i></div>').join("")+
+   (pct&&m.skills.some(s=>s.label==="Form")?'<p class="befn-pa-note">Form is how well they have gone in their recent UFC fights, against other active fighters; the BEFN rating is their whole UFC career.</p>':'')+
    (pct?'<p class="befn-pa-note"><button type="button" class="befn-pa-link" data-pa-tab="stats" data-pa-open-how>How the rating works</button></p>':
     '<p class="befn-pa-note">BEFN’s estimate from the record and results on file.</p>')+'</section>';
+ }
+ // How the rating is built (rule 5, nothing hidden): results and skills, then age, then height, in points of win chance.
+ function buildHTML(m){
+  const r=m.rating,p=r&&!r.provisional&&r.parts;
+  if(!p)return "";
+  const sg=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(1);
+  const row=(l,v,n)=>'<div class="befn-pa-bu"><span>'+esc(l)+'</span><b>'+esc(v)+'</b><small>'+esc(n)+'</small></div>';
+  return '<section class="befn-pa-sec befn-pa-build"><h3>How the rating is built</h3>'+
+   row('Results and skills',p.base.toFixed(1)+'%','Who they beat and how, and their measured striking, wrestling and grappling')+
+   row('Age',sg(p.age),'Fighters past 31 win less often than their record suggests; younger ones more')+
+   row('Height',sg(p.height),'Taller or shorter than the average in the division')+
+   '<div class="befn-pa-bu is-total"><span>BEFN rating</span><b>'+esc(p.total.toFixed(1))+'%</b></div>'+
+   '<details class="befn-pa-why"><summary>Why this number moves without a fight</summary><p>Every rating is re-measured each week against the whole roster. '+
+   'A year or more out of the cage pulls a rating back toward average, the age effect grows each birthday, and new results for past opponents change what beating them was worth.</p></details></section>';
  }
  function ordinal(n){n=+n;const t=n%100,o=n%10;return n+(t>=11&&t<=13?"th":o===1?"st":o===2?"nd":o===3?"rd":"th");}
  function overviewHTML(m,h){
   // One latest fight; the rest are a tap away on the Fights tab (owner, 28 Nov 2026: no double-up).
   const more=fightsPanelHTML(m,h)?'<button type="button" class="befn-pa-more" data-pa-tab="fights">All fights ›</button>':"";
   const fights=m.recent.length?'<section class="befn-pa-sec befn-pa-recent"><h3>Latest fight'+more+'</h3><ul class="befn-pa-fights">'+fightRow(m.recent[0],h)+'</ul></section>':"";
-  const skills=skillsHTML(m);
+  const skills=buildHTML(m)+skillsHTML(m);
   return keysHTML(m)+(fights||skills?'<div class="befn-pa-two'+(fights&&skills?'':' is-one')+'">'+fights+skills+'</div>':"")+
    (h.newsOne?'<div class="befn-pa-news1">'+h.newsOne+(h.news&&h.news!==h.newsOne?'<button type="button" class="befn-pa-more" data-pa-tab="news">All news ›</button>':"")+'</div>':"");
  }
