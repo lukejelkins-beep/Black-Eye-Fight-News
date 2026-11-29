@@ -253,8 +253,8 @@
    '<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div></aside>';
  }
  function pillsHTML(m,h){
-  // A documented UFC title is drawn as its belt, so the plain "Champion" pill is not repeated beside it.
-  const pills=m.pills.filter(p=>!(h.belts&&p.text==="Champion")).map(p=>'<span class="befn-pa-pill'+(p.gold?' is-gold':'')+(p.stage?' befn-form-chip is-'+esc(p.stage):'')+'">'+esc(p.text)+'</span>').join("");
+  // A current champion keeps the word "Champion" beside the belt: the belt alone read as a weight class (MMA panel, 29 Nov 2026).
+  const pills=m.pills.map(p=>'<span class="befn-pa-pill'+(p.gold?' is-gold':'')+(p.stage?' befn-form-chip is-'+esc(p.stage):'')+'">'+esc(p.text)+'</span>').join("");
   return (pills||h.belts)?'<div class="befn-pa-pills">'+pills+(h.belts||"")+'</div>':"";
  }
  function nextHTML(m){

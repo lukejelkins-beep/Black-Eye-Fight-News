@@ -58,7 +58,8 @@
  const ovr=f=>f.overall==null?"not rated yet":Number(f.overall).toFixed(1)+"%";
  // Scoring rule book, rule 2: Form is a percentile, printed as a plain whole number like every other percentile (owner, 28 Nov 2026).
  const form=f=>(window.BEFNFormRule?window.BEFNFormRule.shown(f):(f.certified===true&&Number.isFinite(f.form)))?String(Math.max(1,Math.min(99,Math.round(f.form)))):"–";
- const rec=f=>{const r=f.record;if(!r)return "";return r[0]+"–"+r[1]+(r[2]?"–"+r[2]:"")+(r[3]?" ("+r[3]+" NC)":"");};
+ // Always says UFC: profiles also show a pro record, and an unlabelled "12–2" read as a third record (MMA panel, 29 Nov 2026).
+ const rec=f=>{const r=f.record;if(!r)return "";return r[0]+"–"+r[1]+(r[2]?"–"+r[2]:"")+(r[3]?" ("+r[3]+" NC)":"")+" UFC";};
  const dateText=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}):"";
 
  function img(f,cls){
@@ -171,7 +172,7 @@
   if(!list.length)return "";
   return '<section class="fh-sec fh-padded">'+head("Breakout","Unranked, winning their way towards the top 15")+'<div class="fh-list">'+
    list.map(f=>'<a class="fh-row" href="'+url(f)+'"><span class="fh-row-pic">'+img(f)+'</span><span class="fh-row-body"><span>'+
-    '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta">'+esc(SHORT(f.division))+" · "+rec(f)+" UFC</span>"+last5(f)+"</span>"+
+    '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta">'+esc(SHORT(f.division))+" · "+rec(f)+"</span>"+last5(f)+"</span>"+
     '<span class="fh-row-score"><b class="fh-red">'+form(f)+'</b><small>form</small><span class="fh-meta">Rating '+ovr(f)+"</span></span></span></a>").join("")+
    "</div></section>";
  }
@@ -209,7 +210,7 @@
   let h="";
   if(champ)h+='<section class="fh-champ"><div class="fh-champ-body"><span class="fh-kicker">'+esc(LABEL[div])+" champion</span>"+
    '<a class="fh-champ-name" href="'+url(champ)+'">'+esc(champ.name)+"</a>"+
-   '<span class="fh-soft">'+rec(champ)+" in the UFC</span>"+last5(champ)+
+   '<span class="fh-soft">'+rec(champ)+"</span>"+last5(champ)+
    '<span class="fh-champ-form"><b class="fh-red">'+form(champ)+'</b><span class="fh-soft">Form</span></span>'+
    '<span class="fh-champ-ovr">Rating <b>'+ovr(champ)+"</b></span>"+badgesHTML(champ)+"</div>"+
    '<a class="fh-champ-pic is-fit" href="'+url(champ)+'">'+fitImg(champ,"champion",{head:58,crown:16})+"</a></section>";
@@ -221,7 +222,7 @@
   h+=divBoardsHTML(div);
   if(next.length)h+='<section class="fh-sec fh-padded">'+head("Coming through","")+
    '<div class="fh-next">'+next.map(f=>'<a class="fh-nextcard" href="'+url(f)+'"><span class="fh-pic">'+img(f)+'</span><span class="fh-body">'+
-    '<span class="fh-stage-text">'+esc(f.stage)+'</span><span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta">'+rec(f)+" UFC</span>"+nums(f)+
+    '<span class="fh-stage-text">'+esc(f.stage)+'</span><span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta">'+rec(f)+"</span>"+nums(f)+
     "</span></a>").join("")+"</div></section>";
   return h||'<p class="fh-note fh-padded">No ranked fighters in this division yet.</p>';
  }

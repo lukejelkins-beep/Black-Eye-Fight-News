@@ -38,7 +38,7 @@ assert.strictEqual(F.dayLabel('2026-11-22T12:00:00Z', NOW, TZ), 'Sun 22 Nov');
   const items = [art({ publishedAt: '2026-11-25T02:00:00Z' }), art({ publishedAt: '2026-11-24T20:00:00Z' }), art({ publishedAt: '2026-11-24T10:00:00Z' }), art({ publishedAt: '2026-11-22T10:00:00Z' })];
   const html = F.timelineHTML(F.order(F.buildClusters(items), 'latest'), { now: NOW, tz: TZ, sort: 'latest' }, h);
   const days = [...html.matchAll(/<div class="nwa-day"><h2>([^<]+)<\/h2>/g)].map(m => m[1]);
-  assert.deepStrictEqual(days, ['Today', 'Yesterday', 'Sun 22 Nov'], 'one heading per local day, newest first');
+  assert.deepStrictEqual(days, ['Newest first · Today', 'Yesterday', 'Sun 22 Nov'], 'one heading per local day, newest first');
 }
 
 // --- page output: no UTC, local relative times, no placeholder tile ---

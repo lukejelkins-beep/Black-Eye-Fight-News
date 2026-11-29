@@ -287,7 +287,7 @@
       const name = s.href ? '<a class="fa-ch-name" href="' + esc(s.href) + '">' + esc(s.name) + '</a>' : '<span class="fa-ch-name">' + esc(s.name) + '</span>';
       return '<li class="fa-ch"><span class="fa-ch-pic is-' + (belt && fitted ? 'belt' : esc(f.kind)) + '">' + pic + '</span><span class="fa-ch-body">' +
         '<a class="fa-ch-div" href="#fighters" data-hub-division="' + esc(hubDiv(s.division)) + '">' + esc(shortDiv(s.division)) + '</a>' + name +
-        '<span class="fa-ch-meta">' + esc([rec, days ? days + ' days' : '', def ? def + (def === '1' ? ' defence' : ' defences') : ''].filter(Boolean).join(' · ')) + '</span>' +
+        '<span class="fa-ch-meta">' + esc([rec, days ? 'champion ' + days + ' days' : '', def ? (def === '0' ? 'no defences yet' : def + (def === '1' ? ' defence' : ' defences')) : ''].filter(Boolean).join(' · ')) + '</span>' +
         (s.form ? '<span class="fa-cs-l5" role="img" aria-label="' + esc('Last ' + s.form.length + ', newest first: ' + s.form.join(' ')) + '">' + s.form.map(chip).join('') + '</span>' : '') +
         (s.next ? '<span class="fa-ch-next">Next: vs ' + esc(s.next.opponent) + ' · ' + esc(fmt(s.next.date)) + '</span>' : '') + '</span></li>';
     };

@@ -228,7 +228,7 @@
       let label = null;
       shown.forEach(c => {
         const l = dayLabel(time(c.story), o.now, o.tz);
-        if (l !== label) { html += (label === null ? '' : '</div>') + '<div class="nwa-day"><h2>' + h.esc(l) + '</h2>'; label = l; }
+        if (l !== label) { html += (label === null ? '' : '</div>') + '<div class="nwa-day"><h2>' + h.esc((label === null ? 'Newest first · ' : '') + l) + '</h2>'; label = l; }
         html += rowHTML(c, o, h);
       });
       html += '</div>';

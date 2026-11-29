@@ -213,3 +213,11 @@ class CachedFighterPhotoTests(unittest.TestCase):
  def test_real_register_loads(self):
   index=m.local_photo_index()
   self.assertGreater(len(index),500)
+
+
+def test_mma_outlet_boxing_story_is_boxing():
+    """A boxing debut reported by an MMA outlet goes under Boxing; a UFC fighter's boxing move stays MMA."""
+    a={'title':"Tyson Fury's son Prince Fury lands dominant win in boxing debut at 15 years old",'source':'Bloody Elbow'}
+    assert m.sport_for_article(a,'mma')=='boxing'
+    b={'title':'UFC veteran signs to fight in boxing next year','source':'Bloody Elbow'}
+    assert m.sport_for_article(b,'mma')=='mma'
