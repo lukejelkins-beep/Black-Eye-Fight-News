@@ -24,8 +24,14 @@ test('keep frozen, uniquely approved 783-fighter roster; do not silently add a n
   // A register entry belongs to the frozen 783 or, tagged with its cohort, to the owner-approved extension (24 Nov 2026).
   const extension=read('data/ufc-extension-cohort-approval-20261124.json');
   const known=new Set(roster.approvedFighters),ext=new Set(extension.approvedFighters);
+  // Or, under the owner's standing rule (24 Nov 2026), to a weekly-job newcomer: tagged ufc-rolling and listed as a
+  // member of the rolling state, never one of the 783 or the extension.
+  const standing=read('data/ufc-standing-certification-approval.json'),rolling=read('data/ufc-rolling-certification.json');
+  const members=new Set(Object.keys(rolling.members||{}));
+  assert.equal(standing.approvedBy,'user');
   assert.ok(Object.entries(evidence.fighters).every(([slug,e])=>known.has(slug)||
-    (ext.has(slug)&&e.cohort===extension.cohort)));
+    (ext.has(slug)&&e.cohort===extension.cohort)||
+    (e.cohort===standing.cohort&&members.has(slug)&&!known.has(slug)&&!ext.has(slug))));
 });
 
 test('reconcile 66 original and 147 V4 records into 153 distinct nonduplicated fighter proofs',()=>{
