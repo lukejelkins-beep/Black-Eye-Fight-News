@@ -32,3 +32,9 @@ class TestRefreshHealth(unittest.TestCase):
         event["feedDelayed"] = True
         self.assertFalse(HEALTH.age_results(payload, NOW)[1])
         self.assertTrue(HEALTH.age_results(payload, NOW + timedelta(hours=4))[1])
+        event["status"] = "completed"
+        self.assertTrue(HEALTH.age_results(payload, NOW)[1])
+
+    def test_a_future_first_run_is_distinct_from_missing_a_run(self):
+        self.assertTrue(HEALTH.scheduled_status(None, "2026-12-01T04:41:00Z", NOW, 240)[1])
+        self.assertFalse(HEALTH.scheduled_status(None, "2026-11-29T04:41:00Z", NOW, 240)[1])

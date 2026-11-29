@@ -30,6 +30,15 @@ JOBS = (
     ("refresh-ufc-rankings", 8 * 1440),
 )
 
+FIRST_SCHEDULES = (
+    ("ufc-weekly-certification", "2026-11-30T03:37:00Z", 8 * 1440),
+    ("refresh-ufc-bonuses", "2026-11-30T05:23:00Z", 8 * 1440),
+    ("refresh-ufc-rating-timeline", "2026-12-01T04:41:00Z", 8 * 1440),
+    ("refresh-ufc-rosters", "2026-12-01T06:41:00Z", 33 * 1440),
+    ("refresh-ufc-gyms", "2026-12-02T03:47:00Z", 33 * 1440),
+    ("sumo-predictor-refit", "2027-02-03T02:41:00Z", 187 * 1440),
+)
+
 
 def as_time(value):
     try:
@@ -61,7 +70,8 @@ def active_results(payload, now):
     for event in payload.get("events", []):
         cutoff = as_time(event.get("liveUntil"))
         event_day = event.get("date", "")
-        if event.get("feeds") and cutoff and cutoff > now and event_day <= now.date().isoformat():
+        if (event.get("status") not in ("completed", "cancelled", "postponed") and
+                event.get("feeds") and cutoff and cutoff > now and event_day <= now.date().isoformat()):
             yield event
 
 
@@ -82,10 +92,18 @@ def get_json(origin, file):
 
 
 def latest_success(repository, workflow):
-    endpoint = f"repos/{repository}/actions/workflows/{workflow}.yml/runs?branch=main&status=success&per_page=1"
+    endpoint = f"repos/{repository}/actions/workflows/{workflow}.yml/runs?branch=main&event=schedule&status=success&per_page=1"
     result = subprocess.run(["gh", "api", endpoint, "--jq", ".workflow_runs[0].updated_at // empty"],
                             capture_output=True, text=True, check=True, timeout=15)
     return result.stdout.strip()
+
+
+def scheduled_status(stamp, first_due, now, minutes):
+    if as_time(stamp) is not None:
+        return check_time(stamp, now, minutes)
+    if first_due is not None and now < as_time(first_due) + timedelta(hours=12):
+        return f"Waiting for the first scheduled completion (due {first_due})", True
+    return "No successful scheduled completion", False
 
 
 def render(data, now, download, run_status=None):
@@ -129,10 +147,11 @@ def render(data, now, download, run_status=None):
 
     if run_status:
         with ThreadPoolExecutor(max_workers=6) as pool:
-            statuses = [(name, minutes, pool.submit(run_status, name)) for name, minutes in JOBS]
-            for name, minutes, future in statuses:
+            timings = [(name, None, minutes) for name, minutes in JOBS] + list(FIRST_SCHEDULES)
+            statuses = [(name, due, minutes, pool.submit(run_status, name)) for name, due, minutes in timings]
+            for name, due, minutes, future in statuses:
                 try:
-                    record(name, "GitHub Actions", check_time(future.result(), now, minutes))
+                    record(name, "GitHub Actions", scheduled_status(future.result(), due, now, minutes))
                 except (OSError, subprocess.SubprocessError) as error:
                     record(name, "GitHub Actions", (f"Run history unavailable ({type(error).__name__})", False))
 
