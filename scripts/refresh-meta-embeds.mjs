@@ -7,6 +7,7 @@
  * infer a fighter identity from a news story, copy publisher photos, or save
  * oEmbed HTML (which is presentation-only content).
  */
+import { rotationSlot } from './fight-talk-rotation.mjs';
 import fs from 'node:fs';
 import {publisherOf,RSS_FEEDS,parseRSS,discoveryCandidates,linkPriority,X_API_SPENDING} from './fight-talk-public-sources.mjs';
 export const nowISO=()=>new Date().toISOString();
@@ -194,7 +195,7 @@ async function main(){
  const homepages=allCandidates.filter(p=>p.origin==='official-homepage');
  const articles=allCandidates.filter(p=>p.origin!=='official-homepage');
  const latestArticles=articles.slice(0,8);
- const slot=Math.floor(Date.parse(checkedAt)/600000)%5;
+ const slot=rotationSlot(Date.parse(checkedAt),10,process.env.GITHUB_RUN_NUMBER)%5;
  const rotation=articles.slice(8).filter((_,i)=>i%5===slot).slice(0,22);
  const candidates=[...homepages,...latestArticles,...rotation];
  // Persistent original-URL discovery history prevents old homepage links from
@@ -249,7 +250,7 @@ async function main(){
  }
  fs.writeFileSync(file,JSON.stringify({
   attemptedAt:checkedAt,
-  checkedAt,
+  checkedAt:articleCount>0||rssFailed<RSS_FEEDS.length?checkedAt:(old.checkedAt||null),
   windowDays:28,
   articlesChecked:articleCount,
   publisherFeedsChecked:RSS_FEEDS.length,

@@ -101,6 +101,25 @@ for(const p of [champion,media,{platform:'Threads',type:'post',sport:'mma',name:
 
 assert(ctx.postCard({platform:'Threads',type:'post',sport:'mma',name:'Fighter',role:'fighter',url:'https://www.threads.com/@fighter/post/ABcdEfG/',nativeEmbed:true}).includes('class="text-post-media"'),'Threads original posts must use the official Meta post widget');
 assert(ctx.postCard({platform:'Bluesky',type:'post',sport:'mma',name:'Fighter',role:'fighter',url:'https://bsky.app/profile/test.bsky.social/post/3abcd1234',id:'at://did:plc:testid/app.bsky.feed.post/3abcd1234',cid:'bafyreiaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',quote:'Direct original post'}).includes('class="bluesky-embed"'),'Bluesky official widget must receive its AT URI and CID');
+// A delayed feed response can re-render the widget before its first load ends.
+const embedRoot={}, scripts=new Map();
+ctx.document={
+ getElementById:id=>id==='talk-results'?embedRoot:scripts.get(id),
+ querySelector:selector=>selector==='blockquote.bluesky-embed',
+ querySelectorAll:()=>[],
+ createElement:()=>({}),
+ head:{appendChild:script=>{assert(!scripts.has(script.id));scripts.set(script.id,script);}}
+};
+ctx.hydrateTalkEmbeds(true);
+ctx.hydrateTalkEmbeds(true);
+assert.equal(scripts.size,1,'Only one official Bluesky SDK can load');
+let scans=0;
+ctx.window.bluesky={scan:element=>{assert.equal(element,embedRoot);scans++;}};
+ctx.hydrateTalkEmbeds(true);
+assert.equal(scans,1,'Use the SDK scanner on refreshed Fight Talk content');
+delete ctx.document;
+delete ctx.window.bluesky;
+
 assert(!ctx.postCard({...champion,quote:undefined,summary:'Reporter explanation'}).includes('Reporter explanation'),'Never display a third-party summary in place of an original post');
 assert(!ctx.postCard(media).includes('<iframe'),'Source-linked X posts render readable cards with no blank iframe');
 assert(ctx.postCard(media).includes('Open post'),'X cards link directly to original source');

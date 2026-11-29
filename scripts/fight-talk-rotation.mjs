@@ -1,17 +1,15 @@
 /**
- * Five-minute rolling social-source scheduler for BEFN.
+ * Rolling social-source scheduler for BEFN.
  *
  * Profile identification and post retrieval are deliberately separate:
  * inclusion in this watchlist never grants permission to read a timeline.
- * The collector scans up to 84 distinct entries per five-minute slot; at
- * 1,000 entries this covers the full watchlist in 12 slots (60 minutes).
- * No persistent cursor or commit is needed simply to advance a slot.
+ * The collector scans up to 84 distinct entries per run. GitHub run numbers
+ * keep batch selection advancing despite clock delays and dropped cron ticks.
  */
 import {createHash} from 'node:crypto';
 
 export const ROLLING_BATCH_SIZE = 84;
-export const ROLLING_INTERVAL_MINUTES = 5;
-const INTERVAL_MS = ROLLING_INTERVAL_MINUTES * 60_000;
+export const ROLLING_INTERVAL_MINUTES = 30;
 const SUPPORTED = new Set(['Bluesky','Instagram','Threads','X','Facebook','Reddit']);
 const SPORTS = new Set(['boxing','mma','grappling']);
 
@@ -33,16 +31,21 @@ export function buildSocialWatchlist(config){
  }
  for(const src of config.threads?.accounts||[])add('Threads',src);
  // Stable distributed order avoids grouping all Bluesky or all blocked API
- // accounts into one five-minute batch. Never randomise on each invocation.
+ // accounts into one scheduled batch. Never randomise on each invocation.
  const hash=key=>createHash('sha256').update(key).digest().readUInt32BE(0);
  return [...found.values()].sort((a,b)=>hash(a.key)-hash(b.key)||a.key.localeCompare(b.key));
 }
 
-export function rollingSocialBatch(watchlist,at=Date.now(),size=ROLLING_BATCH_SIZE){
+export function rotationSlot(at, intervalMinutes, runNumber){
+ const run=Number(runNumber);
+ return Number.isSafeInteger(run)&&run>0?run-1:Math.floor(at/(intervalMinutes*60_000));
+}
+
+export function rollingSocialBatch(watchlist,at=Date.now(),size=ROLLING_BATCH_SIZE,runNumber){
  if(!Number.isInteger(size)||size<1)throw Error('Rolling batch size must be positive');
  const total=watchlist.length;
  const batches=Math.max(1,Math.ceil(total/size));
- const slot=Math.floor(at/INTERVAL_MS);
+ const slot=rotationSlot(at,ROLLING_INTERVAL_MINUTES,runNumber);
  const batchIndex=((slot%batches)+batches)%batches;
  const entries=watchlist.slice(batchIndex*size,(batchIndex+1)*size);
  const scheduledByPlatform={};

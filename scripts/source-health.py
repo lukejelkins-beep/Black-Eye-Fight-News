@@ -54,7 +54,7 @@ def news_rows(news, now):
         flags = []
         if not source.get("ok"):
             error = str(source.get("error", "unknown"))
-            if "HTTP Error" in error or "timed out" in error or "resolution" in error:
+            if any(term in error.lower() for term in ("http error", "timed out", "resolution", "mismatched tag", "not well-formed", "syntax error", "no element found")):
                 flags.append("BROKEN: " + error[:60])
             else:
                 flags.append("quiet: reachable but nothing recent to publish (" + error[:50] + ")")
@@ -119,6 +119,13 @@ def render(data, now):
     for r in rows:
         out.append(f"| {r['name']} | {r['sport']} | {'yes' if r['ok'] else 'NO'} | {r['held']} | {r['week']} | "
                    f"{r['photos']} | {r['newest']} | {r['lastOk']} | {cell('; '.join(r['flags'])) or '-'} |")
+    out += ["", "### Coverage by sport", ""]
+    sports = sorted({r["sport"] for r in rows if r["sport"]})
+    for sport in sports:
+        sport_rows = [r for r in rows if r["sport"] == sport]
+        unavailable = sum(not r["ok"] for r in sport_rows)
+        empty = sum(not r["held"] for r in sport_rows)
+        out.append(f"- {sport}: {unavailable} of {len(sport_rows)} checks without fresh source data. {empty} sources held no items.")
     out += ["", "## Fight Talk platforms", "",
             "| Platform | State | Posts held | Last 24 h | Last 7 days | Newest | Accounts checked | Flags |", "|---|---|---|---|---|---|---|---|"]
     for r in social_rows(talk, now, xcache):
@@ -133,8 +140,9 @@ def render(data, now):
         out.append("No ledger found.")
     out += ["", "## Publisher embed discovery", ""]
     if embedded:
-        out.append(f"Last run checked {embedded.get('publisherFeedsChecked')} of {embedded.get('publisherSourcesConfigured')} publisher feeds, "
-                   f"found {embedded.get('linksFound')} embeddable links, {embedded.get('newEmbedsVerified')} new embeds verified.")
+        out.append(f"Last run read {embedded.get('articlesChecked', 0)} of {embedded.get('publisherSourcesConfigured', 0)} source pages. "
+                   f"RSS endpoints attempted {embedded.get('publisherFeedsChecked', 0)}, failed {embedded.get('publisherFeedsFailed', 0)}. "
+                   f"Found {embedded.get('linksFound', 0)} links and verified {embedded.get('newEmbedsVerified', 0)} new embeds.")
     else:
         out.append("No embed data found.")
     flagged = sum(1 for r in rows if r["flags"])

@@ -9,6 +9,9 @@ Format: date — decision — who — where it shows up.
 - It commits by itself rather than opening a draft PR each week (owner: "Itself"), because it only recalculates data already on `main`.
 - Owner chose "Monthly history refresh", then asked for weekly — PR for branch feat/rating-timeline-monthly-20261129.
 
+## 2026-11-30 — Fight Talk refreshes Bluesky embeds without reloading the SDK
+- Load the official Bluesky script once and use its scanner for newly rendered cards. Old posts waiting for a confirmed CID stay on the original-source fallback until ready.
+
 ## 2026-11-29 — "KO/TKO" result tile wraps instead of clipping
 - Owner, 29 Nov 2026 (picked "Fix KO/TKO tile clipping"): in the profile's last-five strip a "KO/TKO" tile (a stoppage not yet classified) was cut to "KO/TK" at phone width. Now it breaks after the slash onto two lines inside the same 32 px tile ("KO/" over "TKO"). No new size, colour or font; KO, TKO, SUB and DEC tiles are unchanged. Shows on UFC fighter profiles.
 ## 2026-11-29 — Next fight is a box in the profile hero, shown only when a bout is booked

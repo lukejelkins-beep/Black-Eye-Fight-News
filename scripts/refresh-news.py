@@ -13,7 +13,7 @@ from html.parser import HTMLParser
 from concurrent.futures import ThreadPoolExecutor
 import time
 SOURCES=[
- ('World Boxing News','boxing','https://www.worldboxingnews.net/feed/'),
+ ('World Boxing News','boxing','https://www.worldboxingnews.com/feed/'),
  ('MMA Fighting','mma','https://www.mmafighting.com/rss/index.xml'),
  ('MMA Junkie','mma','https://mmajunkie.usatoday.com/feed/'),
  ('Sherdog','mma','https://www.sherdog.com/rss/news.xml'),
