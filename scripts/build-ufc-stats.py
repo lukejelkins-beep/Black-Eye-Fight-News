@@ -519,7 +519,8 @@ def aggregate(fights: list[dict], weights: list[float] | None = None) -> dict:
     out["winRate"] = round(out["W"] / decided, 4) if decided else None
     out["finishedLosses"] = sum(out["lossesBy"][m] for m in STRIKE_FINISHES) + out["lossesBy"]["sub"]
     # Recency-weighted finish shares (equal to plain shares when unweighted). koWinShare / koLossShare keep counting
-    # every KO and TKO together, as the ratings always have; the KO-only and TKO-only shares sit beside them.
+    # every KO and TKO together, as the ratings always have (owner, 29 Nov 2026: "Keep KO+TKO"); the KO-only and
+    # TKO-only shares sit beside them and feed no rating.
     def share(value):
         return round(value / w_fights, 4) if w_fights else None
     out["koWinShare"] = share(w_wins["strike"])
