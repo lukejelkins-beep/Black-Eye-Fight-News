@@ -2890,6 +2890,95 @@ def public_events(cards,profiles,today):
             "source":"UFCalendar","note":"Selected dated facts for BEFN cards; not a full API feed.",
             "events":events}
 
+# --- Market odds (owner, 29 Nov 2026: docs/ufc-prediction-odds-calibration-trial-20261129.md) ---------------------
+# One GET /v1/events/{id}/odds per UFC card. UFCalendar's terms allow storing odds, using them in our own model and
+# publishing its outputs, but not handing them on as a dataset or feed. The repository is public, so:
+#   * upcoming cards: only the de-vigged probability, source count and time, for cards in the next three weeks, are
+#     committed (MARKET_ODDS), and each card is dropped two days after it is held;
+#   * history (closing lines of past cards, for fitting and checking the model): ODDS_HISTORY outside data/, kept in
+#     the workflow's private Actions cache and never committed (.gitignore).
+MARKET_ODDS = ROOT / "data/ufc-market-odds.json"
+ODDS_HISTORY = Path(os.getenv("BEFN_ODDS_HISTORY", str(ROOT / ".cache/ufc-odds-history.json")))
+ODDS_UPCOMING_PER_RUN = 6
+ODDS_HISTORY_PER_RUN = 30
+ODDS_HISTORY_FROM = "2023-10-01"   # the prediction walk-forward's first training quarter
+ODDS_AHEAD_DAYS = 21
+
+def odds_point(raw):
+    """A consensus point reduced to what the model uses: the margin-free probability for corner a."""
+    if not isinstance(raw,dict):return None
+    p=raw.get("fair_probability_a")
+    if type(p) not in (int,float) or not 0<p<1:return None
+    src=raw.get("sources")
+    return {"pA":round(float(p),4),"sources":src if type(src) is int and src>=0 else None,
+            "recordedAt":safe(raw.get("recorded_at"),40) or None}
+
+def odds_card(payload):
+    data=(payload or {}).get("data")
+    fights=data.get("fights") if isinstance(data,dict) else data if isinstance(data,list) else None
+    if not isinstance(fights,list):return None
+    out=[]
+    for f in fights:
+        if not isinstance(f,dict):continue
+        a,b=ref(f.get("fighter_a")),ref(f.get("fighter_b"))
+        fid=positive(f.get("fight_id")) or positive(f.get("id"))
+        if not (a and b and fid):continue
+        out.append({"fightId":fid,"status":safe(f.get("status"),20),
+                    "a":{"name":a["name"],"slug":a["slug"]},"b":{"name":b["name"],"slug":b["slug"]},
+                    "consensus":odds_point(f.get("consensus")),"opening":odds_point(f.get("opening")),
+                    "closing":odds_point(f.get("closing"))})
+    meta=(payload or {}).get("meta")
+    return {"bouts":out,"checkedAt":safe((meta or {}).get("checked_at") if isinstance(meta,dict) else "",40) or None}
+
+def odds_due(prior,event,now):
+    """Re-read an upcoming card every 2 hours in its last 2 days (the provider refreshes every 30 minutes then),
+    every 12 hours before that."""
+    if not prior:return True
+    try:
+        last=dt.datetime.fromisoformat(prior.replace("Z","+00:00"))
+        start=dt.datetime.fromisoformat((event.get("startAt") or event["date"]+"T00:00:00").replace("Z","+00:00"))
+    except (AttributeError,KeyError,TypeError,ValueError):
+        return True
+    if start.tzinfo is None:start=start.replace(tzinfo=dt.timezone.utc)
+    gap=2*3600 if (start-now).total_seconds()<=48*3600 else 12*3600
+    return (now-last).total_seconds()>=gap
+
+def collect_odds(client,state,market,history,today,now=None):
+    now=now or dt.datetime.now(dt.timezone.utc)
+    ufc=[(k,e) for k,e in state["eventIndex"].items() if e.get("org")=="ufc" and e.get("date")]
+    horizon=(today+dt.timedelta(days=ODDS_AHEAD_DAYS)).isoformat()
+    upcoming=sorted([(k,e) for k,e in ufc if e.get("upcoming") and today.isoformat()<=e["date"]<=horizon],
+                    key=lambda kv:kv[1]["date"])
+    checked=state.setdefault("oddsCheckedAt",{})
+    spent={"upcoming":0,"history":0}
+    for k,e in upcoming:
+        if client.remaining<=0 or client.stopped or spent["upcoming"]>=ODDS_UPCOMING_PER_RUN:break
+        if not odds_due(checked.get(k),e,now):continue
+        card=odds_card(client.call("/events/"+e["id"]+"/odds"))
+        spent["upcoming"]+=1
+        checked[k]=now.isoformat(timespec="seconds")
+        if card is None:continue
+        market["events"][k]={"eventId":e["id"],"title":e.get("title"),"date":e["date"],"startAt":e.get("startAt"),
+                             "fetchedAt":checked[k],"checkedAt":card["checkedAt"],
+                             "bouts":[{"fightId":x["fightId"],"a":x["a"],"b":x["b"],**(x["consensus"] or {"pA":None})}
+                                      for x in card["bouts"]]}
+    # History: settled cards once, newest first, so the model's test window fills before older training quarters.
+    done=history.setdefault("events",{})
+    # By date, not the upcoming flag: an index entry can keep upcoming=True after its card is held.
+    past=sorted([(k,e) for k,e in ufc if ODDS_HISTORY_FROM<=e["date"]<
+                 (today-dt.timedelta(days=1)).isoformat() and k not in done],key=lambda kv:kv[1]["date"],reverse=True)
+    for k,e in past:
+        if client.remaining<=0 or client.stopped or spent["history"]>=ODDS_HISTORY_PER_RUN:break
+        card=odds_card(client.call("/events/"+e["id"]+"/odds"))
+        spent["history"]+=1
+        if card is None:continue
+        done[k]={"eventId":e["id"],"title":e.get("title"),"date":e["date"],"fetchedAt":now.isoformat(timespec="seconds"),
+                 "bouts":card["bouts"]}
+    cutoff=(today-dt.timedelta(days=2)).isoformat()
+    market["events"]={k:v for k,v in market["events"].items() if v.get("date","")>=cutoff}
+    for k in [k for k in checked if k not in market["events"] and k not in dict(upcoming)]:checked.pop(k,None)
+    return spent
+
 def main():
     today=dt.datetime.now(dt.timezone.utc).date()
     state=read(PROGRESS,default_progress())
@@ -2936,6 +3025,20 @@ def main():
     if client.bootstrap():
         read_events(client,state,today)
         visible=collect_cards(client,state,cards,today)
+        market=read(MARKET_ODDS,{"schema":1,"events":{}})
+        market.setdefault("events",{})
+        history=read(ODDS_HISTORY,{"schema":1,"events":{}})
+        odds_spent=collect_odds(client,state,market,history,today)
+        market.update({"schema":1,"source":"UFCalendar consensus line (mean across tracked sportsbooks), margin removed",
+                       "note":"Win probability for corner a only, for BEFN's own prediction model. Upcoming cards; "
+                              "each card is dropped two days after it is held. Not betting advice.",
+                       "updatedAt":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")})
+        write(MARKET_ODDS,market)
+        history["updatedAt"]=market["updatedAt"]
+        write(ODDS_HISTORY,history)
+        if any(odds_spent.values()):
+            print("UFCalendar odds: upcoming cards=%s, settled cards=%s, history cards held=%s" %
+                  (odds_spent["upcoming"],odds_spent["history"],len(history["events"])))
         coverage=read(COVERAGE,{})
         searched=collect_targeted_ufc_history(client,state,coverage,today)
         if searched:print("UFCalendar targeted UFC history lookups:",searched)
