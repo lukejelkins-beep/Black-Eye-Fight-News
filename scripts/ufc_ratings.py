@@ -39,6 +39,8 @@ from pathlib import Path as _Path
 # striking counts strikes absorbed, strike defence and knockdowns absorbed; wrestling counts takedown defence and control
 # conceded; grappling counts submissions conceded. "defence" stays in specs() for the fight-card tiles only.
 SKILLS = ("striking", "grappling", "wrestling")
+# Stoppages by strikes: knocked out, stopped by referee/doctor/corner, and the provider's still-lumped KO/TKO.
+STRIKE_FINISHES = ("ko", "tko", "ko_tko")
 OVERALL_WEIGHTS = {"striking": .25, "grappling": .15, "wrestling": .20, "defence": .25, "form": .15}
 MIN_STAT_FIGHTS = 3          # complete-stat UFC fights needed before any skill is rated
 MIN_ROSTER = 20              # a skill needs this many rated fighters to rank anyone
@@ -309,7 +311,7 @@ def result_margin(bout: dict, p: dict) -> float:
     title = p.get("title", 1.0) if bout.get("titleFight") else 1.0
     if bout["outcome"] == "D":
         return title
-    if bout.get("method") in ("ko", "sub"):
+    if bout.get("method") in (*STRIKE_FINISHES, "sub"):
         return p["finish"] * title
     if bout.get("method") == "dec" and str(bout.get("methodDetail") or "").lower() in ("split", "majority"):
         return p["split"] * title

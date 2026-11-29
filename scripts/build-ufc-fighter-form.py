@@ -109,7 +109,7 @@ def clamp(x, lo=0.0, hi=1.0):
 
 
 def finished(f) -> bool:
-    return f.get("method") in ("ko", "sub", "dq")
+    return f.get("method") in ("ko", "tko", "ko_tko", "sub", "dq")
 
 
 def is_split(f) -> bool:
@@ -243,7 +243,7 @@ def dominance(f) -> float:
     rnd = f.get("endRound") or 3
     if out == "D":
         return .50
-    if method in ("ko", "sub"):
+    if method in ("ko", "tko", "ko_tko", "sub"):
         if out == "W":
             return 1.00 if rnd <= 1 else .92 if rnd == 2 else .85 if rnd == 3 else .80
         return 0.0 if rnd <= 2 else .05
@@ -376,9 +376,9 @@ def loss_cap(fighter, history, ratings):
     run = streak(history, "L")
     run_pen = 0 if run <= 1 else 5 if run == 2 else 10
     stopped_again = 0
-    if last.get("method") in ("ko", "sub"):
+    if last.get("method") in ("ko", "tko", "ko_tko", "sub"):
         since = add_months(last["date"], -24)
-        if any(f["outcome"] == "L" and f.get("method") in ("ko", "sub") and since <= f["date"] for f in dec[1:]):
+        if any(f["outcome"] == "L" and f.get("method") in ("ko", "tko", "ko_tko", "sub") and since <= f["date"] for f in dec[1:]):
             stopped_again = 5
     return LOSS_CAP_START - opp_pen - manner - run_pen - stopped_again
 

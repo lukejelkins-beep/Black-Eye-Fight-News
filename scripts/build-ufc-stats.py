@@ -12,6 +12,8 @@ Inputs
   data/ufc-free-round-stats.json       per-round statistics from the free UFCStats
                                        export for those same later fights
   data/ufcalendar-judging-research.json judges' scorecards for decisions
+  data/ko-tko-classifications.json     KO or TKO for each UFC bout the provider lumps as ko_tko
+                                       (checked one by one against the Wikipedia event page)
   data/ufc-divisions.json              official division rosters, ranks, champions
   data/ufc-bout-weight-classes.json    division of each fighter's latest labelled bout (free UFCStats)
   data/ufc-fighter-v3.json + data/ufc-*-profiles.json  fallback divisions
@@ -79,11 +81,39 @@ PAIRS = (  # landed must never exceed attempted
     ("takedowns", "takedownAttempts"),
 )
 METHODS = {
-    "ko_tko": "ko", "submission": "sub", "technical_submission": "sub",
+    "ko_tko": "ko_tko", "submission": "sub", "technical_submission": "sub",
     "decision_unanimous": "dec", "decision_split": "dec",
     "decision_majority": "dec", "decision": "dec",
     "draw": "draw", "no_contest": "nc", "dq": "dq",
 }
+# A stoppage by strikes is "ko" (knocked out) or "tko" (stopped by the referee, doctor or corner) where the bout is in
+# data/ko-tko-classifications.json; otherwise it stays "ko_tko" (the provider's lumped code, shown as "KO/TKO"): a
+# bout the research left unresolved, a fight newer than the research, or a UFCStats-only result. Never guessed.
+STRIKE_FINISHES = ufc_ratings.STRIKE_FINISHES
+_KO_TKO_SPLIT: dict | None = None
+
+
+def ko_tko_split(path: Path | None = None) -> dict[str, str]:
+    """boutId -> "ko" / "tko" from the KO/TKO research file; an unresolved bout is left out (stays "ko_tko")."""
+    global _KO_TKO_SPLIT
+    if path is None and _KO_TKO_SPLIT is not None:
+        return _KO_TKO_SPLIT
+    try:
+        rows = json.loads((path or DATA / "ko-tko-classifications.json").read_text(encoding="utf-8"))["rows"]
+    except (OSError, ValueError, KeyError):
+        rows = []
+    out = {str(r["boutId"]): {"KO": "ko", "TKO": "tko"}[r["classification"]]
+           for r in rows if r.get("classification") in ("KO", "TKO")}
+    if path is None:
+        _KO_TKO_SPLIT = out
+    return out
+
+
+def split_strike_method(method: str | None, bout_id) -> str | None:
+    """The lumped ko_tko code made KO or TKO where the bout has been classified."""
+    if method != "ko_tko":
+        return method
+    return ko_tko_split().get(str(bout_id), "ko_tko")
 
 
 FEEDER_EVENT = re.compile(r"contender\s+series|\bdwcs\b|road\s+to\s+ufc", re.I)
@@ -216,7 +246,7 @@ def clean_side(side: dict | None) -> dict | None:
 def build_fight(archive_fight: dict, bout: dict, scorecard: dict | None) -> dict | None:
     """Join one archived fight with its official result, in progress corner order."""
     result = bout.get("result") or {}
-    method = METHODS.get(result.get("method") or "")
+    method = split_strike_method(METHODS.get(result.get("method") or ""), bout.get("id"))
     if bout.get("status") != "completed" and method not in ("nc", "draw"):
         return None
     a, b = bout["a"], bout["b"]
@@ -433,22 +463,26 @@ def aggregate(fights: list[dict], weights: list[float] | None = None) -> dict:
     """Totals and rates over a set of fights (each from the fighter's perspective)."""
     weights = weights or [1.0] * len(fights)
     out = {"fights": len(fights), "W": 0, "L": 0, "D": 0, "NC": 0,
-           "winsBy": {"ko": 0, "sub": 0, "dec": 0, "dq": 0}, "lossesBy": {"ko": 0, "sub": 0, "dec": 0, "dq": 0},
+           "winsBy": {"ko": 0, "tko": 0, "ko_tko": 0, "sub": 0, "dec": 0, "dq": 0},
+           "lossesBy": {"ko": 0, "tko": 0, "ko_tko": 0, "sub": 0, "dec": 0, "dq": 0},
            "titleFights": 0}
     own, opp, seconds, stat_fights = {}, {}, 0.0, 0
     pace = {"r1": [0.0, 0.0], "later": [0.0, 0.0]}  # [sig attempts, minutes]
     rounds_scored = rounds_won = rounds_10_8 = 0
     unsound = set()  # "target" / "position": a round whose parts do not add up to the strikes landed
-    w_fights, w_wins, w_sub_losses, w_ko_losses = 0.0, {"ko": 0.0, "sub": 0.0}, 0.0, 0.0
+    # strike = every KO, TKO and still-lumped KO/TKO together (what the ratings use); ko / tko = the split ones only
+    w_fights = 0.0
+    w_wins = {"strike": 0.0, "ko": 0.0, "tko": 0.0, "sub": 0.0}
+    w_losses = {"strike": 0.0, "ko": 0.0, "tko": 0.0, "sub": 0.0}
     for fight, w in zip(fights, weights):
         if fight["outcome"] != "NC":
             w_fights += w
-            if fight["outcome"] == "W" and fight["method"] in w_wins:
-                w_wins[fight["method"]] += w
-            if fight["outcome"] == "L" and fight["method"] == "sub":
-                w_sub_losses += w
-            if fight["outcome"] == "L" and fight["method"] == "ko":
-                w_ko_losses += w
+            tally = w_wins if fight["outcome"] == "W" else w_losses if fight["outcome"] == "L" else None
+            if tally is not None:
+                if fight["method"] in STRIKE_FINISHES:
+                    tally["strike"] += w
+                if fight["method"] in ("ko", "tko", "sub"):
+                    tally[fight["method"]] += w
         out[fight["outcome"]] += 1
         out["titleFights"] += 1 if fight["titleFight"] else 0
         if fight["outcome"] == "W" and fight["method"] in out["winsBy"]:
@@ -478,17 +512,23 @@ def aggregate(fights: list[dict], weights: list[float] | None = None) -> dict:
                 rounds_won += 1 if mine > theirs else 0
                 rounds_10_8 += 1 if mine - theirs >= 2 else 0
     decided = out["W"] + out["L"]
-    finishes = out["winsBy"]["ko"] + out["winsBy"]["sub"]
+    finishes = sum(out["winsBy"][m] for m in STRIKE_FINISHES) + out["winsBy"]["sub"]
     out["statFights"] = stat_fights
     out["cageSeconds"] = round(seconds, 1)
     out["finishRate"] = round(finishes / out["W"], 4) if out["W"] else None
     out["winRate"] = round(out["W"] / decided, 4) if decided else None
-    out["finishedLosses"] = out["lossesBy"]["ko"] + out["lossesBy"]["sub"]
-    # Recency-weighted finish shares (equal to plain shares when unweighted).
-    out["koWinShare"] = round(w_wins["ko"] / w_fights, 4) if w_fights else None
-    out["subWinShare"] = round(w_wins["sub"] / w_fights, 4) if w_fights else None
-    out["subLossShare"] = round(w_sub_losses / w_fights, 4) if w_fights else None
-    out["koLossShare"] = round(w_ko_losses / w_fights, 4) if w_fights else None
+    out["finishedLosses"] = sum(out["lossesBy"][m] for m in STRIKE_FINISHES) + out["lossesBy"]["sub"]
+    # Recency-weighted finish shares (equal to plain shares when unweighted). koWinShare / koLossShare keep counting
+    # every KO and TKO together, as the ratings always have (owner, 29 Nov 2026: "Keep KO+TKO"); the KO-only and
+    # TKO-only shares sit beside them and feed no rating.
+    def share(value):
+        return round(value / w_fights, 4) if w_fights else None
+    out["koWinShare"] = share(w_wins["strike"])
+    out["subWinShare"] = share(w_wins["sub"])
+    out["subLossShare"] = share(w_losses["sub"])
+    out["koLossShare"] = share(w_losses["strike"])
+    out["knockoutWinShare"], out["tkoWinShare"] = share(w_wins["ko"]), share(w_wins["tko"])
+    out["knockoutLossShare"], out["tkoLossShare"] = share(w_losses["ko"]), share(w_losses["tko"])
     out["effectiveFights"] = round(sum(w for f, w in zip(fights, weights) if f["statsComplete"] and f["rounds"]), 3)
 
     def known(side, key):
@@ -763,7 +803,7 @@ def certified_no_contests(fights: list, skipped: dict) -> list:
 def source_method(text) -> str | None:
     """UFCStats method text (as the register keeps it in sourceMethod) -> the build's method code; unknown -> None."""
     t = str(text or "").lower()
-    return ("ko" if t.startswith("ko") or "tko" in t else "sub" if t.startswith("sub") else
+    return ("ko_tko" if t.startswith("ko") or "tko" in t else "sub" if t.startswith("sub") else
             "dec" if t.startswith("decision") else "dq" if t.startswith("dq") or "disqualif" in t else None)
 
 

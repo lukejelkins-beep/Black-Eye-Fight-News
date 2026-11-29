@@ -691,7 +691,7 @@
  // page is made from that fighter's own stats file and nothing else. These are
  // not added to the Fighters directory, and certify nothing.
  const statsProfiles=new Map();
- const STATS_METHOD={ko:"KO/TKO",sub:"Submission",dec:"Decision",draw:"Draw",nc:"No contest",dq:"DQ"};
+ const STATS_METHOD={ko:"KO",tko:"TKO",ko_tko:"KO/TKO",sub:"Submission",dec:"Decision",draw:"Draw",nc:"No contest",dq:"DQ"};
  function statsProfile(id,ready){
   const slug=/^ufc--([a-z0-9-]+)$/.exec(id||"")?.[1];
   if(!slug)return null;
@@ -1477,7 +1477,7 @@
   const [methodDetail="",rest=""]=resultText.split(" · ");
   const rd=/R(\d+)\s*([\d:]+)?/.exec(rest);
   const short=R.shortNames(names);
-  const methodWord=model?({ko:"KO/TKO",sub:"submission",dec:"decision"}[model.fight.method]||""):/^ko/i.test(methodDetail)?"KO/TKO":/^sub/i.test(methodDetail)?"submission":methodDetail.replace(/\s*\(.*$/,"").toLowerCase();
+  const methodWord=model?({ko:"KO",tko:"TKO",ko_tko:"KO/TKO",sub:"submission",dec:"decision"}[model.fight.method]||""):/^ko/i.test(methodDetail)?"KO/TKO":/^sub/i.test(methodDetail)?"submission":methodDetail.replace(/\s*\(.*$/,"").toLowerCase();
   const paren=/\(([^)]+)\)/.exec(methodDetail)?.[1]||"";
   const hero=R.heroHTML(sides,{winner:winner>=0?winner:null,
    kicker:model?"Final · Round "+model.fight.endRound+(model.fight.endTime?" · "+model.fight.endTime:""):rd?"Final · Round "+rd[1]+(rd[2]?" · "+rd[2]:""):"Final",
@@ -1489,7 +1489,7 @@
   const FC=window.BEFNFinishClips;
   if(FC&&winner>=0&&dateISO){
    FC.load().then(()=>{if(!clipsReady){clipsReady=true;update();}});
-   const clip=FC.forBout({fighter:names[winner],opponent:names[1-winner],date:dateISO,outcome:"W",method:model?(model.fight.method==="ko"?"KO/TKO":model.fight.method==="sub"?"Submission":""):methodDetail});
+   const clip=FC.forBout({fighter:names[winner],opponent:names[1-winner],date:dateISO,outcome:"W",method:model?(["ko","tko","ko_tko"].includes(model.fight.method)?"KO/TKO":model.fight.method==="sub"?"Submission":""):methodDetail});
    if(clip)video=R.videoHTML(clip,sides,FC.LABEL,winner);
   }
   const lastFive=stats[0]&&stats[1]&&dateISO?R.lastFiveHTML([R.lastFive(stats[0],dateISO),R.lastFive(stats[1],dateISO)],names):"";
@@ -1751,7 +1751,8 @@
   const keyNumbers=[];
   if(c?.fights)keyNumbers.push({value:c.W+"–"+c.L+(c.D?"–"+c.D:""),label:"UFC record"});
   if(c?.W&&Number.isFinite(c.finishRate))keyNumbers.push({value:Math.round(c.finishRate*100)+"%",label:"Finish rate"});
-  if(l5?.fights>=3&&Number.isInteger(l5.winsBy?.ko))keyNumbers.push({value:String(l5.winsBy.ko),label:"KO/TKO wins in last "+l5.fights});
+  const l5ko=["ko","tko","ko_tko"].map(k=>l5?.winsBy?.[k]).filter(Number.isInteger);
+  if(l5?.fights>=3&&Number.isInteger(l5.winsBy?.ko))keyNumbers.push({value:String(l5ko.reduce((a,b)=>a+b,0)),label:"KO/TKO wins in last "+l5.fights});
   if(c?.judging&&Number.isFinite(c.judging.roundWinRate))keyNumbers.push({value:Math.round(c.judging.roundWinRate*100)+"%",label:"Rounds won on the cards"});
   else if(Number.isFinite(c?.rates?.diffPm))keyNumbers.push({value:(c.rates.diffPm>0?"+":"")+c.rates.diffPm.toFixed(2),label:"Strike difference per min"});
   const skills=[];

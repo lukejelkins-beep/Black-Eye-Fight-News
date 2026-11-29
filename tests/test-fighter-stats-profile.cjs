@@ -27,7 +27,9 @@ assert.equal(sp.findFight(stats,{boutId:"9"}).opponent,"Alpha Bravo");
 assert.equal(sp.findFight(stats,{date:"2026-03-02",opponent:"Charlie  Delta"}).boutId,"8");
 assert.equal(sp.findFight(stats,{date:"2026-03-05",opponent:"Charlie Delta"}),null,"never matches beyond one day");
 assert.equal(sp.methodText(stats.fights[0]),"Decision (split)");
-assert.equal(sp.methodText(stats.fights[1]),"KO/TKO · R1 2:10");
+assert.equal(sp.methodText(stats.fights[1]),"KO · R1 2:10");
+assert.equal(sp.methodText({...stats.fights[1],method:"tko"}),"TKO · R1 2:10");
+assert.equal(sp.methodText({...stats.fights[1],method:"ko_tko"}),"KO/TKO · R1 2:10","an unclassified stoppage keeps the lumped label");
 
 const glance=sp.glance(stats);
 assert.match(glance,/2–1/);assert.match(glance,/50%/);assert.match(glance,/67%/);
@@ -45,7 +47,8 @@ assert.match(solo,/bsp-table is-solo/,"no division file: the fighter's numbers a
 assert.doesNotMatch(solo,/average/);
 const panel=sp.statsPanel(stats,null,divisions);
 assert.match(panel,/aria-pressed="true">Last 5/);
-assert.match(panel,/2–1 · 1 KO\/TKO · 0 sub/,"window record in the table head");
+assert.match(panel,/2–1 · 1 KO · 0 TKO · 0 sub/,"window record in the table head");
+assert.doesNotMatch(panel,/KO\/TKO/,"no lumped count when every stoppage is classified");
 assert.match(panel,/<span>Test<\/span><span>Welterweight<\/span>/,"columns: fighter, division");
 assert.match(panel,/Sig\. strikes landed \/ min[^]*?4\.20<\/b><span class="bsp-row-avg">3\.90/,"last-5 number beside the 36-month average");
 assert.match(panel,/is-better/);
