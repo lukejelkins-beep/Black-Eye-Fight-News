@@ -179,7 +179,8 @@
   const unbeaten=rec&&rec.l===0&&rec.w>0&&!(rec.d>0)?[{text:"Unbeaten",gold:!gold.length}]:[];
   const pills=gold.concat(unbeaten,plain);
   const next=nextFightFor(slug,kind,x.upcoming,today);
-  const form=recent.map(r=>r.outcome).filter(Boolean);
+  const formRows=recent.filter(r=>r.outcome);
+  const form=formRows.map(r=>r.outcome),formMethods=formRows.map(r=>r.method||"");
   // Key numbers: four at most, each only when the data holds it.
   let keys=[];
   if(ufc)keys=ins.keyNumbers.slice(0,4);
@@ -209,13 +210,20 @@
    crumb:[kind==="boxing"?"Boxing":"MMA",kind==="boxing"?"":promotion,division].filter(Boolean).join(" · "),
    eyebrow:[kind==="boxing"?"Boxing":promotion||"MMA",division].filter(Boolean).join(" · "),
    record:rec?rec.text:"",recordSmall:rec&&rec.kos!==null?rec.kos+" KOs":rec?recordLabel:"",
-   pills,next,rating:ufc?ins.rating:null,form,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
+   pills,next,rating:ufc?ins.rating:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
    keyNumbers:keys,recent,fights,skills:ufc?ins.skills:(ins&&ins.ratings||[]).map(r=>({label:r.label,score:r.score})),
    credentials:ins&&ins.credentials||"",about};
  }
 
  // ---------- HTML ----------
- const chip=o=>'<b class="befn-pa-chip is-'+(o==="W"?"w":o==="L"?"l":"d")+'">'+esc(o)+'</b>';
+ const chip=o=>'<b class="befn-pa-chip is-'+(o==="W"?"w":o==="L"?"l":o==="NC"?"nc":"d")+'">'+esc(o)+'</b>';
+ // Result tile for the last-five strip (owner, 29 Nov 2026): green win, red loss, grey draw, outlined no contest, with
+ // the method under W and L. UFCStats does not split KO from TKO, so both read KO/TKO.
+ const methodShort=t=>{t=String(t||"");return /\bdq\b|disqualif/i.test(t)?"DQ":/sub/i.test(t)?"SUB":/ko|tko|stoppage|doctor/i.test(t)?"KO/TKO":/dec/i.test(t)?"DEC":"";};
+ const tile=(o,method)=>{const k=o==="W"?"w":o==="L"?"l":o==="NC"?"nc":"d",how=(o==="W"||o==="L")?methodShort(method):"";
+  // Colour says win or loss (owner, 29 Nov 2026), so the tile shows only how: DEC, KO/TKO, SUB; DRAW and NC say themselves.
+  return '<span class="befn-pa-tile is-'+k+'">'+esc(k==="d"?"DRAW":k==="nc"?"NC":how||o)+'</span>';};
+ const tileWords=(o,method)=>(o==="W"?"Win":o==="L"?"Loss":o==="NC"?"No contest":"Draw")+((o==="W"||o==="L")&&methodShort(method)?" by "+({DEC:"decision",SUB:"submission","KO/TKO":"KO or TKO",DQ:"disqualification"}[methodShort(method)]):"");
  function oppFace(name,h){
   const url=(h.localImage&&h.localImage(name,"thumb"))||"";
   return '<span class="befn-pa-face" aria-hidden="true"><i>'+esc(initials(name))+'</i>'+
@@ -230,7 +238,7 @@
  }
  function sideHTML(m){
   if(!m.rating&&!m.form.length)return "";
-  const chips=m.form.length?'<div class="befn-pa-form" role="img" aria-label="'+esc(m.formLabel+", newest first: "+m.form.join(" "))+'">'+m.form.map(chip).join("")+'</div>':"";
+  const chips=m.form.length?'<div class="befn-pa-form" role="img" aria-label="'+esc(m.formLabel+", newest first: "+m.form.map((o,i)=>tileWords(o,(m.formMethods||[])[i])).join(", "))+'">'+m.form.map((o,i)=>tile(o,(m.formMethods||[])[i])).join("")+'</div>':"";
   if(m.rating){
    const r=m.rating,who=r.pool==="women"?"woman":"man",group=r.pool==="women"?"women":r.pool==="men"?"men":"fighters";
    // Scoring rule book (owner, 28 Nov 2026): the rating is the chance to beat an average UFC fighter of the same sex;
@@ -239,13 +247,14 @@
     '<div class="befn-pa-scoreline"><strong class="befn-v3-score befn-pa-notyet">Not rated yet</strong>'+
     '<p class="befn-pa-standing">'+esc(Number.isInteger(r.fights)?r.fights:0)+' of 3 UFC fights with full statistics</p></div>'+
     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
-   const ch=Number.isFinite(r.change)?'<span class="befn-pa-move'+(r.change>0?' is-up':r.change<0?' is-down':'')+'">12 months '+(r.change>0?'+':r.change<0?'−':'±')+Math.abs(r.change).toFixed(1)+' pts</span>':'';
-   return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN rating"><span class="befn-pa-label">BEFN rating'+(Number.isInteger(r.fights)&&r.fights<5?' · <em class="befn-early">Early</em>':'')+'</span>'+
-    '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(Number.isFinite(r.value)?r.value.toFixed(1):r.value)+'<small>%</small></strong>'+
-    // Panel, 28 Nov 2026: the 50% mark sits beside the number, and Early says what it means where it appears.
-    '<p class="befn-pa-standing">Chance to beat an average UFC '+who+' · 50% is average</p>'+
-    (Number.isInteger(r.fights)&&r.fights<5?'<p class="befn-pa-standing befn-pa-early-note">Early: rated on '+esc(r.fights)+' UFC fights with full statistics, so it can move more</p>':'')+
-    (r.rank&&r.of?'<p class="befn-pa-standing">#'+esc(r.rank)+' of '+esc(r.of)+' rated UFC '+group+ch+'</p>':ch?'<p class="befn-pa-standing">'+ch+'</p>':'')+'</div>'+
+   // One score (owner, 29 Nov 2026: "Gane is an 80"): the BEFN rating as a whole number out of 100, with the fighter's
+   // place in their division under it. What the number means is in "How the rating works", not repeated here.
+   // One decimal (owner, 29 Nov 2026): whole numbers left many fighters looking tied.
+   const score=Number.isFinite(r.value)?r.value.toFixed(1):r.value;
+   return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN score '+esc(score)+' out of 100"><span class="befn-pa-label">BEFN score'+(Number.isInteger(r.fights)&&r.fights<5?' · <em class="befn-early">Early</em>':'')+'</span>'+
+    '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(score)+'<small>/100</small></strong>'+
+    (r.divRank&&r.divOf&&m.division?'<p class="befn-pa-standing befn-pa-divrank"><b>#'+esc(r.divRank)+' of '+esc(r.divOf)+' '+esc(divWord(m.division,true))+'</b></p>':'')+
+    (Number.isInteger(r.fights)&&r.fights<5?'<p class="befn-pa-standing befn-pa-early-note">Early: '+esc(r.fights)+' UFC fights with full statistics, so it can move more</p>':'')+'</div>'+
     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
   }
   return '<aside class="befn-pro-score befn-pa-score is-form" aria-label="Recent form"><span class="befn-pa-label">Recent form</span>'+
@@ -339,6 +348,10 @@
  function gymsOf(m){
   const g=m&&m.ufc&&typeof data!=="undefined"&&data.gyms?data.gyms[foldName(m.name)]:null;
   return Array.isArray(g)&&g.length?g:null;
+ }
+ function divWord(division,plural){
+  const w=String(division).trim().toLowerCase().replace(/^women['’]s\s+/,"women’s ");
+  return plural?w.replace(/weight$/,"weights"):w;
  }
  function gymHTML(m){
   const g=gymsOf(m);

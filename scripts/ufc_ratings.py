@@ -441,6 +441,29 @@ def win_chance(rating, pool: str = "men", digits: int = 1):
     return round(100 / (1 + math.exp(-k * (rating - HEADLINE_CENTRE))), digits)
 
 
+def division_standing(ratings: dict, division_of: dict) -> None:
+    """Add each rated fighter's place in their own division to their ratings, in place (owner, 29 Nov 2026).
+
+    divisionRank / divisionOf: order by headline rating among the division's rated fighters (those with an overallRank).
+    divisionWin: chance in 100 to beat the division's average rated fighter, from the same headline rating and the same
+    win curve as "overall", so it is the overall rating measured against that division instead of the whole pool.
+    The overall number is unchanged; this is for reading a profile, not for comparing across divisions.
+    """
+    groups = {}
+    for slug, r in ratings.items():
+        div = division_of.get(slug)
+        if r and div and r.get("overallRank") and r.get("overallRating") is not None:
+            groups.setdefault(div, []).append(slug)
+    for div, slugs in groups.items():
+        slugs.sort(key=lambda s: (-ratings[s]["overallRating"], s))
+        mean = sum(ratings[s]["overallRating"] for s in slugs) / len(slugs)
+        for i, s in enumerate(slugs, 1):
+            r = ratings[s]
+            k = WIN_K.get(r.get("pool") or "men", WIN_K["men"])
+            r["divisionRank"], r["divisionOf"] = i, len(slugs)
+            r["divisionWin"] = round(100 / (1 + math.exp(-k * (r["overallRating"] - mean))))
+
+
 def win_parts(rating, age_pts: float, height_pts: float, pool: str = "men") -> dict:
     """How the headline chance is built, each part in points of win chance and rounded so they add to it as shown:
     results and skills alone, then the age adjustment, then the height adjustment."""

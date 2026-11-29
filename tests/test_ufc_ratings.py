@@ -461,3 +461,20 @@ class WindowedResults(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_division_standing_ranks_within_division_only():
+    """Rank, size and chance to beat the division's average, from the headline rating; unrated fighters are skipped."""
+    R = r
+    ratings = {
+        "a": {"overallRating": 1700.0, "overallRank": 3, "pool": "men"},
+        "b": {"overallRating": 1500.0, "overallRank": 9, "pool": "men"},
+        "c": {"overallRating": 1800.0, "overallRank": 1, "pool": "men"},
+        "d": {"overallRating": 1900.0, "overallRank": None, "pool": "men"},   # not rated: no standing
+    }
+    R.division_standing(ratings, {"a": "heavyweight", "b": "heavyweight", "c": "flyweight", "d": "heavyweight"})
+    assert (ratings["a"]["divisionRank"], ratings["a"]["divisionOf"]) == (1, 2)
+    assert (ratings["b"]["divisionRank"], ratings["b"]["divisionOf"]) == (2, 2)
+    assert (ratings["c"]["divisionRank"], ratings["c"]["divisionOf"]) == (1, 1)
+    assert ratings["c"]["divisionWin"] == 50   # alone in the division: exactly average
+    assert ratings["a"]["divisionWin"] > 50 > ratings["b"]["divisionWin"]
+    assert "divisionRank" not in ratings["d"]

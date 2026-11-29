@@ -1034,3 +1034,16 @@ Owner-approved plan (`Befn Research Runner/WORK-PLAN-20261124.md`). The owner de
 - The news list under the top stories is headed "Newest first · Today", so it is clear it starts again.
 - A story from an MMA outlet with "boxing" in the title and no MMA term is filed under Boxing (`scripts/refresh-news.py`).
 - Not done, owner to decide: a News tab in the phone bar (it has five tabs now).
+
+## 29 Nov 2026 · MMA recheck fixes (third batch)
+- Title defences: Ciryl Gane and Kayla Harrison each have 1. Both retained their titles at UFC 334 on 14 Nov (sources in `defencesSource` in `assets/app-inline-1.js`).
+- A jiu-jitsu belt credential says what it is ("BJJ black belt"). On its own the belt icon read as an empty button.
+- The profile's rating line reads "BEFN rating rank #25 of 592 UFC men", so a champion does not look 25th in the UFC rankings.
+- Event and venue text that read as internal notes is reworded: "RIZIN 55" (not "— verified main-card results") and "Riyadh, Saudi Arabia · venue TBC".
+- The overview poster's credit sits on a line below the poster, not over it.
+- News card pictures show the light grey loading colour (as row thumbnails already do) until they arrive.
+- Phone bottom bar (owner, 29 Nov 2026): six tabs, Overview · News · Fights · Fighters · Analysis · Fight Talk. Overview takes the house icon and News the newspaper icon. At 360 px "Fight Talk" wraps to two lines.
+- Division standing on profiles (owner, 29 Nov 2026): the rating block shows the fighter's place in their own division first, e.g. "#2 of 48 heavyweights · beats an average one about 8 in 10", then "#25 of 592 UFC men overall" in the smaller line. The BEFN rating itself (chance to beat an average UFC man or woman) is unchanged and stays the number used on Analysis, the boards and "Who wins?", where fighters from different divisions are compared. The stats build adds `divisionRank`, `divisionOf` and `divisionWin` to each rated fighter (`division_standing` in `scripts/ufc_ratings.py`); the existing fighter files were updated from their stored ratings, with no other change.
+- Profile score (owner, 29 Nov 2026, "I just want a score… Gane is an 80"; replaces the three-line block above): the profile's rating block is one number, "BEFN score 81/100", with "#2 of 48 heavyweights" beside it and the last five results. It is the same BEFN rating rounded to a whole number (Islam Makhachev 94, Ciryl Gane 81, average 50), so it matches the boards and predictions. The "chance to beat an average UFC man" sentence, the all-UFC rank and the 12-month change are no longer in the profile header; "How the rating works" explains the number.
+- Profile score to one decimal (owner, 29 Nov 2026): "BEFN score 80.6/100", not 81, so fighters close together do not look tied. Same number as the boards, without the % sign.
+- Last-five result tiles on profiles (owner, 29 Nov 2026): colour gives the result (win green #2e7d32, loss blood red #b3001b, draw grey #8a8490, no contest a grey outline) and the tile shows only the method: DEC, KO/TKO, SUB, DQ, or DRAW / NC. No W or L letter. The strip's screen-reader label spells each one out ("Win by decision"). KO and TKO are not split because UFCStats records both as one "KO/TKO"; splitting them needs a sourced pass over each stoppage.

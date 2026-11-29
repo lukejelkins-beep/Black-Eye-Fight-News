@@ -23,7 +23,7 @@
  .befn-mobile-actions{display:flex;align-items:center;gap:6px}
  .befn-mobile-actions button,.befn-mobile-actions .befn-install-button{position:static;min-height:34px;margin:0;z-index:auto;box-shadow:none;border:1px solid #76b7aa;border-radius:5px;background:#242d37;color:#e8fff6;padding:6px 9px;font:800 10px system-ui;white-space:nowrap}
  .befn-mobile-actions .befn-install-button{background:#a9eedb;color:#1e262e}
- .befn-mobile-tabs{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));left:0;right:0;bottom:0;z-index:1100;min-height:calc(64px + env(safe-area-inset-bottom));padding:5px 5px calc(5px + env(safe-area-inset-bottom));background:#1a2026;border-top:2px solid #89dfcd;box-shadow:0 -7px 25px #07141c24}
+ .befn-mobile-tabs{position:fixed;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));left:0;right:0;bottom:0;z-index:1100;min-height:calc(64px + env(safe-area-inset-bottom));padding:5px 5px calc(5px + env(safe-area-inset-bottom));background:#1a2026;border-top:2px solid #89dfcd;box-shadow:0 -7px 25px #07141c24}
  .befn-mobile-tabs a{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none;color:#d1e5e0;font:800 10px system-ui;border-radius:6px;padding:6px 1px}
  .befn-mobile-tabs a svg{height:19px;width:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
  .befn-mobile-tabs a[aria-current="page"]{background:#a9eedb;color:#191f26}

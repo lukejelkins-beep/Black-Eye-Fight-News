@@ -77,7 +77,8 @@
    olympics:"Olympic boxing "+c.medal+" medal",
    champion:"Former boxing world champion"
   }[c.kind]||"Verified credential");
-  const content=c.kind==="bjj"?'<span class="befn-belt" style="--belt:'+beltColors[c.belt]+'"></span>':
+  // The belt says what it is in words: an icon on its own read as an empty button (MMA panel, 29 Nov 2026).
+  const content=c.kind==="bjj"?'<span class="befn-belt" style="--belt:'+beltColors[c.belt]+'"></span><small class="befn-credential-text">BJJ '+escapeHTML(c.belt)+' belt</small>':
    c.kind==="ncaa"?'<span class="befn-credential-ncaa"><small>NCAA</small><b>DIV '+escapeHTML(c.division)+'</b></span>'+
      (medalIcon[c.medal]?'<em class="befn-credential-medal is-'+c.medal+'" aria-hidden="true">'+
       ({gold:"1",silver:"2",bronze:"3"}[c.medal])+'</em>':''):
@@ -1766,7 +1767,10 @@
     of:Number.isInteger(v2.rankOf)?v2.rankOf:null,pool:v2.pool||null,provisional:!!v2.provisional,
     // Scoring rule book: the build-up in points of win chance, the 12-month move, and the measured fights behind it.
     parts:v2.winParts||null,change:Number.isFinite(v2.change?.l12)?v2.change.l12:null,
-    fights:Number.isInteger(v2.sample?.statFights)?v2.sample.statFights:null}:null,
+    fights:Number.isInteger(v2.sample?.statFights)?v2.sample.statFights:null,
+    // Place in their own division (owner, 29 Nov 2026): rank, size and chance to beat that division's average.
+    divRank:Number.isInteger(v2.divisionRank)?v2.divisionRank:null,divOf:Number.isInteger(v2.divisionOf)?v2.divisionOf:null,
+    divWin:Number.isFinite(v2.divisionWin)?v2.divisionWin:null}:null,
    form:recent.map(x=>x.outcome),formLabel:recent.length===1?"Last UFC fight":"Last "+recent.length+" UFC fights",
    keyNumbers,recent,skills,pills,about,credentials:credentialsHTML(f),
    statsReady:!!stats||!ratedByBuild(f)};

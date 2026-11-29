@@ -13,12 +13,12 @@
    social:'<path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A9 9 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3a8.4 8.4 0 0 1 8.5 8.5Z"/>'
  };
  const glyph=k=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+icon[k]+'</svg>';
- const items=[['home','Home','news'],['fights','Fights','fights'],['fighters','Fighters','fighters'],['analysis','Analysis','analysis'],['social','Fight Talk','social']];
+ /* News is a tab (owner, 29 Nov 2026, after the MMA panel found it hard to reach on a phone): six tabs. */
+ const items=[['home','Home','home'],['news','News','news'],['fights','Fights','fights'],['fighters','Fighters','fighters'],['analysis','Analysis','analysis'],['social','Fight Talk','social']];
  const groupOf={calendar:'fights',results:'fights',highlights:'fights',champions:'fighters',leaderboards:'analysis'};
  let sheet=null, opener=null, inerted=[];
  function active(){
    const route=location.hash.slice(1).split('/')[0]||'home';
-   /* News has no bottom tab (five is the limit); it is in the menu, so no tab is marked on #news. */
    const key=groupOf[route]||route;
    document.querySelectorAll('.befn-mobile-tabs a').forEach(a=>{
      if(a.dataset.key===key)a.setAttribute('aria-current','page');

@@ -977,6 +977,7 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
     bouts = results_bouts(per_fighter)
     priors = pre_ufc_priors()
     ratings = ufc_ratings.rate_roster(rate_inputs, bouts, as_of.isoformat(), priors)
+    ufc_ratings.division_standing(ratings, {slug: x["divisionSlug"] for slug, x in rate_inputs.items()})
     rating_windows = windowed_ratings(rate_inputs, bouts, priors, as_of)
     changes = rating_changes(ratings, as_of)
 

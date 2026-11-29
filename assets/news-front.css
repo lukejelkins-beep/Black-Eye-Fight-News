@@ -62,7 +62,7 @@
 .nwa-side{display:flex;flex-direction:column;gap:10px}
 .nwa-card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;background:#fff;border:1px solid var(--nwa-line);border-radius:12px;overflow:hidden;min-height:96px}
 .nwa-card.no-img{grid-template-columns:minmax(0,1fr);padding-left:12px}
-.nwa-card-img img{width:120px;height:100%;min-height:96px;object-fit:cover;display:block}
+.nwa-card-img img{width:120px;height:100%;min-height:96px;object-fit:cover;display:block;background:#dee4ea}
 .nwa-card-copy{padding:10px 10px 10px 0;min-width:0}
 .nwa-card-title,.nwa-row-title{margin:4px 0 0;font:700 15px/1.3 'Inter',system-ui,sans-serif!important;letter-spacing:0!important;overflow-wrap:anywhere}
 
