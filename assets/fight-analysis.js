@@ -191,6 +191,7 @@
   function boxingSlides(ctx) {
     const out = [];
     const roster = (ctx && ctx.roster) || [];
+    const today = Date.parse(dayKey(ctx.now) + 'T00:00:00Z');
     for (const d of byDivision(((ctx && ctx.champions) || []).filter(d => d && d.division), 'boxing')) {
       const held = new Map(), vacant = [];
       for (const o of ORGS) {
@@ -201,7 +202,8 @@
           if (!held.has(h.name)) held.set(h.name, { name: h.name, belts: [], full: 0, days: null, defences: null });
           const x = held.get(h.name);
           x.belts.push({ org: o, regular, interim });
-          const dd = num(h.days);
+          const began = trackerDate(h.start);
+          const dd = began !== null && today >= began ? (today - began) / DAY : num(h.days);
           if (full) {
             x.full++;
             if (dd !== null) x.days = Math.max(x.days ?? 0, dd);

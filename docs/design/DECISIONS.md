@@ -24,6 +24,9 @@ Format: date — decision — who — where it shows up.
 - Known gap: on 29 Nov that file held 21 UFC bouts, so about 42 UFC fighters show the box. Filling more of each card is separate work.
 - Owner: "Box, booked only" — PR for branch feat/next-fight-box-20261129.
 
+## 2026-11-30 — Boxing title time uses a verified reign start where available
+- The title table and boxing carousel calculate days from a verified reign start. The WBC's published light heavyweight ratings support adding Willy Hutchinson and his 7 November reign start. Weekly editorial checks cover the other title and roster rows.
+
 ## 2026-11-29 — UFC stoppages shown as KO or TKO, not one "KO/TKO"
 - Research (Muse, all 1,604 UFC bouts the provider lumps as `ko_tko`, 2008-01-23 to 2026-11-14) re-checked on 29 Nov against the current Wikipedia event page for every bout, read directly (no search excerpts): 1,595 agree, 7 follow the page instead of the research (six TKO→KO: Jackson–Simón, Guskov–Pauga, Curtis–Hawes, Nzechukwu–Ulberg, Kara-France–Bontorin, Tuivasa–Struve; one KO→TKO: Giles–Braga Neto). Result: KO 581, TKO 1,021, unresolved 2. Kept in `data/ko-tko-classifications.json` (each row has `recheck`; changed rows keep `museClassification`).
 - Rulings used: KO = knocked out; TKO = stopped by referee, doctor or corner (doctor stoppage, corner stoppage, retirement and RTD are TKO). The Wikipedia event page breaks ties over headlines, prose, fighter pages and UFC.com scorecards.

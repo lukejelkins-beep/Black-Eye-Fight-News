@@ -74,6 +74,10 @@ const bs = A.boxingSlides({ now, events: [], regs: {}, portrait: () => '', champ
   { division: 'Cruiserweight', belts: { IBF: [{ name: 'Vacant' }] } },
   { division: 'Middleweight', belts: { WBA: [{ name: 'M One', days: '10 days' }] } }] });
 assert.deepStrictEqual(bs.map(s => s.division), ['Heavyweight', 'Super middleweight', 'Middleweight', 'Bantamweight'], 'boxing: heaviest first, an all-vacant division has no slide');
+const datedBoxing = A.boxingSlides({ now, events: [], regs: {}, champions: [
+  { division: 'Light heavyweight', belts: { WBC: [{ name: 'Willy Hutchinson', start: '7 Nov 2026', days: '2 days' }] } }
+] })[0];
+assert.deepStrictEqual(datedBoxing.stats[0], { label: 'Days as champion', value: '17' });
 // Days as champion are counted from the reign start to today; a UFC record and the last five come from the form file.
 const form = { fighters: { 'ciryl-gane': { name: 'Ciryl Gane', record: [12, 2, 0, 1], last5: ['W', 'W', 'NC', 'W', 'W'] }, 'natalia-silva': { name: 'Natalia Silva', record: [9, 0, 0, 0], last5: [] } } };
 const full = A.mmaSlides({ champions: mmaChamps, now, events: [], form, regs: {}, portrait: () => '' });
