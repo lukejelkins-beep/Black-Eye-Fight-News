@@ -93,12 +93,15 @@ class UpcomingCardTests(unittest.TestCase):
     def test_record_and_poster_enrichment_present_in_schedule(self):
         import json
         data = json.loads((ROOT / "data/upcoming-cards.json").read_text(encoding="utf-8"))
-        kab = next(e for e in data["events"] if e["id"] == "kabayel-hysa-2026-11-28")
-        pairs = [set(b["fighters"]) for b in kab["bouts"]]
-        self.assertIn({"Kevin Saszik", "Patrick Korte"}, pairs)
-        self.assertIn({"Daniel Bär", "Arman Khudoyan"}, pairs)
-        self.assertTrue(kab["poster"]["url"].startswith("https://"))
-        self.assertEqual(kab["bouts"][0]["records"], ["27-0 (19 KOs)", "25-0 (23 KOs)"])
+        # This card's own checks apply only while it is listed: the schedule bot drops a card once it has been held
+        # (Kabayel vs Hysa, 28 Nov 2026, left the file on 29 Nov and turned main red). The format checks below always run.
+        kab = next((e for e in data["events"] if e["id"] == "kabayel-hysa-2026-11-28"), None)
+        if kab is not None:
+            pairs = [set(b["fighters"]) for b in kab["bouts"]]
+            self.assertIn({"Kevin Saszik", "Patrick Korte"}, pairs)
+            self.assertIn({"Daniel Bär", "Arman Khudoyan"}, pairs)
+            self.assertTrue(kab["poster"]["url"].startswith("https://"))
+            self.assertEqual(kab["bouts"][0]["records"], ["27-0 (19 KOs)", "25-0 (23 KOs)"])
         for event in data["events"]:
             for bout in event["bouts"]:
                 if "records" in bout:
