@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-11-29T08:59:01.492Z",
-  "checkedAt": "2026-11-29T06:36:23.625Z",
+  "attemptedAt": "2026-11-29T09:03:50.411Z",
+  "checkedAt": "2026-11-29T09:03:50.411Z",
   "updatedAt": "2026-11-29T05:15:01.297506Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 0,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
-      "state": "not-scheduled",
-      "checked": 0,
+      "state": "connected",
+      "checked": 6,
       "failed": 0,
-      "configured": 0,
-      "message": "0 of 0 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 9,
+      "configured": 27,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 17,
+      "configured": 43,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -54,18 +54,19 @@
   "failures": [],
   "rollingScan": {
     "directoryEntries": 449,
-    "scheduledEntries": 29,
-    "batchIndex": 5,
+    "scheduledEntries": 84,
+    "batchIndex": 0,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 5,
     "nominalCycleMinutes": 30,
     "scheduledByPlatform": {
-      "Instagram": 17,
-      "X": 9,
-      "Threads": 3
+      "Instagram": 43,
+      "Bluesky": 6,
+      "X": 27,
+      "Threads": 8
     },
-    "directlyChecked": 0,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
@@ -163,6 +164,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-11-29T05:23:42.885Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n3gegpltac25",
+      "cid": "bafyreiaekxuaxdg5gn7uhb5v4ckb6gfqp6gu4t5rl7zwcm7jr3f7dljc5u",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Dan Rafael",
+      "handle": "@danrafael1.bsky.social",
+      "role": "commentator",
+      "quote": "Agit Kabayel easily stops injured Nelson Hysa in 2nd round, retains WBC heavyweight title as apparent elbow problem short circuits bout; wants unification next. Read my story & sign up for my #boxing Substack! danrafael.substack.com/p/kabayel-ea... #KabayelHysa",
+      "postedAt": "2026-11-29T04:19:27.692Z",
+      "date": "29 Nov 2026",
+      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n3gegpltac25",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -378,7 +403,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -522,7 +547,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -594,7 +619,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -666,7 +691,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -690,7 +715,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -834,7 +859,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -906,7 +931,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -978,7 +1003,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1002,7 +1027,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1026,7 +1051,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1050,7 +1075,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1074,7 +1099,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1098,7 +1123,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1122,7 +1147,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1146,7 +1171,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1170,7 +1195,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1194,7 +1219,7 @@
         "comments": 0,
         "shares": 1
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1218,7 +1243,7 @@
         "comments": 2,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1242,7 +1267,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1266,7 +1291,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1290,7 +1315,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1338,31 +1363,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n2x7oijux22j",
-      "cid": "bafyreib3qqbqra3e4bueusgvfkybanxcekghbznmvd44dgu3zc4hoerk44",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Dan Rafael",
-      "handle": "@danrafael1.bsky.social",
-      "role": "commentator",
-      "quote": "Sunday was the 40th anniversary of when legendary Mike Tyson KO'd Trevor Berbick to become the youngest heavyweight champion at age 20 as he ushered in a new era of #boxing. We discussed this most memorable KO. Check out the video here: www.youtube.com/watch?v=yyGC...",
-      "postedAt": "2026-11-23T03:44:23.940Z",
-      "date": "23 Nov 2026",
-      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n2x7oijux22j",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
-      "engagement": {
-        "likes": 2,
-        "comments": 0,
-        "shares": 1
-      },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1386,7 +1387,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1410,7 +1411,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1434,7 +1435,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1458,7 +1459,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1482,7 +1483,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1506,7 +1507,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-29T03:02:34.737Z",
+      "engagementCheckedAt": "2026-11-29T09:03:50.411Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
