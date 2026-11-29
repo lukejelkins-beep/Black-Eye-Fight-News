@@ -245,7 +245,10 @@
     // Panel, 28 Nov 2026: the 50% mark sits beside the number, and Early says what it means where it appears.
     '<p class="befn-pa-standing">Chance to beat an average UFC '+who+' · 50% is average</p>'+
     (Number.isInteger(r.fights)&&r.fights<5?'<p class="befn-pa-standing befn-pa-early-note">Early: rated on '+esc(r.fights)+' UFC fights with full statistics, so it can move more</p>':'')+
-    (r.rank&&r.of?'<p class="befn-pa-standing">BEFN rating rank #'+esc(r.rank)+' of '+esc(r.of)+' UFC '+group+ch+'</p>':ch?'<p class="befn-pa-standing">'+ch+'</p>':'')+'</div>'+
+    // Division first (owner, 29 Nov 2026): "#2 of 48 heavyweights" reads at a glance; the all-UFC rank stays, smaller.
+    (r.divRank&&r.divOf&&m.division?'<p class="befn-pa-standing befn-pa-divrank"><b>#'+esc(r.divRank)+' of '+esc(r.divOf)+' '+esc(divWord(m.division,true))+'</b>'+
+     (Number.isFinite(r.divWin)?' · beats an average one about '+Math.max(1,Math.min(9,Math.round(r.divWin/10)))+' in 10':'')+'</p>':'')+
+    (r.rank&&r.of?'<p class="befn-pa-standing">#'+esc(r.rank)+' of '+esc(r.of)+' UFC '+group+' overall'+ch+'</p>':ch?'<p class="befn-pa-standing">'+ch+'</p>':'')+'</div>'+
     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
   }
   return '<aside class="befn-pro-score befn-pa-score is-form" aria-label="Recent form"><span class="befn-pa-label">Recent form</span>'+
@@ -339,6 +342,10 @@
  function gymsOf(m){
   const g=m&&m.ufc&&typeof data!=="undefined"&&data.gyms?data.gyms[foldName(m.name)]:null;
   return Array.isArray(g)&&g.length?g:null;
+ }
+ function divWord(division,plural){
+  const w=String(division).trim().toLowerCase().replace(/^women['’]s\s+/,"women’s ");
+  return plural?w.replace(/weight$/,"weights"):w;
  }
  function gymHTML(m){
   const g=gymsOf(m);

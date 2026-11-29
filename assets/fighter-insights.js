@@ -1767,7 +1767,10 @@
     of:Number.isInteger(v2.rankOf)?v2.rankOf:null,pool:v2.pool||null,provisional:!!v2.provisional,
     // Scoring rule book: the build-up in points of win chance, the 12-month move, and the measured fights behind it.
     parts:v2.winParts||null,change:Number.isFinite(v2.change?.l12)?v2.change.l12:null,
-    fights:Number.isInteger(v2.sample?.statFights)?v2.sample.statFights:null}:null,
+    fights:Number.isInteger(v2.sample?.statFights)?v2.sample.statFights:null,
+    // Place in their own division (owner, 29 Nov 2026): rank, size and chance to beat that division's average.
+    divRank:Number.isInteger(v2.divisionRank)?v2.divisionRank:null,divOf:Number.isInteger(v2.divisionOf)?v2.divisionOf:null,
+    divWin:Number.isFinite(v2.divisionWin)?v2.divisionWin:null}:null,
    form:recent.map(x=>x.outcome),formLabel:recent.length===1?"Last UFC fight":"Last "+recent.length+" UFC fights",
    keyNumbers,recent,skills,pills,about,credentials:credentialsHTML(f),
    statsReady:!!stats||!ratedByBuild(f)};
