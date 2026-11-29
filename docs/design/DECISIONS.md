@@ -2,6 +2,13 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-29 — Score history refreshes itself weekly
+- `.github/workflows/refresh-ufc-rating-timeline.yml` runs at 04:41 UTC every Tuesday, the day after the Monday certification job (and by hand). It rebuilds the event dates from the last 40 days with `scripts/build-ufc-rating-timeline.py --since`, then runs the stats build so each fighter file gets its new points, and commits `data/ufc-stats` to `main` the way the hourly stats build does. Saved files only: no provider requests, no cost.
+- If the rating model has changed since the timeline was written, `--since` refuses and the job rebuilds every event date instead (about 45 minutes). A full rebuild can also be started by hand (`full` input).
+- A top-up on 29 Nov took 17 seconds locally and reproduced the saved file exactly, so a week with no new UFC events commits nothing.
+- It commits by itself rather than opening a draft PR each week (owner: "Itself"), because it only recalculates data already on `main`.
+- Owner chose "Monthly history refresh", then asked for weekly — PR for branch feat/rating-timeline-monthly-20261129.
+
 ## 2026-11-29 — "KO/TKO" result tile wraps instead of clipping
 - Owner, 29 Nov 2026 (picked "Fix KO/TKO tile clipping"): in the profile's last-five strip a "KO/TKO" tile (a stoppage not yet classified) was cut to "KO/TK" at phone width. Now it breaks after the slash onto two lines inside the same 32 px tile ("KO/" over "TKO"). No new size, colour or font; KO, TKO, SUB and DEC tiles are unchanged. Shows on UFC fighter profiles.
 ## 2026-11-29 — Next fight is a box in the profile hero, shown only when a bout is booked
