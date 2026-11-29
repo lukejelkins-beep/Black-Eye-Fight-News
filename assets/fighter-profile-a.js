@@ -241,7 +241,8 @@
     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
    // One score (owner, 29 Nov 2026: "Gane is an 80"): the BEFN rating as a whole number out of 100, with the fighter's
    // place in their division under it. What the number means is in "How the rating works", not repeated here.
-   const score=Number.isFinite(r.value)?Math.round(r.value):r.value;
+   // One decimal (owner, 29 Nov 2026): whole numbers left many fighters looking tied.
+   const score=Number.isFinite(r.value)?r.value.toFixed(1):r.value;
    return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN score '+esc(score)+' out of 100"><span class="befn-pa-label">BEFN score'+(Number.isInteger(r.fights)&&r.fights<5?' · <em class="befn-early">Early</em>':'')+'</span>'+
     '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(score)+'<small>/100</small></strong>'+
     (r.divRank&&r.divOf&&m.division?'<p class="befn-pa-standing befn-pa-divrank"><b>#'+esc(r.divRank)+' of '+esc(r.divOf)+' '+esc(divWord(m.division,true))+'</b></p>':'')+
