@@ -114,7 +114,7 @@
       '<summary class="fp-row"><span class="fp-row-h"><span>' + esc((main ? 'Main event · ' : '') + (bout.division || '') + (bout.title ? ' · Title fight' : '')) + '</span>' + badge(t) + '</span>' +
       '<span class="fp-row-names">' + photo(a, size) + '<span class="fp-row-vs"><b>' + esc(sn[0]) + '</b> <i>vs</i> <b>' + esc(sn[1]) + '</b></span>' + photo(b, size) + '</span>' +
       '<span class="fp-pcts"><b class="' + (s.fav === 0 ? 'is-fav' : '') + '">' + s.win[0] + '%</b><b class="' + (s.fav === 1 ? 'is-fav' : '') + '">' + s.win[1] + '%</b></span>' +
-      '<span class="fp-bar" role="img" aria-label="' + esc(sn[0] + ' ' + s.win[0] + ' percent, ' + sn[1] + ' ' + s.win[1] + ' percent') + '"><i style="width:' + s.win[0] + '%"' + (s.fav === 0 ? ' class="is-fav"' : '') + '></i><i style="width:' + s.win[1] + '%"' + (s.fav === 1 ? ' class="is-fav"' : '') + '></i></span>' + whyHTML(bout, t) + '</summary>' +
+      '<span class="fp-bar" role="img" aria-label="' + esc(sn[0] + ' ' + s.win[0] + ' percent, ' + sn[1] + ' ' + s.win[1] + ' percent') + '"><i style="width:' + s.win[0] + '%"' + (s.fav === 0 ? ' class="is-fav"' : '') + '></i><i style="width:' + s.win[1] + '%"' + (s.fav === 1 ? ' class="is-fav"' : '') + '></i></span>' + whyHTML(bout, t) + '<span class="fp-more"><span class="fp-more-shut">How it could end</span><span class="fp-more-open">Hide detail</span> <span class="fp-more-chev" aria-hidden="true">⌄</span></span></summary>' +
       '<div class="fp-body"><div class="fp-tiles"><div><span>Ends early</span><b>' + s.finish + '%</b></div><div><span>Most likely</span><b>' + esc(surname(s.top.name)) + ' ' + esc(s.top.how === 'Decision' ? 'dec.' : s.top.how) + '</b></div></div>' +
       '<div class="fp-sec-k">How it could end</div><div class="fp-ends">' + ends + '</div>' +
       driversHTML(bout) +
@@ -227,7 +227,13 @@
       m.innerHTML = pageHTML(st.data, st.model, Date.now(), st.log);
       const sub = String(root.location.hash || '').split('/')[1];
       const t = sub && root.document.getElementById('fp-' + decodeURIComponent(sub));
-      if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ block: 'start' }); }
+      if (t) {
+        if (t.tagName === 'DETAILS') t.open = true;
+        /* Photos and the page render land after this, pushing the bout down: aim again once things settle, unless the reader has scrolled. */
+        const go = () => t.scrollIntoView({ block: 'start' });
+        go(); let y = root.scrollY;
+        [120, 600, 1500].forEach(ms => setTimeout(() => { if (Math.abs(root.scrollY - y) < 4 || root.scrollY < 4) { go(); y = root.scrollY; } }, ms));
+      }
     });
   }
   function scan() {

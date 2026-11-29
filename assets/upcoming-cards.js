@@ -212,9 +212,11 @@ window.UpcomingCards=(()=>{
  function rowTimes(e){
   const main=publishedInstant(e),prelims=publishedInstant(e,'prelims');
   if(!main)return '';
+  // The header shows the venue's date; when a start falls on another local day, name that day beside the clock.
+  const clock=d=>(window.FightTime.dayKey(d)!==e.date?d.toLocaleDateString(window.FightTime.locale,{weekday:'short',day:'numeric',month:'short'})+', ':'')+window.FightTime.localClock(d.toISOString());
   const label=/main\s*card/i.test(e.startLabel||'')?'Main card':/broadcast/i.test(e.startLabel||'')?'Broadcast':'Event start';
-  return (prelims?'<span>Prelims <strong>'+esc(window.FightTime.localClock(prelims.toISOString()))+'</strong></span><span class="upcoming-dot">·</span>':'')+
-   '<span>'+label+' <strong>'+esc(window.FightTime.localClock(main.toISOString()))+'</strong></span>'+
+  return (prelims?'<span>Prelims <strong>'+esc(clock(prelims))+'</strong></span><span class="upcoming-dot">·</span>':'')+
+   '<span>'+label+' <strong>'+esc(clock(main))+'</strong></span>'+
    '<span class="upcoming-time-countdown'+(window.FightTime.startReached(main.toISOString())?' is-reached':'')+'" data-upcoming-start="'+esc(main.toISOString())+'">'+esc(window.FightTime.relative(main.toISOString()))+'</span>';
  }
  // Latest three headlines that name a fighter on this card (exact or close spelling only; see related-news.js).
@@ -242,7 +244,7 @@ window.UpcomingCards=(()=>{
   const showNote=note&&!/tbc|pending|awaiting|reported|^main event$|headline|confirmed/i.test(note);
   const titleFight=/title|championship/i.test(main.note||'')&&!/eliminator/i.test(main.note||'');
   const records=Array.isArray(main.records)&&main.records.some(Boolean)?(main.records.map(r=>r?String(r).split(' (')[0]:'record n/a').join(' · ')):'';
-  const day=new Date(auDay(e)+'T12:00:00Z').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  const day=new Date(e.date+'T12:00:00Z').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
   const n=Math.round((Date.parse(auDay(e)+'T00:00:00Z')-Date.parse(localDate()+'T00:00:00Z'))/86400000);
   const summary='<summary class="upcoming-event-summary upcoming-hero upcoming-schedule-row fxc-head'+(art?' has-poster':' is-artwork-missing')+'">'+media+
    '<span class="fxc-days">'+(n<=0?'Today':n===1?'Tomorrow':n+'d')+'</span>'+(titleFight?'<span class="fxc-belt">Title fight</span>':'')+
