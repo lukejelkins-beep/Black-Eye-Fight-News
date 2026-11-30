@@ -12,9 +12,7 @@
   "date": "2026-11-29",
   "pass": 1
  },
- "flags": [
-  "needs_escalation"
- ],
+ "flags": [],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -71,9 +69,44 @@
    "note": "No judo background mentioned on the UFC page or Wikipedia; JudoInside/IJF records not searched."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "verified",
+   "levels": [
+    "national_champion",
+    "continental_medal",
+    "world_medal"
+   ],
+   "claims": [
+    {
+     "text": "Won the IFMA European Muay Thai title in 2022.",
+     "source_url": "https://muaythai.sport/we-are-the-champions/",
+     "source_name": "IFMA",
+     "tier": "A",
+     "retrieved": "2026-11-30",
+     "year": 2022,
+     "level": "continental_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "Took silver in the women's 63.5 kg Muay Thai event at the World Games 2022, losing the final to Zoe Putorak.",
+     "source_url": "https://swog2022.theworldgames.org/hide/en/Root/ViewPdf/MUA-------------------------------_C93_2.0.pdf",
+     "source_name": "The World Games",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": 2022,
+     "level": "world_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "UFC lists her as WBC Muay Thai world number two and a five-time national champion.",
+     "source_url": "https://www.ufc.com/athlete/nora-cornolle",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -96,7 +129,7 @@
      "url": "https://swog2022.theworldgames.org/hide/en/Root/ViewPdf/MUA-------------------------------_C93_2.0.pdf"
     }
    ],
-   "note": "Muay Thai evidence held separately (see escalation): UFC lists WBC Muay Thai #2, five national titles, IFMA European title 2022 and World Games silver 2022; Muay Thai mapping to kickboxing is undecided, so no claim made."
+   "note": "Muay Thai mapped to kickboxing per Ruling 2: IFMA European title 2022, World Games silver 2022, UFC-listed WBC #2 and five national titles. UFC Q&A also lists an IFMA world silver 2022."
   },
   "boxing": {
    "status": "unknown",

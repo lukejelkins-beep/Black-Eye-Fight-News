@@ -13,7 +13,7 @@
   "pass": 1
  },
  "flags": [
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -68,9 +68,22 @@
    "note": "No judo record, belt or title found in UFC Q&A, Wikipedia or web search."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "world_medal"
+   ],
+   "claims": [
+    {
+     "text": "Won the 2018 IKF World Classic amateur featherweight open-division title, beating Mary Bates by unanimous decision.",
+     "source_url": "https://www.californiamuaythai.com/WC18Results.htm",
+     "source_name": "IKF World Classic results",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": 2018,
+     "level": "world_medal",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -92,7 +105,7 @@
      "url": "https://www.californiamuaythai.com/WC18Results.htm"
     }
    ],
-   "note": "IKF World Classic titles are Muay Thai/kickboxing and are NOT mapped to kickboxing pending the owner's ruling; see escalation section."
+   "note": "IKF World Classic 2018 featherweight open-division title mapped to kickboxing per Ruling 2; event billed as amateur Muay Thai kickboxing championships."
   },
   "boxing": {
    "status": "claimed",
