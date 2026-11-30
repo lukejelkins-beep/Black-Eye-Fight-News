@@ -2,6 +2,20 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-30 — Profile hero: an Honours list with the UFC belt and medal pictures (option C)
+- **Owner:** shown three mock-ups (A title plate, B red lower-third band, C Honours board), chose C ("I like C"), asked for "an actual image of the UFC belt and an image of a gold, silver or bronze medal", supplied both pictures, then approved the result ("Yep i like it").
+- **What changes on UFC profiles.** The hero drops its pills. Under the name and record sits one plain line (stage, Unbeaten, age) and the gym line. Then an **Honours** list:
+  - First row: a current champion gets the UFC belt picture, "UFC champion", the division and "current". A ranked fighter gets a white "#N" square with "Title contender" (when that is the stage) or "Ranked #N", and the division's ranking. The title is not repeated as a pill or as the old drawn belt.
+  - Then the same credentials the header chips showed (same selection: one per sport, three at most, disputed lines left out), as rows. An official gold, silver or bronze shows its medal picture; other verified lines a steel tick; reported lines go under "Reported, not verified" with a grey dash and never get a medal.
+  - Official results now go best medal first, so each sport shows its best result (Gilbert Burns: BJJ world titles before ADCC bronze).
+  - "All credentials →" opens the Credentials section on the Overview.
+- **Credentials section.** Medal places 1–3 are the medal pictures instead of steel-toned number squares.
+- **Light sweep.** Unchanged in scope: one header item and the medal places. With a UFC title the belt is the one that shines. The band is cut to the picture's outline.
+- **Colour exception.** DIRECTION.md's "no golds" rule gets one exception for these pictures only (recorded in its Tokens).
+- **Not changed.** Boxing profiles keep their title pills (the picture is the UFC belt). Fight snapshots keep the credential chips.
+- **Open:** the source of the two pictures and BEFN's permission to publish them (IMAGE-GUIDE.md). Not to merge until recorded.
+- Owner — Claude — PR for branch claude/eager-carson-by3ezj; screenshots in `docs/design/screenshots/honours-20261130/`.
+
 ## 2026-11-30 — Leaderboard cards show each fighter's fight count, as (n)
 - **Owner asked** for a number beside each name on the Top 10 leaderboard cards, e.g. "Tommy McMillen (3)", that follows the chosen window (Last 5, 12, 24, 36 months, career).
 - **What the number is.** Stat boards: UFC fights with full stats in the chosen window, the same count the full table already printed. Rating boards: career fights with full stats. Form: the recent fights Form is built from. "Who moved": fights since the comparison date. Each card's note says which, e.g. "Rate · (n) UFC fights with full stats".

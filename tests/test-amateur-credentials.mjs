@@ -77,11 +77,13 @@ test('page module escapes text and drops non-https source links', () => {
   const html = window.BEFNAmateur.rowHTML(
     { edition: '<img src=x onerror=alert(1)>', sport: 'Judo', year: 2012, event: 'Men -60 kg', country: 'Wales', medal: 'bronze', place: 3,
       result: 'Bronze', source: { name: 'Official', url: 'javascript:alert(1)' } });
-  assert.ok(!html.includes('<img'));
+  // The only picture is the medal (owner, 30 Nov 2026, Honours board); the edition text stays escaped.
+  assert.equal((html.match(/<img /g) || []).length, 1);
+  assert.ok(html.includes('<img src="assets/img/honours/medal-bronze.webp"'));
+  assert.ok(!html.includes('<img src=x'));
   assert.ok(html.includes('&lt;img'));
   assert.ok(!html.includes('javascript:'));
-  // One credentials design (30 Nov 2026): a flat place number with the medal in words.
-  // Medal places carry the approved light sweep (owner, 30 Nov 2026) through is-medal and a steel tone per medal.
+  // Medal places are the medal pictures, named in words, and carry the approved light sweep through is-medal.
   assert.ok(html.includes('befn-cred-place is-medal is-bronze') && html.includes('aria-label="Bronze medal"'));
   assert.ok(!/befn-am-medal/.test(html), 'not the retired metallic medal markup');
   assert.ok(!window.BEFNAmateur.placeHTML(null, 5).includes('is-medal'), 'fifth place has no sweep');

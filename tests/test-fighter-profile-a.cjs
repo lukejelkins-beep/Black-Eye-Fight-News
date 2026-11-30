@@ -193,3 +193,33 @@ test("last-five tiles keep KO and TKO apart; an unclassified stoppage stays KO/T
  assert.deepEqual(tiles,["KO","TKO","KO/TKO","KO/TKO"],"only the stats build's own KO or TKO wording is split");
  assert.match(html,/Win by KO, Loss by TKO, Win by KO or TKO, Win by KO or TKO/);
 });
+
+test("UFC Honours: the belt picture for a champion, a rank square otherwise, and no pills in the hero",()=>{
+ // Owner, 30 Nov 2026: option C "Honours board" with the belt and medal pictures ("Yep i like it").
+ const ins={ufc:true,division:"Women's Bantamweight",recent:[],keyNumbers:[],skills:[],about:[],rating:null,formLabel:"",
+  pills:[{text:"Champion",gold:true},{text:"Age 36"}]};
+ const f={id:"ufc--kh",name:"Kayla Harrison",sport:"MMA",record:"20-1",latest:[]};
+ const champ=PA.model(f,ins,{...data,today:"2026-11-30"});
+ assert.deepEqual(champ.pills,[]);
+ assert.equal(champ.status.type,"champion");
+ assert.deepEqual(champ.meta,["Age 36"]);
+ const html=PA.shellHTML(f,champ,{...h,belts:'<div class="befn-title-belts"></div>'});
+ assert.match(html,/data-pa-honours/);
+ assert.match(html,/<img src="assets\/img\/honours\/ufc-belt.webp" alt="UFC championship belt"/);
+ assert.match(html,/<b>UFC champion<\/b><small>Women’s bantamweight · <i>current<\/i>/);
+ assert.doesNotMatch(html,/befn-pa-pill|befn-title-belts/,"the title is not repeated as a pill");
+ assert.match(html,/<p class="befn-pa-meta">Age 36<\/p>/);
+ const ranked=PA.model(f,{...ins,pills:[{text:"UFC #1 Women's Flyweight",gold:true},{text:"Title contender",stage:"title"},{text:"Age 38"}]},{...data,today:"2026-11-30"});
+ assert.equal(ranked.status.rank,1);
+ const rh=PA.shellHTML(f,ranked,h);
+ assert.match(rh,/befn-hon-mark is-rank" aria-hidden="true">#1</);
+ assert.match(rh,/<b>Title contender<\/b>/);
+ assert.doesNotMatch(rh,/ufc-belt\.webp/);
+ assert.deepEqual(ranked.meta,["Age 38"],"the contender stage is said once, in the rank row");
+ const unranked=PA.model(f,{...ins,pills:[{text:"Prospect",stage:"prospect"},{text:"Age 24"}]},{...data,today:"2026-11-30"});
+ assert.equal(unranked.status,null);
+ assert.deepEqual(unranked.meta,["Prospect","Age 24"]);
+ // Boxing keeps its title pills: the belt picture is the UFC belt.
+ const boxer=PA.model({id:"b",name:"A B",sport:"Boxing",record:"1-0",latest:[]},null,{...data,today:"2026-11-30"});
+ assert.equal(boxer.status,null);
+});

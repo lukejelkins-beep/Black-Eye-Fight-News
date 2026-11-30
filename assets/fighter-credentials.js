@@ -98,32 +98,70 @@
   return {rec,amateur,cards};
  }
 
- // One chip per discipline, three at most: official results first, then settled programme disciplines, then the older
- // credentials for anything else. A disputed or unconfirmed programme discipline is never a header chip.
- function heroChips(rec,legacy,amateur){
-  const m=model(rec,amateur),chips=[],used=new Set();
+ // One item per discipline, three at most: official results first, then settled programme disciplines, then the older
+ // credentials for anything else. A disputed or unconfirmed programme discipline is never shown in the header.
+ // Each item: {kind, label (chip wording), title and sport (Honours row), medal, claimed, verified, shine, hint}.
+ const MEDAL=['gold','silver','bronze'];
+ function heroItems(rec,legacy,amateur){
+  const m=model(rec,amateur),items=[],used=new Set();
   let shone=false;
-  for(const b of amateur?.badges||[]){
+  // Best medal first (gold, silver, bronze, then team places), so each sport shows its best official result and the
+  // list reads strongest first; equal medals keep the data's order.
+  const rank=b=>{const i=MEDAL.indexOf(b.medal);return i<0?MEDAL.length:i};
+  const badges=(amateur?.badges||[]).map((b,i)=>[b,i]).sort((x,y)=>rank(x[0])-rank(y[0])||x[1]-y[1]).map(x=>x[0]);
+  for(const b of badges){
    const k=keyOf(b.sport);if(used.has(k))continue;used.add(k);
-   // The strongest official result, a gold (Olympic, world or ADCC champion), gets the sweep; one chip at most.
+   // The strongest official result, a gold (Olympic, world or ADCC champion), gets the sweep; one item at most.
    const shine=!shone&&b.medal==='gold';if(shine)shone=true;
-   chips.push(chipHTML(badgeChip(b),{kind:k,shine}));
+   items.push({kind:k,label:badgeChip(b),title:/^ADCC\b/.test(b.label)?b.label:badgeRank(b),sport:sportName(b.sport),
+    medal:MEDAL.includes(b.medal)?b.medal:'',claimed:false,verified:true,shine});
   }
   if(rec&&!rec.identityUnclear){
    for(const d of rec.disciplines){
     if(used.has(d.key))continue;used.add(d.key);
     if(d.conflict||d.underReview)continue;
-    chips.push(chipHTML(d.headline,{kind:d.key,claimed:d.status!=='verified'||unsettled(rec,d)}));
+    const claimed=d.status!=='verified'||unsettled(rec,d);
+    items.push({kind:d.key,label:d.headline,title:d.rank||d.label||d.headline,sport:d.rank?d.label||'':'',medal:'',claimed,verified:!claimed});
    }
   }
   for(const c of legacy||[]){
-   const k=LEGACY_DISCIPLINE[c.kind];if(used.has(k)||m.cards.has(k))continue;used.add(k);chips.push(legacyChip(c));
+   const k=LEGACY_DISCIPLINE[c.kind];if(used.has(k)||m.cards.has(k))continue;used.add(k);
+   const label=legacyLabel(c),parts=label.split(' · ');
+   items.push({kind:c.kind,label,title:parts.length>1?parts.slice(1).join(' · '):label,sport:parts.length>1?parts[0]:'',
+    medal:MEDAL.includes(String(c.medal||'').toLowerCase())?String(c.medal).toLowerCase():'',claimed:false,verified:false,hint:c.detail||''});
   }
-  return chips.slice(0,HERO_MAX);
+  return items.slice(0,HERO_MAX);
  }
- // full: drawn once every source has arrived; only then does a later redraw leave the chips alone.
+ function heroChips(rec,legacy,amateur){
+  return heroItems(rec,legacy,amateur).map(i=>i.hint!==undefined?chipHTML(i.label,{kind:i.kind,title:i.hint}):
+   chipHTML(i.label,{kind:i.kind,claimed:i.claimed,shine:!!i.shine}));
+ }
+
+ // ---------- Honours rows (owner, 30 Nov 2026: option C "Honours board", with the belt and medal pictures) ----------
+ // A medal picture for an official gold, silver or bronze; a steel tick for any other verified line; reported lines go
+ // under their own label with a grey dash. Pictures: assets/img/honours/ (owner-supplied, see IMAGE-GUIDE.md).
+ const IMG='assets/img/honours/';
+ const MEDAL_WORD={gold:'Gold medal',silver:'Silver medal',bronze:'Bronze medal'};
+ function medalHTML(medal,{shine=false,size=56}={}){
+  return '<span class="befn-hon-pic is-medal is-'+esc(medal)+(shine?' is-shine':'')+'" style="--hon-mask:url('+IMG+'medal-'+esc(medal)+'.webp)">'+
+   '<img src="'+IMG+'medal-'+esc(medal)+'.webp" alt="'+esc(MEDAL_WORD[medal])+'" width="'+size+'" height="'+size+'" loading="lazy" decoding="async"></span>';
+ }
+ function honourRowHTML(i){
+  const mark=i.claimed?'<span class="befn-hon-mark is-out" aria-hidden="true">–</span>':
+   i.medal?medalHTML(i.medal,{shine:!!i.shine}):'<span class="befn-hon-mark is-tick" aria-hidden="true"></span>';
+  const sub=[i.sport?esc(i.sport):'',i.verified?'<i>verified</i>':''].filter(Boolean).join(' · ');
+  return '<div class="befn-hon-row'+(i.claimed?' is-reported':'')+'" data-kind="'+esc(i.kind)+'"'+(i.hint?' title="'+esc(i.hint)+'"':'')+'>'+mark+
+   '<div class="befn-hon-text"><b>'+esc(i.title)+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div></div>';
+ }
+ function honoursHTML(items,attrs=''){
+  if(!items.length)return '';
+  const sure=items.filter(i=>!i.claimed),reported=items.filter(i=>i.claimed);
+  return '<div class="befn-hon-list"'+attrs+'>'+sure.map(honourRowHTML).join('')+
+   (reported.length?'<p class="befn-hon-sub">Reported, not verified</p>'+reported.map(honourRowHTML).join(''):'')+'</div>';
+ }
+ // full: drawn once every source has arrived; only then does a later redraw leave the rows alone.
  function heroHTML(rec,legacy,slug,amateur,full=true){
-  return listHTML(heroChips(rec,legacy,amateur),' data-cred-hero="'+esc(slug||'')+'"'+(full?' data-cred-full':''));
+  return honoursHTML(heroItems(rec,legacy,amateur),' data-cred-hero="'+esc(slug||'')+'"'+(full?' data-cred-full':''));
  }
 
  function tagsHTML(c){
@@ -260,10 +298,10 @@
  const topHTML=f=>{
   const slug=slugOf(f),rec=cached(slug),am=amateurFor(slug);
   // Not marked full: decorate() redraws the chips once the programme file and the official results have both arrived.
-  return rec||am?heroHTML(rec,legacyFor(f),slug,am,false):legacyListHTML(legacyFor(f));
+  return heroHTML(rec,legacyFor(f),slug,am,false);
  };
 
- const api={chipHTML,legacyLabel,legacyChip,legacyListHTML,model,heroChips,heroHTML,sectionHTML,slugOf,load,loadIndex,cached,decorate,topHTML,
+ const api={chipHTML,legacyLabel,legacyChip,legacyListHTML,model,heroItems,heroChips,heroHTML,honoursHTML,medalHTML,sectionHTML,slugOf,load,loadIndex,cached,decorate,topHTML,
   _records:records};
  root.BEFNCredentials=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;

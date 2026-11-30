@@ -196,7 +196,20 @@
   if(f.basic&&f.rank)plain.push({text:"Ranked "+f.rank.text});
   if(!ufc&&!f.basic&&kind==="boxing"&&["Contender","Prospect"].includes(f.category))plain.push({text:f.category});
   const unbeaten=rec&&rec.l===0&&rec.w>0&&!(rec.d>0)?[{text:"Unbeaten",gold:!gold.length}]:[];
-  const pills=gold.concat(unbeaten,plain);
+  let pills=gold.concat(unbeaten,plain);
+  // UFC (owner, 30 Nov 2026, "Honours board"): the title or official rank is the first Honours row, with the belt
+  // picture for a champion; stage, Unbeaten and age move to one plain line under the record. No pills.
+  let status=null;const meta=[];
+  if(ufc){
+   const stage=ins.pills.find(p=>p.stage||["Contender","Prospect"].includes(p.text));
+   const ranked=ins.pills.map(p=>/^UFC #(\d+)\s/.exec(p.text)).find(Boolean);
+   if(ins.pills.some(p=>p.text==="Champion"))status={type:"champion",division};
+   else if(ranked)status={type:"rank",rank:+ranked[1],division,contender:!!stage&&stage.text==="Title contender"};
+   if(stage&&!(status&&status.contender))meta.push(stage.text);
+   if(unbeaten.length)meta.push("Unbeaten");
+   for(const p of ins.pills)if(/^Age \d+$/.test(p.text))meta.push(p.text);
+   pills=[];
+  }
   const next=nextFightFor(slug,kind,x.upcoming,today);
   const formRows=recent.filter(r=>r.outcome);
   const form=formRows.map(r=>r.outcome),formMethods=formRows.map(r=>r.method||"");
@@ -229,7 +242,7 @@
    crumb:[kind==="boxing"?"Boxing":"MMA",kind==="boxing"?"":promotion,division].filter(Boolean).join(" · "),
    eyebrow:[kind==="boxing"?"Boxing":promotion||"MMA",division].filter(Boolean).join(" · "),
    record:rec?rec.text:"",recordSmall:rec&&rec.kos!==null?rec.kos+" KOs":rec?recordLabel:"",
-   pills,next,rating:ufc?ins.rating:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
+   pills,status,meta,next,rating:ufc?ins.rating:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
    keyNumbers:keys,recent,fights,skills:ufc?ins.skills:(ins&&ins.ratings||[]).map(r=>({label:r.label,score:r.score})),
    credentials:ins&&ins.credentials||"",about};
  }
@@ -286,7 +299,8 @@
  function pillsHTML(m,h){
   // A current champion keeps the word "Champion" beside the belt: the belt alone read as a weight class (MMA panel, 29 Nov 2026).
   const pills=m.pills.map(p=>'<span class="befn-pa-pill'+(p.gold?' is-gold':'')+(p.stage?' befn-form-chip is-'+esc(p.stage):'')+'">'+esc(p.text)+'</span>').join("");
-  return (pills||h.belts)?'<div class="befn-pa-pills">'+pills+(h.belts||"")+'</div>':"";
+  const belts=m.status&&m.status.type==="champion"?"":(h.belts||"");
+  return (pills||belts)?'<div class="befn-pa-pills">'+pills+belts+'</div>':"";
  }
  // Next-fight box in the hero, only when a bout is booked (owner, 28 Nov 2026: no line when nothing is booked;
  // 29 Nov 2026: a box rather than a line). Opponent big, then the day and a countdown, then the card.
@@ -409,6 +423,7 @@
    '<header class="befn-pro-hero befn-pa-hero">'+
     '<div class="befn-pro-photo befn-pa-pic" data-pa-pic>'+h.portrait+'</div>'+
     '<div class="befn-pro-id befn-pa-who" data-pa-who>'+whoHTML(m,h)+'</div>'+
+    honoursCellHTML(m)+
     // The next-fight box is its own hero cell so a phone can give it the full width under the picture row.
     '<div class="befn-pa-nextslot" data-pa-next>'+nextHTML(m)+'</div>'+
     '<div class="befn-pro-rating befn-pa-side" data-befn-pro-rating data-pa-side>'+sideHTML(m)+'</div>'+
@@ -438,7 +453,28 @@
  function whoHTML(m,h){
   return '<small class="befn-pro-eyebrow befn-pa-eyebrow">'+esc(m.eyebrow)+'</small><h2 data-profile-name>'+esc(m.name)+'</h2>'+
    (m.record?'<div class="befn-pa-record"><strong>'+esc(m.record)+'</strong><span>'+esc(m.recordSmall)+'</span></div>':'')+
-   pillsHTML(m,h)+gymHTML(m)+'<div class="befn-top-credentials" data-befn-top-credentials></div>';
+   pillsHTML(m,h)+metaHTML(m)+gymHTML(m);
+ }
+ function metaHTML(m){
+  return m.meta&&m.meta.length?'<p class="befn-pa-meta">'+m.meta.map(esc).join(' <span aria-hidden="true">·</span> ')+'</p>':"";
+ }
+ // Honours (owner, 30 Nov 2026: option C, "I like it"): the UFC title (the belt picture) or official rank first, then
+ // the credentials that assets/fighter-credentials.js draws into [data-befn-top-credentials]. Empty: not shown.
+ const HON_IMG="assets/img/honours/";
+ function statusHTML(m){
+  const s=m.status;
+  if(!s)return "";
+  const div=s.division?divWord(s.division):"";
+  if(s.type==="champion")return '<div class="befn-hon-row befn-hon-status is-champion">'+
+   '<span class="befn-hon-pic is-belt is-shine" style="--hon-mask:url('+HON_IMG+'ufc-belt.webp)"><img src="'+HON_IMG+'ufc-belt.webp" alt="UFC championship belt" width="84" height="54" decoding="async"></span>'+
+   '<div class="befn-hon-text"><b>UFC champion</b><small>'+(div?esc(cap(div))+' · ':'')+'<i>current</i></small></div></div>';
+  return '<div class="befn-hon-row befn-hon-status is-rank"><span class="befn-hon-mark is-rank" aria-hidden="true">#'+esc(s.rank)+'</span>'+
+   '<div class="befn-hon-text"><b>'+(s.contender?'Title contender':'Ranked #'+esc(s.rank))+'</b><small>UFC '+esc(div||"")+' ranking</small></div></div>';
+ }
+ function honoursCellHTML(m){
+  return '<section class="befn-pa-honours" data-pa-honours aria-label="Honours"><h3 class="befn-hon-head"><span>Honours</span>'+
+   '<button type="button" class="befn-hon-more" data-pa-tab="overview" data-pa-open-creds>All credentials <span aria-hidden="true">→</span></button></h3>'+
+   '<div data-pa-status>'+statusHTML(m)+'</div><div class="befn-top-credentials" data-befn-top-credentials></div></section>';
  }
 
  // ---------- browser ----------
@@ -531,15 +567,10 @@
   // Hero: name column, side panel, picture (a cut-out may arrive after the first paint).
   const who=pa.querySelector("[data-pa-who]"),side=pa.querySelector("[data-pa-side]");
   const whoNew=whoHTML(m,h);
-  if(who.dataset.paHtml!==whoNew){
-   // Keep the credential badges fighter-insights and the amateur file put in the name column.
-   const credentials=who.querySelector("[data-befn-top-credentials]"),badges=who.querySelector("[data-befn-amateur-badges]");
-   who.innerHTML=whoNew;who.dataset.paHtml=whoNew;
-   const top=who.querySelector("[data-befn-top-credentials]");
-   if(credentials&&top)top.replaceWith(credentials);
-   const anchor=who.querySelector("[data-befn-top-credentials]");
-   if(badges&&anchor)anchor.before(badges);
-  }
+  if(who.dataset.paHtml!==whoNew){who.innerHTML=whoNew;who.dataset.paHtml=whoNew;}
+  // The Honours cell keeps the credential rows fighter-credentials.js draws; only the title or rank row is redrawn.
+  const status=pa.querySelector("[data-pa-status]"),statusNew=statusHTML(m);
+  if(status&&status.dataset.paHtml!==statusNew){status.innerHTML=statusNew;status.dataset.paHtml=statusNew;}
   const sideNew=sideHTML(m);
   if(side.dataset.paHtml!==sideNew){side.innerHTML=sideNew;side.dataset.paHtml=sideNew;}
   const nextSlot=pa.querySelector("[data-pa-next]"),nextNew=nextHTML(m);
@@ -699,6 +730,9 @@
    // "How the rating works" on the Overview opens the note on the Stats tab.
    const how=b.hasAttribute("data-pa-open-how")&&pa.querySelector("[data-pa-how]");
    if(how){how.open=true;how.scrollIntoView({block:"nearest"});}
+   // "All credentials" in the Honours list: the Credentials section on the Overview.
+   const creds=b.hasAttribute("data-pa-open-creds")&&pa.querySelector("[data-befn-credentials]");
+   if(creds)creds.scrollIntoView({block:"start"});
   });
   root.document.addEventListener("keydown",e=>{
    const tab=e.target.closest&&e.target.closest('#fighterDialog .befn-pa-tabs [role="tab"]');
