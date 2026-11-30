@@ -1734,6 +1734,73 @@
     '<span class="befn-link-unavailable">Profile not yet available</span>';
   }).join("")+'</div>';
  }
+
+ // Name links (owner, 30 Nov 2026: "anywhere I see fighters names it should take me to their fighter profile").
+ // fighterIdFor is the lookup profileLinks uses: a roster profile, else a UFC stats-build profile (never on a name two
+ // fighters share), else a basic profile once BEFN's results and cards are loaded and hold the name. linkNames finds the
+ // places that draw a fighter's name as plain text and wraps it in <a href="#fighter/<id>">. It runs after every render
+ // (these panels redraw as innerHTML) and again when the data a lookup needs arrives; a name with no profile stays text.
+ function fighterIdFor(name,ctx){
+  const k=norm(name);if(!k)return "";
+  const p=profileFor(name);if(p?.id)return p.id;
+  if(ctx.ufc){const slug=statsNames.get(k);if(slug&&!isSharedName(k))return "ufc--"+slug;}
+  const PA=window.BEFNProfileA;
+  if(PA?._data?.loaded&&(ctx.kind==="mma"||ctx.kind==="boxing")){const c=PA.idFor(name,ctx.kind);if(c&&PA.basicFor(c))return c;}
+  return "";
+ }
+ const NAME_SELECTORS=[".result-contender-info > strong",".sb-name",".upcoming-hero-fighter-name",".befn-snapshot-head strong",
+  ".befn-history-stats-head strong",".befn-history-fighter b",".befn-pa-fight-main strong",".befn-pa-next-opp",".rn-names",".befn-nm",".sr-name",".sr-l5c > header > b",".befn-compare-bar > b"].join(",");
+ function nameContext(el){
+  const dlg=el.closest("#fighterDialog");
+  if(dlg){
+   const f=dlg._paCtx?.f,boxing=/^boxing--/.test(String(f?.id||""))||f?.sport==="Boxing";
+   return {kind:boxing?"boxing":"mma",ufc:!boxing};
+  }
+  const card=el.closest("[data-upcoming-card],[data-result-event]");
+  const id=card?.dataset?.upcomingCard||card?.dataset?.resultEvent||"";
+  const boxing=sportFor(el,null,null)==="Boxing";
+  return {kind:boxing?"boxing":"mma",ufc:!boxing&&(!card||/^ufc-/i.test(id))};
+ }
+ // One name inside a text node: "Name", "vs Name", or a comma list ("A, B"). Returns true if anything was linked.
+ function linkTextNode(node,ctx){
+  const raw=node.nodeValue,lead=/^\s*(?:vs\.?\s+)?/i.exec(raw)[0],body=raw.slice(lead.length).replace(/\s+$/,"");
+  if(!body||body.length>80)return false;
+  const parts=body.split(/,\s+/),ids=parts.map(n=>fighterIdFor(n,ctx));
+  if(!ids.some(Boolean))return false;
+  const frag=document.createDocumentFragment();
+  if(lead)frag.append(lead);
+  parts.forEach((n,i)=>{
+   if(i)frag.append(", ");
+   if(!ids[i]){frag.append(n);return;}
+   const a=document.createElement("a");a.className="befn-name-link";a.href="#fighter/"+encodeURIComponent(ids[i]);a.textContent=n;frag.append(a);
+  });
+  const tail=raw.slice(lead.length+body.length);if(tail)frag.append(tail);
+  node.replaceWith(frag);
+  return true;
+ }
+ function linkNames(root){
+  const scope=root&&root.querySelectorAll?root:document;
+  const PA=window.BEFNProfileA;if(PA&&!PA._data?.loaded)PA.load?.()?.then?.(scheduleLinkNames);
+  for(const el of scope.querySelectorAll(NAME_SELECTORS)){
+   if(el.closest("a,button,[data-fighter]")||el.querySelector(":scope > a.befn-name-link"))continue;
+   let ctx=null;
+   for(const n of [...el.childNodes]){
+    if(n.nodeType!==3||!n.nodeValue.trim())continue;
+    ctx=ctx||nameContext(el);
+    if(linkTextNode(n,ctx))break;
+   }
+  }
+ }
+ let linkTimer=0;
+ function scheduleLinkNames(){
+  if(linkTimer||typeof requestAnimationFrame!=="function")return;
+  linkTimer=requestAnimationFrame(()=>{linkTimer=0;try{linkNames(document)}catch(e){}});
+ }
+ if(typeof MutationObserver==="function"&&document.body){
+  new MutationObserver(scheduleLinkNames).observe(document.body,{childList:true,subtree:true});
+  scheduleLinkNames();
+ }
+ window.BEFNFighterId=(name,hint)=>fighterIdFor(name,{kind:hint?.kind||"",ufc:!!hint?.ufc});
  function renderSnapshot(article){
   const names=[getName(article,0),getName(article,1)];
   if(names.some(x=>!x))return "";

@@ -107,3 +107,8 @@
 /* Gym line under the form dots on upcoming UFC cards (2026-11-28): small plain context, 12 px minimum. */
 #main #upcoming-cards-root .sb-gym{display:block;margin-top:6px;color:#14181c;font:600 13px/1.3 "Inter",sans-serif;overflow-wrap:anywhere}
 #main #upcoming-cards-root .sb-gym small{display:block;color:#64686b;font:700 12px/1.2 "Inter",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+
+/* Fighter names that open the profile (30 Nov 2026): the name keeps the colour and weight of the text it sits in. */
+#main .befn-name-link,#fighterDialog .befn-name-link{color:inherit;-webkit-text-fill-color:currentColor;font:inherit;text-decoration:none;border:0!important;background:none;padding:0}
+#main .befn-name-link:hover,#fighterDialog .befn-name-link:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#main .befn-name-link:focus-visible,#fighterDialog .befn-name-link:focus-visible{outline:3px solid var(--ac,#b3001b);outline-offset:2px;border-radius:3px}

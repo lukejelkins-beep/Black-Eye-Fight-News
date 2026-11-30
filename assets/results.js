@@ -186,7 +186,7 @@ window.ResultsDesk=(()=>{
  const pairNames=featured?(winner?[featured.fighters[featured.winner],featured.fighters[1-featured.winner]]:featured.fighters):[];
  const rxcMedia=ownPoster?'<span class="rxc-media is-poster"><img src="'+url(ownPoster.url)+'" alt="'+esc('Event poster for '+r.event)+'" loading="lazy" decoding="async"></span>'
   :'<span class="rxc-media is-pair">'+(pairNames.length===2?rxcFace(pairNames[0],winner?'is-win':'')+rxcFace(pairNames[1],winner?'is-lose':''):'')+'</span>';
- const rxcLine=winner?'<b>'+esc(winner)+'</b> beat '+esc(opponent||'opponent'):featured?esc(featured.fighters.map(f=>f.name).join(' and ')):esc((globalThis.BEFNEventTitle||(x=>x))(r.event));
+ const rxcLine=winner?'<b class="befn-nm">'+esc(winner)+'</b> beat '+(opponent?'<span class="befn-nm">'+esc(opponent)+'</span>':'opponent'):featured?esc(featured.fighters.map(f=>f.name).join(' and ')):esc((globalThis.BEFNEventTitle||(x=>x))(r.event));
  const rxcMeta=featured?[String(boutMethod(featured.method)).replace(/\s*\(.*\)\s*$/,''),winner&&featured.round?'Round '+featured.round:'',featured.division].filter(Boolean).join(' · '):'';
  const main=rows.filter(x=>cardSection(x)==='main');
  const prelims=rows.filter(x=>cardSection(x)==='prelims');
