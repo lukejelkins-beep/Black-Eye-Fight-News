@@ -298,7 +298,7 @@
    '<div class="befn-pro-grid">'+
    (structureMeters?proSection('ratings','Ratings',v2?(v2.provisional?'Provisional · percentile vs. UFC roster':'Percentile vs. UFC '+(v2.pool?poolWord(v2.pool):'roster')):'Percentile vs. UFC roster','<div class="befn-pro-meters">'+structureMeters+'</div>'+
     (v2?.provisional?'<p class="befn-pro-note">'+escapeHTML(provisionalNote(v2))+'</p>':v2?'<p class="befn-pro-note">'+escapeHTML(ratingsNote(v2.pool))+'</p>':'')):
-    (stats?.ratings?'<p class="befn-pro-note" data-pa-about>Unrated: a rating needs '+stats.ratings.sample.minimum+
+    (stats?.departed?departedNote(stats):stats?.ratings?'<p class="befn-pro-note" data-pa-about>Unrated: a rating needs '+stats.ratings.sample.minimum+
      ' UFC fights with full round statistics, and this fighter has '+stats.ratings.sample.statFights+'.</p>':''))+
    proSection('fights','Recent fights','Up to five recorded UFC fights',
     (history?'<ul class="befn-v3-fights befn-pro-fight-list">'+history+'</ul>':'')+
@@ -646,17 +646,29 @@
  // nowhere; until names.json has loaded we do not yet know, so show no number.
  const ratedByBuild=f=>!!f?.statsSlug||!statsMeta||statsNames.has(norm(f?.name));
  const noScore=stats=>stats?'Unrated':'—';
+ // A fighter who has left the UFC (owner, 30 Nov 2026: profiles for every fighter since UFC 28) is never rated: BEFN
+ // rates the active roster only. Their file holds UFC fights since UFC 28 alone, so the record says so.
+ const departedNote=()=>'<p class="befn-pro-note" data-pa-about>Not rated: BEFN rates fighters with a UFC fight in the last three years. '+
+  'The record, fights and statistics here cover UFC fights since November 2000 (UFC 28) only.</p>';
  // A fighter with one or two measured fights is rated provisionally (scripts/ufc_ratings.py): the same percentiles,
  // placed against the established roster, and clearly tagged. They are never counted in the roster or a leaderboard.
  const provisionalNote=r=>'Provisional: based on '+r.sample.statFights+' measured UFC '+(r.sample.statFights===1?'fight':'fights')+
   '. A full rating needs '+(r.sample.minimum||3)+'. Percentiles are placed against the '+(statsMeta?.ratedByPool?.[r.pool]||statsMeta?.rated||'rated')+' established UFC '+poolWord(r.pool)+' and do not change theirs.';
+ // A fighter's stats file: data/ufc-stats/fighters/ for the active roster, departed/ for fighters who have left the UFC
+ // (owner, 30 Nov 2026). The folder the name list points to is tried first, then the other one.
+ function fetchStatsFile(slug){
+  const active=[...statsNames.values()].includes(slug);
+  const dirs=active?["fighters","departed"]:["departed","fighters"];
+  const get=dir=>fetch("data/ufc-stats/"+dir+"/"+encodeURIComponent(slug)+".json").then(r=>r.ok?r.json():null).catch(()=>null);
+  return get(dirs[0]).then(d=>d||get(dirs[1]));
+ }
  function statsFor(f){
   const slug=f?.statsSlug||statsNames.get(norm(f?.name));
   if(!slug)return null;
   if(statsCache.has(slug))return statsCache.get(slug);
   if(!statsPending.has(slug)){
    statsPending.add(slug);
-   fetch("data/ufc-stats/fighters/"+encodeURIComponent(slug)+".json").then(r=>r.ok?r.json():null)
+   fetchStatsFile(slug)
     .then(d=>{statsCache.set(slug,d?.schema===1?d:null);update();})
     .catch(()=>statsCache.set(slug,null));
   }
@@ -677,15 +689,15 @@
    if(!statsProfiles.has(slug)){
     const c=d.windows?.career||{},ranked=Number.isInteger(d.officialRank)&&d.officialRank>0;
     const f={id,statsSlug:slug,noPortrait:statsNames.get(norm(d.name))!==slug,name:d.name,sport:"MMA",organisation:"UFC",division:d.division||"",credentials:[],
-     category:d.champion?"Champion":ranked?"Ranked #"+d.officialRank:"UFC fighter",
-     recordLabel:overallRecords.has(slug)?"Overall record":"UFC record",
+     category:d.champion?"Champion":ranked?"Ranked #"+d.officialRank:d.departed?"Former UFC fighter":"UFC fighter",
+     recordLabel:overallRecords.has(slug)?"Overall record":d.departed?"UFC record since 2000":"UFC record",
      record:overallRecords.has(slug)?recordText(overallRecords.get(slug)):c.fights?recordText(c):"",
      latest:(d.fights||[]).slice(0,5).map(b=>({date:b.date,opponent:b.opponent,outcome:b.outcome,method:STATS_METHOD[b.method]||""}))};
     statsProfiles.set(slug,f);byId.set(id,f);
    }
    return statsProfiles.get(slug);
   }
-  Promise.all([namesLoading,overallLoading,fetch("data/ufc-stats/fighters/"+slug+".json").then(r=>r.ok?r.json():null)]).then(([,,d])=>{
+  Promise.all([namesLoading,overallLoading]).then(()=>fetchStatsFile(slug)).then(d=>{
    if(d?.schema!==1||!statsMeta)return;
    statsCache.set(slug,d);ready?.();
   }).catch(()=>{});
@@ -816,7 +828,7 @@
     return proMeter(label,s,isPercentile(id),scoreTier(s),hint,v2&&SKILL_IDS.includes(id)?driversHTML(v2.skills?.[id]?.drivers):'');
    }).join('')+'</div>'+
    (v2?.provisional?'<p class="befn-pro-note">'+escapeHTML(provisionalNote(v2))+'</p>':v2?'<p class="befn-pro-note">'+escapeHTML(ratingsNote(v2.pool))+'</p>':
-   built?(stats?.ratings?'<p class="befn-pro-note">Unrated: a rating needs '+stats.ratings.sample.minimum+
+   built?(stats?.departed?departedNote(stats):stats?.ratings?'<p class="befn-pro-note">Unrated: a rating needs '+stats.ratings.sample.minimum+
     ' UFC fights with full round statistics, and this fighter has '+stats.ratings.sample.statFights+'.</p>':''):
    computed.scale==="percentile"?'<p class="befn-pro-note">Skill ratings are percentiles against '+
     (rosterSize||'all rated')+' UFC fighters, from their last five recorded UFC fights. Recent form is out of 100.</p>':'');
@@ -840,7 +852,7 @@
    (SP&&stats?proSection('overview','At a glance','UFC career',SP.glance(stats)):'')+
    '<div class="befn-pro-grid">'+
    (ratingsBody.includes('befn-pro-meter ')?proSection('ratings','Ratings',rosterSize?'Percentile vs. UFC roster':'UFC ratings',ratingsBody):
-    (built&&stats?.ratings&&!v2?'<p class="befn-pro-note" data-pa-about>Unrated: a rating needs '+stats.ratings.sample.minimum+
+    (built&&stats?.departed?departedNote(stats):built&&stats?.ratings&&!v2?'<p class="befn-pro-note" data-pa-about>Unrated: a rating needs '+stats.ratings.sample.minimum+
      ' UFC fights with full round statistics, and this fighter has '+stats.ratings.sample.statFights+'.</p>':''))+
    proSection('fights','Recent fights','Last five UFC bouts',fightCards)+
    '</div>'+
@@ -907,9 +919,15 @@
     rows:{career:d.rows},ratingFields:boardData.ratingFields,ratings:[],ratingWindows:{},ratingChange:{}},
    totals:{schema:1,asOf:d.asOf,fighterCount:fighters.length,stats:d.totalStats,rowFields:d.totalFields,rows:{career:d.totals},facts:d.facts}};
  }
- // Fighters who have left the UFC have no profile page yet, so their names are plain text, not links.
+ // A name with no profile file behind it is plain text, not a link.
  let activeSlugs=null;
- const hasProfile=slug=>{if(!boardData)return true;if(!activeSlugs)activeSlugs=new Set(boardData.fighters.map(f=>f[0]));return activeSlugs.has(slug);};
+ const hasProfile=slug=>{
+  if(!boardData)return true;
+  if(!activeSlugs)activeSlugs=new Set(boardData.fighters.map(f=>f[0]));
+  // Every fighter in alltime.json has a profile file (the stats build writes one for each departed fighter too).
+  if(allData&&!allData.slugs)allData.slugs=new Set(allData.view.fighters.map(f=>f[0]));
+  return activeSlugs.has(slug)||!!allData?.slugs.has(slug);
+ };
  const totalsReady=()=>!!(TD()&&BD()&&TD().asOf===BD().asOf&&TD().fighterCount===BD().fighters.length);
  const totalStat=id=>totalsReady()?TD().stats.find(t=>t.id===id):null;
  function totalsDone(){
@@ -1846,7 +1864,7 @@
    event:eventOf(b),band:opponentBand(strength.get(norm(b.opponent)))}));
   const c=stats?.windows?.career,l5=stats?.windows?.last5;
   const keyNumbers=[];
-  if(c?.fights)keyNumbers.push({value:c.W+"–"+c.L+(c.D?"–"+c.D:""),label:"UFC record"});
+  if(c?.fights)keyNumbers.push({value:c.W+"–"+c.L+(c.D?"–"+c.D:""),label:stats?.departed?"UFC record since 2000":"UFC record"});
   if(c?.W&&Number.isFinite(c.finishRate))keyNumbers.push({value:Math.round(c.finishRate*100)+"%",label:"Finish rate"});
   const l5ko=["ko","tko","ko_tko"].map(k=>l5?.winsBy?.[k]).filter(Number.isInteger);
   if(l5?.fights>=3&&Number.isInteger(l5.winsBy?.ko))keyNumbers.push({value:String(l5ko.reduce((a,b)=>a+b,0)),label:"KO/TKO wins in last "+l5.fights});
@@ -1874,6 +1892,10 @@
   if(e?.stage&&e.stage!=="Champion"&&!(notRatedYet&&e.stage==="Established"))pills.push({text:e.stage,stage:STAGE_CLASS[e.stage]||"established"});
   else if(!e&&isReviewedUfc(f)&&["Contender","Prospect"].includes(f.category)&&f.classification?.label===f.category)pills.push({text:f.category});
   if(Number.isInteger(e?.age)&&e.age>15&&e.age<60)pills.push({text:"Age "+e.age});
+  // A fighter who has left the UFC (owner, 30 Nov 2026): the plain line under the record says so, and when.
+  const dateLong=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(d||""));
+   return m?(+m[3])+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]+" "+m[1]:"";};
+  if(stats?.departed)pills.push({text:"Left the UFC"+(stats.lastFight?" · last fight "+dateLong(stats.lastFight):""),stage:"departed"});
   const about=[];
   if(stats)about.push("UFC fight statistics are from UFCStats round data, as of "+stats.asOf+".");
   if(pills.some(x=>/^UFC #\d/.test(x.text)))about.push("Rank: the official UFC rankings (ufc.com) as the stats build of "+stats.asOf+" holds them.");

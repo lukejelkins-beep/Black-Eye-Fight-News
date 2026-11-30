@@ -858,6 +858,19 @@ class UfcHistory(unittest.TestCase):
         self.assertTrue(all(f["resultSource"] == m.HISTORY_SOURCE for f in added))
         self.assertFalse(m.is_rated(m.side_view(added[0], "a")), "an added fight never feeds a rating")
 
+    def test_the_same_pair_a_few_days_apart_is_one_fight(self):
+        """The archive dates some cards abroad two days after UFCStats (UFC Japan 2015, TUF Smashes 2012): the same
+        two fighters within a week are the same fight, never a second one."""
+        held = self.fight(day="2015-09-28")
+        added = m.apply_history([held], {}, self.history(self.record(day="2015-09-26")))
+        self.assertEqual(added, [])
+        self.assertTrue(held["statsComplete"])
+        far = m.apply_history([self.fight(day="2015-09-28")], {}, self.history(self.record(day="2015-10-10")))
+        self.assertEqual(len(far), 1, "the same pair two weeks apart is a rematch")
+        one_name = m.apply_history([self.fight(day="2015-09-28")], {}, self.history(
+            self.record(b="Somebody Else", day="2015-09-25")))
+        self.assertEqual(len(one_name), 1, "one shared name three days away is not enough")
+
     def test_shared_and_ambiguous_names_are_never_guessed(self):
         fights = [self.fight(), self.fight(a="Bruno Silva", b="Echo Five", day="2020-01-01", slug_a="bruno-silva-1",
                                            slug_b="echo-five"),
@@ -909,3 +922,19 @@ class HistoryKeepsRatings(unittest.TestCase):
             self.assertGreater(len(alltime["fighters"]), 2000)
             names = {f[1] for f in alltime["fighters"] if not f[3]}
             self.assertIn("Georges St-Pierre", names, "fighters who have left the UFC are in the all-time file")
+            # Every all-time fighter has a profile: active ones in fighters/ (unchanged: only the active roster, which
+            # many scripts read as such), departed ones in departed/.
+            out = pathlib.Path(with_h)
+            active = {p.stem for p in (out / "fighters").glob("*.json")}
+            departed = {p.stem for p in (out / "departed").glob("*.json")}
+            self.assertEqual(active, {f[0] for f in alltime["fighters"] if f[3]})
+            self.assertEqual(departed, {f[0] for f in alltime["fighters"] if not f[3]})
+            self.assertFalse(active & departed)
+            gsp = json.loads((out / "departed" / "georges-st-pierre.json").read_text())
+            self.assertTrue(gsp["departed"])
+            self.assertIsNone(gsp["ratings"])
+            self.assertEqual(gsp["since"], m.HISTORY_START)
+            self.assertEqual(gsp["windows"]["career"]["W"], 20)
+            without_files = {p.stem for p in (pathlib.Path(without) / "fighters").glob("*.json")}
+            self.assertLessEqual(len(without_files ^ active), 2, "the active roster is the same with the history "
+                                 "(bar fighters only the history knows, such as a missed debut)")

@@ -182,7 +182,8 @@
   }
   const recent=fights.slice(0,5);
   // Record: a newer sourced result moves a roster boxer to the record that result carries (as on the Boxing hub).
-  let record=f.record||"",recordLabel=f.basic?"pro record":/^UFC record$/i.test(f.recordLabel||"")?"UFC record":"pro record";
+  // "UFC record since 2000" (a fighter who has left the UFC, owner 30 Nov 2026) keeps its own wording.
+  let record=f.record||"",recordLabel=f.basic?"pro record":/^UFC record/i.test(f.recordLabel||"")?f.recordLabel:"pro record";
   let recordSource=f.recordSource||"",recordNote=f.recordNote||"";
   if(!ufc&&!f.basic&&newer&&newer.record&&/^https:\/\//.test(newer.recordSource)){
    record=newer.record;recordSource=newer.recordSource;recordNote="after the "+dateText(newer.date)+" fight";
@@ -217,7 +218,7 @@
   let keys=[];
   if(ufc)keys=ins.keyNumbers.slice(0,4);
   else{
-   if(rec)keys.push({value:rec.text,label:recordLabel==="UFC record"?"UFC record":"Pro record"});
+   if(rec)keys.push({value:rec.text,label:/^UFC record/.test(recordLabel)?recordLabel:"Pro record"});
    if(rec&&rec.kos!==null&&rec.w>0)keys.push({value:Math.round(rec.kos/rec.w*100)+"%",label:"KO rate"});
    if(form.length>1)keys.push({value:winLoss(form),label:"Last "+form.length+" fights"});
    const finishes=recent.filter(r=>r.outcome==="W"&&/\b(?:t?ko|knockout|submission|stoppage|rtd)\b/i.test(r.method)).length;

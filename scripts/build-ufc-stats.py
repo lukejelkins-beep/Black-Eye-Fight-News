@@ -880,6 +880,7 @@ def certified_result_only_bouts(fights: list, skipped: dict) -> list:
 HISTORY = DATA / "ufc-history-fights.json"
 HISTORY_START = "2000-11-17"
 HISTORY_SOURCE = "ufcstats-history"
+HISTORY_DATE_SLACK = 7   # days either side within which the same two fighters' fight is one fight (see apply_history)
 
 
 def name_keys(name) -> set:
@@ -932,7 +933,7 @@ def apply_history(fights: list, skipped: dict, history: dict | None = None) -> l
                 slugs.add(f[c]["slug"])
                 for k in name_keys(f[c]["name"]):
                     slugs_by_key.setdefault(k, set()).add(f[c]["slug"])
-    count = {"historyFilled": 0, "historyAdded": 0, "historyAddedWithActive": 0, "historyUnresolved": 0,
+    count = {"historyFilled": 0, "historyAdded": 0, "historyKnownSides": 0, "historyUnresolved": 0,
              "historyAmbiguous": 0}
     created = {}   # name key -> slug made here, so one departed fighter keeps one slug across fights
 
@@ -961,8 +962,15 @@ def apply_history(fights: list, skipped: dict, history: dict | None = None) -> l
         day = parse_date(h.get("date"))
         if not day or h["date"] < HISTORY_START or is_feeder_event(h.get("event")):
             continue
-        near = [f for d in (day - dt.timedelta(days=1), day, day + dt.timedelta(days=1))
-                for f in by_day.get(d.isoformat(), []) if any(matches(n, f[c]) for n in (h["a"], h["b"]) for c in ("a", "b"))]
+        # The same fight: the same two fighters within a week (the archive dates some cards abroad two days after
+        # UFCStats, e.g. UFC Japan 2015 and TUF Smashes 2012), or one of them on the same day give or take one.
+        near = []
+        for offset in range(-HISTORY_DATE_SLACK, HISTORY_DATE_SLACK + 1):
+            for f in by_day.get((day + dt.timedelta(days=offset)).isoformat(), []):
+                both = (matches(h["a"], f["a"]) and matches(h["b"], f["b"])) or (matches(h["a"], f["b"]) and matches(h["b"], f["a"]))
+                one = any(matches(n, f[c]) for n in (h["a"], h["b"]) for c in ("a", "b"))
+                if both or (one and abs(offset) <= 1):
+                    near.append(f)
         if len(near) > 1:
             count["historyAmbiguous"] += 1
             continue
@@ -999,7 +1007,7 @@ def apply_history(fights: list, skipped: dict, history: dict | None = None) -> l
         }
         for c, made in (("a", new_a), ("b", new_b)):
             if not made:
-                count["historyAddedWithActive"] += 1
+                count["historyKnownSides"] += 1
             for k in name_keys(fight[c]["name"]):
                 slugs_by_key.setdefault(k, set()).add(fight[c]["slug"])
         by_day.setdefault(h["date"], []).append(fight)
@@ -1260,6 +1268,7 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
                                                     ensure_ascii=False), encoding="utf-8")
     (out_dir / "alltime.json").write_text(json.dumps(build_alltime(per_fighter, computed, fights, weight_labels, as_of),
                                                      separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    write_departed_profiles(out_dir, per_fighter, computed, fights, weight_labels, as_of)
     return index
 
 
@@ -1661,10 +1670,9 @@ KNOWN_DIVISION_LABELS = {"Flyweight", "Bantamweight", "Featherweight", "Lightwei
                          "Women's Bantamweight", "Women's Featherweight"}
 
 
-def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels: dict, as_of: dt.date) -> dict:
-    """data/ufc-stats/alltime.json: the statistics boards, totals and record book over every UFC fighter's career
-    since UFC 28 (owner, 30 Nov 2026), active or not. Career only; ratings stay with the active roster. Fighters who
-    have left the UFC have no profile, so the page shows their names without a link (fighter field "active")."""
+def latest_labelled_divisions(fights: list, weight_labels: dict) -> dict:
+    """slug -> the division label of the fighter's latest UFC fight that names one (history weight class, or the
+    free weight-class file for archived bouts). Used for fighters who have left the UFC, who are on no roster."""
     latest = {}
     for f in sorted(fights, key=lambda x: str(x["date"])):
         label = history_division(f.get("weightClass") or weight_labels.get(str(f["boutId"])))
@@ -1672,6 +1680,26 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
             for c in ("a", "b"):
                 if f[c].get("slug"):
                     latest[f[c]["slug"]] = label
+    return latest
+
+
+def departed_histories(per_fighter: dict, computed: dict) -> dict:
+    """slug -> newest-first UFC fights since UFC 28, for every fighter outside the active roster."""
+    out = {}
+    for slug, entry in per_fighter.items():
+        if slug in computed:
+            continue
+        history = [f for f in entry["history"] if str(f.get("date") or "") >= HISTORY_START]
+        if history:
+            out[slug] = sorted(history, key=lambda f: (f["date"] or "", f["boutId"]), reverse=True)
+    return out
+
+
+def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels: dict, as_of: dt.date) -> dict:
+    """data/ufc-stats/alltime.json: the statistics boards, totals and record book over every UFC fighter's career
+    since UFC 28 (owner, 30 Nov 2026), active or not. Career only; ratings stay with the active roster. Every fighter
+    here has a profile file: active ones in fighters/, departed ones in departed/ (field "active" says which)."""
+    latest = latest_labelled_divisions(fights, weight_labels)
     fighters, rows, totals = [], [], []
     for slug in sorted(per_fighter):
         history = [f for f in per_fighter[slug]["history"] if str(f.get("date") or "") >= HISTORY_START]
@@ -1707,6 +1735,32 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
         "totals": [r[:3 + len(TOTAL_STATS)] for r in totals],
         "facts": build_facts(fighters, {"career": totals}, {"career": rows}, as_of, pool="alltime"),
     }
+
+
+def write_departed_profiles(out_dir: Path, per_fighter: dict, computed: dict, fights: list, weight_labels: dict,
+                            as_of: dt.date) -> int:
+    """Profile files for fighters who have left the UFC (owner, 30 Nov 2026: "Add profiles for the retired fighters
+    too"), in data/ufc-stats/departed/<slug>.json: the same shape as an active fighter's, so #fighter/ufc--<slug>
+    opens them, with "departed": true, no rating (BEFN rates the active roster only) and only UFC fights since UFC 28
+    (the page says so beside the record). A separate folder because many scripts read every file in fighters/ as the
+    active roster (Form, overall records, bonuses, card scores); none of them should see these."""
+    fighter_dir = out_dir / "departed"
+    fighter_dir.mkdir(parents=True, exist_ok=True)
+    for old in fighter_dir.glob("*.json"):
+        old.unlink()
+    latest = latest_labelled_divisions(fights, weight_labels)
+    written = 0
+    for slug, history in sorted(departed_histories(per_fighter, computed).items()):
+        label = latest.get(slug)
+        profile = {"schema": SCHEMA, "asOf": as_of.isoformat(), "slug": slug, "name": per_fighter[slug]["name"],
+                   "division": label, "divisionSlug": division_slug(label), "divisionSource": "latest-bout" if label else None,
+                   "officialRank": None, "champion": False, "departed": True, "since": HISTORY_START,
+                   "lastFight": history[0]["date"], "roundFields": list(COUNTS), "ratings": None, "ratingHistory": None,
+                   "windows": {k: public_window(v) for k, v in windows_for(history, as_of).items()},
+                   "fights": [compact_fight(f) for f in history]}
+        (fighter_dir / f"{slug}.json").write_text(json.dumps(profile, separators=(",", ":")), encoding="utf-8")
+        written += 1
+    return written
 
 
 DIVISION_WINDOW = "l36"

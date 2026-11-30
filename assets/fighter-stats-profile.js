@@ -43,7 +43,7 @@
  function glance(stats){
   const c=stats.windows?.career||{};
   const big=[
-   [record(c),"UFC record",c.fights?c.fights+" UFC fights":""],
+   [record(c),stats.departed?"UFC record since 2000":"UFC record",c.fights?c.fights+" UFC fights":""],
    [Number.isFinite(c.finishRate)?Math.round(c.finishRate*100)+"%":"—","Finish rate",c.W?"of "+c.W+" UFC wins":"No UFC wins yet"],
    c.judging?[Math.round(c.judging.roundWinRate*100)+"%","Rounds won on the cards",c.judging.roundsScored+" scored rounds"]:
     [num(c.rates?.diffPm),"Strike difference per min","Landed minus absorbed"]
@@ -173,7 +173,8 @@
   return c.verified?{on:true,total:(stats.fights||[]).length}:{on:false,reason:c.reason};
  }
  function views(stats,period){
-  if(!period?.on)return WINDOWS;
+  // A fighter who has left the UFC has nothing in the last 12 or 36 months: only Last 5 and Career.
+  if(!period?.on)return stats.departed?WINDOWS.filter(([k])=>k!=="l12"&&k!=="l36"):WINDOWS;
   const n=(stats.fights||[]).length;
   return PERIOD_VIEWS.filter(([k])=>k==="career"||n>=(k==="last10"?10:5));
  }

@@ -92,20 +92,23 @@ const alltime={schema:1,asOf:"2026-11-21",from:"2000-11-17",minFights:3,minCageS
  totalStats:[{id:"winsTotal",label:"UFC wins",group:"Results",unit:"count",basis:"fights"}],
  totalFields:["fighter","fights","statFights","winsTotal"],totals:[[0,12,9,8],[1,22,22,19]],
  facts:[{id:"w",big:"19",label:"UFC wins",text:"{0} leads every UFC fighter since 2000. Next: {1}, 8.",fighters:[1,0]}]};
-test("All-time boards read every fighter's career, and a fighter who has left the UFC is named without a link",()=>{
+test("All-time boards read every fighter's career and link every fighter, including those who have left the UFC",()=>{
  const api=sandbox();api.set(data,totals);api.setAll(alltime);
  Object.assign(api.state,{scope:"alltime",metric:"winsTotal",window:"l12",division:"all"});
  const v=api.boardRows();
  assert.deepEqual(v.rows.map(r=>[r.f,r.v]),[[1,19],[0,8]],"career rows whatever window was pressed");
  api.state.metric="slpm";
  assert.deepEqual(api.boardRows().rows.map(r=>r.f),[1,0]);
+ // The stats build writes a profile (data/ufc-stats/departed/) for every fighter in alltime.json.
  const html=api.boardRowHTML({f:1,v:5.5,n:22,rank:1},"rate");
- assert.match(html,/<span class="befn-name-plain">Gone Legend<\/span>/);
- assert.doesNotMatch(html,/ufc--gone-legend/,"no link to a profile that does not exist");
+ assert.match(html,/<a href="#fighter\/ufc--gone-legend">Gone Legend<\/a>/);
  assert.match(api.boardRowHTML({f:0,v:4.1,n:9,rank:2},"rate"),/href="#fighter\/ufc--a-one"/);
  const rec=api.recordsHTML({division:"all"});
  assert.match(rec,/Every UFC fighter since November 2000 \(2\)/);
- assert.match(rec,/<span class="befn-name-plain">Gone Legend<\/span> leads every UFC fighter since 2000/);
+ assert.match(rec,/<a href="#fighter\/ufc--gone-legend">Gone Legend<\/a> leads every UFC fighter since 2000/);
+ api.set(data,{...totals,facts:[{id:"x",big:"1",label:"x",text:"{0}",fighters:[1]}]});
+ api.state.scope="active";
+ assert.doesNotMatch(api.recordsHTML({division:"all"}),/befn-name-plain/,"active fighters link as before");
 });
 test("All-time leaves out the ratings, and the hub always shows the active roster",()=>{
  const api=sandbox();api.set({...data,ratings:[[0,70,3]],ratingFields:["fighter","overall","statFights"]},totals);api.setAll(alltime);
