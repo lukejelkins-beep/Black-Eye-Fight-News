@@ -218,7 +218,8 @@ async function checkProfile(page,profile,screen){
      row.querySelector(".befn-v3-method")?.textContent?.trim()||""
     ]);
    const metrics=d?.querySelectorAll(".befn-pro-ratings .befn-pro-meter").length??0;
-   const credential=d?.querySelector(".befn-top-credentials .befn-cred-list");
+   // Since 30 Nov 2026 (owner, option C "Honours board") the header credentials are Honours rows, not chips.
+   const credential=d?.querySelector(".befn-top-credentials .befn-hon-list .befn-hon-row, .befn-top-credentials .befn-cred-list .befn-cred");
    const tiles=[...(d?.querySelectorAll(".befn-pro-stats .befn-pro-tiles > div")||[])];
    // With the stats file the Stats tab is one table against the division average (owner, 28 Nov 2026).
    const statRows=d?.querySelectorAll(".befn-pro-stats .bsp-table .bsp-row").length??0;
