@@ -1,0 +1,235 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "charles-johnson",
+ "name": "Charles Johnson",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: flyweight, St Louis, Missouri. Wikipedia: born 10 January 1991 in Topeka, Kansas; former LFA flyweight champion, blue belt in BJJ."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "claimed",
+   "levels": [
+    "high_school"
+   ],
+   "claims": [
+    {
+     "text": "He was an All-State wrestler in high school, and the UFC page also notes he later coached high school wrestling for five years.",
+     "source_url": "https://www.ufc.com/athlete/charles-johnson",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "high_school",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia says he received All-State honours in wrestling at Hazelwood East High School.",
+     "source_url": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "high_school",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charles-johnson"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)"
+    }
+   ],
+   "note": "UFC and Wikipedia agree on All-State high school wrestling; no college or national wrestling result was found on either page."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charles-johnson"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)"
+    }
+   ],
+   "note": "No grappling competition found on the UFC page or Wikipedia."
+  },
+  "judo": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "The UFC page lists his judo rank as yellow belt.",
+     "source_url": "https://www.ufc.com/athlete/charles-johnson",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "UFC lists yellow belt in judo",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charles-johnson"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)"
+    }
+   ],
+   "note": "Yellow belt is not in the fixed belt list, so level other is used. No judo competition result was found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charles-johnson"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)"
+    }
+   ],
+   "note": "No kickboxing record or title found on the UFC page or Wikipedia."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Wikipedia lists a professional boxing record of 1 win, 5 losses and 4 draws across 10 bouts, with the sole win by knockout in February 2020.",
+     "source_url": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": 2020,
+     "level": "pro",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charles-johnson"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)"
+    }
+   ],
+   "note": "BoxRec profile was found in search but not opened directly after a 429; record rests on Wikipedia alone and needs BoxRec confirmation."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_blue"
+   ],
+   "claims": [
+    {
+     "text": "The UFC page lists his jiu-jitsu rank as blue belt.",
+     "source_url": "https://www.ufc.com/athlete/charles-johnson",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia lists him as a blue belt in Brazilian Jiu-Jitsu.",
+     "source_url": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_blue",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charles-johnson"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)"
+    }
+   ],
+   "note": "UFC and Wikipedia agree on a blue belt in Brazilian Jiu-Jitsu."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charles-johnson"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)"
+    }
+   ],
+   "note": "No sambo record found on the UFC page or Wikipedia; FIAS not checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:20:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "carol-foro",
+ "name": "Carol Foro",
+ "identity": {
+  "status": "confirmed",
+  "note": "Brazilian UFC strawweight Caroline Foro Antunes, known as Carol Foro, nickname Anabelle. Confirmed from the UFC athlete page."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/carol-foro"
+    }
+   ],
+   "note": "No wrestling record, title or competition found."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/carol-foro"
+    }
+   ],
+   "note": "No grappling or BJJ competition record found; her one MMA win by submission is an MMA result, not a grappling credential."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/carol-foro"
+    }
+   ],
+   "note": "No judo record, rank or competition found."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "pro",
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "UFC lists Foro as holding a black belt in kickboxing",
+     "source_url": "https://www.ufc.com/athlete/carol-foro",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "UFC says Foro has won titles and belts in kickboxing",
+     "source_url": "https://www.ufc.com/athlete/carol-foro",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "pro",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/carol-foro"
+    }
+   ],
+   "note": "UFC profile is the only source: black belt plus unnamed kickboxing titles and belts. No named title, event or second source found."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Foro lost her professional boxing debut to Taynna Cardoso by unanimous decision in December 2017.",
+     "source_url": "https://boxrec.com/wiki/index.php/Show:759854",
+     "source_name": "BoxRec",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2017,
+     "level": "pro",
+     "display": "sourced"
+    },
+    {
+     "text": "Foro lost a ten-round split decision to Simone da Silva for the vacant Brazilian female super-bantamweight title at Pink Punch 19 in October 2019.",
+     "source_url": "https://www.tapology.com/fightcenter/events/83765-pink-punch-19",
+     "source_name": "Tapology",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2019,
+     "level": "pro",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/carol-foro"
+    },
+    {
+     "name": "BoxRec",
+     "checked": "2026-11-29",
+     "url": "https://boxrec.com/wiki/index.php/Show:759854"
+    },
+    {
+     "name": "Tapology",
+     "checked": "2026-11-29",
+     "url": "https://www.tapology.com/fightcenter/events/83765-pink-punch-19"
+    }
+   ],
+   "note": "Two pro boxing losses, both pages opened directly at ingest; no pro win verified. Held at claimed as a judgement call."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/carol-foro"
+    }
+   ],
+   "note": "No BJJ belt, rank or competition record found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/carol-foro"
+    }
+   ],
+   "note": "No sambo record, rank or competition found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:15:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

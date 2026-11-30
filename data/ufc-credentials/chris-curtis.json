@@ -1,0 +1,207 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "chris-curtis",
+ "name": "Chris Curtis",
+ "identity": {
+  "status": "confirmed",
+  "note": "American UFC welterweight known as 'The Action Man', born 15 July 1987 in Cincinnati, Ohio; pro MMA since 2009, UFC since 2021."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chris-curtis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Chris_Curtis_(fighter)"
+    }
+   ],
+   "note": "No wrestling credential found; Cageside Press grades his MMA wrestling only, which is an assessment, not a credential."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chris-curtis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Chris_Curtis_(fighter)"
+    }
+   ],
+   "note": "No grappling competition result, title or rank found outside BJJ; see bjj for his belt."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chris-curtis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Chris_Curtis_(fighter)"
+    }
+   ],
+   "note": "No judo rank, bout or federation record found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chris-curtis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Chris_Curtis_(fighter)"
+    }
+   ],
+   "note": "No professional kickboxing bout or title found; his striking reputation rests on boxing and MMA."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Curtis holds a professional boxing record of 2-0, with one win by knockout.",
+     "source_url": "https://thebodylockmma.com/ufc/predictions/chris-curtis-vs-joaquin-buckley/",
+     "source_name": "The Body Lock",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "pro",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia lists Curtis as a former boxer with a 2-0 professional record, one win by knockout, citing BoxRec.",
+     "source_url": "https://en.wikipedia.org/wiki/Chris_Curtis_(fighter)",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "pro",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chris-curtis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Chris_Curtis_(fighter)"
+    },
+    {
+     "name": "The Body Lock",
+     "checked": "2026-11-29",
+     "url": "https://thebodylockmma.com/ufc/predictions/chris-curtis-vs-joaquin-buckley/"
+    },
+    {
+     "name": "BoxRec - searched, no profile URL returned",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "Former professional boxer, 2-0 with one knockout; BoxRec profile itself could not be opened directly, so this rests on one B snippet and Wikipedia."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "Wikipedia lists Curtis as a purple belt in Brazilian jiu-jitsu.",
+     "source_url": "https://en.wikipedia.org/wiki/Chris_Curtis_(fighter)",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chris-curtis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Chris_Curtis_(fighter)"
+    }
+   ],
+   "note": "Purple belt in BJJ reported by Wikipedia only; no second source found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chris-curtis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Chris_Curtis_(fighter)"
+    }
+   ],
+   "note": "No sambo bout, rank or federation record found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:44:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
