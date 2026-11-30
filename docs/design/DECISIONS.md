@@ -2,6 +2,11 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-30 — Leaderboard cards show each fighter's fight count, as (n)
+- **Owner asked** for a number beside each name on the Top 10 leaderboard cards, e.g. "Tommy McMillen (3)", that follows the chosen window (Last 5, 12, 24, 36 months, career).
+- **What the number is.** Stat boards: UFC fights with full stats in the chosen window, the same count the full table already printed. Rating boards: career fights with full stats. Form: the recent fights Form is built from. "Who moved": fights since the comparison date. Each card's note says which, e.g. "Rate · (n) UFC fights with full stats".
+- **Look.** Muted Inter 12 px straight after the name, no new colour or token. Shows on the Analysis cards and the Fighters hub division cards, which share the code (`assets/fighter-insights.js`, `assets/ufc-stat-leaderboards.css`).
+
 ## 2026-11-30 — Credentials sweep restored; Sumo menu no longer flashes on load
 - **Credential sweep.** The owner noticed it was gone ("I don't see the animation on people's credentials") and chose "Sheen on top + medals" from the options.
   - A soft light band crosses every 3.2 s on two things: the profile header chip for a fighter's strongest official result (an official gold such as Olympic, world or ADCC champion, one chip at most), and medal places 1–3 in Official results.
