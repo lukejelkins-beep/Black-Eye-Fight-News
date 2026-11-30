@@ -56,6 +56,15 @@ const DISCIPLINE_ORDER = ['wrestling', 'bjj', 'grappling', 'judo', 'sambo', 'kic
 const CONFLICT_NOTE = /conflict|disagree|contradict/i;
 const REVIEW_NOTE = /escalat/i;
 
+/**
+ * Open ruling settled by the owner's delegation (30 Nov 2026): training without competing, ranking or a rank is not a
+ * credential. A claim that only says the fighter trained, practised, took up or grew up with a sport is kept in the
+ * research file but not shown; a discipline left with no other claim is not shown.
+ */
+const TRAINING = /\b(?:train(?:s|ed|ing)?|practi[sc](?:e|ed|es|ing)|took up|began|started|background in|grew up|studied)\b/i;
+const COMPETED = /champion|medal|\bwon\b|\bwins?\b|title|belt|\bplace|finished|competed|tournament|\bteam\b|olymp|record|undefeated|fought|fighting|\bmatch(?:es)?\b|\bbouts?\b|\bevents?\b|master of sport|semester|wrestled for|varsity|all-american|ncaa|\branked?\b|grade|dan\b/i;
+export const trainingOnly = text => TRAINING.test(text) && !COMPETED.test(text);
+
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 
 /** The level a discipline is summed up by: belt first for jiu-jitsu (it is the rank), else the strongest level. */
@@ -78,7 +87,9 @@ export function displayRecord(record, profileSlug) {
   for (const key of DISCIPLINE_ORDER) {
     const d = record.disciplines?.[key];
     if (!d || !['verified', 'claimed'].includes(d.status) || !d.claims?.length) continue;
-    const claims = [...d.claims].sort((a, b) => a.tier.localeCompare(b.tier) || (b.year || 0) - (a.year || 0)).map(c => ({
+    const kept = d.claims.filter(c => !trainingOnly(c.text));
+    if (!kept.length) continue;
+    const claims = [...kept].sort((a, b) => a.tier.localeCompare(b.tier) || (b.year || 0) - (a.year || 0)).map(c => ({
       text: c.text, url: c.source_url, source: c.source_name, tier: c.tier, year: c.year ?? null,
       level: c.level, ...(c.tier === 'C' ? {claimed: true} : {}),
     }));

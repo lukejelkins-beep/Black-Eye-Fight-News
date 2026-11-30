@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
-import {buildAll, displayRecord, headline, outputs, OUT_DIR, PROFILE_OVERRIDES} from '../scripts/build-ufc-credentials-display.mjs';
+import {buildAll, displayRecord, headline, outputs, trainingOnly, OUT_DIR, PROFILE_OVERRIDES} from '../scripts/build-ufc-credentials-display.mjs';
 import {DATA_DIRS} from '../scripts/build-site.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -16,9 +16,12 @@ const read = rel => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
 
 function page() {
   const window = {};
-  vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/fighter-credentials.js'), 'utf8'), {window, fetch: () => Promise.reject(new Error('offline'))});
+  const ctx = {window, fetch: () => Promise.reject(new Error('offline'))};
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/amateur-credentials.js'), 'utf8'), ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/fighter-credentials.js'), 'utf8'), ctx);
   return window.BEFNCredentials;
 }
+const amateurData = read('data/ufc-amateur-credentials.json').fighters;
 const CR = page();
 
 test('committed reader copies match the research files', () => {
@@ -92,7 +95,7 @@ test('statuses render honestly', () => {
     wrestling: {status: 'verified', levels: ['ncaa_d1'], note: '', claims: [
       {text: 'NCAA D-I All-American.', source_url: 'https://ncaa.com/x', source_name: 'NCAA', tier: 'A', year: 2015, level: 'ncaa_d1'}]},
     judo: {status: 'claimed', levels: ['other'], note: '', claims: [
-      {text: 'Trained judo as a teenager.', source_url: 'https://en.wikipedia.org/wiki/T', source_name: 'Wikipedia', tier: 'C', year: null, level: 'other'}]},
+      {text: 'Won a regional judo title as a teenager.', source_url: 'https://en.wikipedia.org/wiki/T', source_name: 'Wikipedia', tier: 'C', year: null, level: 'other'}]},
     boxing: {status: 'unknown', levels: [], claims: []},
     sambo: {status: 'none_found', levels: [], claims: []},
   }}, 'test');
@@ -171,4 +174,55 @@ test('one design: the retired credential tiles and metallic medals are gone from
   const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(index.includes('assets/fighter-credentials.js') && index.includes('assets/fighter-credentials.css'));
   assert.ok(index.indexOf('assets/fighter-credentials.js') < index.indexOf('assets/amateur-credentials.js'), 'chips are defined before the amateur badges use them');
+});
+
+// ---- Owner follow-up, 30 Nov 2026: "move it to overview - remove repetition and make it clear", open rulings ----
+test('training-only claims are not shown; competing, ranks and results are', () => {
+  for (const t of ['Began Greco-Roman wrestling at a local school around age seven.', 'Started training at a kickboxing gym at age 12.',
+    'He has a background in sambo, which shaped his grappling.', 'Silva says he boxed while growing up.'.replace('boxed', 'grew up boxing')])
+    assert.ok(trainingOnly(t), t);
+  for (const t of ['UFC profile says Reed started fighting at 15 in kickboxing.', 'Took two professional boxing matches before MMA.',
+    'Trained judo and won a national title.', 'Brown belt in BJJ.', 'Wrestled for the University of Tennessee at Chattanooga.'])
+    assert.ok(!trainingOnly(t), t);
+  assert.ok(!files.get('islam-makhachev').disciplines.some(d => d.key === 'wrestling'), 'a youth-training line alone is not a credential');
+  for (const rec of files.values()) for (const d of rec.disciplines) assert.ok(d.claims.every(c => !trainingOnly(c.text)), rec.slug);
+});
+
+test('one header chip per discipline: an official result replaces the programme line for the same sport', () => {
+  const rec = files.get('islam-makhachev'), am = amateurData['islam-makhachev'];
+  const chips = CR.heroChips(rec, [], am);
+  const text = chips.map(c => c.replace(/<[^>]+>/g, ''));
+  assert.ok(text[0] === 'Combat sambo · World champion', text.join(' | '));
+  assert.equal(text.filter(t => /sambo/i.test(t)).length, 1, 'sambo once');
+  assert.ok(!text.some(t => /^World champion$|national team$/.test(t)), 'no chip without its sport');
+  for (const [slug, entry] of Object.entries(amateurData)) {
+    const keys = CR.heroChips(files.get(slug) || null, [], entry).map(c => /data-kind="([^"]+)"/.exec(c)?.[1]);
+    assert.equal(new Set(keys).size, keys.length, slug + ': ' + keys.join(','));
+    assert.ok(keys.length <= 3);
+  }
+});
+
+test('official results sit inside their discipline card: one card per discipline, nothing shown twice', () => {
+  const pico = CR.sectionHTML(files.get('aaron-pico'), amateurData['aaron-pico']);
+  assert.equal((pico.match(/data-cred-discipline="wrestling"/g) || []).length, 1);
+  assert.ok(pico.includes('Official results') && pico.includes('Reported by'));
+  assert.ok(!pico.includes('Amateur career') && !pico.includes('befn-am-card'), 'no second list');
+  for (const [slug, entry] of Object.entries(amateurData)) {
+    const html = CR.sectionHTML(files.get(slug) || null, entry);
+    const keys = [...html.matchAll(/data-cred-discipline="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(keys).size, keys.length, slug);
+    assert.equal((html.match(/class="befn-am-row"/g) || []).length, entry.rows.length, slug + ': every official result once');
+  }
+  // Rulings: Muay Thai and Sanda count as kickboxing; amateur MMA and other sports get their own cards.
+  const m = CR.model(null, {rows: [{sport: 'Muay Thai'}, {sport: 'Wushu'}, {sport: 'Amateur MMA'}, {sport: 'Taekwondo'}], badges: []});
+  assert.deepEqual([...m.cards.keys()].sort(), ['kickboxing', 'mma', 'other']);
+  assert.equal(m.cards.get('kickboxing').results.length, 2);
+  assert.equal(m.cards.get('other').label, 'Taekwondo');
+});
+
+test('the Credentials section is on the Overview, in its own slot that a redraw leaves alone', () => {
+  const pa = fs.readFileSync(path.join(root, 'assets/fighter-profile-a.js'), 'utf8');
+  assert.match(pa, /data-pa-ov>'\+overviewHTML\(m,h\)\+'<\/div>'\+\s*'<div class="befn-pa-creds" data-befn-credentials-slot><\/div>/);
+  assert.ok(!pa.includes('data-befn-amateur-slot'), 'no separate Stats-tab slot');
+  assert.ok(!fs.readFileSync(path.join(root, 'assets/app-inline-2.js'), 'utf8').includes('BEFNAmateur?.decorate'));
 });

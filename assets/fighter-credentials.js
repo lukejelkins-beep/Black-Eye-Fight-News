@@ -1,19 +1,20 @@
-/* Fighter credentials, one design for every discipline (owner handover, 30 Nov 2026).
- * Data: data/ufc-credentials-display/<profile slug>.json, reader copies built from the 783-fighter research programme
- * by scripts/build-ufc-credentials-display.mjs. Display only: nothing here feeds a rating, score or leaderboard.
- *
- * Draws:
- *  - chips under the record in the profile header (the strongest settled credential per discipline), merged with the
- *    older source-linked credentials for any discipline the programme has nothing on;
- *  - a "Credentials" section on the Stats tab, beside Amateur career: every verified or claimed discipline with each
- *    claim and its source. Unknown disciplines draw nothing.
- * The same chip markup is used by fighter-insights.js for the older credentials, so there is one look everywhere. */
+/* Fighter credentials, one design for every discipline (owner handover, 30 Nov 2026; owner follow-up the same day:
+ * "move it to overview - remove repetition and make it clear").
+ * Data, all display only (nothing here feeds a rating, score or leaderboard):
+ *  - data/ufc-credentials-display/<profile slug>.json: the 783-fighter research programme (verified or claimed claims,
+ *    each with its source), built by scripts/build-ufc-credentials-display.mjs;
+ *  - data/ufc-amateur-credentials.json (assets/amateur-credentials.js): official results checked against the
+ *    governing body's own records;
+ *  - the older source-linked credentials in fighter-insights.js.
+ * Draws one header chip per discipline (official result first, then the programme, then the older credential) and one
+ * "Credentials" section on the Overview: a card per discipline with its official results and what outlets report.
+ * Unknown disciplines draw nothing. The same chip markup is used by fighter-insights.js for fight snapshots. */
 (function(root){
  'use strict';
  const DIR='data/ufc-credentials-display/';
- const INDEX_URL='data/ufc-credentials-display/index.json?v=20261130-cr1';
- const VER='20261130-cr1';
- const HERO_MAX=3,CLAIM_FOLD=3;
+ const INDEX_URL='data/ufc-credentials-display/index.json?v=20261130-cr2';
+ const VER='20261130-cr2';
+ const HERO_MAX=3,CLAIM_FOLD=3,RESULT_FOLD=5;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const safeURL=u=>/^https:\/\//i.test(u||'')?u:'';
  const slugify=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase()
@@ -50,34 +51,70 @@
  const legacyChip=c=>chipHTML(legacyLabel(c),{kind:c.kind,title:c.detail||''});
  const legacyListHTML=list=>listHTML((list||[]).map(legacyChip));
 
- // ---------- programme records ----------
- // A discipline is "settled" for the header when nothing about it is disputed or still being checked.
- const unsettled=(rec,d)=>rec.identityUnclear||rec.conflict||rec.underReview||d.conflict||d.underReview;
- function heroChips(rec,legacy){
-  const chips=[],covered=new Set();
+ // ---------- one model: programme + official results ----------
+ // Owner's open rulings, settled 30 Nov 2026: Muay Thai and Sanda (wushu sanshou) count as kickboxing; amateur MMA and
+ // other sports (taekwondo, karate, pankration, athletics) show only as official results, in their own cards.
+ const SPORT_KEY={'Brazilian jiu-jitsu':'bjj','Submission grappling':'grappling','Grappling':'grappling','Wrestling':'wrestling',
+  'Wrestling (Greco-Roman)':'wrestling','Judo':'judo','Combat sambo':'sambo','Sambo':'sambo','Muay Thai':'kickboxing',
+  'Kickboxing':'kickboxing','Wushu':'kickboxing','Boxing':'boxing','Amateur MMA':'mma'};
+ const keyOf=sport=>SPORT_KEY[sport]||'other';
+ const LABEL={wrestling:'Wrestling',bjj:'Brazilian jiu-jitsu',grappling:'Submission grappling',judo:'Judo',sambo:'Sambo',
+  kickboxing:'Kickboxing',boxing:'Boxing',mma:'Amateur MMA',other:'Other sports'};
+ const ORDER=['wrestling','bjj','grappling','judo','sambo','kickboxing','boxing','mma','other'];
+ const SHORT_SPORT={'Brazilian jiu-jitsu':'BJJ','Submission grappling':'Grappling','Wrestling (Greco-Roman)':'Wrestling','Wushu':'Sanda'};
+ // "BJJ world champion" -> "World champion"; ADCC keeps its name ("ADCC world champion").
+ const badgeRank=b=>cap(String(b.label||'').replace(/^BJJ\s+/,''));
+ const badgeChip=b=>/^ADCC\b/.test(b.label)?b.label:(SHORT_SPORT[b.sport]||b.sport||'')+(b.sport?' · ':'')+badgeRank(b);
+ const unsettled=(rec,d)=>!!(rec&&(rec.identityUnclear||rec.conflict||rec.underReview))||!!(d&&(d.conflict||d.underReview));
+
+ function model(rec,amateur){
+  const cards=new Map();
+  const card=key=>{if(!cards.has(key))cards.set(key,{key,label:LABEL[key],rank:null,status:'claimed',results:[],claims:[],levels:[],
+   conflict:false,underReview:false,singleSource:false,programme:null,badge:null});return cards.get(key)};
+  for(const d of rec?.disciplines||[]){
+   const c=card(d.key);
+   Object.assign(c,{label:d.label,rank:d.rank||null,status:d.status,claims:d.claims,levels:d.levels||[],
+    conflict:!!d.conflict,underReview:!!d.underReview,singleSource:!!d.singleSource,programme:d});
+  }
+  for(const r of amateur?.rows||[]){const c=card(keyOf(r.sport));c.results.push(r);c.status='verified';c.singleSource=false;}
+  for(const b of amateur?.badges||[]){const c=cards.get(keyOf(b.sport));if(c&&!c.badge){c.badge=b;c.rank=badgeRank(b);}}
+  for(const c of cards.values()){
+   // A card that mixes sports names them: "Taekwondo", "Muay Thai and Kickboxing", "Sanda".
+   const sports=[...new Set(c.results.map(r=>r.sport==='Wushu'?'Sanda':r.sport))];
+   if(c.key==='other')c.label=sports.join(' · ')||LABEL.other;
+   if(c.key==='kickboxing'&&sports.length)c.label=sports.join(' and ');
+  }
+  return {rec,amateur,cards};
+ }
+
+ // One chip per discipline, three at most: official results first, then settled programme disciplines, then the older
+ // credentials for anything else. A disputed or unconfirmed programme discipline is never a header chip.
+ function heroChips(rec,legacy,amateur){
+  const m=model(rec,amateur),chips=[],used=new Set();
+  for(const b of amateur?.badges||[]){
+   const k=keyOf(b.sport);if(used.has(k))continue;used.add(k);chips.push(chipHTML(badgeChip(b),{kind:k}));
+  }
   if(rec&&!rec.identityUnclear){
    for(const d of rec.disciplines){
-    covered.add(d.key);
-    // Disputed disciplines stay in the Credentials section, where both sides are shown.
+    if(used.has(d.key))continue;used.add(d.key);
     if(d.conflict||d.underReview)continue;
     chips.push(chipHTML(d.headline,{kind:d.key,claimed:d.status!=='verified'||unsettled(rec,d)}));
    }
   }
   for(const c of legacy||[]){
-   if(covered.has(LEGACY_DISCIPLINE[c.kind]))continue;
-   chips.push(legacyChip(c));
+   const k=LEGACY_DISCIPLINE[c.kind];if(used.has(k)||m.cards.has(k))continue;used.add(k);chips.push(legacyChip(c));
   }
   return chips.slice(0,HERO_MAX);
  }
- function heroHTML(rec,legacy,slug){
-  return listHTML(heroChips(rec,legacy),' data-cred-hero="'+esc(slug||'')+'"'+(rec?' data-cred-full':''));
+ function heroHTML(rec,legacy,slug,amateur){
+  return listHTML(heroChips(rec,legacy,amateur),' data-cred-hero="'+esc(slug||'')+'"'+(rec||amateur?' data-cred-full':''));
  }
 
- function tagsHTML(d){
-  const t=[d.status==='verified'?'<span class="befn-cred-tag is-verified">Verified</span>':'<span class="befn-cred-tag">Claimed</span>'];
-  if(d.conflict)t.push('<span class="befn-cred-tag is-dispute">Sources disagree</span>');
-  if(d.underReview)t.push('<span class="befn-cred-tag is-quiet">Being checked</span>');
-  if(d.singleSource)t.push('<span class="befn-cred-tag is-quiet">Single source</span>');
+ function tagsHTML(c){
+  const t=[c.status==='verified'?'<span class="befn-cred-tag is-verified">Verified</span>':'<span class="befn-cred-tag">Claimed</span>'];
+  if(c.conflict)t.push('<span class="befn-cred-tag is-dispute">Sources disagree</span>');
+  if(c.underReview)t.push('<span class="befn-cred-tag is-quiet">Being checked</span>');
+  if(c.singleSource)t.push('<span class="befn-cred-tag is-quiet">Single source</span>');
   return '<span class="befn-cred-tags">'+t.join('')+'</span>';
  }
  function claimHTML(c){
@@ -86,32 +123,54 @@
    c.year?String(c.year):'',c.claimed?'<em>claimed by this source</em>':''].filter(Boolean).join('<span aria-hidden="true"> · </span>');
   return '<li><p>'+esc(c.text)+'</p><small>'+meta+'</small></li>';
  }
- function rowHTML(d){
-  const shown=d.claims.slice(0,CLAIM_FOLD),rest=d.claims.slice(CLAIM_FOLD);
-  const also=d.levels.filter(l=>l!==d.rank);
+ const fold=(items,n,html,word,list)=>{
+  const shown=items.slice(0,n),rest=items.slice(n);
+  return list(shown.map(html).join(''))+(rest.length?'<details class="befn-cred-more"><summary>'+rest.length+' more '+word(rest.length)+'</summary>'+
+   list(rest.map(html).join(''))+'</details>':'');
+ };
+ function cardHTML(c){
+  const am=root.BEFNAmateur;
+  const mixed=new Set(c.results.map(r=>r.sport)).size>1;
+  const also=c.results.length?[]:c.levels.filter(l=>l!==c.rank);
   // The discipline above its level ("Brazilian jiu-jitsu" / "Black belt"); with no named level, the discipline alone.
-  const title=d.rank?'<small>'+esc(d.label)+'</small><b>'+esc(d.rank)+'</b>':'<b>'+esc(d.label)+'</b>';
-  return '<li class="befn-cred-row" data-cred-discipline="'+esc(d.key)+'" data-cred-status="'+esc(d.status)+'"'+(d.conflict?' data-cred-conflict':'')+'>'+
-   '<div class="befn-cred-head"><div>'+title+'</div>'+tagsHTML(d)+'</div>'+
-   (also.length?'<p class="befn-cred-also">'+also.map(esc).join(' · ')+'</p>':'')+
-   '<ol class="befn-cred-claims">'+shown.map(claimHTML).join('')+'</ol>'+
-   (rest.length?'<details class="befn-cred-more"><summary>'+rest.length+' more '+(rest.length===1?'source':'sources')+'</summary>'+
-    '<ol class="befn-cred-claims">'+rest.map(claimHTML).join('')+'</ol></details>':'')+'</li>';
+  const title=c.rank?'<small>'+esc(c.label)+'</small><b>'+esc(c.rank)+'</b>':'<b>'+esc(c.label)+'</b>';
+  const results=c.results.length&&am?.rowHTML?(c.claims.length?'<h4 class="befn-cred-sub">Official results</h4>':'')+
+   fold(c.results,RESULT_FOLD,r=>am.rowHTML(r,{sport:mixed}),n=>n===1?'result':'results',x=>'<ol class="befn-am-list">'+x+'</ol>'):'';
+  const claims=c.claims.length?(c.results.length?'<h4 class="befn-cred-sub">Reported by</h4>':'')+
+   fold(c.claims,CLAIM_FOLD,claimHTML,n=>n===1?'source':'sources',x=>'<ol class="befn-cred-claims">'+x+'</ol>'):'';
+  return '<li class="befn-cred-row" data-cred-discipline="'+esc(c.key)+'" data-cred-status="'+esc(c.status)+'"'+(c.conflict?' data-cred-conflict':'')+'>'+
+   '<div class="befn-cred-head"><div>'+title+'</div>'+tagsHTML(c)+'</div>'+
+   (also.length?'<p class="befn-cred-also">'+also.map(esc).join(' · ')+'</p>':'')+results+claims+'</li>';
  }
  function noticeHTML(rec){
   const n=[];
-  if(rec.identityUnclear)n.push('The sources below may not all be about this fighter: the identity is not fully confirmed.');
-  if(rec.conflict)n.push('Sources disagree on part of this record.');
-  if(rec.underReview)n.push('Part of this record is still being checked.');
+  if(rec?.identityUnclear)n.push('The sources below may not all be about this fighter: the identity is not fully confirmed.');
+  if(rec?.conflict)n.push('Sources disagree on part of this record.');
+  if(rec?.underReview)n.push('Part of this record is still being checked.');
   return n.map(t=>'<p class="befn-cred-notice">'+esc(t)+'</p>').join('');
  }
- function sectionHTML(rec){
-  if(!rec?.disciplines?.length)return '';
-  return '<section class="befn-cred-card" data-befn-credentials data-cred-slug="'+esc(rec.slug)+'">'+
+ // Cards in header-chip order, then the rest: verified before claimed, then by discipline.
+ function orderedCards(rec,amateur){
+  const m=model(rec,amateur),out=[],seen=new Set();
+  const take=k=>{if(!seen.has(k)&&m.cards.has(k)){seen.add(k);out.push(m.cards.get(k));}};
+  for(const b of amateur?.badges||[])take(keyOf(b.sport));
+  for(const d of rec?.disciplines||[])if(d.status==='verified')take(d.key);
+  for(const k of ORDER)if(m.cards.get(k)?.status==='verified')take(k);
+  for(const k of ORDER)take(k);
+  return out;
+ }
+ function sectionHTML(rec,amateur){
+  const cards=orderedCards(rec,amateur);
+  if(!cards.length)return '';
+  const results=cards.some(c=>c.results.length);
+  return '<section class="befn-cred-card befn-pa-sec" data-befn-credentials data-cred-slug="'+esc(rec?.slug||'')+'">'+
    '<h3>Credentials</h3>'+noticeHTML(rec)+
-   '<ol class="befn-cred-rows">'+rec.disciplines.map(rowHTML).join('')+'</ol>'+
-   '<p class="befn-cred-key"><b>Verified</b> a governing body’s records, or two independent outlets. '+
-   '<b>Claimed</b> one outlet, or a source that is not independent.</p></section>';
+   '<ol class="befn-cred-rows">'+cards.map(cardHTML).join('')+'</ol>'+
+   '<p class="befn-cred-key"><b>Verified</b> official results, a governing body’s records, or two independent outlets. '+
+   '<b>Claimed</b> one outlet, or a source that is not independent.</p>'+
+   // Verification wording is staff text: the profile moves it to "About this profile" (DIRECTION rule 6).
+   (results?'<p data-pa-about hidden>Official results: only results checked against the governing body’s own records appear, each with its source.</p>':'')+
+   '</section>';
  }
 
  // ---------- loading ----------
@@ -130,58 +189,63 @@
   });
  }
  const cached=slug=>records.get(slug)||null;
+ const amateurFor=slug=>slug&&root.BEFNAmateur?.entryFor?.(slug)||null;
+ const loadAmateur=()=>root.BEFNAmateur?.load?.()||Promise.resolve(null);
 
  // ---------- profile ----------
  let watched=null;
  const legacyFor=f=>root.BEFNFighterInsights?.credentialsFor?.(f)||[];
- function place(dialog,f,rec){
+ function place(dialog,f,rec,amateur){
   let changed=false;
   const slug=slugOf(f);
   const top=dialog.querySelector('[data-befn-top-credentials]');
-  if(top&&rec&&!top.querySelector('[data-cred-full]')){
-   top.innerHTML=heroHTML(rec,legacyFor(f),slug);changed=true;
+  if(top&&(rec||amateur)&&!top.querySelector('[data-cred-full]')){
+   top.innerHTML=heroHTML(rec,legacyFor(f),slug,amateur);changed=true;
   }
-  if(rec&&!dialog.querySelector('[data-befn-credentials]')){
-   const html=sectionHTML(rec);
-   const slot=dialog.querySelector('[data-befn-amateur-slot]'),body=dialog.querySelector('.befn-pro-body');
-   if(slot){slot.insertAdjacentHTML('afterbegin',html);changed=true;}
-   else if(body){body.insertAdjacentHTML('beforeend',html);changed=true;}
+  if(!dialog.querySelector('[data-befn-credentials]')){
+   const html=sectionHTML(rec,amateur);
+   const slot=dialog.querySelector('[data-befn-credentials-slot]'),body=dialog.querySelector('.befn-pro-body');
+   if(html&&slot){slot.insertAdjacentHTML('beforeend',html);changed=true;}
+   else if(html&&body){body.insertAdjacentHTML('beforeend',html);changed=true;}
   }
   if(changed)root.BEFNProfileA?.absorb?.(dialog);
   return changed;
  }
- function apply(dialog,f,rec){
+ const nameIn=dialog=>dialog.querySelector('[data-profile-name], .befn-pro-id h2')?.textContent;
+ function apply(dialog,f,rec,amateur){
   watched?.disconnect();watched=null;
   if(!dialog)return false;
   dialog.querySelectorAll('[data-befn-credentials]').forEach(n=>n.remove());
-  if(!rec)return false;
-  place(dialog,f,rec);
+  if(!rec&&!amateur)return false;
+  place(dialog,f,rec,amateur);
   const content=dialog.querySelector('#fighter-dialog-content')||dialog;
   const name=f?.name;
   // fighter-insights.js and the profile layout redraw parts of the open profile when their data arrives.
   const observer=new MutationObserver(()=>{
-   if(!dialog.open||dialog.querySelector('[data-profile-name], .befn-pro-id h2')?.textContent!==name){observer.disconnect();watched=null;return}
-   place(dialog,f,rec);
+   if(!dialog.open||nameIn(dialog)!==name){observer.disconnect();watched=null;return}
+   place(dialog,f,rec,amateur);
   });
   observer.observe(content,{childList:true,subtree:true});
   watched=observer;
   return true;
  }
- // Called right after a profile renders; applies once the fighter's file arrives, if the same fighter is still open.
+ // Called right after a profile renders; applies once the data arrives, if the same fighter is still open.
  function decorate(dialog,f){
   const slug=slugOf(f);
-  if(!slug){apply(dialog,f,null);return Promise.resolve(false);}
-  if(records.has(slug))return Promise.resolve(apply(dialog,f,records.get(slug)));
+  if(!slug){apply(dialog,f,null,null);return Promise.resolve(false);}
   const name=f?.name;
-  return load(slug).then(rec=>{
-   if(dialog?.open&&dialog.querySelector('[data-profile-name], .befn-pro-id h2')?.textContent===name)return apply(dialog,f,rec);
+  return Promise.all([load(slug),loadAmateur()]).then(([rec])=>{
+   if(dialog?.open&&nameIn(dialog)===name)return apply(dialog,f,rec,amateurFor(slug));
    return false;
   });
  }
- // Header chips with whatever is known now (the programme file, if it has arrived, else the older credentials).
- const topHTML=f=>{const slug=slugOf(f),rec=cached(slug);return rec?heroHTML(rec,legacyFor(f),slug):legacyListHTML(legacyFor(f));};
+ // Header chips with whatever is known now (programme file and official results if they have arrived).
+ const topHTML=f=>{
+  const slug=slugOf(f),rec=cached(slug),am=amateurFor(slug);
+  return rec||am?heroHTML(rec,legacyFor(f),slug,am):legacyListHTML(legacyFor(f));
+ };
 
- const api={chipHTML,legacyLabel,legacyChip,legacyListHTML,heroChips,heroHTML,sectionHTML,slugOf,load,loadIndex,cached,decorate,topHTML,
+ const api={chipHTML,legacyLabel,legacyChip,legacyListHTML,model,heroChips,heroHTML,sectionHTML,slugOf,load,loadIndex,cached,decorate,topHTML,
   _records:records};
  root.BEFNCredentials=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;

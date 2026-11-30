@@ -74,18 +74,16 @@ test('page module escapes text and drops non-https source links', () => {
   const code = readFileSync(new URL('../assets/amateur-credentials.js', import.meta.url), 'utf8');
   const window = {};
   vm.runInNewContext(code, { window, fetch: () => Promise.reject(new Error('offline')) });
-  const html = window.BEFNAmateur.sectionHTML({ rows: [
+  const html = window.BEFNAmateur.rowHTML(
     { edition: '<img src=x onerror=alert(1)>', sport: 'Judo', year: 2012, event: 'Men -60 kg', country: 'Wales', medal: 'bronze', place: 3,
-      result: 'Bronze', source: { name: 'Official', url: 'javascript:alert(1)' } },
-  ] });
+      result: 'Bronze', source: { name: 'Official', url: 'javascript:alert(1)' } });
   assert.ok(!html.includes('<img'));
   assert.ok(html.includes('&lt;img'));
   assert.ok(!html.includes('javascript:'));
-  // One credentials design (30 Nov 2026): a flat place number with the medal in words, and plain chips.
+  // One credentials design (30 Nov 2026): a flat place number with the medal in words.
   assert.ok(html.includes('befn-cred-place is-medal') && html.includes('aria-label="Bronze medal"'));
   assert.ok(!/is-bronze|is-gold|befn-am-medal/.test(html), 'no metallic medal classes');
-  const badges = window.BEFNAmateur.badgesHTML({ badges: [{ label: 'Olympic champion', medal: 'gold', highlight: true }] });
-  assert.ok(badges.includes('class="befn-cred"') && badges.includes('Olympic champion') && !badges.includes('is-highlight'));
+  assert.ok(window.BEFNAmateur.rowHTML({ edition: 'E', sport: 'Muay Thai', year: 2015 }, { sport: true }).includes('2015 · Muay Thai'));
   assert.equal(window.BEFNAmateur.slugOf({ name: 'José Aldo' }), 'jose-aldo');
   assert.equal(window.BEFNAmateur.slugOf({ name: "Sean O'Malley", statsSlug: 'sean-omalley' }), 'sean-omalley');
 });
@@ -128,13 +126,16 @@ test('grappling rows: only verified fighters, adult or juvenile divisions, match
   assert.equal(tables('| a | b |\n| - | - |\n| 1 | 2 |')[0].rows[0].b, '2');
 });
 
-test('long careers fold after eight rows', () => {
+test('a belt is named in words, with no colour bar', () => {
   const code = readFileSync(new URL('../assets/amateur-credentials.js', import.meta.url), 'utf8');
   const window = {};
   vm.runInNewContext(code, { window, fetch: () => Promise.reject(new Error('offline')) });
-  const rows = Array.from({ length: 12 }, (_, i) => ({ edition: 'E' + i, sport: 'Brazilian jiu-jitsu', year: 2000 + i, event: 'Adult', medal: 'gold', place: 1, belt: 'black', source: { name: 'IBJJF', url: 'https://ibjjf.com' } }));
-  const html = window.BEFNAmateur.sectionHTML({ rows });
-  assert.ok(html.includes('Show all 12 results'));
-  assert.equal((html.match(/befn-am-row/g) || []).length, 12);
-  assert.ok(html.includes('Black belt') && !html.includes('befn-am-belt'), 'the belt is named in words, no colour bar');
+  const html = window.BEFNAmateur.rowHTML({ edition: 'E', sport: 'Brazilian jiu-jitsu', year: 2000, event: 'Adult', medal: 'gold', place: 1, belt: 'black', source: { name: 'IBJJF', url: 'https://ibjjf.com' } });
+  assert.ok(html.includes('Black belt') && !html.includes('befn-am-belt'));
 });
+
+test('every badge names its sport', () => {
+  const committed = JSON.parse(readFileSync(new URL('../data/ufc-amateur-credentials.json', import.meta.url), 'utf8'));
+  for (const [slug, f] of Object.entries(committed.fighters)) for (const b of f.badges) assert.ok(b.sport, slug + ': ' + b.label);
+});
+

@@ -383,9 +383,13 @@
   const more=fightsPanelHTML(m,h)?'<button type="button" class="befn-pa-more" data-pa-tab="fights">All fights ›</button>':"";
   const fights=m.recent.length?'<section class="befn-pa-sec befn-pa-recent"><h3>Latest fight'+more+'</h3><ul class="befn-pa-fights">'+fightRow(m.recent[0],h)+'</ul></section>':"";
   const skills=buildHTML(m)+skillsHTML(m);
-  return keysHTML(m)+historyHTML(m)+(fights||skills?'<div class="befn-pa-two'+(fights&&skills?'':' is-one')+'">'+fights+skills+'</div>':"")+
-   (h.newsOne?'<div class="befn-pa-news1">'+h.newsOne+(h.news&&h.news!==h.newsOne?'<button type="button" class="befn-pa-more" data-pa-tab="news">All news ›</button>':"")+'</div>':"");
+  return keysHTML(m)+historyHTML(m)+(fights||skills?'<div class="befn-pa-two'+(fights&&skills?'':' is-one')+'">'+fights+skills+'</div>':"");
  }
+ const overviewNewsHTML=h=>h.newsOne?'<div class="befn-pa-news1">'+h.newsOne+(h.news&&h.news!==h.newsOne?'<button type="button" class="befn-pa-more" data-pa-tab="news">All news ›</button>':"")+'</div>':"";
+ // The Overview is redrawn as data arrives, so the credentials (assets/fighter-credentials.js, owner 30 Nov 2026: on the
+ // Overview) get their own slot between the fighter's numbers and the news, which a redraw leaves alone.
+ const overviewPanelHTML=(m,h)=>'<div class="befn-pa-ov" data-pa-ov>'+overviewHTML(m,h)+'</div>'+
+  '<div class="befn-pa-creds" data-befn-credentials-slot></div><div class="befn-pa-ov" data-pa-ov-news>'+overviewNewsHTML(h)+'</div>';
  function fightsPanelHTML(m,h){
   if(m.ufc)return (h.reign||"")+'<div class="befn-pa-deep" data-pa-deep="fights"></div>';
   // A non-UFC Fights tab only when it holds more than the one fight on the Overview.
@@ -395,8 +399,8 @@
  const TABS=[["overview","Overview"],["fights","Fights"],["stats","Stats"],["news","News"]];
  // The whole dialog body. h: {portrait, src, news, newsOne, belts, reign}.
  function shellHTML(f,m,h){
-  const panels={overview:overviewHTML(m,h),fights:fightsPanelHTML(m,h),
-   stats:(m.ufc||!m.basic?'<div class="befn-pa-deep" data-pa-deep="stats"></div><div class="befn-pa-amateur" data-befn-amateur-slot></div>':""),
+  const panels={overview:overviewPanelHTML(m,h),fights:fightsPanelHTML(m,h),
+   stats:(m.ufc||!m.basic?'<div class="befn-pa-deep" data-pa-deep="stats"></div>':""),
    news:h.news||""};
   return '<div class="befn-pro befn-pa" data-pa-kind="'+esc(m.kind)+'" data-pa-id="'+esc(f.id)+'">'+
    '<div class="befn-pro-bar befn-pa-bar"><button type="button" class="befn-pro-back befn-pa-back" data-close-fighter>← Back</button>'+
@@ -548,8 +552,10 @@
   heroFlag(hero,f,m,pic);
   pa.dataset.paCrumb=m.crumb;pa.querySelector(".befn-pa-crumb").textContent=m.crumb;
   // Overview and the plain Fights list follow the model too.
-  const ov=pa.querySelector('[data-pa-panel="overview"]'),ovNew=overviewHTML(m,h);
-  if(ov.dataset.paHtml!==ovNew){ov.innerHTML=ovNew;ov.dataset.paHtml=ovNew;}
+  for(const [sel,html] of [['[data-pa-ov]',overviewHTML(m,h)],['[data-pa-ov-news]',overviewNewsHTML(h)]]){
+   const ov=pa.querySelector(sel);
+   if(ov&&ov.dataset.paHtml!==html){ov.innerHTML=html;ov.dataset.paHtml=html;}
+  }
   const np=pa.querySelector('[data-pa-panel="news"]');if(np.dataset.paHtml!==h.news){np.innerHTML=h.news;np.dataset.paHtml=h.news;}
   if(!m.ufc){const fp=pa.querySelector('[data-pa-panel="fights"]'),fNew=fightsPanelHTML(m,h);if(fp.dataset.paHtml!==fNew){fp.innerHTML=fNew;fp.dataset.paHtml=fNew;}}
   distribute(pa,m);
