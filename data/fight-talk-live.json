@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-11-30T21:08:53.103Z",
-  "checkedAt": "2026-11-30T21:08:53.103Z",
+  "attemptedAt": "2026-11-30T21:21:27.936Z",
+  "checkedAt": "2026-11-30T21:21:27.936Z",
   "updatedAt": "2026-11-30T21:00:21Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 4,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 4,
+      "checked": 6,
       "failed": 0,
-      "configured": 4,
-      "message": "4 of 4 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 27,
+      "configured": 34,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 39,
+      "configured": 36,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 2,
+      "configured": 1,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,19 +55,19 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 3,
+    "batchIndex": 4,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Threads": 12,
-      "X": 27,
-      "Instagram": 39,
-      "Bluesky": 4,
-      "Reddit": 2
+      "Instagram": 36,
+      "X": 34,
+      "Bluesky": 6,
+      "Threads": 7,
+      "Reddit": 1
     },
-    "directlyChecked": 4,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
@@ -93,6 +93,78 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-11-30T21:08:53.103Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3klwut65s27",
+      "cid": "bafyreibli3pugq7aq52qhug2jrugwfnoy5y4aiijzqa6hoqnx7lfjkrfh4",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Floyd Mayweather Accused of Arranging Bat Attack in Lawsuit #boxing #boxingnews",
+      "postedAt": "2026-11-30T20:44:25Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3klwut65s27",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3kjqhq2ub2m",
+      "cid": "bafyreiakivlc6tqpzlk36z5d2abrwqk2l6yojwxawalqdlyvol2ebo3fhu",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Anything but fighting: Donte Johnson loves football, picks Aaron Donald over Lawrence Taylor www.mmafighting.com/ufc/522929/a...",
+      "postedAt": "2026-11-30T20:05:00.897465Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3kjqhq2ub2m",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3khhrmhei2m",
+      "cid": "bafyreia2el5lml7ydu7pg5tybjg2yjrl2bzhw4hdscfy6myxithooqwe2u",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Do you want to see a light heavyweight fight between Navajo Stirling and Paulo Costa? ",
+      "postedAt": "2026-11-30T19:24:21.854017Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3khhrmhei2m",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -144,6 +216,54 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3kepl33hb2l",
+      "cid": "bafyreigmhdqxqqsmhbqiab4kuplwidci435pqkzib7y5l5dt7pss7um2ey",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Damian Pinas gets replacement opponent for UFC 335 www.mmafighting.com/ufc/523986/d...",
+      "postedAt": "2026-11-30T18:35:00.907866Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3kepl33hb2l",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3kcb75cmc2y",
+      "cid": "bafyreieg7r2dq7ui5646febjgdpkkr4vdshlir4pjlmtnmcdcyynqdiy2i",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Manny Pacquiao joins Mike Tyson and Floyd Mayweather in signing an exclusive broadcast agreement with CSI Sports/FIGHT SPORTS. 🇵🇭🥊\n\nPacquiao's team has already identified potential opponents, with further announcements expected soon.",
+      "postedAt": "2026-11-30T17:51:14Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3kcb75cmc2y",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 1,
+        "comments": 1,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3kbzz2svt24",
       "cid": "bafyreigict34x5lfqosk4jcewmpmy4bvpfariukpdexug3awimvpdrzsbe",
       "platform": "Bluesky",
@@ -168,6 +288,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3kbzz2yab2d",
+      "cid": "bafyreigict34x5lfqosk4jcewmpmy4bvpfariukpdexug3awimvpdrzsbe",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Nathan Cleverly: Boxing Can’t Have Me, My Manhood Is Still Large #boxing #boxingnews",
+      "postedAt": "2026-11-30T17:47:12Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3kbzz2yab2d",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3k7omgbqs2l",
       "cid": "bafyreiakpxpzdhqqjrwpxxbtxjoq5zrvidugjhkkjlfw2ox3afrmomzou4",
       "platform": "Bluesky",
@@ -185,10 +329,10 @@
       "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
       "engagement": {
         "likes": 0,
-        "comments": 0,
+        "comments": 2,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -284,7 +428,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -305,10 +449,10 @@
       "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
       "engagement": {
         "likes": 1,
-        "comments": 0,
+        "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -356,7 +500,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -400,11 +544,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
       "engagement": {
-        "likes": 1,
+        "likes": 2,
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -428,7 +572,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -452,7 +596,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -500,7 +644,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -548,7 +692,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -596,7 +740,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -692,7 +836,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -716,31 +860,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3id7tbmoo2t",
-      "cid": "bafyreidc4jxk3ayflwsryt63vrl7elakjfp6qbn5uoxjiki4y4kuzbqx2q",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Tyson Fury vs. Anthony Joshua full fight card announced www.mmafighting.com/boxing/52380...",
-      "postedAt": "2026-11-29T23:03:00.804877Z",
-      "date": "30 Nov 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3id7tbmoo2t",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -788,31 +908,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3i4hi57tr2t",
-      "cid": "bafyreigzfxoaii5slck55k5hfr7nbj3fqiiukrbwmlyab7aumenqlg5ipi",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Tallison Teixeira urges Mick Maynard not to ‘go crazy again’ after UFC Qatar win www.mmafighting.com/ufc/523328/t...",
-      "postedAt": "2026-11-29T21:02:00.763899Z",
-      "date": "30 Nov 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3i4hi57tr2t",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -836,55 +932,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3hz7rfllu2h",
-      "cid": "bafyreifv5xm27jysuc6v65h3z3cmnlwbyslzyrvviasldpx4rxs5ijf7ry",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Justin Gaethje: Ilia Topuria ‘has no chance’ of getting UFC championship rematch next www.mmafighting.com/ufc/523921/j...",
-      "postedAt": "2026-11-29T20:04:00.794347Z",
-      "date": "30 Nov 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3hz7rfllu2h",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3hk5g7ue227",
-      "cid": "bafyreibvj6nfmojnm7vviolzvu7wy5t63mm7tvn5fzl36546aucunivz5a",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Tyson Fury's sons Prince and Tyson Jnr impressed on their boxing debuts, eleven years to the day after their father dethroned Wladimir Klitschko.\n\nA special date in the Fury family history. 🥊🇮🇲",
-      "postedAt": "2026-11-29T15:34:17Z",
-      "date": "30 Nov 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3hk5g7ue227",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
+      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -912,30 +960,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3hiymmnya2d",
-      "cid": "bafyreifxuuswm5q7mdtvag6saox2r7dwunt2ew3vcouc472smut7ianbxi",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Tyson Fury’s Sons Shine on Debuts 11 Years After Klitschko Win #boxing #boxingnews",
-      "postedAt": "2026-11-29T15:13:43Z",
-      "date": "30 Nov 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3hiymmnya2d",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3h746yh4s2m",
       "cid": "bafyreibd4amg2hpl677ion2h4cbrnu6vcxgy7ow3iv5tyzlndewizusreq",
       "platform": "Bluesky",
@@ -957,30 +981,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-11-30T19:21:20.856Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3h747a3sz2h",
-      "cid": "bafyreibd4amg2hpl677ion2h4cbrnu6vcxgy7ow3iv5tyzlndewizusreq",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "A Bizarre Stoppage and a Brutal Free Shot as Agit Kabayel Wins #boxing #boxingnews",
-      "postedAt": "2026-11-29T12:16:45Z",
-      "date": "29 Nov 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3h747a3sz2h",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-30T17:46:58.419Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
