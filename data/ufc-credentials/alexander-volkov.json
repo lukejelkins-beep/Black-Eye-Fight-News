@@ -1,0 +1,166 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "alexander-volkov",
+ "name": "Alexander Volkov",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: heavyweight, Russia (Moscow), age 38, record 41-11. Wikipedia birth date 24 October 1988 matches. Karate 3rd dan, Ashihara Karate Champion of Moscow and three-time Pankration Champion of Moscow confirmed by UFC profile; karate and pankration have no discipline slot."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 2
+ },
+ "flags": [
+  "conflict",
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/alexander-volkov"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Volkov_(fighter)"
+    }
+   ],
+   "note": "No wrestling credentials on UFC page or Wikipedia; UWW not opened."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Volkov_(fighter)"
+    }
+   ],
+   "note": "ADCC not opened."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/alexander-volkov"
+    }
+   ],
+   "note": "Not mentioned on pages read; JudoInside and IJF not opened."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/alexander-volkov"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Volkov_(fighter)"
+    }
+   ],
+   "note": "No kickboxing record on UFC page or Wikipedia; a search suggested kickboxing but only on aggregator sites. WAKO, K-1 and GLORY not opened."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Volkov_(fighter)"
+    }
+   ],
+   "note": "Wikipedia mentions boxing only as a fighting-style description; no bouts or titles found. BoxRec not opened."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Listed as a BJJ black belt, with a December 2023 report of the promotion cited by Wikipedia.",
+     "source_url": "https://en.wikipedia.org/wiki/Alexander_Volkov_(fighter)",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2023,
+     "level": "belt_black",
+     "display": "claimed"
+    },
+    {
+     "text": "UFC profile lists a black belt in jiu-jitsu, alongside a 3rd-degree black belt in karate.",
+     "source_url": "https://www.ufc.com/athlete/alexander-volkov",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/alexander-volkov"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Volkov_(fighter)"
+    }
+   ],
+   "note": "UFC page and Wikipedia (citing a December 2023 Championat report) both say black belt. No federation or lineage record seen. Audit 2026-11-29: brown-belt aggregator snippet was outdated; UFC profile (current) lists a black belt. No IBJJF record found and no promoter named."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Volkov_(fighter)"
+    }
+   ],
+   "note": "No sambo credentials found on pages read; FIAS not opened."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.689Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

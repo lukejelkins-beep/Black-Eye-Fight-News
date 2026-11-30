@@ -1,0 +1,166 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "alex-reyes",
+ "name": "Alex Reyes",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: Alex 'The Executioner' Reyes, UFC lightweight; UFC lists wrestling from age 14, kickboxing from 18, a 2012 IBJJF title and King of the Cage titles. No dedicated Wikipedia page was found."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-reyes"
+    }
+   ],
+   "note": "UFC says only that he started wrestling at 14, with no rank, result or event, so this is training only and stays unknown."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-reyes"
+    }
+   ],
+   "note": "No ADCC or other competitive grappling record found; the IBJJF no-gi title is recorded under bjj, not grappling."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-reyes"
+    }
+   ],
+   "note": "No judo background mentioned on the UFC page; JudoInside/IJF not searched, so not marked none_found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-reyes"
+    }
+   ],
+   "note": "UFC says only that he started kickboxing at 18. No named bout, event, result or title was found in opened pages, so this stays unknown."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-reyes"
+    }
+   ],
+   "note": "No boxing background mentioned on the UFC page; BoxRec not searched, so not marked none_found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "world_medal",
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "UFC lists a 2012 IBJJF absolute purple-belt no-gi world title among his ranks and titles.",
+     "source_url": "https://www.ufc.com/athlete/alex-reyes",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2012,
+     "level": "world_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "The same UFC listing shows he held the IBJJF title at purple belt in 2012, before his later black belt.",
+     "source_url": "https://www.ufc.com/athlete/alex-reyes",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2012,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-reyes"
+    },
+    {
+     "name": "Wikipedia (no dedicated fighter page found)",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alex_Reyes_(fighter)"
+    },
+    {
+     "name": "Cage Combat Academy (search snippet only; direct open hit 429)",
+     "checked": "2026-11-29",
+     "url": "https://www.cagecombatacademy.co/team-4"
+    },
+    {
+     "name": "EssentiallySports (search snippet only; not opened)",
+     "checked": "2026-11-29",
+     "url": "https://www.essentiallysports.com/ufc-mma-news-tragic-story-behind-dominick-reyes-brother-alex-reyes-mma-career/"
+    }
+   ],
+   "note": "UFC is the only opened source for the 2012 IBJJF title; its wording is ambiguous (see escalations). The black belt rests on a snippet-only gym page, so it is not claimed here; bjj stays claimed, not verified."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-reyes"
+    }
+   ],
+   "note": "No sambo background mentioned on the UFC page; FIAS records not searched, so not marked none_found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:40:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

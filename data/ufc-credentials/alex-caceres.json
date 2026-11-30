@@ -1,0 +1,176 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "alex-caceres",
+ "name": "Alex Caceres",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC featherweight 'Bruce Leeroy' from Miami, Florida. No BJJ belt rank found on UFC or Wikipedia. Dirty Boxing bouts are a hybrid MMA/boxing format with no discipline slot."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-caceres"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alex_Caceres"
+    }
+   ],
+   "note": "No wrestling record on the UFC page or Wikipedia; UWW not searched."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Wikipedia lists four named pro grappling bouts for him: a win over Eddy Torres (Fury Pro Grappling 3, 30 Dec 2021), a draw with Clay Guida (Fury Pro Grappling 5, 27 Aug 2022), and losses to Pat Sabatini (Fury Pro Grappling 6, 30 Dec 2022) and Nathaniel Wood (Polaris 27, 23 Mar 2024).",
+     "source_url": "https://en.wikipedia.org/wiki/Alex_Caceres",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": 2024,
+     "level": "pro",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-caceres"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alex_Caceres"
+    }
+   ],
+   "note": "Four named pro bouts, 1-2-1, from Wikipedia only (single Tier C source). Conflict: Wikipedia's table header says '3 Matches, 1 wins 2 Loss 1 draw' but lists 4 bouts; the file follows the listed bouts."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-caceres"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alex_Caceres"
+    }
+   ],
+   "note": "No judo background on the UFC page or Wikipedia; JudoInside/IJF not searched."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-caceres"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alex_Caceres"
+    }
+   ],
+   "note": "No kickboxing record on the UFC page or Wikipedia; WAKO not searched."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-caceres"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alex_Caceres"
+    }
+   ],
+   "note": "No boxing record; his Dirty Boxing bouts (loss to Saidyokub Kakhramonov, 14 Jun 2025; win over Shawn West, 29 Aug 2025) are a hybrid MMA/boxing format, not boxing. BoxRec not searched."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-caceres"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alex_Caceres"
+    }
+   ],
+   "note": "No BJJ belt rank found on the UFC page or Wikipedia; IBJJF not searched. His pro grappling bouts are recorded under grappling, not bjj."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alex-caceres"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alex_Caceres"
+    }
+   ],
+   "note": "No sambo background on the UFC page or Wikipedia; FIAS not searched."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:40:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

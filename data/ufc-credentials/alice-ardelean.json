@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "alice-ardelean",
+ "name": "Alice Ardelean",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC strawweight from Romania. No live Wikipedia page found (draft copy only, via EverybodyWiki). Three pro MMA belts (RXF Romania flyweight, EFC South Africa strawweight, UFT Romania strawweight) are notes-only."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-ardelean"
+    }
+   ],
+   "note": "No wrestling record on the UFC page; UWW not searched."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-ardelean"
+    }
+   ],
+   "note": "No competitive grappling record found on the UFC page; ADCC not searched."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-ardelean"
+    }
+   ],
+   "note": "No judo background on the UFC page; JudoInside/IJF not searched."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "UFC records an AFSO K-1 Germany strawweight title win over Eva Schultz on 20 May 2017.",
+     "source_url": "https://www.ufc.com/athlete/alice-ardelean",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2017,
+     "level": "other",
+     "level_note": "AFSO K-1 Germany strawweight title, 20 May 2017",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-ardelean"
+    }
+   ],
+   "note": "Mapped to kickboxing only because the source itself calls it K-1, per the task's K-1 carve-out; if the owner rules K-1 titles out of kickboxing, drop to notes-only. A snippet-only 0-1 kickboxing record (loss, 17 Mar 2012) was not claimed."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-ardelean"
+    }
+   ],
+   "note": "No boxing record on the UFC page; BoxRec not searched."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-ardelean"
+    }
+   ],
+   "note": "No BJJ belt or competition record on the UFC page; IBJJF not searched."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-ardelean"
+    }
+   ],
+   "note": "No sambo background on the UFC page; FIAS not searched."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:40:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
