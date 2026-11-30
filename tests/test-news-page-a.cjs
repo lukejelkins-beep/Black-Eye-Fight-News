@@ -110,11 +110,31 @@ for (const tz of [TZ, 'UTC', 'America/New_York']) {
 {
   /* Any publishing-time duplicate in today's feed (a fixed headline drops out as the feed refreshes):
      the kept story absorbs it and links the other outlet's own copy (deduplication.examples). */
-  const ex = (live.deduplication.examples || []).find(e => clusters.some(c => c.story.url === e.keptUrl));
+  /* Only a copy from another outlet folds in. An outlet retitling its own story (same host, e.g. Sherdog's
+     /MMA-...-203784 and /One-Championship-...-203784 on 30 Nov 2026) is not "another outlet", so news-front.js leaves it
+     out by design. Pick the example by host, not just the first in the feed, so a same-outlet retitle cannot fail it. */
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (_) { return ''; } };
+  const liveExamples = (live.deduplication.examples || []).filter(e => clusters.some(c => c.story.url === e.keptUrl));
+  const ex = liveExamples.find(e => host(e.url) !== host(e.keptUrl));
   if (ex) {
     const kept = clusters.find(c => c.story.url === ex.keptUrl);
     assert(kept.size >= 2, 'publishing-time duplicate is folded into the kept story');
     assert(kept.others.some(o => o.url === ex.url), 'the other outlet links to its own copy (deduplication.examples)');
+  }
+  for (const same of liveExamples.filter(e => host(e.url) === host(e.keptUrl))) {
+    const kept = clusters.find(c => c.story.url === same.keptUrl);
+    assert(!kept.others.some(o => o.url === same.url), 'an outlet retitling its own story is not listed as another outlet');
+  }
+  // The same two rules without depending on today's feed.
+  {
+    const kept = art({ title: 'Cordina to face Lara on the card', source: 'Alpha', url: 'https://alpha.test/cordina' });
+    const fixed = { examples: [
+      { url: 'https://beta.test/cordina-lara', title: 'Cordina v Lara set', keptUrl: kept.url, reason: 'same story' },
+      { url: 'https://alpha.test/cordina-old-title', title: 'Cordina v Lara (old headline)', keptUrl: kept.url, reason: 'same story' },
+    ] };
+    const c = F.buildClusters([kept], fixed, window.BEFNNewsClusters).find(x => x.story.url === kept.url);
+    assert(c.others.some(o => o.url === 'https://beta.test/cordina-lara'), 'a copy from another outlet folds in');
+    assert(!c.others.some(o => o.url === 'https://alpha.test/cordina-old-title'), 'the same outlet\'s old headline does not');
   }
   const a = art({ title: 'Jon Jones signs contract extension with UFC through 2028 deal', source: 'Alpha', publishedAt: iso(NOW - 3600e3) });
   const b = art({ title: 'Jon Jones signs contract extension with UFC through 2028 deal', source: 'Beta', url: 'https://beta.test/jj', publishedAt: iso(NOW - 2 * 3600e3) });
