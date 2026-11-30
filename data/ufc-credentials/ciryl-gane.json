@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "ciryl-gane",
+ "name": "Ciryl Gane",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC page: heavyweight, France (La Roche-sur-Yon), age 36, MMA Factory Paris."
+ },
+ "researched": {
+  "date": "2026-11-22",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/ciryl-gane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ciryl_Gane"
+    }
+   ],
+   "note": "Authority for this discipline not opened; nothing verified."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/ciryl-gane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ciryl_Gane"
+    }
+   ],
+   "note": "Authority for this discipline not opened; nothing verified."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/ciryl-gane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ciryl_Gane"
+    }
+   ],
+   "note": "Authority for this discipline not opened; nothing verified."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "national_champion"
+   ],
+   "claims": [
+    {
+     "text": "Won the AFMT national Muay Thai title at +91 kg in June 2016 with a second-round TKO, and defended it in April 2017.",
+     "source_url": "https://en.wikipedia.org/wiki/Ciryl_Gane",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2016,
+     "level": "national_champion",
+     "display": "claimed"
+    },
+    {
+     "text": "UFC athlete page says he holds two France Muay Thai titles, without naming the bodies.",
+     "source_url": "https://www.ufc.com/athlete/ciryl-gane",
+     "source_name": "UFC",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "national_champion",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/ciryl-gane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ciryl_Gane"
+    }
+   ],
+   "note": "UFC says two Muay Thai titles; Wikipedia lists one AFMT national +91 kg title with a defense. Audit 2026-11-29: one AFMT title won 4 Jun 2016 vs Jeremy Jeanne, defended 22 Apr 2017 vs Jonathan Gengoul; the second title was a 2015 AFMT French Championship Classe B heavyweight title. No conflict."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/ciryl-gane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ciryl_Gane"
+    }
+   ],
+   "note": "Authority for this discipline not opened; nothing verified."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/ciryl-gane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ciryl_Gane"
+    }
+   ],
+   "note": "No BJJ belt found in UFC page or Wikipedia; no federation record searched."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/ciryl-gane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ciryl_Gane"
+    }
+   ],
+   "note": "Authority for this discipline not opened; nothing verified."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.686Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "cub-swanson",
+ "name": "Cub Swanson",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page matches name and career; Wikipedia corroborates identity and BJJ rank."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/cub-swanson"
+    }
+   ],
+   "note": "Analysts praise Swanson's wrestling ability and improvement, but no school, team, record or title was found; praise is not a credential."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Swanson says he has won many grappling tournaments, naming the Pan Ams as an example.",
+     "source_url": "https://www.ufc.com/athlete/cub-swanson",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "UFC gives no year, division or placement for the Pan Am wins, so no medal level is assigned.",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/cub-swanson"
+    }
+   ],
+   "note": "UFC says he won many grappling tournaments like the Pan Ams, but gives no year, division or placement; filed as claimed with level other."
+  },
+  "judo": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Sherdog lists Swanson as holding a black belt in judo as well as jiu-jitsu.",
+     "source_url": "https://www.sherdog.com/news/articles/By-the-Numbers-Cub-Swanson-vs-Kron-Gracie-163411/amp",
+     "source_name": "Sherdog",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2019,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/articles/By-the-Numbers-Cub-Swanson-vs-Kron-Gracie-163411/amp"
+    }
+   ],
+   "note": "Sherdog alone (Tier B) lists a judo black belt; no second Tier B source found, so claimed not verified."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/cub-swanson"
+    }
+   ],
+   "note": "UFC Gym classes were said to include kickboxing; that is training only, with no bout, record or title found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/cub-swanson"
+    }
+   ],
+   "note": "Sportsnet praised Swanson's boxing as the best in MMA, but that is opinion; no pro or amateur boxing bout or record was found."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Swanson holds the top BJJ belt grade, awarded under Rigan Machado.",
+     "source_url": "https://www.ufc.com/athlete/cub-swanson",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Sherdog describes Swanson as a Brazilian jiu-jitsu black belt.",
+     "source_url": "https://www.sherdog.com/news/articles/By-the-Numbers-Cub-Swanson-vs-Kron-Gracie-163411/amp",
+     "source_name": "Sherdog",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2019,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/cub-swanson"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/articles/By-the-Numbers-Cub-Swanson-vs-Kron-Gracie-163411/amp"
+    }
+   ],
+   "note": "Black belt under Rigan Machado, corroborated by UFC and Sherdog (two Tier B hosts); Pan Am wins are filed under grappling, not BJJ."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/cub-swanson"
+    }
+   ],
+   "note": "No sambo training, bout, rank or title found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:57:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
