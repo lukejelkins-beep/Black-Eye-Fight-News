@@ -7,6 +7,18 @@ Format: date — decision — who — where it shows up.
 - **What the number is.** Stat boards: UFC fights with full stats in the chosen window, the same count the full table already printed. Rating boards: career fights with full stats. Form: the recent fights Form is built from. "Who moved": fights since the comparison date. Each card's note says which, e.g. "Rate · (n) UFC fights with full stats".
 - **Look.** Muted Inter 12 px straight after the name, no new colour or token. Shows on the Analysis cards and the Fighters hub division cards, which share the code (`assets/fighter-insights.js`, `assets/ufc-stat-leaderboards.css`).
 
+## 2026-11-30 — Credentials sweep restored; Sumo menu no longer flashes on load
+- **Credential sweep.** The owner noticed it was gone ("I don't see the animation on people's credentials") and chose "Sheen on top + medals" from the options.
+  - A soft light band crosses every 3.2 s on two things: the profile header chip for a fighter's strongest official result (an official gold such as Olympic, world or ADCC champion, one chip at most), and medal places 1–3 in Official results.
+  - It uses steel tones only: gold is steel, silver light grey, bronze raised dark. There are no gold or bronze hues, per DIRECTION.md.
+  - It is off with reduced motion. Programme claims and reported titles never shine.
+  - This is the second approved animation, so DIRECTION.md's Motion line now names it.
+- **Sumo menu glitch.** The owner said the Sumo menu looked glitchy on opening. Opening Sumo used to show the full row of twelve Sumo pages, which then vanished: after about 1.5 s on desktop and about 3 s on a phone. On a phone the top bar was also an empty dark strip until then.
+  - Cause: `sumo-site-nav.js` and `phone-nav.js` were deferred behind the main Sumo module.
+  - Fix: both now load in `<head>` without `defer`. The current section is written to `<html data-sumo-at>` before the header is drawn, so CSS shows only that section's pages from the first paint. The phone bar and bottom tabs are built as soon as their markup is parsed; the tabs move to the end of `<body>` afterwards, for the keyboard order.
+  - Measured in Chromium: one state from the first frame at 390 px and 1280 px, where there used to be three or four.
+- Owner — Claude — PR for branch claude/fighter-credentials-handover-8uyhvi.
+
 ## 2026-11-30 — Credentials files with the rulings applied; titles with no discipline get their own cards
 - **The research programme re-issued 28 fighter files** (`transfer/ufc-credentials-783`, 30 Nov 2026), with the owner's three rulings applied in the data:
   - `other_titles` holds titles with no discipline slot: amateur MMA, pankration, karate, kung fu, Tang Soo Do, hand-to-hand combat and Kudo. There are 24 entries, each with a source.
