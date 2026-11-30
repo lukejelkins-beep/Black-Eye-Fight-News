@@ -1,19 +1,19 @@
 {
-  "attemptedAt": "2026-11-30T03:18:17.413Z",
-  "checkedAt": "2026-11-30T03:18:17.413Z",
-  "updatedAt": "2026-11-30T03:04:02.287Z",
+  "attemptedAt": "2026-11-30T04:53:47.567Z",
+  "checkedAt": "2026-11-30T04:53:47.567Z",
+  "updatedAt": "2026-11-30T04:05:10Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 6,
+  "sourcesChecked": 4,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 6,
+      "checked": 4,
       "failed": 0,
-      "configured": 6,
-      "message": "6 of 6 scheduled sources checked."
+      "configured": 4,
+      "message": "4 of 4 scheduled sources checked."
     },
     {
       "platform": "X",
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 43,
+      "configured": 39,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 0,
+      "configured": 2,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,21 +55,46 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 0,
+    "batchIndex": 3,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 43,
-      "Bluesky": 6,
+      "Threads": 12,
       "X": 27,
-      "Threads": 8
+      "Instagram": 39,
+      "Bluesky": 4,
+      "Reddit": 2
     },
-    "directlyChecked": 6,
+    "directlyChecked": 4,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3iu43t7jv2m",
+      "cid": "bafyreicwrurg44sjbjeywhctqc7bwbiinzoh7peirmtrd3ays7n72izqjq",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Alex Pereira’s underdog status against Sergei Pavlovich baffles UFC legend Chael Sonnen",
+      "postedAt": "2026-11-30T04:05:10Z",
+      "date": "30 Nov 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3iu43t7jv2m",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n3iqorc6g22f",
       "cid": "bafyreieqtu7vz7fazxvvtjkh2z2cddbsh23waei3waslt2vbow5n672dri",
@@ -92,6 +117,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-11-30T03:18:17.413Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3inbnxrax2d",
+      "cid": "bafyreiaoznpkmmdbnlyxka7a73rh4cvytt75rvr3gqehpa72yb7mi5q7fm",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Israel Adesanya reassured as UFC legend who ‘disliked’ him says another loss won’t affect his legacy",
+      "postedAt": "2026-11-30T02:03:01Z",
+      "date": "30 Nov 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3inbnxrax2d",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -139,7 +188,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -211,7 +260,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -307,7 +356,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -379,7 +428,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -427,7 +476,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -547,7 +596,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -691,7 +740,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -715,7 +764,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -740,54 +789,6 @@
         "shares": 1
       },
       "engagementCheckedAt": "2026-11-30T02:06:26.716Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3gh2qy4z22q",
-      "cid": "bafyreigrcjihujfhdzvilifyqqvlaqjf6wtruehozt2qz6lg7ftipyfq7q",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Arman Tsarukyan and Henry Cejudo both call for RAF Wrestling title match despite massive weight disparity",
-      "postedAt": "2026-11-29T05:06:27Z",
-      "date": "29 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3gh2qy4z22q",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3gf3c5sfr22",
-      "cid": "bafyreidr7xf5tvhjzljw2crl34lndl7c4uo7uib3ew37l2u7edsig72d6u",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Henry Cejudo exacts revenge in massive rematch with Song Yadong at RAF Wrestling in Chicago",
-      "postedAt": "2026-11-29T04:30:58Z",
-      "date": "29 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3gf3c5sfr22",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1723,7 +1724,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1867,7 +1868,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1891,7 +1892,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1915,7 +1916,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1939,7 +1940,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1963,7 +1964,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1987,7 +1988,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -2011,7 +2012,7 @@
         "comments": 3,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -2455,7 +2456,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T00:30:27.422Z",
+      "engagementCheckedAt": "2026-11-30T04:53:47.567Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
