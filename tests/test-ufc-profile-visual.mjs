@@ -493,12 +493,20 @@ try{
    await page.waitForFunction(()=>document.querySelector("[data-befn-v3-leaderboards]")?.dataset.ready==="true",null,{timeout:12000});
    // Stage 5 boards: 6 rating boards (Results added by #453, Defence folded into the skills on 2026-11-24)
    // + 16 statistic boards, one picker.
-   const options=await page.locator("#befn-board-metric option").count();
+   // The Totals boards (owner, 30 Nov 2026) come from data/ufc-stats/totals.json, which loads after the boards and adds
+   // its own optgroup of 9. A deployment from before that change has no Totals group, so only wait for it briefly.
+   await page.waitForFunction(()=>document.querySelector('#befn-board-metric optgroup[data-totals]'),null,{timeout:6000}).catch(()=>{});
+   const options=await page.locator("#befn-board-metric option:not(optgroup[data-totals] option)").count();
    assert.equal(options,22,"UFC leaderboard choices incomplete");
+   const totals=await page.locator("#befn-board-metric optgroup[data-totals] option").count();
+   assert.ok(totals===0||totals===9,"UFC Totals choices incomplete: "+totals);
    // Default view is "Top 10s" (owner, 28 Nov 2026): one card per board, each with 1-10 qualified rows.
    // A deployment from before that change has no view switch and goes straight to the table checks.
    if(await page.locator('[data-board-view="table"]').count()){
-    assert.equal(await page.locator(".befn-bcard").count(),22,"Top 10s view should show a card for every board");
+    assert.equal(await page.locator(".befn-bcard:not(.is-total)").count(),22,"Top 10s view should show a card for every board");
+    // Totals cards (one per Totals board) appear once totals.json has loaded; none on an older deployment.
+    const totalCards=await page.locator(".befn-bcard.is-total").count();
+    assert.ok(totalCards===totals,"Top 10s view should show a card for every Totals board: "+totalCards+" of "+totals);
     const cardRows=await board.evaluate(el=>[...el.querySelectorAll(".befn-bcard")].map(c=>c.querySelectorAll("ol > li").length));
     assert(cardRows.every(n=>n<=10)&&cardRows.filter(n=>n>=1).length>=20,"Top 10s cards should hold 1-10 qualified rows");
     assert(!await board.evaluate(el=>el.scrollWidth>el.clientWidth+3),"UFC Top 10s view horizontally overflows "+screen);

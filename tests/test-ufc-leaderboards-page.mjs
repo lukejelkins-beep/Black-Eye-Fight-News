@@ -105,7 +105,7 @@ test("a chosen window shows how far the rating moved (ratingChange); percentiles
 });
 test("the window buttons set the Ratings window and the hub keeps asking for career",()=>{
  assert.match(block,/boardState\.ratingWindow=w\.dataset\.boardWindow/);
- assert.match(block,/window:"l36",ratingWindow:"career"\};\s*return \(metrics/);
+ assert.match(block,/window:"l36",ratingWindow:"career"\};\s*forceActive=true;\s*try\{return \(metrics/,"the hub asks for career, always on the active roster");
  assert.match(block,/ratingWindow:"career",division:"all"/,"the page opens on the career rating");
 });
 test("rows link to profiles internally and show sample and tags",()=>{

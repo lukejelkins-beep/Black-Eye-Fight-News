@@ -84,8 +84,9 @@ def landed_of(text):
 
 
 def whole(text):
-    text = str(text or "").strip()
-    return int(text) if text.isdigit() else None
+    """A count: "2", or "2.0" as the export writes knockdowns and submission attempts. A fraction is not a count."""
+    found = re.fullmatch(r"(\d+)(?:\.0+)?", str(text or "").strip())
+    return int(found.group(1)) if found else None
 
 
 def clock(text):
