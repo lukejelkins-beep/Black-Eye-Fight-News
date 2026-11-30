@@ -1555,7 +1555,7 @@ BOARD_MIN_ATTEMPTS = {
     "strDef": ("opp", "sigAttempted", 300),     # significant strikes thrown at them
 }
 BOARD_MIN_WINS = 6             # finish share: UFC wins
-BOARD_MIN_JUDGED_ROUNDS = 45   # rounds won on the cards: judge-rounds, about five judged fights' worth
+BOARD_MIN_JUDGED_ROUNDS = 27   # rounds won on the cards: judge-rounds (3 judges each), three judged 3-round fights
 BOARD_WINDOW_SCALE = {"career": 1.0, "l36": 0.75, "l24": 0.6, "last5": 0.5, "l12": 0.35}
 
 
@@ -1574,7 +1574,7 @@ def board_value(window: dict, source: str, stat: str, window_key: str = "career"
         value = window.get(stat) if (window.get("W") or 0) >= board_minimum(BOARD_MIN_WINS, window_key, 3) else None
     else:
         judging = window.get("judging") or {}
-        value = judging.get(stat) if (judging.get("roundsScored") or 0) >= board_minimum(BOARD_MIN_JUDGED_ROUNDS, window_key, 9) else None
+        value = judging.get(stat) if (judging.get("roundsScored") or 0) >= board_minimum(BOARD_MIN_JUDGED_ROUNDS, window_key, 18) else None
     return round(value, 3) if isinstance(value, (int, float)) else None
 
 

@@ -623,7 +623,7 @@ class StrikeBreakdowns(unittest.TestCase):
 class BoardMinimums(unittest.TestCase):
     """Owner, 1 Dec 2026: percentage boards need attempts behind them, so 4-for-4 does not top takedown defence."""
 
-    def window(self, faced, tried=30, thrown=400, wins=6, judged=45):
+    def window(self, faced, tried=30, thrown=400, wins=6, judged=27):
         return {"rates": {"tdDef": 1.0, "tdAcc": 0.5, "strAcc": 0.5, "strDef": 0.6}, "W": wins, "finishRate": 1.0,
                 "judging": {"roundsScored": judged, "roundWinRate": 1.0},
                 "totals": {"own": {"takedownAttempts": tried, "sigAttempted": thrown},
@@ -644,7 +644,7 @@ class BoardMinimums(unittest.TestCase):
         self.assertIsNone(m.board_value(self.window(faced=30, wins=3), "window", "finishRate"))
         self.assertEqual(m.board_value(self.window(faced=30, wins=6), "window", "finishRate"), 1.0)
         self.assertIsNone(m.board_value(self.window(faced=30, judged=9), "judging", "roundWinRate"))
-        self.assertEqual(m.board_value(self.window(faced=30, judged=45), "judging", "roundWinRate"), 1.0)
+        self.assertEqual(m.board_value(self.window(faced=30, judged=27), "judging", "roundWinRate"), 1.0)
 
     def test_rates_without_a_minimum_are_untouched(self):
         w = self.window(faced=0, tried=0, thrown=0)
