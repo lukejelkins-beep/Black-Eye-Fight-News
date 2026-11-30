@@ -84,9 +84,34 @@
    "note": "No judo record, competition or rank was found in the sources checked."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a dark blue belt in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/karol-rosa",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai dark blue belt",
+     "display": "sourced"
+    },
+    {
+     "text": "Holds a dark blue belt in Muay Thai.",
+     "source_url": "https://en.wikipedia.org/wiki/Karol_Rosa",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai dark blue belt",
+     "display": "claimed"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -99,7 +124,7 @@
      "url": "https://en.wikipedia.org/wiki/Karol_Rosa"
     }
    ],
-   "note": "Muay Thai dark blue belt reported by UFC and Wikipedia; not mapped to kickboxing pending the owner's decision."
+   "note": "Muay Thai dark blue belt mapped to kickboxing per Ruling 2; reported by UFC and Wikipedia."
   },
   "boxing": {
    "status": "unknown",

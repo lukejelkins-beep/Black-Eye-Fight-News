@@ -12,9 +12,7 @@
   "date": "2026-11-29",
   "pass": 1
  },
- "flags": [
-  "thin_sources"
- ],
+ "flags": [],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -94,9 +92,34 @@
    "note": "Black belt only; no IJF or JudoInside competition record was found, and the Kodokan award reported in secondary sources was not verified against a governing-body database."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "national_champion",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Won the Brazilian amateur Muay Thai national championship.",
+     "source_url": "https://www.ufc.com/athlete/tabatha-ricci",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Holds a Muay Thai Kruang black tip rank.",
+     "source_url": "https://www.ufc.com/athlete/tabatha-ricci",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai Kruang black tip rank",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -109,7 +132,7 @@
      "url": "https://en.wikipedia.org/wiki/Tabatha_Ricci"
     }
    ],
-   "note": "No kickboxing record found; Muay Thai background is not mapped to kickboxing pending the owner's decision."
+   "note": "Muay Thai mapped to kickboxing per Ruling 2: Brazilian amateur national title and Kruang black tip rank, both per UFC."
   },
   "boxing": {
    "status": "unknown",

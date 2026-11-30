@@ -215,9 +215,9 @@ test('official results sit inside their discipline card: one card per discipline
   }
   // Rulings: Muay Thai and Sanda count as kickboxing; amateur MMA and other sports get their own cards.
   const m = CR.model(null, {rows: [{sport: 'Muay Thai'}, {sport: 'Wushu'}, {sport: 'Amateur MMA'}, {sport: 'Taekwondo'}], badges: []});
-  assert.deepEqual([...m.cards.keys()].sort(), ['kickboxing', 'mma', 'other']);
+  assert.deepEqual([...m.cards.keys()].sort(), ['kickboxing', 'mma', 'other:taekwondo']);
   assert.equal(m.cards.get('kickboxing').results.length, 2);
-  assert.equal(m.cards.get('other').label, 'Taekwondo');
+  assert.equal(m.cards.get('other:taekwondo').label, 'Taekwondo');
 });
 
 test('the Credentials section is on the Overview, in its own slot that a redraw leaves alone', () => {
@@ -225,4 +225,44 @@ test('the Credentials section is on the Overview, in its own slot that a redraw 
   assert.match(pa, /data-pa-ov>'\+overviewHTML\(m,h\)\+'<\/div>'\+\s*'<div class="befn-pa-creds" data-befn-credentials-slot><\/div>/);
   assert.ok(!pa.includes('data-befn-amateur-slot'), 'no separate Stats-tab slot');
   assert.ok(!fs.readFileSync(path.join(root, 'assets/app-inline-2.js'), 'utf8').includes('BEFNAmateur?.decorate'));
+});
+
+// ---- Transfer of 30 Nov 2026: rulings applied in the files, other_titles (Ruling 1) ----
+test('other_titles reach the reader copies with their source, and a title-only fighter gets a file', () => {
+  let n = 0;
+  for (const f of fs.readdirSync(path.join(root, 'data/ufc-credentials')).filter(f => f.endsWith('.json'))) {
+    const raw = read('data/ufc-credentials/' + f);
+    if (!raw.other_titles?.length) continue;
+    const slug = PROFILE_OVERRIDES[f.slice(0, -5)] ?? f.slice(0, -5);
+    const rec = files.get(slug);
+    assert.ok(rec?.otherTitles?.length, slug);
+    for (const t of rec.otherTitles) assert.ok(/^https?:\/\//.test(t.url) && t.source && t.title, slug);
+    n += rec.otherTitles.length;
+  }
+  assert.ok(n >= 20, 'the 24 titles filed on 30 Nov reach profiles: ' + n);
+});
+
+test('a title with no discipline sits in its own sport card, reported, never Verified on its own', () => {
+  const rec = files.get('aaron-pico');
+  const m = CR.model(rec, null);
+  const pk = m.cards.get('other:pankration');
+  assert.ok(pk && pk.label === 'Pankration' && pk.status === 'claimed' && pk.claims.length >= 2);
+  const kuniev = CR.model(files.get('rizvan-kuniev'), null).cards.get('mma');
+  assert.ok(kuniev && kuniev.label === 'Amateur MMA' && kuniev.claims.some(c => /amateur MMA/i.test(c.text)));
+  // Official results and reported titles for the same sport share one card.
+  const pico = CR.model(rec, amateurData['aaron-pico']);
+  assert.equal([...pico.cards.keys()].filter(k => k === 'other:pankration').length, 1);
+  const html = CR.sectionHTML(rec, amateurData['aaron-pico']);
+  assert.equal((html.match(/data-cred-discipline="other:pankration"/g) || []).length, 1);
+  assert.ok(!CR.heroChips(rec, [], null).some(c => /pankration/i.test(c)), 'a reported title is never a header chip');
+});
+
+test('early header chips are redrawn once every source has arrived', () => {
+  // fighter-insights draws the header with whatever has loaded; only decorate() marks it complete, so the official
+  // results arriving before the programme file can no longer freeze a one-chip header (seen at 1280 px, 30 Nov 2026).
+  CR._records.set('zach-reese', files.get('zach-reese'));
+  const early = CR.topHTML({statsSlug: 'zach-reese', sport: 'MMA', name: 'Zach Reese'});
+  assert.ok(early.includes('BJJ brown belt') && !early.includes('data-cred-full'));
+  assert.ok(CR.heroHTML(files.get('zach-reese'), [], 'zach-reese', null).includes('data-cred-full'));
+  CR._records.delete('zach-reese');
 });

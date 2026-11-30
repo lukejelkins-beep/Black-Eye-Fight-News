@@ -12,7 +12,9 @@
   "date": "2026-11-29",
   "pass": 1
  },
- "flags": [],
+ "flags": [
+  "thin_sources"
+ ],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -69,9 +71,23 @@
    "note": "No judo record, rank or result found on the UFC or Wikipedia pages."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a 1-0 record in amateur Muay Thai, listed among his amateur accomplishments by UFC.",
+     "source_url": "https://www.ufc.com/athlete/billy-quarantillo",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "other",
+     "level_note": "Amateur Muay Thai record 1-0",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -84,7 +100,7 @@
      "url": "https://en.wikipedia.org/wiki/Billy_Quarantillo"
     }
    ],
-   "note": "UFC lists a 1-0 amateur Muay Thai record; Muay Thai mapping to kickboxing is undecided, so it is not recorded here. No kickboxing bout or title found."
+   "note": "Amateur Muay Thai record 1-0 mapped to kickboxing per Ruling 2; no kickboxing bout or title found."
   },
   "boxing": {
    "status": "verified",

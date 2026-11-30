@@ -105,7 +105,11 @@ export function displayRecord(record, profileSlug) {
       claims,
     });
   }
-  if (!disciplines.length) return null;
+  // Titles with no discipline slot (owner Ruling 1, 30 Nov 2026: amateur MMA, pankration, karate, kung fu, Tang Soo Do,
+  // hand-to-hand combat, Kudo). Each has a source; they earn no discipline status and are shown as reported.
+  const otherTitles = (record.other_titles || []).filter(t => !trainingOnly(t.title)).map(t => ({
+    title: t.title, body: t.body || null, url: t.source_url, source: t.source_name, year: t.year ?? null}));
+  if (!disciplines.length && !otherTitles.length) return null;
   disciplines.sort((a, b) => (a.status === 'verified' ? 0 : 1) - (b.status === 'verified' ? 0 : 1));
   return {
     schema: 1, slug: profileSlug, name: record.name, researched: record.researched?.date || null,
@@ -114,6 +118,7 @@ export function displayRecord(record, profileSlug) {
     conflict: flags.has('conflict') && !disciplines.some(d => d.conflict),
     underReview: flags.has('needs_escalation') && !disciplines.some(d => d.underReview),
     disciplines,
+    ...(otherTitles.length ? {otherTitles} : {}),
   };
 }
 

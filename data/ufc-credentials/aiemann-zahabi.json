@@ -85,9 +85,23 @@
    "note": "No judo credential found on UFC or Wikipedia pages checked."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Won amateur fights in Muay Thai, listed among his titles and accomplishments by UFC.",
+     "source_url": "https://www.ufc.com/athlete/aiemann-zahabi",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "other",
+     "level_note": "Amateur Muay Thai wins; no record, titles or dates stated",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -100,7 +114,7 @@
      "url": "https://en.wikipedia.org/wiki/Aiemann_Zahabi"
     }
    ],
-   "note": "UFC reports amateur Muay Thai wins; Muay Thai is not mapped to kickboxing here, see escalation."
+   "note": "Amateur Muay Thai wins mapped to kickboxing per Ruling 2; no record, titles or dates stated."
   },
   "boxing": {
    "status": "unknown",

@@ -12,8 +12,8 @@
 (function(root){
  'use strict';
  const DIR='data/ufc-credentials-display/';
- const INDEX_URL='data/ufc-credentials-display/index.json?v=20261130-cr2';
- const VER='20261130-cr2';
+ const INDEX_URL='data/ufc-credentials-display/index.json?v=20261130-cr3';
+ const VER='20261130-cr3';
  const HERO_MAX=3,CLAIM_FOLD=3,RESULT_FOLD=5;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const safeURL=u=>/^https:\/\//i.test(u||'')?u:'';
@@ -57,10 +57,13 @@
  const SPORT_KEY={'Brazilian jiu-jitsu':'bjj','Submission grappling':'grappling','Grappling':'grappling','Wrestling':'wrestling',
   'Wrestling (Greco-Roman)':'wrestling','Judo':'judo','Combat sambo':'sambo','Sambo':'sambo','Muay Thai':'kickboxing',
   'Kickboxing':'kickboxing','Wushu':'kickboxing','Boxing':'boxing','Amateur MMA':'mma'};
- const keyOf=sport=>SPORT_KEY[sport]||'other';
+ // A sport with no discipline (amateur MMA aside) gets its own card: "other:pankration", "other:taekwondo".
+ const KEY_LC=Object.fromEntries([...Object.entries(SPORT_KEY).map(([k,v])=>[k.toLowerCase(),v]),['mma','mma'],['amateur mma','mma']]);
+ const sportName=x=>String(x||'').trim();
+ const keyOf=sport=>KEY_LC[sportName(sport).toLowerCase()]||'other:'+sportName(sport).toLowerCase();
  const LABEL={wrestling:'Wrestling',bjj:'Brazilian jiu-jitsu',grappling:'Submission grappling',judo:'Judo',sambo:'Sambo',
   kickboxing:'Kickboxing',boxing:'Boxing',mma:'Amateur MMA',other:'Other sports'};
- const ORDER=['wrestling','bjj','grappling','judo','sambo','kickboxing','boxing','mma','other'];
+ const ORDER=['wrestling','bjj','grappling','judo','sambo','kickboxing','boxing','mma'];
  const SHORT_SPORT={'Brazilian jiu-jitsu':'BJJ','Submission grappling':'Grappling','Wrestling (Greco-Roman)':'Wrestling','Wushu':'Sanda'};
  // "BJJ world champion" -> "World champion"; ADCC keeps its name ("ADCC world champion").
  const badgeRank=b=>cap(String(b.label||'').replace(/^BJJ\s+/,''));
@@ -78,11 +81,18 @@
   }
   for(const r of amateur?.rows||[]){const c=card(keyOf(r.sport));c.results.push(r);c.status='verified';c.singleSource=false;}
   for(const b of amateur?.badges||[]){const c=cards.get(keyOf(b.sport));if(c&&!c.badge){c.badge=b;c.rank=badgeRank(b);}}
+  // Titles with no discipline slot (owner Ruling 1, 30 Nov 2026): reported, each with its source, in the card of their
+  // sport. They never make a card Verified on their own.
+  for(const t of rec?.otherTitles||[]){
+   const c=card(keyOf(t.body));c.claims=c.claims.concat([{text:t.title,url:t.url,source:t.source,year:t.year}]);
+   if(!c.titleSport)c.titleSport=sportName(t.body);
+  }
   for(const c of cards.values()){
-   // A card that mixes sports names them: "Taekwondo", "Muay Thai and Kickboxing", "Sanda".
+   // A card names the sports it holds: "Taekwondo", "Muay Thai and Kickboxing", "Sanda", "Pankration".
    const sports=[...new Set(c.results.map(r=>r.sport==='Wushu'?'Sanda':r.sport))];
-   if(c.key==='other')c.label=sports.join(' · ')||LABEL.other;
+   if(c.key.startsWith('other:'))c.label=cap(sports[0]||c.titleSport||LABEL.other);
    if(c.key==='kickboxing'&&sports.length)c.label=sports.join(' and ');
+   if(!c.programme&&!c.results.length)c.singleSource=new Set(c.claims.map(x=>{try{return new URL(x.url).hostname}catch(_){return x.url}})).size===1;
   }
   return {rec,amateur,cards};
  }
@@ -106,8 +116,9 @@
   }
   return chips.slice(0,HERO_MAX);
  }
- function heroHTML(rec,legacy,slug,amateur){
-  return listHTML(heroChips(rec,legacy,amateur),' data-cred-hero="'+esc(slug||'')+'"'+(rec||amateur?' data-cred-full':''));
+ // full: drawn once every source has arrived; only then does a later redraw leave the chips alone.
+ function heroHTML(rec,legacy,slug,amateur,full=true){
+  return listHTML(heroChips(rec,legacy,amateur),' data-cred-hero="'+esc(slug||'')+'"'+(full?' data-cred-full':''));
  }
 
  function tagsHTML(c){
@@ -155,8 +166,9 @@
   const take=k=>{if(!seen.has(k)&&m.cards.has(k)){seen.add(k);out.push(m.cards.get(k));}};
   for(const b of amateur?.badges||[])take(keyOf(b.sport));
   for(const d of rec?.disciplines||[])if(d.status==='verified')take(d.key);
-  for(const k of ORDER)if(m.cards.get(k)?.status==='verified')take(k);
-  for(const k of ORDER)take(k);
+  const keys=[...ORDER,...[...m.cards.keys()].filter(k=>k.startsWith('other:')).sort()];
+  for(const k of keys)if(m.cards.get(k)?.status==='verified')take(k);
+  for(const k of keys)take(k);
   return out;
  }
  function sectionHTML(rec,amateur){
@@ -242,7 +254,8 @@
  // Header chips with whatever is known now (programme file and official results if they have arrived).
  const topHTML=f=>{
   const slug=slugOf(f),rec=cached(slug),am=amateurFor(slug);
-  return rec||am?heroHTML(rec,legacyFor(f),slug,am):legacyListHTML(legacyFor(f));
+  // Not marked full: decorate() redraws the chips once the programme file and the official results have both arrived.
+  return rec||am?heroHTML(rec,legacyFor(f),slug,am,false):legacyListHTML(legacyFor(f));
  };
 
  const api={chipHTML,legacyLabel,legacyChip,legacyListHTML,model,heroChips,heroHTML,sectionHTML,slugOf,load,loadIndex,cached,decorate,topHTML,
