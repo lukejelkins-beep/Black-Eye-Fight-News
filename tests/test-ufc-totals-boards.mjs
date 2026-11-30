@@ -132,3 +132,15 @@ test("former UFC champions carry a small belt picture; current champions and eve
  Object.assign(api.state,{metric:"winsTotal",window:"career",division:"all"});
  assert.match(api.boardCardHTML("winsTotal",{window:"career",division:"all"},5),/B &lt;Two&gt;<\/a> <img class="befn-ex-champ"/,"top-10 cards too");
 });
+test("All-time boards mark a fighter no longer active with the year of their last UFC fight",()=>{
+ const api=sandbox();api.set(data,totals);
+ api.setAll({...alltime,fighterFields:[...alltime.fighterFields,"lastYear"],
+  fighters:[["a-one","A One","lightweight",true,2026],["gone-legend","Gone Legend","welterweight",false,2016]]});
+ Object.assign(api.state,{scope:"alltime",metric:"slpm",window:"career",division:"all"});
+ assert.match(api.boardRowHTML({f:1,v:5.5,n:22,rank:1},"rate"),/Gone Legend<\/a> <span class="befn-retired" title="Last UFC fight in 2016">\(r\. 2016\)<\/span>/);
+ assert.doesNotMatch(api.boardRowHTML({f:0,v:4.1,n:9,rank:2},"rate"),/befn-retired/,"active fighters carry no mark");
+ assert.match(api.recordsHTML({division:"all"}),/Gone Legend<\/a> <span class="befn-retired"[^>]*>\(r\. 2016\)<\/span> leads/);
+ assert.match(api.boardCardHTML("slpm",{scope:"alltime",window:"career",division:"all"},5),/Gone Legend<\/a><span class="befn-bc-n"[^>]*>\(22\)<\/span> <span class="befn-retired"[^>]*>\(r\. 2016\)/,"top-10 cards too");
+ api.state.scope="active";
+ assert.doesNotMatch(api.boardRowHTML({f:0,v:8,n:12,rank:1,basis:"fights"},"count"),/befn-retired/,"active boards are unchanged");
+});
