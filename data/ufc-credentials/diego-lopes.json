@@ -1,0 +1,177 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "diego-lopes",
+ "name": "Diego Lopes",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: Brazil (Manaus), age 31, 28-8-0; page header division reads lightweight though earlier coverage had him at featherweight; next bout vs Oliveira Dec 2026."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 2
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/diego-lopes"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Diego_Lopes_(fighter)"
+    }
+   ],
+   "note": "No wrestling mention on UFC page, Wikipedia or Sherdog; UWW and NCAA records were not opened."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/diego-lopes"
+    }
+   ],
+   "note": "ADCC records not opened."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Diego_Lopes_(fighter)"
+    }
+   ],
+   "note": "JudoInside and IJF not opened."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Sherdog feature",
+     "checked": "2026-11-22",
+     "url": "https://sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Diego-Lopes-194923"
+    }
+   ],
+   "note": "WAKO, GLORY and K-1 not opened."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Sherdog feature",
+     "checked": "2026-11-22",
+     "url": "https://sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Diego-Lopes-194923"
+    }
+   ],
+   "note": "BoxRec not opened."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "belt_black",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile describes him as a second-degree BJJ black belt who began training at age five in a family of jiu-jitsu practitioners.",
+     "source_url": "https://www.ufc.com/athlete/diego-lopes",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Sherdog calls him a longtime Brazilian jiu-jitsu black belt.",
+     "source_url": "https://sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Diego-Lopes-194923",
+     "source_name": "Sherdog",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "UFC profile says he was a runner-up at a jiu-jitsu world championship as an amateur; the event, year and belt are not given.",
+     "source_url": "https://www.ufc.com/athlete/diego-lopes",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "unspecified amateur BJJ worlds runner-up, unverified",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/diego-lopes"
+    },
+    {
+     "name": "Sherdog feature",
+     "checked": "2026-11-22",
+     "url": "https://sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Diego-Lopes-194923"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Diego_Lopes_(fighter)"
+    },
+    {
+     "name": "IBJJF athlete history (did not load)",
+     "checked": "2026-11-22",
+     "url": "https://ibjjf.com/athletes-history?search=Diego+Lopes"
+    }
+   ],
+   "note": "Black belt repeated by UFC, Sherdog and Wikipedia; no federation or lineage record found. Audit 2026-11-29: no IBJJF competition result found; a 2026 IBJJF World Master registration exists but is registration only. 'Diego Pato' (Diego Oliveira) is a different person."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "FIAS not opened."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.689Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
