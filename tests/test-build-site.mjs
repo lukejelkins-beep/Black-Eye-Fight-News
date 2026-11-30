@@ -91,8 +91,12 @@ test('derived per-fighter statistics are published, JSON only', () => {
 // 44 -> 84 MB, #487); kimarite 54, Sumo portraits 43, data 52. The 200 MB line would have tripped
 // on the next photo batch. 260 MB keeps about 30% headroom, as before: room for more approved
 // photos, small enough that an unintended folder (raw research, video masters) still trips it.
+// 2026-11-30: 276 MB before cut-outs, about 315 MB with them, after the owner approved ESPN headshots
+// for 1,118 retired UFC fighters (portrait, card and thumbnail crops about 21 MB, cut-outs about
+// 39 MB) on top of the retired fighters' profile files (data/ufc-stats/departed, #655/#656).
+// 410 MB keeps the same ~30% headroom.
 test('the build does not grow unexpectedly', () => {
-  assert.ok(report.megabytes < 260, `dist is ${report.megabytes} MB; if this growth is intended, raise the limit deliberately`);
+  assert.ok(report.megabytes < 410,`dist is ${report.megabytes} MB; if this growth is intended, raise the limit deliberately`);
 });
 
 test.after(() => rmSync(out, { recursive: true, force: true }));
