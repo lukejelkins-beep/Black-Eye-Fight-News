@@ -15,8 +15,15 @@ Records what each approved UFC fighter has done in wrestling, grappling, judo, k
 Per discipline: `status` (`none_found`, `claimed`, `verified`, `unknown`), `levels` (derived from claims, from the fixed list below), `claims[]`, and `sources_checked[]`.
 A claim: `text` (own words, under 300 characters), `source_url`, `source_name`, `tier` (A/B/C), `retrieved` (date), `year` (or null), `level`, optional `level_note`, computed `display` (`claimed` for Tier C, `sourced` otherwise) and, after pass 3, `audit`.
 Fighter level: `identity` (`confirmed` or `unclear`), `flags[]` (`conflict`, `thin_sources`, `identity_unclear`, `needs_escalation`), `history[]` (pass, model, effort, request and token counts), `audit`, `rejected_claims[]`, `validation` (what was dropped and why).
+Top-level optional `other_titles[]`, placed right after `disciplines`, holds titles with no discipline slot — amateur MMA, pankration, karate, kung fu, Tang Soo Do, hand-to-hand combat, Kudo. Each entry: `title` (own words, under 300 characters, no quoted span of five or more words), optional `body` (the art label), `source_url`, `source_name`, `retrieved` (date), `year` (or null). Every entry needs an http(s) source; titles earn no discipline status. Never write an empty `other_titles` array.
 
 Level list: `youth`, `high_school`, `ncaa_d1`, `ncaa_other`, `national_team`, `national_champion`, `continental_medal`, `world_medal`, `olympic`, `pro`, `belt_white|blue|purple|brown|black|coral|red`, `other` (needs `level_note`). A discipline lists every level its claims show; it does not pick one "highest", because `pro` and belts are not on the same ladder.
+
+## Rulings applied — 30 Nov 2026
+Luke's decisions on the three open rulings (see `befn-credentials-rulings.md`):
+- Ruling 1 — titles with no discipline slot get the dedicated top-level `other_titles` field described in Record above; the title text moves out of the discipline note it lived in.
+- Ruling 2 — Sanda and Muay Thai both map into kickboxing, with a retro-fix pass over Batches 3–5 and later notes-only cases.
+- Ruling 3 — training-only claims become notes only, not claims.
 
 ## What the validator enforces
 - A claim without an http(s) URL, a tier A/B/C or a real retrieved date (not in the future) is dropped, as is one with no source name, a level outside the list, search-engine URLs, text over 300 characters, or a quoted span of five or more words (copied wording).
