@@ -493,8 +493,13 @@ try{
    await page.waitForFunction(()=>document.querySelector("[data-befn-v3-leaderboards]")?.dataset.ready==="true",null,{timeout:12000});
    // Stage 5 boards: 6 rating boards (Results added by #453, Defence folded into the skills on 2026-11-24)
    // + 16 statistic boards, one picker.
-   const options=await page.locator("#befn-board-metric option").count();
+   // The Totals boards (owner, 30 Nov 2026) come from data/ufc-stats/totals.json, which loads after the boards and adds
+   // its own optgroup of 9. A deployment from before that change has no Totals group, so only wait for it briefly.
+   await page.waitForFunction(()=>document.querySelector('#befn-board-metric optgroup[data-totals]'),null,{timeout:6000}).catch(()=>{});
+   const options=await page.locator("#befn-board-metric option:not(optgroup[data-totals] option)").count();
    assert.equal(options,22,"UFC leaderboard choices incomplete");
+   const totals=await page.locator("#befn-board-metric optgroup[data-totals] option").count();
+   assert.ok(totals===0||totals===9,"UFC Totals choices incomplete: "+totals);
    // Default view is "Top 10s" (owner, 28 Nov 2026): one card per board, each with 1-10 qualified rows.
    // A deployment from before that change has no view switch and goes straight to the table checks.
    if(await page.locator('[data-board-view="table"]').count()){
