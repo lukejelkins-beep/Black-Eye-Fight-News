@@ -25,10 +25,13 @@
  const entryFor=x=>data?.fighters?.[typeof x==='string'?x:slugOf(x)]||null;
 
  // The place as a number with the medal in words: one credentials design.
+ // Medals 1 to 3 are the medal pictures (owner, 30 Nov 2026, "Honours board": assets/img/honours/) and carry the light
+ // sweep; any other place stays a flat number.
  function placeHTML(medal,place){
   const label=medal?MEDALS[medal]+' medal':(place?'Placed '+place:'Competed');
-  // Medals 1 to 3 get the light sweep (owner, 30 Nov 2026), in the steel palette: is-gold, is-silver, is-bronze.
-  return '<span class="befn-cred-place'+(medal?' is-medal is-'+medal:'')+'" role="img" aria-label="'+esc(label)+'">'+esc(place?String(place):'·')+'</span>';
+  if(MEDALS[medal])return '<span class="befn-cred-place is-medal is-'+medal+'" role="img" aria-label="'+esc(label)+'" style="--hon-mask:url(assets/img/honours/medal-'+medal+'.webp)">'+
+   '<img src="assets/img/honours/medal-'+medal+'.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span>';
+  return '<span class="befn-cred-place" role="img" aria-label="'+esc(label)+'">'+esc(place?String(place):'·')+'</span>';
  }
  // One result. sport: name the sport too, for a card that mixes them (Muay Thai and kickboxing, other sports).
  function rowHTML(r,{sport=false}={}){

@@ -262,7 +262,7 @@ test('early header chips are redrawn once every source has arrived', () => {
   // results arriving before the programme file can no longer freeze a one-chip header (seen at 1280 px, 30 Nov 2026).
   CR._records.set('zach-reese', files.get('zach-reese'));
   const early = CR.topHTML({statsSlug: 'zach-reese', sport: 'MMA', name: 'Zach Reese'});
-  assert.ok(early.includes('BJJ brown belt') && !early.includes('data-cred-full'));
+  assert.ok(early.includes('<b>Brown belt</b>') && !early.includes('data-cred-full'));
   assert.ok(CR.heroHTML(files.get('zach-reese'), [], 'zach-reese', null).includes('data-cred-full'));
   CR._records.delete('zach-reese');
 });
@@ -281,4 +281,22 @@ test('the light sweep: the strongest header chip and medal places only, and neve
   const css = fs.readFileSync(path.join(root, 'assets/fighter-credentials.css'), 'utf8');
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{[^}]*is-shine::after[^}]*animation:none/);
   assert.ok(!/#ffd23f|#e3955a|#b0622a/i.test(css), 'steel palette: no gold or bronze hues');
+});
+
+test('Honours rows: medal pictures for official places, a tick for other verified lines, reported lines apart', () => {
+  // Owner, 30 Nov 2026: option C "Honours board" with the belt and medal pictures ("Yep i like it").
+  const am = {badges: [{label: 'Olympic champion', medal: 'gold', sport: 'Judo'}, {label: 'World champion', medal: 'gold', sport: 'Judo'}]};
+  const html = CR.heroHTML(null, [], 'x', am);
+  assert.ok(html.includes('<b>Olympic champion</b>') && html.includes('Judo · <i>verified</i>'));
+  assert.equal((html.match(/befn-hon-row/g) || []).length, 1, 'one row per sport');
+  assert.ok(html.includes('assets/img/honours/medal-gold.webp') && html.includes('alt="Gold medal"'));
+  assert.ok(html.includes('is-shine'), 'the strongest official gold carries the sweep');
+  const silver = CR.heroHTML(null, [], 'x', {badges: [{label: 'Junior world medallist', medal: 'silver', sport: 'Wrestling'}]});
+  assert.ok(silver.includes('medal-silver.webp') && !silver.includes('is-shine'), 'only a gold shines');
+  const team = CR.heroHTML(null, [], 'x', {badges: [{label: 'USA national team', medal: null, sport: 'Judo'}]});
+  assert.ok(team.includes('is-tick') && !team.includes('<img'), 'no medal, no medal picture');
+  const claimed = CR.heroItems(files.get('zach-reese'), [], null).find(i => i.claimed);
+  if (claimed) assert.ok(CR.honoursHTML([claimed]).includes('Reported, not verified'));
+  assert.ok(!CR.honoursHTML([{kind: 'x', title: 'T', claimed: true}]).includes('<img'), 'a reported line never gets a medal');
+  assert.equal(CR.honoursHTML([]), '');
 });
