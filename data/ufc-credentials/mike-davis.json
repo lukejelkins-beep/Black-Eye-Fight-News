@@ -1,0 +1,256 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "mike-davis",
+ "name": "Mike Davis",
+ "identity": {
+  "status": "confirmed",
+  "note": "Born 7 Oct 1992 in South Cairo, New York; American Top Team lightweight, known as Beast Boy. UFC, Wikipedia and Cageside Press agree on identity and background."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [],
+ "disciplines": {
+  "wrestling": {
+   "status": "verified",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Davis is described as a former New York State wrestling champion in a UFC report on the Island Fights 46 card.",
+     "source_url": "https://www.ufc.com/news/boxing-legend-roy-jones-junior-hits-ufc-fight-pass",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "New York state wrestling champion; no year given",
+     "display": "sourced"
+    },
+    {
+     "text": "Davis is described as a state wrestler in a Cageside Press preview of his UFC debut, with no title, state or year stated.",
+     "source_url": "https://cagesidepress.com/2019/04/22/welcome-ufc-mike-davis/",
+     "source_name": "Cageside Press",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Described only as a state wrestler; no title or year given",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/news/boxing-legend-roy-jones-junior-hits-ufc-fight-pass"
+    },
+    {
+     "name": "Cageside Press",
+     "checked": "2026-11-29",
+     "url": "https://cagesidepress.com/2019/04/22/welcome-ufc-mike-davis/"
+    },
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/mike-davis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Mike_Davis_(fighter)"
+    }
+   ],
+   "note": "Verified on two Tier B hosts, but the Cageside wording is weaker than the UFC champion wording; fallback is claimed on the UFC claim alone. His 21-3 first school season alone would be participation only."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/mike-davis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Mike_Davis_(fighter)"
+    },
+    {
+     "name": "Cageside Press",
+     "checked": "2026-11-29",
+     "url": "https://cagesidepress.com/2019/04/22/welcome-ufc-mike-davis/"
+    }
+   ],
+   "note": "No grappling competition result found; only the BJJ belt below, filed under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/mike-davis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Mike_Davis_(fighter)"
+    }
+   ],
+   "note": "No judo training, rank or result found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/mike-davis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Mike_Davis_(fighter)"
+    }
+   ],
+   "note": "No kickboxing training, bout or title found."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Davis boxed professionally in 2016, winning all three bouts, two by knockout, with his last win on 2 July 2016.",
+     "source_url": "https://en.wikipedia.org/wiki/Mike_Davis_(fighter)",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": 2016,
+     "level": "pro",
+     "display": "claimed"
+    },
+    {
+     "text": "Davis is described as having an undefeated record in boxing before his UFC debut.",
+     "source_url": "https://cagesidepress.com/2019/04/22/welcome-ufc-mike-davis/",
+     "source_name": "Cageside Press",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "pro",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Mike_Davis_(fighter)"
+    },
+    {
+     "name": "Cageside Press",
+     "checked": "2026-11-29",
+     "url": "https://cagesidepress.com/2019/04/22/welcome-ufc-mike-davis/"
+    },
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/mike-davis"
+    }
+   ],
+   "note": "Claimed on one Tier B (undefeated, no record) plus Wikipedia Tier C (3-0, 2 KO, 2016). No usable BoxRec database profile was located; claimed with no thin_sources per the Batch 22 precedent."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "Davis holds a purple belt in Brazilian jiu-jitsu, listed among his credentials in a Cageside Press preview of his UFC debut.",
+     "source_url": "https://cagesidepress.com/2019/04/22/welcome-ufc-mike-davis/",
+     "source_name": "Cageside Press",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    },
+    {
+     "text": "Davis is described as a BJJ purple belt under Marcelo Garcia in a UFC report on the Island Fights 46 card.",
+     "source_url": "https://www.ufc.com/news/boxing-legend-roy-jones-junior-hits-ufc-fight-pass",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "Cageside Press",
+     "checked": "2026-11-29",
+     "url": "https://cagesidepress.com/2019/04/22/welcome-ufc-mike-davis/"
+    },
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/news/boxing-legend-roy-jones-junior-hits-ufc-fight-pass"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Mike_Davis_(fighter)"
+    }
+   ],
+   "note": "Verified on two Tier B hosts (Cageside Press and UFC news). No newer belt rank found in search; filed at purple as sourced."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/mike-davis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Mike_Davis_(fighter)"
+    }
+   ],
+   "note": "No sambo training, rank or result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T10:40:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
