@@ -9,6 +9,12 @@ Format: date — decision — who — where it shows up.
 - **Not linked on purpose:** a name BEFN holds no profile for stays plain text, and so does a name two fighters share. Sumo (`sumo.html`) is untouched.
 - **Checked:** headless Chrome at 390 and 1280 px: a scan of #fights, #fights/results, #home, #analysis and #news finds no UFC-roster name left as plain text; tapping Israel Adesanya on a card opens his profile, and his Next fight and Latest fight opponents are links. No page errors, no mutation loop at idle. Every Node test gives the same result as `main` (three fail on `main` too). Not checked: Safari or a real phone, boxing and other-MMA names beyond the shared code path, every profile. — Claude, owner request 2026-11-30 — awaiting owner "Merge N".
 
+## 2026-11-30 — Champion spotlight photos no longer squeezed on phones
+- **Owner:** "Champion selector looks stretched" (phone screenshot, Petr Yan).
+- **Cause:** the spotlight figure is absolutely positioned at `left:50%`, so its shrink-to-fit width is capped at half the screen; the page-wide `#main img{max-width:100%}` then capped the picture to that width while its height stayed fixed. At 390 px the cut-out drew at 0.49 of its natural aspect ratio instead of 0.75.
+- **Fix:** `assets/sport-overview.css`: `max-width:none` on `.sov-spot-f img` and `width:max-content` on `.sov-spot-f`. Desktop was not affected (half the width was already wide enough).
+- **Checked:** a 390 px headless Chrome test page with a 3:4 image under the old and new CSS (0.49 vs 0.75); `tests/test-sport-overview.cjs` passes. Not checked: the live page on a phone or Safari. — Claude — awaiting owner "Merge N".
+
 ## 2026-11-30 — Profiles for every UFC fighter since UFC 28, including those who have left
 - **Owner:** "Add profiles for the retired fighters too."
 - **Files:** the stats build writes one profile per departed fighter (1,674, about 15 MB) to `data/ufc-stats/departed/<slug>.json`, in the same shape as an active fighter's file, with `"departed": true`, no rating and only UFC fights since UFC 28. A separate folder, not `fighters/`, because about twenty scripts read every file in `fighters/` as the active roster (Form percentiles, overall records, bonuses, card scores, research scripts); that folder still holds exactly the 925 active fighters. The page tries the folder the name list points to, then the other one.
