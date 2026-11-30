@@ -648,8 +648,10 @@
  const noScore=stats=>stats?'Unrated':'—';
  // A fighter who has left the UFC (owner, 30 Nov 2026: profiles for every fighter since UFC 28) is never rated: BEFN
  // rates the active roster only. Their file holds UFC fights since UFC 28 alone, so the record says so.
- const departedNote=()=>'<p class="befn-pro-note" data-pa-about>Not rated: BEFN rates fighters with a UFC fight in the last three years. '+
-  'The record, fights and statistics here cover UFC fights since November 2000 (UFC 28) only.</p>';
+ const departedNote=stats=>'<p class="befn-pro-note" data-pa-about>'+(stats?.ratings?
+  'The BEFN rating here is the one after their last UFC fight, worked out today\'s way from every UFC fight since November 2000; percentiles and ranks are against the UFC fighters active at that time.':
+  'Not rated: fewer than 3 UFC fights with full statistics.')+
+  ' The record, fights and statistics cover UFC fights since November 2000 (UFC 28) only.</p>';
  // A fighter with one or two measured fights is rated provisionally (scripts/ufc_ratings.py): the same percentiles,
  // placed against the established roster, and clearly tagged. They are never counted in the roster or a leaderboard.
  const provisionalNote=r=>'Provisional: based on '+r.sample.statFights+' measured UFC '+(r.sample.statFights===1?'fight':'fights')+
@@ -1898,6 +1900,8 @@
    return m?(+m[3])+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]+" "+m[1]:"";};
   if(stats?.departed)pills.push({text:"Left the UFC"+(stats.lastFight?" · last fight "+dateLong(stats.lastFight):""),stage:"departed"});
   const about=[];
+  if(stats?.departed&&v2)about.push("BEFN rating: the one after their last UFC fight ("+dateLong(v2.asOfFight||stats.lastFight)+"), worked out today’s way from every UFC fight since November 2000. Percentiles, ranks and career highs are against the UFC fighters active at the time.");
+  if(stats?.departed)about.push("Record, fights and statistics: UFC fights since November 2000 (UFC 28) only.");
   if(stats)about.push("UFC fight statistics are from UFCStats round data, as of "+stats.asOf+".");
   if(pills.some(x=>/^UFC #\d/.test(x.text)))about.push("Rank: the official UFC rankings (ufc.com) as the stats build of "+stats.asOf+" holds them.");
   if(pills.some(x=>/^Age /.test(x.text)))about.push("Age: from the birth date UFCStats lists.");
@@ -1911,10 +1915,13 @@
     // Place in their own division (owner, 29 Nov 2026): rank, size and chance to beat that division's average.
     divRank:Number.isInteger(v2.divisionRank)?v2.divisionRank:null,divOf:Number.isInteger(v2.divisionOf)?v2.divisionOf:null,
     divWin:Number.isFinite(v2.divisionWin)?v2.divisionWin:null,
+    // A fighter who has left the UFC (owner, 30 Nov 2026): the rating as it stood after their last UFC fight.
+    retired:!!v2.retired,asOfFight:v2.asOfFight||null,
     // Score after each UFC fight and the peak (the stats build adds it from the rating timeline).
     history:stats?.ratingHistory||null}:null,
    form:recent.map(x=>x.outcome),formLabel:recent.length===1?"Last UFC fight":"Last "+recent.length+" UFC fights",
    keyNumbers,recent,skills,pills,about,credentials:credentialsHTML(f),
+   careerHighs:stats?.careerHighs||null,
    statsReady:!!stats||!ratedByBuild(f)};
  }
  function layoutProDialog(){
