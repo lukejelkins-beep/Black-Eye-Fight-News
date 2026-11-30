@@ -654,6 +654,61 @@ def cmd_fetch(args, p=None):
     return manifest
 
 
+# --- ESPN ids looked up by the owner ------------------------------------------------------------------
+
+def cmd_espn_ids(args, p=None):
+    """Stage ESPN headshots by the ESPN ids the owner looked up on their own computer (owner, 30 Nov 2026).
+
+    ESPN's name search refuses automated machines (its robots.txt answers 403, so the runner never calls it), but the
+    owner may look names up themselves; the file they paste back is `slug,espn_id,espn_name`. Each row is checked here:
+    the slug must be a UFC fighter BEFN has (data/ufc-stats/alltime.json, active or retired), the id a number, and
+    ESPN's name the fighter's own after the same folding the ESPN script uses; a fighter who already has a photo is
+    left alone. The ids go to the ESPN script's own ids.csv, so headshots come only from ESPN's image server
+    (a.espncdn.com, whose robots.txt is read first) and are staged with a contact sheet, as `fetch` does; nothing is
+    registered until `approve <run> --owner-cleared`."""
+    p = p or paths()
+    pull = load_script("pull-ufc-hires-photos.py")
+    names = {row[0]: row[1] for row in (read_json(p["alltime"], {}) or {}).get("fighters", [])}
+    held = {r["id"] for r in (read_json(p["ufc"], {}) or {}).get("images", [])}
+    people, refused, seen = [], [], set()
+    with open(args.csv, newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            slug, espn, espn_name = (row.get("slug") or "").strip(), (row.get("espn_id") or "").strip(), row.get("espn_name") or ""
+            if not espn or slug in seen:
+                continue
+            seen.add(slug)
+            ours = names.get(slug)
+            if not ours:
+                refused.append((slug, "not a UFC fighter BEFN has"))
+            elif not espn.isdigit():
+                refused.append((ours, f"ESPN id {espn!r} is not a number"))
+            elif pull.normal(espn_name) != pull.normal(ours):
+                refused.append((ours, f"ESPN's name {espn_name!r} is not this fighter's"))
+            elif slug in held:
+                refused.append((ours, "already has a photo"))
+            else:
+                people.append({"slug": slug, "name": ours, "espnId": espn})
+    run_id = new_run_id("espn-ids-")
+    stage = p["staging"] / run_id
+    work = stage / "ufc" / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    (work / "ids.csv").write_text("".join(f"{x['slug']},{x['espnId']}\n" for x in people), encoding="utf-8")
+    with (stage / "run.log").open("w", encoding="utf-8") as log:
+        entries, skips, blocked = STAGE["ufc"](p, people, stage, log) if people else ([], [], {})
+    skips += [{"sport": "ufc", "name": n, "reason": why, "category": "refused"} for n, why in refused]
+    manifest = write_manifest_and_sheet(stage, run_id, entries, skips, blocked, kind="espn-ids")
+    state = load_state(p)
+    state["runs"][run_id] = {"date": today().isoformat(), "kind": "espn-ids", "staged": {"ufc · ESPN": len(entries)},
+                             "blockedHosts": blocked, "approved": [], "rejected": []}
+    state["lastRun"] = run_id
+    write_json(p["state"], state)
+    print(f"run {run_id}: {len(entries)} staged from {len(people)} ESPN ids; {len(refused)} rows refused")
+    for n, why in refused[:20]:
+        print(f"  refused {n}: {why}")
+    print(f"Look at {stage.relative_to(ROOT)}/contact.png, then: python3 scripts/photo-runner.py approve {run_id} --all --owner-cleared")
+    return manifest
+
+
 # --- drop folder ---------------------------------------------------------------------------------
 
 ATTEST_RE = re.compile(r"^owner, (\d{4}-\d{2}-\d{2}): \S.{8,}$")
@@ -1144,10 +1199,12 @@ def main(argv=None):
     d.add_argument("--attest", required=True, help='"owner, YYYY-MM-DD: <wording>"')
     d.add_argument("--kind", choices=("portrait", "fullbody"), default="portrait",
                    help="fullbody: full-length photographs (UFC or boxing) cut out whole into data/fullbody-cutout-register.json")
+    e = sub.add_parser("espn-ids", help="stage ESPN headshots by ids the owner looked up (slug,espn_id,espn_name)")
+    e.add_argument("csv")
     sub.add_parser("report")
     args = ap.parse_args(argv)
     {"missing": cmd_missing, "fetch": cmd_fetch, "approve": cmd_approve, "reject-cutout": cmd_reject_cutout,
-     "drop": cmd_drop, "report": cmd_report}[args.cmd](args)
+     "drop": cmd_drop, "espn-ids": cmd_espn_ids, "report": cmd_report}[args.cmd](args)
     return 0
 
 

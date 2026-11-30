@@ -412,6 +412,33 @@ class RetiredUfc(Base):
         self.assertNotIn("Georges St-Pierre", names)
         self.assertNotIn("Tito Ortiz", names)
 
+    def test_espn_ids_from_the_owner_are_checked_then_staged_by_id(self):
+        """`espn-ids` (owner, 30 Nov 2026): ids the owner looked up on their own computer, never a name search here."""
+        sheet = self.root / "ids.csv"
+        sheet.write_text("slug,espn_id,espn_name\n"
+                         "georges-st-pierre,2504169,Georges St-Pierre\n"
+                         "tito-ortiz,777,Tito Ortiz Jr\n"          # ESPN's name is someone else's
+                         "held-ufc,555,Held Ufc\n"                  # already has a photo
+                         "nobody,1,Nobody\n"                        # not a UFC fighter BEFN has
+                         "jon-smith,abc,Jon Smith\n"                # not a number
+                         "jon-smith-ufcstats,,\n", encoding="utf-8")  # no id found: ignored
+        seen = {}
+
+        def fake_stage(p, people, stage, log):
+            seen["people"] = people
+            seen["ids"] = (stage / "ufc/work/ids.csv").read_text()
+            return [], [], {}
+        with mock.patch.dict(self.runner.STAGE, {"ufc": fake_stage}):
+            manifest = self.runner.cmd_espn_ids(SimpleNamespace(csv=str(sheet)), self.p)
+        self.assertEqual([x["slug"] for x in seen["people"]], ["georges-st-pierre"])
+        self.assertEqual(seen["ids"], "georges-st-pierre,2504169\n", "the ESPN script reads ids.csv and skips the search")
+        refused = {x["name"]: x["reason"] for x in manifest["skipped"]}
+        self.assertIn("not this fighter's", refused["Tito Ortiz"])
+        self.assertIn("already has a photo", refused["Held Ufc"])
+        self.assertIn("not a UFC fighter", refused["nobody"])
+        self.assertIn("not a number", refused["Jon Smith"])
+        self.assertNotIn("jon-smith-ufcstats", str(refused))
+
     def test_full_body_drops_are_still_for_the_active_roster_only(self):
         manifest = self.runner.cmd_drop(SimpleNamespace(folder=str(self.folder("Tito Ortiz.jpg")), sport="ufc",
                                                         credit="x", attest=self.attest, kind="fullbody"), self.p)
