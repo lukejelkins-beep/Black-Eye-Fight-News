@@ -503,7 +503,10 @@ try{
    // Default view is "Top 10s" (owner, 28 Nov 2026): one card per board, each with 1-10 qualified rows.
    // A deployment from before that change has no view switch and goes straight to the table checks.
    if(await page.locator('[data-board-view="table"]').count()){
-    assert.equal(await page.locator(".befn-bcard").count(),22,"Top 10s view should show a card for every board");
+    assert.equal(await page.locator(".befn-bcard:not(.is-total)").count(),22,"Top 10s view should show a card for every board");
+    // Totals cards (one per Totals board) appear once totals.json has loaded; none on an older deployment.
+    const totalCards=await page.locator(".befn-bcard.is-total").count();
+    assert.ok(totalCards===totals,"Top 10s view should show a card for every Totals board: "+totalCards+" of "+totals);
     const cardRows=await board.evaluate(el=>[...el.querySelectorAll(".befn-bcard")].map(c=>c.querySelectorAll("ol > li").length));
     assert(cardRows.every(n=>n<=10)&&cardRows.filter(n=>n>=1).length>=20,"Top 10s cards should hold 1-10 qualified rows");
     assert(!await board.evaluate(el=>el.scrollWidth>el.clientWidth+3),"UFC Top 10s view horizontally overflows "+screen);
