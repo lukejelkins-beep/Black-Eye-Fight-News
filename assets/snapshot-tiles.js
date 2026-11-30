@@ -60,7 +60,7 @@
         '<span class="st-num">' + esc(show(vb, r.pct)) + '</span></div>';
     }).join('');
     if (!rows) return '';
-    const side = x => '<div><strong>' + esc(x ? x.name : '') + '</strong><span>' + esc(status(x)) + '</span><em>' + esc(usable(x) ? recordText(x.record) : '—') + '</em></div>';
+    const side = x => '<div><strong class="befn-nm">' + esc(x ? x.name : '') + '</strong><span>' + esc(status(x)) + '</span><em>' + esc(usable(x) ? recordText(x.record) : '—') + '</em></div>';
     return '<section class="st-tiles" aria-label="Last five fights">' +
       '<h3 class="st-title">Last 5 fights</h3><div class="st-head">' + side(a) + side(b) + '</div>' +
       '<div class="st-rows">' + rows + '</div>' +
