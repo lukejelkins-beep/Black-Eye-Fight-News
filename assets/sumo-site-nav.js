@@ -40,6 +40,11 @@
     return { section: 'overview', page: 'home' };
   }
 
+  /* The section is known from the address alone, before any markup exists: put it on <html> at once so
+     assets/sumo-area-nav.css shows only this section's pages from the first paint (30 Nov 2026: the whole row
+     of twelve pages used to show, then vanish, while the main Sumo script loaded). */
+  document.documentElement.dataset.sumoAt = where().section;
+
   function mark(el, on) {
     el.classList.toggle('active', on);
     if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
@@ -47,6 +52,7 @@
 
   function sync() {
     const here = where();
+    document.documentElement.dataset.sumoAt = here.section;
     document.querySelectorAll('[data-sumo-section]').forEach(a => mark(a, a.dataset.sumoSection === here.section));
     const sub = document.querySelector('[data-sumo-sub]');
     if (sub) {
@@ -81,8 +87,20 @@
     }
   }
 
-  function init() { phone(); sync(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
-  else init();
+  /* Run as soon as the page has been read ("interactive"), not at DOMContentLoaded: that waits for the main
+     Sumo module, which took 1.5 to 3 seconds, and the header showed its unfinished state until then. */
+  /* Loaded in <head>: start the moment the row of sumo pages has been parsed (the element after it exists), so the
+     bottom tabs and the current section are drawn at first paint. The tabs are moved to the end of <body> once the
+     page has been read, for the keyboard order (they are fixed to the screen, so nothing moves). */
+  let done = false;
+  function init() { if (done) return; done = true; phone(); sync(); }
+  const rowParsed = () => { const r = document.querySelector('[data-sumo-sub]'); return !!(r && r.nextElementSibling); };
+  const toEnd = () => { const dock = document.querySelector('.befn-mobile-tabs'); if (dock && dock !== document.body.lastElementChild) document.body.append(dock); };
+  if (document.readyState !== 'loading' || rowParsed()) init();
+  else {
+    const watch = new MutationObserver(() => { if (rowParsed()) { watch.disconnect(); init(); } });
+    watch.observe(document, { childList: true, subtree: true });
+    document.addEventListener('readystatechange', () => { if (document.readyState !== 'loading') { watch.disconnect(); init(); toEnd(); } });
+  }
   window.addEventListener('hashchange', sync);
 })();

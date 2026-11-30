@@ -24,10 +24,11 @@
  // A profile slug (or a fighter) -> {badges, rows}, once loaded.
  const entryFor=x=>data?.fighters?.[typeof x==='string'?x:slugOf(x)]||null;
 
- // The place as a flat number (medals dark, other places light) with the medal in words: one credentials design.
+ // The place as a number with the medal in words: one credentials design.
  function placeHTML(medal,place){
   const label=medal?MEDALS[medal]+' medal':(place?'Placed '+place:'Competed');
-  return '<span class="befn-cred-place'+(medal?' is-medal':'')+'" role="img" aria-label="'+esc(label)+'">'+esc(place?String(place):'·')+'</span>';
+  // Medals 1 to 3 get the light sweep (owner, 30 Nov 2026), in the steel palette: is-gold, is-silver, is-bronze.
+  return '<span class="befn-cred-place'+(medal?' is-medal is-'+medal:'')+'" role="img" aria-label="'+esc(label)+'">'+esc(place?String(place):'·')+'</span>';
  }
  // One result. sport: name the sport too, for a card that mixes them (Muay Thai and kickboxing, other sports).
  function rowHTML(r,{sport=false}={}){
