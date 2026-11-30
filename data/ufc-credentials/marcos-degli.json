@@ -1,0 +1,163 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "marcos-degli",
+ "name": "Marcos Degli",
+ "identity": {
+  "status": "confirmed",
+  "note": "Marcos 'Tailandes' Degli, Brazilian flyweight, born 13 May 2000, from Campos do Jordao, Vale Top Team."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcos-degli"
+    }
+   ],
+   "note": "No wrestling credential found."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcos-degli"
+    }
+   ],
+   "note": "No grappling credential found apart from the BJJ black belt filed under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcos-degli"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcos-degli"
+    }
+   ],
+   "note": "No kickboxing credential found; Muay Thai rank is a no-slot item."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcos-degli"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Black belt in jiu-jitsu",
+     "source_url": "https://www.ufc.com/athlete/marcos-degli",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Holds a black belt in Brazilian jiu-jitsu",
+     "source_url": "https://www.lfa.com/lfa-brings-the-interim-flyweight-championship-to-the-capital-city-of-brazil-at-lfa-212/",
+     "source_name": "LFA",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcos-degli"
+    },
+    {
+     "name": "LFA",
+     "checked": "2026-11-29",
+     "url": "https://www.lfa.com/lfa-brings-the-interim-flyweight-championship-to-the-capital-city-of-brazil-at-lfa-212/"
+    },
+    {
+     "name": "Total Apex Sports",
+     "checked": "2026-11-29",
+     "url": "https://staging.totalapexsports.com/mma/marcos-degli/"
+    },
+    {
+     "name": "FightBook MMA",
+     "checked": "2026-11-29",
+     "url": "https://www.fightbookmma.com/lfa-212-marcos-degli-vs-oscar-miguel-for-interim-flyweight-title-in-brasilia-on-july-11/"
+    }
+   ],
+   "note": "UFC and LFA both state a BJJ black belt. LFA page re-opened at ingest and confirms the black belt line, so bjj stays verified."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcos-degli"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T10:20:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

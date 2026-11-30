@@ -1,0 +1,181 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "manel-kape",
+ "name": "Manel Kape",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: flyweight, Angola/Portugal, age 33; matches Wikipedia (born 1993, Luanda)."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 2
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/manel-kape"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Manel_Kape"
+    }
+   ],
+   "note": "Not mentioned on UFC page or Wikipedia; UWW and NCAA not opened."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "ADCC not opened."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "JudoInside search",
+     "checked": "2026-11-22",
+     "url": "https://www.judoinside.com/judoka/search?name=Kape"
+    }
+   ],
+   "note": "JudoInside search page returned only an empty form, so no real search was possible."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "UFC bio says he began kickboxing at age 15; no event or result was found to back it.",
+     "source_url": "https://www.ufc.com/athlete/manel-kape",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "started kickboxing training, no competition record found",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/manel-kape"
+    }
+   ],
+   "note": "Only the UFC bio; no WAKO/K-1/GLORY record opened."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "youth"
+   ],
+   "claims": [
+    {
+     "text": "Wikipedia says he had several boxing matches before his first MMA fight around age 14; no record or federation source given.",
+     "source_url": "https://en.wikipedia.org/wiki/Manel_Kape",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "youth",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/manel-kape"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Manel_Kape"
+    }
+   ],
+   "note": "Boxing since age four is training background per UFC page; Wikipedia says several boxing matches before his first MMA fight, with no record given. BoxRec not opened."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Listed as a Brazilian jiu-jitsu black belt, with no date or promoting instructor given.",
+     "source_url": "https://en.wikipedia.org/wiki/Manel_Kape",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "belt_black",
+     "display": "claimed"
+    },
+    {
+     "text": "UFC profile lists a black belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/manel-kape",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/manel-kape"
+    },
+    {
+     "name": "UFC athlete page (audit re-check)",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/manel-kape"
+    }
+   ],
+   "note": "Black belt listed by UFC and Wikipedia but no IBJJF or lineage record opened. Audit 2026-11-29: black belt confirmed by UFC profile."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "FIAS not opened."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.689Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
