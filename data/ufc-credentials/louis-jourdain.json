@@ -1,0 +1,180 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "louis-jourdain",
+ "name": "Louis Jourdain",
+ "identity": {
+  "status": "confirmed",
+  "note": "Canadian bantamweight, 'The Mad Prince', younger brother of UFC veteran Charles Jourdain, trains at BTT Canada. UFC page confirms identity; Combat Edge bio gives birth year 1996 against 1997 elsewhere."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/louis-jourdain"
+    }
+   ],
+   "note": "No wrestling title, placement or rank found."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/louis-jourdain"
+    }
+   ],
+   "note": "No grappling title or placement found; BJJ belt is filed under bjj, not grappling."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/louis-jourdain"
+    }
+   ],
+   "note": "No judo rank, title or result found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/louis-jourdain"
+    },
+    {
+     "name": "Combat Edge",
+     "checked": "2026-11-29",
+     "url": "https://combat-edge.com/fighter/louis-jourdain-3477/"
+    }
+   ],
+   "note": "No kickboxing title, belt or pro record found. Combat Edge lists a single amateur kickboxing loss in 2014; a lone loss with no title is not filed as a credential."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Competed in professional boxing, with three wins and one loss across four listed pro bouts.",
+     "source_url": "https://combat-edge.com/fighter/louis-jourdain-3477/",
+     "source_name": "Combat Edge",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "pro",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "Combat Edge",
+     "checked": "2026-11-29",
+     "url": "https://combat-edge.com/fighter/louis-jourdain-3477/"
+    },
+    {
+     "name": "GoBet",
+     "checked": "2026-11-29",
+     "url": "https://www.gobet.com.au/mma-tips/nallo-vs-landwehr/"
+    },
+    {
+     "name": "MMAmania",
+     "checked": "2026-11-29",
+     "url": "https://www.mmamania.com/ufc-odds/478110/ufc-edmonton-main-card-odds-breakdowns-and-predictions-x-factor"
+    }
+   ],
+   "note": "Single Tier B claim, so claimed not verified. Combat Edge adds bout-level detail (opponents, methods, events). No BoxRec database profile was directly opened, so no Tier A claim. GoBet repeats the 3-1 record only."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/louis-jourdain",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/louis-jourdain"
+    },
+    {
+     "name": "Action Network",
+     "checked": "2026-11-29",
+     "url": "https://www.actionnetwork.com/mma/dana-whites-contender-series-week-8-odds-picks-predictions-for-tuesday-september-30"
+    },
+    {
+     "name": "The Online Wire",
+     "checked": "2026-11-29",
+     "url": "https://theonlinewire.com/louis-jourdains-ufc-dream-has-a-cuamba-problem/"
+    }
+   ],
+   "note": "Single Tier B claim, so claimed not verified. The UFC page dates the belt to December 2025; no second source with instructor or promotion detail was found. See conflict note on the earlier belt level."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/louis-jourdain"
+    }
+   ],
+   "note": "No sambo title, rank or result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:45:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

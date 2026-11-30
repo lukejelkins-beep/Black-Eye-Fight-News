@@ -1,0 +1,158 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "khaos-williams",
+ "name": "Khaos Williams",
+ "identity": {
+  "status": "confirmed",
+  "note": "Kalinn Williams, known as Khaos Williams, born 30 Mar 1994 in South Bend, Indiana, raised in Jackson/Detroit, Michigan; UFC welterweight, Murcielago MMA; began training Sep 2013."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/khaos-williams"
+    }
+   ],
+   "note": "Nickname origin mentions wrestling around with friends only; no wrestling placement, title or rank found."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/khaos-williams"
+    }
+   ],
+   "note": "No separate grappling credential found; BJJ rank filed under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/khaos-williams"
+    }
+   ],
+   "note": "No judo credential found; UFC athlete page lists no judo rank, title or placement."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/khaos-williams"
+    }
+   ],
+   "note": "Low-quality bio says he trained kickboxing as a teenager; training-only, no kickboxing bout, title or rank found."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Won two professional boxing bouts, beating Willis Black III by majority decision and Ryan Rawls by unanimous decision.",
+     "source_url": "https://conandaily.com/2020/11/14/kalinn-williams-biography-13-things-about-mma-fighter-from-michigan/",
+     "source_name": "CONAN Daily",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "pro",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/khaos-williams"
+    },
+    {
+     "name": "CONAN Daily",
+     "checked": "2026-11-29",
+     "url": "https://conandaily.com/2020/11/14/kalinn-williams-biography-13-things-about-mma-fighter-from-michigan/"
+    }
+   ],
+   "note": "Two single pro bouts as the credential, filed as claimed per the standing rule; no BoxRec profile found to corroborate."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_blue"
+   ],
+   "claims": [
+    {
+     "text": "Holds a three-stripe blue belt in jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/khaos-williams",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/khaos-williams"
+    }
+   ],
+   "note": "UFC Q&A rank only; CONAN Daily repeats the same rank and is derivative, so claimed, not verified."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/khaos-williams"
+    }
+   ],
+   "note": "No sambo credential found; UFC athlete page lists no sambo bout, title or rank."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:25:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

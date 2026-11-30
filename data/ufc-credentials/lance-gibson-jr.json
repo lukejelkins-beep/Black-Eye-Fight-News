@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "lance-gibson-jr",
+ "name": "Lance Gibson Jr.",
+ "identity": {
+  "status": "confirmed",
+  "note": "Canadian lightweight Lance Gibson Jr., born in Seattle, WA; UFC debut December 2025; son of former UFC fighter Lance Gibson Sr."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "verified",
+   "levels": [
+    "high_school",
+    "ncaa_d1"
+   ],
+   "claims": [
+    {
+     "text": "Earned All-American status as a wrestler with the Federal Way Spartans.",
+     "source_url": "https://svr1.severemma.com/2022/04/bellator-278-bellator-279-the-line-ups/",
+     "source_name": "SevereMMA",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "high_school",
+     "display": "sourced"
+    },
+    {
+     "text": "Wrestled collegiately at Arizona State University.",
+     "source_url": "https://www.ufc.com/news/lance-gibson-jr-destiny-fulfilled",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "ncaa_d1",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/lance-gibson-jr"
+    },
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/news/lance-gibson-jr-destiny-fulfilled"
+    },
+    {
+     "name": "SevereMMA",
+     "checked": "2026-11-29",
+     "url": "https://svr1.severemma.com/2022/04/bellator-278-bellator-279-the-line-ups/"
+    },
+    {
+     "name": "MMAWeekly",
+     "checked": "2026-11-29",
+     "url": "https://www.mmaweekly.com/news/lance-gibson-jr-well-prepared-mentally-and-physically-for-bellator-286"
+    }
+   ],
+   "note": "Verified on two Tier B hosts (SevereMMA and UFC). SevereMMA re-opened at ingest and confirms the All-American line; held at Tier B by judgement as an established editorial MMA outlet. The Arizona State Division I reading is a judgement call; see report."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/lance-gibson-jr"
+    },
+    {
+     "name": "MMAWeekly",
+     "checked": "2026-11-29",
+     "url": "https://www.mmaweekly.com/news/lance-gibson-jr-well-prepared-mentally-and-physically-for-bellator-286"
+    }
+   ],
+   "note": "No grappling competition title or result found; mentions of working on his ground game are training only."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/lance-gibson-jr"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/fighter/Lance-Gibson-Jr-217915"
+    }
+   ],
+   "note": "No judo rank, title or competition result found in the sources checked."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/lance-gibson-jr"
+    }
+   ],
+   "note": "No kickboxing rank, title or bout record found; a generic profile mention of Muay Thai training is training only and Muay Thai is not mapped to kickboxing."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/lance-gibson-jr"
+    }
+   ],
+   "note": "No boxing rank, title or bout record found in the sources checked."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/lance-gibson-jr"
+    },
+    {
+     "name": "MMAWeekly",
+     "checked": "2026-11-29",
+     "url": "https://www.mmaweekly.com/news/lance-gibson-jr-well-prepared-mentally-and-physically-for-bellator-286"
+    }
+   ],
+   "note": "No BJJ belt rank found for Gibson Jr.; his father's black belt and ADCC history were not attributed to him."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/lance-gibson-jr"
+    }
+   ],
+   "note": "No sambo rank, title or competition result found in the sources checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:45:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

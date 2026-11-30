@@ -1,0 +1,138 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "kevin-christian",
+ "name": "Kevin Christian",
+ "identity": {
+  "status": "confirmed",
+  "note": "Kevin Christian, born 21 Jan 1995 in Rio Preto da Eva, Amazonas, Brazil; UFC light heavyweight, Cosme Junior Team; civil engineering graduate; former Rei da Selva middleweight champion."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kevin-christian"
+    }
+   ],
+   "note": "No wrestling credential found; UFC athlete page lists no wrestling rank, title or placement."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kevin-christian"
+    }
+   ],
+   "note": "No separate grappling credential found; BJJ rank filed under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kevin-christian"
+    }
+   ],
+   "note": "No judo credential found; UFC athlete page lists no judo rank, title or placement."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kevin-christian"
+    }
+   ],
+   "note": "UFC also lists a dark blue level in Muay Thai; Muay Thai is not mapped into kickboxing, so not filed."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kevin-christian"
+    }
+   ],
+   "note": "No boxing credential found; UFC athlete page lists no boxing bout, title or rank."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/kevin-christian",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kevin-christian"
+    }
+   ],
+   "note": "UFC Q&A rank only; preview-site repeats of the same rank are derivative and do not verify it."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kevin-christian"
+    }
+   ],
+   "note": "No sambo credential found; UFC athlete page lists no sambo bout, title or rank."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:25:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
