@@ -1,0 +1,194 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "jack-jenkins",
+ "name": "Jack Jenkins",
+ "identity": {
+  "status": "confirmed",
+  "note": "Australian featherweight from Bacchus Marsh, Victoria, training at Absolute MMA, Melbourne. UFC slug jack-jenkins."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jack-jenkins?page=1"
+    },
+    {
+     "name": "Combat Edge",
+     "checked": "2026-11-29",
+     "url": "https://combat-edge.com/fighter/jack-jenkins-1073/"
+    }
+   ],
+   "note": "Wrestling is mentioned only as training/broadening his game, with no title or level; training-only, so no credential filed."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jack-jenkins?page=1"
+    }
+   ],
+   "note": "He competed in grappling events during a year away from MMA, but no result, title or level was found."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jack-jenkins?page=1"
+    }
+   ],
+   "note": "No judo record, title or belt found in the sources checked."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "youth"
+   ],
+   "claims": [
+    {
+     "text": "Started training at a kickboxing gym at age 12, the first sport he was good at.",
+     "source_url": "https://www.ufc.com/athlete/jack-jenkins?page=1",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "youth",
+     "display": "sourced"
+    },
+    {
+     "text": "Began kickboxing at 12 after his brother took him to a gym.",
+     "source_url": "https://staging.totalapexsports.com/mma/jack-jenkins/",
+     "source_name": "Total Apex Sports",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "youth",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jack-jenkins?page=1"
+    },
+    {
+     "name": "Total Apex Sports",
+     "checked": "2026-11-29",
+     "url": "https://staging.totalapexsports.com/mma/jack-jenkins/"
+    },
+    {
+     "name": "Absolute MMA",
+     "checked": "2026-11-29",
+     "url": "https://absolutemma.com.au/our-team/"
+    }
+   ],
+   "note": "UFC says he started at a kickboxing gym aged 12; other sources say 14 or 15 (conflict). His 3-0 Muay Thai record is not mapped into kickboxing."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Absolute MMA",
+     "checked": "2026-11-29",
+     "url": "https://absolutemma.com.au/our-team/"
+    }
+   ],
+   "note": "Boxing appears only as coaching at Absolute MMA; no boxing bout record or title found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/jack-jenkins?page=1",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "A Brazilian Jiu-Jitsu black belt.",
+     "source_url": "https://absolutemma.com.au/our-team/",
+     "source_name": "Absolute MMA",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jack-jenkins?page=1"
+    },
+    {
+     "name": "Absolute MMA",
+     "checked": "2026-11-29",
+     "url": "https://absolutemma.com.au/our-team/"
+    }
+   ],
+   "note": "UFC and his gym (Absolute MMA, directly opened) both list a BJJ black belt. No BJJ competition title found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jack-jenkins?page=1"
+    }
+   ],
+   "note": "No sambo record, title or belt found in the sources checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T08:38:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
