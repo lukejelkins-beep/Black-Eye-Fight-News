@@ -661,7 +661,8 @@ def cmd_espn_ids(args, p=None):
 
     ESPN's name search refuses automated machines (its robots.txt answers 403, so the runner never calls it), but the
     owner may look names up themselves; the file they paste back is `slug,espn_id,espn_name`. Each row is checked here:
-    the slug must be a UFC fighter BEFN has (data/ufc-stats/alltime.json, active or retired), the id a number, and
+    the slug must be a UFC fighter BEFN has (data/ufc-stats/alltime.json, active or retired, or a fighter the site shows
+    on a card or the champions list, as `missing` counts them), the id a number, and
     ESPN's name the fighter's own after the same folding the ESPN script uses; a fighter who already has a photo is
     left alone. The ids go to the ESPN script's own ids.csv, so headshots come only from ESPN's image server
     (a.espncdn.com, whose robots.txt is read first) and are staged with a contact sheet, as `fetch` does; nothing is
@@ -669,6 +670,11 @@ def cmd_espn_ids(args, p=None):
     p = p or paths()
     pull = load_script("pull-ufc-hires-photos.py")
     names = {row[0]: row[1] for row in (read_json(p["alltime"], {}) or {}).get("fighters", [])}
+    # Also everyone the site shows as a UFC fighter who has no UFC fight in the statistics yet (a debut on an
+    # upcoming card, the champions list): the same people `missing` counts, by the slug it gives them.
+    for row in ufc_people(p).by.values():
+        if row.get("slug"):
+            names.setdefault(row["slug"], row["name"])
     held = {r["id"] for r in (read_json(p["ufc"], {}) or {}).get("images", [])}
     people, refused, seen = [], [], set()
     with open(args.csv, newline="", encoding="utf-8") as fh:
