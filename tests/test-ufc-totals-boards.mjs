@@ -11,7 +11,7 @@ function sandbox(){
   norm:v=>String(v).toLowerCase().replace(/[^a-z0-9]/g,""),opponentPhoto:()=>"",ordinal:n=>n+"th",
   encodeURIComponent,Math,Number,String,Object,Array,formData:null,window:{},CustomEvent:class{}};
  return vm.runInNewContext(block+"\n({boardRows,boardValue,boardRowHTML,boardCardHTML,recordsHTML,totalsReady,state:boardState,"+
-  "set:(d,t)=>{boardData=d;totalsData=t},setAll:d=>{allData=shapeAll(d)},boardGridHTML,hub:()=>window.BEFNBoards})",ctx);
+  "set:(d,t)=>{boardData=d;totalsData=t},setAll:d=>{allData=shapeAll(d)},setEx:d=>{exChamps=new Map(Object.entries(d))},boardGridHTML,hub:()=>window.BEFNBoards})",ctx);
 }
 const data={schema:1,asOf:"2026-11-21",minFights:3,minCageSeconds:900,windows:{career:"UFC career",l12:"Last 12 months"},
  stats:[{id:"slpm",label:"Strikes landed/min",group:"Striking",unit:"rate",lowerIsBetter:false}],divisions:{lightweight:"Lightweight",welterweight:"Welterweight"},
@@ -120,4 +120,15 @@ test("All-time leaves out the ratings, and the hub always shows the active roste
  const hub=api.hub().cards("welterweight",["slpm"],5);
  assert.doesNotMatch(hub,/Gone Legend/,"the hub is never switched to all-time");
  assert.equal(api.state.scope,"alltime","and the page keeps its choice");
+});
+test("former UFC champions carry a small belt picture; current champions and everyone else do not",()=>{
+ const api=sandbox();api.set({...data,fighters:[["a-one","A One","lightweight",null,true],["b-two","B <Two>","welterweight",2,false],["c-three","C Three","lightweight",null,false]]},totals);
+ api.setEx({"a-one":{undisputed:[{label:"Lightweight",won:"2020-01-01"}]},
+  "b-two":{undisputed:[{label:"Middleweight",won:"2017-11-04"},{label:"Welterweight",won:"2006-11-18"},{label:"Welterweight",won:"2008-04-19"}]}});
+ const row=api.boardRowHTML({f:1,v:8,n:12,rank:1,basis:"fights"},"count");
+ assert.match(row,/<img class="befn-ex-champ" src="assets\/img\/honours\/ufc-belt.webp"[^>]*title="Former UFC champion · Welterweight 2006, 2008 · Middleweight 2017"/);
+ assert.doesNotMatch(api.boardRowHTML({f:0,v:8,n:12,rank:1,basis:"fights"},"count"),/befn-ex-champ/,"the current champion keeps only the Champion tag");
+ assert.doesNotMatch(api.boardRowHTML({f:2,v:8,n:12,rank:1,basis:"fights"},"count"),/befn-ex-champ/,"never a champion");
+ Object.assign(api.state,{metric:"winsTotal",window:"career",division:"all"});
+ assert.match(api.boardCardHTML("winsTotal",{window:"career",division:"all"},5),/B &lt;Two&gt;<\/a> <img class="befn-ex-champ"/,"top-10 cards too");
 });
