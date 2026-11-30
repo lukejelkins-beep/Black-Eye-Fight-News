@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "ilia-topuria",
+ "name": "Ilia Topuria",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: Ilia Topuria, lightweight, age 29, Spain/Georgia, Climent Club per ESPN."
+ },
+ "researched": {
+  "date": "2026-11-22",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "claimed",
+   "levels": [
+    "youth"
+   ],
+   "claims": [
+    {
+     "text": "Began Greco-Roman wrestling at a local school in Georgia around age seven, according to an interview cited by Wikipedia; no competition level stated.",
+     "source_url": "https://en.wikipedia.org/wiki/Ilia_Topuria",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2007,
+     "level": "youth",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UWW athletes search",
+     "checked": "2026-11-22",
+     "url": "https://uww.org/athletes?search=Topuria"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ilia_Topuria"
+    }
+   ],
+   "note": "Greco-Roman wrestling as a child per Wikipedia citing an interview; no UWW record found (UWW athlete search page loaded but listed no Topuria)."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "ADCC search",
+     "checked": "2026-11-22",
+     "url": "https://adcombat.com/?s=Topuria"
+    }
+   ],
+   "note": "ADCC site blocked (403); no submission-grappling record could be checked."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "JudoInside judoka search",
+     "checked": "2026-11-22",
+     "url": "https://www.judoinside.com/judoka/search?q=Topuria"
+    }
+   ],
+   "note": "JudoInside search page showed no listing but returned no real search results; not conclusive."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "No kickboxing authority (WAKO, GLORY, K-1) was opened."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "BoxRec search",
+     "checked": "2026-11-22",
+     "url": "https://boxrec.com/en/search?p%5Bfirst_name%5D=Ilia&p%5Blast_name%5D=Topuria"
+    }
+   ],
+   "note": "BoxRec returned 403; no amateur boxing record verified. Wikipedia says his boxing-heavy style developed in the UFC era."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "continental_medal",
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile lists him as a BJJ black belt who began training at age four.",
+     "source_url": "https://www.ufc.com/athlete/ilia-topuria",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": 2018,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia says he took silver in the juniors division at the 2014 IBJJF European Championship; the results page could not be opened to confirm.",
+     "source_url": "https://en.wikipedia.org/wiki/Ilia_Topuria",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2014,
+     "level": "continental_medal",
+     "display": "claimed"
+    },
+    {
+     "text": "Finished second in the juvenile 2 white-belt light division at the 2014 IBJJF European Championship, representing Climent club.",
+     "source_url": "https://ibjjf.com/events/232/results",
+     "source_name": "IBJJF",
+     "tier": "A",
+     "retrieved": "2026-11-29",
+     "year": 2014,
+     "level": "continental_medal",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/ilia-topuria"
+    },
+    {
+     "name": "BJJ Metrics IBJJF European 2014",
+     "checked": "2026-11-22",
+     "url": "https://bjjmetrics.com/tournament/european-2014"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ilia_Topuria"
+    },
+    {
+     "name": "IBJJF European Championship 2014 results",
+     "checked": "2026-11-29",
+     "url": "https://ibjjf.com/events/232/results"
+    }
+   ],
+   "note": "Black belt rests on UFC only; no promoter named. Audit 2026-11-29: 2014 IBJJF Europeans silver confirmed via IBJJF official results (juvenile 2 white-belt light, Climent club), so the medal is verified. Belt stays claimed."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "FIAS not opened."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.688Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

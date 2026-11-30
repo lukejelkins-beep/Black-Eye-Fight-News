@@ -1,0 +1,195 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "gigi-canuto",
+ "name": "Gigi Canuto",
+ "identity": {
+  "status": "confirmed",
+  "note": "Giovanna 'Gigi' Canuto, 'Diamond', Brazilian UFC strawweight from Manaus; began jiu-jitsu at seven, turned pro in MMA in 2021, UFC debut August 2026 against Carol Foro."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gigi-canuto"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No wrestling school, bout or result found. Her UFC Q&A mentions showing wrestling in an MMA fight, which is not a wrestling credential."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Combat Edge records Canuto submitting Denise Gomes by heel hook in a grappling bout at UFC Fight Pass Invitational 6 in March 2024.",
+     "source_url": "https://combat-edge.com/fighter/gigi-canuto-3132/",
+     "source_name": "Combat Edge",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2024,
+     "level": "pro",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gigi-canuto"
+    },
+    {
+     "name": "Combat Edge",
+     "checked": "2026-11-29",
+     "url": "https://combat-edge.com/fighter/gigi-canuto-3132/"
+    }
+   ],
+   "note": "One professional grappling win on record, over a UFC strawweight. Single source, so held at claimed."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gigi-canuto"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "A betting preview credits her with extensive judo experience in the clinch, but gives no rank, bout or result, so nothing is filed."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gigi-canuto"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No kickboxing bout, record or title found. Reports of her loving boxing and Muay Thai training are training only, and Muay Thai is not mapped into kickboxing."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gigi-canuto"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No boxing bout, record or title found; enthusiasm for boxing training is training only."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "world_medal",
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "UFC athlete profile lists Canuto's current martial arts rank as a black belt in jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/gigi-canuto",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Cageside Press profile calls Canuto a five-time IBJJF world champion and a six-time IBJJF champion.",
+     "source_url": "https://cagesidepress.com/2022/11/07/brazilian-invasion-fifty-best-mma-prospects-brazil/2/",
+     "source_name": "Cageside Press",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "world_medal",
+     "level_note": "Five-time IBJJF world champion; also a six-time IBJJF champion per Cageside Press",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gigi-canuto"
+    },
+    {
+     "name": "Cageside Press",
+     "checked": "2026-11-29",
+     "url": "https://cagesidepress.com/2022/11/07/brazilian-invasion-fifty-best-mma-prospects-brazil/2/"
+    }
+   ],
+   "note": "Verified on two directly-opened Tier B hosts. No IBJJF results page could be opened, so no Tier A claim; the five titles are undated in both sources."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gigi-canuto"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No sambo rank, bout or result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T08:27:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
