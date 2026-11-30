@@ -1,0 +1,133 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "julianna-pena",
+ "name": "Julianna Pena",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: women's bantamweight, Spokane WA, United States, age 37, 13-6-0, trains at Sik-Jitsu."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 2
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Julianna_Peña"
+    }
+   ],
+   "note": "Wikipedia mentions no wrestling background; no UWW or NCAA record was opened."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "ADCC not checked successfully."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "JudoInside search",
+     "checked": "2026-11-22",
+     "url": "https://www.judoinside.com/judoka/search?q=Julianna+Pena"
+    }
+   ],
+   "note": "JudoInside loaded but only showed a search form with no results; no judo background is mentioned in the pages read."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/julianna-pena"
+    }
+   ],
+   "note": "She began with a cardio kickboxing class, which is a fitness class, not a competitive credential. No WAKO, GLORY or K-1 record was opened."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Julianna_Peña"
+    }
+   ],
+   "note": "BoxRec was not opened; no amateur or pro boxing record found in pages read."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Wikipedia says she holds a BJJ black belt under Luiz Claudio and Thiago Veiga.",
+     "source_url": "https://en.wikipedia.org/wiki/Julianna_Peña",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "belt_black",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Julianna_Peña"
+    },
+    {
+     "name": "BJJ Heroes search",
+     "checked": "2026-11-22",
+     "url": "https://bjjheroes.com/?s=Julianna+Pena"
+    }
+   ],
+   "note": "Black belt under Luiz Claudio and Thiago Veiga repeated by Wikipedia and derivatives only; no independent Tier B source found in this pass. Luiz Claudio is a Rickson Gracie black belt (lineage context, not a federation record)."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "FIAS not checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.691Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

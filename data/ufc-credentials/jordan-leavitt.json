@@ -1,0 +1,175 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "jordan-leavitt",
+ "name": "Jordan Leavitt",
+ "identity": {
+  "status": "confirmed",
+  "note": "American UFC lightweight, born 2 Jun 1995 in Las Vegas; Syndicate MMA; high-school wrestler, BJJ purple belt; UFC debut Dec 2020."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "claimed",
+   "levels": [
+    "high_school"
+   ],
+   "claims": [
+    {
+     "text": "Placed third at State in high school wrestling in the 160-pound division.",
+     "source_url": "https://www.ufc.com/athlete/jordan-leavitt",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "high_school",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jordan-leavitt"
+    },
+    {
+     "name": "MMA UK",
+     "checked": "2026-11-29",
+     "url": "https://mmauk.net/2020/12/02/making-their-mark-jordan-leavitt/"
+    }
+   ],
+   "note": "Third at State in high school wrestling, per the UFC athlete page; MMA UK confirms three years on the high-school wrestling team but gives no placement."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jordan-leavitt"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Jordan_Leavitt"
+    }
+   ],
+   "note": "No grappling credential filed. A pro grappling bout vs Ethan Crelinsten in May 2024 is participation only, not a title or rank; needs a ruling."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jordan-leavitt"
+    }
+   ],
+   "note": "No judo credential found in UFC profile or other sources checked."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jordan-leavitt"
+    }
+   ],
+   "note": "No kickboxing credential found in UFC profile or other sources checked."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jordan-leavitt"
+    }
+   ],
+   "note": "No boxing credential found in UFC profile or other sources checked."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "Holds a purple belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/jordan-leavitt",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jordan-leavitt"
+    },
+    {
+     "name": "MMA UK",
+     "checked": "2026-11-29",
+     "url": "https://mmauk.net/2020/12/02/making-their-mark-jordan-leavitt/"
+    },
+    {
+     "name": "GiveMeSport",
+     "checked": "2026-11-29",
+     "url": "https://www.givemesport.com/88026558-ufc-london-paddy-pimblett-makes-bold-prediction-for-jordan-leavitt-fight/"
+    }
+   ],
+   "note": "Purple belt per the UFC athlete page (2020 Q&A); MMA UK repeats it with no added detail. Pimblett called him a black belt in 2022 — see conflict note; purple filed, flag conflict."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jordan-leavitt"
+    }
+   ],
+   "note": "No sambo credential found in UFC profile or other sources checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

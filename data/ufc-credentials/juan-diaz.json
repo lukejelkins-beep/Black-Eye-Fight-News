@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "juan-diaz",
+ "name": "Juan Diaz",
+ "identity": {
+  "status": "confirmed",
+  "note": "Peruvian UFC bantamweight 'Pegajoso', born 3 June 1998 in Lima/Callao; trains at UFC PI Mexico City and Entram Gym, Tijuana; ex-LUX bantamweight champion."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-diaz"
+    }
+   ],
+   "note": "Liked wrestling as a kid and trains it weekly, but no school, club or competition credential shown. Training-only, so unknown."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Amateur grappling tournament champion",
+     "source_url": "https://www.ufc.com/athlete/juan-diaz",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Amateur tournament champion; no event named",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-diaz"
+    }
+   ],
+   "note": "Amateur grappling tournament champion per UFC Q&A; no event named. Single UFC source; paraphrase sites add nothing."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-diaz"
+    }
+   ],
+   "note": "No judo rank, title or competition result found."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Amateur kickboxing tournament champion",
+     "source_url": "https://www.ufc.com/athlete/juan-diaz",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Amateur tournament champion; no event named",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-diaz"
+    }
+   ],
+   "note": "Amateur kickboxing tournament champion per UFC Q&A; no event named. Single UFC source."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-diaz"
+    }
+   ],
+   "note": "Taught boxing as part of MMA training per a UFC feature; no bout, title or rank shown. Not the boxer Juan Diaz ('Baby Bull')."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Brown belt in Brazilian jiu-jitsu",
+     "source_url": "https://www.ufc.com/athlete/juan-diaz",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "Amateur jiu-jitsu tournament champion",
+     "source_url": "https://www.ufc.com/athlete/juan-diaz",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Amateur tournament champion; no event named",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-diaz"
+    }
+   ],
+   "note": "Brown belt in BJJ plus amateur jiu-jitsu tournament champion, both per UFC Q&A; no event named for the title. Second sites only paraphrase the UFC Q&A."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-diaz"
+    }
+   ],
+   "note": "No sambo rank, title or competition result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
