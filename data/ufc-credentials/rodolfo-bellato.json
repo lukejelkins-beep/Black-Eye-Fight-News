@@ -1,0 +1,167 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "rodolfo-bellato",
+ "name": "Rodolfo Bellato",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page; DOB 5 Feb 1996, born Sorocaba, Sao Paulo, Brazil. Note: Sportradar lists DOB 5 Feb 1992, conflicting with UFC and Combat Edge (1996); identity is confirmed via the UFC page regardless."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rodolfo-bellato"
+    }
+   ],
+   "note": "No wrestling credential found; one preview notes his wrestling is hit-and-miss, which is assessment, not a credential."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rodolfo-bellato"
+    }
+   ],
+   "note": "No grappling credential found; the jiu-jitsu titles are filed under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rodolfo-bellato"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rodolfo-bellato"
+    }
+   ],
+   "note": "No kickboxing credential found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rodolfo-bellato"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "national_champion",
+    "continental_medal",
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Holds a jiu-jitsu black belt.",
+     "source_url": "https://www.ufc.com/athlete/rodolfo-bellato",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Pan-American jiu-jitsu champion.",
+     "source_url": "https://www.ufc.com/athlete/rodolfo-bellato",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "continental_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "Brazilian jiu-jitsu champion.",
+     "source_url": "https://www.ufc.com/athlete/rodolfo-bellato",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rodolfo-bellato"
+    },
+    {
+     "name": "MMAmania",
+     "checked": "2026-11-30",
+     "url": "https://www.mmamania.com/2023/12/1/23981309/ufc-austin-preview-zach-reese-rodolfo-bellato-octagon-debut-new-blood-espn-mma"
+    }
+   ],
+   "note": "All claims from the single UFC Q&A host; no IBJJF result or second host found for the titles. Brazilian title line carries needs_escalation (no year, division or event)."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rodolfo-bellato"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T18:50:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
