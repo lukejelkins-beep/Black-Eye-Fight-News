@@ -359,6 +359,65 @@ class Drop(Base):
             self.runner.cmd_drop(SimpleNamespace(folder=str(d), sport="boxing", credit="x", attest="yes"), self.p)
 
 
+class RetiredUfc(Base):
+    """`drop --sport ufc` for fighters who have left the UFC (owner, 30 Nov 2026: "make the site changes for retired
+    photos now"): any fighter in data/ufc-stats/alltime.json with "active" false, named by name or by profile slug."""
+    attest = "owner, 2026-11-30: I hold permission for these photographs and BEFN may publish them"
+
+    def setUp(self):
+        super().setUp()
+        write(self.root, "data/ufc-stats/alltime.json", {"fighters": [
+            ["georges-st-pierre", "Georges St-Pierre", "middleweight", False],
+            ["tito-ortiz", "Tito Ortiz", "light-heavyweight", False],
+            ["held-ufc", "Held Ufc", "welterweight", True],
+            ["jon-smith", "Jon Smith", "lightweight", False], ["jon-smith-ufcstats", "Jon Smith", "welterweight", False],
+            ["hub-only-2", "Hub Only", "flyweight", False]]})
+
+    def folder(self, *names):
+        d = self.root / "drop-retired"
+        d.mkdir(exist_ok=True)
+        for n in names:
+            (d / n).write_bytes(png())
+        return d
+
+    def test_retired_fighters_are_dropped_under_their_profile_slug(self):
+        d = self.folder("Georges St-Pierre.jpg", "tito-ortiz.png", "Jon Smith.jpg", "jon-smith-ufcstats.jpg",
+                        "Hub Only.jpg", "Nobody Here.jpg")
+        manifest = self.runner.cmd_drop(SimpleNamespace(folder=str(d), sport="ufc", credit="Photo: The Owner",
+                                                        attest=self.attest), self.p)
+        staged = {e["name"]: e["id"] for e in manifest["entries"]}
+        self.assertEqual(staged, {"Georges St-Pierre": "georges-st-pierre", "Tito Ortiz": "tito-ortiz",
+                                  "Jon Smith": "jon-smith-ufcstats"},
+                         "by name or by profile slug; a name two retired fighters share only by slug")
+        refused = {s["name"]: s["reason"] for s in manifest["skipped"]}
+        self.assertIn("share this name", refused["Jon Smith.jpg"])
+        self.assertIn("share this name", refused["Hub Only.jpg"], "an active and a retired fighter share it: never guessed")
+        self.assertIn("matches no ufc fighter", refused["Nobody Here.jpg"])
+        self.runner.cmd_approve(SimpleNamespace(run_id=manifest["runId"], all=True, only="", reject="",
+                                                owner_cleared=False, no_cutouts=True), self.p)
+        reg = json.loads((self.root / "data/ufc-image-register.json").read_text())
+        gsp = next(r for r in reg["images"] if r["id"] == "georges-st-pierre")
+        self.assertEqual((gsp["rights"], gsp["attestation"], gsp["name"]), ("owner-supplied", self.attest, "Georges St-Pierre"))
+        self.assertTrue((self.root / "assets/img/ufc/georges-st-pierre-portrait.webp").exists())
+        names_map = (self.root / "assets/local-images.js").read_text()
+        self.assertIn('"georges st-pierre":["georges-st-pierre"', names_map)
+        self.assertNotIn('"jon smith"', names_map, "two fighters share the name: a name alone cannot pick the face")
+        again = self.runner.cmd_drop(SimpleNamespace(folder=str(self.folder("Georges St-Pierre.jpg")), sport="ufc",
+                                                     credit="x", attest=self.attest), self.p)
+        self.assertIsNone(again, "a retired fighter who now has a photo is refused")
+
+    def test_retired_fighters_stay_out_of_the_weekly_fetch(self):
+        doc = self.runner.cmd_missing(SimpleNamespace(sport="ufc"), self.p)
+        names = {m["name"] for m in doc["sports"]["ufc"]["missing"]}
+        self.assertNotIn("Georges St-Pierre", names)
+        self.assertNotIn("Tito Ortiz", names)
+
+    def test_full_body_drops_are_still_for_the_active_roster_only(self):
+        manifest = self.runner.cmd_drop(SimpleNamespace(folder=str(self.folder("Tito Ortiz.jpg")), sport="ufc",
+                                                        credit="x", attest=self.attest, kind="fullbody"), self.p)
+        self.assertIsNone(manifest)
+
+
 def fake_remover(span=0.8):
     """Stands in for rembg: one opaque upright figure, `span` of the frame's height, on a transparent ground."""
     def remove(im):

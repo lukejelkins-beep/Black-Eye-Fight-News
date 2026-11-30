@@ -2,6 +2,12 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-30 — Photos for retired UFC fighters: the owner's drop folder
+- **Owner:** "make the site changes for retired photos now" (after asking for the list of retired fighters, to find the photos with their own runner).
+- `scripts/photo-runner.py drop --sport ufc` accepts the 1,674 retired fighters (`data/ufc-stats/alltime.json`, active false), by name or by profile slug; a shared name is refused by name. They stay out of the weekly fetch; `missing` counts them separately. Approval, register, cut-outs and credits are unchanged. Retired profiles carry their slug so the hero finds the cut-out. The photo map drops any name two UFC fighters share (removed "Bruno Silva", two active fighters with one photo). Details in `IMAGE-GUIDE.md`, "Retired UFC fighters".
+- **Rights:** each drop needs the owner's dated attestation and a credit, as for every owner-supplied photo; nothing is published before the contact sheet is approved.
+- **Checked:** photo-runner tests (new `RetiredUfc`: name and slug files, shared names refused, held photos refused, not in the weekly fetch, full-body unchanged); in Chromium at 390 and 1280 px with a stand-in photo served for Georges St-Pierre, his profile hero and his All-time board row show it. Not checked with real retired photos (none yet), Safari, a phone. — Claude, owner request 2026-11-30 — awaiting owner "Merge N".
+
 ## 2026-11-30 — Profiles for every UFC fighter since UFC 28, including those who have left
 - **Owner:** "Add profiles for the retired fighters too."
 - **Files:** the stats build writes one profile per departed fighter (1,674, about 15 MB) to `data/ufc-stats/departed/<slug>.json`, in the same shape as an active fighter's file, with `"departed": true`, no rating and only UFC fights since UFC 28. A separate folder, not `fighters/`, because about twenty scripts read every file in `fighters/` as the active roster (Form percentiles, overall records, bonuses, card scores, research scripts); that folder still holds exactly the 925 active fighters. The page tries the folder the name list points to, then the other one.

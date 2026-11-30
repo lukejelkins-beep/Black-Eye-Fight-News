@@ -64,7 +64,7 @@ def paths():
     d = ROOT / "data"
     return {
         "combat": ROOT / "assets/app-inline-1.js", "upcoming": d / "upcoming-cards.json", "results": d / "results.json",
-        "form": d / "ufc-fighter-form.json",
+        "form": d / "ufc-fighter-form.json", "alltime": d / "ufc-stats/alltime.json",
         "boxing": d / "boxing-image-register.json", "boxing_cut": d / "boxing-cutout-register.json",
         "ufc": d / "ufc-image-register.json", "ufc_cut": d / "ufc-cutout-register.json",
         "mma": d / "mma-image-register.json", "mma_cut": d / "mma-cutout-register.json",
@@ -267,6 +267,27 @@ def sumo_people(p):
 
 
 COLLECT = {"boxing": boxing_people, "ufc": ufc_people, "mma": mma_people, "sumo": sumo_people}
+
+
+def ufc_retired_people(p):
+    """UFC fighters who have left the UFC: every fighter since UFC 28 with a profile but not on the active roster
+    (data/ufc-stats/alltime.json, "active" false; owner, 30 Nov 2026). Their photos come only from the owner's drop
+    folder, so they are never in `missing.json` or a `fetch`: no approved source holds them. Each keeps the exact slug
+    of their profile, which is also the register id, so the cut-out and the profile line up. A folded name two
+    retired fighters share is left out (returned in `shared`), never guessed."""
+    people, seen = People("ufc"), {}
+    for row in (read_json(p["alltime"], {}) or {}).get("fighters", []):
+        slug, name, _division, active = row[:4]
+        if not active:
+            seen.setdefault(fold(name), []).append(slug)
+            people.add(name, 6, "retired UFC fighter (profile since UFC 28)", slug=slug)
+    shared = {k for k, slugs in seen.items() if len(slugs) > 1}
+    people.by_slug = {slug: {"sport": "ufc", "name": row[1], "slug": slug}
+                      for row in (read_json(p["alltime"], {}) or {}).get("fighters", []) if not row[3] for slug in [row[0]]}
+    for k in shared:
+        people.by.pop(k, None)
+    people.shared = shared
+    return people
 
 
 def holdings(p, sport):
@@ -569,6 +590,11 @@ def cmd_missing(args, p=None):
     for sport in sports:
         s = doc["sports"][sport]
         print(f"{sport}: {len(s['missing'])} without a photo, {len(s['noCutout'])} without a cut-out ({s['onSite']} on the site)")
+    if "ufc" in sports:
+        have, _ = holdings(p, "ufc")
+        retired = ufc_retired_people(p).by
+        print(f"ufc retired: {sum(1 for k in retired if k not in have)} of {len(retired)} without a photo "
+              "(drop folder only: python3 scripts/photo-runner.py drop <folder> --sport ufc ...)")
     return doc
 
 
@@ -644,18 +670,38 @@ def cmd_drop(args, p=None):
     if fullbody and args.sport not in FULLBODY_SPORTS:
         raise SystemExit(f"refused: --kind fullbody is for {' and '.join(FULLBODY_SPORTS)} only")
     known = COLLECT[args.sport](p).by
+    ambiguous, by_slug = set(), {}
+    if args.sport == "ufc" and not fullbody:
+        # Retired UFC fighters take a portrait from the drop folder too (owner, 30 Nov 2026). A name an active fighter
+        # and a retired one share, or two retired fighters share, is refused: the file name cannot say which.
+        retired = ufc_retired_people(p)
+        ambiguous = (set(retired.by) & set(known)) | retired.shared
+        for k, row in retired.by.items():
+            known.setdefault(k, row)
+        by_slug = retired.by_slug
     if fullbody:
         # A full-body photograph sits beside the fighter's portrait, so only a full-body cut-out already kept stops it.
         held = (read_json(p["fullbody_cut"], {}) or {}).get("cutouts", {})
         have = {k for k, v in known.items() if held.get(slugify(v["name"]), {}).get("ok") is True}
     else:
         have, _ = holdings(p, args.sport)
+    held_ids = set(have.values()) if not fullbody else set()
     refused, files = [], []
     for f in sorted(folder.iterdir()):
         if f.is_dir() or f.name.startswith("."):
             continue
         if f.suffix.lower() not in IMAGE_EXT:
             refused.append((f.name, "not a JPEG, PNG or WebP"))
+        elif f.stem in by_slug:
+            # Named after a retired fighter's profile slug ("georges-st-pierre.jpg"): exact, so a shared name is fine.
+            if f.stem in held_ids:
+                refused.append((f.name, "this fighter already has an approved photo"))
+            else:
+                files.append(f)
+            continue
+        elif fold(f.stem) in ambiguous:
+            refused.append((f.name, "an active and a retired UFC fighter, or two retired ones, share this name; "
+                                    "name the file after the retired fighter's profile slug instead"))
         elif fold(f.stem) not in known:
             refused.append((f.name, f"the file name matches no {args.sport} fighter on the site"))
         elif fold(f.stem) in have:
@@ -672,7 +718,7 @@ def cmd_drop(args, p=None):
     entries = []
     box = load_script("boxing-portrait-intake.py")
     for f in files:
-        person = known.get(fold(f.stem)) or {"name": f.stem}
+        person = by_slug.get(f.stem) or known.get(fold(f.stem)) or {"name": f.stem}
         data = f.read_bytes()
         sha = hashlib.sha256(data).hexdigest()
         base = {"credit": args.credit.strip(), "rights": "owner-supplied", "attestation": args.attest,
