@@ -1760,11 +1760,56 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
     }
 
 
+RETIRED_RATINGS = DATA / "ufc-retired-ratings.json"
+CAREER_HIGHS = ("score", "striking", "grappling", "wrestling", "results")
+
+
+def retired_rating_parts(slug: str, history: list, doc: dict) -> dict:
+    """A retired fighter's rating, rating history and career highs from data/ufc-retired-ratings.json
+    (scripts/build-ufc-retired-ratings.py; owner, 30 Nov 2026): the rating after their last UFC fight (never today's:
+    they are not in today's pool), the score after each fight in the shape of rating_timeline(), and the best value of
+    the score, each skill and the results percentile while rated, with its date, plus the best rank. All as of then:
+    percentiles and ranks are against the UFC fighters active at that time. {} when the file holds nothing for them."""
+    entry = ((doc or {}).get("fighters") or {}).get(slug)
+    fields = (doc or {}).get("pointFields") or []
+    if not entry or not entry.get("points") or not fields:
+        return {}
+    pts = [dict(zip(fields, p)) for p in entry["points"]]
+    by_date = {}
+    for f in history:
+        by_date.setdefault(str(f.get("date") or "")[:10], f)
+    series = []
+    for p in pts:
+        f = by_date.get(p["date"]) or {}
+        series.append([p["date"], ufc_ratings.win_chance(p["rating"], p.get("pool") or "men"), p["eligible"],
+                       f.get("outcome"), 1 if f.get("titleFight") else 0, f.get("opponent")])
+    rated = [s_ for s_ in series if s_[2]]
+    peak = max(rated, key=lambda x: (x[1], x[0])) if rated else None
+    highs = {}
+    for key in CAREER_HIGHS:
+        vals = [(ufc_ratings.win_chance(p["rating"], p.get("pool") or "men") if key == "score" else p.get(key), p["date"])
+                for p in pts if p["eligible"]]
+        vals = [v for v in vals if isinstance(v[0], (int, float))]
+        if vals:
+            best = max(vals, key=lambda v: (v[0], v[1]))
+            highs[key] = [round(best[0], 2), best[1]]
+    ranks = [(p["rank"], p["rankOf"], p["date"]) for p in pts if p["eligible"] and isinstance(p.get("rank"), int)]
+    if ranks:
+        best = min(ranks, key=lambda r: (r[0], r[2]))
+        highs["rank"] = [best[0], best[1], best[2]]
+    last = entry.get("last")
+    rating = None
+    if last and (last.get("eligible") or last.get("provisional")):
+        rating = {**last, "retired": True, "asOfFight": pts[-1]["date"]}
+    return {"ratings": rating, "ratingHistory": {"points": series, "peak": [peak[0], peak[1]] if peak else None},
+            "careerHighs": highs or None}
+
+
 def write_departed_profiles(out_dir: Path, per_fighter: dict, computed: dict, fights: list, weight_labels: dict,
                             as_of: dt.date) -> int:
     """Profile files for fighters who have left the UFC (owner, 30 Nov 2026: "Add profiles for the retired fighters
     too"), in data/ufc-stats/departed/<slug>.json: the same shape as an active fighter's, so #fighter/ufc--<slug>
-    opens them, with "departed": true, no rating (BEFN rates the active roster only) and only UFC fights since UFC 28
+    opens them, with "departed": true, the rating as it stood after their last UFC fight (data/ufc-retired-ratings.json, never today's pool) and only UFC fights since UFC 28
     (the page says so beside the record). A separate folder because many scripts read every file in fighters/ as the
     active roster (Form, overall records, bonuses, card scores); none of them should see these."""
     fighter_dir = out_dir / "departed"
@@ -1772,6 +1817,10 @@ def write_departed_profiles(out_dir: Path, per_fighter: dict, computed: dict, fi
     for old in fighter_dir.glob("*.json"):
         old.unlink()
     latest = latest_labelled_divisions(fights, weight_labels)
+    try:
+        retired_doc = json.loads(RETIRED_RATINGS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        retired_doc = {}
     written = 0
     for slug, history in sorted(departed_histories(per_fighter, computed).items()):
         label = latest.get(slug)
@@ -1779,8 +1828,10 @@ def write_departed_profiles(out_dir: Path, per_fighter: dict, computed: dict, fi
                    "division": label, "divisionSlug": division_slug(label), "divisionSource": "latest-bout" if label else None,
                    "officialRank": None, "champion": False, "departed": True, "since": HISTORY_START,
                    "lastFight": history[0]["date"], "roundFields": list(COUNTS), "ratings": None, "ratingHistory": None,
+                   "careerHighs": None,
                    "windows": {k: public_window(v) for k, v in windows_for(history, as_of).items()},
                    "fights": [compact_fight(f) for f in history]}
+        profile.update(retired_rating_parts(slug, history, retired_doc))
         (fighter_dir / f"{slug}.json").write_text(json.dumps(profile, separators=(",", ":")), encoding="utf-8")
         written += 1
     return written

@@ -648,8 +648,10 @@
  const noScore=stats=>stats?'Unrated':'—';
  // A fighter who has left the UFC (owner, 30 Nov 2026: profiles for every fighter since UFC 28) is never rated: BEFN
  // rates the active roster only. Their file holds UFC fights since UFC 28 alone, so the record says so.
- const departedNote=()=>'<p class="befn-pro-note" data-pa-about>Not rated: BEFN rates fighters with a UFC fight in the last three years. '+
-  'The record, fights and statistics here cover UFC fights since November 2000 (UFC 28) only.</p>';
+ const departedNote=stats=>'<p class="befn-pro-note" data-pa-about>'+(stats?.ratings?
+  'The BEFN rating here is the one after their last UFC fight, worked out today\'s way from every UFC fight since November 2000; percentiles and ranks are against the UFC fighters active at that time.':
+  'Not rated: fewer than 3 UFC fights with full statistics.')+
+  ' The record, fights and statistics cover UFC fights since November 2000 (UFC 28) only.</p>';
  // A fighter with one or two measured fights is rated provisionally (scripts/ufc_ratings.py): the same percentiles,
  // placed against the established roster, and clearly tagged. They are never counted in the roster or a leaderboard.
  const provisionalNote=r=>'Provisional: based on '+r.sample.statFights+' measured UFC '+(r.sample.statFights===1?'fight':'fights')+
@@ -688,7 +690,8 @@
    if(known&&isUfcProfile(known)&&statsNames.get(norm(d.name))===slug)return known;
    if(!statsProfiles.has(slug)){
     const c=d.windows?.career||{},ranked=Number.isInteger(d.officialRank)&&d.officialRank>0;
-    const f={id,statsSlug:slug,noPortrait:statsNames.get(norm(d.name))!==slug,name:d.name,sport:"MMA",organisation:"UFC",division:d.division||"",credentials:[],
+    // A departed fighter carries the profile slug, so the hero finds the cut-out the photo runner made under it.
+    const f={id,statsSlug:slug,...(d.departed?{slug}:{}),noPortrait:statsNames.get(norm(d.name))!==slug,name:d.name,sport:"MMA",organisation:"UFC",division:d.division||"",credentials:[],
      category:d.champion?"Champion":ranked?"Ranked #"+d.officialRank:d.departed?"Former UFC fighter":"UFC fighter",
      recordLabel:overallRecords.has(slug)?"Overall record":d.departed?"UFC record since 2000":"UFC record",
      record:overallRecords.has(slug)?recordText(overallRecords.get(slug)):c.fights?recordText(c):"",
@@ -1930,12 +1933,18 @@
   const recent=rows.slice(0,5).map(b=>({outcome:letter(b.outcome||b.result),opponent:b.opponent,method:b.method||"",date:b.date||"",
    event:eventOf(b),band:opponentBand(strength.get(norm(b.opponent)))}));
   const c=stats?.windows?.career,l5=stats?.windows?.last5;
+  const ROUNDS_WON_MIN=27;
   const keyNumbers=[];
   if(c?.fights)keyNumbers.push({value:c.W+"–"+c.L+(c.D?"–"+c.D:""),label:stats?.departed?"UFC record since 2000":"UFC record"});
   if(c?.W&&Number.isFinite(c.finishRate))keyNumbers.push({value:Math.round(c.finishRate*100)+"%",label:"Finish rate"});
   const l5ko=["ko","tko","ko_tko"].map(k=>l5?.winsBy?.[k]).filter(Number.isInteger);
   if(l5?.fights>=3&&Number.isInteger(l5.winsBy?.ko))keyNumbers.push({value:String(l5ko.reduce((a,b)=>a+b,0)),label:"KO/TKO wins in last "+l5.fights});
-  if(c?.judging&&Number.isFinite(c.judging.roundWinRate))keyNumbers.push({value:Math.round(c.judging.roundWinRate*100)+"%",label:"Rounds won on the cards"});
+  // Retired fighters (owner, 30 Nov 2026): the judges' scorecards cover only the archived fights, a few of a long career,
+  // so their tiles show the strike difference instead of a share of rounds won that would misread as the career's.
+  // Owner, 1 Dec 2026 (Gray Maynard showed "100%" from one judged fight): the share needs 27 scored judge-rounds,
+  // three judged three-round fights (owner's pick), the same floor as the Rounds won board; below that the tile says so instead.
+  if(c?.judging&&Number.isFinite(c.judging.roundWinRate)&&!stats?.departed)keyNumbers.push(c.judging.roundsScored>=ROUNDS_WON_MIN?
+   {value:Math.round(c.judging.roundWinRate*100)+"%",label:"Rounds won on the cards"}:{value:"—",label:"Rounds won: not enough judged fights"});
   else if(Number.isFinite(c?.rates?.diffPm))keyNumbers.push({value:(c.rates.diffPm>0?"+":"")+c.rates.diffPm.toFixed(2),label:"Strike difference per min"});
   const skills=[];
   if(v2){
@@ -1964,6 +1973,8 @@
    return m?(+m[3])+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]+" "+m[1]:"";};
   if(stats?.departed)pills.push({text:"Left the UFC"+(stats.lastFight?" · last fight "+dateLong(stats.lastFight):""),stage:"departed"});
   const about=[];
+  if(stats?.departed&&v2)about.push("BEFN rating: the one after their last UFC fight ("+dateLong(v2.asOfFight||stats.lastFight)+"), worked out today’s way from every UFC fight since November 2000. Percentiles, ranks and career highs are against the UFC fighters active at the time.");
+  if(stats?.departed)about.push("Record, fights and statistics: UFC fights since November 2000 (UFC 28) only.");
   if(stats)about.push("UFC fight statistics are from UFCStats round data, as of "+stats.asOf+".");
   if(pills.some(x=>/^UFC #\d/.test(x.text)))about.push("Rank: the official UFC rankings (ufc.com) as the stats build of "+stats.asOf+" holds them.");
   if(pills.some(x=>/^Age /.test(x.text)))about.push("Age: from the birth date UFCStats lists.");
@@ -1977,10 +1988,13 @@
     // Place in their own division (owner, 29 Nov 2026): rank, size and chance to beat that division's average.
     divRank:Number.isInteger(v2.divisionRank)?v2.divisionRank:null,divOf:Number.isInteger(v2.divisionOf)?v2.divisionOf:null,
     divWin:Number.isFinite(v2.divisionWin)?v2.divisionWin:null,
+    // A fighter who has left the UFC (owner, 30 Nov 2026): the rating as it stood after their last UFC fight.
+    retired:!!v2.retired,asOfFight:v2.asOfFight||null,
     // Score after each UFC fight and the peak (the stats build adds it from the rating timeline).
     history:stats?.ratingHistory||null}:null,
    form:recent.map(x=>x.outcome),formLabel:recent.length===1?"Last UFC fight":"Last "+recent.length+" UFC fights",
    keyNumbers,recent,skills,pills,about,credentials:credentialsHTML(f),
+   careerHighs:stats?.careerHighs||null,
    statsReady:!!stats||!ratedByBuild(f)};
  }
  function layoutProDialog(){
