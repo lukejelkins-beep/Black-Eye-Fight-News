@@ -932,9 +932,54 @@ class HistoryKeepsRatings(unittest.TestCase):
             self.assertFalse(active & departed)
             gsp = json.loads((out / "departed" / "georges-st-pierre.json").read_text())
             self.assertTrue(gsp["departed"])
-            self.assertIsNone(gsp["ratings"])
+            # Rated as of his last UFC fight (data/ufc-retired-ratings.json), never in today's pool.
+            self.assertTrue(gsp["ratings"]["retired"])
+            self.assertEqual(gsp["ratings"]["asOfFight"], gsp["lastFight"])
+            self.assertEqual(gsp["careerHighs"]["rank"][0], 1)
             self.assertEqual(gsp["since"], m.HISTORY_START)
             self.assertEqual(gsp["windows"]["career"]["W"], 20)
             without_files = {p.stem for p in (pathlib.Path(without) / "fighters").glob("*.json")}
             self.assertLessEqual(len(without_files ^ active), 2, "the active roster is the same with the history "
                                  "(bar fighters only the history knows, such as a missed debut)")
+
+
+class RetiredRatings(unittest.TestCase):
+    """data/ufc-retired-ratings.json on the retired fighters' profiles (owner, 30 Nov 2026: ratings and career highs)."""
+    FIELDS = ["date", "rating", "eligible", "score", "striking", "grappling", "wrestling", "results", "statFights",
+              "rank", "rankOf", "pool"]
+
+    def doc(self, points, last=None):
+        return {"pointFields": self.FIELDS, "fighters": {"old-champ": {"points": points, "last": last}}}
+
+    def test_rating_history_and_career_highs(self):
+        points = [["2005-01-01", 1500, 0, None, None, None, None, None, 2, None, None, "men"],
+                  ["2006-01-01", 1700, 1, 80.0, 91.5, 40.0, 70.0, 88.0, 3, 9, 300, "men"],
+                  ["2007-06-01", 1800, 1, 88.0, 95.25, 35.0, 72.0, 97.0, 4, 2, 320, "men"],
+                  ["2009-03-01", 1650, 1, 75.0, 80.0, 60.0, 50.0, 90.0, 6, 30, 350, "men"]]
+        last = {"eligible": True, "overall": 75.0, "overallRating": 1650, "pool": "men", "skills": {}}
+        history = [{"date": "2009-03-01", "outcome": "L", "titleFight": True, "opponent": "Young Gun"},
+                   {"date": "2007-06-01", "outcome": "W", "titleFight": True, "opponent": "Rival"}]
+        parts = m.retired_rating_parts("old-champ", history, self.doc(points, last))
+        self.assertTrue(parts["ratings"]["retired"])
+        self.assertEqual(parts["ratings"]["asOfFight"], "2009-03-01")
+        pts = parts["ratingHistory"]["points"]
+        self.assertEqual(len(pts), 4)
+        self.assertEqual(pts[2][3:], ["W", 1, "Rival"], "each point carries that night's result")
+        self.assertEqual(parts["ratingHistory"]["peak"][0], "2007-06-01")
+        highs = parts["careerHighs"]
+        self.assertEqual(highs["striking"], [95.25, "2007-06-01"])
+        self.assertEqual(highs["grappling"], [60.0, "2009-03-01"], "each skill's own best, whenever it came")
+        self.assertEqual(highs["rank"], [2, 320, "2007-06-01"])
+        self.assertEqual(highs["score"][1], "2007-06-01")
+        self.assertNotIn(1500, [h[0] for h in highs.values()], "points before they were rated are never a high")
+
+    def test_nothing_when_the_file_has_no_points(self):
+        self.assertEqual(m.retired_rating_parts("old-champ", [], {}), {})
+        self.assertEqual(m.retired_rating_parts("nobody", [], self.doc([])), {})
+
+    def test_a_fighter_never_rated_has_no_rating_and_no_highs(self):
+        parts = m.retired_rating_parts("old-champ", [], self.doc(
+            [["2005-01-01", 1500, 0, None, None, None, None, None, 1, None, None, "men"]], last=None))
+        self.assertIsNone(parts["ratings"])
+        self.assertIsNone(parts["careerHighs"])
+        self.assertIsNone(parts["ratingHistory"]["peak"])
