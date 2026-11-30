@@ -1,0 +1,186 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "toshiomi-kazama",
+ "name": "Toshiomi Kazama",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page + DOB 1997-05-15 (Tapology) match; Paraestra team link on IBJJF results page."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "conflict"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/toshiomi-kazama"
+    },
+    {
+     "name": "BJJ Heroes — Rising Asian Grapplers 2018",
+     "checked": "2026-11-30",
+     "url": "https://www.bjjheroes.com/bjj-news/rising-asian-grapplers-2018"
+    }
+   ],
+   "note": "No wrestling credential found; BJJ-focused background only."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/toshiomi-kazama"
+    },
+    {
+     "name": "BJJ Heroes — Rising Asian Grapplers 2018",
+     "checked": "2026-11-30",
+     "url": "https://www.bjjheroes.com/bjj-news/rising-asian-grapplers-2018"
+    }
+   ],
+   "note": "IBJJF titles filed under bjj, not grappling; no separate grappling (ADCC/UWW) credential found."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/toshiomi-kazama"
+    },
+    {
+     "name": "JudoInside search",
+     "checked": "2026-11-30",
+     "url": "https://www.judoinside.com"
+    }
+   ],
+   "note": "Took judo lessons from age nine per UFC Q&A — participation only, no rank or placing; no JudoInside profile found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/toshiomi-kazama"
+    }
+   ],
+   "note": "No kickboxing credential found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/toshiomi-kazama"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "continental_medal",
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "Won the adult purple belt light division at the 2019 IBJJF Asian Championship.",
+     "source_url": "https://ibjjf.com/events/1330/results",
+     "source_name": "IBJJF",
+     "tier": "A",
+     "retrieved": "2026-11-30",
+     "year": 2019,
+     "level": "continental_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the 2018 IBJJF Asian Open as a purple belt.",
+     "source_url": "https://www.bjjheroes.com/bjj-news/rising-asian-grapplers-2018",
+     "source_name": "BJJ Heroes",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": 2018,
+     "level": "continental_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "Holds a brown belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/toshiomi-kazama",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/toshiomi-kazama"
+    },
+    {
+     "name": "IBJJF — Asian Jiu-Jitsu Championship 2019 results",
+     "checked": "2026-11-30",
+     "url": "https://ibjjf.com/events/1330/results"
+    },
+    {
+     "name": "BJJ Heroes — Rising Asian Grapplers 2018",
+     "checked": "2026-11-30",
+     "url": "https://www.bjjheroes.com/bjj-news/rising-asian-grapplers-2018"
+    }
+   ],
+   "note": "Tier A via IBJJF 2019 Asian Championship win (1st, adult purple light 76 kg, Paraestra). 2018 purple rank superseded by current brown belt — only brown filed."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/toshiomi-kazama"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T21:00:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

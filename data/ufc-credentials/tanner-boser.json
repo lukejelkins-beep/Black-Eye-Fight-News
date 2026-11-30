@@ -1,0 +1,181 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "tanner-boser",
+ "name": "Tanner Boser",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page and Wikipedia agree on identity: Canadian heavyweight, born 2 Aug 1991, Bonnyville, Alberta."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tanner-boser"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Tanner_Boser"
+    }
+   ],
+   "note": "No wrestling placement, title or rank found; Combat Edge bio only says wrestling was layered onto a karate base."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tanner-boser"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Tanner_Boser"
+    }
+   ],
+   "note": "No grappling competition credential found; favourite technique (Bonnyville Necktie) is below the filing threshold."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tanner-boser"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Tanner_Boser"
+    }
+   ],
+   "note": "No judo rank or result found for Boser."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tanner-boser"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Tanner_Boser"
+    }
+   ],
+   "note": "No kickboxing credential found; Frank Lee's Muay Thai is listed only as a training team (Muay Thai is no-slot)."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tanner-boser"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Tanner_Boser"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "Holds a brown belt in Brazilian jiu-jitsu, per his UFC athlete profile.",
+     "source_url": "https://www.ufc.com/athlete/tanner-boser",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tanner-boser"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Tanner_Boser"
+    },
+    {
+     "name": "Waged War",
+     "checked": "2026-11-30",
+     "url": "https://wagedwar.com/ufc-athlete/tanner-boser/"
+    }
+   ],
+   "note": "UFC Q&A lists brown belt in BJJ. Wikipedia still lists purple (stale lower rank, not filed); Waged War merely restates the UFC page."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tanner-boser"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Tanner_Boser"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T20:30:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

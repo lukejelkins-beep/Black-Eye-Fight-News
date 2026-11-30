@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "themba-gorimbo",
+ "name": "Themba Gorimbo",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page matches Sherdog/Wikipedia on name, nickname Mamba, DOB 23 Jan 1991 and Zimbabwean welterweight."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/themba-gorimbo"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-30",
+     "url": "https://www.sherdog.com/fighter/Themba-Gorimbo-117729"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Themba_Gorimbo"
+    }
+   ],
+   "note": "No wrestling credential found. UFC Q&A lists only the EFC MMA title and a BJJ blue belt; style notes call him a strong wrestler with no title or placement."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/themba-gorimbo"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-30",
+     "url": "https://www.sherdog.com/fighter/Themba-Gorimbo-117729"
+    }
+   ],
+   "note": "No grappling credential found. No ADCC or other submission-grappling title, belt or placement found."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/themba-gorimbo"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Themba_Gorimbo"
+    }
+   ],
+   "note": "No judo credential found in UFC Q&A, Wikipedia or Sherdog record."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/themba-gorimbo"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Themba_Gorimbo"
+    }
+   ],
+   "note": "No kickboxing credential found. A low-quality bio lists kickboxing among sports tried, with no title, belt or record."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/themba-gorimbo"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Themba_Gorimbo"
+    }
+   ],
+   "note": "No boxing credential found; no pro or amateur boxing bout, title or record found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_blue"
+   ],
+   "claims": [
+    {
+     "text": "Blue belt in Brazilian jiu-jitsu, stated in his UFC athlete Q&A.",
+     "source_url": "https://www.ufc.com/athlete/themba-gorimbo",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/themba-gorimbo"
+    },
+    {
+     "name": "Waged War",
+     "checked": "2026-11-30",
+     "url": "https://wagedwar.com/ufc-athlete/themba-gorimbo/"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Themba_Gorimbo"
+    }
+   ],
+   "note": "Single Tier B claim only, so claimed with thin_sources. Waged War merely restates the UFC line and was not filed."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/themba-gorimbo"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Themba_Gorimbo"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T20:30:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
