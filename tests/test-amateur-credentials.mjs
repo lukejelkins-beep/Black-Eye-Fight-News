@@ -81,8 +81,10 @@ test('page module escapes text and drops non-https source links', () => {
   assert.ok(html.includes('&lt;img'));
   assert.ok(!html.includes('javascript:'));
   // One credentials design (30 Nov 2026): a flat place number with the medal in words.
-  assert.ok(html.includes('befn-cred-place is-medal') && html.includes('aria-label="Bronze medal"'));
-  assert.ok(!/is-bronze|is-gold|befn-am-medal/.test(html), 'no metallic medal classes');
+  // Medal places carry the approved light sweep (owner, 30 Nov 2026) through is-medal and a steel tone per medal.
+  assert.ok(html.includes('befn-cred-place is-medal is-bronze') && html.includes('aria-label="Bronze medal"'));
+  assert.ok(!/befn-am-medal/.test(html), 'not the retired metallic medal markup');
+  assert.ok(!window.BEFNAmateur.placeHTML(null, 5).includes('is-medal'), 'fifth place has no sweep');
   assert.ok(window.BEFNAmateur.rowHTML({ edition: 'E', sport: 'Muay Thai', year: 2015 }, { sport: true }).includes('2015 · Muay Thai'));
   assert.equal(window.BEFNAmateur.slugOf({ name: 'José Aldo' }), 'jose-aldo');
   assert.equal(window.BEFNAmateur.slugOf({ name: "Sean O'Malley", statsSlug: 'sean-omalley' }), 'sean-omalley');

@@ -110,8 +110,18 @@
     window.addEventListener('hashchange', () => head.classList.remove('is-away'));
   }
 
-  function init() { build(); autoHide(); }
+  /* As soon as the page has been read, not at DOMContentLoaded, which on Sumo waits for the main Sumo module:
+     the phone top bar was an empty dark strip for up to 3 seconds (30 Nov 2026). */
+  /* Loaded in <head> on the Sumo pages: build the bar the moment the header has been parsed (its next sibling
+     exists), so it is there at first paint. */
+  let done = false;
+  function init() { if (done) return; done = true; build(); autoHide(); }
   window.BEFNPhoneNav = { openSheet };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
-  else init();
+  const headerParsed = () => { const h = document.querySelector('.sh'); return !!(h && h.nextElementSibling); };
+  if (document.readyState !== 'loading' || headerParsed()) init();
+  else {
+    const watch = new MutationObserver(() => { if (headerParsed()) { watch.disconnect(); init(); } });
+    watch.observe(document, { childList: true, subtree: true });
+    document.addEventListener('readystatechange', () => { if (document.readyState !== 'loading') { watch.disconnect(); init(); } });
+  }
 })();

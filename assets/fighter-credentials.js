@@ -24,8 +24,9 @@
 
  // ---------- one chip ----------
  // claimed: weaker evidence, drawn as an outline. title: the full wording, for a pointer hover.
- function chipHTML(label,{claimed=false,kind='',title=''}={}){
-  return '<span class="befn-cred'+(claimed?' is-claimed':'')+'"'+(kind?' data-kind="'+esc(kind)+'"':'')+
+ // shine: the one chip that carries the light sweep (owner, 30 Nov 2026): an official gold in the header.
+ function chipHTML(label,{claimed=false,kind='',title='',shine=false}={}){
+  return '<span class="befn-cred'+(claimed?' is-claimed':'')+(shine?' is-shine':'')+'"'+(kind?' data-kind="'+esc(kind)+'"':'')+
    (title?' title="'+esc(title)+'"':'')+'>'+esc(label)+(claimed?'<small>claimed</small>':'')+'</span>';
  }
  const listHTML=(chips,attrs='')=>chips.length?'<div class="befn-cred-list"'+attrs+'>'+chips.join('')+'</div>':'';
@@ -101,8 +102,12 @@
  // credentials for anything else. A disputed or unconfirmed programme discipline is never a header chip.
  function heroChips(rec,legacy,amateur){
   const m=model(rec,amateur),chips=[],used=new Set();
+  let shone=false;
   for(const b of amateur?.badges||[]){
-   const k=keyOf(b.sport);if(used.has(k))continue;used.add(k);chips.push(chipHTML(badgeChip(b),{kind:k}));
+   const k=keyOf(b.sport);if(used.has(k))continue;used.add(k);
+   // The strongest official result, a gold (Olympic, world or ADCC champion), gets the sweep; one chip at most.
+   const shine=!shone&&b.medal==='gold';if(shine)shone=true;
+   chips.push(chipHTML(badgeChip(b),{kind:k,shine}));
   }
   if(rec&&!rec.identityUnclear){
    for(const d of rec.disciplines){

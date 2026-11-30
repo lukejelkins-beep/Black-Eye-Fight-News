@@ -23,7 +23,7 @@ Modern, fast and confident, in the spirit of the official UFC site: big photogra
 - Sport colours: boxing red (the blood red `#b3001b`), MMA amber `#e0a400`, sumo blue `#2a4a8f`.
 - Result colours (owner, 29 Nov 2026): win green `#2e7d32` (W chips on light surfaces; `#3cba71` for the winner tick and ring on dark bands), loss is the blood red `#b3001b`, draw and no contest grey `#8a8490`. Used only to mark a result, never as decoration or accent.
 - Radius 8–12 px. One shadow level. Spacing in multiples of 4.
-- Motion (owner, 29 Nov 2026): one page-load reveal only. On the front page and each sport's Overview the sections rise 10 px and fade in one after another (320 ms each, 60 ms apart), once per page visit, never replayed by data refreshes, and not at all with reduced motion (`assets/motion-depth.css`, `assets/motion-reveal.js`). No other animation without the owner.
+- Motion (owner, 29 Nov 2026): one page-load reveal only. On the front page and each sport's Overview the sections rise 10 px and fade in one after another (320 ms each, 60 ms apart), once per page visit, never replayed by data refreshes, and not at all with reduced motion (`assets/motion-depth.css`, `assets/motion-reveal.js`). One more, approved 30 Nov 2026: a soft light sweep every 3.2 s on a fighter's strongest official credential (one header chip, an official gold) and on medal places 1–3 in the Credentials section, in steel tones, off with reduced motion (`assets/fighter-credentials.css`). No other animation without the owner.
 - Dark-band depth (owner, 29 Nov 2026): the hero band carries a faint blood-red glow from the lower left and a fine diagonal grain; the top bar the grain only. Light surfaces stay flat.
 
 ## Patterns

@@ -266,3 +266,19 @@ test('early header chips are redrawn once every source has arrived', () => {
   assert.ok(CR.heroHTML(files.get('zach-reese'), [], 'zach-reese', null).includes('data-cred-full'));
   CR._records.delete('zach-reese');
 });
+
+test('the light sweep: the strongest header chip and medal places only, and never with reduced motion', () => {
+  const am = amateurData['islam-makhachev'];
+  const chips = CR.heroChips(files.get('islam-makhachev'), [], am);
+  assert.ok(chips[0].includes('is-shine') && chips[0].includes('World champion'), 'an official gold leads and shines');
+  assert.equal(chips.filter(c => c.includes('is-shine')).length, 1, 'one chip at most');
+  for (const [slug, entry] of Object.entries(amateurData)) {
+    const shone = CR.heroChips(files.get(slug) || null, [], entry).filter(c => c.includes('is-shine')).length;
+    assert.ok(shone <= 1, slug);
+    if (shone) assert.ok(entry.badges.some(b => b.medal === 'gold'), slug + ': only a gold shines');
+  }
+  assert.ok(!CR.heroChips(files.get('zach-reese'), [], null).some(c => c.includes('is-shine')), 'a programme claim never shines');
+  const css = fs.readFileSync(path.join(root, 'assets/fighter-credentials.css'), 'utf8');
+  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{[^}]*is-shine::after[^}]*animation:none/);
+  assert.ok(!/#ffd23f|#e3955a|#b0622a/i.test(css), 'steel palette: no gold or bronze hues');
+});
