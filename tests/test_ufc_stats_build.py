@@ -728,3 +728,73 @@ class KoTkoSplitTest(unittest.TestCase):
         for bout_id, methods in seen.items():
             self.assertEqual(methods, {want[bout_id]}, bout_id)
 
+
+
+class TotalsAndRecordBook(unittest.TestCase):
+    """data/ufc-stats/totals.json (owner, 30 Nov 2026: totals boards and facts on the leaderboards)."""
+
+    def window(self, W=0, dec=0, ko=0, sub=0, finished=0, landed=0, absorbed=0, ctrl=0, statFights=1):
+        return {"W": W, "winsBy": {"ko": ko, "tko": 0, "ko_tko": 0, "sub": sub, "dec": dec, "dq": 0},
+                "statFights": statFights,
+                "totals": {"own": {"sigLanded": landed, "knockdowns": 1, "takedowns": 2, "controlSec": ctrl},
+                           "opp": {"sigLanded": absorbed, "controlSec": 30}}}
+
+    def test_window_totals_order_and_rounding(self):
+        vals = m.window_totals(self.window(W=5, ko=2, sub=1, landed=100.0, absorbed=40.4, ctrl=300.6))
+        self.assertEqual([t[0] for t in m.TOTAL_STATS],
+                         ["winsTotal", "koWinsTotal", "subWinsTotal", "sigLandedTotal", "sigAbsorbedTotal",
+                          "knockdownsTotal", "takedownsTotal", "controlTotal", "controlledTotal"])
+        self.assertEqual(vals, [5, 2, 1, 100, 40, 1, 2, 301, 30])
+
+    def test_clock(self):
+        self.assertEqual(m.clock(8820), "2h 27m")
+        self.assertEqual(m.clock(2820), "47m")
+
+    def rows(self, specs):
+        """specs: (fighter, fights, wins, ko, sub, landed, takedowns, ctrl, dec wins, finished losses, ko losses)."""
+        return [[f, n, n, w, ko, sub, landed, 0, 0, td, ctrl, 0, dec, fin, kol]
+                for f, n, w, ko, sub, landed, td, ctrl, dec, fin, kol in specs]
+
+    def test_facts_follow_the_data(self):
+        fighters = [["a", "Alpha", "lightweight", None, False], ["b", "Bravo", "lightweight", None, False],
+                    ["c", "Charlie", "welterweight", None, False]]
+        career = self.rows([(0, 20, 12, 8, 0, 3000, 90, 7200, 0, 0, 0),
+                            (1, 16, 10, 2, 6, 1500, 40, 3600, 2, 3, 1),
+                            (2, 15, 9, 1, 2, 1400, 10, 600, 6, 1, 1)])
+        l36 = self.rows([(0, 4, 3, 1, 0, 1, 1, 1, 0, 0, 0), (2, 6, 4, 1, 0, 1, 1, 1, 0, 0, 0)])
+        facts = {f["id"]: f for f in m.build_facts(fighters, {"career": career, "l36": l36}, {"career": []},
+                                                  dt.date(2026, 11, 21))}
+        self.assertEqual(facts["sigLanded"]["big"], "3,000")
+        self.assertEqual(facts["sigLanded"]["text"], "{0}: 2 times the next best, {1} (1,500).")
+        self.assertEqual(facts["takedowns"]["fighters"], [0, 1])
+        self.assertEqual(facts["control"]["big"], "2h 00m")
+        self.assertEqual((facts["subWins"]["text"], facts["subWins"]["fighters"]), ("{0}: 3 times the next best, {1} (2).", [1, 2]))
+        # Alpha leads KO wins but Bravo and Charlie share the most KO losses, so no "and the most losses" clause.
+        self.assertNotIn("losses", facts["koWins"]["text"])
+        self.assertEqual(facts["neverStopped"]["fighters"], [0])
+        self.assertIn("No other active fighter", facts["neverStopped"]["text"])
+        self.assertEqual((facts["noDecisions"]["fighters"], facts["noDecisions"]["big"]), ([0], "12"))
+        self.assertEqual(facts["busiest"]["fighters"], [2])
+        self.assertIn("since November 2023", facts["busiest"]["text"])
+        self.assertNotIn("allRounder", facts, "no measured boards, no all-rounder fact")
+
+    def test_facts_drop_out_when_untrue(self):
+        fighters = [["a", "Alpha", "lightweight", None, False], ["b", "Bravo", "lightweight", None, False]]
+        career = self.rows([(0, 14, 7, 1, 1, 100, 5, 60, 1, 0, 0), (1, 10, 7, 1, 1, 100, 5, 60, 2, 2, 1)])
+        l36 = self.rows([(0, 3, 1, 0, 0, 1, 1, 1, 0, 0, 0), (1, 3, 1, 0, 0, 1, 1, 1, 0, 0, 0)])
+        facts = {f["id"]: f for f in m.build_facts(fighters, {"career": career, "l36": l36}, {"career": []},
+                                                  dt.date(2026, 11, 21))}
+        self.assertIn("share the most", facts["sigLanded"]["text"], "a tie is said as a tie")
+        for gone in ("neverStopped", "noDecisions", "busiest"):
+            self.assertNotIn(gone, facts)
+
+    def test_top_ten_boards_skip_tie_heavy_boards_and_short_careers(self):
+        n = len(m.BOARD_STATS)
+        rows = [[i, 10, *[float(i)] * n] for i in range(14)] + [[99, 3, *[1000.0] * n]]
+        kd_abs = [s[0] for s in m.BOARD_STATS].index("kdAbs15")
+        for r in rows[:13]:
+            r[2 + kd_abs] = 0.0   # thirteen fighters never knocked down: a tie wider than the top 10
+        tens = m.board_top_tens(rows, 8)
+        self.assertNotIn("kdAbs15", tens["boards"])
+        self.assertNotIn(99, tens["places"], "a 3-fight fighter cannot lead")
+        self.assertIn("slpm", tens["places"][13])

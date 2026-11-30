@@ -866,6 +866,35 @@
    boardDone();
   }).catch(()=>{boardLoading=false;boardFailed=true;boardDone();});
  }
+ // Totals boards and the Record book (owner, 30 Nov 2026: "cool facts on the boards - career totals as well") come from
+ // data/ufc-stats/totals.json, kept apart from leaderboards.json so profiles and the hub never download them. Only the
+ // Analysis boards ask for it; until it arrives (or if it fails) the page simply has no Totals group.
+ let totalsData=null,totalsLoading=false,totalsFailed=false;
+ function loadTotals(){
+  if(totalsData||totalsLoading||totalsFailed)return;
+  totalsLoading=true;
+  fetch("data/ufc-stats/totals.json").then(r=>r.ok?r.json():null).then(d=>{
+   totalsLoading=false;
+   if(d?.schema===1&&d.rows&&Array.isArray(d.stats))totalsData=d;else totalsFailed=true;
+   totalsDone();
+  }).catch(()=>{totalsLoading=false;totalsFailed=true;});
+ }
+ // Fighter positions in totals.json are those of the leaderboards.json from the same build: a file from another build
+ // (one cached, the other fresh) is ignored rather than shown against the wrong names.
+ const totalsReady=()=>!!(totalsData&&boardData&&totalsData.asOf===boardData.asOf&&totalsData.fighterCount===boardData.fighters.length);
+ const totalStat=id=>totalsReady()?totalsData.stats.find(t=>t.id===id):null;
+ function totalsDone(){
+  const root=document.querySelector("[data-befn-v3-leaderboards]");
+  if(!root||!root.dataset.ready||!totalsReady())return;
+  addTotalsOptions(root);showBoard(root);
+ }
+ function addTotalsOptions(root){
+  const metric=root.querySelector("#befn-board-metric");
+  if(!metric||!totalsReady()||metric.querySelector('optgroup[data-totals]'))return;
+  const g=document.createElement("optgroup");g.label="Totals";g.dataset.totals="true";
+  g.innerHTML=totalsData.stats.map(t=>'<option value="'+escapeHTML(t.id)+'">'+escapeHTML(t.label)+'</option>').join("");
+  metric.appendChild(g);metric.value=boardState.metric;
+ }
  const boardWaiters=[];
  function boardDone(){
   // Card snapshots drawn before the ratings arrived are redrawn with the Scores tab (open ones stay open).
@@ -878,6 +907,7 @@
  function renderV3Boards(){
   const root=document.querySelector("[data-befn-v3-leaderboards]");
   if(!root||root.dataset.ready)return;
+  loadTotals();
   if(!boardData){
    loadBoards();
    const msg=boardFailed?"UFC statistics are not published yet. Leaderboards will appear when they are ready.":"Loading UFC statistics…";
@@ -933,11 +963,16 @@
   });
   root.addEventListener("click",e=>{
    const w=e.target.closest("[data-board-window]"),v=e.target.closest("[data-board-view]"),open=e.target.closest("[data-board-open]");
+   const more=e.target.closest("[data-records-more]");
+   if(more){boardState.recordsOpen=!boardState.recordsOpen;const sec=more.closest(".befn-records");
+    sec.classList.toggle("is-open",boardState.recordsOpen);more.setAttribute("aria-expanded",String(boardState.recordsOpen));
+    more.textContent=recordsMoreLabel(sec.querySelectorAll(".befn-record").length);return;}
    if(w){boardState.window=w.dataset.boardWindow;boardState.ratingWindow=w.dataset.boardWindow;showBoard(root);}
    else if(v){boardState.view=v.dataset.boardView;showBoard(root);}
    else if(open){boardState.metric=open.dataset.boardOpen;boardState.view="table";metric.value=boardState.metric;showBoard(root);
     root.scrollIntoView({block:"start",behavior:"smooth"});}
   });
+  addTotalsOptions(root);
   showBoard(root);
   // Arriving from a hub link: go to the boards. The Analysis top section fills in after this, so settle twice.
   if(boardState.jump){boardState.jump=false;const go=()=>root.closest(".befn-boards-unified")?.scrollIntoView({block:"start"});[80,700].forEach(ms=>setTimeout(go,ms));}
@@ -947,7 +982,7 @@
  // button is pressed, and the Fighters hub always asks for career.
  // Panel, 28 Nov 2026: the page opened with "Last 36 months" pressed while the Ratings showed the career rating (31 of 50
  // noticed). It now opens on UFC career for every board, so the pressed button always matches what is shown.
- const boardState={metric:"overall",window:"career",ratingWindow:"career",division:"all",query:"",view:"grid",jump:false,compare:null};
+ const boardState={metric:"overall",window:"career",ratingWindow:"career",division:"all",query:"",view:"grid",jump:false,compare:null,recordsOpen:false};
  // A link from a Fighters hub division page opens these boards on that division.
  if(typeof document.addEventListener==="function")document.addEventListener("click",e=>{
   const a=e.target.closest?.("a[data-board-division]");
@@ -972,6 +1007,9 @@
   if(unit==="pctile")return String(Math.max(1,Math.min(99,Math.round(v))));
   if(unit==="change")return (v>0?"+":v<0?"−":"±")+Math.abs(v).toFixed(1)+" pts";
   if(unit==="ordinal")return ordinal(Math.round(v));
+  if(unit==="count")return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  // Time totals in seconds: "2h 27m", or "47m" under an hour.
+  if(unit==="time"){const m=Math.round(v/60),h=Math.floor(m/60);return h?h+"h "+String(m%60).padStart(2,"0")+"m":m+"m";}
   return v.toFixed(2);
  }
  const boardPool=div=>String(div||"").startsWith("womens-")?"women":"men";
@@ -992,6 +1030,16 @@
    let rank=0,prev=null;
    mov.forEach((r,i)=>{if(prev===null||r.v!==prev)rank=i+1;r.rank=rank;prev=r.v;});
    return {rows:mov,unit:"change",lower:false,label:"Biggest movers",total:mov.length,isRating:true,isChange:true,ratingWindow,from:ch.from,minimum:1,formLoading:false};
+  }
+  const total=!rating&&totalStat(st.metric);
+  if(total){
+   // Totals: everyone with a UFC fight in the window, no minimum; a zero is not a place on the board.
+   const t=totalsData,col=t.rowFields.indexOf(total.id),nCol=t.rowFields.indexOf(total.basis==="stat"?"statFights":"fights");
+   rows=(t.rows[st.window]||[]).map(r=>({f:r[0],v:r[col],n:r[nCol],basis:total.basis})).filter(r=>r.v>0&&inBoardScope(fighters[r.f][2],st.division));
+   rows.sort((a,b)=>b.v-a.v||String(fighters[a.f][1]).localeCompare(fighters[b.f][1]));
+   let rank=0,prev=null;
+   rows.forEach((r,i)=>{if(prev===null||r.v!==prev)rank=i+1;r.rank=rank;prev=r.v;});
+   return {rows,unit:total.unit,lower:false,label:total.label,total:rows.length,isRating:false,isTotal:true,basis:total.basis,ratingWindow:"career",minimum:1,formLoading:false};
   }
   if(rating){
    const col=d.ratingFields.indexOf(st.metric);
@@ -1051,7 +1099,7 @@
    '<b class="befn-board-tag">UFC #'+officialRank+'</b>':'';
   return '<li class="'+(r.rank<=3?'befn-board-podium':r.rank<=10?'befn-board-topten':'')+'">'+
    '<span class="befn-board-place">'+r.rank+'</span>'+boardPhoto(name)+
-   '<span class="befn-board-name">'+who+tag+(unit==="chance"&&r.n<EARLY_UNDER?'<em class="befn-early">Early</em>':'')+'<small>'+(unit==="change"?r.n+' UFC '+(r.n===1?'fight':'fights')+' since then':r.n+' UFC fights with full stats')+(division?' · <a href="#fighters" data-hub-division="'+escapeHTML(div)+'">'+escapeHTML(division)+'</a>':'')+'</small></span>'+
+   '<span class="befn-board-name">'+who+tag+(unit==="chance"&&r.n<EARLY_UNDER?'<em class="befn-early">Early</em>':'')+'<small>'+(unit==="change"?r.n+' UFC '+(r.n===1?'fight':'fights')+' since then':r.basis==="fights"?r.n+' UFC '+(r.n===1?'fight':'fights'):r.n+' UFC '+(r.n===1?'fight':'fights')+' with full stats')+(division?' · <a href="#fighters" data-hub-division="'+escapeHTML(div)+'">'+escapeHTML(division)+'</a>':'')+'</small></span>'+
    '<strong class="befn-board-value">'+escapeHTML(boardValue(r.v,unit))+'</strong></li>';
  }
  const shortDivision=div=>String(boardData.divisions[div]||"").replace("Women's ","W ").replace("Light Heavyweight","Light heavy");
@@ -1065,8 +1113,9 @@
   const note=view.isRating?(view.isChange?"Points of win chance gained or lost since "+view.from+", fighters who fought since":
    metric==="overall"?"Out of 100 · 50 is an average UFC "+(s.division==="women"||String(s.division).startsWith("womens-")?"woman":s.division==="all"?"fighter":"man"):
    (metric==="form"?"Recent fights · better than this many in 100":"Career · better than this many in 100")):
+   view.isTotal?(view.basis==="fights"?"Every UFC fight":"Fights with full stats"):
    (stat?.unit==="pct"?"Share":stat?.unit==="signed"?"Per minute, + is better":"Rate")+(view.lower?" · lower is better":"");
-  const countNote=view.isChange?"(n) fights since":metric==="form"?"(n) recent fights":"(n) UFC fights with full stats";
+  const countNote=view.isChange?"(n) fights since":metric==="form"?"(n) recent fights":view.isTotal&&view.basis==="fights"?"(n) UFC fights":"(n) UFC fights with full stats";
   const rows=view.rows.slice(0,n);
   const body=rows.length?'<ol>'+rows.map(r=>{
    const [slug,name,div,officialRank,champion]=boardData.fighters[r.f];
@@ -1080,7 +1129,7 @@
   }).join("")+'</ol>':'<p class="befn-bc-empty">'+(view.formLoading?'Loading Form…':'No fighters qualify yet.')+'</p>';
   const more=view.total>n?(opts.link?'<a class="befn-bc-more" href="#analysis" data-board-division="'+escapeHTML(s.division)+'" data-board-metric="'+escapeHTML(metric)+'">All '+view.total+' ›</a>':
    '<button type="button" class="befn-bc-more" data-board-open="'+escapeHTML(metric)+'">All '+view.total+' ›</button>'):'';
-  return '<section class="befn-bcard'+(view.isRating?' is-rating':'')+'"><header><h4>'+escapeHTML(view.label)+'</h4><small>'+escapeHTML(note+" · "+countNote)+'</small></header>'+body+more+'</section>';
+  return '<section class="befn-bcard'+(view.isRating?' is-rating':view.isTotal?' is-total':'')+'"><header><h4>'+escapeHTML(view.label)+'</h4><small>'+escapeHTML(note+" · "+countNote)+'</small></header>'+body+more+'</section>';
  }
  function boardGridHTML(s){
   const groups={};
@@ -1116,8 +1165,25 @@
    '<li><b>Other plain numbers, 1 to 99</b> better than that many in 100 rated UFC fighters</li><li><em class="befn-early">Early</em> rated on 3 or 4 UFC fights</li>'+
    '<li><i>UFC #</i> the official UFC ranking, a media vote. BEFN rates from results and statistics, so the order can differ</li></ul>';
   // With a window pressed, the head says plainly that the ratings did not change (panel round 4: 41 of 50 asked).
-  return moved+sec("Ratings",scopeLabel(s.division)+" · UFC career"+(rw!=="career"?" · the time buttons change Who moved and the statistics, never the ratings":""),ratingCards,{key})+
+  const totals=totalsReady()?sec("Totals",win+" · "+scopeLabel(s.division),totalsData.stats.map(t=>boardCardHTML(t.id,s,10)),
+   {key:'<p class="befn-bgroup-key">Wins and finishes count every UFC fight. Strikes, knockdowns, takedowns and control times count fights with full round-by-round statistics; the number in brackets is how many fights were counted.</p>'}):'';
+  return recordsHTML(s)+moved+sec("Ratings",scopeLabel(s.division)+" · UFC career"+(rw!=="career"?" · the time buttons change Who moved and the statistics, never the ratings":""),ratingCards,{key})+totals+
    Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,s,10)))).join("");
+ }
+ // Record book: facts from the stats build (totals.json), about the whole roster, so only with "All divisions". Phones
+ // show the first four and a button for the rest; wider screens show them all.
+ const RECORDS_PHONE=4;
+ const recordsMoreLabel=n=>boardState.recordsOpen?"Fewer records":(n-RECORDS_PHONE)+" more "+(n-RECORDS_PHONE===1?"record":"records");
+ function recordsHTML(s){
+  if(!totalsReady()||s.division!=="all"||!Array.isArray(totalsData.facts)||!totalsData.facts.length)return "";
+  const facts=totalsData.facts.filter(f=>Array.isArray(f.fighters)&&f.fighters.every(i=>boardData.fighters[i]));
+  if(!facts.length)return "";
+  const line=f=>escapeHTML(f.text).replace(/\{(\d)\}/g,(m,i)=>{const x=boardData.fighters[f.fighters[+i]];return x?boardLink(x[0],x[1]):m;});
+  return '<section class="befn-records'+(boardState.recordsOpen?' is-open':'')+'" aria-labelledby="befn-records-h"><div class="befn-records-head">'+
+   '<h3 id="befn-records-h">Record book</h3><span>UFC careers of the '+boardData.fighters.length+' fighters active in the last three years</span></div>'+
+   '<ol class="befn-records-list">'+facts.map(f=>'<li class="befn-record"><strong>'+escapeHTML(f.big)+'</strong><span>'+escapeHTML(f.label)+'</span><p>'+line(f)+'</p></li>').join("")+'</ol>'+
+   (facts.length>RECORDS_PHONE?'<button type="button" class="befn-records-more" data-records-more aria-expanded="'+boardState.recordsOpen+'">'+recordsMoreLabel(facts.length)+'</button>':'')+
+   '</section>';
  }
  // Who wins: the head-to-head chance from two career ratings (panel, 28 Nov 2026: the one task nobody could do from the
  // page). Each rating is a chance against an average fighter, so the pair's chance is the logistic of the difference in
@@ -1185,7 +1251,8 @@
    (boardState.metric==="overall"&&!view.isChange?compareHTML(boardState):'')+
    (display.length?'<ol class="befn-board-list">'+display.map(r=>boardRowHTML(r,view.unit)).join("")+'</ol>':
     (view.formLoading?'<p class="befn-board-placeholder">Loading Form…</p>':'<p class="befn-board-placeholder">No fighters qualify for this board yet.</p>'))+
-   '<p class="befn-board-rule">'+(view.isRating?RATING_RULE():'A fighter needs '+view.minimum+' UFC fights with full round-by-round statistics and '+
+   '<p class="befn-board-rule">'+(view.isRating?RATING_RULE():view.isTotal?(view.basis==="fights"?'Counts every UFC fight in this window.':
+    'Counts UFC fights with full round-by-round statistics in this window; a fighter\'s earliest fights may not have them.'):'A fighter needs '+view.minimum+' UFC fights with full round-by-round statistics and '+
     Math.round(boardData.minCageSeconds/60)+' minutes in the cage in this window.')+' Updated '+escapeHTML(boardData.asOf)+'.</p>';
  }
  // Shared with the Fighters hub: the rating cards for one division, from the same data and rules as the Analysis page.

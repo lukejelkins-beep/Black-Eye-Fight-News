@@ -1104,8 +1104,11 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
                                                    separators=(",", ":"), sort_keys=True), encoding="utf-8")
     (out_dir / "divisions.json").write_text(json.dumps(division_averages(index_rows, as_of), separators=(",", ":")),
                                             encoding="utf-8")
-    (out_dir / "leaderboards.json").write_text(json.dumps(build_leaderboards(computed, ratings, as_of, rating_windows, changes),
-                                                          separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    leaderboards = build_leaderboards(computed, ratings, as_of, rating_windows, changes)
+    (out_dir / "leaderboards.json").write_text(json.dumps(leaderboards, separators=(",", ":"), ensure_ascii=False),
+                                               encoding="utf-8")
+    (out_dir / "totals.json").write_text(json.dumps(build_totals(computed, leaderboards, as_of), separators=(",", ":"),
+                                                    ensure_ascii=False), encoding="utf-8")
     return index
 
 
@@ -1132,6 +1135,145 @@ BOARD_STATS = (
     ("paceRetention", "Output after round 1 vs round 1", "Pace", "pct", False, "rate"),
 )
 BOARD_WINDOWS = ("last5", "l12", "l24", "l36", "career")
+# Totals boards (owner, 30 Nov 2026: "career totals as well"): plain counts per window, no minimum, since a total
+# already rewards volume. Results count every UFC fight; strikes, knockdowns, takedowns and time count only fights with
+# full round statistics, so a fighter whose early fights were never measured shows fewer (the row says how many).
+TOTAL_STATS = (
+    # id, label, group, unit, basis ("fights": every fight; "stat": fights with full statistics)
+    ("winsTotal", "UFC wins", "Results", "count", "fights"),
+    ("koWinsTotal", "KO/TKO wins", "Results", "count", "fights"),
+    ("subWinsTotal", "Submission wins", "Results", "count", "fights"),
+    ("sigLandedTotal", "Significant strikes landed", "Striking", "count", "stat"),
+    ("sigAbsorbedTotal", "Significant strikes absorbed", "Striking", "count", "stat"),
+    ("knockdownsTotal", "Knockdowns scored", "Striking", "count", "stat"),
+    ("takedownsTotal", "Takedowns landed", "Grappling", "count", "stat"),
+    ("controlTotal", "Control time", "Grappling", "time", "stat"),
+    ("controlledTotal", "Time controlled by opponents", "Grappling", "time", "stat"),
+)
+FACT_STOPPED_MIN = 15   # "never stopped" needs this many UFC fights
+FACT_NO_DECISION_MIN = 8  # "never needed the judges" needs this many wins
+FACT_COMPLETE_MIN = 8   # "top 10 on most boards" needs this many measured fights, so a 3-fight start cannot lead it
+
+
+def window_totals(w: dict) -> list:
+    """The TOTAL_STATS values of one aggregate() window, in order (whole numbers; time in seconds)."""
+    own, opp = w["totals"]["own"], w["totals"]["opp"]
+    strike = sum(w["winsBy"][m] for m in STRIKE_FINISHES)
+    vals = {"winsTotal": w["W"], "koWinsTotal": strike, "subWinsTotal": w["winsBy"]["sub"],
+            "sigLandedTotal": own.get("sigLanded", 0), "sigAbsorbedTotal": opp.get("sigLanded", 0),
+            "knockdownsTotal": own.get("knockdowns", 0), "takedownsTotal": own.get("takedowns", 0),
+            "controlTotal": own.get("controlSec", 0), "controlledTotal": opp.get("controlSec", 0)}
+    return [int(round(vals[t[0]])) for t in TOTAL_STATS]
+
+
+def clock(seconds: int) -> str:
+    """Seconds as "2h 27m" (or "47m" under an hour)."""
+    h, m = divmod(int(round(seconds / 60)), 60)
+    return f"{h}h {m:02d}m" if h else f"{m}m"
+
+
+def board_top_tens(rows: list, min_fights: int) -> dict:
+    """fighter position -> stat boards (BOARD_STATS ids) where they place top 10 among rows with min_fights+.
+    Ranks are tie-aware; a board where ties put more than 12 fighters in the top 10 (for example the many fighters
+    never knocked down) is skipped, because a place there says little. Returns {places, boards used}."""
+    rows = [r for r in rows if r[1] >= min_fights]
+    places, used = {}, []
+    for i, (stat, *_rest) in enumerate(BOARD_STATS):
+        lower = BOARD_STATS[i][4]
+        vals = [(r[2 + i], r[0]) for r in rows if r[2 + i] is not None]
+        vals.sort(key=lambda t: t[0], reverse=not lower)
+        if len(vals) < 10:
+            continue
+        cut = vals[9][0]
+        top = [f for v, f in vals if (v <= cut if lower else v >= cut)]
+        if len(top) > 12:
+            continue
+        used.append(stat)
+        for f in top:
+            places.setdefault(f, []).append(stat)
+    return {"places": places, "boards": used}
+
+
+def build_facts(fighters: list, totals: dict, board_rows: dict, as_of: dt.date) -> list:
+    """Record-book lines worked out from the totals, so they stay true as the data changes. Each fact is
+    {id, big, label, text, fighters}; text names fighters as {0}, {1} (indexes into the fact's fighters list) for the
+    page to turn into links. A fact whose condition no longer holds is left out, never reworded by hand."""
+    ids = [t[0] for t in TOTAL_STATS]
+    career = {r[0]: r for r in totals.get("career", [])}
+
+    def col(key):
+        return 3 + ids.index(key)
+
+    def leaders(key, window="career"):
+        rows = [r for r in totals.get(window, []) if r[col(key)] > 0]
+        return sorted(rows, key=lambda r: (-r[col(key)], fighters[r[0]][1]))
+
+    facts = []
+
+    def lead_fact(fid, key, label, fmt=lambda v: f"{v:,}"):
+        top = leaders(key)
+        if len(top) < 2:
+            return None
+        a, b = top[0], top[1]
+        va, vb = a[col(key)], b[col(key)]
+        if va == vb:
+            text = "{0} and {1} share the most of any active UFC fighter."
+        elif va >= 1.5 * vb:
+            text = "{0}: " + f"{va / vb:.1f}".rstrip("0").rstrip(".") + " times the next best, {1} (" + fmt(vb) + ")."
+        else:
+            text = "{0} leads every active UFC fighter. Next: {1}, " + fmt(vb) + "."
+        return {"id": fid, "big": fmt(va), "label": label, "text": text, "fighters": [a[0], b[0]]}
+
+    for fact in (lead_fact("sigLanded", "sigLandedTotal", "significant strikes landed"),
+                 lead_fact("takedowns", "takedownsTotal", "takedowns"),
+                 lead_fact("control", "controlTotal", "in control of opponents", clock),
+                 lead_fact("subWins", "subWinsTotal", "submission wins")):
+        if fact:
+            facts.append(fact)
+    # Most KO/TKO wins, and whether the same fighter has also been stopped by strikes the most.
+    ko = leaders("koWinsTotal")
+    if len(ko) >= 2:
+        a = ko[0]
+        text = "{0} has the most knockout wins of any active UFC fighter."
+        stopped = sorted(career.values(), key=lambda r: -r[-1])   # last column: KO/TKO losses (see totals rows)
+        if stopped and stopped[0][0] == a[0] and stopped[0][-1] > 0 and (len(stopped) < 2 or stopped[1][-1] < stopped[0][-1]):
+            text = "{0} has the most knockout wins of any active UFC fighter, and the most KO/TKO losses (" + str(stopped[0][-1]) + ")."
+        facts.append({"id": "koWins", "big": str(a[col("koWinsTotal")]), "label": "KO/TKO wins", "text": text,
+                      "fighters": [a[0]]})
+    # Never stopped: the most UFC fights without a KO, TKO or submission loss.
+    clean = [r for r in career.values() if r[1] >= FACT_STOPPED_MIN and r[-2] == 0]
+    if clean:
+        clean.sort(key=lambda r: (-r[1], fighters[r[0]][1]))
+        a, others = clean[0], len(clean) - 1
+        text = "{0} has never been stopped in the UFC." + (
+            f" {others} other active {'fighter' if others == 1 else 'fighters'} with {FACT_STOPPED_MIN}+ fights can say the same." if others else
+            f" No other active fighter with {FACT_STOPPED_MIN}+ fights can say that.")
+        facts.append({"id": "neverStopped", "big": str(a[1]), "label": "UFC fights, never stopped", "text": text,
+                      "fighters": [a[0]]})
+    # Every win a finish.
+    finishers = [r for r in career.values() if r[col("winsTotal")] >= FACT_NO_DECISION_MIN and r[-3] == 0]
+    if finishers:
+        finishers.sort(key=lambda r: (-r[col("winsTotal")], fighters[r[0]][1]))
+        a = finishers[0]
+        facts.append({"id": "noDecisions", "big": str(a[col("winsTotal")]), "label": "UFC wins, none on the cards",
+                      "text": "{0} has never won a UFC fight on the judges' cards: every win is a finish.", "fighters": [a[0]]})
+    # Top 10 on the most statistics boards (career, established fighters only).
+    tens = board_top_tens(board_rows.get("career", []), FACT_COMPLETE_MIN)
+    if tens["places"]:
+        best = sorted(tens["places"].items(), key=lambda kv: (-len(kv[1]), fighters[kv[0]][1]))
+        f, boards = best[0]
+        if len(boards) >= 3 and (len(best) < 2 or len(best[1][1]) < len(boards)):
+            facts.append({"id": "allRounder", "big": f"{len(boards)} of {len(tens['boards'])}",
+                          "label": "top-10 stat boards",
+                          "text": "{0} makes the career top 10 on more statistics boards than anyone with " + str(FACT_COMPLETE_MIN) + "+ measured fights.",
+                          "fighters": [f]})
+    # Busiest: most UFC fights in the last 36 months.
+    busy = sorted(totals.get("l36", []), key=lambda r: (-r[1], fighters[r[0]][1]))
+    if len(busy) >= 2 and busy[0][1] > busy[1][1]:
+        facts.append({"id": "busiest", "big": str(busy[0][1]), "label": "UFC fights in 3 years",
+                      "text": "{0} has fought more often than anyone since " + (as_of - dt.timedelta(days=int(36 * 30.44))).strftime("%B %Y").replace(" 0", " ") + ".",
+                      "fighters": [busy[0][0]]})
+    return facts
 # Windows the BEFN rating can be rebuilt for (owner, 28 Nov 2026): the same blend of results and skills, from only the
 # fights in the window. Career is the headline rating and is not repeated here. last5 is the fighter's own last five.
 RATING_WINDOWS = {"last5": None, "l12": 12, "l24": 24, "l36": 36}
@@ -1321,6 +1463,36 @@ def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_win
         "ratingChange": {k: {"from": v["from"], "rows": [[position[s], *v["fighters"][s]] for s in slugs if s in v["fighters"]]}
                          for k, v in (changes or {}).items()},
         "winChance": {"centre": ufc_ratings.HEADLINE_CENTRE, "k": ufc_ratings.WIN_K},
+    }
+
+
+def build_totals(computed: dict, leaderboards: dict, as_of: dt.date) -> dict:
+    """data/ufc-stats/totals.json: the Totals boards and the Record book, kept out of leaderboards.json (which profiles,
+    fight snapshots and the Fighters hub also load) so only the Analysis boards pay for them. Fighter positions are
+    the same as in leaderboards.json, which the page loads first."""
+    slugs = [f[0] for f in leaderboards["fighters"]]
+    full = {}
+    for key in BOARD_WINDOWS:
+        rows = []
+        for i, slug in enumerate(slugs):
+            c = computed[slug]
+            w = c["windows"].get(key) or aggregate(window_fights(c["history"], as_of, key))
+            fights = w["W"] + w["L"] + w["D"] + w["NC"]
+            if not fights:
+                continue
+            # Three extra columns for the facts only (decision wins, KO/TKO/submission losses, KO/TKO losses).
+            rows.append([i, fights, w["statFights"], *window_totals(w), w["winsBy"]["dec"],
+                         w["finishedLosses"], sum(w["lossesBy"][m] for m in STRIKE_FINISHES)])
+        full[key] = rows
+    return {
+        "schema": SCHEMA, "asOf": as_of.isoformat(), "fighterCount": len(slugs),
+        # Per window, [fighter, UFC fights, fights with full stats, *values in stats order]; time in seconds.
+        # "fights" totals count every UFC fight, "stat" totals only fights with full round statistics.
+        "stats": [{"id": i, "label": l, "group": g, "unit": u, "basis": b} for i, l, g, u, b in TOTAL_STATS],
+        "rowFields": ["fighter", "fights", "statFights", *[t[0] for t in TOTAL_STATS]],
+        "rows": {k: [r[:3 + len(TOTAL_STATS)] for r in rows] for k, rows in full.items()},
+        # Record book: {0}, {1} in text are the fact's fighters (indexes into leaderboards.json fighters).
+        "facts": build_facts(leaderboards["fighters"], full, leaderboards["rows"], as_of),
     }
 
 
