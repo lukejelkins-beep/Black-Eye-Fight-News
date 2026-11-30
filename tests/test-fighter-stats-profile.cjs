@@ -32,7 +32,12 @@ assert.equal(sp.methodText({...stats.fights[1],method:"tko"}),"TKO · R1 2:10");
 assert.equal(sp.methodText({...stats.fights[1],method:"ko_tko"}),"KO/TKO · R1 2:10","an unclassified stoppage keeps the lumped label");
 
 const glance=sp.glance(stats);
-assert.match(glance,/2–1/);assert.match(glance,/50%/);assert.match(glance,/67%/);
+assert.match(glance,/2–1/);assert.match(glance,/50%/);
+// Rounds won needs 45 scored judge-rounds (owner, 1 Dec 2026): 6 is too few, so the tile says so instead of a share.
+assert.doesNotMatch(glance,/67%/);assert.match(glance,/Not enough judged fights \(6 scored rounds\)/);
+const judged={...stats,windows:{...stats.windows,career:{...stats.windows.career,judging:{roundsScored:45,roundsWon:30,roundWinRate:.6667}}}};
+assert.match(sp.glance(judged),/67%<\/strong><span>Rounds won on the cards/);
+assert.match(sp.glance({...judged,departed:true}),/Strike difference per min/,"retired fighters show strike difference");
 assert.match(glance,/Latest bout/);assert.match(glance,/<b>29–28<\/b> sig\. strikes/,"latest bout sums its rounds");
 
 const detail=sp.fightDetail(stats,{boutId:"9"});
