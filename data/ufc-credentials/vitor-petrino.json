@@ -1,0 +1,190 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "vitor-petrino",
+ "name": "Vitor Petrino",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC and Wikipedia agree on full name, birth date/place (Santa Luzia, Brazil) and heavyweight division."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/vitor-petrino"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Vitor_Petrino"
+    }
+   ],
+   "note": "No wrestling credential found on UFC or Wikipedia pages checked."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/vitor-petrino"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Vitor_Petrino"
+    }
+   ],
+   "note": "No submission-grappling credential found on UFC or Wikipedia pages checked."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/vitor-petrino"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Vitor_Petrino"
+    }
+   ],
+   "note": "No judo credential found on UFC or Wikipedia pages checked."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/vitor-petrino"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Vitor_Petrino"
+    }
+   ],
+   "note": "Wikipedia says he started in sanda and Chinese boxing at 13; sanda is not mapped to kickboxing here, see escalation."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/vitor-petrino"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Vitor_Petrino"
+    }
+   ],
+   "note": "Chinese boxing is listed as a starting discipline only; no boxing bout, record or title found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "His Brazilian jiu-jitsu rank is black belt, used for finishing on the ground.",
+     "source_url": "https://ringside24.com/en/persons/vitor-petrino/",
+     "source_name": "Ringside24",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "claimed"
+    },
+    {
+     "text": "His Brazilian jiu-jitsu rank is black belt.",
+     "source_url": "https://verilumia.com/article/petrino-wins-unanimous-decision-over-asplund-at-ufc-vegas-114-39972",
+     "source_name": "Verilumia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/vitor-petrino"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Vitor_Petrino"
+    },
+    {
+     "name": "Ringside24 profile",
+     "checked": "2026-11-29",
+     "url": "https://ringside24.com/en/persons/vitor-petrino/"
+    }
+   ],
+   "note": "Black belt rests on two Tier C sources only; UFC profile lists no BJJ rank. Needs a stronger source. Both sources read from search snippets, not opened directly."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/vitor-petrino"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Vitor_Petrino"
+    }
+   ],
+   "note": "No sambo credential found on UFC or Wikipedia pages checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T05:33:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
