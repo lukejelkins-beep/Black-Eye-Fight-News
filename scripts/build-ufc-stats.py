@@ -1732,7 +1732,7 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
         c = computed.get(slug)
         division = (c["divisionSlug"], c["division"]) if c else (division_slug(latest.get(slug)), latest.get(slug))
         i = len(fighters)
-        fighters.append([slug, per_fighter[slug]["name"], division[0], bool(c)])
+        fighters.append([slug, per_fighter[slug]["name"], division[0], bool(c), int(str(history[0]["date"])[:4])])
         w = aggregate(history)
         fights_n = w["W"] + w["L"] + w["D"] + w["NC"]
         totals.append([i, fights_n, w["statFights"], *window_totals(w), w["winsBy"]["dec"], w["finishedLosses"],
@@ -1750,7 +1750,7 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
     return {
         "schema": SCHEMA, "asOf": as_of.isoformat(), "from": HISTORY_START,
         "minFights": BOARD_MIN_FIGHTS, "minCageSeconds": BOARD_MIN_SECONDS,
-        "fighterFields": ["slug", "name", "divisionSlug", "active"], "fighters": fighters,
+        "fighterFields": ["slug", "name", "divisionSlug", "active", "lastYear"], "fighters": fighters,
         "divisions": dict(sorted(labels.items())),
         "rowFields": ["fighter", "statFights", *[b[0] for b in BOARD_STATS]], "rows": rows,
         "totalStats": [{"id": i, "label": l, "group": g, "unit": u, "basis": b} for i, l, g, u, b in TOTAL_STATS],

@@ -173,3 +173,6 @@
 .befn-record p .befn-name-plain{color:#fff;font-weight:700}
 /* Former UFC champion: the honours belt picture, small, beside the name (owner, 1 Dec 2026) */
 .befn-ex-champ{display:inline-block;width:19px;height:12px;object-fit:contain;vertical-align:-1px;flex:0 0 auto;align-self:center}
+.befn-retired{font:500 12px 'Inter',sans-serif;color:var(--fp-mute,#5c5660);white-space:nowrap}
+.befn-bc-name .befn-retired{flex:0 0 auto}
+.befn-board-name>.befn-retired{font:500 12px/1.1 'Inter',sans-serif;text-transform:none;color:var(--fp-mute,#5c5660)}
