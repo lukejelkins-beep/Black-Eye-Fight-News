@@ -1871,7 +1871,9 @@
   if(c?.W&&Number.isFinite(c.finishRate))keyNumbers.push({value:Math.round(c.finishRate*100)+"%",label:"Finish rate"});
   const l5ko=["ko","tko","ko_tko"].map(k=>l5?.winsBy?.[k]).filter(Number.isInteger);
   if(l5?.fights>=3&&Number.isInteger(l5.winsBy?.ko))keyNumbers.push({value:String(l5ko.reduce((a,b)=>a+b,0)),label:"KO/TKO wins in last "+l5.fights});
-  if(c?.judging&&Number.isFinite(c.judging.roundWinRate))keyNumbers.push({value:Math.round(c.judging.roundWinRate*100)+"%",label:"Rounds won on the cards"});
+  // Retired fighters (owner, 30 Nov 2026): the judges' scorecards cover only the archived fights, a few of a long career,
+  // so their tiles show the strike difference instead of a share of rounds won that would misread as the career's.
+  if(c?.judging&&Number.isFinite(c.judging.roundWinRate)&&!stats?.departed)keyNumbers.push({value:Math.round(c.judging.roundWinRate*100)+"%",label:"Rounds won on the cards"});
   else if(Number.isFinite(c?.rates?.diffPm))keyNumbers.push({value:(c.rates.diffPm>0?"+":"")+c.rates.diffPm.toFixed(2),label:"Strike difference per min"});
   const skills=[];
   if(v2){

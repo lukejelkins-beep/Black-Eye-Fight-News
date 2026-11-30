@@ -373,7 +373,7 @@
   const rows=(h.score?row("BEFN score",(+h.score[0]).toFixed(1),when(h.score[1])):"")+
    (h.rank?row("Best rank","#"+h.rank[0]+(h.rank[1]?" of "+h.rank[1]:""),when(h.rank[2])+" · all rated UFC "+(m.rating.pool==="women"?"women":"men")):"")+
    pct("striking","Striking")+pct("wrestling","Wrestling")+pct("grappling","Grappling")+pct("results","Results");
-  return rows?'<section class="befn-pa-sec befn-pa-build befn-pa-highs"><h3>Career highs <small>best while rated; percentiles out of 100</small></h3>'+rows+'</section>':"";
+  return rows?'<section class="befn-pa-sec befn-pa-build befn-pa-highs"><h3>Career highs <small>best while rated</small></h3>'+rows+'</section>':"";
  }
  function ordinal(n){n=+n;const t=n%100,o=n%10;return n+(t>=11&&t<=13?"th":o===1?"st":o===2?"nd":o===3?"rd":"th");}
  // Score history (owner, 29 Nov 2026): the BEFN score after every UFC fight, on a time axis, with the peak marked.

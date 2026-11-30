@@ -932,7 +932,10 @@ class HistoryKeepsRatings(unittest.TestCase):
             self.assertFalse(active & departed)
             gsp = json.loads((out / "departed" / "georges-st-pierre.json").read_text())
             self.assertTrue(gsp["departed"])
-            self.assertIsNone(gsp["ratings"])
+            # Rated as of his last UFC fight (data/ufc-retired-ratings.json), never in today's pool.
+            self.assertTrue(gsp["ratings"]["retired"])
+            self.assertEqual(gsp["ratings"]["asOfFight"], gsp["lastFight"])
+            self.assertEqual(gsp["careerHighs"]["rank"][0], 1)
             self.assertEqual(gsp["since"], m.HISTORY_START)
             self.assertEqual(gsp["windows"]["career"]["W"], 20)
             without_files = {p.stem for p in (pathlib.Path(without) / "fighters").glob("*.json")}
