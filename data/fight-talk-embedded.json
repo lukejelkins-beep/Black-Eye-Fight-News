@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-11-30T03:58:21.236Z",
-  "checkedAt": "2026-11-30T03:58:21.236Z",
+  "attemptedAt": "2026-11-30T05:20:16.893Z",
+  "checkedAt": "2026-11-30T05:20:16.893Z",
   "windowDays": 28,
-  "articlesChecked": 30,
+  "articlesChecked": 29,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
   "rssArticleCandidates": 44,
   "publisherSourcesConfigured": 33,
-  "linksFound": 25,
-  "newEmbedsVerified": 0,
+  "linksFound": 7,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -18,6 +18,25 @@
   "curatedRejected": 0,
   "curatedPublisherLinked": 2,
   "posts": [
+    {
+      "type": "post",
+      "platform": "Instagram",
+      "sport": "mma",
+      "name": "Original Instagram post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-11-30T03:06:48+00:00",
+      "discoveredAt": "2026-11-30T05:20:16.893Z",
+      "sourcePublisher": "ONE Championship",
+      "evidenceUrl": "https://www.onefc.com/news/become-a-champion-one-day-mohammad-siasarani-targets-redemption-against-hiromi-wajima-at-one-samurai-6/",
+      "summary": "Original social post linked in ONE Championship coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://www.instagram.com/reel/Del2N5SumXI/"
+    },
     {
       "type": "post",
       "platform": "X",
@@ -2316,25 +2335,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/DgFz0F5zxiR/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-11-23T17:00:00+00:00",
-      "discoveredAt": "2026-11-23T17:26:52.507Z",
-      "sourcePublisher": "MMA Fighting",
-      "evidenceUrl": "https://www.mmafighting.com/ufc/523011/islam-makhachev-says-usman-nurmagomedov-merab-dvalishvili-situation-got-blown-way-out-of-proportion",
-      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/p/DgDNatTAmCv/"
     }
   ],
   "seenOriginals": [
@@ -3961,6 +3961,10 @@
     {
       "url": "https://x.com/AliAbdelaziz00/status/2126992231286366333",
       "firstSeen": "2026-11-30T02:52:21.326Z"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Del2N5SumXI/",
+      "firstSeen": "2026-11-30T05:20:16.893Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
