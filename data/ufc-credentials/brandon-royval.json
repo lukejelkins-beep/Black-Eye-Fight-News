@@ -1,0 +1,148 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "brandon-royval",
+ "name": "Brandon Royval",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: Brandon Royval, flyweight, United States (Denver), age 34, 18-9-0; Wikipedia matches."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 2
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/brandon-royval"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Brandon_Royval"
+    }
+   ],
+   "note": "UWW and NCAA not searched; UFC and Wikipedia pages show no wrestling credential."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "ADCC and other grappling event records not checked."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "JudoInside judoka search",
+     "checked": "2026-11-22",
+     "url": "https://www.judoinside.com/judoka/search?name=Royval"
+    }
+   ],
+   "note": "JudoInside search form loaded but showed no results for the name; IJF not checked."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Brandon_Royval"
+    }
+   ],
+   "note": "Wikipedia says he trained Muay Thai by age 15 but gives no competition record; WAKO, IFMA, GLORY, K-1 not checked."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "BoxRec and federations not checked."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile describes him as a BJJ black belt; no promotion year or federation record seen.",
+     "source_url": "https://www.ufc.com/athlete/brandon-royval",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia names Mario Correa as the coach he holds the black belt under, citing the UFC profile, and says he trained BJJ and Muay Thai by age 15.",
+     "source_url": "https://en.wikipedia.org/wiki/Brandon_Royval",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "belt_black",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/brandon-royval"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Brandon_Royval"
+    },
+    {
+     "name": "Tapology (403, did not load)",
+     "checked": "2026-11-22",
+     "url": "https://www.tapology.com/fightcenter/fighters/brandon-royval"
+    }
+   ],
+   "note": "Black belt appears on the UFC profile and Wikipedia (which cites the UFC profile, so not independent). No IBJJF or lineage record opened; Tapology returned 403. Audit 2026-11-29: black belt under Mario 'Busy' Correa confirmed by UFC profile and Wikipedia; no IBJJF record found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "FIAS and WCSF not checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.692Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

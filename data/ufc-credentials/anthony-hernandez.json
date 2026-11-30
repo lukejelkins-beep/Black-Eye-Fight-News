@@ -1,0 +1,198 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "anthony-hernandez",
+ "name": "Anthony Hernandez",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page and Wikipedia agree on name, birth date 18 Oct 1993, Dunnigan, California, and UFC middleweight division."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "claimed",
+   "levels": [
+    "high_school"
+   ],
+   "claims": [
+    {
+     "text": "Wrestled at Woodland High School, leaving the team over grades before graduating in 2011.",
+     "source_url": "https://en.wikipedia.org/wiki/Anthony_Hernandez",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "high_school",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Hernandez"
+    }
+   ],
+   "note": "Only high-school wrestling found; no college, national or pro wrestling record. Single Tier C source."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Hernandez"
+    }
+   ],
+   "note": "No submission-grappling credential found separate from BJJ."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Hernandez"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Hernandez"
+    }
+   ],
+   "note": "No kickboxing credential found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Hernandez"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile lists his BJJ rank as brown belt, alongside a black belt in his gym's MMA system.",
+     "source_url": "https://www.ufc.com/athlete/anthony-hernandez",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "Profile lists a brown belt in Brazilian jiu-jitsu.",
+     "source_url": "https://en.wikipedia.org/wiki/Anthony_Hernandez",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Hernandez"
+    }
+   ],
+   "note": "Brown belt only; no BJJ competition titles found. Marinoble MMA black belt is not a BJJ rank."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Hernandez"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T05:33:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

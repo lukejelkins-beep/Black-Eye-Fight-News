@@ -1,0 +1,165 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "brady-hiestand",
+ "name": "Brady Hiestand",
+ "identity": {
+  "status": "confirmed",
+  "note": "Brady Bam Bam Hiestand, Spokane bantamweight at Sik-Jitsu; UFC page and ESPN TUF 29 roster agree on identity and brown belt."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/brady-hiestand"
+    }
+   ],
+   "note": "No wrestling credential found in UFC page or ESPN roster; an unreliable web bio claiming school/college wrestling was not used."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/brady-hiestand"
+    }
+   ],
+   "note": "No no-gi/adcc grappling credential found separate from BJJ."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/brady-hiestand"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/brady-hiestand"
+    }
+   ],
+   "note": "No kickboxing record or title found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/brady-hiestand"
+    }
+   ],
+   "note": "No boxing bout or title found; pad work in training footage is training-only."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "belt_blue",
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "Hiestand holds a brown belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/brady-hiestand",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "Hiestand was listed as a brown belt in BJJ on the TUF 29 team roster.",
+     "source_url": "https://espnpressroom.com/press-release/meet-the-team-of-the-return-of-the-ultimate-fighter-team-volkanovski-vs-team-ortega/",
+     "source_name": "ESPN Press Room",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2021,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "Hiestand lists a kids blue-belt IBJJF World credential from his youth.",
+     "source_url": "https://www.ufc.com/athlete/brady-hiestand",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_blue",
+     "level_note": "UFC wording is terse; placing and year not stated.",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/brady-hiestand"
+    },
+    {
+     "name": "ESPN Press Room",
+     "checked": "2026-11-29",
+     "url": "https://espnpressroom.com/press-release/meet-the-team-of-the-return-of-the-ultimate-fighter-team-volkanovski-vs-team-ortega/"
+    }
+   ],
+   "note": "Brown belt corroborated by two Tier B hosts (UFC and ESPN, 2021), so verified. Kids IBJJF item is UFC-only and its placing is unstated."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/brady-hiestand"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
