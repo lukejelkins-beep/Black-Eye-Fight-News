@@ -1,0 +1,186 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "austen-lane",
+ "name": "Austen Douglas Lane",
+ "identity": {
+  "status": "confirmed",
+  "note": "Former NFL defensive end, born 9 Nov 1987 Evanston, Illinois; retired from MMA May 2026 per Wikipedia. UFC and Wikipedia agree on identity."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "conflict"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austen-lane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Austen_Lane"
+    }
+   ],
+   "note": "No wrestling credential found. College and NFL honours are American football, not wrestling."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austen-lane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Austen_Lane"
+    }
+   ],
+   "note": "No separate grappling credential found; BJJ belt is recorded under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austen-lane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Austen_Lane"
+    }
+   ],
+   "note": "No judo credential found in UFC or Wikipedia pages."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austen-lane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Austen_Lane"
+    }
+   ],
+   "note": "No kickboxing credential found in UFC or Wikipedia pages."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austen-lane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Austen_Lane"
+    }
+   ],
+   "note": "No competitive boxing credential found. A Murray State article says he practised boxing in a gym; training only, not recorded as a claim."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_blue",
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "Blue belt in Brazilian jiu-jitsu, listed in UFC athlete Q and A as his rank in a martial arts style.",
+     "source_url": "https://www.ufc.com/athlete/austen-lane",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    },
+    {
+     "text": "Purple belt in Brazilian jiu-jitsu, listed in Wikipedia infobox rank field.",
+     "source_url": "https://en.wikipedia.org/wiki/Austen_Lane",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austen-lane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Austen_Lane"
+    }
+   ],
+   "note": "CONFLICT: UFC says blue belt, Wikipedia says purple belt. No date for either, so promotion timing is unverified. Claimed only; one Tier B host."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austen-lane"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Austen_Lane"
+    }
+   ],
+   "note": "No sambo credential found in UFC or Wikipedia pages."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:55:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

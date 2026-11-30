@@ -1,0 +1,179 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "virna-jandiroba",
+ "name": "Virna Jandiroba",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: women's strawweight, Bahia, Brazil, former Invicta FC strawweight champion. BJJ background matches her own UFC Q&A."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/virna-jandiroba"
+    }
+   ],
+   "note": "No background; UWW not searched."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/virna-jandiroba"
+    }
+   ],
+   "note": "No ADCC record; one secondary profile mentions a single recorded grappling bout without detail. ADCC not searched."
+  },
+  "judo": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Her UFC profile says she did judo before taking up BJJ and won some regional titles in it.",
+     "source_url": "https://www.ufc.com/athlete/virna-jandiroba",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Regional judo titles; level, year and belt grade not stated",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/virna-jandiroba"
+    }
+   ],
+   "note": "Regional judo titles only, with no level, year or grade stated; no JudoInside or IJF record found in search."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Her UFC profile records a white/green prajied, the entry-level Muay Thai rank, as her striking grade.",
+     "source_url": "https://www.ufc.com/athlete/virna-jandiroba",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai white/green prajied, an entry-level rank; no bouts or titles stated",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/virna-jandiroba"
+    }
+   ],
+   "note": "Entry-level Muay Thai rank only; no Muay Thai or kickboxing bouts, titles or IFMA/WAKO record found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/virna-jandiroba"
+    }
+   ],
+   "note": "No background; BoxRec not searched."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "world_medal",
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Her UFC profile says she won a BJJ world title as a black belt, plus Pan-American and South American titles.",
+     "source_url": "https://www.ufc.com/athlete/virna-jandiroba",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "world_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "The same profile lists her as a second-degree black belt in BJJ and says she began BJJ competition in 2005.",
+     "source_url": "https://www.ufc.com/athlete/virna-jandiroba",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/virna-jandiroba"
+    }
+   ],
+   "note": "World, Pan-American and South American BJJ titles rest on her self-reported UFC Q&A alone; no IBJJF results page, year or division found, so the world title is not verified."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/virna-jandiroba"
+    }
+   ],
+   "note": "No background; FIAS not searched."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T05:14:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

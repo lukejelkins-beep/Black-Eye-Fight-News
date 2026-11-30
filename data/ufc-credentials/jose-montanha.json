@@ -1,0 +1,153 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "jose-montanha",
+ "name": "Jose Luiz Miranda da Silva",
+ "identity": {
+  "status": "confirmed",
+  "note": "Jose Luiz Miranda da Silva, 'Montanha', b. 25 Aug 1996, heavyweight, Gile Ribeiro Team. UFC slug is jose-montanha-da-silva. Birthplace conflicts: UFC says Nova Olimpia, Tapology/Sportradar say Tangara da Serra."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-montanha-da-silva"
+    }
+   ],
+   "note": "No wrestling credential found."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-montanha-da-silva"
+    }
+   ],
+   "note": "No standalone grappling credential found. BJJ belt and title filed under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-montanha-da-silva"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-montanha-da-silva"
+    }
+   ],
+   "note": "No kickboxing credential found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-montanha-da-silva"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a brown belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/jose-montanha-da-silva",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "State champion in jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/jose-montanha-da-silva",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "State jiu-jitsu champion; UFC lists karate and jiu-jitsu together",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-montanha-da-silva"
+    }
+   ],
+   "note": "Both claims from the UFC profile (single Tier B host), so claimed not verified. MiddleEasy and LastWordOnSports repeat the brown belt but only paraphrase the UFC profile. State title is ambiguous (see ingest notes)."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-montanha-da-silva"
+    }
+   ],
+   "note": "No sambo credential found. UFC lists a state karate title, which is not filed (karate has no slot)."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

@@ -180,8 +180,6 @@
 #fighterDialog.befn-pa-dialog .befn-pa-about summary::-webkit-details-marker{display:none}
 #fighterDialog.befn-pa-dialog .befn-pa-about summary::before{content:"▸";font-size:13px;transition:transform .15s}
 #fighterDialog.befn-pa-dialog .befn-pa-about[open] summary::before{transform:rotate(90deg)}
-/* The amateur card's medal key: its numbers are decorative (aria-hidden) but still at least 12 px. */
-#fighterDialog.befn-pa-dialog .befn-am-medal.is-small{width:22px;height:22px;flex-basis:22px;font-size:12px}
 #fighterDialog.befn-pa-dialog .befn-pa-about ul{margin:0 0 14px;padding-left:18px;font-size:13px;line-height:1.5}
 
 /* Tablet: the rating moves under the name. */

@@ -1,0 +1,192 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "alexander-volkanovski",
+ "name": "Alexander Volkanovski",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: featherweight, Australia (Wollongong), age 38, record 29-4."
+ },
+ "researched": {
+  "date": "2026-11-22",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "claimed",
+   "levels": [
+    "youth"
+   ],
+   "claims": [
+    {
+     "text": "Reported as winning a gold medal in the 62 kg 12/13 age division at the 2001 Australian national schools wrestling competition (Greco-Roman).",
+     "source_url": "https://en.wikipedia.org/wiki/Alexander_Volkanovski",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2001,
+     "level": "youth",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/alexander-volkanovski"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Volkanovski"
+    }
+   ],
+   "note": "UFC page lists a national wrestling gold medal; Wikipedia gives it as Greco-Roman, youth level (12/13 age division, 2001 schools competition). Wrestling Australia and UWW records not opened. Audit 2026-11-29: UFC page corroborates the gold. Youth-level only."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Volkanovski"
+    }
+   ],
+   "note": "ADCC not opened."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/alexander-volkanovski"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Volkanovski"
+    }
+   ],
+   "note": "Not mentioned on UFC page or Wikipedia; JudoInside and IJF not opened."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Volkanovski"
+    }
+   ],
+   "note": "No kickboxing credentials on pages read; only training camps mentioned. WAKO, K-1 and GLORY not opened."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Reported to have had one professional boxing bout, a four-round unanimous decision win over Dillon Bargero in Hurstville on 17 April 2015.",
+     "source_url": "https://en.wikipedia.org/wiki/Alexander_Volkanovski",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2015,
+     "level": "pro",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "BoxRec (403)",
+     "checked": "2026-11-22",
+     "url": "https://boxrec.com/en/box-pro/Alexander_Volkanovski"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Volkanovski"
+    }
+   ],
+   "note": "BoxRec returned 403 so the pro bout is cited via Wikipedia only (which references BoxRec). Audit 2026-11-29: date conflict — Wikipedia says 17 Apr 2015, Grokipedia says 15 Apr; no BoxRec page found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Reported as promoted to BJJ black belt by his coach Joe Lopez at Freestyle MMA, announced in December 2021.",
+     "source_url": "https://jitsmagazine.com/ufc-champion-alexander-volkanovski-promoted-to-bjj-black-belt",
+     "source_name": "JITS Magazine",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": 2021,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/alexander-volkanovski"
+    },
+    {
+     "name": "JITS Magazine",
+     "checked": "2026-11-22",
+     "url": "https://jitsmagazine.com/ufc-champion-alexander-volkanovski-promoted-to-bjj-black-belt"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Volkanovski"
+    }
+   ],
+   "note": "UFC page says brown belt; JITS Magazine and Wikipedia report a black belt promotion in December 2021. The UFC page appears outdated. No federation or lineage record found. Promotion came from his own gym coach, announced on Instagram. Audit 2026-11-29: black belt Dec 2021 confirmed; brown outdated."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Volkanovski"
+    }
+   ],
+   "note": "FIAS not opened; nothing found on pages read."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.684Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

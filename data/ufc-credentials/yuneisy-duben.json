@@ -1,0 +1,188 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "yuneisy-duben",
+ "name": "Yuneisy Duben",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page confirms Venezuelan women's flyweight Yuneisy Duben; no identity ambiguity found."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "claimed",
+   "levels": [
+    "national_champion"
+   ],
+   "claims": [
+    {
+     "text": "National Wrestling Champion in amateur competition.",
+     "source_url": "https://www.ufc.com/athlete/yuneisy-duben",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yuneisy-duben"
+    }
+   ],
+   "note": "Single UFC Tier B claim; no event, year or governing body given in the source text."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Blue belt in luta livre.",
+     "source_url": "https://www.ufc.com/athlete/yuneisy-duben",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "other",
+     "level_note": "Blue belt in luta livre",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yuneisy-duben"
+    },
+    {
+     "name": "Action Network",
+     "checked": "2026-11-30",
+     "url": "https://www.actionnetwork.com/mma/ufc-contender-series-week-4-odds-picks-predictions-tuesday-september-3"
+    }
+   ],
+   "note": "Luta livre filed under grappling per precedent. Action Network belt-year detail not filed (not a listed Tier B host)."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yuneisy-duben"
+    }
+   ],
+   "note": "No judo credential found; UFC athlete page lists no judo rank, title or placing."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yuneisy-duben"
+    }
+   ],
+   "note": "No kickboxing credential found; UFC athlete page lists no kickboxing rank, title or placing."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yuneisy-duben"
+    }
+   ],
+   "note": "No boxing credential found; UFC athlete page lists no boxing rank, title or placing."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "national_champion",
+    "belt_blue"
+   ],
+   "claims": [
+    {
+     "text": "National BJJ Champion in amateur competition.",
+     "source_url": "https://www.ufc.com/athlete/yuneisy-duben",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Blue belt in BJJ.",
+     "source_url": "https://www.ufc.com/athlete/yuneisy-duben",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yuneisy-duben"
+    },
+    {
+     "name": "Action Network",
+     "checked": "2026-11-30",
+     "url": "https://www.actionnetwork.com/mma/ufc-contender-series-week-4-odds-picks-predictions-tuesday-september-3"
+    }
+   ],
+   "note": "Two UFC Tier B claims on one host; no IBJJF profile found. Action Network belt-year detail not filed."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yuneisy-duben"
+    }
+   ],
+   "note": "No sambo credential found; UFC athlete page lists no sambo rank, title or placing."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T21:30:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

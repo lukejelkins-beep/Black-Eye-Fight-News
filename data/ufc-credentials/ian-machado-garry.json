@@ -1,0 +1,193 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "ian-machado-garry",
+ "name": "Ian Machado Garry",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: Ireland (Dublin), age 29, welterweight, 17-2-0, Team Garry."
+ },
+ "researched": {
+  "date": "2026-11-22",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/ian-machado-garry"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ian_Machado_Garry"
+    }
+   ],
+   "note": "Not mentioned on UFC page or Wikipedia; UWW and NCAA not opened."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/ian-machado-garry"
+    }
+   ],
+   "note": "ADCC records not opened."
+  },
+  "judo": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "His UFC profile says he reached judo black belt by age 18, roughly 2015 to 2016; no federation record was found.",
+     "source_url": "https://www.ufc.com/athlete/ian-machado-garry",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": 2015,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia repeats the judo black belt at 18 and says he took up judo after McGregor raised MMA's profile in Ireland.",
+     "source_url": "https://en.wikipedia.org/wiki/Ian_Machado_Garry",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2015,
+     "level": "belt_black",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/ian-machado-garry"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ian_Machado_Garry"
+    },
+    {
+     "name": "JudoInside judoka search (no usable result)",
+     "checked": "2026-11-22",
+     "url": "https://www.judoinside.com/judoka/search?name=Garry"
+    }
+   ],
+   "note": "Black belt by 18 comes from his own UFC profile and Wikipedia; JudoInside search form returned no result list, so no federation record was seen. Audit 2026-11-29: JudoInside still no record."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ian_Machado_Garry"
+    }
+   ],
+   "note": "Only a Muay Thai gym affiliation noted; WAKO, GLORY and K-1 not opened."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "youth"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile says he began boxing at age 10 and reports more than 300 boxing bouts; level and records are not given.",
+     "source_url": "https://www.ufc.com/athlete/ian-machado-garry",
+     "source_name": "UFC.com",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "youth",
+     "display": "claimed"
+    },
+    {
+     "text": "Began boxing at age 10, had over 300 boxing matches and won multiple youth boxing titles.",
+     "source_url": "https://www.ufc.com/athlete/ian-machado-garry",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "youth",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/ian-machado-garry"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ian_Machado_Garry"
+    },
+    {
+     "name": "UFC athlete page (audit re-check)",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ian-machado-garry"
+    }
+   ],
+   "note": "Self-reported; BoxRec and Irish federation records not opened. Audit 2026-11-29: UFC confirms boxing from age 10, over 300 matches and multiple youth titles."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ian_Machado_Garry"
+    }
+   ],
+   "note": "No belt listed on UFC page or Wikipedia; IBJJF not opened."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "FIAS not opened."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.688Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

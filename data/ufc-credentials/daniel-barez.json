@@ -1,0 +1,183 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "daniel-barez",
+ "name": "Daniel Barez",
+ "identity": {
+  "status": "confirmed",
+  "note": "Spanish UFC flyweight; UFC athlete page matches name, Valencia origin and flyweight division."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-barez"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No wrestling credential found; the UWW European no-gi third place is filed under grappling, not wrestling."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "continental_medal"
+   ],
+   "claims": [
+    {
+     "text": "Two-time NAGA champion who placed third at a United World Wrestling European no-gi tournament.",
+     "source_url": "https://www.ufc.com/athlete/daniel-barez",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "continental_medal",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-barez"
+    }
+   ],
+   "note": "Combat Edge repeats the UFC list with no added detail, so it does not count toward verified; single UFC source only."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-barez"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No judo rank, title or competition result found in the UFC profile or search results."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Began kickboxing at 13 and became a multiple-time regional kickboxing champion ranked third in Spain.",
+     "source_url": "https://www.ufc.com/athlete/daniel-barez",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Multiple-time regional champion; ranked third in Spain",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-barez"
+    }
+   ],
+   "note": "Single UFC source only, so claimed not verified; no independent kickboxing result found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-barez"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No boxing bout, title or rank found; striking mentions are kickboxing and MMA only."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-barez"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No BJJ belt or BJJ competition result found; NAGA titles are filed under grappling, not BJJ."
+  },
+  "sambo": {
+   "status": "claimed",
+   "levels": [
+    "national_champion"
+   ],
+   "claims": [
+    {
+     "text": "Spanish Combat Sambo Champion.",
+     "source_url": "https://www.ufc.com/athlete/daniel-barez",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-barez"
+    }
+   ],
+   "note": "Single UFC source only, so claimed not verified; no independent sambo result found. BAMMA/MMA titles not filed here."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:57:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

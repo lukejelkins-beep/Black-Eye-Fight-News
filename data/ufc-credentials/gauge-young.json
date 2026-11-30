@@ -1,0 +1,205 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "gauge-young",
+ "name": "Gauge Young",
+ "identity": {
+  "status": "confirmed",
+  "note": "Gauge Dillan Young, 'Gee Money', American UFC lightweight from Sedalia, Missouri; trains at Ignite Jiu-Jitsu & MMA; pro since 2020, UFC debut April 2025."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "claimed",
+   "levels": [
+    "youth"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile says Young began wrestling at age 12 and started kickboxing a few years later.",
+     "source_url": "https://www.ufc.com/athlete/gauge-young",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "youth",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gauge-young"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "Wrestling since age 12 per his UFC Q&A; no school, college or competition result found. Total Apex repeats the UFC account and was not counted as a second source."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gauge-young"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No professional grappling bout found. His BJJ purple belt is filed under bjj, not grappling."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gauge-young"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No judo rank, bout or result found."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Combat Edge records Young knocking out Tater McSpadden in a kickboxing bout at Knuckled Up Promotions in April 2022.",
+     "source_url": "https://combat-edge.com/fighter/gauge-young-5186/",
+     "source_name": "Combat Edge",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2022,
+     "level": "pro",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gauge-young"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    },
+    {
+     "name": "Combat Edge",
+     "checked": "2026-11-29",
+     "url": "https://combat-edge.com/fighter/gauge-young-5186/"
+    },
+    {
+     "name": "Tapology",
+     "checked": "2026-11-29",
+     "url": "https://www.tapology.com/fightcenter/fighters/213571-gauge-young"
+    }
+   ],
+   "note": "One pro kickboxing win, a KO of Tater McSpadden in April 2022; a single bout, so held at claimed pending owner's ruling. Tapology also lists a kickboxing bout, seen only as a snippet."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gauge-young"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No boxing bout, record or title found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile lists Young as holding a purple belt in BJJ.",
+     "source_url": "https://www.ufc.com/athlete/gauge-young",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gauge-young"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "Purple belt per UFC profile. Total Apex repeats the UFC account and was not counted as a second source."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gauge-young"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No sambo rank, bout or result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T08:27:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

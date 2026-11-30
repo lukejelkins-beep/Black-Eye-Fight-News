@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "damian-pinas",
+ "name": "Damian Pinas",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page matches name and division; Wikipedia and Sherdog corroborate identity."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/damian-pinas"
+    }
+   ],
+   "note": "No wrestling school, team, bout or record found; UFC profile mentions only boxing, Muay Thai training and BJJ."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/damian-pinas"
+    }
+   ],
+   "note": "Sherdog reports Pinas submitting black belts in no-gi training; training only, with no grappling tournament or title found."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/damian-pinas"
+    }
+   ],
+   "note": "No judo training, rank, bout or title found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/damian-pinas"
+    }
+   ],
+   "note": "Combat Edge snippet calls kickboxing his foundational art, but no bout or record was found and UFC says boxing came first; stays unknown, needs escalation."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/damian-pinas"
+    }
+   ],
+   "note": "UFC says he began with boxing and had only boxing exhibitions, with no amateur background; exhibitions are not filed as a boxing credential."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_blue"
+   ],
+   "claims": [
+    {
+     "text": "Pinas holds a BJJ blue belt, training under the Nova Uniao team.",
+     "source_url": "https://www.ufc.com/athlete/damian-pinas",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/damian-pinas"
+    }
+   ],
+   "note": "UFC alone (Tier B) lists a BJJ blue belt under Nova Uniao; TheFightLife only paraphrases the UFC Q&A, so it does not count as a second source."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/damian-pinas"
+    }
+   ],
+   "note": "No sambo training, bout, rank or title found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:57:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

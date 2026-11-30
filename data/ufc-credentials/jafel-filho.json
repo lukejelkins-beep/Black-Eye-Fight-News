@@ -1,0 +1,176 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "jafel-filho",
+ "name": "Jafel Filho",
+ "identity": {
+  "status": "confirmed",
+  "note": "Brazilian UFC flyweight, born 5 May 1993; full name Jafel Cavalcante Cordeiro Filho; trains at Nova União."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jafel-filho?language_content_entity=ja"
+    },
+    {
+     "name": "Dynes Pressbox",
+     "checked": "2026-11-29",
+     "url": "https://dynespressbox.com/2025/10/ufc-rio-oliveira-vs-gamrot-full-card-analysis"
+    }
+   ],
+   "note": "No wrestling credential found; previews praise his wrestling inside MMA only."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Won a five-round featherweight grappling bout against Amir Albazi at the Abu Dhabi Extreme Championship by unanimous decision",
+     "source_url": "https://www.dailyprabhat.com/uae-jiu-jitsu-champions-shine-at-abu-dhabi-extreme-championship-in-al-ain/",
+     "source_name": "Daily Prabhat",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": 2024,
+     "level": "pro",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "Daily Prabhat",
+     "checked": "2026-11-29",
+     "url": "https://www.dailyprabhat.com/uae-jiu-jitsu-champions-shine-at-abu-dhabi-extreme-championship-in-al-ain/"
+    }
+   ],
+   "note": "Single ADXC grappling win in 2024; filed as claimed from a Tier C report and flagged for escalation."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jafel-filho?language_content_entity=ja"
+    }
+   ],
+   "note": "No judo rank, title or bout record found in the sources checked."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jafel-filho?language_content_entity=ja"
+    }
+   ],
+   "note": "No kickboxing rank, title or bout record found in the sources checked."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jafel-filho?language_content_entity=ja"
+    }
+   ],
+   "note": "No boxing rank, title or bout record found in the sources checked."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "continental_medal",
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Black belt in jiu-jitsu",
+     "source_url": "https://dynespressbox.com/2025/10/ufc-rio-oliveira-vs-gamrot-full-card-analysis",
+     "source_name": "Dynes Pressbox",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Pan-American jiu-jitsu champion",
+     "source_url": "https://www.ufc.com/athlete/jafel-filho?language_content_entity=ja",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "continental_medal",
+     "level_note": "Pan-American champion; continental_medal is the closest fixed level",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jafel-filho?language_content_entity=ja"
+    },
+    {
+     "name": "Dynes Pressbox",
+     "checked": "2026-11-29",
+     "url": "https://dynespressbox.com/2025/10/ufc-rio-oliveira-vs-gamrot-full-card-analysis"
+    }
+   ],
+   "note": "Black belt from Dynes and Pan-American title from UFC Q&A; each rests on one Tier B source, so bjj stays claimed."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jafel-filho?language_content_entity=ja"
+    }
+   ],
+   "note": "No sambo rank, title or bout record found in the sources checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T08:38:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

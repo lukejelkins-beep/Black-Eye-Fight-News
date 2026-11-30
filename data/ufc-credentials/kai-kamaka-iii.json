@@ -1,0 +1,191 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "kai-kamaka-iii",
+ "name": "Kai Kamaka III",
+ "identity": {
+  "status": "confirmed",
+  "note": "Jonathan Kai Kamaka III, born 5 January 1995 in Ewa Beach, Hawaii; UFC featherweight, Xtreme Couture and 808 Fight Factory; Pearl City High School wrestler."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "verified",
+   "levels": [
+    "high_school"
+   ],
+   "claims": [
+    {
+     "text": "Kamaka won a Hawaii state wrestling championship while at Pearl City High School.",
+     "source_url": "https://combat-edge.com/fighter/kai-kamaka-6951/",
+     "source_name": "Combat Edge",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "high_school",
+     "display": "sourced"
+    },
+    {
+     "text": "InterMat describes Kamaka as a Hawaii state champion who then wrestled at Midland University.",
+     "source_url": "https://intermatwrestle.com/articles.html/mixed-martial-arts/the-wrestling-fans-guide-to-the-mma-weekend-42222-r90088/",
+     "source_name": "InterMat",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "high_school",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kai-kamaka-iii"
+    },
+    {
+     "name": "Combat Edge fighter page",
+     "checked": "2026-11-29",
+     "url": "https://combat-edge.com/fighter/kai-kamaka-6951/"
+    },
+    {
+     "name": "InterMat",
+     "checked": "2026-11-29",
+     "url": "https://intermatwrestle.com/articles.html/mixed-martial-arts/the-wrestling-fans-guide-to-the-mma-weekend-42222-r90088/"
+    }
+   ],
+   "note": "Hawaii state title on two Tier B hosts; InterMat is a wrestling specialist outlet, Tier B by judgement. College wrestling at Midland University is participation, not a separate claim."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kai-kamaka-iii"
+    }
+   ],
+   "note": "No standalone grappling title found; BJJ black belt filed under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kai-kamaka-iii"
+    }
+   ],
+   "note": "No judo rank, title or placement found."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Combat Edge's fight record lists a kickboxing win for Kamaka over Donovan Callruda in 2011.",
+     "source_url": "https://combat-edge.com/fighter/kai-kamaka-6951/",
+     "source_name": "Combat Edge",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2011,
+     "level": "pro",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kai-kamaka-iii"
+    },
+    {
+     "name": "Combat Edge fighter page",
+     "checked": "2026-11-29",
+     "url": "https://combat-edge.com/fighter/kai-kamaka-6951/"
+    }
+   ],
+   "note": "Single pro kickboxing bout only; round and time are not recorded in the source. Filed as claimed per the single-bout rule and flagged needs_escalation. A first kickboxing fight at age 8 is participation, not filed."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kai-kamaka-iii"
+    }
+   ],
+   "note": "No pro boxing bout, title or rank found; Tapology 'Boxing & Wrestling' foundation style is not a credential."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Kamaka holds a black belt in jiu-jitsu under Renato Canuto.",
+     "source_url": "https://www.ufc.com/athlete/kai-kamaka-iii",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kai-kamaka-iii"
+    }
+   ],
+   "note": "Single Tier B source; a preview site repeats the belt but is not a listed Tier B host, so it is not counted."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kai-kamaka-iii"
+    }
+   ],
+   "note": "No sambo rank, title or placement found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:25:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

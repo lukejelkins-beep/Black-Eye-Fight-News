@@ -1,0 +1,158 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "jamahal-hill",
+ "name": "Jamahal Hill",
+ "identity": {
+  "status": "confirmed",
+  "note": "American UFC light heavyweight, born 19 May 1991 in Chicago; former UFC light heavyweight champion, trains at Black Lion BJJ."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jamahal-hill"
+    }
+   ],
+   "note": "No wrestling credential found; he turned down an NCAA basketball career, not wrestling."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jamahal-hill"
+    }
+   ],
+   "note": "No standalone grappling credential found; BJJ training time is not a grappling result."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jamahal-hill"
+    }
+   ],
+   "note": "No judo rank, training or competition found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jamahal-hill"
+    }
+   ],
+   "note": "No kickboxing credential found; his brown belt in the Mmatrix striking system has no slot in the seven disciplines."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jamahal-hill"
+    }
+   ],
+   "note": "No pro or amateur boxing record found; MMA striking success is not a boxing credential."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "Holds a brown belt in Gracie BJJ.",
+     "source_url": "https://www.ufc.com/athlete/jamahal-hill",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "Holds the rank of brown belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Jamahal-Hill-190056/amp",
+     "source_name": "Sherdog",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jamahal-hill"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Jamahal-Hill-190056/amp"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Jamahal_Hill"
+    }
+   ],
+   "note": "Brown belt verified on two Tier B hosts (UFC, Sherdog). Promotion reported Jan 2023 in Wikipedia's references; year not filed."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jamahal-hill"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T08:38:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "julius-walker",
+ "name": "Julius Walker",
+ "identity": {
+  "status": "confirmed",
+  "note": "Julius 'Juice Box' Walker, American UFC light heavyweight from Springfield, Missouri, born 16 July 1999; trains at Team Fusion; played college basketball at Drury University; UFC debut February 2025."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/julius-walker"
+    },
+    {
+     "name": "Cageside Press",
+     "checked": "2026-11-29",
+     "url": "https://cagesidepress.com/2025/02/22/welcome-to-the-ufc-julius-walker/"
+    }
+   ],
+   "note": "No wrestling school, college or competition result found. Cageside Press describes a strong wrestling base and cage wrestling in MMA only, which is an assessment, not a credential."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/julius-walker"
+    },
+    {
+     "name": "Cageside Press",
+     "checked": "2026-11-29",
+     "url": "https://cagesidepress.com/2025/02/22/welcome-to-the-ufc-julius-walker/"
+    }
+   ],
+   "note": "No grappling competition, title or result found outside BJJ; see bjj for his belt."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/julius-walker"
+    }
+   ],
+   "note": "No judo rank, bout or result found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/julius-walker"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/fighter/Julius-Walker-366067"
+    }
+   ],
+   "note": "No kickboxing bout, record or title found. Sherdog lists his style as BJJ and kickboxing, but a style tag alone is not a credential."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/julius-walker"
+    }
+   ],
+   "note": "No boxing bout, record or title found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile lists Walker's belts and ranks in grappling disciplines as a BJJ purple belt.",
+     "source_url": "https://www.ufc.com/athlete/julius-walker",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/julius-walker"
+    },
+    {
+     "name": "FightCardIQ",
+     "checked": "2026-11-29",
+     "url": "https://fightcardiq.com/fighters/julius-walker/"
+    }
+   ],
+   "note": "Purple belt per UFC. FightCardIQ (re-opened at ingest) states the same belt in a compiled bio with no added detail, so it is treated as derivative and does not verify; status stays claimed."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/julius-walker"
+    }
+   ],
+   "note": "No sambo rank, bout or result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:25:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

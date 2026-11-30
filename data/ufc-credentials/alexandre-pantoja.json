@@ -1,0 +1,171 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "alexandre-pantoja",
+ "name": "Alexandre Pantoja",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: Alexandre Pantoja, flyweight, Brazil, age 36, 30-7-0; ESPN bio matches (born 1990-04-16, American Top Team)."
+ },
+ "researched": {
+  "date": "2026-11-22",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/alexandre-pantoja"
+    }
+   ],
+   "note": "UWW and NCAA results were not searched successfully; UFC page only says he trains wrestling at American Top Team, which is not a credential."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "ADCC athlete listing (403, did not load)",
+     "checked": "2026-11-22",
+     "url": "https://adcombat.com/athletes/"
+    }
+   ],
+   "note": "ADCC site returned 403, so no grappling-event record could be checked."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "JudoInside judoka search",
+     "checked": "2026-11-22",
+     "url": "https://www.judoinside.com/judoka/search?name=Pantoja"
+    }
+   ],
+   "note": "JudoInside search page loaded but returned no usable results for the name; IJF not checked. Not enough to call none_found."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Wikipedia says he trained Muay Thai under Helbert Reis in Arraial do Cabo and picked up several wins, with no dates or sanctioning body given.",
+     "source_url": "https://en.wikipedia.org/wiki/Alexandre_Pantoja",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai bouts, unspecified level",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexandre_Pantoja"
+    }
+   ],
+   "note": "Only a Wikipedia mention of Muay Thai training and wins, with no dates or organisation; WAKO, IFMA, GLORY and K-1 not checked."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "BoxRec search (403, did not load)",
+     "checked": "2026-11-22",
+     "url": "https://boxrec.com/en/search?p%5Bfirst_name%5D=Alexandre&p%5Blast_name%5D=Pantoja"
+    }
+   ],
+   "note": "BoxRec returned 403; no boxing record could be checked."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile says he competed in jiu-jitsu before MMA and won state titles in Bahia and Rio de Janeiro; no years or events given.",
+     "source_url": "https://www.ufc.com/athlete/alexandre-pantoja",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "other",
+     "level_note": "state-level jiu-jitsu titles, unspecified years and belt",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia lists him as a BJJ black belt and says he started BJJ at about age 11 at Osvaldo Alves's academy in Copacabana; no promoter or federation record seen.",
+     "source_url": "https://en.wikipedia.org/wiki/Alexandre_Pantoja",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "belt_black",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/alexandre-pantoja"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexandre_Pantoja"
+    },
+    {
+     "name": "IBJJF athlete results (404, did not load)",
+     "checked": "2026-11-22",
+     "url": "https://ibjjf.com/athletes-results?search=Pantoja"
+    }
+   ],
+   "note": "Black belt appears only on Wikipedia (citing a Black Belt Magazine piece I did not open); no IBJJF or federation record, promoter or lineage found. IBJJF pages did not load."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "FIAS and WCSF were not checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.687Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

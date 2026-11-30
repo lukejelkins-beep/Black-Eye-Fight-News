@@ -1,0 +1,200 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "noah-gugnon",
+ "name": "Noah Gugnon",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page and Sherdog agree: French lightweight, born 18 Oct 2000, nickname Guns, fights out of Sarrebourg, France."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/noah-gugnon"
+    },
+    {
+     "name": "Casa de Luta trainer page (gym site)",
+     "checked": "2026-11-29",
+     "url": "https://www.bjjsaarbruecken.de/trainer/"
+    }
+   ],
+   "note": "No wrestling title, placement or rank found. His gym page calls him a freestyle wrestling specialist and wrestling coach; a coaching role and style label are not credentials."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Gugnon lists himself as a purple belt in Luta Livre.",
+     "source_url": "https://www.ufc.com/athlete/noah-gugnon",
+     "source_name": "UFC athlete page",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Luta Livre purple belt",
+     "display": "sourced"
+    },
+    {
+     "text": "His gym lists him as a multiple-time NAGA champion, with no event, year or division given.",
+     "source_url": "https://www.bjjsaarbruecken.de/trainer/",
+     "source_name": "Casa de Luta trainer page",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Multiple NAGA champion; no event, year or division shown",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/noah-gugnon"
+    },
+    {
+     "name": "Casa de Luta trainer page (gym site)",
+     "checked": "2026-11-29",
+     "url": "https://www.bjjsaarbruecken.de/trainer/"
+    }
+   ],
+   "note": "Luta Livre belt filed under grappling at other per the Luta Livre rule. NAGA claim is Tier C with no event detail, so claimed not verified."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/noah-gugnon"
+    }
+   ],
+   "note": "He started training by following his brother into judo as a youngster; participation only, no judo rank or title found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/noah-gugnon"
+    },
+    {
+     "name": "Casa de Luta trainer page (gym site)",
+     "checked": "2026-11-29",
+     "url": "https://www.bjjsaarbruecken.de/trainer/"
+    }
+   ],
+   "note": "No kickboxing title, rank or bout record found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/noah-gugnon"
+    }
+   ],
+   "note": "He followed his brother into boxing before MMA; participation only, no boxing title, rank or bout record found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "Gugnon lists himself as a purple belt in BJJ.",
+     "source_url": "https://www.ufc.com/athlete/noah-gugnon",
+     "source_name": "UFC athlete page",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    },
+    {
+     "text": "His gym lists him as a Brazilian jiu-jitsu purple belt under Abel Simón.",
+     "source_url": "https://www.bjjsaarbruecken.de/trainer/",
+     "source_name": "Casa de Luta trainer page",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/noah-gugnon"
+    },
+    {
+     "name": "Casa de Luta trainer page (gym site)",
+     "checked": "2026-11-29",
+     "url": "https://www.bjjsaarbruecken.de/trainer/"
+    }
+   ],
+   "note": "Tier B plus Tier C (gym site) only; the gym claim cannot lift claimed to verified. No IBJJF result found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/noah-gugnon"
+    },
+    {
+     "name": "Casa de Luta trainer page (gym site)",
+     "checked": "2026-11-29",
+     "url": "https://www.bjjsaarbruecken.de/trainer/"
+    }
+   ],
+   "note": "No sambo title, rank or FIAS profile found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T11:00:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

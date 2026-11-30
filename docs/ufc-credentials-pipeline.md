@@ -1,6 +1,6 @@
 # UFC external credentials pipeline (research only)
 
-Records what each approved UFC fighter has done in wrestling, grappling, judo, kickboxing, boxing, BJJ and sambo, with a source for every claim. It is **not** wired into any page, rating, certificate or score. Credential bonuses stay off (see `ufc-v4-staged-release-control.md`). Unknown or unresearched is never "none".
+Records what each approved UFC fighter has done in wrestling, grappling, judo, kickboxing, boxing, BJJ and sambo, with a source for every claim. It is not wired into any rating, certificate or score. Since 30 Nov 2026 the 783-fighter programme is shown on fighter profiles through reader copies (see Files). Credential bonuses stay off (see `ufc-v4-staged-release-control.md`). Unknown or unresearched is never "none".
 
 ## Files
 - `scripts/ufc-credentials-schema.mjs` — schema constants, claim and record validator, directory check. Offline.
@@ -9,7 +9,9 @@ Records what each approved UFC fighter has done in wrestling, grappling, judo, k
 - `<research folder>/_runs/<run id>/` — `checkpoint.jsonl`, `requests.jsonl` (one line per HTTP request with tokens, searches, cost estimate) and `run-log.json` (totals per pass, outcomes, budget used).
 - `research/ufc-credentials-pilot/_skip-duplicate-identities.json` — extra slugs to skip (read from the run's output folder). The runner also skips every `-N` slug and its base slug.
 - `research/ufc-credentials-pilot/_pilot.json` — the 25-fighter pilot. The `focus` and `ownerCheck` notes are my recollection for the owner to check; they are never sent to a model and are not evidence.
-- Tests: `tests/test-ufc-credentials-schema.mjs`, `tests/test-ufc-credentials-run.mjs` (`node --test`, no network).
+- `data/ufc-credentials/<slug>.json` — the full 783-fighter programme (owner handover, 30 Nov 2026), one file per approved-roster fighter, validated with the research folders. `loneer-kavanagh.json` is filed under a spelling of roster slug `lone-er-kavanagh` (`FILE_SLUG_ALIASES` in the runner).
+- `scripts/build-ufc-credentials-display.mjs` — builds the reader copies the site reads, `data/ufc-credentials-display/<profile slug>.json`, with no notes, sources-checked lists or run history; `--check` fails if they are stale. Display only: no rating, score or certificate reads them.
+- Tests: `tests/test-ufc-credentials-display.mjs` (reader copies, slugs, profile rendering), `tests/test-ufc-credentials-schema.mjs`, `tests/test-ufc-credentials-run.mjs` (`node --test`, no network).
 
 ## Record
 Per discipline: `status` (`none_found`, `claimed`, `verified`, `unknown`), `levels` (derived from claims, from the fixed list below), `claims[]`, and `sources_checked[]`.

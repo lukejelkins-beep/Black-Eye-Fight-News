@@ -1,0 +1,188 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "ateba-gautier",
+ "name": "Ateba Abega Gautier",
+ "identity": {
+  "status": "confirmed",
+  "note": "Cameroonian middleweight, born 10 Apr 2002, Manchester Top Team. UFC and Wikipedia agree on name and identity; birthplace differs, see report."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ateba-gautier"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ateba_Gautier"
+    }
+   ],
+   "note": "No wrestling credential found in UFC or Wikipedia pages. Sambo and Muay Thai are not wrestling."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ateba-gautier"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ateba_Gautier"
+    }
+   ],
+   "note": "No separate grappling credential found; sambo is recorded under sambo, not grappling."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ateba-gautier"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ateba_Gautier"
+    }
+   ],
+   "note": "No judo credential found in UFC or Wikipedia pages."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ateba-gautier"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ateba_Gautier"
+    }
+   ],
+   "note": "No kickboxing claim recorded. Wikipedia reports a UAE Young Muay Thai Championship win; Muay Thai mapping is undecided, so not mapped."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ateba-gautier"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ateba_Gautier"
+    }
+   ],
+   "note": "No boxing credential found in UFC or Wikipedia pages."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ateba-gautier"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ateba_Gautier"
+    }
+   ],
+   "note": "No BJJ belt or title found in UFC or Wikipedia pages."
+  },
+  "sambo": {
+   "status": "verified",
+   "levels": [
+    "continental_medal"
+   ],
+   "claims": [
+    {
+     "text": "Silver medallist at the 2024 African Sambo Championships, combat sambo 88 kg, for Cameroon.",
+     "source_url": "http://sambo.sport/en/news/rezultaty-1-go-dnya-chempionata-afriki-po-sambo-2024/",
+     "source_name": "FIAS",
+     "tier": "A",
+     "retrieved": "2026-11-29",
+     "year": 2024,
+     "level": "continental_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "Silver medallist at the African Sambo Championships 2024, listed as an amateur combat sports accomplishment.",
+     "source_url": "https://www.ufc.com/athlete/ateba-gautier",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2024,
+     "level": "continental_medal",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ateba-gautier"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ateba_Gautier"
+    },
+    {
+     "name": "FIAS",
+     "checked": "2026-11-29",
+     "url": "http://sambo.sport/en/news/rezultaty-1-go-dnya-chempionata-afriki-po-sambo-2024/"
+    }
+   ],
+   "note": "Silver at 2024 African Sambo Championships, combat sambo 88 kg, per FIAS and UFC. FIAS article opened directly at ingest (88 kg: 2. ATEBA Gautier, CMR). Wikipedia says he started sambo at 18."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:55:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

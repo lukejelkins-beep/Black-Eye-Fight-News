@@ -81,9 +81,11 @@ test('page module escapes text and drops non-https source links', () => {
   assert.ok(!html.includes('<img'));
   assert.ok(html.includes('&lt;img'));
   assert.ok(!html.includes('javascript:'));
-  assert.ok(html.includes('is-bronze'));
+  // One credentials design (30 Nov 2026): a flat place number with the medal in words, and plain chips.
+  assert.ok(html.includes('befn-cred-place is-medal') && html.includes('aria-label="Bronze medal"'));
+  assert.ok(!/is-bronze|is-gold|befn-am-medal/.test(html), 'no metallic medal classes');
   const badges = window.BEFNAmateur.badgesHTML({ badges: [{ label: 'Olympic champion', medal: 'gold', highlight: true }] });
-  assert.ok(badges.includes('is-highlight') && badges.includes('is-gold'));
+  assert.ok(badges.includes('class="befn-cred"') && badges.includes('Olympic champion') && !badges.includes('is-highlight'));
   assert.equal(window.BEFNAmateur.slugOf({ name: 'José Aldo' }), 'jose-aldo');
   assert.equal(window.BEFNAmateur.slugOf({ name: "Sean O'Malley", statsSlug: 'sean-omalley' }), 'sean-omalley');
 });
@@ -134,5 +136,5 @@ test('long careers fold after eight rows', () => {
   const html = window.BEFNAmateur.sectionHTML({ rows });
   assert.ok(html.includes('Show all 12 results'));
   assert.equal((html.match(/befn-am-row/g) || []).length, 12);
-  assert.ok(html.includes('befn-am-belt is-black'));
+  assert.ok(html.includes('Black belt') && !html.includes('befn-am-belt'), 'the belt is named in words, no colour bar');
 });

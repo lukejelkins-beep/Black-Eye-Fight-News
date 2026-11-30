@@ -1,0 +1,171 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "shanelle-dyer",
+ "name": "Shanelle Dyer",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page matches name, strawweight division and record."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/shanelle-dyer"
+    }
+   ],
+   "note": "No wrestling credential found; Dyer said her wrestling was not up to par before GB Top Team training."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/shanelle-dyer"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-30",
+     "url": "https://www.sherdog.com/news/articles/Sherdog-Prospect-Watch-Shanelle-Dyer-195064/amp"
+    }
+   ],
+   "note": "No grappling title or medal filed; a Polaris bout and Sub of the Night are a single bout award, not a title."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/shanelle-dyer"
+    }
+   ],
+   "note": "No judo rank, bout or title found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/shanelle-dyer"
+    },
+    {
+     "name": "MMA UK",
+     "checked": "2026-11-30",
+     "url": "https://mmauk.net/2023/03/01/hxmma-7-on-dazn-womens-bouts-in-focus/"
+    },
+    {
+     "name": "Sporf",
+     "checked": "2026-11-30",
+     "url": "https://www.sporf.com/meet-shanelle-dyer-the-fighter-loved-by-tom-hardy-competing-at-hexagone-mma-7/"
+    }
+   ],
+   "note": "No kickboxing credential found; her Muay Thai record is a no-slot discipline, not mapped into kickboxing."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/shanelle-dyer"
+    }
+   ],
+   "note": "No boxing bouts, titles or record found; she chose MMA over boxing as a career."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "Holds a purple belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/shanelle-dyer",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/shanelle-dyer"
+    },
+    {
+     "name": "MMA UK",
+     "checked": "2026-11-30",
+     "url": "https://mmauk.net/2023/03/01/hxmma-7-on-dazn-womens-bouts-in-focus/"
+    },
+    {
+     "name": "Sporf",
+     "checked": "2026-11-30",
+     "url": "https://www.sporf.com/meet-shanelle-dyer-the-fighter-loved-by-tom-hardy-competing-at-hexagone-mma-7/"
+    },
+    {
+     "name": "Dynes Pressbox",
+     "checked": "2026-11-30",
+     "url": "https://dynespressbox.com/2026/03/ufc-london-evloev-vs-murphy-full-card-analysis"
+    }
+   ],
+   "note": "Purple belt on UFC Q&A only; single Tier B claim, so claimed with thin_sources. Older sources show a blue belt (Mar 2023); filed as a superseded rank, conflict flagged per the Garcia/Hughes precedent."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/shanelle-dyer"
+    }
+   ],
+   "note": "No sambo rank, bout or title found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T19:00:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

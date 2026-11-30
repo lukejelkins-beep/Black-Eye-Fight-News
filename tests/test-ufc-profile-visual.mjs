@@ -218,7 +218,7 @@ async function checkProfile(page,profile,screen){
      row.querySelector(".befn-v3-method")?.textContent?.trim()||""
     ]);
    const metrics=d?.querySelectorAll(".befn-pro-ratings .befn-pro-meter").length??0;
-   const credential=d?.querySelector(".befn-top-credentials .befn-credential-list");
+   const credential=d?.querySelector(".befn-top-credentials .befn-cred-list");
    const tiles=[...(d?.querySelectorAll(".befn-pro-stats .befn-pro-tiles > div")||[])];
    // With the stats file the Stats tab is one table against the division average (owner, 28 Nov 2026).
    const statRows=d?.querySelectorAll(".befn-pro-stats .bsp-table .bsp-row").length??0;
@@ -237,8 +237,10 @@ async function checkProfile(page,profile,screen){
     // other link in the dialog must still be absent.
     // The amateur career card's per-result "Source" links (assets/amateur-credentials.js) are shown by design (owner,
     // 2026-11-25: "a 'Source' link" on every result); they are checked on their own below.
-    publicLinks:[...(d?.querySelectorAll("a[href]")||[])].filter(a=>!a.closest(".rn-block")&&!a.matches("a.befn-am-source")).map(a=>a.getAttribute("href")),
-    amateurSourceLinks:[...(d?.querySelectorAll("a.befn-am-source")||[])].map(a=>({href:a.getAttribute("href"),target:a.getAttribute("target"),rel:a.getAttribute("rel")||""})),
+    // The Credentials section's per-claim source links (assets/fighter-credentials.js) are shown by design too (owner
+    // handover, 30 Nov 2026: "verified shows confidently with its source; claimed shows as claimed with its source").
+    publicLinks:[...(d?.querySelectorAll("a[href]")||[])].filter(a=>!a.closest(".rn-block")&&!a.matches("a.befn-am-source,.befn-cred-claims a")).map(a=>a.getAttribute("href")),
+    amateurSourceLinks:[...(d?.querySelectorAll("a.befn-am-source,.befn-cred-claims a")||[])].map(a=>({href:a.getAttribute("href"),target:a.getAttribute("target"),rel:a.getAttribute("rel")||""})),
     relatedNewsLinks:[...(d?.querySelectorAll(".rn-block a[href]")||[])].map(a=>a.getAttribute("href")),
     provenanceText:d?.querySelector(".befn-pro-body")?.textContent||"",
     rect:rect&&{left:rect.left,right:rect.right,width:rect.width},

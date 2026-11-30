@@ -1,0 +1,154 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "adrian-luna-martinetti",
+ "name": "Adrián Luna Martinetti",
+ "identity": {
+  "status": "confirmed",
+  "note": "Full name Juan Adrian Luna Martinetti, born 20 Aug 1995 in Guayaquil, Ecuador. UFC page works under slug juan-martinetti, not adrian-luna-martinetti. UWC bantamweight champion is an MMA title."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-martinetti"
+    }
+   ],
+   "note": "No wrestling rank, title or result on the UFC page; UWW not searched."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "UFC lists participation at the Combat Jiu Jitsu Worlds in 2022 among his accomplishments.",
+     "source_url": "https://www.ufc.com/athlete/juan-martinetti",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2022,
+     "level": "other",
+     "level_note": "Combat Jiu Jitsu Worlds 2022 participation; no placing stated",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-martinetti"
+    }
+   ],
+   "note": "UFC lists CJJ Worlds 2022 participation with no placing; a lone participation with no result is borderline — owner may prefer unknown. Jits Magazine result page hit 429 and is not cited."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-martinetti"
+    }
+   ],
+   "note": "No judo background on the UFC page; JudoInside/IJF not searched."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-martinetti"
+    }
+   ],
+   "note": "No kickboxing record on the UFC page; WAKO not searched."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-martinetti"
+    }
+   ],
+   "note": "No boxing record on the UFC page; BoxRec not searched."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "UFC lists a BJJ brown belt among his martial-arts ranks.",
+     "source_url": "https://www.ufc.com/athlete/juan-martinetti",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-martinetti"
+    }
+   ],
+   "note": "Brown belt per his UFC profile (opened directly). No promoter, date or competition record given, so claimed, not verified."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juan-martinetti"
+    }
+   ],
+   "note": "No sambo background on the UFC page; FIAS not searched."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:40:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

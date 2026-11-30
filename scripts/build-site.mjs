@@ -35,7 +35,9 @@ const COPY_DIRS = ['assets', 'push'];
 // data/sumo/basho-archive and data/sumo/banzuke-release hold one saved tournament or banzuke per
 // file, loaded by the Sumo Basho review and Banzuke changes pages; published with the provider's
 // permission (owner, 24 Nov 2026; docs/design/DECISIONS.md).
-export const DATA_DIRS = ['data/ufc-stats', 'data/sumo/basho-archive', 'data/sumo/banzuke-release'];
+// data/ufc-credentials-display holds reader copies of the credentials programme, one small file per profile, built
+// by scripts/build-ufc-credentials-display.mjs (the research files in data/ufc-credentials are never published).
+export const DATA_DIRS = ['data/ufc-stats', 'data/ufc-credentials-display', 'data/sumo/basho-archive', 'data/sumo/banzuke-release'];
 // Referenced data files that may legitimately be absent. Each needs a reason.
 export const OPTIONAL_DATA = new Map([
   // Placeholders in code comments, not real requests.

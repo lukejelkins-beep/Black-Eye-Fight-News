@@ -1,0 +1,183 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "jake-matthews",
+ "name": "Jake Matthews",
+ "identity": {
+  "status": "confirmed",
+  "note": "Australian UFC welterweight, born 19 Aug 1994 in Melbourne; trains at XLR8 Training Centre, BJJ under Carlos Vieira."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [],
+ "disciplines": {
+  "wrestling": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Silver medallist in the Australian Wrestling Championships.",
+     "source_url": "https://www.ufc.com/athlete/jake-matthews",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Silver at national championships; no champion level applies.",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jake-matthews"
+    }
+   ],
+   "note": "Single-source claim from his UFC Q&A; no second source found for the wrestling silver, so claimed not verified."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jake-matthews"
+    }
+   ],
+   "note": "No standalone grappling credential found; his BJJ titles are filed under bjj, not grappling."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jake-matthews"
+    }
+   ],
+   "note": "No judo rank, training or competition found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jake-matthews"
+    }
+   ],
+   "note": "No kickboxing credential found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jake-matthews"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "national_champion",
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in BJJ under Carlos Vieira.",
+     "source_url": "https://www.ufc.com/athlete/jake-matthews",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Holds the rank of black belt in Brazilian jiu-jitsu under Carlos Vieira.",
+     "source_url": "https://www.sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Jake-Matthews-187060/amp",
+     "source_name": "Sherdog",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Holds multiple state and national titles in BJJ.",
+     "source_url": "https://www.ufc.com/athlete/jake-matthews",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jake-matthews"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Jake-Matthews-187060/amp"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Jake_Matthews_(fighter)"
+    }
+   ],
+   "note": "Black belt verified on two Tier B hosts (UFC, Sherdog). State/national titles rest on the UFC Q&A alone."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jake-matthews"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T08:38:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

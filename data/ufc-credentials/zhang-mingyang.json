@@ -1,0 +1,145 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "zhang-mingyang",
+ "name": "Zhang Mingyang",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page confirms 'Mountain Tiger' Zhang Mingyang, Chinese light heavyweight from Fuyang; no identity ambiguity found."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhang-mingyang?language_content_entity=pt-br&page=1"
+    }
+   ],
+   "note": "No wrestling credential found; UFC page lists Sanda background only, which is a no-slot discipline."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhang-mingyang?language_content_entity=pt-br&page=1"
+    }
+   ],
+   "note": "No grappling credential beyond BJJ found; favourite grappling technique (RNC) is a preference, not a credential."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhang-mingyang?language_content_entity=pt-br&page=1"
+    }
+   ],
+   "note": "No judo credential found; UFC athlete page lists no judo rank, title or placing."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhang-mingyang?language_content_entity=pt-br&page=1"
+    }
+   ],
+   "note": "No kickboxing credential found; Sanda is a no-slot discipline and is not mapped into kickboxing."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhang-mingyang?language_content_entity=pt-br&page=1"
+    }
+   ],
+   "note": "No boxing credential found; UFC athlete page lists no boxing rank, title or placing."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_blue"
+   ],
+   "claims": [
+    {
+     "text": "Blue belt in BJJ.",
+     "source_url": "https://www.ufc.com/athlete/zhang-mingyang?language_content_entity=pt-br&page=1",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhang-mingyang?language_content_entity=pt-br&page=1"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Zhang_Mingyang"
+    }
+   ],
+   "note": "Single UFC Tier B claim. Wikipedia repeats the same blue-belt line at Tier C and was not filed."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhang-mingyang?language_content_entity=pt-br&page=1"
+    }
+   ],
+   "note": "No sambo credential found; UFC athlete page lists no sambo rank, title or placing."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T21:30:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

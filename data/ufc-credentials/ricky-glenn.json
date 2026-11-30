@@ -1,0 +1,186 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "ricky-glenn",
+ "name": "Ricky Glenn",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC and Wikipedia agree on Ricky Glenn, born 12 April 1989 in Marshalltown, Iowa."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "conflict"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricky-glenn?language_content_entity=pt-br&page=2"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricky_Glenn"
+    }
+   ],
+   "note": "One year of high-school wrestling with no placement recorded; participation only, not a credential."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricky-glenn?language_content_entity=pt-br&page=2"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricky_Glenn"
+    }
+   ],
+   "note": "No grappling competition title, rank or result found."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricky-glenn?language_content_entity=pt-br&page=2"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricky_Glenn"
+    }
+   ],
+   "note": "No judo rank, title or result found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricky-glenn?language_content_entity=pt-br&page=2"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricky_Glenn"
+    }
+   ],
+   "note": "No kickboxing bout, title or rank found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricky-glenn?language_content_entity=pt-br&page=2"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricky_Glenn"
+    }
+   ],
+   "note": "Started boxing training at 14; no bout, title or rank found, training only."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown",
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "UFC lists Glenn as holding a BJJ brown belt.",
+     "source_url": "https://www.ufc.com/athlete/ricky-glenn?language_content_entity=pt-br&page=2",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "Glenn was awarded a BJJ black belt by 360 BJJ.",
+     "source_url": "https://en.wikipedia.org/wiki/Ricky_Glenn",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": 2022,
+     "level": "belt_black",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricky-glenn?language_content_entity=pt-br&page=2"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricky_Glenn"
+    }
+   ],
+   "note": "UFC lists a brown belt; Wikipedia lists a black belt awarded in 2022. Both filed; conflict flagged."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricky-glenn?language_content_entity=pt-br&page=2"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricky_Glenn"
+    }
+   ],
+   "note": "No sambo rank, title or result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T11:30:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

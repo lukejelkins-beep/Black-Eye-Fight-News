@@ -1,0 +1,163 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "gabriel-santos",
+ "name": "Gabriel Santos",
+ "identity": {
+  "status": "confirmed",
+  "note": "Brazilian featherweight 'Mosquitinho', born 28 Nov 1996 in Beberibe, Ceara; UFC athlete page, 12-2 record and Chute Boxe affiliation all match."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gabriel-santos"
+    }
+   ],
+   "note": "UFC Q&A mentions wrestling only as part of his weekly training; training-only, so no credential filed."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gabriel-santos"
+    }
+   ],
+   "note": "No separate submission-grappling credential found; his jiu-jitsu titles are filed under BJJ, not duplicated here."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gabriel-santos"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gabriel-santos"
+    }
+   ],
+   "note": "No pro kickboxing record found. UFC Q&A mentions Muay Thai only as training; Muay Thai is not mapped into kickboxing under current rules."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gabriel-santos"
+    }
+   ],
+   "note": "UFC Q&A mentions boxing only as afternoon training and physical preparation; training-only, so no credential filed."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "UFC athlete Q&A lists his jiu-jitsu rank as brown belt.",
+     "source_url": "https://www.ufc.com/athlete/gabriel-santos",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "UFC athlete Q&A lists him as North and Northeast champion in jiu-jitsu among his amateur accomplishments.",
+     "source_url": "https://www.ufc.com/athlete/gabriel-santos",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Regional North and Northeast jiu-jitsu title",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gabriel-santos"
+    },
+    {
+     "name": "ClutchPoints",
+     "checked": "2026-11-29",
+     "url": "https://clutchpoints.com/betting/ufc-jacksonville-odds-david-onama-vs-gabriel-santos-prediction-pick-how-to-watch-6-24-2023"
+    },
+    {
+     "name": "MMA Crazies",
+     "checked": "2026-11-29",
+     "url": "https://mmacrazies.com/from-cowboy-cagefighter-ufc-312-gabriel-santos-jack-jenkins/"
+    }
+   ],
+   "note": "Brown belt per UFC Q&A; a 2023 preview called him a black belt, not filed - conflict needs a ruling. Regional jiu-jitsu title filed as other."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/gabriel-santos"
+    }
+   ],
+   "note": "No sambo credential found. UFC Q&A also lists a 3-0 amateur MMA record, which is not filed under current rules."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T08:17:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

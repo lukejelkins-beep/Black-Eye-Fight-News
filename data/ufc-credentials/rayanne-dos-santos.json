@@ -1,0 +1,156 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "rayanne-dos-santos",
+ "name": "Rayanne dos Santos",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC, Tapology and Sherdog agree on Rayanne Amanda Carmo dos Santos, born 8 June 1995, Belem, Brazil."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/rayanne-dos-santos"
+    }
+   ],
+   "note": "No wrestling credential found in the UFC profile or searches checked."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/rayanne-dos-santos"
+    }
+   ],
+   "note": "No standalone grappling title found; BJJ items are filed under bjj only."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/rayanne-dos-santos"
+    }
+   ],
+   "note": "No judo credential found in the UFC profile or searches checked."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/rayanne-dos-santos"
+    }
+   ],
+   "note": "No kickboxing credential found in the UFC profile or searches checked."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/rayanne-dos-santos"
+    }
+   ],
+   "note": "UFC training note mentions boxing training only; training-only, not a credential."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "world_medal",
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/rayanne-dos-santos",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Finished second in the black-belt adult female rooster division at the 2017 IBJJF World BJJ Championships.",
+     "source_url": "https://njbjj.com/ibjjf-2017-world-bjj-championships-results/",
+     "source_name": "NJBJJ",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": 2017,
+     "level": "world_medal",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/rayanne-dos-santos"
+    },
+    {
+     "name": "NJBJJ",
+     "checked": "2026-11-29",
+     "url": "https://njbjj.com/ibjjf-2017-world-bjj-championships-results/"
+    }
+   ],
+   "note": "B+C shape, so claimed, no thin_sources. UFC also says second place at the Long Beach Worlds, matching the 2017 result."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/rayanne-dos-santos"
+    }
+   ],
+   "note": "No sambo credential found in the UFC profile or searches checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T11:30:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

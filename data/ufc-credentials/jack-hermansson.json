@@ -1,0 +1,194 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "jack-hermansson",
+ "name": "Jack Hermansson",
+ "identity": {
+  "status": "confirmed",
+  "note": "Swedish-born Norwegian middleweight, born 10 June 1988 in Uddevalla, Sweden; fights out of Frontline Academy, Oslo. UFC slug jack-hermansson."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "verified",
+   "levels": [
+    "youth"
+   ],
+   "claims": [
+    {
+     "text": "Wrestled for ten years before turning to MMA in 2008.",
+     "source_url": "https://www.ufc.com/athlete/jack-hermansson",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "youth",
+     "display": "sourced"
+    },
+    {
+     "text": "Began training in Greco-Roman wrestling at age nine.",
+     "source_url": "https://www.sherdog.com/news/articles/5-Defining-Moments-Jack-Hermansson-192537",
+     "source_name": "Sherdog",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "youth",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jack-hermansson"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/articles/5-Defining-Moments-Jack-Hermansson-192537"
+    },
+    {
+     "name": "MMAmania",
+     "checked": "2026-11-29",
+     "url": "https://www.mmamania.com/21753941/jack-hermansson-fighter-breakdown-strengths-weaknesses-marvin-vettori-ufc-vegas-16-espn-mma"
+    }
+   ],
+   "note": "Sherdog and MMAmania say he began Greco-Roman wrestling aged nine; UFC says he wrestled for ten years. No wrestling title found."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jack-hermansson"
+    },
+    {
+     "name": "MMAmania",
+     "checked": "2026-11-29",
+     "url": "https://www.mmamania.com/21753941/jack-hermansson-fighter-breakdown-strengths-weaknesses-marvin-vettori-ufc-vegas-16-espn-mma"
+    }
+   ],
+   "note": "No standalone grappling title found; his MMA submissions are not filed as a grappling credential."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jack-hermansson"
+    }
+   ],
+   "note": "No judo record, title or belt found in the sources checked."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/articles/5-Defining-Moments-Jack-Hermansson-192537"
+    }
+   ],
+   "note": "Muay Thai training is mentioned, but Muay Thai is not mapped into kickboxing, so no kickboxing credential filed."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jack-hermansson"
+    }
+   ],
+   "note": "No boxing record or title found; his striking is described only in MMA terms."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "A Brazilian jiu-jitsu black belt.",
+     "source_url": "https://combat-edge.com/fighter/jack-hermansson-6407/",
+     "source_name": "Combat Edge",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "A black belt in Brazilian jiu-jitsu.",
+     "source_url": "https://en.wikipedia.org/wiki/Jack_Hermansson",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "Combat Edge",
+     "checked": "2026-11-29",
+     "url": "https://combat-edge.com/fighter/jack-hermansson-6407/"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Jack_Hermansson"
+    }
+   ],
+   "note": "Combat Edge and Wikipedia list a BJJ black belt. One low-quality bio says white belt; contradicted by the other sources and flagged as a conflict."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jack-hermansson"
+    }
+   ],
+   "note": "No sambo record, title or belt found in the sources checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T08:38:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

@@ -1303,6 +1303,8 @@ function openFighter(id){shownFighterId=id;if(!dialog.open){const a=document.act
  dialog.classList.add('befn-pro-dialog','befn-pa-dialog');
  ins?.layoutV3Dialog?.();
  if(!f.basic)window.BEFNAmateur?.decorate(dialog,f);
+ // Credentials programme (owner handover, 30 Nov 2026): header chips and the Credentials section, display only.
+ window.BEFNCredentials?.decorate(dialog,f);
  syncFighterPortraits(dialog);
  if(dialog.showModal&&!dialog.open)dialog.showModal();else dialog.setAttribute('open','');
  dialog.scrollTop=0;}

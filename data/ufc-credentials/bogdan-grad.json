@@ -1,0 +1,183 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "bogdan-grad",
+ "name": "Bogdan Grad",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page identifies Bogdan Grad, Austrian featherweight, known as The Unleashed; no standalone Wikipedia athlete page was found in search."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bogdan-grad"
+    }
+   ],
+   "note": "No competitive wrestling record found; Grad says he began training wrestling after a 2015 IMMAF loss, which is training only."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bogdan-grad"
+    }
+   ],
+   "note": "No standalone grappling competition result found; his BJJ brown belt is recorded under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bogdan-grad"
+    }
+   ],
+   "note": "No judo record, rank or result found on the UFC athlete page."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in kickboxing.",
+     "source_url": "https://www.ufc.com/athlete/bogdan-grad",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Listed as holding a kickboxing black belt.",
+     "source_url": "https://combat-edge.com/fighter/bogdan-grad-7791/",
+     "source_name": "Combat Edge",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bogdan-grad"
+    },
+    {
+     "name": "Combat Edge",
+     "checked": "2026-11-29",
+     "url": "https://combat-edge.com/fighter/bogdan-grad-7791/"
+    }
+   ],
+   "note": "UFC lists a kickboxing black belt, repeated by Combat Edge (opened directly at ingest). No WAKO or other kickboxing federation record and no kickboxing bout record found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bogdan-grad"
+    }
+   ],
+   "note": "No boxing bout, title or belt found on the UFC athlete page."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "Holds a brown belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/bogdan-grad",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "Listed as holding a Brazilian jiu-jitsu brown belt.",
+     "source_url": "https://combat-edge.com/fighter/bogdan-grad-7791/",
+     "source_name": "Combat Edge",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bogdan-grad"
+    },
+    {
+     "name": "Combat Edge",
+     "checked": "2026-11-29",
+     "url": "https://combat-edge.com/fighter/bogdan-grad-7791/"
+    }
+   ],
+   "note": "UFC lists a BJJ brown belt, repeated by Combat Edge (opened directly at ingest). An older Cage Fight Series item listed a purple belt, consistent with promotion since."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bogdan-grad"
+    }
+   ],
+   "note": "No sambo record, rank or result found on the UFC athlete page."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

@@ -1,0 +1,174 @@
+// node --test tests/test-ufc-credentials-display.mjs
+// Credentials programme on fighter profiles (owner handover, 30 Nov 2026): the reader copies, slug resolution and the
+// one chip/section design. Offline.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import {fileURLToPath} from 'node:url';
+import {buildAll, displayRecord, headline, outputs, OUT_DIR, PROFILE_OVERRIDES} from '../scripts/build-ufc-credentials-display.mjs';
+import {DATA_DIRS} from '../scripts/build-site.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const {files, report} = buildAll(root);
+const read = rel => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
+
+function page() {
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/fighter-credentials.js'), 'utf8'), {window, fetch: () => Promise.reject(new Error('offline'))});
+  return window.BEFNCredentials;
+}
+const CR = page();
+
+test('committed reader copies match the research files', () => {
+  const want = outputs(files);
+  const dir = path.join(root, OUT_DIR);
+  const have = fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort();
+  assert.deepEqual(have, [...want.keys()].sort());
+  for (const [f, text] of want) assert.equal(fs.readFileSync(path.join(dir, f), 'utf8'), text, f + ' is stale: run node scripts/build-ufc-credentials-display.mjs');
+});
+
+test('every one of the 783 research files is accounted for, and every copy resolves to a profile', () => {
+  assert.equal(report.sourceFiles, 783);
+  assert.deepEqual(report.invalid, []);
+  assert.deepEqual(report.unresolved, []);
+  assert.equal(report.shown + report.nothingToShow + report.notShown.length, 783);
+  const profiles = new Set(fs.readdirSync(path.join(root, 'data/ufc-stats/fighters')).map(f => f.replace(/\.json$/, '')));
+  for (const slug of files.keys()) assert.ok(profiles.has(slug), slug);
+  const slots = Object.values(report.slots).reduce((a, b) => a + b, 0);
+  assert.equal(slots, 783 * 7);
+});
+
+test('slug variants resolve to the right profile', () => {
+  assert.equal(files.get('lone-er-kavanagh')?.name, "Lone'er Kavanagh");
+  assert.ok(!files.has('loneer-kavanagh'));
+  // The flyweight "Bulldog" owns the bruno-silva profile; the Blindado file goes to bruno-silva-blindado.
+  assert.equal(files.get('bruno-silva')?.name, 'Bruno Gustavo da Silva');
+  assert.equal(files.get('bruno-silva-blindado')?.name, 'Bruno Silva');
+  assert.equal(PROFILE_OVERRIDES['carlos-hernandez-7'], null, 'the unclear duplicate is never shown');
+  assert.equal(files.get('carlos-hernandez')?.name, 'Carlos Hernandez');
+  assert.ok(DATA_DIRS.includes(OUT_DIR), 'the copies are published with the site');
+  assert.ok(!DATA_DIRS.includes('data/ufc-credentials'), 'the research files are not');
+});
+
+test('a fighter with all seven disciplines unknown gets no file and draws nothing', () => {
+  const yizha = read('data/ufc-credentials/yizha.json');
+  assert.ok(Object.values(yizha.disciplines).every(d => d.status === 'unknown'));
+  assert.ok(!files.has('yizha'));
+  assert.ok(!read(OUT_DIR + '/index.json').slugs.includes('yizha'));
+  assert.equal(CR.sectionHTML(null), '');
+  assert.equal(CR.heroHTML(null, [], 'yizha'), '');
+});
+
+test('spot checks: Tokkos, Belgaroui, Duben, Reese', () => {
+  const tuco = files.get('tuco-tokkos').disciplines.find(d => d.key === 'bjj');
+  assert.equal(tuco.status, 'verified');
+  assert.equal(tuco.headline, 'BJJ black belt');
+  assert.ok(tuco.conflict, 'the file flags a conflict on the belt (stale brown belt)');
+
+  const yb = files.get('yousri-belgaroui').disciplines.find(d => d.key === 'kickboxing');
+  assert.ok(yb.conflict && yb.claims.length === 4);
+  const ybHTML = CR.sectionHTML(files.get('yousri-belgaroui'));
+  assert.ok(ybHTML.includes('Sources disagree'));
+  for (const c of yb.claims) assert.ok(ybHTML.includes(c.url.replace(/&/g, '&amp;')), 'both sides stay visible: ' + c.source);
+  assert.equal(CR.heroChips(files.get('yousri-belgaroui'), []).length, 0, 'a disputed discipline is not a header chip');
+
+  const yd = files.get('yuneisy-duben');
+  assert.deepEqual(yd.disciplines.map(d => [d.key, d.status, d.singleSource]),
+    [['wrestling', 'claimed', true], ['bjj', 'claimed', true], ['grappling', 'claimed', true]]);
+  assert.match(yd.disciplines.find(d => d.key === 'grappling').claims[0].text, /luta livre/i);
+  assert.ok(CR.sectionHTML(yd).includes('Single source'));
+
+  const zr = files.get('zach-reese').disciplines[0];
+  assert.deepEqual([zr.key, zr.status, zr.headline, zr.singleSource], ['bjj', 'verified', 'BJJ brown belt', false]);
+  assert.deepEqual(zr.claims.map(c => c.source).sort(), ['Dynes Pressbox', 'UFC']);
+  const chip = CR.heroChips(files.get('zach-reese'), [])[0];
+  assert.ok(chip.includes('BJJ brown belt') && !chip.includes('is-claimed'));
+});
+
+test('statuses render honestly', () => {
+  const rec = displayRecord({name: 'Test', identity: {status: 'confirmed'}, flags: [], disciplines: {
+    wrestling: {status: 'verified', levels: ['ncaa_d1'], note: '', claims: [
+      {text: 'NCAA D-I All-American.', source_url: 'https://ncaa.com/x', source_name: 'NCAA', tier: 'A', year: 2015, level: 'ncaa_d1'}]},
+    judo: {status: 'claimed', levels: ['other'], note: '', claims: [
+      {text: 'Trained judo as a teenager.', source_url: 'https://en.wikipedia.org/wiki/T', source_name: 'Wikipedia', tier: 'C', year: null, level: 'other'}]},
+    boxing: {status: 'unknown', levels: [], claims: []},
+    sambo: {status: 'none_found', levels: [], claims: []},
+  }}, 'test');
+  assert.deepEqual(rec.disciplines.map(d => [d.key, d.status]), [['wrestling', 'verified'], ['judo', 'claimed']]);
+  const html = CR.sectionHTML(rec);
+  assert.ok(html.includes('is-verified">Verified') && html.includes('>Claimed<'));
+  assert.ok(html.includes('<small>Wrestling</small><b>NCAA Division I</b>') && html.includes('<b>Judo</b>'), 'discipline above its level, or alone');
+  assert.ok(html.includes('claimed by this source'), 'a Tier C claim says so');
+  assert.ok(!/boxing|sambo/i.test(html.replace(/Brazilian/g, '')), 'unknown and none-found draw nothing');
+  assert.ok(!/no credential|unknown|none found/i.test(html));
+  const chips = CR.heroChips(rec, []);
+  assert.equal(chips.length, 2);
+  assert.ok(chips[0].includes('Wrestling · NCAA D-I') && !chips[0].includes('is-claimed'));
+  assert.ok(chips[1].includes('is-claimed') && chips[1].includes('<small>claimed</small>'));
+});
+
+test('record-level flags that no discipline note places stay on the whole record', () => {
+  const base = {name: 'T', identity: {status: 'confirmed'}, disciplines: {bjj: {status: 'verified', levels: ['belt_black'], note: 'Black belt.',
+    claims: [{text: 'Black belt.', source_url: 'https://ibjjf.com/x', source_name: 'IBJJF', tier: 'A', year: null, level: 'belt_black'}]}}};
+  const r = displayRecord({...base, flags: ['conflict', 'needs_escalation']}, 't');
+  assert.ok(r.conflict && r.underReview && !r.disciplines[0].conflict);
+  const html = CR.sectionHTML(r);
+  assert.ok(html.includes('Sources disagree on part of this record.') && html.includes('still being checked'));
+  assert.ok(CR.heroChips(r, [])[0].includes('is-claimed'), 'an unsettled record is never a confident chip');
+  const unclear = displayRecord({...base, flags: ['identity_unclear'], identity: {status: 'unclear'}}, 't');
+  assert.ok(unclear.identityUnclear);
+  assert.equal(CR.heroChips(unclear, []).length, 0);
+  assert.ok(CR.sectionHTML(unclear).includes('identity is not fully confirmed'));
+});
+
+test('headlines name the belt for jiu-jitsu and the strongest level elsewhere', () => {
+  assert.equal(headline('bjj', ['world_medal', 'belt_black']), 'BJJ black belt');
+  assert.equal(headline('wrestling', ['high_school', 'ncaa_d1']), 'Wrestling · NCAA D-I');
+  assert.equal(headline('judo', ['olympic', 'national_champion']), 'Judo · Olympian');
+  assert.equal(headline('kickboxing', ['other']), 'Kickboxing');
+});
+
+test('text is escaped and only https sources are linked', () => {
+  const rec = {slug: 'x', disciplines: [{key: 'boxing', label: 'Boxing', status: 'claimed', headline: '<b>x</b>', levels: [], singleSource: true,
+    conflict: false, underReview: false, claims: [{text: '<img src=x onerror=alert(1)>', url: 'javascript:alert(1)', source: 'S', tier: 'B', year: null}]}]};
+  const html = CR.sectionHTML(rec);
+  assert.ok(!html.includes('<img') && html.includes('&lt;img') && !html.includes('javascript:') && !html.includes('<b>x</b>'));
+});
+
+test('older credentials use the same chip, with words and no icons', () => {
+  const kinds = [{kind: 'bjj', belt: 'black'}, {kind: 'ncaa', division: 'I', medal: 'gold'}, {kind: 'olympic-judo', participated: true, medal: 'bronze', medalCount: 2},
+    {kind: 'adcc', medal: 'silver'}, {kind: 'sambo', medal: 'gold'}, {kind: 'golden-gloves', level: 'national'}, {kind: 'olympics', medal: 'bronze'}, {kind: 'champion'}];
+  const html = CR.legacyListHTML(kinds);
+  assert.equal((html.match(/class="befn-cred"/g) || []).length, kinds.length);
+  assert.ok(!/\p{Extended_Pictographic}/u.test(html), 'no emoji');
+  assert.deepEqual(kinds.map(CR.legacyLabel), ['BJJ black belt', 'Wrestling · NCAA D-I · Gold medal', 'Judo · Olympian · Bronze medal ×2',
+    'ADCC · Silver medal', 'Sambo · Gold medal', 'Golden Gloves · National', 'Olympic boxing · Bronze medal', 'Former world champion']);
+  // The programme takes precedence per discipline; older credentials fill the disciplines it has nothing on.
+  const rec = files.get('zach-reese');
+  const chips = CR.heroChips(rec, [{kind: 'bjj', belt: 'purple'}, {kind: 'ncaa', division: 'II'}]);
+  assert.equal(chips.length, 2);
+  assert.ok(chips[0].includes('BJJ brown belt') && chips[1].includes('NCAA D-II'));
+});
+
+test('display only: no rating code reads the programme, and the page never writes fighter credentials', () => {
+  for (const f of ['assets/fighter-power-index.js', 'assets/form-rule.js']) {
+    const code = fs.readFileSync(path.join(root, f), 'utf8');
+    assert.ok(!/BEFNCredentials|ufc-credentials/.test(code), f);
+  }
+  const page = fs.readFileSync(path.join(root, 'assets/fighter-credentials.js'), 'utf8');
+  assert.ok(!/\.credentials\s*=/.test(page));
+  for (const rec of files.values()) assert.ok(!('note' in rec) && rec.disciplines.every(d => !('note' in d) && !('sources_checked' in d)));
+});
+
+test('one design: the retired credential tiles and metallic medals are gone from the stylesheets and scripts', () => {
+  const assets = path.join(root, 'assets');
+  for (const f of fs.readdirSync(assets).filter(f => /\.(css|js)$/.test(f))) {
+    const text = fs.readFileSync(path.join(assets, f), 'utf8');
+    assert.ok(!/befn-credential-list|class="befn-credential"|\.befn-credential\[|befn-belt\b|befn-am-medal|befn-am-sheen|befn-am-belt/.test(text), f);
+  }
+  const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(index.includes('assets/fighter-credentials.js') && index.includes('assets/fighter-credentials.css'));
+  assert.ok(index.indexOf('assets/fighter-credentials.js') < index.indexOf('assets/amateur-credentials.js'), 'chips are defined before the amateur badges use them');
+});
