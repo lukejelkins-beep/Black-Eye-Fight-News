@@ -1,0 +1,179 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "danny-barlow",
+ "name": "Danny Barlow",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page matches Memphis-born welterweight/middleweight Danny Barlow, nickname LeftHand2God, Law School MMA."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/danny-barlow"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No wrestling credential found; UFC profile covers basketball and football before fighting, with no wrestling background stated."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/danny-barlow"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No separate grappling credential found; triangle choke is listed only as a favourite technique and BJJ is filed under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/danny-barlow"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/danny-barlow"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No kickboxing credential found; striking is described only through MMA results and a favourite left straight."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/danny-barlow"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No boxing credential found; no BoxRec profile was located and his knockouts are MMA bouts, not boxing bouts."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_blue"
+   ],
+   "claims": [
+    {
+     "text": "Barlow lists a blue belt in Brazilian jiu-jitsu among the ranks and titles he has held.",
+     "source_url": "https://www.ufc.com/athlete/danny-barlow",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    },
+    {
+     "text": "Barlow holds a blue belt in Brazilian jiu-jitsu, earned before his UFC run.",
+     "source_url": "https://combat-edge.com/fighter/danny-barlow-6225/",
+     "source_name": "Combat Edge",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/danny-barlow"
+    },
+    {
+     "name": "Combat Edge",
+     "checked": "2026-11-29",
+     "url": "https://combat-edge.com/fighter/danny-barlow-6225/"
+    }
+   ],
+   "note": "Claimed, not verified: Combat Edge adds no detail beyond the UFC Q&A, so it does not count as an independent second Tier B source. Attitude MMA welterweight title is an MMA title, not filed."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/danny-barlow"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:57:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

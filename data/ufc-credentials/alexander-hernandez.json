@@ -1,0 +1,198 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "alexander-hernandez",
+ "name": "Alexander Hernandez",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: Alexander 'El Gran Chango' Hernandez, lightweight, UTSA business finance graduate. Wikipedia matches full name Alexander Xavier Hernandez, born 1 Oct 1992 in St. Louis, Missouri."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "claimed",
+   "levels": [
+    "high_school"
+   ],
+   "claims": [
+    {
+     "text": "UFC describes him as a high-school wrestler who competed at state and national level, and says he did not compete in college.",
+     "source_url": "https://www.ufc.com/athlete/alexander-hernandez",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "high_school",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alexander-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Hernandez"
+    }
+   ],
+   "note": "Only the UFC page gives the state/national-level description, with no placing, event or year, so it stays claimed and thinly sourced."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alexander-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Hernandez"
+    }
+   ],
+   "note": "No competitive grappling record found on the UFC page or Wikipedia; ADCC records not searched. His BJJ black belt is recorded under bjj, not grappling."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alexander-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Hernandez"
+    }
+   ],
+   "note": "No judo background mentioned on the UFC page or Wikipedia; JudoInside/IJF not searched, so not marked none_found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alexander-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Hernandez"
+    }
+   ],
+   "note": "No kickboxing bout or title was found in opened pages. A snippet-only profile says he trains at Factory X Muay Thai; Muay Thai is noted separately and not mapped to kickboxing."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alexander-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Hernandez"
+    }
+   ],
+   "note": "No boxing background mentioned on the UFC page or Wikipedia; BoxRec not searched, so not marked none_found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "UFC lists a Brazilian jiu-jitsu black belt among his martial-arts ranks.",
+     "source_url": "https://www.ufc.com/athlete/alexander-hernandez",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia likewise records a BJJ black belt for him, with no promoter, date or competition record given.",
+     "source_url": "https://en.wikipedia.org/wiki/Alexander_Hernandez",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alexander-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Hernandez"
+    }
+   ],
+   "note": "Both opened pages agree on the black belt, but neither gives a promoter, date or competition record, so bjj stays claimed, not verified."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alexander-hernandez"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Hernandez"
+    }
+   ],
+   "note": "No sambo background mentioned on the UFC page or Wikipedia; FIAS records not searched, so not marked none_found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:40:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

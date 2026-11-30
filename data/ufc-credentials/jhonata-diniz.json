@@ -1,0 +1,194 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "jhonata-diniz",
+ "name": "Jhonata Diniz",
+ "identity": {
+  "status": "confirmed",
+  "note": "Brazilian heavyweight, born Curitiba 23 Jun 1991; Santa Fe Team / Thai Boxe; former GLORY kickboxer, MMA pro since 2022."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jhonata-diniz"
+    }
+   ],
+   "note": "No wrestling credential found in sources checked."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jhonata-diniz"
+    }
+   ],
+   "note": "No separate grappling competition credential found; ground credential is the BJJ blue belt filed under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jhonata-diniz"
+    }
+   ],
+   "note": "No judo rank, competition or training credential found in sources checked."
+  },
+  "kickboxing": {
+   "status": "verified",
+   "levels": [
+    "national_champion",
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Four-time national champion in kickboxing.",
+     "source_url": "https://www.ufc.com/athlete/jhonata-diniz",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Three-time kickboxing world champion.",
+     "source_url": "https://www.ufc.com/athlete/jhonata-diniz",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "pro",
+     "display": "sourced"
+    },
+    {
+     "text": "Competed in GLORY, taking part in the GLORY 4 Grand Slam heavyweight tournament against Daniel Ghita.",
+     "source_url": "https://glorykickboxing.com/fighters/jhonata-diniz",
+     "source_name": "GLORY Kickboxing",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2012,
+     "level": "pro",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jhonata-diniz"
+    },
+    {
+     "name": "GLORY Kickboxing",
+     "checked": "2026-11-29",
+     "url": "https://glorykickboxing.com/fighters/jhonata-diniz"
+    }
+   ],
+   "note": "Former pro kickboxer with GLORY bouts; UFC lists three world and four national kickboxing titles. Muay Thai black belt not mapped here."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jhonata-diniz"
+    }
+   ],
+   "note": "No pro boxing bouts, titles or ranks found; striking record is kickboxing/Muay Thai, not boxing."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_blue"
+   ],
+   "claims": [
+    {
+     "text": "Ranked at blue belt level for jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/jhonata-diniz",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    },
+    {
+     "text": "Listed as a blue belt in Brazilian jiu-jitsu under Sergio Moraes.",
+     "source_url": "https://en.wikipedia.org/wiki/Jhonata_Diniz",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_blue",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jhonata-diniz"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Jhonata_Diniz"
+    }
+   ],
+   "note": "Blue belt in Brazilian jiu-jitsu per UFC Q&A; Wikipedia adds under Sergio Moraes but cites the UFC listing."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jhonata-diniz"
+    }
+   ],
+   "note": "No sambo rank, competition or training credential found in sources checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T08:50:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

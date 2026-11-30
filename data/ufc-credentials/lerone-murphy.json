@@ -1,0 +1,165 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "lerone-murphy",
+ "name": "Lerone Murphy",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: featherweight, England (Manchester), age 35; matches Wikipedia."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 2
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/lerone-murphy"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Lerone_Murphy"
+    }
+   ],
+   "note": "No wrestling mentioned on UFC page or Wikipedia; UWW and NCAA not opened."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/lerone-murphy"
+    }
+   ],
+   "note": "ADCC not opened."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "JudoInside search",
+     "checked": "2026-11-22",
+     "url": "https://www.judoinside.com/judoka/search?q=Lerone+Murphy"
+    }
+   ],
+   "note": "JudoInside search page loaded but returned only an empty form, so no real search was possible."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/lerone-murphy"
+    }
+   ],
+   "note": "UFC page lists his style as kickboxer, but no record or event was found; WAKO/K-1/GLORY not opened."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "BoxRec search",
+     "checked": "2026-11-22",
+     "url": "https://boxrec.com/en/search"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Lerone_Murphy"
+    }
+   ],
+   "note": "Only brief boxing training via his uncle Oliver Harrison (Manchester boxing trainer); no bouts found. He describes starting MMA at 22 with no previous background."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "Listed as a Brazilian jiu-jitsu purple belt; the Wikipedia infobox sources this to an Instagram post, so it is self-reported.",
+     "source_url": "https://en.wikipedia.org/wiki/Lerone_Murphy",
+     "source_name": "Wikipedia (cites Instagram)",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "belt_purple",
+     "display": "claimed"
+    },
+    {
+     "text": "UFC profile lists a BJJ purple belt, alongside the FCC European featherweight title.",
+     "source_url": "https://www.ufc.com/athlete/lerone-murphy",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "IBJJF athlete results",
+     "checked": "2026-11-22",
+     "url": "https://ibjjf.com/athletes-results"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/lerone-murphy"
+    },
+    {
+     "name": "UFC athlete page (audit re-check)",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/lerone-murphy"
+    }
+   ],
+   "note": "Purple belt is only self-reported; no IBJJF or lineage record found (IBJJF page returned 404)."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "FIAS not opened."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.692Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

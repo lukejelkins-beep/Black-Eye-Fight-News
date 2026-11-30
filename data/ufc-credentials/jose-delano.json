@@ -1,0 +1,151 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "jose-delano",
+ "name": "Jose Delano",
+ "identity": {
+  "status": "confirmed",
+  "note": "Brazilian UFC featherweight, born 11 Sep 1996 in Recife; fights out of Rio de Janeiro at Brazilian Top Team; former Shooto Brazil champion."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-delano"
+    }
+   ],
+   "note": "No wrestling credential found in UFC profile or other sources checked."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-delano"
+    }
+   ],
+   "note": "No grappling credential found. MMA submission wins are not grappling credentials; no BJJ competition title found."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-delano"
+    }
+   ],
+   "note": "No judo credential found in UFC profile or other sources checked."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-delano"
+    },
+    {
+     "name": "Tapology forum",
+     "checked": "2026-11-29",
+     "url": "https://www.tapology.com/forum/threads/88924?page=4"
+    }
+   ],
+   "note": "No kickboxing credential filed. Muay Thai black belt is not mapped to kickboxing per the batch rules; noted here for escalation."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-delano"
+    }
+   ],
+   "note": "No boxing credential found in UFC profile or other sources checked."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "Holds a purple belt in jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/jose-delano",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-delano"
+    },
+    {
+     "name": "Tapology forum",
+     "checked": "2026-11-29",
+     "url": "https://www.tapology.com/forum/threads/88924?page=4"
+    }
+   ],
+   "note": "Purple belt on the UFC athlete page; a Tapology forum post repeats both belts with no added detail and looks derivative, so a single Tier B claim — status claimed."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-delano"
+    }
+   ],
+   "note": "No sambo credential found in UFC profile or other sources checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

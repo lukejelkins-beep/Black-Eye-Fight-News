@@ -1,0 +1,209 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "thomas-petersen",
+ "name": "Thomas Petersen",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page matches DOB 30 Mar 1995, Minnesota heavyweight, Iowa Central; UFC fight-result text spells the surname Peterson once, but slug, page title and LFA/themat use Petersen."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "verified",
+   "levels": [
+    "high_school",
+    "national_champion"
+   ],
+   "claims": [
+    {
+     "text": "Won the NJCAA national championship at 285 lb for Iowa Central, pinning Mario Pena in the final.",
+     "source_url": "https://www.themat.com/news/2017/february/25/iowa-central-claims-team-crown-at-njcaa-with-three-national-champs",
+     "source_name": "USA Wrestling (themat.com)",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": 2017,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "One-time NJCAA national champion, stated in his UFC athlete Q&A.",
+     "source_url": "https://www.ufc.com/athlete/thomas-petersen",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Two-time Minnesota state wrestling champion at Lakeville South High School.",
+     "source_url": "https://news.lfa.com/2022/03/15/lfa-brings-the-heavyweight-championship-to-minnesota-at-lfa-129/",
+     "source_name": "LFA",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "high_school",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/thomas-petersen"
+    },
+    {
+     "name": "USA Wrestling (themat.com)",
+     "checked": "2026-11-30",
+     "url": "https://www.themat.com/news/2017/february/25/iowa-central-claims-team-crown-at-njcaa-with-three-national-champs"
+    },
+    {
+     "name": "LFA",
+     "checked": "2026-11-30",
+     "url": "https://news.lfa.com/2022/03/15/lfa-brings-the-heavyweight-championship-to-minnesota-at-lfa-129/"
+    },
+    {
+     "name": "UFC (feature)",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/news/thomas-petersen-trying-set-example-ufc-vegas-115"
+    }
+   ],
+   "note": "Verified on two Tier B hosts for the NJCAA title (themat + UFC), plus an LFA state-champion claim. NJCAA level filed as national_champion; see owner question."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/thomas-petersen"
+    },
+    {
+     "name": "LFA",
+     "checked": "2026-11-30",
+     "url": "https://news.lfa.com/2022/03/15/lfa-brings-the-heavyweight-championship-to-minnesota-at-lfa-129/"
+    }
+   ],
+   "note": "No grappling credential found; no ADCC or submission-grappling title, belt or placement found."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/thomas-petersen"
+    },
+    {
+     "name": "LFA",
+     "checked": "2026-11-30",
+     "url": "https://news.lfa.com/2022/03/15/lfa-brings-the-heavyweight-championship-to-minnesota-at-lfa-129/"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/thomas-petersen"
+    }
+   ],
+   "note": "No kickboxing credential found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/thomas-petersen"
+    }
+   ],
+   "note": "No boxing credential found; no pro or amateur boxing bout, title or record found for Petersen himself."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_blue"
+   ],
+   "claims": [
+    {
+     "text": "Blue belt in Brazilian jiu-jitsu, stated in his UFC athlete Q&A.",
+     "source_url": "https://www.ufc.com/athlete/thomas-petersen",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/thomas-petersen"
+    },
+    {
+     "name": "Combat Edge",
+     "checked": "2026-11-30",
+     "url": "https://combat-edge.com/fighter/thomas-petersen-9341/"
+    }
+   ],
+   "note": "Single Tier B claim only, so claimed with thin_sources. Combat Edge merely restates the UFC lines and was not filed."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/thomas-petersen"
+    },
+    {
+     "name": "LFA",
+     "checked": "2026-11-30",
+     "url": "https://news.lfa.com/2022/03/15/lfa-brings-the-heavyweight-championship-to-minnesota-at-lfa-129/"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T20:30:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

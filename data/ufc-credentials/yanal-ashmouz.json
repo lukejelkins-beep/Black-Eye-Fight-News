@@ -1,0 +1,162 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "yanal-ashmouz",
+ "name": "Yanal Ashmouz",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page and Wikipedia agree: Israeli lightweight, born 31 Mar 1995, Kfar Kama, 8-2-0."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yanal-ashmouz"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Yanal_Ashmouz"
+    }
+   ],
+   "note": "UFC Q&A describes morning training as 'sparring or wrestling' — training routine, not a credential. ClutchPoints 'relentless wrestling' is style description. No wrestling credential found."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yanal-ashmouz"
+    }
+   ],
+   "note": "No standalone grappling credential found; IBJJL title filed under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yanal-ashmouz"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-30",
+     "url": "https://en.wikipedia.org/wiki/Yanal_Ashmouz"
+    }
+   ],
+   "note": "No judo signal found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yanal-ashmouz"
+    }
+   ],
+   "note": "No kickboxing credential found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yanal-ashmouz"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Won an IBJJL championship in Israel in 2017.",
+     "source_url": "https://www.ufc.com/athlete/yanal-ashmouz",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": 2017,
+     "level": "other",
+     "level_note": "IBJJL championship in Israel; division, belt and weight not stated in source",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yanal-ashmouz"
+    },
+    {
+     "name": "Waged War",
+     "checked": "2026-11-30",
+     "url": "https://wagedwar.com/ufc-athlete/yanal-ashmouz/"
+    },
+    {
+     "name": "ClutchPoints",
+     "checked": "2026-11-30",
+     "url": "https://Clutchpoints.com/betting/quillan-salkilld-vs-yanal-ashmouz-prediction-odds-pick-for-ufc-316"
+    }
+   ],
+   "note": "Single Tier B claim (UFC Q&A). Waged War and ClutchPoints repeat the IBJJL line from the UFC Q&A — derivative, not filed. IBJJL appears to be an Israeli domestic BJJ league, but the body/scope is not pinned down in the source — see needs_escalation."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/yanal-ashmouz"
+    }
+   ],
+   "note": "No sambo signal found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T21:00:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

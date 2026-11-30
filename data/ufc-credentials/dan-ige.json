@@ -1,0 +1,181 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "dan-ige",
+ "name": "Dan Ige",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page and Wikipedia agree on Dan Ige, Hawaiian featherweight, born 6 Aug 1991."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "verified",
+   "levels": [
+    "ncaa_other"
+   ],
+   "claims": [
+    {
+     "text": "Ige lists himself as an NCAA Division III wrestler.",
+     "source_url": "https://www.ufc.com/athlete/dan-ige",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "ncaa_other",
+     "display": "sourced"
+    },
+    {
+     "text": "Ige was a member of Wartburg College's 2011 national championship wrestling squad.",
+     "source_url": "https://go-knights.net/news/2019/12/17/wrestling-former-wartburg-wrestlers-enjoy-success-in-ufc.aspx?print=true",
+     "source_name": "Wartburg College Athletics",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2019,
+     "level": "ncaa_other",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/dan-ige"
+    },
+    {
+     "name": "Wartburg College Athletics",
+     "checked": "2026-11-29",
+     "url": "https://go-knights.net/news/2019/12/17/wrestling-former-wartburg-wrestlers-enjoy-success-in-ufc.aspx?print=true"
+    }
+   ],
+   "note": "UFC lists NCAA D-III wrestler; Wartburg athletics confirms he was on its 2011 national championship wrestling squad."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/dan-ige"
+    }
+   ],
+   "note": "No standalone grappling competition credential found beyond wrestling and BJJ, which are filed separately."
+  },
+  "judo": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "Ige lists a brown belt in judo.",
+     "source_url": "https://www.ufc.com/athlete/dan-ige",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/dan-ige"
+    }
+   ],
+   "note": "Brown belt rests on the UFC Q&A alone; Wikipedia repeats the UFC wording and does not count as a second source."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/dan-ige"
+    }
+   ],
+   "note": "No kickboxing rank or competition record found; one bio mentions improved kickboxing only in general terms."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/dan-ige"
+    }
+   ],
+   "note": "No boxing background found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Ige lists a black belt in Brazilian Jiu-Jitsu.",
+     "source_url": "https://www.ufc.com/athlete/dan-ige",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/dan-ige"
+    }
+   ],
+   "note": "Black belt rests on the UFC Q&A alone; Wikipedia and sponsor bios repeat the same wording and do not count as second sources."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/dan-ige"
+    }
+   ],
+   "note": "No sambo background found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:57:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

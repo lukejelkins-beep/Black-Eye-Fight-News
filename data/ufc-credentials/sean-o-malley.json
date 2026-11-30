@@ -1,0 +1,262 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "sean-o-malley",
+ "name": "Sean O'Malley",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: Sean O'Malley, bantamweight, USA (Helena, Montana), age 32. Wikipedia matched on Helena origin and MMA Lab. Sherdog guessed URL returned a different person, so Sherdog was not used."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 2
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/sean-omalley"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Sean_O%27Malley_(fighter)"
+    },
+    {
+     "name": "KPAX",
+     "checked": "2026-11-22",
+     "url": "https://kpax.com/sports/no-shortcuts-early-jiu-jitsu-training-in-helena-paid-off-for-sean-omalley"
+    }
+   ],
+   "note": "No wrestling credential found in the pages opened. UWW and NCAA databases were not opened. Sources only say he lacked a wrestling background."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Represented Team UFC in the Quintet Ultra submission grappling event in December 2019, a promotional event rather than a ranked championship.",
+     "source_url": "https://www.ufc.com/news/suga-show-set-compete-quintet-ultra-sean-omalley-december-12-fight-pass",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": 2019,
+     "level": "other",
+     "level_note": "invitational promotional grappling event",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia says he placed third of seven in the 155 lb advanced no-gi division at Grappling Industries Phoenix in September 2020; not confirmed elsewhere.",
+     "source_url": "https://en.wikipedia.org/wiki/Sean_O%27Malley_(fighter)",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2020,
+     "level": "other",
+     "level_note": "local open tournament placing",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "ADCC site",
+     "checked": "2026-11-22",
+     "url": "https://adcombat.com/"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Sean_O%27Malley_(fighter)"
+    }
+   ],
+   "note": "Only event participation and a Wikipedia-only placing; no ADCC record found (ADCC site returned 403)."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "JudoInside search",
+     "checked": "2026-11-22",
+     "url": "https://www.judoinside.com/judoka/search?q=O%27Malley"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Sean_O%27Malley_(fighter)"
+    }
+   ],
+   "note": "JudoInside search page did not run a real query; no judo mention in any page opened."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Listed with an unbeaten 4-0 amateur kickboxing record before turning pro in MMA.",
+     "source_url": "https://www.ufc.com/athlete/sean-omalley",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": 2015,
+     "level": "other",
+     "level_note": "amateur kickboxing bouts, unverified",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/sean-omalley"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Sean_O%27Malley_(fighter)"
+    }
+   ],
+   "note": "Amateur record only, from UFC page and Wikipedia; no governing-body record opened."
+  },
+  "boxing": {
+   "status": "verified",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Listed as 2-0 in amateur boxing and 1-0 as a pro boxer.",
+     "source_url": "https://www.ufc.com/athlete/sean-omalley",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": 2016,
+     "level": "pro",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia says his one pro boxing bout was a first-round TKO of David Courtney in Phoenix on 16 July 2016.",
+     "source_url": "https://en.wikipedia.org/wiki/Sean_O%27Malley_(fighter)",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2016,
+     "level": "pro",
+     "display": "claimed"
+    },
+    {
+     "text": "Won his only professional boxing bout, beating David Courtney by first-round TKO (2:59) on 16 July 2016 at the Celebrity Theater, Phoenix.",
+     "source_url": "https://boxrec.com/en/boxer/767424",
+     "source_name": "BoxRec",
+     "tier": "A",
+     "retrieved": "2026-11-29",
+     "year": 2016,
+     "level": "pro",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "BoxRec search",
+     "checked": "2026-11-22",
+     "url": "https://boxrec.com/en/search"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Sean_O%27Malley_(fighter)"
+    },
+    {
+     "name": "BoxRec boxer page",
+     "checked": "2026-11-29",
+     "url": "https://boxrec.com/en/boxer/767424"
+    }
+   ],
+   "note": "BoxRec now confirms the pro bout (checked 2026-11-29): TKO win over David Courtney on 16 July 2016 in Phoenix. Audit 2026-11-29: boxing verified."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "Reported to have been promoted to BJJ brown belt in May 2021 by Augusto Mendes and Tim Welch at Soul Fighters Arizona.",
+     "source_url": "https://sensobjj.com/blogs/graciemag-1/sean-o-malley-promoted-to-brown-belt-in-brazilian-jiu-jitsu",
+     "source_name": "Jiu-Jitsu Times (copy on Senso blog)",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": 2021,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "UFC athlete page currently lists him as a BJJ brown belt.",
+     "source_url": "https://www.ufc.com/athlete/sean-omalley",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": 2021,
+     "level": "belt_brown",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "IBJJF athletes ranking",
+     "checked": "2026-11-22",
+     "url": "https://ibjjf.com/athletes-ranking"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/sean-omalley"
+    }
+   ],
+   "note": "Brown belt reported by UFC page and a 2021 Jiu-Jitsu Times article, but no federation or lineage record opened (IBJJF page did not load). Audit 2026-11-29: brown belt confirmed (May 2021, under Mendes); black-belt claims in low-quality sources refuted, no promotion found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Sean_O%27Malley_(fighter)"
+    }
+   ],
+   "note": "No FIAS or WCSF database was opened; no sambo mention in any page read."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.689Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

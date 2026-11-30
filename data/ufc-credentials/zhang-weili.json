@@ -1,0 +1,212 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "zhang-weili",
+ "name": "Zhang Weili",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC page: Zhang Weili, women's flyweight, China (Hebei), age 37, 26-4; Sherdog matches (Handan, Hebei, born 1989)."
+ },
+ "researched": {
+  "date": "2026-11-22",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/zhang-weili"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Zhang_Weili"
+    }
+   ],
+   "note": "UFC page says she trains wrestling now; no competitive record found. Wikipedia mentions Shuai Jiao (Chinese wrestling) training at age 12 only."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Zhang_Weili"
+    }
+   ],
+   "note": "ADCC not opened."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Zhang_Weili"
+    }
+   ],
+   "note": "JudoInside search page showed only a form, so no actual name lookup; Wikipedia does not mention judo. Audit 2026-11-29: the JudoInside URL filed here was Song Yadong's, not Zhang's; status corrected to unknown, no judo claim."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "pro",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "She trained sanda as a youth in Handan and won several Hebei provincial sanda titles before joining the Jiangsu sanda team, per Wikipedia.",
+     "source_url": "https://en.wikipedia.org/wiki/Zhang_Weili",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "other",
+     "level_note": "provincial sanda titles (Hebei), unverified",
+     "display": "claimed"
+    },
+    {
+     "text": "UFC says she was a sanda athlete before moving to MMA.",
+     "source_url": "https://www.ufc.com/athlete/zhang-weili",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "other",
+     "level_note": "sanda background, no level given",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia lists her as a 2017 Kunlun Fight kickboxing tournament finalist at 52.5 kg who lost the final on decision, and 2-2 in kickboxing.",
+     "source_url": "https://en.wikipedia.org/wiki/Zhang_Weili",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2017,
+     "level": "pro",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Zhang_Weili"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/zhang-weili"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-22",
+     "url": "https://www.sherdog.com/fighter/Weili-Zhang-186663"
+    }
+   ],
+   "note": "Sanda and kickboxing claims rest on Wikipedia and the UFC page; no federation record opened."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "BoxRec search",
+     "checked": "2026-11-22",
+     "url": "https://boxrec.com/en/search?p%5Bfirst_name%5D=Weili&p%5Blast_name%5D=Zhang"
+    }
+   ],
+   "note": "BoxRec returned 403; Wikipedia does not mention boxing."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "UFC states she holds a brown belt in jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/zhang-weili",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia says she started BJJ in 2010 and was promoted to brown belt in 2022 after UFC 281.",
+     "source_url": "https://en.wikipedia.org/wiki/Zhang_Weili",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2022,
+     "level": "belt_brown",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/zhang-weili"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Zhang_Weili"
+    },
+    {
+     "name": "IBJJF athlete profile",
+     "checked": "2026-11-22",
+     "url": "https://ibjjf.com/athletes-profile?name=Zhang+Weili"
+    }
+   ],
+   "note": "UFC page and Wikipedia agree on brown belt; Wikipedia infobox also lists black belt under Pedro Jordao with no year (conflict). No IBJJF or lineage record found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Zhang_Weili"
+    }
+   ],
+   "note": "FIAS not opened; nothing in opened pages mentions sambo."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.688Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

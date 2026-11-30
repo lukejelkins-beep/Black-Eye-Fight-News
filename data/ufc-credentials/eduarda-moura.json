@@ -1,0 +1,152 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "eduarda-moura",
+ "name": "Eduarda Moura",
+ "identity": {
+  "status": "confirmed",
+  "note": "Eduarda 'Ronda' Moura, Brazilian UFC flyweight; began training BJJ in 2018 to lose weight; won UFC contract on Dana White's Contender Series in Aug 2023 and debuted in the UFC in Nov 2023."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/eduarda-moura"
+    }
+   ],
+   "note": "No wrestling background mentioned on the UFC page; no Wikipedia page was found for her and the UWW database was not searched."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/eduarda-moura"
+    }
+   ],
+   "note": "No no-gi or ADCC grappling record mentioned on the UFC page; her BJJ titles are recorded under BJJ, not grappling."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/eduarda-moura"
+    }
+   ],
+   "note": "No judo background mentioned on the UFC page; JudoInside/IJF records not searched."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/eduarda-moura"
+    }
+   ],
+   "note": "UFC lists a blue belt in Muay Thai, but Muay Thai has no discipline slot and mapping to kickboxing is undecided, so no kickboxing claim is made."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/eduarda-moura"
+    }
+   ],
+   "note": "No boxing background mentioned on the UFC page; BoxRec not searched."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Her UFC profile lists her current rank as a brown belt in jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/eduarda-moura",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "Her UFC profile says she was a multiple-time Sergipe state BJJ champion in amateur competition.",
+     "source_url": "https://www.ufc.com/athlete/eduarda-moura",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Sergipe state BJJ champion; state level, not national.",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/eduarda-moura"
+    }
+   ],
+   "note": "Brown belt and multiple Sergipe state BJJ titles rest only on her UFC profile Q&A, a single Tier B host, so the belt is claimed not verified; no IBJJF record was found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/eduarda-moura"
+    }
+   ],
+   "note": "No sambo background mentioned on the UFC page; FIAS records not searched."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:20:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "daniel-santos",
+ "name": "Daniel Santos",
+ "identity": {
+  "status": "confirmed",
+  "note": "Brazilian UFC featherweight Daniel Gustavo Gonzaga Santos, born 12 Mar 1995; UFC and Wikipedia match name and Chute Boxe base."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-santos"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Daniel_Santos_(fighter)"
+    }
+   ],
+   "note": "No wrestling credential found; Sherdog reports him working on wrestling, which is training only."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-santos"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Daniel_Santos_(fighter)"
+    }
+   ],
+   "note": "No grappling competition title or result found separate from his BJJ belt."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-santos"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Daniel_Santos_(fighter)"
+    }
+   ],
+   "note": "No judo rank, title or competition result found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-santos"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Daniel_Santos_(fighter)"
+    }
+   ],
+   "note": "Muay Thai is not mapped to kickboxing: black grade in Muay Thai and 10 amateur Muay Thai wins are not filed here."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-santos"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Daniel_Santos_(fighter)"
+    }
+   ],
+   "note": "No boxing bout, title or rank found; the boxer Daniel Santos is a different person and was ignored."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "Said in 2023 that he was a jiu-jitsu brown belt if a fight went to the ground.",
+     "source_url": "https://www.Sherdog.com/news/articles/Narrow-Margins-190106",
+     "source_name": "Sherdog",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2023,
+     "level": "belt_brown",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.Sherdog.com/news/articles/Narrow-Margins-190106"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-santos"
+    }
+   ],
+   "note": "Conflict: UFC Q&A still lists a purple belt; Sherdog 2023 direct quote says brown. Filed brown as later self-report; needs escalation."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/daniel-santos"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Daniel_Santos_(fighter)"
+    }
+   ],
+   "note": "No sambo rank, title or competition result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:57:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "joaquim-silva",
+ "name": "Joaquim Silva",
+ "identity": {
+  "status": "confirmed",
+  "note": "Brazilian UFC lightweight Joaquim Antonio Magalhaes da Silva, born 5 Feb 1989 in Anapolis, Goias; nickname Netto BJJ; UFC and Sherdog agree on identity."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/joaquim-silva"
+    }
+   ],
+   "note": "No wrestling credential found in the UFC profile or other sources checked."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/joaquim-silva"
+    }
+   ],
+   "note": "No standalone grappling credential found. BJJ black belt is filed under bjj; nickname Netto BJJ reflects that, not a separate grappling title."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/joaquim-silva"
+    }
+   ],
+   "note": "No judo credential found in the UFC profile or other sources checked."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/joaquim-silva"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Joaquim_Silva_(fighter)"
+    }
+   ],
+   "note": "No kickboxing credential found. UFC lists a Muay Thai black kruang and state Muay Thai title; Muay Thai is not mapped into kickboxing, see escalations."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/joaquim-silva"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Joaquim_Silva_(fighter)"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/articles/The-Film-Room-Joaquim-Silva-159467"
+    }
+   ],
+   "note": "No boxing credential found. Sources say he trained in boxing as a teenager before MMA; training only, no bouts or titles evidenced."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "belt_black",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in Brazilian jiu-jitsu, listed among his martial-arts ranks on his UFC athlete page.",
+     "source_url": "https://www.ufc.com/athlete/joaquim-silva",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Described as a black belt in jiu-jitsu in a Sherdog pre-fight profile.",
+     "source_url": "https://www.sherdog.com/news/articles/The-Film-Room-Joaquim-Silva-159467",
+     "source_name": "Sherdog",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Regional jiu-jitsu champion in Brazil's Center-East region, winning the title at purple belt and again at brown belt.",
+     "source_url": "https://www.ufc.com/athlete/joaquim-silva",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Center-East regional jiu-jitsu champion at purple and brown belts",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/joaquim-silva"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/articles/The-Film-Room-Joaquim-Silva-159467"
+    }
+   ],
+   "note": "Black belt verified by UFC and Sherdog on different hosts. UFC also lists a Center-East regional JJ title at purple and brown belts; read as BJJ given the belt colours."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/joaquim-silva"
+    }
+   ],
+   "note": "No sambo credential found in the UFC profile or other sources checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T08:50:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

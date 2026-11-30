@@ -1,0 +1,222 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "dricus-du-plessis",
+ "name": "Dricus Du Plessis",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: South Africa (Welkom), age 32, middleweight, 24-3-0."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 2
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/dricus-du-plessis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Dricus_du_Plessis"
+    }
+   ],
+   "note": "Wrestling from age 12 is training background only (UFC profile); no competition result found."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/dricus-du-plessis"
+    }
+   ],
+   "note": "ADCC records not opened; no grappling mention on pages read."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/dricus-du-plessis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Dricus_du_Plessis"
+    }
+   ],
+   "note": "Judo from age 5 is training background only (UFC profile); no competition record or rank found."
+  },
+  "kickboxing": {
+   "status": "verified",
+   "levels": [
+    "world_medal",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile says he became South Africa's first WAKO K-1 world champion as a teenager.",
+     "source_url": "https://www.ufc.com/athlete/dricus-du-plessis",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": 2012,
+     "level": "world_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia says he won gold at the 2012 WAKO Junior World Championships, K-1 rules, -86 kg.",
+     "source_url": "https://en.wikipedia.org/wiki/Dricus_du_Plessis",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2012,
+     "level": "world_medal",
+     "display": "claimed"
+    },
+    {
+     "text": "UFC profile and Wikipedia state an unbeaten 33-0 amateur K-1 record, 30 by knockout.",
+     "source_url": "https://www.ufc.com/athlete/dricus-du-plessis",
+     "source_name": "UFC.com",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "other",
+     "level_note": "amateur K-1 record, self-reported",
+     "display": "claimed"
+    },
+    {
+     "text": "Won WAKO Cadets and Juniors World Championships gold in K-1, junior men -86 kg, in Bratislava in September 2012, beating Akos Gyemengyi of Hungary in the final; South Africa's first WAKO gold.",
+     "source_url": "https://www.wako.sport/post/all-official-results-of-cadets-juniors-world-championships",
+     "source_name": "WAKO",
+     "tier": "A",
+     "retrieved": "2026-11-29",
+     "year": 2012,
+     "level": "world_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "Reported amateur K-1 record of 33-0 with 30 knockouts.",
+     "source_url": "https://en.wikipedia.org/wiki/Dricus_du_Plessis",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "33-0 amateur K-1 record, 30 KO, as reported",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/dricus-du-plessis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Dricus_du_Plessis"
+    },
+    {
+     "name": "WAKO results index",
+     "checked": "2026-11-22",
+     "url": "https://www.wako.sport/post/all-official-results-of-cadets-juniors-world-championships"
+    },
+    {
+     "name": "WAKO official results (audit re-check)",
+     "checked": "2026-11-29",
+     "url": "https://www.wako.sport/post/all-official-results-of-cadets-juniors-world-championships"
+    }
+   ],
+   "note": "WAKO junior world gold in K-1 repeated by UFC page and Wikipedia. Audit 2026-11-29: gold confirmed via WAKO official results, so kickboxing is verified. Some sources say he won it aged 17; born 14 January 1994, he was 18 in September 2012, discrepancy unresolved."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/dricus-du-plessis"
+    }
+   ],
+   "note": "BoxRec not opened; no boxing mention on pages read."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/dricus-du-plessis"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Dricus_du_Plessis"
+    }
+   ],
+   "note": "No BJJ black belt found; EssentiallySports reports he holds a black belt in kickboxing, not BJJ."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "FIAS not opened."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.690Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [
+   {
+    "discipline": "wrestling",
+    "reason": "missing_or_invalid_retrieved_date",
+    "source_url": "https://www.ufc.com/athlete/dricus-du-plessis"
+   },
+   {
+    "discipline": "judo",
+    "reason": "missing_or_invalid_retrieved_date",
+    "source_url": "https://www.ufc.com/athlete/dricus-du-plessis"
+   }
+  ],
+  "adjustments": [
+   "wrestling:status_lowered_no_valid_claims",
+   "judo:status_lowered_no_valid_claims"
+  ]
+ }
+}

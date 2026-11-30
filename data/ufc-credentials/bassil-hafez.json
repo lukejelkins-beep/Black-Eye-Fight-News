@@ -1,0 +1,179 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "bassil-hafez",
+ "name": "Bassil Hafez",
+ "identity": {
+  "status": "confirmed",
+  "note": "American welterweight from Philadelphia; UFC and Sherdog agree on identity; no Wikipedia page found."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bassil-hafez"
+    }
+   ],
+   "note": "No competitive wrestling credential found; UFC training note mentions wrestling/BJJ only as training."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Won the 16-man open-weight bracket at Finishers Sub-Only 13 on 8 May 2021, submitting his first two opponents in regulation.",
+     "source_url": "https://jiujitsumarketplace.com/world-of-bjj-may-2021-recap/",
+     "source_name": "JiuJitsuMarketplace",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": 2021,
+     "level": "other",
+     "level_note": "Finishers Sub-Only 13 open-weight bracket",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bassil-hafez"
+    },
+    {
+     "name": "JiuJitsuMarketplace",
+     "checked": "2026-11-29",
+     "url": "https://jiujitsumarketplace.com/world-of-bjj-may-2021-recap/"
+    }
+   ],
+   "note": "Finishers Sub-Only 13 open-weight win, 8 May 2021, single Tier C source, opened directly at ingest; no ADCC or IBJJF result found."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bassil-hafez"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bassil-hafez"
+    }
+   ],
+   "note": "No kickboxing record found. Morning Muay Thai is training only; Muay Thai mapping is undecided, so it is not mapped here."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bassil-hafez"
+    }
+   ],
+   "note": "No boxing bout, title or record found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Listed as a new BJJ black belt in Balance Studios' 10 November 2018 promotion list.",
+     "source_url": "https://www.balancestudios.net/belt-promotions-16-year-anniversary-party-nov-10/",
+     "source_name": "Balance Studios",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": 2018,
+     "level": "belt_black",
+     "display": "claimed"
+    },
+    {
+     "text": "Promoted to first-degree BJJ black belt under Ricardo Migliarese at Balance Studios, shortly before Fury FC 56 in Feb 2022.",
+     "source_url": "https://mymmanews.com/fury-fc-56s-bassil-hafez-on-anthony-ivy-matchup-battling-injurys-ufc-aspirations/",
+     "source_name": "MyMMANews",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": 2022,
+     "level": "belt_black",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bassil-hafez"
+    },
+    {
+     "name": "Balance Studios",
+     "checked": "2026-11-29",
+     "url": "https://www.balancestudios.net/belt-promotions-16-year-anniversary-party-nov-10/"
+    },
+    {
+     "name": "MyMMANews",
+     "checked": "2026-11-29",
+     "url": "https://mymmanews.com/fury-fc-56s-bassil-hafez-on-anthony-ivy-matchup-battling-injurys-ufc-aspirations/"
+    }
+   ],
+   "note": "Black belt under Ricardo Migliarese at Balance Studios, listed 10 Nov 2018; first-degree promotion reported c. Feb 2022 (MyMMANews, opened directly at ingest). Both sources Tier C."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bassil-hafez"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

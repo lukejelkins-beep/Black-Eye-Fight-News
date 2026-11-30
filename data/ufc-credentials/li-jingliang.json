@@ -1,0 +1,176 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "li-jingliang",
+ "name": "Li Jingliang",
+ "identity": {
+  "status": "confirmed",
+  "note": "Li 'The Leech' Jingliang, Chinese UFC welterweight from Tacheng, Xinjiang; trains at China Top Team; pro since 2007; UFC debut May 2014."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/li-jingliang"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Li_Jingliang"
+    }
+   ],
+   "note": "UFC profile says he practiced wrestling and his pre-fighting job was wrestling and Sanda athlete; no placement, title or rank, so participation only."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/li-jingliang"
+    }
+   ],
+   "note": "No grappling event, title or rank found separate from his BJJ record; his China Open wins are filed under BJJ."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/li-jingliang"
+    }
+   ],
+   "note": "No judo rank, bout or result found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/li-jingliang"
+    }
+   ],
+   "note": "No kickboxing bout, record or title found; his Sanda background is not mapped to kickboxing."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/li-jingliang"
+    }
+   ],
+   "note": "Boxing is listed only as his favourite striking technique; no boxing bout, record or title found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple",
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile lists Li as a Brazilian jiu-jitsu black belt.",
+     "source_url": "https://www.ufc.com/athlete/li-jingliang",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "UFC feature says Li received his jiu-jitsu black belt from longtime coach Ruy Menezes after training with him for over ten years.",
+     "source_url": "https://www.ufc.com/news/ufc-248-leech-li-jingliang-vegas-home-is-where-he-is-fighting-neil-magny",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Li won first place in the absolute and 92 kg divisions at the China Open Jiu-jitsu Tournament as a purple belt.",
+     "source_url": "https://en.wikipedia.org/wiki/Li_Jingliang",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": 2013,
+     "level": "belt_purple",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/li-jingliang"
+    },
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/news/ufc-248-leech-li-jingliang-vegas-home-is-where-he-is-fighting-neil-magny"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Li_Jingliang"
+    }
+   ],
+   "note": "Stays claimed: both Tier B claims are on the same host (ufc.com), so they cannot verify; the second adds instructor Ruy Menezes. The 2013 China Open wins were re-verified on the directly re-opened Wikipedia page; status is unchanged."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/li-jingliang"
+    }
+   ],
+   "note": "No sambo rank, bout or result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:45:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

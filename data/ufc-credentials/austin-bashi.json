@@ -1,0 +1,202 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "austin-bashi",
+ "name": "Austin Joseph Bashi",
+ "identity": {
+  "status": "confirmed",
+  "note": "American featherweight, born 29 Sep 2001 West Bloomfield, Michigan, per Tapology via search. UFC athlete page opened directly; no Wikipedia page found."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "claimed",
+   "levels": [
+    "high_school"
+   ],
+   "claims": [
+    {
+     "text": "Two-time All-State wrestler in high school, listed as an amateur accomplishment on UFC athlete page.",
+     "source_url": "https://www.ufc.com/athlete/austin-bashi",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "high_school",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austin-bashi"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/articles/Sherdog-Prospect-Watch-Austin-Bashi-192462"
+    }
+   ],
+   "note": "Single UFC Tier B claim only, so claimed with thin_sources. Sherdog snippet corroborates high-school wrestling but direct open failed with 429."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austin-bashi"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No separate grappling credential found; IBJJF no-gi title is recorded under bjj, not grappling."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austin-bashi"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austin-bashi"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No kickboxing claim recorded. UFC reports two-time Muay Thai national champion; Muay Thai mapping is undecided, so not mapped."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austin-bashi"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "world_medal",
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Brown belt no-gi world champion at IBJJF, listed among titles held on UFC athlete page.",
+     "source_url": "https://www.ufc.com/athlete/austin-bashi",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "world_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "Black belt in jiu-jitsu, listed as his rank in a martial arts style on UFC athlete page.",
+     "source_url": "https://www.ufc.com/athlete/austin-bashi",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austin-bashi"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/articles/Sherdog-Prospect-Watch-Austin-Bashi-192462"
+    }
+   ],
+   "note": "Both claims are UFC only, so claimed not verified. Year of IBJJF title unverified from UFC; Sherdog snippet says December, direct open failed with 429."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/austin-bashi"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:55:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

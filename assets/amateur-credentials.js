@@ -1,4 +1,4 @@
-/* Amateur career on UFC profiles (owner approved option A with metallic medals, 25 Nov 2026).
+/* Amateur career on UFC profiles (owner approved option A, 25 Nov 2026; restyled to the one credentials design, 30 Nov 2026).
  * Data: data/ufc-amateur-credentials.json, built offline from verified research by
  * scripts/build-amateur-credentials.mjs. Adds up to three badges under the record and an
  * "Amateur career" list with one row per result and a link to its source. */
@@ -22,27 +22,28 @@
  }
  function entryFor(f){return data?.fighters?.[slugOf(f)]||null}
 
- function medalHTML(medal,place,small){
-  const cls='befn-am-medal'+(small?' is-small':'')+' is-'+(medal||'none');
+ // One credentials design (owner handover, 30 Nov 2026): the badges are the shared chips (assets/fighter-credentials.js)
+ // and each result shows its place as a flat number with the medal in words. The metallic medals, their sheen
+ // animation and the belt-colour bars are retired.
+ function placeHTML(medal,place){
   const label=medal?MEDALS[medal]+' medal':(place?'Placed '+place:'Competed');
-  return '<span class="'+cls+'" role="img" aria-label="'+esc(label)+'">'+esc(place?String(place):'·')+'</span>';
+  return '<span class="befn-cred-place'+(medal?' is-medal':'')+'" role="img" aria-label="'+esc(label)+'">'+esc(place?String(place):'·')+'</span>';
  }
+ const chip=label=>window.BEFNCredentials?window.BEFNCredentials.chipHTML(label,{kind:'amateur'}):'<span class="befn-cred">'+esc(label)+'</span>';
  function badgesHTML(entry){
   if(!entry?.badges?.length)return '';
-  return '<div class="befn-am-badges" data-befn-amateur-badges>'+entry.badges.map(b=>
-   '<span class="befn-am-badge'+(b.highlight?' is-highlight':'')+'">'+
-   (b.medal?medalHTML(b.medal,{gold:1,silver:2,bronze:3}[b.medal],true):'')+esc(b.label)+'</span>').join('')+'</div>';
+  return '<div class="befn-cred-list befn-am-badges" data-befn-amateur-badges>'+entry.badges.map(b=>chip(b.label)).join('')+'</div>';
  }
  function sectionHTML(entry){
   if(!entry?.rows?.length)return '';
   const sports=[...new Set(entry.rows.map(r=>r.sport).filter(Boolean))];
   const row=r=>{
-   const detail=[r.year,r.event,r.country].filter(Boolean).join(' · ');
-   const result=!r.medal&&!r.place?'<span class="befn-am-result">'+esc(r.result)+'</span>':'';
+   const belt=BELTS.includes(r.belt)?r.belt.charAt(0).toUpperCase()+r.belt.slice(1)+' belt':'';
+   const detail=[r.year,belt,r.event,r.country].filter(Boolean).join(' · ');
    const url=safeURL(r.source?.url);
-   const belt=BELTS.includes(r.belt)?'<i class="befn-am-belt is-'+r.belt+'" role="img" aria-label="'+r.belt+' belt"></i>':'';
-   return '<li class="befn-am-row">'+medalHTML(r.medal,r.place,false)+
-    '<div class="befn-am-text"><b>'+esc(r.edition)+'</b><span>'+belt+esc(detail)+'</span>'+result+'</div>'+
+   return '<li class="befn-am-row">'+placeHTML(r.medal,r.place)+
+    '<div class="befn-am-text"><b>'+esc(r.edition)+'</b><span>'+esc(detail)+'</span>'+
+    (r.result?'<span class="befn-am-result">'+esc(r.result)+'</span>':'')+'</div>'+
     (url?'<a class="befn-am-source" href="'+esc(url)+'" target="_blank" rel="noopener" title="'+esc(r.source.name)+'">Source</a>':'')+'</li>';
   };
   // Long careers (some grapplers have 70+ podiums) fold after the first rows.
@@ -50,9 +51,7 @@
   return '<section class="befn-pro-card befn-am-card" data-pro-section="amateur" data-befn-amateur>'+
    '<header><h3>Amateur career</h3><p>'+esc(sports.join(' · '))+'</p></header>'+
    '<ol class="befn-am-list">'+shown+'</ol>'+
-   (rest.length?'<details class="befn-am-more"><summary>Show all '+entry.rows.length+' results</summary><ol class="befn-am-list" start="'+(FOLD+1)+'">'+rest.map(row).join('')+'</ol></details>':'')+
-   '<div class="befn-am-key" aria-hidden="true">'+medalHTML('gold',1,true)+'Gold'+medalHTML('silver',2,true)+'Silver'+
-   medalHTML('bronze',3,true)+'Bronze'+medalHTML(null,8,true)+'Placed</div>'+
+   (rest.length?'<details class="befn-cred-more befn-am-more"><summary>Show all '+entry.rows.length+' results</summary><ol class="befn-am-list" start="'+(FOLD+1)+'">'+rest.map(row).join('')+'</ol></details>':'')+
    // Verification wording is staff text: profile design A moves it to "About this profile" (DIRECTION rule 6).
    '<p class="befn-am-note" data-pa-about>Amateur career: only results checked against the official source appear, each with its source.</p></section>';
  }
@@ -109,5 +108,5 @@
   load().then(()=>{if(dialog?.open&&dialog.querySelector('.befn-pro-id h2')?.textContent===name)apply(dialog,f)});
   return false;
  }
- window.BEFNAmateur={load,decorate,badgesHTML,sectionHTML,slugOf};
+ window.BEFNAmateur={load,decorate,badgesHTML,sectionHTML,placeHTML,slugOf};
 })();

@@ -3,7 +3,7 @@
  * Schema and validator for per-fighter external combat-sport credentials.
  * Research only: nothing here is read by a site page, a rating or a certificate.
  * Offline: no network, no API calls. `node scripts/ufc-credentials-schema.mjs [dir]` validates saved files
- * (default: every research folder, research/ufc-credentials-pilot and research/ufc-ncaa-credentials).
+ * (default: every research folder, research/ufc-credentials-pilot, research/ufc-ncaa-credentials and data/ufc-credentials).
  *
  * Rules (owner handover 22 Nov 2026, AGENTS.md wins on conflict):
  *  - A claim without an http(s) URL, a tier A/B/C or a valid retrieved date is dropped.
@@ -258,11 +258,11 @@ export function validateDirectory(dir, opts = {}) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  import('./ufc-credentials-run.mjs').then(({loadRoster, loadSchoolHosts, RESEARCH_DIRS}) => {
+  import('./ufc-credentials-run.mjs').then(({loadRoster, loadSchoolHosts, validationSlugs, RESEARCH_DIRS}) => {
     const dirs = process.argv[2] ? [path.resolve(process.argv[2])] : RESEARCH_DIRS.map(d => path.join(root, d));
     let failing = 0;
     for (const dir of dirs) {
-      const res = validateDirectory(dir, {rosterSlugs: loadRoster(root).set, schoolHosts: loadSchoolHosts(root)});
+      const res = validateDirectory(dir, {rosterSlugs: validationSlugs(loadRoster(root)), schoolHosts: loadSchoolHosts(root)});
       for (const f of res.failures) console.error(path.relative(root, dir) + '/' + f.file + ': ' + f.errors.join(', '));
       console.log(`${path.relative(root, dir)}: ${res.files} fighter files, ${res.failures.length} failing`);
       failing += res.failures.length;

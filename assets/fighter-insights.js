@@ -44,7 +44,7 @@
   Boxing:new Set(["champion","golden-gloves","olympics"]),
   MMA:new Set(["ncaa","bjj","adcc","sambo","golden-gloves","olympic-judo"])
  };
- const medalIcon={gold:"🥇",silver:"🥈",bronze:"🥉"};
+ const medalIcon={gold:1,silver:1,bronze:1}; // the medals a credential may carry
  const beltColors={white:"#ececec",blue:"#2875cf",purple:"#843fc8",brown:"#89512d",black:"#181a1e"};
  const validSource=x=>/^https:\/\//i.test(x||"")&&!/google\.com\/search/i.test(x);
  function credentialsFor(f){
@@ -66,38 +66,14 @@
   }
   return out;
  }
- function badge(c){
-  const detail=c.detail||({
-   bjj:"Brazilian jiu-jitsu "+c.belt+" belt",
-   ncaa:"NCAA Division "+c.division+(c.medal?" wrestling championship "+c.medal+" medal":" wrestling participant"),
-   "olympic-judo":"Olympic judo "+(c.medal?c.medal+" medal":"participant"),
-   adcc:"ADCC "+c.medal+" medal",
-   sambo:"Sambo "+c.medal+" medal",
-   "golden-gloves":"Golden Gloves "+c.level+" achievement",
-   olympics:"Olympic boxing "+c.medal+" medal",
-   champion:"Former boxing world champion"
-  }[c.kind]||"Verified credential");
-  // The belt says what it is in words: an icon on its own read as an empty button (MMA panel, 29 Nov 2026).
-  const content=c.kind==="bjj"?'<span class="befn-belt" style="--belt:'+beltColors[c.belt]+'"></span><small class="befn-credential-text">BJJ '+escapeHTML(c.belt)+' belt</small>':
-   c.kind==="ncaa"?'<span class="befn-credential-ncaa"><small>NCAA</small><b>DIV '+escapeHTML(c.division)+'</b></span>'+
-     (medalIcon[c.medal]?'<em class="befn-credential-medal is-'+c.medal+'" aria-hidden="true">'+
-      ({gold:"1",silver:"2",bronze:"3"}[c.medal])+'</em>':''):
-   c.kind==="olympic-judo"?'<span class="befn-credential-judo"><small>JUDO</small><b>🥋</b><small>OG</small></span>'+
-     (c.medal&&medalIcon[c.medal]?'<em class="befn-credential-medal">'+medalIcon[c.medal]+
-       (c.medalCount>1?'<small>×'+c.medalCount+'</small>':'')+'</em>':''):
-   c.kind==="adcc"?'<span aria-hidden="true">🏆</span>':
-   c.kind==="sambo"?'<span aria-hidden="true">⭐</span>':
-   c.kind==="golden-gloves"?'<span aria-hidden="true">🥊</span>':
-   c.kind==="olympics"?'<span aria-hidden="true">'+medalIcon[c.medal]+'</span>':
-   '<span aria-hidden="true">♛</span>';
-  return '<button type="button" class="befn-credential" data-kind="'+escapeHTML(c.kind)+
-   '" data-credential-info="'+escapeHTML(detail)+
-   '" title="'+escapeHTML(detail)+'" aria-label="'+escapeHTML(detail)+'">'+content+'</button>';
- }
+ // One chip design for every credential (owner handover, 30 Nov 2026): assets/fighter-credentials.js draws it for the
+ // research programme and for these older source-linked credentials alike. The older icon tiles (belt bar, NCAA box,
+ // judo and medal emoji) are retired.
+ const CR=()=>window.BEFNCredentials;
  const credentialsHTML=f=>{
   const list=credentialsFor(f);
   // Design A (owner, 2026-11-25): an empty list renders nothing, never "No credentials listed".
-  return list.length?'<div class="befn-credential-list">'+list.map(badge).join("")+'</div>':'';
+  return list.length&&CR()?CR().legacyListHTML(list):'';
  };
  function historyFor(f){
   return engine.normalizeHistory((f?.latest||[]).map(x=>({
@@ -1847,7 +1823,7 @@
   const top=document.querySelector("#fighterDialog [data-befn-top-credentials]");
   const current=document.querySelector("#fighterDialog .befn-profile-insights[data-befn-profile]");
   const fighter=current&&byId.get(current.dataset.befnProfile);
-  if(top&&fighter)top.innerHTML=credentialsFor(fighter).length?credentialsHTML(fighter):"";
+  if(top&&fighter)top.innerHTML=CR()?.topHTML(fighter)||"";
   for(const el of document.querySelectorAll(".befn-profile-insights[data-befn-profile]")){
    const f=byId.get(el.dataset.befnProfile);
    if(f){
@@ -1885,20 +1861,6 @@
   const panel=snap.querySelector(".sb-panel,.befn-history-panel");
   if(panel)panel.innerHTML=snap.dataset.b?bPanel(id,article,names,f):id==="stats"?statsPanel(f,names):lastFivePanel(f,names);
  },true);
- document.addEventListener("click",e=>{
-  const button=e.target.closest?.("[data-credential-info]");
-  if(!button)return;
-  const strip=button.closest(".befn-credential-list");
-  if(!strip)return;
-  e.stopPropagation();
-  let note=strip.nextElementSibling;
-  if(!note?.classList.contains("befn-credential-help")){
-   note=document.createElement("p");note.className="befn-credential-help";
-   strip.insertAdjacentElement("afterend",note);
-  }
-  const label=document.createElement("span");label.textContent=button.dataset.credentialInfo||"Verified credential";
-  note.replaceChildren(label);
- },true);
  document.addEventListener("toggle",event=>{
   const el=event.target;
   if(!el?.matches?.(".befn-fight-snapshot"))return;
@@ -1923,7 +1885,7 @@
   }
   if(added)update();
  });
- window.BEFNFighterInsights={renderProfile,statsProfile,modelFor,credentialsFor,ratingsFor,renderSnapshot,profileFor,hydrate,layoutV3Dialog,heroFallback,topCredentials:f=>credentialsFor(f).length?credentialsHTML(f):"",hasV3:isUfcProfile};
+ window.BEFNFighterInsights={renderProfile,statsProfile,modelFor,credentialsFor,ratingsFor,renderSnapshot,profileFor,hydrate,layoutV3Dialog,heroFallback,topCredentials:f=>CR()?.topHTML(f)||"",hasV3:isUfcProfile};
  // The router runs before this deferred file, so replay a shared profile link.
  if(String(window.location?.hash||"").startsWith("#fighter/ufc--"))window.dispatchEvent(new Event("hashchange"));
  schedule();

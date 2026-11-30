@@ -1,0 +1,160 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "fernando-padilla",
+ "name": "Fernando Padilla",
+ "identity": {
+  "status": "confirmed",
+  "note": "Mexican featherweight, born 15 Dec 1996, fights out of Chihuahua, trains at Team Oyama; UFC profile, nickname El Valiente and record match."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/fernando-padilla"
+    }
+   ],
+   "note": "No wrestling credential found; previews note poor takedown defence and being outwrestled, which is not a credential."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/fernando-padilla"
+    }
+   ],
+   "note": "No separate grappling credential; 10th Planet belt filed under bjj only."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/fernando-padilla"
+    }
+   ],
+   "note": "No judo rank, title or bout found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/fernando-padilla"
+    }
+   ],
+   "note": "No kickboxing record or title found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/fernando-padilla"
+    }
+   ],
+   "note": "No boxing record or title found."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "Padilla holds a brown belt in 10th Planet Jiu-Jitsu.",
+     "source_url": "https://www.ufc.com/athlete/fernando-padilla",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "Padilla was described as a 10th Planet Jiu-Jitsu brown belt in a 2018 LFA preview.",
+     "source_url": "https://www.mmaweekly.com/news/legacy-fighting-alliance-kicks-off-2018-with-lfa-30-in-california",
+     "source_name": "MMA Weekly",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2018,
+     "level": "belt_brown",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/fernando-padilla"
+    },
+    {
+     "name": "MMA Weekly",
+     "checked": "2026-11-29",
+     "url": "https://www.mmaweekly.com/news/legacy-fighting-alliance-kicks-off-2018-with-lfa-30-in-california"
+    },
+    {
+     "name": "Cageside Press",
+     "checked": "2026-11-29",
+     "url": "https://cagesidepress.com/2023/04/28/welcome-to-the-ufc-fernando-padilla/"
+    }
+   ],
+   "note": "Verified on two independent Tier B hosts (UFC Q&A and a 2018 MMA Weekly LFA preview). 10th Planet is a no-gi system; filed under bjj as UFC labels it Jiu-Jitsu. Karate also in background — no slot, not filed."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/fernando-padilla"
+    }
+   ],
+   "note": "No sambo rank, title or bout found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T08:17:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

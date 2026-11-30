@@ -1,0 +1,150 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "jose-henrique",
+ "name": "Jose Henrique Nascimento de Souza",
+ "identity": {
+  "status": "confirmed",
+  "note": "Jose Henrique Nascimento de Souza, 'Canela', b. 23 May 2002 in Manaus, Amazonas, Brazil; welterweight, Nova Uniao. UFC page is titled Jose Souza but sits at slug jose-henrique."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-henrique"
+    }
+   ],
+   "note": "No wrestling credential found. UFC lists an Amazonian amateur MMA title, which is not filed (amateur MMA has no slot)."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-henrique"
+    }
+   ],
+   "note": "No standalone grappling credential found. Began jiu-jitsu at age 8; BJJ belt and title filed under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-henrique"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-henrique"
+    }
+   ],
+   "note": "No kickboxing credential filed. UFC lists a Muay Thai black grade and Amazonian Muay Thai title; Muay Thai is not mapped into kickboxing."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-henrique"
+    }
+   ],
+   "note": "No boxing credential filed. UFCalendar lists 1 recorded boxing bout with no opponent or date; the only Sherdog boxing profile found is under Jose De Souza and cannot be tied to him."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a brown belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/jose-henrique",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "Amazonian jiu-jitsu champion.",
+     "source_url": "https://www.ufc.com/athlete/jose-henrique",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Amazonas state jiu-jitsu champion",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-henrique"
+    }
+   ],
+   "note": "Brown belt and Amazonas title both from the UFC Q&A (single Tier B host), so claimed not verified. UFCalendar repeats both but looks derived from the same Q&A."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jose-henrique"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

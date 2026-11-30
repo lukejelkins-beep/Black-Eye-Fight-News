@@ -67,7 +67,18 @@ export function loadRoster(rootDir = root) {
 /** Research folders (owner, 24 Nov 2026: research goes under research/, outside the site build). */
 export const PILOT_DIR = 'research/ufc-credentials-pilot';
 export const NCAA_DIR = 'research/ufc-ncaa-credentials';
-export const RESEARCH_DIRS = [PILOT_DIR, NCAA_DIR];
+/** The full 783-fighter programme (owner handover, 30 Nov 2026): one file per approved-roster fighter. The site reads
+ * only the reader copies built from it by scripts/build-ufc-credentials-display.mjs, never these files. */
+export const PROGRAMME_DIR = 'data/ufc-credentials';
+export const RESEARCH_DIRS = [PILOT_DIR, NCAA_DIR, PROGRAMME_DIR];
+/** Files filed under a spelling of the roster slug (file slug -> roster slug). Checked against the roster below. */
+export const FILE_SLUG_ALIASES = Object.freeze({'loneer-kavanagh': 'lone-er-kavanagh'});
+/** Roster slugs plus the file aliases whose roster slug is on it: what a saved file's slug may be. */
+export function validationSlugs(roster) {
+  const set = new Set(roster.set);
+  for (const [file, slug] of Object.entries(FILE_SLUG_ALIASES)) if (roster.set.has(slug)) set.add(file);
+  return set;
+}
 export const SCHOOL_HOSTS = NCAA_DIR + '/_school-athletics-hosts.json';
 
 /** Reviewed official college athletics hosts (host -> school). */

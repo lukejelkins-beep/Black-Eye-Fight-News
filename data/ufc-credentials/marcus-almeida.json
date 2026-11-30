@@ -1,0 +1,259 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "marcus-almeida",
+ "name": "Marcus Almeida",
+ "identity": {
+  "status": "confirmed",
+  "note": "Marcus Vinicius Oliveira de Almeida, 'Buchecha', Brazilian heavyweight, born 8 Jan 1990 in Santos, Checkmat / American Top Team."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Wrestling training at American Top Team as part of MMA preparation",
+     "source_url": "https://www.onefc.com/features/building-buchecha-how-marcus-almeida-forged-his-legendary-grappling-game/",
+     "source_name": "ONE FC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Training-only; no wrestling competition credential found",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcus-buchecha"
+    },
+    {
+     "name": "ONE FC",
+     "checked": "2026-11-29",
+     "url": "https://www.onefc.com/features/building-buchecha-how-marcus-almeida-forged-his-legendary-grappling-game/"
+    }
+   ],
+   "note": "Training-only wrestling; filed as claimed pending the owner's ruling on training-only claims. ONE FC page re-opened at ingest and confirms he trains wrestling."
+  },
+  "grappling": {
+   "status": "verified",
+   "levels": [
+    "world_medal"
+   ],
+   "claims": [
+    {
+     "text": "Two-time ADCC champion",
+     "source_url": "https://www.ufc.com/athlete/marcus-buchecha",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "world_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "ADCC +99kg champion in 2017",
+     "source_url": "https://www.flograppling.com/articles/12677152-adcc-worlds-2017-heres-5-things-to-remember",
+     "source_name": "FloGrappling",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2017,
+     "level": "world_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "ADCC world champion in 2013 and 2017",
+     "source_url": "https://www.bjjheroes.com/bjj-fighters/marcus-almeida-buchecha",
+     "source_name": "BJJ Heroes",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2017,
+     "level": "world_medal",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcus-buchecha"
+    },
+    {
+     "name": "FloGrappling",
+     "checked": "2026-11-29",
+     "url": "https://www.flograppling.com/articles/12677152-adcc-worlds-2017-heres-5-things-to-remember"
+    },
+    {
+     "name": "BJJ Heroes",
+     "checked": "2026-11-29",
+     "url": "https://www.bjjheroes.com/bjj-fighters/marcus-almeida-buchecha"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Marcus_Buchecha"
+    }
+   ],
+   "note": "ADCC +99kg gold 2013 and 2017, verified on UFC + FloGrappling + BJJ Heroes. FloGrappling and BJJ Heroes pages re-opened at ingest and confirm the wins."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcus-buchecha"
+    },
+    {
+     "name": "ONE FC",
+     "checked": "2026-11-29",
+     "url": "https://www.onefc.com/features/building-buchecha-how-marcus-almeida-forged-his-legendary-grappling-game/"
+    }
+   ],
+   "note": "No judo credential; childhood judo training only (ONE FC), participation, not filed."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcus-buchecha"
+    }
+   ],
+   "note": "No kickboxing credential found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcus-buchecha"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "world_medal",
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "13-time black-belt world champion in BJJ",
+     "source_url": "https://www.ufc.com/athlete/marcus-buchecha",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "world_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "IBJJF world champion at black belt in 2012, 2013, 2014, 2016, 2017, 2018 and 2019",
+     "source_url": "https://www.bjjheroes.com/bjj-fighters/marcus-almeida-buchecha",
+     "source_name": "BJJ Heroes",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2019,
+     "level": "world_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "Black belt in Brazilian jiu-jitsu",
+     "source_url": "https://www.ufc.com/athlete/marcus-buchecha",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "IBJJF World No-Gi champion at black belt in 2010 and 2011",
+     "source_url": "https://www.bjjheroes.com/bjj-fighters/marcus-almeida-buchecha",
+     "source_name": "BJJ Heroes",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2011,
+     "level": "world_medal",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcus-buchecha"
+    },
+    {
+     "name": "BJJ Heroes",
+     "checked": "2026-11-29",
+     "url": "https://www.bjjheroes.com/bjj-fighters/marcus-almeida-buchecha"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Marcus_Buchecha"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/news/Marcus-Buchecha-Booked-for-UFC-Debut-in-Abu-Dhabi-197621/amp"
+    }
+   ],
+   "note": "Gi world titles verified on UFC + BJJ Heroes; No-Gi Worlds filed under bjj per split rule. BJJ Heroes page re-opened at ingest and confirms the titles. No IBJJF official page found, so no Tier A claim."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/marcus-buchecha"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T10:20:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

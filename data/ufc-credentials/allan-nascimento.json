@@ -1,0 +1,180 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "allan-nascimento",
+ "name": "Allan Nascimento",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC flyweight from Brazil. Wikipedia (opened directly) reports he died on 3 Aug 2026, aged 34, after an apparent heart attack in his sleep, while his UFC page still lists him as active. No conflict flag: roster staleness, not a credential conflict."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/allan-nascimento"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Allan_Nascimento"
+    }
+   ],
+   "note": "No wrestling record on the UFC page or Wikipedia; UWW not searched."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/allan-nascimento"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Allan_Nascimento"
+    }
+   ],
+   "note": "No competitive grappling record found; ADCC not searched."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/allan-nascimento"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Allan_Nascimento"
+    }
+   ],
+   "note": "No judo background on the UFC page or Wikipedia; JudoInside/IJF not searched."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/allan-nascimento"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Allan_Nascimento"
+    }
+   ],
+   "note": "No kickboxing record; Muay Thai started at 15 per Wikipedia is participation only. WAKO not searched."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/allan-nascimento"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Allan_Nascimento"
+    }
+   ],
+   "note": "No boxing record on the UFC page or Wikipedia; BoxRec not searched."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "UFC lists a BJJ black belt among his martial-arts ranks.",
+     "source_url": "https://www.ufc.com/athlete/allan-nascimento",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/allan-nascimento"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Allan_Nascimento"
+    },
+    {
+     "name": "Sherdog (search snippet only; direct open hit 429)",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/news/Allan-Nascimento-Dead-at-34-After-Apparent-Heart-Attack-in-His-Sleep-197123"
+    }
+   ],
+   "note": "Black belt per his UFC profile (opened directly). A Sherdog snippet says Marco Barbosa had just promoted him to black belt before his Jan 2023 fight — a second Tier B claim that would verify BJJ, but the direct open failed with 429, so not cited."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/allan-nascimento"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Allan_Nascimento"
+    }
+   ],
+   "note": "No sambo background on the UFC page or Wikipedia; FIAS not searched."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:40:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

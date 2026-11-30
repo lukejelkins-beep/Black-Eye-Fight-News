@@ -1,0 +1,141 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "rj-harris",
+ "name": "RJ Harris",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page and record sources agree on RJ Harris, US heavyweight."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rj-harris"
+    }
+   ],
+   "note": "UFC page says he competed in wrestling in middle and high school, with no placement, title or level stated."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rj-harris"
+    }
+   ],
+   "note": "No grappling title, rank or competition result found; favourite technique alone is not a credential."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rj-harris"
+    }
+   ],
+   "note": "No judo rank, title or competition result found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rj-harris"
+    }
+   ],
+   "note": "No kickboxing rank, title or competition result found."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Won five Toughman amateur boxing tournaments, one in 2022, one in 2023 and three in 2024, after entering the first on a cousin's suggestion.",
+     "source_url": "https://www.ufc.com/athlete/rj-harris",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "other",
+     "level_note": "Toughman amateur boxing tournament wins",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rj-harris"
+    }
+   ],
+   "note": "Single Tier B source for five Toughman tournament wins; no recognised boxing title or BoxRec record found."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rj-harris"
+    }
+   ],
+   "note": "UFC page states he holds no official martial arts ranks."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/rj-harris"
+    }
+   ],
+   "note": "No sambo rank, title or competition result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T18:50:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

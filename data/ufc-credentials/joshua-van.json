@@ -1,0 +1,127 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "joshua-van",
+ "name": "Joshua Van",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: flyweight, Hakha Myanmar, age 25, 18-2-0, trains at 4oz Fight Club."
+ },
+ "researched": {
+  "date": "2026-11-22",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UWW athlete search",
+     "checked": "2026-11-22",
+     "url": "https://uww.org/athletes?search=Joshua%20Van"
+    }
+   ],
+   "note": "UWW search returned no usable results; the UFC page lists a freestyle style label only, which is not a credential."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "ADCC not checked successfully."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "JudoInside search",
+     "checked": "2026-11-22",
+     "url": "https://www.judoinside.com/judoka/search?q=Joshua+Van"
+    }
+   ],
+   "note": "JudoInside page loaded but gave only a search form, no results."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "No kickboxing authority record was opened."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "BoxRec search",
+     "checked": "2026-11-22",
+     "url": "https://boxrec.com/en/search"
+    }
+   ],
+   "note": "BoxRec returned 403."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_blue"
+   ],
+   "claims": [
+    {
+     "text": "The UFC athlete profile states he holds a blue belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/joshua-van",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/joshua-van"
+    },
+    {
+     "name": "BJJ Heroes search",
+     "checked": "2026-11-22",
+     "url": "https://bjjheroes.com/?s=Joshua+Van"
+    }
+   ],
+   "note": "Belt appears only on the UFC athlete page; IBJJF could not be checked. Audit 2026-11-29: no prior discipline background found; he started training at 19, learning from Bruce Lee videos."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "FIAS not checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.685Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

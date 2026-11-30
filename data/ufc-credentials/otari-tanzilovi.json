@@ -1,0 +1,173 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "otari-tanzilovi",
+ "name": "Otari Tanzilovi",
+ "identity": {
+  "status": "confirmed",
+  "note": "DOB 9 Apr 1998, Telavi, Georgia; matches UFC, Sportradar and Combat Edge."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/otari-tanzilovi"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/articles/7/Preview-UFC-Vegas-119-prelims-201551"
+    }
+   ],
+   "note": "No wrestling claim found; Sherdog preview describes a kickboxer with no wrestling credential."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/otari-tanzilovi"
+    }
+   ],
+   "note": "No grappling title, belt or tournament result found; favourite grappling technique is listed as triangle choke only."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/otari-tanzilovi"
+    }
+   ],
+   "note": "No judo claim found."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "national_champion"
+   ],
+   "claims": [
+    {
+     "text": "Five-time kickboxing champion in Georgia.",
+     "source_url": "https://www.ufc.com/athlete/otari-tanzilovi",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/otari-tanzilovi"
+    },
+    {
+     "name": "The Stats Zone",
+     "checked": "2026-11-29",
+     "url": "https://www.thestatszone.com/ufc-fight-night-shane-collins-vs-otari-tanzilovi-preview-prediction-200429"
+    },
+    {
+     "name": "Real Combat Media",
+     "checked": "2026-11-29",
+     "url": "https://realcombatmedia.com/2026/10/ufc-vegas-122-preview-allen-vs-duncan-full-card/"
+    }
+   ],
+   "note": "Single Tier B claim from the UFC Q&A; no years, events or divisions shown. StatsZone, Real Combat Media and TWSN repeat the UFC line, so not second claims."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "national_champion"
+   ],
+   "claims": [
+    {
+     "text": "Two-time boxing national champion.",
+     "source_url": "https://www.ufc.com/athlete/otari-tanzilovi",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/otari-tanzilovi"
+    },
+    {
+     "name": "The Stats Zone",
+     "checked": "2026-11-29",
+     "url": "https://www.thestatszone.com/ufc-fight-night-shane-collins-vs-otari-tanzilovi-preview-prediction-200429"
+    }
+   ],
+   "note": "Single Tier B claim from the UFC Q&A; no years, events or divisions shown. No BoxRec pro boxing record found; titles are amateur national titles."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/otari-tanzilovi"
+    }
+   ],
+   "note": "No BJJ belt or result found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/otari-tanzilovi"
+    }
+   ],
+   "note": "No sambo claim found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T11:00:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

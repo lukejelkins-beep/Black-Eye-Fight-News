@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "tereza-bleda",
+ "name": "Tereza Bleda",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page (Tereza Bledá) and other sources agree: born 30 Nov 2001, Cheb, Czechia; Reinders MMA."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tereza-bleda"
+    },
+    {
+     "name": "Dynes Pressbox",
+     "checked": "2026-11-30",
+     "url": "https://dynespressbox.com/2022/11/ufc-vegas-65-preview-betting-guide"
+    },
+    {
+     "name": "MMAmania",
+     "checked": "2026-11-30",
+     "url": "https://www.mmamania.com/2022/11/18/23463198/tereza-bleda-czech-republic-ronda-rousey-octagon-debut-ufc-vegas-65-espn-mma"
+    }
+   ],
+   "note": "UFC lists wrestling only as a fighting style, not a credential; Dynes says she uses judo and wrestling with no title, rank or placement."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tereza-bleda"
+    },
+    {
+     "name": "MMAmania",
+     "checked": "2026-11-30",
+     "url": "https://www.mmamania.com/2022/11/18/23463198/tereza-bleda-czech-republic-ronda-rousey-octagon-debut-ufc-vegas-65-espn-mma"
+    }
+   ],
+   "note": "No grappling competition credential found; favourite technique (rear-naked choke) is below the filing threshold."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tereza-bleda"
+    },
+    {
+     "name": "Dynes Pressbox",
+     "checked": "2026-11-30",
+     "url": "https://dynespressbox.com/2022/11/ufc-vegas-65-preview-betting-guide"
+    }
+   ],
+   "note": "Dynes and a Tapology forum post mention a judo background only; no belt, title or result found, and no IJF/JudoInside profile."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tereza-bleda"
+    },
+    {
+     "name": "MMAmania",
+     "checked": "2026-11-30",
+     "url": "https://www.mmamania.com/2022/11/18/23463198/tereza-bleda-czech-republic-ronda-rousey-octagon-debut-ufc-vegas-65-espn-mma"
+    }
+   ],
+   "note": "No kickboxing credential found."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Amateur junior boxing champion with a 3-0 record in junior boxing.",
+     "source_url": "https://www.ufc.com/athlete/tereza-bleda",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "other",
+     "level_note": "Amateur junior boxing champion; sanctioning body and scope not stated in source",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tereza-bleda"
+    },
+    {
+     "name": "MMAmania",
+     "checked": "2026-11-30",
+     "url": "https://www.mmamania.com/2022/11/18/23463198/tereza-bleda-czech-republic-ronda-rousey-octagon-debut-ufc-vegas-65-espn-mma"
+    }
+   ],
+   "note": "UFC Q&A title line filed with needs_escalation: body and scope unstated. No second source corroborates the championship wording."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tereza-bleda"
+    },
+    {
+     "name": "Combat Edge",
+     "checked": "2026-11-30",
+     "url": "https://combat-edge.com/fighter/tereza-bledá-910/"
+    },
+    {
+     "name": "ClutchPoints",
+     "checked": "2026-11-30",
+     "url": "https://clutchpoints.com/betting/ufc-vegas-75-odds-tereza-bleda-vs-gabriella-fernandes-prediction-pick-how-to-watch-6-17-2023"
+    }
+   ],
+   "note": "No BJJ belt or title found on a directly opened page; Combat Edge only says she rounded out her game with BJJ (training)."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tereza-bleda"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T20:30:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

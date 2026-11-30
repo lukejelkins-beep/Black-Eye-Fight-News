@@ -1,0 +1,152 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "chelsea-chandler",
+ "name": "Chelsea Chandler",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC bantamweight from Stockton, CA; trains at Gracie Fighter Stockton; pro MMA since 2018. Birth date conflicts across sources: Wikipedia says 29 Jan 1994 (snippet only), others say 23 Nov 1990; UFC lists age 36."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources",
+  "identity_unclear"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chelsea-chandler"
+    }
+   ],
+   "note": "No wrestling record on the UFC page or in search snippets; UWW not searched."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chelsea-chandler"
+    }
+   ],
+   "note": "No competitive grappling record found; her BJJ belt is recorded under bjj. ADCC not searched."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chelsea-chandler"
+    }
+   ],
+   "note": "No judo background on the UFC page; JudoInside not searched."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chelsea-chandler"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Chelsea_Chandler"
+    }
+   ],
+   "note": "Trained at Tiger Muay Thai in Thailand from 2011 (Wikipedia snippet only) — training only, no bout, title or result, so unknown."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chelsea-chandler"
+    }
+   ],
+   "note": "No boxing record; an old UFC training note mentions afternoon boxing sessions (snippet only) — training only."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "Her UFC profile lists her as a brown belt in BJJ under Cesar Gracie.",
+     "source_url": "https://www.ufc.com/athlete/chelsea-chandler",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chelsea-chandler"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Chelsea_Chandler"
+    }
+   ],
+   "note": "UFC profile (opened directly) lists a brown belt under Cesar Gracie; older UFC mirrors and Wikipedia list purple (snippet only), likely a promotion. Gracie Worlds 2017 bout seen only in a snippet."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/chelsea-chandler"
+    }
+   ],
+   "note": "No sambo background; FIAS not searched."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:40:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "jovan-leka",
+ "name": "Jovan Leka",
+ "identity": {
+  "status": "confirmed",
+  "note": "Serbian UFC heavyweight, born 15 March 2002 in Novi Sad; fights out of Family Fight Team; ARMMADA heavyweight champion."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jovan-leka"
+    }
+   ],
+   "note": "Wrestling classes as a young kid only; no school, club, national-team or competition result shown. Training-only, so unknown."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a brown belt in Luta Livre",
+     "source_url": "https://www.ufc.com/athlete/jovan-leka",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Luta Livre brown belt; belt levels are BJJ belts",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jovan-leka"
+    }
+   ],
+   "note": "Luta Livre brown belt per UFC Q&A (single source). Filed under grappling as a judgement call; needs escalation. No BJJ rank shown."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jovan-leka"
+    }
+   ],
+   "note": "No judo rank, title or competition result found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jovan-leka"
+    }
+   ],
+   "note": "Training kickboxing since 2018 and competed in K1 as a junior, but no kickboxing title, belt or ranked result shown. Sanda national title not mapped to kickboxing; Serbian junior amateur champion claim is discipline-ambiguous, so not filed."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jovan-leka"
+    }
+   ],
+   "note": "No boxing bout, title or rank found."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jovan-leka"
+    }
+   ],
+   "note": "No BJJ belt or competition result found; his stated grappling rank is Luta Livre, filed under grappling."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/jovan-leka"
+    }
+   ],
+   "note": "No sambo rank, title or competition result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

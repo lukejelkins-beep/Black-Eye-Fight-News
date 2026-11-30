@@ -1,0 +1,154 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "kyoji-horiguchi",
+ "name": "Kyoji Horiguchi",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: flyweight, 'Karate Kid'. Wikipedia: born 12 Oct 1990, Takasaki, Japan."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kyoji-horiguchi"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Kyoji_Horiguchi"
+    }
+   ],
+   "note": "No credential; UFC page lists no wrestling background and UWW was not checked."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kyoji-horiguchi"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Kyoji_Horiguchi"
+    }
+   ],
+   "note": "No credential; ADCC was not checked successfully."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "JudoInside search",
+     "checked": "2026-11-29",
+     "url": "https://www.judoinside.com/judoka/search?q=Kyoji+Horiguchi"
+    }
+   ],
+   "note": "JudoInside-targeted search returned no judoka profile for Horiguchi; no judo background is reported anywhere."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "He fought a professional kickboxing bout against Tenshin Nasukawa at Rizin 13 in 2018 and lost.",
+     "source_url": "https://www.mmaweekly.com/news/kyoji-horiguchi-faces-tenshin-nasukawa-in-rizin-13-kickboxing-bout",
+     "source_name": "MMA Weekly",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2018,
+     "level": "pro",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kyoji-horiguchi"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Kyoji_Horiguchi"
+    }
+   ],
+   "note": "One documented pro kickboxing bout, a loss; no WAKO record or kickboxing title found. Style labels list kickboxing, which alone is not a credential."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "BoxRec search",
+     "checked": "2026-11-29",
+     "url": "https://boxrec.com/en/search"
+    }
+   ],
+   "note": "BoxRec-targeted search returned no boxing profile for Horiguchi; no boxing background is reported."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/kyoji-horiguchi"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Kyoji_Horiguchi"
+    }
+   ],
+   "note": "No belt/competition record; IBJJF was not checked successfully."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "No background; FIAS not checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T05:14:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "juliana-miller",
+ "name": "Juliana Miller",
+ "identity": {
+  "status": "confirmed",
+  "note": "Juliana 'Killer' Miller, American UFC flyweight from San Diego, California; TUF 30 winner; trains at 10th Planet San Diego and Sikjitsu; BJJ brown belt; pro MMA since 2019, UFC debut August 2022."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juliana-miller"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/fighter/Juliana-Miller-259759"
+    }
+   ],
+   "note": "No wrestling school, college or competition result found; previews describe wrestling only as part of her MMA grappling, which is not a credential."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile lists Miller as Submission on the Shore advanced division champion and a two-time CJJ Mexico super fight winner.",
+     "source_url": "https://www.ufc.com/athlete/juliana-miller",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Submission on the Shore advanced division champion; 2-time CJJ Mexico super fight winner",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juliana-miller"
+    },
+    {
+     "name": "Tapology",
+     "checked": "2026-11-29",
+     "url": "https://www.tapology.com/forum/threads/56535"
+    }
+   ],
+   "note": "Single directly-opened UFC claim. Tapology forum thread (snippet-only) corroborates her three grappling wins at Submissions on the Shore in July 2020 but not the title itself."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juliana-miller"
+    }
+   ],
+   "note": "No judo rank, bout or result found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juliana-miller"
+    }
+   ],
+   "note": "No kickboxing bout, record or title found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juliana-miller"
+    }
+   ],
+   "note": "No boxing bout, record or title found."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "UFC athlete profile lists Miller's ranks as TUF 30 winner and BJJ brown belt.",
+     "source_url": "https://www.ufc.com/athlete/juliana-miller",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    },
+    {
+     "text": "A TUF 30 final preview describes Miller as a grappler from 10th Planet San Diego who holds a brown belt under Richie Martinez.",
+     "source_url": "https://www.mmaplay365.com/the-killer-vs-the-bear-who-will-be-titled-the-ultimate-fighter/",
+     "source_name": "MMAPlay365",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2022,
+     "level": "belt_brown",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juliana-miller"
+    },
+    {
+     "name": "MMAPlay365",
+     "checked": "2026-11-29",
+     "url": "https://www.mmaplay365.com/the-killer-vs-the-bear-who-will-be-titled-the-ultimate-fighter/"
+    }
+   ],
+   "note": "Verified on two directly-opened Tier B sources on different hosts; the second adds the instructor detail (Richie Martinez)."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/juliana-miller"
+    }
+   ],
+   "note": "No sambo rank, bout or result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T09:25:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
