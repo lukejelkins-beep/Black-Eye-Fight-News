@@ -45,7 +45,9 @@
   const big=[
    [record(c),stats.departed?"UFC record since 2000":"UFC record",c.fights?c.fights+" UFC fights":""],
    [Number.isFinite(c.finishRate)?Math.round(c.finishRate*100)+"%":"—","Finish rate",c.W?"of "+c.W+" UFC wins":"No UFC wins yet"],
-   c.judging?[Math.round(c.judging.roundWinRate*100)+"%","Rounds won on the cards",c.judging.roundsScored+" scored rounds"]:
+   // 27 scored judge-rounds (three judged three-round fights) before a share is shown (owner, 1 Dec 2026)
+   c.judging&&!stats.departed?(c.judging.roundsScored>=27?[Math.round(c.judging.roundWinRate*100)+"%","Rounds won on the cards",c.judging.roundsScored+" scored rounds"]:
+    ["—","Rounds won on the cards","Not enough judged fights ("+c.judging.roundsScored+" scored rounds)"]):
     [num(c.rates?.diffPm),"Strike difference per min","Landed minus absorbed"]
   ];
   return '<div class="bsp-big">'+big.map(([v,l,s])=>'<div><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span>'+

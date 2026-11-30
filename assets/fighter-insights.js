@@ -1933,6 +1933,7 @@
   const recent=rows.slice(0,5).map(b=>({outcome:letter(b.outcome||b.result),opponent:b.opponent,method:b.method||"",date:b.date||"",
    event:eventOf(b),band:opponentBand(strength.get(norm(b.opponent)))}));
   const c=stats?.windows?.career,l5=stats?.windows?.last5;
+  const ROUNDS_WON_MIN=27;
   const keyNumbers=[];
   if(c?.fights)keyNumbers.push({value:c.W+"–"+c.L+(c.D?"–"+c.D:""),label:stats?.departed?"UFC record since 2000":"UFC record"});
   if(c?.W&&Number.isFinite(c.finishRate))keyNumbers.push({value:Math.round(c.finishRate*100)+"%",label:"Finish rate"});
@@ -1940,7 +1941,10 @@
   if(l5?.fights>=3&&Number.isInteger(l5.winsBy?.ko))keyNumbers.push({value:String(l5ko.reduce((a,b)=>a+b,0)),label:"KO/TKO wins in last "+l5.fights});
   // Retired fighters (owner, 30 Nov 2026): the judges' scorecards cover only the archived fights, a few of a long career,
   // so their tiles show the strike difference instead of a share of rounds won that would misread as the career's.
-  if(c?.judging&&Number.isFinite(c.judging.roundWinRate)&&!stats?.departed)keyNumbers.push({value:Math.round(c.judging.roundWinRate*100)+"%",label:"Rounds won on the cards"});
+  // Owner, 1 Dec 2026 (Gray Maynard showed "100%" from one judged fight): the share needs 27 scored judge-rounds,
+  // three judged three-round fights (owner's pick), the same floor as the Rounds won board; below that the tile says so instead.
+  if(c?.judging&&Number.isFinite(c.judging.roundWinRate)&&!stats?.departed)keyNumbers.push(c.judging.roundsScored>=ROUNDS_WON_MIN?
+   {value:Math.round(c.judging.roundWinRate*100)+"%",label:"Rounds won on the cards"}:{value:"—",label:"Rounds won: not enough judged fights"});
   else if(Number.isFinite(c?.rates?.diffPm))keyNumbers.push({value:(c.rates.diffPm>0?"+":"")+c.rates.diffPm.toFixed(2),label:"Strike difference per min"});
   const skills=[];
   if(v2){
