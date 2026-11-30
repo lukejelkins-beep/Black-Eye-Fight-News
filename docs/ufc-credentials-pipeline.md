@@ -11,7 +11,7 @@ Records what each approved UFC fighter has done in wrestling, grappling, judo, k
 - `research/ufc-credentials-pilot/_pilot.json` — the 25-fighter pilot. The `focus` and `ownerCheck` notes are my recollection for the owner to check; they are never sent to a model and are not evidence.
 - `data/ufc-credentials/<slug>.json` — the full 783-fighter programme (owner handover, 30 Nov 2026), one file per approved-roster fighter, validated with the research folders. `loneer-kavanagh.json` is filed under a spelling of roster slug `lone-er-kavanagh` (`FILE_SLUG_ALIASES` in the runner).
 - `scripts/build-ufc-credentials-display.mjs` — builds the reader copies the site reads, `data/ufc-credentials-display/<profile slug>.json`, with no notes, sources-checked lists or run history; `--check` fails if they are stale. Display only: no rating, score or certificate reads them.
-- Rulings for future research (30 Nov 2026, DECISIONS.md): Muay Thai and Sanda are filed under `kickboxing`, with the sport named in the claim; amateur MMA and other arts get no slot; a claim that only says the fighter trained, took up or grew up with a sport is kept but never shown (`trainingOnly()` in the display build); for a belt or title conflict, file the current rank and flag `conflict`.
+- Rulings: see "Rulings applied in the files" below; for a belt or title conflict, file the current rank and flag `conflict`.
 - Tests: `tests/test-ufc-credentials-display.mjs` (reader copies, slugs, profile rendering), `tests/test-ufc-credentials-schema.mjs`, `tests/test-ufc-credentials-run.mjs` (`node --test`, no network).
 
 ## Record
@@ -19,7 +19,15 @@ Per discipline: `status` (`none_found`, `claimed`, `verified`, `unknown`), `leve
 A claim: `text` (own words, under 300 characters), `source_url`, `source_name`, `tier` (A/B/C), `retrieved` (date), `year` (or null), `level`, optional `level_note`, computed `display` (`claimed` for Tier C, `sourced` otherwise) and, after pass 3, `audit`.
 Fighter level: `identity` (`confirmed` or `unclear`), `flags[]` (`conflict`, `thin_sources`, `identity_unclear`, `needs_escalation`), `history[]` (pass, model, effort, request and token counts), `audit`, `rejected_claims[]`, `validation` (what was dropped and why).
 
+Top-level optional `other_titles[]`, placed right after `disciplines`, holds titles with no discipline slot — amateur MMA, pankration, karate, kung fu, Tang Soo Do, hand-to-hand combat, Kudo. Each entry: `title` (own words, under 300 characters, no quoted span of five or more words), optional `body` (the art label), `source_url`, `source_name`, `retrieved` (date), `year` (or null). Every entry needs an http(s) source; titles earn no discipline status. Never write an empty `other_titles` array. The validator checks them (`validateOtherTitle`); profiles show them as reported, in a card for their sport.
+
 Level list: `youth`, `high_school`, `ncaa_d1`, `ncaa_other`, `national_team`, `national_champion`, `continental_medal`, `world_medal`, `olympic`, `pro`, `belt_white|blue|purple|brown|black|coral|red`, `other` (needs `level_note`). A discipline lists every level its claims show; it does not pick one "highest", because `pro` and belts are not on the same ladder.
+
+## Rulings applied in the files — 30 Nov 2026
+The owner's decisions on the three open rulings, applied by the research programme to the 783 files (transfer of 30 Nov 2026):
+- Ruling 1 — titles with no discipline slot get the top-level `other_titles` field described in Record above; the title text moves out of the discipline note it lived in.
+- Ruling 2 — Sanda and Muay Thai both map into kickboxing, with a retro-fix pass over Batches 3–5 and later notes-only cases.
+- Ruling 3 — training-only claims become notes only, not claims. The display build still drops any claim that only says the fighter trained, took up or grew up with a sport (`trainingOnly()`), as a guard.
 
 ## What the validator enforces
 - A claim without an http(s) URL, a tier A/B/C or a real retrieved date (not in the future) is dropped, as is one with no source name, a level outside the list, search-engine URLs, text over 300 characters, or a quoted span of five or more words (copied wording).

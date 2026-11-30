@@ -112,9 +112,22 @@
    "note": "No judo credential found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Holds a 2-0 professional Muay Thai record, per his own gym site.",
+     "source_url": "https://www.algeomma.com/instructors/bill-algeo/",
+     "source_name": "Algeo MMA & Kickboxing",
+     "tier": "C",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "pro",
+     "display": "claimed"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -132,7 +145,7 @@
      "url": "https://www.algeomma.com/instructors/bill-algeo/"
     }
    ],
-   "note": "No kickboxing credential recorded. Own-gym site says 2-0 pro Muay Thai; Muay Thai mapping is undecided, so notes-only."
+   "note": "Pro Muay Thai record 2-0 mapped to kickboxing per Ruling 2; single Tier C source (own gym site)."
   },
   "boxing": {
    "status": "unknown",

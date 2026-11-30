@@ -12,9 +12,7 @@
   "date": "2026-11-29",
   "pass": 1
  },
- "flags": [
-  "thin_sources"
- ],
+ "flags": [],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -73,6 +71,8 @@
   "kickboxing": {
    "status": "claimed",
    "levels": [
+    "continental_medal",
+    "world_medal",
     "pro"
    ],
    "claims": [
@@ -105,6 +105,26 @@
      "year": 2018,
      "level": "pro",
      "display": "claimed"
+    },
+    {
+     "text": "Won gold in Sanda at the 2013 World Wushu Championships.",
+     "source_url": "https://en.wikipedia.org/wiki/Wang_Cong",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-30",
+     "year": 2013,
+     "level": "world_medal",
+     "display": "claimed"
+    },
+    {
+     "text": "Won gold in Sanda at the 2014 Asian Games.",
+     "source_url": "https://en.wikipedia.org/wiki/Wang_Cong",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-30",
+     "year": 2014,
+     "level": "continental_medal",
+     "display": "claimed"
     }
    ],
    "sources_checked": [
@@ -119,7 +139,7 @@
      "url": "https://en.wikipedia.org/wiki/Wang_Cong"
     }
    ],
-   "note": "Pro Kunlun titles only. Sanda evidence is kept separate and not mapped to kickboxing; see escalation."
+   "note": "Pro Kunlun titles plus Sanda golds mapped to kickboxing per Ruling 2: 2013 World Wushu Championships and 2014 Asian Games."
   },
   "boxing": {
    "status": "claimed",

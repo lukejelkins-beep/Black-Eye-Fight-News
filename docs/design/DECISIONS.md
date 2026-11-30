@@ -2,6 +2,20 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-30 — Credentials files with the rulings applied; titles with no discipline get their own cards
+- **The research programme re-issued 28 fighter files** (`transfer/ufc-credentials-783`, 30 Nov 2026), with the owner's three rulings applied in the data:
+  - `other_titles` holds titles with no discipline slot: amateur MMA, pankration, karate, kung fu, Tang Soo Do, hand-to-hand combat and Kudo. There are 24 entries, each with a source.
+  - Sanda and Muay Thai are mapped into kickboxing.
+  - Training-only lines are notes, not claims.
+- **What was taken.** Only the 28 fighter files and the schema's `other_titles` validator came across. The transfer branch's pipeline doc and other files are older than `main` and would have undone #646, #647 and #649, so the doc's new text was ported by hand instead.
+- **On profiles.** Each title shows in a card for its sport, as reported, with its source:
+  - Amateur MMA titles join the Amateur MMA card beside the IMMAF results.
+  - Every other sport gets its own card, named after it ("Pankration", "Hand-to-hand combat"), merged with any official results for that sport.
+  - A reported title never makes a card Verified on its own, and it is never a header chip.
+  - 687 profiles now have something to show (683 before).
+- The 30 Nov rulings recorded above (Muay Thai and Sanda as kickboxing, training-only lines not shown) match the files. The display keeps its training-only guard.
+- Owner (transfer and "carry out the handover") — Claude — PR for branch claude/fighter-credentials-handover-8uyhvi.
+
 ## 2026-11-30 — Credentials move to the Overview, one card per discipline, open rulings settled
 - **Owner, after #646:** "Bruno is correct - move it to overview - remove repetition and make it clear - make reasonable decisions about the open rulings". The Bruno Silva mapping in #646 stands.
 - **On the Overview.** The Credentials section sits on the Overview, between the fighter's numbers and the news. It has its own slot (`data-befn-credentials-slot` in `assets/fighter-profile-a.js`), so a redraw of the Overview leaves it alone. The separate Amateur career card on the Stats tab is gone.
