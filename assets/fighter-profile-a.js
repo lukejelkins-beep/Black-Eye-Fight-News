@@ -243,7 +243,7 @@
    crumb:[kind==="boxing"?"Boxing":"MMA",kind==="boxing"?"":promotion,division].filter(Boolean).join(" · "),
    eyebrow:[kind==="boxing"?"Boxing":promotion||"MMA",division].filter(Boolean).join(" · "),
    record:rec?rec.text:"",recordSmall:rec&&rec.kos!==null?rec.kos+" KOs":rec?recordLabel:"",
-   pills,status,meta,next,rating:ufc?ins.rating:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
+   pills,status,meta,next,rating:ufc?ins.rating:null,careerHighs:ufc?ins.careerHighs||null:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
    keyNumbers:keys,recent,fights,skills:ufc?ins.skills:(ins&&ins.ratings||[]).map(r=>({label:r.label,score:r.score})),
    credentials:ins&&ins.credentials||"",about};
  }
@@ -287,6 +287,16 @@
    // place in their division under it. What the number means is in "How the rating works", not repeated here.
    // One decimal (owner, 29 Nov 2026): whole numbers left many fighters looking tied.
    const score=Number.isFinite(r.value)?r.value.toFixed(1):r.value;
+   // A fighter who has left the UFC (owner, 30 Nov 2026): the score after their last UFC fight and their career high,
+   // never a place in today's division.
+   if(r.retired){
+    const hi=m.careerHighs&&m.careerHighs.score;
+    return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN score '+esc(score)+' out of 100 at their last UFC fight"><span class="befn-pa-label">BEFN score at last UFC fight</span>'+
+     '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(score)+'<small>/100</small></strong>'+
+     (r.asOfFight?'<p class="befn-pa-standing">After '+esc(monthYear(r.asOfFight))+'</p>':'')+
+     (hi?'<p class="befn-pa-standing befn-pa-divrank"><b>Career high '+esc((+hi[0]).toFixed(1))+' · '+esc(monthYear(hi[1]))+'</b></p>':'')+'</div>'+
+     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
+   }
    return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN score '+esc(score)+' out of 100"><span class="befn-pa-label">BEFN score'+(Number.isInteger(r.fights)&&r.fights<5?' · <em class="befn-early">Early</em>':'')+'</span>'+
     '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(score)+'<small>/100</small></strong>'+
     (r.divRank&&r.divOf&&m.division?'<p class="befn-pa-standing befn-pa-divrank"><b>#'+esc(r.divRank)+' of '+esc(r.divOf)+' '+esc(divWord(m.division,true))+'</b></p>':'')+
@@ -330,7 +340,8 @@
   const group=m.rating?.pool==="women"?"women":"men";
   if(pct&&m.rating?.provisional)return '<section class="befn-pa-sec befn-pa-skills"><h3>Percentiles</h3><p class="befn-pa-note">Striking, wrestling, grappling and results percentiles appear after 3 UFC fights with full statistics.</p></section>';
   // Percentiles print as a plain number (87 = better than 87 in 100); only the win chance carries "%" (owner, 28 Nov 2026).
-  return '<section class="befn-pa-sec befn-pa-skills"><h3>'+(pct?'Percentiles <small>better than this many in 100 rated UFC '+group+'</small>':'BEFN ratings')+'</h3>'+
+  const then=m.rating&&m.rating.retired;
+  return '<section class="befn-pa-sec befn-pa-skills"><h3>'+(pct?'Percentiles <small>'+(then?'at their last UFC fight, better than this many in 100 rated UFC '+group+' then':'better than this many in 100 rated UFC '+group)+'</small>':'BEFN ratings')+'</h3>'+
    m.skills.map(s=>'<div class="befn-pa-meter"><div><span>'+esc(s.label)+'</span><b>'+(pct?esc(Math.max(1,Math.min(99,Math.round(+s.score)))):esc(s.score)+' / 100')+'</b></div>'+
     '<i role="meter" aria-label="'+esc(s.label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+esc(s.score)+'"><s style="width:'+Math.max(2,Math.min(100,+s.score))+'%"></s></i></div>').join("")+
    (pct&&m.skills.some(s=>s.label==="Form")?'<p class="befn-pa-note">Form is how well they have gone in their recent UFC fights, against other active fighters; the BEFN rating is their whole UFC career.</p>':'')+
@@ -339,7 +350,7 @@
  }
  // How the rating is built (rule 5, nothing hidden): results and skills, then age, then height, in points of win chance.
  function buildHTML(m){
-  const r=m.rating,p=r&&!r.provisional&&r.parts;
+  const r=m.rating,p=r&&!r.provisional&&!r.retired&&r.parts;
   if(!p)return "";
   const sg=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(1);
   const row=(l,v,n)=>'<div class="befn-pa-bu"><span>'+esc(l)+'</span><b>'+esc(v)+'</b><small>'+esc(n)+'</small></div>';
@@ -350,6 +361,19 @@
    '<div class="befn-pa-bu is-total"><span>BEFN rating</span><b>'+esc(p.total.toFixed(1))+'%</b></div>'+
    '<details class="befn-pa-why"><summary>Why this number moves without a fight</summary><p>Every rating is re-measured each week against the whole roster. '+
    'A year or more out of the cage pulls a rating back toward average, the age effect grows each birthday, and new results for past opponents change what beating them was worth.</p></details></section>';
+ }
+ // Career highs (owner, 30 Nov 2026, retired fighters): the best BEFN score, skill and results percentiles and rank
+ // they reached while rated, each with its date; as of then, against the UFC fighters active at the time.
+ function highsHTML(m){
+  const h=m.careerHighs;
+  if(!h||!(m.rating&&m.rating.retired))return "";
+  const when=x=>monthYear(x);
+  const row=(l,v,n)=>'<div class="befn-pa-bu"><span>'+esc(l)+'</span><b>'+esc(v)+'</b><small>'+esc(n)+'</small></div>';
+  const pct=(k,l)=>h[k]?row(l,String(Math.max(1,Math.min(99,Math.round(+h[k][0])))),when(h[k][1])):"";
+  const rows=(h.score?row("BEFN score",(+h.score[0]).toFixed(1),when(h.score[1])):"")+
+   (h.rank?row("Best rank","#"+h.rank[0]+(h.rank[1]?" of "+h.rank[1]:""),when(h.rank[2])+" · all rated UFC "+(m.rating.pool==="women"?"women":"men")):"")+
+   pct("striking","Striking")+pct("wrestling","Wrestling")+pct("grappling","Grappling")+pct("results","Results");
+  return rows?'<section class="befn-pa-sec befn-pa-build befn-pa-highs"><h3>Career highs <small>best while rated</small></h3>'+rows+'</section>':"";
  }
  function ordinal(n){n=+n;const t=n%100,o=n%10;return n+(t>=11&&t<=13?"th":o===1?"st":o===2?"nd":o===3?"rd":"th");}
  // Score history (owner, 29 Nov 2026): the BEFN score after every UFC fight, on a time axis, with the peak marked.
@@ -376,7 +400,7 @@
   const rdots=pts.map((p,i)=>!p[3]?'':'<span class="befn-pa-rdot is-'+(p[3]==="W"?"w":p[3]==="L"?"l":"d")+(p[4]?" is-title":"")+'" style="left:'+X(i).toFixed(2)+'%;top:'+Y(p[1]).toFixed(2)+'%"></span>').join("");
   const anyTitle=pts.some(p=>p[4]);
   return '<section class="befn-pa-sec befn-pa-hist"><h3>BEFN score after each UFC fight</h3>'+
-   (peak?'<p class="befn-pa-peak">Peak <b>'+esc(peak[1].toFixed(1))+'</b> · '+esc(monthYear(peak[0]))+' <span>Now '+esc(pts[last][1].toFixed(1))+'</span></p>':'')+
+   (peak?'<p class="befn-pa-peak">Peak <b>'+esc(peak[1].toFixed(1))+'</b> · '+esc(monthYear(peak[0]))+' <span>'+(m.rating.retired?'Final ':'Now ')+esc(pts[last][1].toFixed(1))+'</span></p>':'')+
    '<div class="befn-pa-chart" data-pa-chart=\''+esc(JSON.stringify(data))+'\' aria-hidden="true">'+
     '<svg viewBox="0 0 100 100" preserveAspectRatio="none">'+
      (lo<50&&hi>50?'<line class="befn-pa-havg" x1="0" x2="100" y1="'+Y(50).toFixed(2)+'" y2="'+Y(50).toFixed(2)+'"/>':'')+
@@ -397,7 +421,7 @@
   // One latest fight; the rest are a tap away on the Fights tab (owner, 28 Nov 2026: no double-up).
   const more=fightsPanelHTML(m,h)?'<button type="button" class="befn-pa-more" data-pa-tab="fights">All fights ›</button>':"";
   const fights=m.recent.length?'<section class="befn-pa-sec befn-pa-recent"><h3>Latest fight'+more+'</h3><ul class="befn-pa-fights">'+fightRow(m.recent[0],h)+'</ul></section>':"";
-  const skills=buildHTML(m)+skillsHTML(m);
+  const skills=buildHTML(m)+highsHTML(m)+skillsHTML(m);
   return keysHTML(m)+historyHTML(m)+(fights||skills?'<div class="befn-pa-two'+(fights&&skills?'':' is-one')+'">'+fights+skills+'</div>':"");
  }
  const overviewNewsHTML=h=>h.newsOne?'<div class="befn-pa-news1">'+h.newsOne+(h.news&&h.news!==h.newsOne?'<button type="button" class="befn-pa-more" data-pa-tab="news">All news ›</button>':"")+'</div>':"";
