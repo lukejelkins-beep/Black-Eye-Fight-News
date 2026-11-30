@@ -1544,14 +1544,37 @@ def rating_changes(ratings: dict, as_of: dt.date) -> dict:
     return out
 
 
-def board_value(window: dict, source: str, stat: str):
+# Percentage boards need volume behind the percentage, not only fights (owner, 1 Dec 2026: the takedown defence top 10
+# was all 100% from three-fight careers; owner chose a minimum of attempts). Board-only: the ratings keep their own
+# minimums in aggregate(). Minimums are for a whole career and scale down for the shorter windows, so those boards
+# are not emptied.
+BOARD_MIN_ATTEMPTS = {
+    "tdAcc": ("own", "takedownAttempts", 20),   # takedowns tried
+    "tdDef": ("opp", "takedownAttempts", 20),   # opponents' takedown attempts faced
+    "strAcc": ("own", "sigAttempted", 300),     # significant strikes thrown
+    "strDef": ("opp", "sigAttempted", 300),     # significant strikes thrown at them
+}
+BOARD_MIN_WINS = 6             # finish share: UFC wins
+BOARD_MIN_JUDGED_ROUNDS = 27   # rounds won on the cards: judge-rounds (3 judges each), three judged 3-round fights
+BOARD_WINDOW_SCALE = {"career": 1.0, "l36": 0.75, "l24": 0.6, "last5": 0.5, "l12": 0.35}
+
+
+def board_minimum(base: int, window_key: str, floor: int) -> int:
+    return max(floor, round(base * BOARD_WINDOW_SCALE.get(window_key, 1.0)))
+
+
+def board_value(window: dict, source: str, stat: str, window_key: str = "career"):
     if source == "rate":
         value = (window.get("rates") or {}).get(stat)
+        need = BOARD_MIN_ATTEMPTS.get(stat)
+        if need and ((window.get("totals") or {}).get(need[0]) or {}).get(need[1], 0) < \
+                board_minimum(need[2], window_key, 3 if need[1] == "takedownAttempts" else 10):
+            value = None
     elif source == "window":
-        value = window.get(stat) if (window.get("W") or 0) >= 3 else None   # finish share needs 3+ wins
+        value = window.get(stat) if (window.get("W") or 0) >= board_minimum(BOARD_MIN_WINS, window_key, 3) else None
     else:
         judging = window.get("judging") or {}
-        value = judging.get(stat) if (judging.get("roundsScored") or 0) >= 9 else None  # 3+ judged fights' worth
+        value = judging.get(stat) if (judging.get("roundsScored") or 0) >= board_minimum(BOARD_MIN_JUDGED_ROUNDS, window_key, 18) else None
     return round(value, 3) if isinstance(value, (int, float)) else None
 
 
@@ -1580,7 +1603,7 @@ def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_win
             w = computed[slug]["windows"].get(key) or aggregate(window_fights(computed[slug]["history"], as_of, key))
             if (w.get("statFights") or 0) < BOARD_MIN_FIGHTS or (w.get("cageSeconds") or 0) < BOARD_MIN_SECONDS:
                 continue
-            values = [board_value(w, source, stat) for stat, *_rest, source in BOARD_STATS]
+            values = [board_value(w, source, stat, key) for stat, *_rest, source in BOARD_STATS]
             if any(v is not None for v in values):
                 rows.append([position[slug], w["statFights"], *values])
         windows[key] = rows
