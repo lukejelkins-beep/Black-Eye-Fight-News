@@ -872,7 +872,32 @@
  // Two views (owner, 28 Nov 2026: "leaderboards for each of the ratings and then an area for striking, grappling etc
  // with top 10 on each"): "Top 10s" shows every board as a compact card, grouped; "Full table" is the one long board.
  // The same cards are used on each division page of the Fighters hub (window.BEFNBoards), so the two areas agree.
+ // Former UFC champions (owner, 1 Dec 2026: "a little icon for former champions in stats/leaderboards"): a small belt
+ // picture beside anyone who has held an undisputed UFC title and is not champion now. data/ufc-former-champions.json
+ // comes from scripts/build-ufc-former-champions.py; until it arrives (or if it fails) the boards simply show no belts.
+ let exChamps=null,exChampsAsked=false;
+ function loadExChamps(){
+  if(exChampsAsked)return;
+  exChampsAsked=true;
+  fetch("data/ufc-former-champions.json").then(r=>r.ok?r.json():null).then(d=>{
+   if(d?.schema!==1||!d.champions)return;
+   exChamps=new Map(Object.entries(d.champions).filter(([,c])=>Array.isArray(c.undisputed)&&c.undisputed.length));
+   const root=document.querySelector("[data-befn-v3-leaderboards]");if(root?.dataset.ready)showBoard(root);
+  }).catch(()=>{});
+ }
+ // Current champions already carry the Champion tag; the All-time view has no champion flag, so it asks the active roster.
+ const isChampNow=slug=>!!boardData?.fighters.some(f=>f[0]===slug&&f[4]);
+ const exChampMark=x=>{
+  const c=x&&!x[4]&&exChamps?.get(x[0]);
+  if(!c||isChampNow(x[0]))return "";
+  const by=new Map();
+  [...c.undisputed].sort((p,q)=>String(p.won).localeCompare(String(q.won))).forEach(r=>{
+   if(!by.has(r.label))by.set(r.label,[]);by.get(r.label).push(String(r.won||"").slice(0,4));});
+  const t="Former UFC champion · "+[...by].map(([d,y])=>d+" "+[...new Set(y)].join(", ")).join(" · ");
+  return ' <img class="befn-ex-champ" src="assets/img/honours/ufc-belt.webp" width="19" height="12" alt="'+escapeHTML(t)+'" title="'+escapeHTML(t)+'">';
+ };
  function loadBoards(){
+  loadExChamps();
   if(boardData||boardLoading||boardFailed)return;
   boardLoading=true;
   fetch("data/ufc-stats/leaderboards.json").then(r=>r.ok?r.json():null).then(d=>{
@@ -1152,7 +1177,7 @@
  }
  function boardRowHTML(r,unit){
   const [slug,name,div,officialRank,champion]=BD().fighters[r.f];
-  const who=boardLink(slug,name);
+  const who=boardLink(slug,name)+exChampMark(BD().fighters[r.f]);
   const division=BD().divisions[div]||"";
   const tag=champion?'<b class="befn-board-tag is-champ">Champion</b>':Number.isInteger(officialRank)&&officialRank>0?
    '<b class="befn-board-tag">UFC #'+officialRank+'</b>':'';
@@ -1183,7 +1208,7 @@
    const early=metric==="overall"&&!view.isChange&&Number.isFinite(r.n)&&r.n<EARLY_UNDER?'<em class="befn-early">Early</em>':'';
    const c=Number.isFinite(r.c)?r.c:r.n;
    const count=Number.isFinite(c)?'<span class="befn-bc-n" title="'+c+' '+(c===1?'fight':'fights')+' counted">('+c+')</span>':'';
-   return '<li'+(r.rank<=3?' class="is-top"':'')+'><span class="befn-bc-place">'+r.rank+'</span><span class="befn-bc-name">'+boardLink(slug,name)+count+tag+early+'</span>'+
+   return '<li'+(r.rank<=3?' class="is-top"':'')+'><span class="befn-bc-place">'+r.rank+'</span><span class="befn-bc-name">'+boardLink(slug,name)+exChampMark(BD().fighters[r.f])+count+tag+early+'</span>'+
     '<b class="befn-bc-value">'+escapeHTML(boardValue(r.v,view.unit))+'</b></li>';
   }).join("")+'</ol>':'<p class="befn-bc-empty">'+(view.formLoading?'Loading Form…':'No fighters qualify yet.')+'</p>';
   const more=view.total>n?(opts.link?'<a class="befn-bc-more" href="#analysis" data-board-division="'+escapeHTML(s.division)+'" data-board-metric="'+escapeHTML(metric)+'">All '+view.total+' ›</a>':
@@ -1239,7 +1264,7 @@
   if(!totalsReady()||s.division!=="all"||!Array.isArray(TD().facts)||!TD().facts.length)return "";
   const facts=TD().facts.filter(f=>Array.isArray(f.fighters)&&f.fighters.every(i=>BD().fighters[i]));
   if(!facts.length)return "";
-  const line=f=>escapeHTML(f.text).replace(/\{(\d)\}/g,(m,i)=>{const x=BD().fighters[f.fighters[+i]];return x?boardLink(x[0],x[1]):m;});
+  const line=f=>escapeHTML(f.text).replace(/\{(\d)\}/g,(m,i)=>{const x=BD().fighters[f.fighters[+i]];return x?boardLink(x[0],x[1])+exChampMark(x):m;});
   return '<section class="befn-records'+(boardState.recordsOpen?' is-open':'')+'" aria-labelledby="befn-records-h"><div class="befn-records-head">'+
    '<h3 id="befn-records-h">Record book</h3><span>'+(allOn()?'Every UFC fighter since November 2000 ('+BD().fighters.length+')':
    'UFC careers of the '+BD().fighters.length+' fighters active in the last three years')+'</span></div>'+
