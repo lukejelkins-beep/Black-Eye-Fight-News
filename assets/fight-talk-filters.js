@@ -61,7 +61,27 @@
     return (posts || []).filter(p => matchesFighter(p, o.query) && (!usePromotion || postPromotions(p, index).has(o.promotion)));
   }
 
-  const api = { PROMOTIONS, cardIndex, postPromotions, matchesFighter, filterPosts };
+  /* Hottest right now: engagement weighted by age, from the last 48 hours only.
+     Raw totals let a week-old post that has had days to collect likes beat today's posts. */
+  const HOT_WINDOW_HOURS = 48;
+  function engagementScore(post) {
+    const e = (post && post.engagement) || {};
+    return (e.likes || 0) + 3 * (e.comments || 0) + 2 * (e.shares || 0);
+  }
+  function hottest(posts, now, limit) {
+    const at = Number.isFinite(now) ? now : Date.now();
+    const ranked = [];
+    for (const p of posts || []) {
+      if (!p || p.type === 'thread') continue;
+      const score = engagementScore(p);
+      const hours = (at - Date.parse(p.postedAt || p.sourceLinkedAt || '')) / 3600000;
+      if (score <= 0 || !Number.isFinite(hours) || hours > HOT_WINDOW_HOURS || hours < -0.5) continue;
+      ranked.push({ p, heat: score / Math.pow(Math.max(hours, 0) + 2, 1.5) });
+    }
+    return ranked.sort((a, b) => b.heat - a.heat).slice(0, limit || 3).map(r => r.p);
+  }
+
+  const api = { PROMOTIONS, cardIndex, postPromotions, matchesFighter, filterPosts, engagementScore, hottest, HOT_WINDOW_HOURS };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.BEFNTalkFilters = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

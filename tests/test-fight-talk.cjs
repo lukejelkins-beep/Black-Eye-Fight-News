@@ -62,6 +62,9 @@ vm.runInContext(fs.readFileSync('assets/local-time.js','utf8'),ctx,{filename:'as
 // Fight Talk's freshness and empty-state wording come from assets/talk-status.js (#520); load it as the page does.
 vm.runInContext(fs.readFileSync('assets/talk-status.js','utf8'),ctx,{filename:'assets/talk-status.js'});
 ctx.window.BEFNTalkStatus=ctx.BEFNTalkStatus;
+// Hottest right now is ranked by assets/fight-talk-filters.js; load it as the page does.
+vm.runInContext(fs.readFileSync('assets/fight-talk-filters.js','utf8'),ctx,{filename:'assets/fight-talk-filters.js'});
+ctx.window.BEFNTalkFilters=ctx.BEFNTalkFilters;ctx.fetch=()=>new Promise(()=>{});ctx.AbortSignal=AbortSignal;
 vm.runInContext(fn,ctx);
 const posts=Array.from({length:12},(_,i)=>({name:i<8?'Busy author':'Other '+i,quote:'Distinct post '+i,postedAt:new Date(Date.UTC(2026,10,7,12,i)).toISOString()}));
 const nativeEmbeds=Array.from({length:7},(_,i)=>({name:'Original Threads post',platform:'Threads',sport:'mma',role:'media',nativeEmbed:true,sourceLinkedAt:'2026-11-08T08:28:40Z',summary:'Original social post linked on official UFC homepage.',url:'https://www.threads.com/t/uniqueOriginal'+i+'/'}));
@@ -131,6 +134,7 @@ assert(!ctx.renderSocial().includes('Selected post'));
  assert(page.includes('data-talk-show='),'Original embeds load only when the reader taps Show post');
  assert(!page.includes('class="twitter-tweet"')&&!page.includes('class="instagram-media"'),'No platform embed is on the page before Show post');
  assert(page.includes('Hottest right now'),'Most-engaged posts lead page one');
+ assert(page.indexOf('Hottest right now')<page.indexOf('Media news')&&!page.slice(0,page.indexOf('tk-grid')).includes('Champion training update'),'Hottest right now leaves out posts older than 48 hours, however many likes');
  assert(page.indexOf('About this feed')>page.indexOf('tk-grid'),'Feed and staff details sit below the posts');
  assert(page.indexOf('talk-freshness')>page.indexOf('tk-grid'),'Freshness line no longer leads the page');
  assert(page.includes('data-segment="talkRole" data-value="fighters"'),'Fighters / Everyone switch');}

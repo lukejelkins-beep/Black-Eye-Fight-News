@@ -1190,9 +1190,8 @@ function renderSocial(){
  const empty='<div class="talk-empty"><h2>'+esc(window.BEFNTalkStatus.emptyHeading(talkState))+'</h2><p>'+
   (!highlights&&(!liveTalk.lastAttempt||liveTalk.loading)?'Checking for original posts from the past seven days.':!highlights&&platformNeedsConnection?'Automatic updates from '+esc(state.socialPlatform)+' need an approved source connection.':'Try a different sport, promotion, fighter or platform filter.')+'</p></div>';
  talkShown.length=0;
- /* Hottest right now: the three most-engaged posts in view, on the first page when nothing is searched. */
- const score=p=>{const e=p.engagement||{};return (e.likes||0)+3*(e.comments||0)+2*(e.shares||0)};
- const hot=state.socialPage===1&&!state.talkFighter?list.filter(p=>p.type!=='thread'&&score(p)>0).slice().sort((a,b)=>score(b)-score(a)).slice(0,3):[];
+ /* Hottest right now: the three hottest posts in view from the last 48 hours (engagement weighted by age, assets/fight-talk-filters.js), on the first page when nothing is searched. */
+ const hot=state.socialPage===1&&!state.talkFighter&&!highlights&&window.BEFNTalkFilters?window.BEFNTalkFilters.hottest(list,Date.now(),3):[];
  const rest=list.filter(p=>!hot.includes(p));
  const totalRest=Math.max(1,Math.ceil(rest.length/pageSize));
  if(state.socialPage>totalRest)state.socialPage=totalRest;

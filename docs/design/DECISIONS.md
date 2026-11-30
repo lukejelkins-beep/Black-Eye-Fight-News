@@ -1106,3 +1106,6 @@ Owner-approved plan (`Befn Research Runner/WORK-PLAN-20261124.md`). The owner de
 
 ## 29 Nov 2026 · Who wins? compares within one division
 - Owner, 29 Nov 2026 ("this makes no sense"): the "Who wins?" box only pairs fighters from the same weight class. The "Against" list holds only the first fighter's division and each option names its division. Changing the first fighter into another division (or to the current opponent) resets the opponent to that division's top-rated other fighter. The opening pair is the top two of one division. A cross-division pair, if one ever arises, shows a note and no chance, as a woman against a man already does.
+
+## 30 Nov 2026 · Fight Talk "Hottest right now" is recent posts only
+- Owner, 30 Nov 2026 ("the hottest right now is from 24/11?? Doesn't make sense"): "Hottest right now" ranked every post of the past seven days by total engagement, so a six-day-old post that had days to collect likes beat today's. It now takes only posts from the last 48 hours and ranks them by engagement weighted by age (likes + 3×comments + 2×shares, divided by (hours + 2)^1.5), so a fresh post with a few likes can lead an older one with more. If no post from the last 48 hours has any engagement, the section is hidden. It is not shown on the "Last 4 weeks" view. Logic in `hottest()` in `assets/fight-talk-filters.js`.

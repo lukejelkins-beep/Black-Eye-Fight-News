@@ -65,3 +65,24 @@ assert.deepStrictEqual(tf.filterPosts(null, {}, index), []);
 assert.deepStrictEqual(Object.values(tf.PROMOTIONS), ['All promotions', 'UFC', 'ONE', 'PFL']);
 
 console.log('fight-talk-filters tests passed');
+
+// Hottest right now: last 48 hours only, engagement weighted by age, threads and zero-engagement posts left out.
+{
+  const now = Date.parse('2026-11-30T03:00:00Z');
+  const ago = h => new Date(now - h * 3600000).toISOString();
+  const post = (id, h, likes, extra) => ({ id, type: 'post', postedAt: ago(h), engagement: { likes }, ...extra });
+  const posts = [
+    post('old-viral', 151, 76),
+    post('fresh', 8, 4),
+    post('newer', 6, 1),
+    post('day', 18, 5),
+    post('none', 1, 0),
+    post('thread', 2, 50, { type: 'thread' }),
+    post('future', -3, 99)
+  ];
+  const ids = tf.hottest(posts, now, 3).map(p => p.id);
+  assert.deepStrictEqual(ids, ['fresh', 'day', 'newer']);
+  assert(!ids.includes('old-viral'));
+  assert.strictEqual(tf.hottest([post('x', 49, 1000)], now).length, 0);
+  assert.strictEqual(tf.engagementScore({ engagement: { likes: 1, comments: 1, shares: 1 } }), 6);
+}
