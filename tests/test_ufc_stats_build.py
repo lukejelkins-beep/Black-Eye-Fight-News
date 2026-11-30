@@ -620,6 +620,38 @@ class StrikeBreakdowns(unittest.TestCase):
         self.assertNotIn("position", rates)
 
 
+class BoardMinimums(unittest.TestCase):
+    """Owner, 1 Dec 2026: percentage boards need attempts behind them, so 4-for-4 does not top takedown defence."""
+
+    def window(self, faced, tried=30, thrown=400, wins=6, judged=45):
+        return {"rates": {"tdDef": 1.0, "tdAcc": 0.5, "strAcc": 0.5, "strDef": 0.6}, "W": wins, "finishRate": 1.0,
+                "judging": {"roundsScored": judged, "roundWinRate": 1.0},
+                "totals": {"own": {"takedownAttempts": tried, "sigAttempted": thrown},
+                           "opp": {"takedownAttempts": faced, "sigAttempted": thrown}}}
+
+    def test_takedown_defence_needs_attempts_faced(self):
+        self.assertIsNone(m.board_value(self.window(faced=4), "rate", "tdDef"))
+        self.assertEqual(m.board_value(self.window(faced=20), "rate", "tdDef"), 1.0)
+
+    def test_shorter_windows_need_less(self):
+        self.assertIsNone(m.board_value(self.window(faced=10), "rate", "tdDef", "career"))
+        self.assertEqual(m.board_value(self.window(faced=10), "rate", "tdDef", "last5"), 1.0)
+        self.assertEqual(m.board_value(self.window(faced=7), "rate", "tdDef", "l12"), 1.0)
+        self.assertIsNone(m.board_value(self.window(faced=2), "rate", "tdDef", "l12"), "never under 3 attempts")
+
+    def test_strike_accuracy_and_finishes_and_judging(self):
+        self.assertIsNone(m.board_value(self.window(faced=30, thrown=120), "rate", "strAcc"))
+        self.assertIsNone(m.board_value(self.window(faced=30, wins=3), "window", "finishRate"))
+        self.assertEqual(m.board_value(self.window(faced=30, wins=6), "window", "finishRate"), 1.0)
+        self.assertIsNone(m.board_value(self.window(faced=30, judged=9), "judging", "roundWinRate"))
+        self.assertEqual(m.board_value(self.window(faced=30, judged=45), "judging", "roundWinRate"), 1.0)
+
+    def test_rates_without_a_minimum_are_untouched(self):
+        w = self.window(faced=0, tried=0, thrown=0)
+        w["rates"]["slpm"] = 4.2
+        self.assertEqual(m.board_value(w, "rate", "slpm"), 4.2)
+
+
 if __name__ == "__main__":
     unittest.main()
 
