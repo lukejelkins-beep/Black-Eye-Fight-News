@@ -11,6 +11,7 @@ Records what each approved UFC fighter has done in wrestling, grappling, judo, k
 - `research/ufc-credentials-pilot/_pilot.json` — the 25-fighter pilot. The `focus` and `ownerCheck` notes are my recollection for the owner to check; they are never sent to a model and are not evidence.
 - `data/ufc-credentials/<slug>.json` — the full 783-fighter programme (owner handover, 30 Nov 2026), one file per approved-roster fighter, validated with the research folders. `loneer-kavanagh.json` is filed under a spelling of roster slug `lone-er-kavanagh` (`FILE_SLUG_ALIASES` in the runner).
 - `scripts/build-ufc-credentials-display.mjs` — builds the reader copies the site reads, `data/ufc-credentials-display/<profile slug>.json`, with no notes, sources-checked lists or run history; `--check` fails if they are stale. Display only: no rating, score or certificate reads them.
+- Rulings for future research (30 Nov 2026, DECISIONS.md): Muay Thai and Sanda are filed under `kickboxing`, with the sport named in the claim; amateur MMA and other arts get no slot; a claim that only says the fighter trained, took up or grew up with a sport is kept but never shown (`trainingOnly()` in the display build); for a belt or title conflict, file the current rank and flag `conflict`.
 - Tests: `tests/test-ufc-credentials-display.mjs` (reader copies, slugs, profile rendering), `tests/test-ufc-credentials-schema.mjs`, `tests/test-ufc-credentials-run.mjs` (`node --test`, no network).
 
 ## Record

@@ -1302,8 +1302,8 @@ function openFighter(id){shownFighterId=id;if(!dialog.open){const a=document.act
  dialog.classList.remove('befn-v3-dialog');
  dialog.classList.add('befn-pro-dialog','befn-pa-dialog');
  ins?.layoutV3Dialog?.();
- if(!f.basic)window.BEFNAmateur?.decorate(dialog,f);
- // Credentials programme (owner handover, 30 Nov 2026): header chips and the Credentials section, display only.
+ // Credentials (owner, 30 Nov 2026): header chips and the Credentials section on the Overview, display only. It also
+ // draws the official amateur results (assets/amateur-credentials.js) inside the matching discipline.
  window.BEFNCredentials?.decorate(dialog,f);
  syncFighterPortraits(dialog);
  if(dialog.showModal&&!dialog.open)dialog.showModal();else dialog.setAttribute('open','');
