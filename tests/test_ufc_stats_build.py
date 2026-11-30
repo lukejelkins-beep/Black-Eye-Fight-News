@@ -798,3 +798,114 @@ class TotalsAndRecordBook(unittest.TestCase):
         self.assertNotIn("kdAbs15", tens["boards"])
         self.assertNotIn(99, tens["places"], "a 3-fight fighter cannot lead")
         self.assertIn("slpm", tens["places"][13])
+
+
+class UfcHistory(unittest.TestCase):
+    """data/ufc-history-fights.json (owner, 30 Nov 2026: every UFC fighter since 2000; numbers can change)."""
+    FIELDS = list(m.COUNTS[:22])   # the export's fields: every count but the position times
+
+    def fight(self, a="Alpha One", b="Bravo Two", day="2010-05-01", stats=False, slug_a="alpha-one", slug_b="bravo-two",
+              end_round=3, end_time="5:00"):
+        return {"boutId": "1", "date": day, "event": "UFC 100", "titleFight": False, "mainEvent": False,
+                "a": {"slug": slug_a, "name": a, "id": "1"}, "b": {"slug": slug_b, "name": b, "id": "2"},
+                "winner": "a", "method": "dec", "methodDetail": None, "endRound": end_round, "endTime": end_time,
+                "seconds": 900, "rounds": [], "statsComplete": stats, "scorecards": None}
+
+    def record(self, a="Alpha One", b="Bravo Two", day="2010-05-01", rounds=3, landed=(10, 4), **over):
+        side = lambda n: [n if f in ("sigLanded", "sigAttempted", "totalLanded", "totalAttempted", "headLanded",
+                                     "headAttempted", "distanceLanded", "distanceAttempted") else 0 for f in self.FIELDS]
+        out = {"date": day, "event": "UFC 100", "a": a, "b": b, "fightId": "abc", "winner": "a", "method": "dec",
+               "round": rounds, "time": "5:00", "format": "3 Rnd (5-5-5)", "weightClass": "Lightweight",
+               "title": False, "main": False, "rounds": [[i + 1, side(landed[0]), side(landed[1])] for i in range(rounds)]}
+        out.update(over)
+        return out
+
+    def history(self, *records, shared=()):
+        return {"fields": self.FIELDS, "sharedNames": list(shared),
+                "fights": {f"{r['date']}|{i}": r for i, r in enumerate(records)}}
+
+    def test_fills_rounds_of_a_fight_held_without_them_in_corner_order(self):
+        fights = [self.fight()]
+        skipped = {}
+        added = m.apply_history(fights, skipped, self.history(self.record(a="Bravo Two", b="Alpha One", day="2010-05-02")))
+        self.assertEqual(added, [])
+        f = fights[0]
+        self.assertTrue(f["statsComplete"])
+        self.assertEqual(f["roundsSource"], "ufcstats")
+        self.assertEqual([r["a"]["sigLanded"] for r in f["rounds"]], [4, 4, 4], "the export's corner b is our corner a")
+        self.assertIsNone(f["rounds"][0]["a"]["groundTimeSec"], "position times stay missing, never zero")
+        self.assertEqual(skipped["historyFilled"], 1)
+
+    def test_never_overwrites_measured_rounds_or_a_different_finish(self):
+        held = self.fight(stats=True)
+        held["rounds"] = ["kept"]
+        other = self.fight(day="2011-01-01", end_round=1, end_time="2:00")
+        m.apply_history([held, other], {}, self.history(self.record(), self.record(day="2011-01-01")))
+        self.assertEqual(held["rounds"], ["kept"])
+        self.assertFalse(other["statsComplete"], "a 1-round finish here and 3 rounds there: not the same evidence")
+
+    def test_adds_a_fight_this_build_lacks_with_one_slug_per_departed_fighter(self):
+        fights = [self.fight()]
+        skipped = {}
+        added = m.apply_history(fights, skipped, self.history(
+            self.record(a="Alpha One", b="Charlie Gone", day="2005-02-05"),
+            self.record(a="Charlie Gone", b="Delta Old", day="2006-03-04", winner="b", method="ko_tko", round=2,
+                        time="1:10", rounds=2)))
+        self.assertEqual([(f["a"]["slug"], f["b"]["slug"]) for f in added],
+                         [("alpha-one", "charlie-gone"), ("charlie-gone", "delta-old")])
+        self.assertEqual(added[1]["winner"], "b")
+        self.assertEqual(added[1]["seconds"], 370)
+        self.assertTrue(all(f["resultSource"] == m.HISTORY_SOURCE for f in added))
+        self.assertFalse(m.is_rated(m.side_view(added[0], "a")), "an added fight never feeds a rating")
+
+    def test_shared_and_ambiguous_names_are_never_guessed(self):
+        fights = [self.fight(), self.fight(a="Bruno Silva", b="Echo Five", day="2020-01-01", slug_a="bruno-silva-1",
+                                           slug_b="echo-five"),
+                  self.fight(a="Bruno Silva", b="Fox Six", day="2021-01-01", slug_a="bruno-silva-2", slug_b="fox-six")]
+        skipped = {}
+        added = m.apply_history(fights, skipped, self.history(
+            self.record(a="Bruno Silva", b="Golf Seven", day="2019-01-01"),
+            self.record(a="Mike Davis", b="Hotel Eight", day="2018-01-01"), shared=["mikedavis"]))
+        self.assertEqual(added, [])
+        self.assertEqual(skipped["historyUnresolved"], 2)
+
+    def test_feeder_events_and_fights_before_ufc_28_are_left_out(self):
+        added = m.apply_history([], {}, self.history(
+            self.record(a="India Nine", b="Juliet Ten", event="Dana White's Contender Series 2019"),
+            self.record(a="Kilo One", b="Lima Two", day="2000-06-09")))
+        self.assertEqual(added, [])
+
+    def test_ratings_read_the_fight_without_filled_rounds(self):
+        filled = {"rounds": [1], "statsComplete": True, "roundsSource": "ufcstats", "outcome": "W"}
+        self.assertEqual(m.unmeasured(filled)["rounds"], [])
+        self.assertFalse(m.unmeasured(filled)["statsComplete"])
+        plain = {"rounds": [1], "statsComplete": True}
+        self.assertIs(m.unmeasured(plain), plain)
+
+    def test_five_minute_formats_and_division_labels(self):
+        self.assertTrue(m.five_minute_rounds("3 Rnd + OT (5-5-5-5)"))
+        self.assertFalse(m.five_minute_rounds("3 Rnd (10-5-5)"))
+        self.assertEqual(m.history_division("Ultimate Fighter 6 Welterweight"), "Welterweight")
+        self.assertIsNone(m.history_division("Catch Weight"))
+        self.assertEqual(m.name_keys("Jiri Prochazka") & m.name_keys("Prochazka Jiri"), {"jiri:prochazka"})
+
+
+class HistoryKeepsRatings(unittest.TestCase):
+    """The history changes statistics, never a rating: the same ratings with and without it, on the committed data."""
+
+    def test_ratings_identical_with_and_without_history(self):
+        with tempfile.TemporaryDirectory() as with_h, tempfile.TemporaryDirectory() as without:
+            m.build(dt.date(2026, 11, 21), pathlib.Path(with_h))
+            m.build(dt.date(2026, 11, 21), pathlib.Path(without), history=False)
+            boards = [json.loads((pathlib.Path(d) / "leaderboards.json").read_text()) for d in (with_h, without)]
+
+            def by_slug(b, rows):
+                return {b["fighters"][r[0]][0]: r[1:] for r in rows}
+            self.assertEqual(by_slug(boards[0], boards[0]["ratings"]), by_slug(boards[1], boards[1]["ratings"]))
+            for key in boards[1]["ratingWindows"]:
+                self.assertEqual(by_slug(boards[0], boards[0]["ratingWindows"][key]),
+                                 by_slug(boards[1], boards[1]["ratingWindows"][key]), key)
+            alltime = json.loads((pathlib.Path(with_h) / "alltime.json").read_text())
+            self.assertGreater(len(alltime["fighters"]), 2000)
+            names = {f[1] for f in alltime["fighters"] if not f[3]}
+            self.assertIn("Georges St-Pierre", names, "fighters who have left the UFC are in the all-time file")

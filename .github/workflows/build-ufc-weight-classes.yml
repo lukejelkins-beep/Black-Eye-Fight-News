@@ -11,6 +11,8 @@ on:
       - 'tests/test_ufc_weight_classes.py'
       - 'scripts/build-ufc-fighter-tape.py'
       - 'tests/test_ufc_fighter_tape.py'
+      - 'scripts/build-ufc-history-fights.py'
+      - 'tests/test_ufc_history_fights.py'
       - '.github/workflows/build-ufc-weight-classes.yml'
   pull_request:
     branches: [main]
@@ -19,6 +21,8 @@ on:
       - 'tests/test_ufc_weight_classes.py'
       - 'scripts/build-ufc-fighter-tape.py'
       - 'tests/test_ufc_fighter_tape.py'
+      - 'scripts/build-ufc-history-fights.py'
+      - 'tests/test_ufc_history_fights.py'
       - '.github/workflows/build-ufc-weight-classes.yml'
 permissions:
   contents: write
@@ -40,11 +44,15 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_ufc_fighter_tape.py' -v
       - name: Test free per-round statistics
         run: python -m unittest discover -s tests -p 'test_ufc_free_round_stats.py' -v
+      - name: Test the UFC history since 2000 (results, rounds, shared names, shrink guard)
+        run: python -m unittest discover -s tests -p 'test_ufc_history_fights.py' -v
       - name: Build (free UFCStats CSV export, no key, no paid worker)
         run: |
           python scripts/build-ufc-weight-classes.py --out "$RUNNER_TEMP/ufc-bout-weight-classes.json"
           python scripts/build-ufc-fighter-tape.py --out "$RUNNER_TEMP/ufc-fighter-tape.json"
           python scripts/build-ufc-free-round-stats.py --out "$RUNNER_TEMP/ufc-free-round-stats.json"
+          python scripts/build-ufc-history-fights.py --out "$RUNNER_TEMP/ufc-history-fights.json" --report "$RUNNER_TEMP/ufc-history-agreement.md"
+          cat "$RUNNER_TEMP/ufc-history-agreement.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Commit only if changed (rebuild on a fresh main, never rebase generated files)
         if: github.event_name != 'pull_request'
         shell: bash
@@ -63,9 +71,12 @@ jobs:
             rc=0; python scripts/build-ufc-fighter-tape.py || rc=$?
             if [ "$rc" = 3 ]; then echo '::warning::Tale of the tape kept the previous file (see log above); other outputs still published'; elif [ "$rc" != 0 ]; then exit "$rc"; fi
             python scripts/build-ufc-free-round-stats.py
-            git add -A data/ufc-bout-weight-classes.json data/ufc-fighter-tape.json data/ufc-free-round-stats.json
+            # The UFC history since 2000 keeps its previous file (exit 3) when the export looks truncated.
+            rc=0; python scripts/build-ufc-history-fights.py || rc=$?
+            if [ "$rc" = 3 ]; then echo '::warning::UFC history kept the previous file (see log above)'; elif [ "$rc" != 0 ]; then exit "$rc"; fi
+            git add -A data/ufc-bout-weight-classes.json data/ufc-fighter-tape.json data/ufc-free-round-stats.json data/ufc-history-fights.json
             if git diff --cached --quiet; then echo 'Nothing changed in the free export'; exit 0; fi
-            git commit -q -m 'Refresh UFC weight classes, tale of the tape and free round statistics'
+            git commit -q -m 'Refresh UFC weight classes, tale of the tape, free round statistics and UFC history'
             if git push -q origin "HEAD:$branch"; then exit 0; fi
             sleep 5
           done

@@ -421,6 +421,7 @@ def side_view(fight: dict, corner: str) -> dict:
         "titleFight": fight["titleFight"], "mainEvent": fight["mainEvent"],
         "statsComplete": fight["statsComplete"],
         "resultSource": fight.get("resultSource"),  # absent unless the free results file supplied it
+        "roundsSource": fight.get("roundsSource"),  # "ufcstats" when the rounds came from the UFC history file
         "rounds": [{"round": r["round"], "seconds": r["seconds"], "own": r[corner], "opp": r[other]}
                    for r in fight["rounds"]],
         "scorecards": None if not fight["scorecards"] else {
@@ -871,9 +872,154 @@ def certified_result_only_bouts(fights: list, skipped: dict) -> list:
     return out
 
 
+# UFC history since UFC 28 (owner, 30 Nov 2026: "Start from 2000, numbers can change, go ahead"), from
+# data/ufc-history-fights.json (scripts/build-ufc-history-fights.py, the free UFCStats export). It fills the rounds of
+# fights already here that have none, and adds the fights this build does not hold at all (mostly between fighters who
+# have left the UFC). Neither ever feeds a rating: added fights are not rated (is_rated) and filled rounds are taken
+# back out of the rating inputs (unmeasured), so no published rating moves; statistics, totals and records do change.
+HISTORY = DATA / "ufc-history-fights.json"
+HISTORY_START = "2000-11-17"
+HISTORY_SOURCE = "ufcstats-history"
+
+
+def name_keys(name) -> set:
+    """A name's folded form and its sorted word tokens ("Jiri Prochazka" and "Prochazka Jiri" share a key)."""
+    text = unicodedata.normalize("NFKD", re.sub(r"([a-z])([A-Z])", r"\1 \2", str(name or "")))
+    text = "".join(c for c in text if not unicodedata.combining(c)).lower()
+    words = sorted(w for w in re.split(r"[^a-z0-9]+", text) if w)
+    return {k for k in (norm(name), ":".join(words)) if k}
+
+
+def five_minute_rounds(fmt) -> bool:
+    """True for a format of five-minute rounds ("3 Rnd (5-5-5)", "3 Rnd + OT (5-5-5-5)")."""
+    found = re.search(r"\(([\d-]+)\)", str(fmt or ""))
+    return bool(found) and all(x == "5" for x in found.group(1).split("-"))
+
+
+def slugify(name: str) -> str:
+    text = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
+def history_rounds(record: dict, fields: list, swap: bool, end_round, end_time) -> list | None:
+    """The export's rounds for one fight in build shape (corner a first after swap), or None if unusable."""
+    lengths = round_lengths({"round": end_round, "time": end_time})
+    rows = record.get("rounds") or []
+    if lengths is None or len(rows) != len(lengths) or not five_minute_rounds(record.get("format")):
+        return None
+    out = []
+    for i, (number, a, b) in enumerate(rows):
+        sides = [clean_side(dict(zip(fields, x))) for x in ((b, a) if swap else (a, b))]
+        if number != i + 1 or None in sides or any(x["controlSec"] is not None and x["controlSec"] > lengths[i] for x in sides):
+            return None
+        out.append({"round": number, "seconds": lengths[i], "a": sides[0], "b": sides[1]})
+    return out
+
+
+def apply_history(fights: list, skipped: dict, history: dict | None = None) -> list:
+    """Fill fights here that lack rounds and return the history fights this build does not hold (see HISTORY)."""
+    if history is None:
+        try:
+            history = json.loads(HISTORY.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return []
+    fields, shared = history.get("fields") or [], set(history.get("sharedNames") or [])
+    by_day, slugs_by_key, slugs = {}, {}, set()
+    for f in fights:
+        by_day.setdefault(str(f["date"])[:10], []).append(f)
+        for c in ("a", "b"):
+            if f[c].get("slug"):
+                slugs.add(f[c]["slug"])
+                for k in name_keys(f[c]["name"]):
+                    slugs_by_key.setdefault(k, set()).add(f[c]["slug"])
+    count = {"historyFilled": 0, "historyAdded": 0, "historyAddedWithActive": 0, "historyUnresolved": 0,
+             "historyAmbiguous": 0}
+    created = {}   # name key -> slug made here, so one departed fighter keeps one slug across fights
+
+    def matches(name, side):
+        return bool(name_keys(name) & name_keys(side.get("name")))
+
+    def resolve(name):
+        keys = name_keys(name)
+        found = set().union(*(slugs_by_key.get(k, set()) for k in keys))
+        if len(found) == 1:
+            return next(iter(found)), False
+        if found or norm(name) in shared:
+            return None, False   # two fighters answer to this name: never guessed
+        made = next((created[k] for k in keys if k in created), None)
+        if not made:
+            made = slugify(name)
+            if not made or made in slugs:
+                made = (made or "fighter") + "-ufcstats"
+            slugs.add(made)
+            for k in keys:
+                created[k] = made
+        return made, True
+
+    added = []
+    for key, h in sorted((history.get("fights") or {}).items()):
+        day = parse_date(h.get("date"))
+        if not day or h["date"] < HISTORY_START or is_feeder_event(h.get("event")):
+            continue
+        near = [f for d in (day - dt.timedelta(days=1), day, day + dt.timedelta(days=1))
+                for f in by_day.get(d.isoformat(), []) if any(matches(n, f[c]) for n in (h["a"], h["b"]) for c in ("a", "b"))]
+        if len(near) > 1:
+            count["historyAmbiguous"] += 1
+            continue
+        if near:
+            f = near[0]
+            if f["statsComplete"] or not h.get("rounds") or (f.get("endRound") not in (None, h.get("round"))):
+                continue
+            swap = matches(h["a"], f["b"]) or matches(h["b"], f["a"])
+            rounds = history_rounds(h, fields, swap, f.get("endRound") or h.get("round"), f.get("endTime") or h.get("time"))
+            if rounds is None:
+                continue
+            if f.get("endRound") is None:
+                f["endRound"], f["endTime"] = h.get("round"), h.get("time")
+            f["seconds"] = sum(r["seconds"] for r in rounds)
+            f["method"] = f.get("method") or h.get("method")
+            f["rounds"], f["statsComplete"], f["roundsSource"] = rounds, True, "ufcstats"
+            count["historyFilled"] += 1
+            continue
+        (sa, new_a), (sb, new_b) = resolve(h["a"]), resolve(h["b"])
+        if not sa or not sb or sa == sb or h.get("winner") is None:
+            count["historyUnresolved"] += 1
+            continue
+        rounds = history_rounds(h, fields, False, h.get("round"), h.get("time")) if h.get("rounds") else None
+        lengths = round_lengths({"round": h.get("round"), "time": h.get("time")})
+        fight = {
+            "boutId": "ufcstats-" + (h.get("fightId") or key), "date": h["date"], "event": h.get("event"),
+            "titleFight": bool(h.get("title")), "mainEvent": bool(h.get("main")),
+            "a": {"slug": sa, "name": h["a"], "id": None}, "b": {"slug": sb, "name": h["b"], "id": None},
+            "winner": h["winner"] if h["winner"] in ("a", "b") else None,
+            "method": h.get("method"), "methodDetail": None, "endRound": h.get("round"), "endTime": h.get("time"),
+            "seconds": sum(lengths) if lengths and five_minute_rounds(h.get("format")) else None,
+            "rounds": rounds or [], "statsComplete": bool(rounds), "scorecards": None,
+            "resultSource": HISTORY_SOURCE, "weightClass": h.get("weightClass"),
+        }
+        for c, made in (("a", new_a), ("b", new_b)):
+            if not made:
+                count["historyAddedWithActive"] += 1
+            for k in name_keys(fight[c]["name"]):
+                slugs_by_key.setdefault(k, set()).add(fight[c]["slug"])
+        by_day.setdefault(h["date"], []).append(fight)
+        added.append(fight)
+        count["historyAdded"] += 1
+    skipped.update(count)
+    return added
+
+
 def is_rated(fight: dict) -> bool:
-    """False for a certified result-only win, loss or draw (certified_result_only_bouts): it never feeds a rating."""
+    """False for a certified result-only win, loss or draw (certified_result_only_bouts) and for a fight added from the
+    UFC history (apply_history): neither ever feeds a rating."""
+    if fight.get("resultSource") == HISTORY_SOURCE:
+        return False
     return not (fight.get("resultSource") == "certified-register" and fight.get("outcome") != "NC")
+
+
+def unmeasured(fight: dict) -> dict:
+    """A fight as the ratings see it: rounds filled from the UFC history are taken back out (see HISTORY)."""
+    return {**fight, "rounds": [], "statsComplete": False} if fight.get("roundsSource") else fight
 
 
 def pre_ufc_priors() -> dict:
@@ -940,7 +1086,7 @@ def rating_pools(computed: dict, labels: dict[str, str]) -> dict[str, str]:
 
 
 def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs: bool = True,
-          before: dt.date | None = None) -> dict:
+          before: dt.date | None = None, history: bool = True) -> dict:
     archive = load("ufc-research-archive.json")["fights"]
     bouts = load("ufcalendar-rich-progress.json")["bouts"]
     judging = load("ufcalendar-judging-research.json").get("decisions", {})
@@ -970,6 +1116,8 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
     fights += results_only_fights(results_rows(), bouts, archive, collected_to, skipped, showcases)
     fights += certified_no_contests(fights, skipped)
     fights += certified_result_only_bouts(fights, skipped)
+    if history:
+        fights += apply_history(fights, skipped)
     skipped["breakdownRoundsRepaired"] = apply_breakdown_repairs(fights, load_repairs()) if repairs else 0
     apply_display_names(fights)
     if before is not None:   # research only (R4 calibration): the stats as they stood on this day, fights from it on left out
@@ -1010,8 +1158,9 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
     born, heights = born_file.get("fighters") or {}, born_file.get("heightInches") or {}
     pools = rating_pools(computed, weight_labels)
     for slug, c in computed.items():
-        h = [f for f in c["history"] if is_rated(f)]
-        w = c["windows"]["weighted"] if len(h) == len(c["history"]) else windows_for(h, as_of)["weighted"]
+        h = [unmeasured(f) for f in c["history"] if is_rated(f)]
+        same = len(h) == len(c["history"]) and not any(f.get("roundsSource") for f in c["history"])
+        w = c["windows"]["weighted"] if same else windows_for(h, as_of)["weighted"]
         rate_inputs[slug] = {"window": w, "history": h, "divisionSlug": c["divisionSlug"], "born": born.get(slug),
                              "height": heights.get(slug), "pool": pools[slug]}
     bouts = results_bouts(per_fighter)
@@ -1109,6 +1258,8 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
                                                encoding="utf-8")
     (out_dir / "totals.json").write_text(json.dumps(build_totals(computed, leaderboards, as_of), separators=(",", ":"),
                                                     ensure_ascii=False), encoding="utf-8")
+    (out_dir / "alltime.json").write_text(json.dumps(build_alltime(per_fighter, computed, fights, weight_labels, as_of),
+                                                     separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     return index
 
 
@@ -1194,10 +1345,13 @@ def board_top_tens(rows: list, min_fights: int) -> dict:
     return {"places": places, "boards": used}
 
 
-def build_facts(fighters: list, totals: dict, board_rows: dict, as_of: dt.date) -> list:
+def build_facts(fighters: list, totals: dict, board_rows: dict, as_of: dt.date, pool: str = "active") -> list:
     """Record-book lines worked out from the totals, so they stay true as the data changes. Each fact is
     {id, big, label, text, fighters}; text names fighters as {0}, {1} (indexes into the fact's fighters list) for the
-    page to turn into links. A fact whose condition no longer holds is left out, never reworded by hand."""
+    page to turn into links. A fact whose condition no longer holds is left out, never reworded by hand.
+    pool "active" speaks of the fighters active in the last three years, "alltime" of every UFC fighter since UFC 28."""
+    who = "active UFC fighter" if pool == "active" else "UFC fighter since 2000"
+    others = "other active " if pool == "active" else "other "
     ids = [t[0] for t in TOTAL_STATS]
     career = {r[0]: r for r in totals.get("career", [])}
 
@@ -1217,11 +1371,11 @@ def build_facts(fighters: list, totals: dict, board_rows: dict, as_of: dt.date) 
         a, b = top[0], top[1]
         va, vb = a[col(key)], b[col(key)]
         if va == vb:
-            text = "{0} and {1} share the most of any active UFC fighter."
+            text = "{0} and {1} share the most of any " + who + "."
         elif va >= 1.5 * vb:
             text = "{0}: " + f"{va / vb:.1f}".rstrip("0").rstrip(".") + " times the next best, {1} (" + fmt(vb) + ")."
         else:
-            text = "{0} leads every active UFC fighter. Next: {1}, " + fmt(vb) + "."
+            text = "{0} leads every " + who + ". Next: {1}, " + fmt(vb) + "."
         return {"id": fid, "big": fmt(va), "label": label, "text": text, "fighters": [a[0], b[0]]}
 
     for fact in (lead_fact("sigLanded", "sigLandedTotal", "significant strikes landed"),
@@ -1234,20 +1388,20 @@ def build_facts(fighters: list, totals: dict, board_rows: dict, as_of: dt.date) 
     ko = leaders("koWinsTotal")
     if len(ko) >= 2:
         a = ko[0]
-        text = "{0} has the most knockout wins of any active UFC fighter."
+        text = "{0} has the most knockout wins of any " + who + "."
         stopped = sorted(career.values(), key=lambda r: -r[-1])   # last column: KO/TKO losses (see totals rows)
         if stopped and stopped[0][0] == a[0] and stopped[0][-1] > 0 and (len(stopped) < 2 or stopped[1][-1] < stopped[0][-1]):
-            text = "{0} has the most knockout wins of any active UFC fighter, and the most KO/TKO losses (" + str(stopped[0][-1]) + ")."
+            text = "{0} has the most knockout wins of any " + who + ", and the most KO/TKO losses (" + str(stopped[0][-1]) + ")."
         facts.append({"id": "koWins", "big": str(a[col("koWinsTotal")]), "label": "KO/TKO wins", "text": text,
                       "fighters": [a[0]]})
     # Never stopped: the most UFC fights without a KO, TKO or submission loss.
     clean = [r for r in career.values() if r[1] >= FACT_STOPPED_MIN and r[-2] == 0]
     if clean:
         clean.sort(key=lambda r: (-r[1], fighters[r[0]][1]))
-        a, others = clean[0], len(clean) - 1
+        a, n_others = clean[0], len(clean) - 1
         text = "{0} has never been stopped in the UFC." + (
-            f" {others} other active {'fighter' if others == 1 else 'fighters'} with {FACT_STOPPED_MIN}+ fights can say the same." if others else
-            f" No other active fighter with {FACT_STOPPED_MIN}+ fights can say that.")
+            f" {n_others} {others}{'fighter' if n_others == 1 else 'fighters'} with {FACT_STOPPED_MIN}+ fights can say the same." if n_others else
+            f" No {others}fighter with {FACT_STOPPED_MIN}+ fights can say that.")
         facts.append({"id": "neverStopped", "big": str(a[1]), "label": "UFC fights, never stopped", "text": text,
                       "fighters": [a[0]]})
     # Every win a finish.
@@ -1493,6 +1647,65 @@ def build_totals(computed: dict, leaderboards: dict, as_of: dt.date) -> dict:
         "rows": {k: [r[:3 + len(TOTAL_STATS)] for r in rows] for k, rows in full.items()},
         # Record book: {0}, {1} in text are the fact's fighters (indexes into leaderboards.json fighters).
         "facts": build_facts(leaderboards["fighters"], full, leaderboards["rows"], as_of),
+    }
+
+
+def history_division(label) -> str | None:
+    """A UFCStats weight class as a division label: TUF tournament prefixes dropped; catch and open weights are none."""
+    label = re.sub(r"^Ultimate Fighter \d+\s*", "", str(label or "")).strip()
+    return label if label in KNOWN_DIVISION_LABELS else None
+
+
+KNOWN_DIVISION_LABELS = {"Flyweight", "Bantamweight", "Featherweight", "Lightweight", "Welterweight", "Middleweight",
+                         "Light Heavyweight", "Heavyweight", "Women's Strawweight", "Women's Flyweight",
+                         "Women's Bantamweight", "Women's Featherweight"}
+
+
+def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels: dict, as_of: dt.date) -> dict:
+    """data/ufc-stats/alltime.json: the statistics boards, totals and record book over every UFC fighter's career
+    since UFC 28 (owner, 30 Nov 2026), active or not. Career only; ratings stay with the active roster. Fighters who
+    have left the UFC have no profile, so the page shows their names without a link (fighter field "active")."""
+    latest = {}
+    for f in sorted(fights, key=lambda x: str(x["date"])):
+        label = history_division(f.get("weightClass") or weight_labels.get(str(f["boutId"])))
+        if label:
+            for c in ("a", "b"):
+                if f[c].get("slug"):
+                    latest[f[c]["slug"]] = label
+    fighters, rows, totals = [], [], []
+    for slug in sorted(per_fighter):
+        history = [f for f in per_fighter[slug]["history"] if str(f.get("date") or "") >= HISTORY_START]
+        if not history:
+            continue
+        history.sort(key=lambda f: (f["date"] or "", f["boutId"]), reverse=True)
+        c = computed.get(slug)
+        division = (c["divisionSlug"], c["division"]) if c else (division_slug(latest.get(slug)), latest.get(slug))
+        i = len(fighters)
+        fighters.append([slug, per_fighter[slug]["name"], division[0], bool(c)])
+        w = aggregate(history)
+        fights_n = w["W"] + w["L"] + w["D"] + w["NC"]
+        totals.append([i, fights_n, w["statFights"], *window_totals(w), w["winsBy"]["dec"], w["finishedLosses"],
+                       sum(w["lossesBy"][m] for m in STRIKE_FINISHES)])
+        if (w.get("statFights") or 0) >= BOARD_MIN_FIGHTS and (w.get("cageSeconds") or 0) >= BOARD_MIN_SECONDS:
+            values = [board_value(w, source, stat) for stat, *_rest, source in BOARD_STATS]
+            if any(v is not None for v in values):
+                rows.append([i, w["statFights"], *values])
+    labels = {}
+    for c in computed.values():
+        if c["divisionSlug"] and c["division"]:
+            labels[c["divisionSlug"]] = c["division"]
+    for label in latest.values():
+        labels.setdefault(division_slug(label), label)
+    return {
+        "schema": SCHEMA, "asOf": as_of.isoformat(), "from": HISTORY_START,
+        "minFights": BOARD_MIN_FIGHTS, "minCageSeconds": BOARD_MIN_SECONDS,
+        "fighterFields": ["slug", "name", "divisionSlug", "active"], "fighters": fighters,
+        "divisions": dict(sorted(labels.items())),
+        "rowFields": ["fighter", "statFights", *[b[0] for b in BOARD_STATS]], "rows": rows,
+        "totalStats": [{"id": i, "label": l, "group": g, "unit": u, "basis": b} for i, l, g, u, b in TOTAL_STATS],
+        "totalFields": ["fighter", "fights", "statFights", *[t[0] for t in TOTAL_STATS]],
+        "totals": [r[:3 + len(TOTAL_STATS)] for r in totals],
+        "facts": build_facts(fighters, {"career": totals}, {"career": rows}, as_of, pool="alltime"),
     }
 
 

@@ -9,9 +9,9 @@ function sandbox(){
  const ctx={document:{querySelector:()=>null},fetch:()=>new Promise(()=>{}),
   escapeHTML:v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),
   norm:v=>String(v).toLowerCase().replace(/[^a-z0-9]/g,""),opponentPhoto:()=>"",ordinal:n=>n+"th",
-  encodeURIComponent,Math,Number,String,Object,Array,formData:null};
+  encodeURIComponent,Math,Number,String,Object,Array,formData:null,window:{},CustomEvent:class{}};
  return vm.runInNewContext(block+"\n({boardRows,boardValue,boardRowHTML,boardCardHTML,recordsHTML,totalsReady,state:boardState,"+
-  "set:(d,t)=>{boardData=d;totalsData=t}})",ctx);
+  "set:(d,t)=>{boardData=d;totalsData=t},setAll:d=>{allData=shapeAll(d)},boardGridHTML,hub:()=>window.BEFNBoards})",ctx);
 }
 const data={schema:1,asOf:"2026-11-21",minFights:3,minCageSeconds:900,windows:{career:"UFC career",l12:"Last 12 months"},
  stats:[{id:"slpm",label:"Strikes landed/min",group:"Striking",unit:"rate",lowerIsBetter:false}],divisions:{lightweight:"Lightweight",welterweight:"Welterweight"},
@@ -81,4 +81,40 @@ test("the page loads totals only for the Analysis boards, and the phone fold is 
  assert.doesNotMatch(block.slice(block.indexOf("window.BEFNBoards={")),/loadTotals/,"the hub never asks for totals");
  const css=fs.readFileSync("assets/ufc-stat-leaderboards.css","utf8");
  assert.match(css,/\.befn-records:not\(\.is-open\) \.befn-record:nth-child\(n\+5\)\{display:none\}/);
+});
+
+// All-time (owner, 30 Nov 2026: every UFC fighter since UFC 28): data/ufc-stats/alltime.json.
+const alltime={schema:1,asOf:"2026-11-21",from:"2000-11-17",minFights:3,minCageSeconds:900,
+ fighterFields:["slug","name","divisionSlug","active"],
+ fighters:[["a-one","A One","lightweight",true],["gone-legend","Gone Legend","welterweight",false]],
+ divisions:{lightweight:"Lightweight",welterweight:"Welterweight"},
+ rowFields:["fighter","statFights","slpm"],rows:[[0,9,4.1],[1,22,5.5]],
+ totalStats:[{id:"winsTotal",label:"UFC wins",group:"Results",unit:"count",basis:"fights"}],
+ totalFields:["fighter","fights","statFights","winsTotal"],totals:[[0,12,9,8],[1,22,22,19]],
+ facts:[{id:"w",big:"19",label:"UFC wins",text:"{0} leads every UFC fighter since 2000. Next: {1}, 8.",fighters:[1,0]}]};
+test("All-time boards read every fighter's career, and a fighter who has left the UFC is named without a link",()=>{
+ const api=sandbox();api.set(data,totals);api.setAll(alltime);
+ Object.assign(api.state,{scope:"alltime",metric:"winsTotal",window:"l12",division:"all"});
+ const v=api.boardRows();
+ assert.deepEqual(v.rows.map(r=>[r.f,r.v]),[[1,19],[0,8]],"career rows whatever window was pressed");
+ api.state.metric="slpm";
+ assert.deepEqual(api.boardRows().rows.map(r=>r.f),[1,0]);
+ const html=api.boardRowHTML({f:1,v:5.5,n:22,rank:1},"rate");
+ assert.match(html,/<span class="befn-name-plain">Gone Legend<\/span>/);
+ assert.doesNotMatch(html,/ufc--gone-legend/,"no link to a profile that does not exist");
+ assert.match(api.boardRowHTML({f:0,v:4.1,n:9,rank:2},"rate"),/href="#fighter\/ufc--a-one"/);
+ const rec=api.recordsHTML({division:"all"});
+ assert.match(rec,/Every UFC fighter since November 2000 \(2\)/);
+ assert.match(rec,/<span class="befn-name-plain">Gone Legend<\/span> leads every UFC fighter since 2000/);
+});
+test("All-time leaves out the ratings, and the hub always shows the active roster",()=>{
+ const api=sandbox();api.set({...data,ratings:[[0,70,3]],ratingFields:["fighter","overall","statFights"]},totals);api.setAll(alltime);
+ Object.assign(api.state,{scope:"alltime",window:"career",division:"all",ratingWindow:"career"});
+ const grid=api.boardGridHTML(api.state);
+ assert.doesNotMatch(grid,/<h3>Ratings<\/h3>/);
+ assert.match(grid,/<h3>Totals<\/h3><span>UFC careers since November 2000/);
+ assert.match(grid,/Gone Legend/);
+ const hub=api.hub().cards("welterweight",["slpm"],5);
+ assert.doesNotMatch(hub,/Gone Legend/,"the hub is never switched to all-time");
+ assert.equal(api.state.scope,"alltime","and the page keeps its choice");
 });
