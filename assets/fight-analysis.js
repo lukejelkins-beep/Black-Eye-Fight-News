@@ -354,7 +354,7 @@
       (e.stoppages.length ? '<div class="fa-stops"><span class="sov-ev">Latest stoppages</span><div class="fa-stop-grid">' + e.stoppages.map(s => stopHTML(H, s)).join('') + '</div></div>' : '') + '</section>';
   }
   function stopHTML(H, s) {
-    const line = '<b>' + esc(s.winner) + '</b> stopped ' + esc(s.loser) + (s.round ? ' in round ' + s.round : '');
+    const line = '<b class="befn-nm">' + esc(s.winner) + '</b> stopped <span class="befn-nm">' + esc(s.loser) + '</span>' + (s.round ? ' in round ' + s.round : '');
     const v = s.clip;
     if (!v) return '<div class="fa-stop">' + H.face(s.winner, 'is-xs') + '<span>' + line + '</span></div>';
     const id = root.FightFilm && root.FightFilm.youtubeId ? root.FightFilm.youtubeId(v.url) : '';

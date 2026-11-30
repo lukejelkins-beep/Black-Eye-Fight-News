@@ -2,6 +2,13 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-11-30 — Every fighter name opens that fighter's profile
+- **Owner:** "Anywhere I see fighters names it should take me to their fighter profile" (phone screenshots of a Fight Snapshot and a profile's Latest fight).
+- **How:** `assets/fighter-insights.js` gets one name-linker. `fighterIdFor` is the lookup the snapshot "profile" buttons already use (roster profile, else UFC stats-build profile unless two fighters share the name, else a basic profile once results and cards are loaded). `linkNames` wraps a name in `<a class="befn-name-link" href="#fighter/<id>">` after every render, for the card rows, snapshot headers and tale of the tape, headline cards, last-five and comparison heads, result hero names and "X beat Y" lines (Fights, Results, Home, Analysis), and the profile's Latest fight, Next fight and news lists. Producers that put a name inside a sentence now wrap it in `.befn-nm`.
+- **Looks:** the link inherits the colour and weight of the text it sits in; underline on hover, focus ring on keyboard focus. No new colours.
+- **Not linked on purpose:** a name BEFN holds no profile for stays plain text, and so does a name two fighters share. Sumo (`sumo.html`) is untouched.
+- **Checked:** headless Chrome at 390 and 1280 px: a scan of #fights, #fights/results, #home, #analysis and #news finds no UFC-roster name left as plain text; tapping Israel Adesanya on a card opens his profile, and his Next fight and Latest fight opponents are links. No page errors, no mutation loop at idle. Every Node test gives the same result as `main` (three fail on `main` too). Not checked: Safari or a real phone, boxing and other-MMA names beyond the shared code path, every profile. — Claude, owner request 2026-11-30 — awaiting owner "Merge N".
+
 ## 2026-11-30 — Champion spotlight photos no longer squeezed on phones
 - **Owner:** "Champion selector looks stretched" (phone screenshot, Petr Yan).
 - **Cause:** the spotlight figure is absolutely positioned at `left:50%`, so its shrink-to-fit width is capped at half the screen; the page-wide `#main img{max-width:100%}` then capped the picture to that width while its height stayed fixed. At 390 px the cut-out drew at 0.49 of its natural aspect ratio instead of 0.75.

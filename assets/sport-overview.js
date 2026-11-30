@@ -184,7 +184,7 @@
     const rows = mainEvents(ctx.results, area).slice(0, 6).map(({ event: e, bout: b }) => {
       const o = outcome(b), a = b.fighters[0].name, c = b.fighters[1].name;
       const first = o.winner || a, second = o.winner ? o.loser : c;
-      const line = o.winner ? '<b>' + h.esc(o.winner) + '</b> beat ' + h.esc(o.loser) : '<b>' + h.esc(a) + '</b> and <b>' + h.esc(c) + '</b>';
+      const line = o.winner ? '<b class="befn-nm">' + h.esc(o.winner) + '</b> beat <span class="befn-nm">' + h.esc(o.loser) + '</span>' : '<b>' + h.esc(a) + '</b> and <b>' + h.esc(c) + '</b>';
       const how = methodShort(b.method) + (o.winner && b.round ? ' R' + b.round : '');
       return '<article class="sov-res"><span class="sov-pair">' + face(h, first, ctx.cutouts) + face(h, second, ctx.cutouts, 'is-l') + '</span><div><span class="sov-ev">' + h.esc(fmt(e.date) + ' · ' + (e.name || b.event || '')) + '</span>' +
         '<strong>' + line + '</strong><span class="sov-m">' + h.esc(how + (b.division ? ' · ' + b.division : '')) + '</span></div></article>';
@@ -483,7 +483,7 @@
     for (const s of ['boxing', 'mma']) for (const { event: e, bout: b } of mainEvents(ctx.results, s).slice(0, 4)) {
       const o = outcome(b);
       rows.push({ date: e.date, html: '<article class="fp-res">' + tag(h, s) + '<div><span class="sov-ev">' + h.esc(fmt(e.date) + ' · ' + (e.name || b.event || '')) + '</span><strong>' +
-        (o.winner ? '<b>' + h.esc(o.winner) + '</b> beat ' + h.esc(o.loser) : '<b>' + h.esc(b.fighters[0].name) + '</b> and <b>' + h.esc(b.fighters[1].name) + '</b>') +
+        (o.winner ? '<b class="befn-nm">' + h.esc(o.winner) + '</b> beat <span class="befn-nm">' + h.esc(o.loser) + '</span>' : '<b>' + h.esc(b.fighters[0].name) + '</b> and <b>' + h.esc(b.fighters[1].name) + '</b>') +
         '</strong><span class="sov-m">' + h.esc(methodShort(b.method) + (o.winner && b.round ? ' R' + b.round : '') + (b.division ? ' · ' + b.division : '')) + '</span></div></article>' });
     }
     if (sumo) { const L = sumo.last; rows.push({ date: L.end, html: '<article class="fp-res">' + tag(h, 'sumo') + '<div><span class="sov-ev">' + h.esc(fmt(L.end) + ' · ' + L.name + ', ' + L.place) + '</span><strong><b>' + h.esc(L.champion) + '</b> won the ' + h.esc(L.name) + '</strong><span class="sov-m">' + h.esc([L.record, 'Makuuchi title'].filter(Boolean).join(' · ')) + '</span></div></article>' }); }
