@@ -98,3 +98,15 @@ test("skill and Results boards order by the fine score and print a plain whole n
  assert.match(html,/befn-bc-value">99</);assert.doesNotMatch(html,/99th|99\.92|99%/);
  assert.match(html,/Career · better than this many in 100/,"labelled as a percentile in plain words");
 });
+test("each card row shows (n), the fights behind it in the chosen window (owner, 30 Nov 2026)",()=>{
+ const b=boards();
+ const win=JSON.parse(JSON.stringify(data));
+ win.windows={l12:"Last 12 months",career:"UFC career"};
+ win.rows={l12:[[0,3,6,.5,1],[2,4,5,.3,1]],career:[[0,9,6,.5,1],[2,12,5,.3,1]]};
+ b.set(win);
+ const card=w=>b.boardCardHTML("slpm",{metric:"slpm",window:w,division:"all"},5);
+ assert.match(card("l12"),/Alpha One<\/a><span class="befn-bc-n" title="3 fights counted">\(3\)<\/span>/);
+ assert.match(card("career"),/Alpha One<\/a><span class="befn-bc-n" title="9 fights counted">\(9\)<\/span>/,"the count follows the window");
+ assert.match(card("career"),/Charlie Three<\/a><span class="befn-bc-n"[^>]*>\(12\)</);
+ assert.match(card("l12"),/Rate · \(n\) UFC fights with full stats/,"the card says what the number is");
+});

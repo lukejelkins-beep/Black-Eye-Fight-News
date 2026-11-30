@@ -1000,10 +1000,11 @@
    // The score out of 100 is rounded, so the overall board is ordered by the stored rank (full-precision rating).
    // Form is the one Form score (data/ufc-fighter-form.json), the same number as the profile and the hub.
    const formOf=i=>{const e=formData?.fighters?.[d.fighters[i][0]];return formShown(e)?e.form:null;};
+   const formCount=i=>{const e=formData?.fighters?.[d.fighters[i][0]];return Array.isArray(e?.fights)?e.fights.length:null;};
    // Skill and Results boards print the 2-decimal score when the file carries it (owner, 28 Nov 2026), so fighters
    // who share a whole percentile no longer tie; an older file falls back to the whole percentile.
    const fineCol=rating[2]==="pct"?d.ratingFields.indexOf(st.metric+"Score"):-1;
-   rows=(ratingWindow==="career"?d.ratings:d.ratingWindows[ratingWindow]).map(r=>({f:r[0],v:st.metric==="form"?(formData?formOf(r[0]):null):fineCol>=0&&Number.isFinite(r[fineCol])?r[fineCol]:r[col],n:r[sampleIndex],k:st.metric==="overall"&&rankCol>=0?r[rankCol]:null,p:poolCol>=0?r[poolCol]:null}));
+   rows=(ratingWindow==="career"?d.ratings:d.ratingWindows[ratingWindow]).map(r=>({f:r[0],v:st.metric==="form"?(formData?formOf(r[0]):null):fineCol>=0&&Number.isFinite(r[fineCol])?r[fineCol]:r[col],n:r[sampleIndex],k:st.metric==="overall"&&rankCol>=0?r[rankCol]:null,p:poolCol>=0?r[poolCol]:null,c:st.metric==="form"?formCount(r[0]):null}));
    // Rule 2: every rating board but the BEFN rating is a percentile, shown as a whole percentage (order keeps the fine value).
    unit=rating[2]==="chance"?"chance":"pctile";label=rating[1];
   }else{
@@ -1065,18 +1066,21 @@
    metric==="overall"?"Out of 100 · 50 is an average UFC "+(s.division==="women"||String(s.division).startsWith("womens-")?"woman":s.division==="all"?"fighter":"man"):
    (metric==="form"?"Recent fights · better than this many in 100":"Career · better than this many in 100")):
    (stat?.unit==="pct"?"Share":stat?.unit==="signed"?"Per minute, + is better":"Rate")+(view.lower?" · lower is better":"");
+  const countNote=view.isChange?"(n) fights since":metric==="form"?"(n) recent fights":"(n) UFC fights with full stats";
   const rows=view.rows.slice(0,n);
   const body=rows.length?'<ol>'+rows.map(r=>{
    const [slug,name,div,officialRank,champion]=boardData.fighters[r.f];
    const tag=single?(champion?'<i class="is-champ">C</i>':Number.isInteger(officialRank)&&officialRank>0?'<i>UFC #'+officialRank+'</i>':''):
     '<a class="befn-bc-div" href="#fighters" data-hub-division="'+escapeHTML(div)+'">'+escapeHTML(shortDivision(div))+'</a>';
    const early=metric==="overall"&&!view.isChange&&Number.isFinite(r.n)&&r.n<EARLY_UNDER?'<em class="befn-early">Early</em>':'';
-   return '<li'+(r.rank<=3?' class="is-top"':'')+'><span class="befn-bc-place">'+r.rank+'</span><span class="befn-bc-name">'+boardLink(slug,name)+tag+early+'</span>'+
+   const c=Number.isFinite(r.c)?r.c:r.n;
+   const count=Number.isFinite(c)?'<span class="befn-bc-n" title="'+c+' '+(c===1?'fight':'fights')+' counted">('+c+')</span>':'';
+   return '<li'+(r.rank<=3?' class="is-top"':'')+'><span class="befn-bc-place">'+r.rank+'</span><span class="befn-bc-name">'+boardLink(slug,name)+count+tag+early+'</span>'+
     '<b class="befn-bc-value">'+escapeHTML(boardValue(r.v,view.unit))+'</b></li>';
   }).join("")+'</ol>':'<p class="befn-bc-empty">'+(view.formLoading?'Loading Form…':'No fighters qualify yet.')+'</p>';
   const more=view.total>n?(opts.link?'<a class="befn-bc-more" href="#analysis" data-board-division="'+escapeHTML(s.division)+'" data-board-metric="'+escapeHTML(metric)+'">All '+view.total+' ›</a>':
    '<button type="button" class="befn-bc-more" data-board-open="'+escapeHTML(metric)+'">All '+view.total+' ›</button>'):'';
-  return '<section class="befn-bcard'+(view.isRating?' is-rating':'')+'"><header><h4>'+escapeHTML(view.label)+'</h4><small>'+escapeHTML(note)+'</small></header>'+body+more+'</section>';
+  return '<section class="befn-bcard'+(view.isRating?' is-rating':'')+'"><header><h4>'+escapeHTML(view.label)+'</h4><small>'+escapeHTML(note+" · "+countNote)+'</small></header>'+body+more+'</section>';
  }
  function boardGridHTML(s){
   const groups={};
