@@ -124,8 +124,8 @@
 #main .sov-spot-play{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#c8ced4);background:#fff;color:#14181c;font:700 14px/1 system-ui,sans-serif;cursor:pointer}
 #main .sov-spot-stage{position:relative;height:470px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 #main .sov-spot-stage:active{cursor:grabbing}
-#main .sov-spot-f{position:absolute;left:50%;bottom:0;height:460px;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s,opacity .55s;will-change:transform;-webkit-user-drag:none}
-#main .sov-spot-f img{height:100%;width:auto;display:block;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+#main .sov-spot-f{position:absolute;left:50%;bottom:0;height:460px;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s,opacity .55s;will-change:transform;-webkit-user-drag:none;width:max-content}
+#main .sov-spot-f img{height:100%;width:auto;max-width:none;display:block;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 #main .sov-spot-f.is-photo img{height:80%;margin-top:20%;border-radius:12px}
 #main .sov-spot-none{display:flex;align-items:center;justify-content:center;width:240px;height:240px;margin-top:180px;border-radius:50%;background:#e0e6ec;color:var(--mute,#62666b);font:800 56px var(--display,'Oswald',sans-serif)}
 #main .sov-spot-f.is-c{transform:translateX(-50%) scale(1);opacity:1;filter:none;z-index:3}
