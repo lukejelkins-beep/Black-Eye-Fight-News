@@ -1,0 +1,150 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "stephanie-luciano",
+ "name": "Stephanie Luciano",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC page for Stephanie Luciano, 'Rondinha', matches Tapology Stephanie Bruna Luciano, born 1999-12-16, Belo Horizonte."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/index%2ephp/athlete/stephanie-bruna-luciano?page=1"
+    }
+   ],
+   "note": "No wrestling credential found."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/index%2ephp/athlete/stephanie-bruna-luciano?page=1"
+    }
+   ],
+   "note": "No grappling title or medal found; BJJ belt is filed under bjj, not grappling."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/index%2ephp/athlete/stephanie-bruna-luciano?page=1"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-30",
+     "url": "https://www.sherdog.com/news/articles/All-in-Good-Time-for-Stephanie-Luciano-194569/amp"
+    }
+   ],
+   "note": "No judo rank or result found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/index%2ephp/athlete/stephanie-bruna-luciano?page=1"
+    }
+   ],
+   "note": "No kickboxing credential found; Muay Thai is a no-slot item and was not mapped into kickboxing."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/index%2ephp/athlete/stephanie-bruna-luciano?page=1"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "Luciano lists a brown belt in Brazilian jiu-jitsu among her ranks and titles.",
+     "source_url": "https://www.ufc.com/index%2ephp/athlete/stephanie-bruna-luciano?page=1",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_brown",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/index%2ephp/athlete/stephanie-bruna-luciano?page=1"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-30",
+     "url": "https://www.sherdog.com/news/articles/All-in-Good-Time-for-Stephanie-Luciano-194569/amp"
+    }
+   ],
+   "note": "Single Tier B claim only: UFC Q&A brown belt in BJJ. No independent second Tier B source found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/index%2ephp/athlete/stephanie-bruna-luciano?page=1"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T19:00:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
