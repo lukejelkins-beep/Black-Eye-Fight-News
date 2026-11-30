@@ -32,6 +32,14 @@ for path in REGISTERS:
         m[k] = [r["id"], b]
         kept += 1
     print(f"{path}: {kept} with files on disk")
+# Two UFC fighters with one name (an active one and a retired one, or two retired ones, owner 30 Nov 2026) are a
+# clash too, even when only one of them has a photo: the other's profile would otherwise show that face.
+alltime = root / "data/ufc-stats/alltime.json"
+if alltime.exists():
+    seen = {}
+    for row in json.loads(alltime.read_text(encoding="utf-8")).get("fighters", []):
+        seen.setdefault(norm(row[1]), set()).add(row[0])
+    clash |= {k for k, slugs in seen.items() if len(slugs) > 1 and k in m}
 for k in clash:
     del m[k]  # two fighters share a name: show neither
 if clash:
