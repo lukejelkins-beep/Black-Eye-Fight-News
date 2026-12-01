@@ -20,6 +20,7 @@ node tests/test-event-names.cjs
 node tests/test-fighter-stats-profile.cjs
 node tests/test-snapshot-tiles.cjs
 node tests/test-sport-overview.cjs
+node tests/test-mma-overview-layers.cjs
 node tests/test-fight-analysis.cjs
 node tests/test-fight-predictions.cjs
 node tests/test-fight-film.cjs
@@ -32,6 +33,7 @@ node tests/test-talk-status.cjs
 node tests/test-sport-url.cjs
 node tests/test-overview-poster.cjs
 node tests/test-news-page-a.cjs
+node tests/test-news-labels.cjs
 node --test tests/test-ufc-async-authority.cjs
 node --test tests/test-ufc-profile-queue.mjs
 node --test tests/test-ufc-postfight-metrics.mjs
