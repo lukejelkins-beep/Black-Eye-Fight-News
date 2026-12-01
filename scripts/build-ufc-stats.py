@@ -1756,13 +1756,13 @@ def departed_histories(per_fighter: dict, computed: dict) -> dict:
 
 CAREER_HIGHS_FILE = DATA / "ufc-career-highs.json"
 # Career-high boards in the All-time view (owner, 1 Dec 2026): the best value each fighter reached while rated, after any
-# UFC fight since UFC 28 (scripts/build-ufc-retired-ratings.py writes data/ufc-career-highs.json). id, label, unit, key.
+# UFC fight since UFC 28 (scripts/build-ufc-retired-ratings.py writes data/ufc-career-highs.json). id, label, unit, key,
+# basis. Peak skill percentiles are left out: every fighter who was ever the best in the roster at something reaches
+# 99.9, so 130-150 fighters tied at the top of each of those boards. The number of UFC fights after which a fighter
+# was the #1 rated man or woman takes their place (bracket: the fighter's UFC fights).
 HIGH_STATS = (
-    ("scoreHigh", "Peak BEFN score", "chance", "score"),
-    ("strikingHigh", "Peak striking", "pctile", "striking"),
-    ("grapplingHigh", "Peak grappling", "pctile", "grappling"),
-    ("wrestlingHigh", "Peak wrestling", "pctile", "wrestling"),
-    ("resultsHigh", "Peak results", "pctile", "results"),
+    ("scoreHigh", "Peak BEFN score", "chance", "score", "high"),
+    ("numberOneFights", "Fights as BEFN's #1", "count", "rankOne", "top"),
 )
 FACT_FALL_MIN_PEAK = 70   # "biggest fall": only careers that peaked at 70 or more, so a fall means a fall from the top
 
@@ -1792,7 +1792,7 @@ def highs_facts(fighters: list, highs: dict) -> list:
         who = "women" if h.get("pool") == "women" else "men"
         facts.append({"id": "mostAtNumberOne", "big": str(n), "label": "UFC fights as the #1 rated " + ("woman" if who == "women" else "man"),
                       "text": "{0} was BEFN's #1 rated UFC " + ("woman" if who == "women" else "man") + " after " + str(n) +
-                              " UFC fights, from " + month_year(first) + " to " + month_year(last) + ".", "fighters": [i]})
+                              " of their UFC fights, between " + month_year(first) + " and " + month_year(last) + ".", "fighters": [i]})
     falls = [(x, x[2]["score"][0] - x[2]["final"][0]) for x in have
              if not x[1][3] and x[2].get("score") and x[2].get("final") and x[2]["score"][0] >= FACT_FALL_MIN_PEAK]
     if falls:
@@ -1826,8 +1826,8 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
         w = aggregate(history)
         fights_n = w["W"] + w["L"] + w["D"] + w["NC"]
         h = highs.get(slug) or {}
-        high_vals = [(h.get(key) or [None])[0] for _id, _l, _u, key in HIGH_STATS]
-        high_years = [int(str((h.get(key) or [None, "0"])[1])[:4]) if h.get(key) else None for _id, _l, _u, key in HIGH_STATS]
+        high_vals = [(h.get(key) or [None])[0] for _id, _l, _u, key, _b in HIGH_STATS]
+        high_years = [int(str((h.get(key) or [None, "0"])[-1])[:4]) if h.get(key) else None for _id, _l, _u, key, _b in HIGH_STATS]
         totals.append([i, fights_n, w["statFights"], *window_totals(w), *high_vals, *high_years, w["winsBy"]["dec"],
                        w["finishedLosses"], sum(w["lossesBy"][m] for m in STRIKE_FINISHES)])
         if (w.get("statFights") or 0) >= BOARD_MIN_FIGHTS and (w.get("cageSeconds") or 0) >= BOARD_MIN_SECONDS:
@@ -1849,7 +1849,7 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
         # Career highs ride on the totals rows: value columns, then the year of each high (shown where a total shows
         # its fight count). basis "high": the board's bracket is that year.
         "totalStats": [{"id": i, "label": l, "group": g, "unit": u, "basis": b} for i, l, g, u, b in TOTAL_STATS] +
-                      ([{"id": i, "label": l, "group": "Career highs", "unit": u, "basis": "high"} for i, l, u, _k in HIGH_STATS]
+                      ([{"id": i, "label": l, "group": "Career highs", "unit": u, "basis": b} for i, l, u, _k, b in HIGH_STATS]
                        if highs else []),
         "totalFields": ["fighter", "fights", "statFights", *[t[0] for t in TOTAL_STATS],
                         *[x[0] for x in HIGH_STATS], *[x[0] + "Year" for x in HIGH_STATS]],

@@ -1031,7 +1031,7 @@ class CareerHighFacts(unittest.TestCase):
         self.assertEqual((facts["highestPeak"]["big"], facts["highestPeak"]["fighters"]), ("95.3", [0, 1]))
         self.assertIn("Nov 2017", facts["highestPeak"]["text"])
         self.assertEqual((facts["mostAtNumberOne"]["big"], facts["mostAtNumberOne"]["fighters"]), ("12", [0]))
-        self.assertIn("from Nov 2006 to Nov 2017", facts["mostAtNumberOne"]["text"])
+        self.assertIn("12 of their UFC fights, between Nov 2006 and Nov 2017", facts["mostAtNumberOne"]["text"])
         self.assertEqual(facts["biggestFall"]["fighters"], [2], "only from a peak of 70 or more, and only retired")
         self.assertEqual(facts["biggestFall"]["big"], "55.6")
 
