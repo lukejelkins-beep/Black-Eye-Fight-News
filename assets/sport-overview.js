@@ -42,8 +42,16 @@
      standard cut-out (BEFNCutoutStd.remap), so cutoutURL is the 400x500 file; stdPic draws one of the three sizes
      (s 96x120, m 192x240, l 224x280) with no disc, frame or greyed loser. With none the slot stays, empty. */
   const STD = { s: [96, 120], m: [192, 240], l: [224, 280] };
+  /* The cut-out's key: the name's slug, else the slug of the photo BEFN files for that name (a fighter whose photos are
+     kept under a numbered slug, waldo-cortes-acosta-2, 2 Dec 2026). */
+  function stdKey(h, name, cutouts) {
+    const k = slug(name), ok = x => !!(cutouts && cutouts[x] && cutouts[x].ok === true && cutouts[x].set);
+    if (ok(k) || !h || !h.localImage) return k;
+    const m = /\/([a-z0-9-]+)-(?:thumb|portrait|card)\.webp$/.exec(String(h.localImage(name, 'thumb') || ''));
+    return m && m[1] !== k && m[1].indexOf(k) === 0 && ok(m[1]) ? m[1] : k;
+  }
   function stdPic(h, name, cutouts, size, cls, alt) {
-    const k = slug(name), c = cutouts && cutouts[k], wh = STD[size] || STD.s;
+    const k = stdKey(h, name, cutouts), c = cutouts && cutouts[k], wh = STD[size] || STD.s;
     const u = c && c.ok === true && c.set ? c.dir + k + (size === 's' ? '-sm' : '') + '.webp' : '';
     return '<span class="befn-std-slot befn-std-slot-' + (STD[size] ? size : 's') + (cls ? ' ' + cls : '') + '">' + (u ? '<img class="befn-std befn-std-' + (STD[size] ? size : 's') +
       '" src="' + ownSrc(h, u) + '" alt="' + h.esc(alt || '') + '" width="' + wh[0] + '" height="' + wh[1] + '" loading="lazy" decoding="async">' : '') + '</span>';
@@ -150,6 +158,9 @@
       alt: pairName(event) + ' official event poster' };
   }
 
+  /* The event's own card on Results (#fights/results/<id>, assets/fights-route.js), or Results when the id is unusual. */
+  const resultLink = e => /^[a-z0-9_-]+$/i.test(String(e && e.id || '')) ? '#fights/results/' + e.id : '#results';
+
   /* The latest main-event result as a strip at the top of a sport's Overview (owner, 1 Dec 2026, MMA first,
      then boxing: "same user experience and design feel"). */
   function latestStrip(h, ctx, area) {
@@ -159,7 +170,7 @@
     if (o.kind === 'unknown') return '';
     const line = o.winner ? o.winner + ' beat ' + o.loser : b.fighters.map(f => f.name).join(' and ') + (o.kind === 'draw' ? ', draw' : ', no contest');
     const how = [methodShort(b.method) + (o.winner && b.round ? ' R' + b.round : ''), b.division].filter(Boolean).join(' · ');
-    return '<a class="sov-next sov-last" href="#results"><span class="sov-k">Latest result</span><b>' + h.esc(line) + '</b>' +
+    return '<a class="sov-next sov-last" href="' + ownLink(h, resultLink(e)) + '"><span class="sov-k">Latest result</span><b>' + h.esc(line) + '</b>' +
       '<span class="sov-next-when">' + h.esc([how, e.name, fmt(e.date)].filter(Boolean).join(' · ')) + '</span></a>';
   }
 
@@ -173,13 +184,14 @@
       const take = (e.takeaways || []).map(t => t && t.text).find(Boolean);
       para = take || (o.winner ? o.winner + ' beat ' + o.loser + (b.method ? ' by ' + String(b.method).replace(/\s*\(.*\)/, '').toLowerCase() : '') + '.' : '');
       names = o.winner ? [o.winner, o.loser] : b.fighters.map(f => f.name);
-      btn = ['#results', 'Full results'];
+      btn = [resultLink(e), 'Full results'];
     } else {
       const e = hero.event, b = e.bouts[0], n = daysUntil(e.date, ctx.now);
       kicker = [b.division, placeOf(e.location), fmt(e.date)];
       title = h.esc(pairName(e)) + ' <span class="sov-nw">' + (n <= 0 ? 'tonight' : n === 1 ? 'tomorrow' : 'in ' + n + ' days') + '</span>';
       const others = upcoming(ctx.events, area, ctx.now).filter(x => x !== e && !(ctx.shown || []).includes(x) && titleScore(x.bouts[0]) >= 2 && daysUntil(x.date, ctx.now) <= 30).slice(0, 4).map(x => x.bouts[0].fighters.map(surname).join('–'));
-      const note = b.note && !/^main event$/i.test(b.note) ? b.note.split('·')[0].trim() : '';
+      // Within 3 weeks a fight is treated as confirmed (owner, 2 Dec 2026): no "reported" / "announcement pending" line.
+      const note = b.note && !/^main event$/i.test(b.note) && !(n <= BIG_DAYS && /reported|pending|awaiting|tbc|unconfirmed/i.test(b.note)) ? b.note.split('·')[0].trim() : '';
       para = (note ? note + '. ' : '') + (others.length && !second ? 'Also coming up: ' + list(others) + '.' : ''); // once, on the first hero
       names = b.fighters;
       btn = ['#calendar', 'Fight card'];
@@ -209,7 +221,9 @@
       const first = o.winner || a, second = o.winner ? o.loser : c;
       const line = o.winner ? '<b class="befn-nm">' + h.esc(o.winner) + '</b> beat <span class="befn-nm">' + h.esc(o.loser) + '</span>' : '<b>' + h.esc(a) + '</b> and <b>' + h.esc(c) + '</b>';
       const how = methodShort(b.method) + (o.winner && b.round ? ' R' + b.round : '');
-      return '<article class="sov-res is-std">' + face(h, first, ctx.cutouts) + '<div><span class="sov-ev">' + h.esc(fmt(e.date) + ' · ' + (e.name || b.event || '')) + '</span>' +
+      // The whole row opens the event's card on Results (2 Dec 2026): a link stretched over the row, under any name link.
+      const go = '<a class="sov-res-go" href="' + ownLink(h, resultLink(e)) + '" aria-label="' + h.esc((o.winner ? o.winner + ' beat ' + o.loser : a + ' and ' + c) + ', ' + (e.name || 'result') + ': open on Results') + '"></a>';
+      return '<article class="sov-res is-std">' + go + face(h, first, ctx.cutouts) + '<div><span class="sov-ev">' + h.esc(fmt(e.date) + ' · ' + (e.name || b.event || '')) + '</span>' +
         '<strong>' + line + '</strong><span class="sov-m">' + h.esc(how + (b.division ? ' · ' + b.division : '')) + '</span></div>' + face(h, second, ctx.cutouts) + '</article>';
     });
     return rows.length ? '<section class="sov-blk">' + head(h, 'Latest results', ['#results', 'All results']) + '<div class="sov-grid2">' + rows.join('') + '</div></section>' : '';
@@ -601,7 +615,7 @@
     return '<div class="sov fp">' + frontNext(h, ctx, sumo) + hero + frontCards(h, ctx, heroSport, sumo) + frontResults(h, ctx, sumo) + frontNews(h, ctx.stories) + '</div>';
   }
 
-  const api = { ownLink, ownSrc, build, mmaLayers, bigElsewhere, buildFront, sumoSummary, bashoStart, pickHero, bigUpcoming, mainEvents, outcome, resultHeadline, methodShort, titleScore, boxingChampions, championPhotoURL, championCutoutURL, spotOffset, upcoming, daysUntil, slug };
+  const api = { ownLink, ownSrc, build, mmaLayers, bigElsewhere, buildFront, sumoSummary, bashoStart, pickHero, bigUpcoming, mainEvents, outcome, resultHeadline, methodShort, titleScore, boxingChampions, championPhotoURL, championCutoutURL, spotOffset, upcoming, daysUntil, slug, stdKey, resultLink };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.BEFNSportOverview = api;
 })(typeof window !== 'undefined' ? window : globalThis);

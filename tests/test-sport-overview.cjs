@@ -145,3 +145,26 @@ console.log('sport overview tests passed');
   }
 }
 console.log('champion spotlight ok');
+
+// Tapping the latest result, a result row or the result hero's button opens that event's card on Results (2 Dec 2026).
+{
+  const page = O.build({ area: 'mma', now, events, results, featured, stories: [], champions: { mma: [] } }, h);
+  assert(/class="sov-next sov-last" href="#fights\/results\/E1"/.test(page), 'latest result strip links to its card');
+  assert(/class="sov-res-go" href="#fights\/results\/E1"/.test(page), 'result row links to its card');
+  assert.strictEqual(O.resultLink({ id: 'bad id"' }), '#results', 'an unusual id falls back to Results');
+}
+// A fighter whose photos are filed under a numbered slug finds that cut-out (Waldo Cortes Acosta, 2 Dec 2026).
+{
+  const cut = { 'waldo-cortes-acosta-2': { ok: true, set: 'ufc', dir: 'assets/img/cutouts-std/ufc/' } };
+  const hh = Object.assign({}, h, { localImage: () => 'assets/img/ufc/waldo-cortes-acosta-2-thumb.webp' });
+  assert.strictEqual(O.stdKey(hh, 'Waldo Cortes Acosta', cut), 'waldo-cortes-acosta-2');
+  assert.strictEqual(O.stdKey(hh, 'Someone Else', cut), 'someone-else', 'only a numbered form of the same name');
+  assert.strictEqual(O.stdKey(h, 'Waldo Cortes Acosta', cut), 'waldo-cortes-acosta', 'no photo, no alias');
+}
+console.log('overview result links and cut-out keys ok');
+
+// A fight within 3 weeks is confirmed: the hero drops "Reported headline bout" (owner, 2 Dec 2026).
+{
+  const page = O.build({ area: 'mma', now: Date.parse('2026-12-01T06:00:00Z'), events, results: { results: [], events: [] }, featured: {}, stories: [], champions: { mma: [] } }, h);
+  assert(page.includes('Adesanya vs Magomedov') && !/Reported headline bout/.test(page), 'no reported note inside 3 weeks');
+}

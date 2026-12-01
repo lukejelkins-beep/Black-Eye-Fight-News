@@ -399,6 +399,9 @@ window.ResultsDesk=(()=>{
  }
  function weeklyLayout(events){
   const weeks=weeksOf(events),today=todayKey();
+  // A card linked from the Overview (#fights/results/<id>) that is older than the weeks on show: show enough weeks to include it.
+  const want=window.BEFNFightsUI&&window.BEFNFightsUI.resultId;
+  if(want){const i=weeks.findIndex(([,list])=>list.some(ev=>ev[0].eventId===want));if(i>=weeksShown)weeksShown=i+1;}
   const lead=pickLead(weeks[0][1]);
   let html='<section class="rxp-group rxp-lead-group"><h2 class="rxp-sec">Result of the week</h2>'+eventSection(lead,{size:'lead'})+'</section>';
   weeks.slice(0,weeksShown).forEach(([start,list],i)=>{
@@ -470,8 +473,19 @@ function hydrateResultPhotos(){
   el.querySelectorAll('details[data-card]').forEach(x=>{if(closed.has(x.dataset.card))x.open=false});
   el.querySelectorAll('.befn-result-list-event').forEach(x=>{if(expanded.has(x.dataset.resultEvent))x.open=true});
   hydrateResultPhotos();
+  openLinked();
  }
 }
+ /* #fights/results/<event id> (the Overview's "Latest result", 2 Dec 2026): open that event's card and bring it into view,
+    once, when it is on the page. Later polls and redraws leave the reader where they are. */
+ function openLinked(){
+  const ui=window.BEFNFightsUI,id=ui&&ui.resultId;if(!id)return;
+  const card=[...document.querySelectorAll('#results-content .befn-result-list-event')].find(x=>x.dataset.resultEvent===id);
+  if(!card)return;
+  ui.resultId='';card.open=true;
+  const go=()=>{if(card.isConnected)card.scrollIntoView({block:'start',behavior:'instant'})};
+  requestAnimationFrame(go);setTimeout(go,450); // again once photos and the page's own scroll have settled
+ }
  // The browser can poll faster than GitHub's scheduled five-minute runs.
  // Poll every 30s only when the published feed has a recently checked
  // live event; otherwise use five minutes to avoid repeated 1 MB+ fetches.
@@ -519,7 +533,7 @@ function hydrateResultPhotos(){
  load();
  loadPosters();
   function promotionTabs(){return `<div class="befn-promotion-strip" id="befn-promotion-strip" role="group" aria-label="Filter MMA results by organisation" ${window.BEFNSport?.get()==='mma'?'':'hidden'}>${promotions.map(([id,label,domain])=>`<button type="button" class="befn-promotion-tab${filters.promotion===id?' selected':''}" data-result-promotion="${id}" aria-label="${label}" aria-pressed="${filters.promotion===id}">${domain?`<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(domain)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>${label}</span>`:`<span>${label}</span>`}</button>`).join('')}</div>`}
- function render(opts={}){if((!data||Date.now()-lastPollAt>pollDelay())&&!pending)load();requestAnimationFrame(()=>{hydrateResultPhotos();const strip=document.getElementById("befn-promotion-strip");if(strip)strip.scrollLeft=0});if(opts.embedded===true)return `<div class="frame results-page befn-unified-results"><div id="results-content">${content()}</div></div>`;return `<div class="frame results-page">${promotionTabs()}<div class="section-heading"><div><h1>Results & highlights</h1></div></div><div class="results-toolbar"><button id="results-retry" type="button">↻ Refresh results</button><label class="results-search">Find a fight<input id="results-search" type="search" placeholder="Fighter, event or division" value="${esc(filters.query)}"></label><label class="results-check"><input id="results-clips" type="checkbox"${filters.clips?' checked':''}> Highlights available</label></div><p id="results-auto-sync" class="results-sync" role="status" aria-live="polite">Auto-refresh · checking…</p><div id="results-content">${content()}</div><details class="compact-note"><summary>Results and verification</summary><p>Results are sourced from published event listings. Weight classes and fighter records are checked against those sources; discrepancies are noted on individual bouts. Highlight videos may be region-restricted. This feed is not round-by-round scoring.</p></details></div>`}
+ function render(opts={}){if((!data||Date.now()-lastPollAt>pollDelay())&&!pending)load();requestAnimationFrame(()=>{hydrateResultPhotos();openLinked();const strip=document.getElementById("befn-promotion-strip");if(strip)strip.scrollLeft=0});if(opts.embedded===true)return `<div class="frame results-page befn-unified-results"><div id="results-content">${content()}</div></div>`;return `<div class="frame results-page">${promotionTabs()}<div class="section-heading"><div><h1>Results & highlights</h1></div></div><div class="results-toolbar"><button id="results-retry" type="button">↻ Refresh results</button><label class="results-search">Find a fight<input id="results-search" type="search" placeholder="Fighter, event or division" value="${esc(filters.query)}"></label><label class="results-check"><input id="results-clips" type="checkbox"${filters.clips?' checked':''}> Highlights available</label></div><p id="results-auto-sync" class="results-sync" role="status" aria-live="polite">Auto-refresh · checking…</p><div id="results-content">${content()}</div><details class="compact-note"><summary>Results and verification</summary><p>Results are sourced from published event listings. Weight classes and fighter records are checked against those sources; discrepancies are noted on individual bouts. Highlight videos may be region-restricted. This feed is not round-by-round scoring.</p></details></div>`}
  document.addEventListener('input',e=>{if(e.target.id==='results-search'){filters.query=e.target.value;update()}});
  document.addEventListener('change',e=>{if(e.target.id==='results-clips')filters.clips=e.target.checked;else return;update()});
  document.addEventListener('click',e=>{
