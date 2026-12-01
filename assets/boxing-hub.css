@@ -32,3 +32,7 @@
 .bxh-champ-pic:has(>img.fh-fit){width:64px;height:100px;flex-basis:64px}
 .fh-champ-pic:has(>img.fh-fit){width:180px;height:236px;flex:none}
 .fh-row-pic:has(>img.fh-fit){min-height:64px}
+/* Standard cut-outs (owner decision 7, 1 Dec 2026): 96x120 on cards, rows and champion tiles; see fighters-hub.css. */
+.bxh-champ-pic{flex:0 0 96px;height:120px}
+.bxh-champ-pic .fh-face.befn-std,.bxh-champ-pic .fh-face.fh-std-empty{width:96px!important;height:120px!important}
+.bxh-champ{min-height:120px}

@@ -104,7 +104,7 @@ console.log('sport overview tests passed');
   console.log('front page tests passed');
 }
 
-// UFC champion spotlight: owner-supplied belt portraits as cut-outs, heavyweight first, looping; the grid without the register.
+// UFC champion spotlight: the champions' standard head-and-shoulders cut-outs (owner, 1 Dec 2026), heavyweight first, looping.
 {
   const fs = require('fs'), path = require('path');
   const reg = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/ufc-champion-photo-register.json'), 'utf8'));
@@ -112,21 +112,23 @@ console.log('sport overview tests passed');
     { division: 'Featherweight', name: 'Alexander Volkanovski', start: '12 Apr 2025', defences: 2 },
     { division: 'Flyweight', name: 'No Photo <b>', start: '', defences: 1 }, { division: 'Middleweight', name: 'Vacant' },
     { division: 'Women’s strawweight', name: 'Mackenzie Dern', start: '1 Jan 2026', defences: 0 }] };
-  const base = { area: 'mma', now, events, results, featured, champions, stories: [] };
+  const cutouts = { 'ciryl-gane': { ok: true, dir: 'assets/img/cutouts-std/ufc/', set: 'ufc' }, 'alexander-volkanovski': { ok: true, dir: 'assets/img/cutouts-std/ufc/', set: 'ufc' } };
+  const base = { area: 'mma', now, events, results, featured, champions, cutouts, stories: [] };
   const html = O.build(Object.assign({ championPhotos: reg }, base), h);
   assert(html.includes('class="sov-spot"') && html.includes('data-spot-n="4"'), 'spotlight shown with 4 champions (vacant left out)');
   assert(!/Vacant/.test(html), 'vacant titles left out');
   assert(/class="sov-spot-f is-c" data-spot-i="0" href="#fighter\/ufc--ciryl-gane"/.test(html), 'heavyweight starts in the centre');
-  assert(html.includes('src="assets/img/ufc-champions/cutout/ciryl-gane.webp"'), 'the cut-out, not the photo');
+  assert(html.includes('src="assets/img/cutouts-std/ufc/ciryl-gane.webp"') && !html.includes('ufc-champions/'), 'the standard cut-out, not the belt portrait');
+  assert(/class="befn-std befn-std-l"[^>]*width="224" height="280"/.test(html), 'at the large standard size');
   assert(/class="sov-spot-f is-r" data-spot-i="1"/.test(html), 'next champion on the right');
   assert(/class="sov-spot-f is-l[^"]*" data-spot-i="3"/.test(html), 'it loops: the last champion is on the left');
   assert(/data-spot-i="1"[^>]*tabindex="-1" aria-hidden="true"/.test(html), 'side champions are not tab stops');
   assert(html.includes('Since 12 Apr 2025 · 2 defences') && html.includes('Since 14 Sep 2026<'), 'reign line, no "0 defences"');
-  assert(html.includes('No Photo &lt;b&gt;') && html.includes('sov-spot-none'), 'a champion without a photo gets initials, escaped');
+  assert(html.includes('No Photo &lt;b&gt;') && !html.includes('sov-spot-none') && /data-spot-i="2"[^>]*><\/a>/.test(html), 'a champion without a standard cut-out leaves the space empty, name escaped');
   assert(html.includes('>W strawweight</button>') && (html.match(/data-spot-go=/g) || []).length === 4, 'one division button each');
   assert(html.includes('data-spot="play"') && html.includes('aria-label="Pause rotation"'), 'rotation can be paused');
   assert(html.includes('1 / 4'));
-  assert(!O.build(base, h).includes('sov-spot') && O.build(base, h).includes('sov-chs'), 'grid without the register');
+  assert(O.build(base, h).includes('sov-spot'), 'the spotlight no longer needs the belt-portrait register');
   assert.strictEqual(O.championCutoutURL('Petr Yan', { photos: [{ slug: 'petr-yan', file: 'x', cutout: { file: 'https://evil.example/x.webp' } }] }), '', 'only BEFN-held files');
   assert.deepStrictEqual([0, 1, 2, 9, 10].map(j => O.spotOffset(j, 0, 11)), [0, 1, 2, -2, -1], 'loop offsets');
   assert.deepStrictEqual([0, 9, 10].map(j => O.spotOffset(j, 10, 11)), [1, -1, 0]);

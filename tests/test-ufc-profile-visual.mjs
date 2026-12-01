@@ -539,7 +539,8 @@ try{
   });
   // Deterministic regression test: simulate a real broken portrait regardless
   // of which remote CDNs happen to be reachable on this CI runner. A labelled,
-  // visible fallback must appear without replacing it with a wrong person's photo.
+  // visible fallback must appear without replacing it with a wrong person's photo; a standard cut-out hero leaves
+  // its standard-size space empty instead (owner decision 7, 1 Dec 2026).
   const target=profiles[0];
   await page.evaluate(id=>{
    const hash="#fighter/"+encodeURIComponent(id);
@@ -561,6 +562,15 @@ try{
     const frame=document.querySelector("#fighterDialog .befn-pro-photo [data-fighter-portrait]");
     const fallback=frame?.querySelector(".befn-portrait-fallback");
     const image=frame?.querySelector("img");
+    // A standard cut-out hero (owner decision 7, 1 Dec 2026) leaves an empty space of the standard size when its
+    // picture fails: no "Photo unavailable" placeholder, no other photograph, no broken-image icon.
+    if(frame?.closest(".befn-pa-hero")?.classList.contains("has-cutout")){
+     const box=frame.getBoundingClientRect();
+     return frame.dataset.portraitState==="fallback"&&!frame.classList.contains("is-loaded")&&
+      (!image||(image.classList.contains("is-error")&&getComputedStyle(image).display==="none"))&&
+      (!fallback||getComputedStyle(fallback).display==="none")&&
+      ((box.width>=190&&box.height>=238));
+    }
     return frame?.dataset.portraitState==="fallback"&&
      !frame.classList.contains("is-loaded")&&
      fallback?.textContent?.includes("Photo unavailable")&&

@@ -18,7 +18,7 @@
 #main #results-content .sr-cut{position:absolute;bottom:0;height:96%;width:auto;max-width:56%;object-fit:contain;object-position:bottom}
 #main #results-content .sr-cut.sr-a{left:2%}
 #main #results-content .sr-cut.sr-b{right:2%}
-#main #results-content .sr-cut.is-lost,#main #results-content .sr-vimg.is-lost{filter:grayscale(.6) brightness(.75)}
+
 #main #results-content .sr-ph{position:absolute;bottom:64px;width:min(42%,150px);aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#25282b}
 #main #results-content .sr-ph.sr-a{left:8%}
 #main #results-content .sr-ph.sr-b{right:8%}
@@ -158,3 +158,15 @@
 
 #main #results-content .sr-rownote{margin:2px 0 6px!important;padding:0 2px;color:#64686b!important;-webkit-text-fill-color:#64686b!important;font:500 12px/1.4 "Inter",sans-serif}
 #main #results-content .sr-chip b{white-space:nowrap;font-size:clamp(14px,4.4vw,18px)}
+/* Standard cut-outs (owner decision 7, 1 Dec 2026): fixed sizes, no greyed loser, no photo disc. */
+#main #results-content .sr-cut.befn-std{width:192px!important;height:240px!important;max-width:none!important}
+#main #results-content .sr-cut.sr-a{left:4px}
+#main #results-content .sr-cut.sr-b{right:4px}
+#main #results-content .sr-vimg.befn-std{width:96px!important;height:120px!important;max-width:none!important}
+#main #results-content .sr-vimg.sr-a{left:16px}
+#main #results-content .sr-vimg.sr-b{right:16px}
+@media (min-width:700px){
+ #main #results-content .sr-cut.sr-a{left:14%}
+ #main #results-content .sr-cut.sr-b{right:14%}
+ #main #results-content .sr-vimg.befn-std{width:192px!important;height:240px!important}
+}

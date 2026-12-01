@@ -542,7 +542,8 @@
   for(const el of document.querySelectorAll(".befn-fight-snapshot[data-b]:not([data-tape])"))el.remove();
   schedule();
  }).catch(()=>{});
- fetch("data/ufc-cutout-register.json").then(r=>r.ok?r.json():null).then(d=>{
+ // Read with the standard cut-out list (assets/cutout-std.js), so a snapshot drawn with data-cuts has its standard figures.
+ Promise.all([fetch("data/ufc-cutout-register.json").then(r=>r.ok?r.json():null),window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([d])=>{
   if(!d?.cutouts)return;
   cutoutRegister=d.cutouts;
   for(const el of document.querySelectorAll(".befn-fight-snapshot[data-b]:not([data-cuts])"))el.remove();
@@ -565,20 +566,17 @@
  }).catch(()=>{});
  // Boxing face-off (owner, 24 Nov 2026): boxing cutouts from data/boxing-cutout-register.json. Optional, like the UFC ones.
  let boxingCutouts=null;
- fetch("data/boxing-cutout-register.json").then(r=>r.ok?r.json():null).then(d=>{
+ Promise.all([fetch("data/boxing-cutout-register.json").then(r=>r.ok?r.json():null),window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([d])=>{
   if(!d?.cutouts)return;
   boxingCutouts=d.cutouts;
   for(const el of document.querySelectorAll('.befn-fight-snapshot[data-sport="boxing"]:not([data-bcuts])'))el.remove();
   schedule();
  }).catch(()=>{});
+ // Snapshot figure (owner decision 7, 1 Dec 2026): the UFC fighter's standard cut-out (assets/cutout-std.js), else null,
+ // which leaves the space empty (no photo in a disc, no flag disc).
  function figureFor(entry,name){
-  const slug=entry?.slug;
-  if(!slug)return null;
-  if(cutoutRegister?.[slug]?.ok===true){
-   const cc=fighterCountries?.[window.BEFNSnapshotTiles.fold(name||entry?.name||"")];
-   return {cutout:"assets/img/ufc-cutouts/"+slug+".webp",flag:/^[a-z]{2}(-[a-z]{3})?$/.test(cc||"")?"assets/img/flags/"+cc+".svg":""};
-  }
-  return {photo:"assets/img/ufc/"+slug+"-thumb.webp"};
+  const slug=entry?.slug,url=slug&&window.BEFNCutoutStd?window.BEFNCutoutStd.first(["ufc","champion"],slug,"l"):"";
+  return url?{cutout:url}:null;
  }
  const formLetters=p=>latestRows(p).map(x=>{
   const r=String(x.outcome||x.result||"").toUpperCase().trim();
@@ -614,7 +612,7 @@
  // Bonus counts per fighter slug (scripts/build-ufc-bonuses.py). Optional: no file, no section.
  let bonusDoc=null;
  fetch("data/ufc-bonuses.json").then(r=>r.ok?r.json():null).then(d=>{bonusDoc=d;update();}).catch(()=>{});
- const bonusSection=stats=>{const b=window.BEFNStatsProfile?.bonuses?.(stats?.slug,bonusDoc,k=>cutoutRegister?.[k]?.ok===true?'assets/img/ufc-cutouts/'+k+'.webp':'');return b?proSection('bonuses','Bonuses','Fight and Performance of the Night',b):'';};
+ const bonusSection=stats=>{const b=window.BEFNStatsProfile?.bonuses?.(stats?.slug,bonusDoc,k=>window.BEFNCutoutStd?window.BEFNCutoutStd.first(['ufc','champion'],k,'s'):'');return b?proSection('bonuses','Bonuses','Fight and Performance of the Night',b):'';};
  const careerFor=stats=>window.BEFNStatsProfile.careerState(stats,careerList,careerFlags);
  // Overall (all-promotion) records from scripts/build-ufc-overall-records.py. A fighter without one
  // keeps showing the UFC record, labelled as that.
@@ -1725,7 +1723,6 @@
   // Rank, champion and tier tags from the card row travel with the name, since the open snapshot hides that row.
   const rowTags=i=>{const c=article.querySelectorAll(".result-contender-info")[i];return c?[...c.querySelectorAll(".result-fighter-rank,.result-fighter-tier")].map(x=>x.textContent.trim()).filter(Boolean):[]};
   const sides=names.map((n,i)=>({name:n,record:f[i]?.record?shortRecord(f[i]):rowRecord(i)||"—",form:formLetters(f[i]),fig:figureFor(pair[i],n),tags:rowTags(i),gym:fighterGyms?.[T.fold(n)]||null}));
-  upgradeRowPhotos(article,sides);
   const shared=pair[0]?.division&&pair[0].division===pair[1]?.division?pair[0].division:"";
   const tabs=bTabs(article,names),stored=selectedTabs.get(key);
   const active=tabs.some(t=>t[0]===stored)?stored:"stats";
@@ -1813,19 +1810,8 @@
    '<div class="sr-layout"><div class="sr-col">'+left+'</div><div class="sr-col">'+right+profileLinks(f,names,article)+'</div></div>'+
    '<p class="befn-snapshot-disclaimer">— indicates unavailable data.</p></div></details>';
  }
- // Closed card row (layout B): a fighter with a cutout is shown as that cutout on their flag disc, the same picture
- // the open snapshot shows, instead of the square-cropped photo. Others keep the photo.
- function upgradeRowPhotos(article,sides){
-  article.querySelectorAll(".result-contender .upcoming-photo").forEach((slot,i)=>{
-   const fig=sides[i]?.fig;
-   if(!fig?.cutout||slot.dataset.sbCut===fig.cutout)return;
-   slot.dataset.sbCut=fig.cutout;
-   slot.classList.add("sb-row-cut");
-   slot.querySelector(":scope > .sb-row-fig")?.remove();
-   slot.insertAdjacentHTML("afterbegin",'<span class="sb-row-fig" aria-hidden="true">'+(fig.flag?'<img class="sb-row-flag" src="'+escapeHTML(fig.flag)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+
-    '<img class="sb-row-cutimg" src="'+escapeHTML(fig.cutout)+'" alt="" loading="lazy" decoding="async" onerror="this.closest(\'.upcoming-photo\')?.classList.remove(\'sb-row-cut\');this.parentNode.remove()"></span>');
-  });
- }
+ // Closed card row: the standard cut-out is drawn by the row itself (assets/upcoming-cards.js, owner decision 7 of
+ // 1 Dec 2026), so the row no longer swaps in a cut-out on a flag disc here.
  // Ratings bars (Power, Defence, ...) for the older snapshot and the boxing face-off.
  function metricRows(f,sport){
   const rows=f.map(x=>ratingsFor(x,sport)),labels=rows[0].map(x=>x.label);
@@ -1881,7 +1867,6 @@
    return {name:n,record:r.record,note:r.note,form:finished?[]:formLetters(f[i]),
     fig:B.boxingFigure(slugOf(n),boxingCutouts,rowSrc(i)),tags:finished?(i===winner?["Won"]:[]):rowTags(i)};
   });
-  if(!finished)upgradeRowPhotos(article,sides);
   const side=i=>({tape:{stance:B.stanceOf(f[i]?.meta)}});
   const label=article.querySelector(".result-featured-bout-label")?.textContent.trim()||"";
   const result=[article.querySelector(".result-matchup-result strong")?.textContent.trim(),
@@ -2099,7 +2084,7 @@
    (/^[a-z]{2}(-[a-z]{3})?$/.test(cc||"")?'<img class="befn-hero-flag" src="assets/img/flags/'+cc+'.svg" alt="" onerror="this.remove()">':'')+'</div>');
   let img=frame.querySelector('img');
   if(!img){img=document.createElement('img');img.alt='Photograph of '+name;frame.appendChild(img);}
-  const src='assets/img/ufc-cutouts/'+slug+'.webp';
+  const src=window.BEFNCutoutStd?.url('ufc',slug,'l')||'assets/img/ufc-cutouts/'+slug+'.webp';  // the standard cut-out (owner decision 7)
   if(img.getAttribute('src')!==src){frame.classList.remove('is-loaded');img.classList.remove('is-error');img.removeAttribute('referrerpolicy');img.src=src;}
  }
  // Profile design A "One profile" (owner, 2026-11-25): the hero, the Overview and the tabs are drawn by

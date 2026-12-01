@@ -34,11 +34,15 @@ window.UpcomingCards=(()=>{
  function initials(name){
   return String(name||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0].toUpperCase()).join('')||'?';
  }
- function photo(name){
-  const src=sourcePhoto(name);
-  return '<span class="result-photo upcoming-photo" data-upcoming-photo-name="'+esc(name)+'" role="img" aria-label="Portrait of '+esc(name)+'">'+
-   (src?'<img src="'+href(src)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+
-   '<span class="result-photo-missing" '+(src?'hidden':'')+' aria-hidden="true">'+esc(initials(name))+'</span></span>';
+ /* Bout rows: the fighter's standard cut-out (owner decision 7, 1 Dec 2026; assets/cutout-std.js), 96x120 with no disc,
+    frame or flag behind it. A fighter without one leaves the 96x120 space empty: no photo, no initials. UFC cards read
+    the UFC set, other MMA cards the other promotions' set first, boxing cards the boxing set. */
+ function stdSlot(name,e){
+  const S=window.BEFNCutoutStd,k=String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[øØ]/g,'o').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const text=[e&&e.sport,e&&e.promotion,e&&e.title,e&&e.name].filter(Boolean).join(' ');
+  const sets=/box/i.test(String(e&&e.sport||''))?['boxing']:/\bufc\b/i.test(text)?['ufc']:['mma','ufc'];
+  const set=S?sets.find(x=>S.has(x,k)):'';
+  return '<span class="upcoming-std befn-std-slot befn-std-slot-s" data-portrait-ignore>'+(set?S.img(set,k,'s',''):'')+'</span>';
  }
  function fighterRecord(b,index){
   const record=Array.isArray(b.records)?b.records[index]:null;
@@ -63,11 +67,11 @@ window.UpcomingCards=(()=>{
   const local=String(event.sport||'').toLowerCase()==='mma'&&window.BEFNMMAFilter?.localTag?window.BEFNMMAFilter.localTag(name):'';
   return {rankLabel,tier,local};
  }
- function contender(name,right,record,labels){
+ function contender(name,right,record,labels,e){
   const detail=record?'<span class="upcoming-fighter-record" aria-label="Professional record '+esc(record)+'">'+esc(record)+'</span>':
    '<span class="upcoming-fighter-record is-unverified">Record not verified</span>';
-  return '<div class="result-contender result-contender-'+(right?'right':'left')+'">'+(!right?photo(name):'')+
-   '<div class="result-contender-info"><strong>'+esc(name)+(labels.local?' '+labels.local:'')+(labels.rankLabel?' '+labels.rankLabel:'')+'</strong>'+detail+labels.tier+photoAttribution(name)+'</div>'+(right?photo(name):'')+'</div>';
+  return '<div class="result-contender result-contender-'+(right?'right':'left')+'">'+(!right?stdSlot(name,e):'')+
+   '<div class="result-contender-info"><strong>'+esc(name)+(labels.local?' '+labels.local:'')+(labels.rankLabel?' '+labels.rankLabel:'')+'</strong>'+detail+labels.tier+photoAttribution(name)+'</div>'+(right?stdSlot(name,e):'')+'</div>';
  }
  function flag(code,side){
   const c=String(code||'').toLowerCase();
@@ -95,8 +99,8 @@ window.UpcomingCards=(()=>{
    '<div class="result-matchup">'+(label?'<span class="result-featured-bout-label">'+label+'</span>':'')+
    flag(countries[0],'left')+flag(countries[1],'right')+'<span class="result-matchup-vs-watermark" aria-hidden="true">VS</span>'+
    '<span class="upcoming-matchup-status">'+esc(provisional?'REPORTED':'SCHEDULED')+'</span>'+
-   contender(first,false,fighterRecord(b,0),fighterLabels(b,0,first,event))+
-   contender(second,true,fighterRecord(b,1),fighterLabels(b,1,second,event))+'</div>'+
+   contender(first,false,fighterRecord(b,0),fighterLabels(b,0,first,event),event)+
+   contender(second,true,fighterRecord(b,1),fighterLabels(b,1,second,event),event)+'</div>'+
    '<div class="result-bout-detail"><span class="result-bout-division">'+esc(b.division||'Weight class not confirmed')+'</span>'+roundText+'</div>'+
    (/^ufc/i.test(event.promotion||'')?'<span class="fp-ref" data-fp-ev="'+esc(event.id)+'" data-fp-bout="'+esc(b.id||'')+'" data-fp-names="'+esc(f.join('|'))+'"></span>':'')+'</article>';
  }
@@ -125,24 +129,15 @@ window.UpcomingCards=(()=>{
    (first.src?'<img class="upcoming-hero-fighter" src="'+href(first.src)+'" data-upcoming-fighter-options="'+esc(JSON.stringify(options))+'" data-upcoming-fighter-index="0" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+
    '<span class="upcoming-hero-fighter-name">'+esc(first.name)+'</span></span>';
  }
- /* No poster: a photo card with both main-event fighters (owner, 24 Nov 2026). Each side tries a
-    BEFN cut-out, then BEFN's own photo, then the sourced portrait, and shows initials if none load. */
- const slugName=n=>String(n||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- function sideOptions(name,e){
-  const out=[],k=slugName(name),c=cutouts[k];
-  if(c&&c.ok===true)out.push({name,src:c.dir+k+'.webp',cut:true});
-  const local=window.BEFNLocalImages?.url?.(name,'portrait');if(local)out.push({name,src:local});
-  const sourced=sourcePhoto(name);if(sourced)out.push({name,src:sourced});
-  const custom=e.fighterFallback;if(custom?.name===name&&/^https:\/\//i.test(custom.url||''))out.push({name,src:custom.url});
-  return out;
- }
+ /* No poster: both main-event fighters (owner, 24 Nov 2026) as their standard cut-outs at 192x240 (owner decision 7,
+    1 Dec 2026; assets/cutout-std.js). A fighter without one leaves the space empty: no photo, no initials. */
  function heroPair(e){
-  const main=e.bouts.find(b=>b.section==='main')||e.bouts[0];
+  const main=e.bouts.find(b=>b.section==='main')||e.bouts[0],S=window.BEFNCutoutStd;
   return (main?.fighters||[]).slice(0,2).map((name,i)=>{
-   const options=sideOptions(name,e),first=options[0];
-   return (i?'<span class="fxc-vs" aria-hidden="true">vs</span>':'')+'<span class="upcoming-hero-fighter-slot fxc-side'+(first?.cut?' is-cutout':'')+'">'+
-    '<span class="upcoming-hero-fighter-initials" aria-hidden="true">'+esc(initials(name))+'</span>'+
-    (first?'<img class="upcoming-hero-fighter" src="'+(first.cut||/^assets\//.test(first.src)?esc(first.src):href(first.src))+'" data-upcoming-fighter-options="'+esc(JSON.stringify(options))+'" data-upcoming-fighter-index="0" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+
+   const k=String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[øØ]/g,'o').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+   const c=cutouts[k],src=c&&c.ok===true&&S?S.url(S.setOf(c.dir),k,'l'):'';
+   return (i?'<span class="fxc-vs" aria-hidden="true">vs</span>':'')+'<span class="upcoming-hero-fighter-slot fxc-side is-std">'+
+    (src?'<img class="befn-std befn-std-m" src="'+esc(src)+'" alt="" width="192" height="240" loading="lazy" decoding="async" onerror="this.remove()">':'')+
     '<span class="upcoming-hero-fighter-name">'+esc(name)+'</span></span>';
   }).join('');
  }
@@ -528,7 +523,7 @@ window.UpcomingCards=(()=>{
   if(loading)return loading;
   loading=(async()=>{
    const json=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-   Promise.all([json('data/ufc-cutout-register.json'),json('data/boxing-cutout-register.json'),json('data/sport-overview-featured.json'),json('data/mma-cutout-register.json')]).then(([u,b,f,m])=>{
+   Promise.all([json('data/ufc-cutout-register.json'),json('data/boxing-cutout-register.json'),json('data/sport-overview-featured.json'),json('data/mma-cutout-register.json'),window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([u,b,f,m])=>{
     const next={};
     /* PFL, ONE, KSW, RIZIN and Cage Warriors cut-outs (photo runner, 24 Nov 2026) sit in their own folder. */
     for(const [dir,reg] of [['assets/img/ufc-cutouts/',u],['assets/img/boxing-cutouts/',b],['assets/img/mma-cutouts/',m]])for(const [k,v] of Object.entries(reg?.cutouts||{}))if(v)next[k]=next[k]&&next[k].dir!==dir?{ok:false}:{...v,dir};

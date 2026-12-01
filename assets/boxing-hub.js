@@ -67,26 +67,10 @@
 
  /* ---------- browser ---------- */
  const st={view:"overall",q:"",cuts:null,results:null};
- const pic=(name,kind)=>{
-  const k=slug(name),c=st.cuts&&st.cuts[k];
-  if(c&&c.ok===true)return "assets/img/boxing-cutouts/"+k+".webp";
-  return root.BEFNLocalImages?root.BEFNLocalImages.url(name,kind||"portrait"):"";
- };
- const SIL='<span class="fh-face fh-none" aria-hidden="true"><svg viewBox="0 0 90 120"><circle cx="45" cy="38" r="22"/><path d="M4 120c0-30 18-50 41-50s41 20 41 50z"/></svg></span>';
- /* Consistent pictures (owner, 28 Nov 2026: "make sure athletes pictures are appearing consistently"): in each slot
-    every boxer's head is the same width with the crown at the same height. A cut-out is placed by its measured head
-    (data/ufc-cutout-head-metrics.json, set "boxer"); a photograph with no usable cut-out by the face found in it (set
-    "boxerPhoto"), softened at the edges. Without a measurement the slot keeps the old picture or the silhouette. */
- const FIT={champ:{head:30,crown:12,box:[64,100]},card:{head:44,crown:14,box:[140,124]},next:{head:46,crown:14,box:[220,136]},big:{head:66,crown:22,box:[180,236]},row:{head:24,crown:8,box:[60,64]}};
- const fitted=(name,slot)=>{
-  const Fit=root.BEFNCutoutFit,o=FIT[slot];if(!Fit||!o||!Fit.ready())return "";
-  const k=slug(name);
-  if(st.cuts&&st.cuts[k]&&st.cuts[k].ok===true){const s=Fit.style("boxer",k,{head:o.head,crown:o.crown});return s?'<img class="fh-fit" src="assets/img/boxing-cutouts/'+esc(k)+'.webp" alt="" style="'+s+'" loading="lazy">':"";}
-  const u=root.BEFNLocalImages?root.BEFNLocalImages.url(name,"portrait"):"",m=/\/([a-z0-9-]+)-portrait\.webp$/.exec(u||"");
-  const s=m&&u.indexOf("assets/img/boxing/")===0?Fit.style("boxerPhoto",m[1],o):"";  // o.box: a photograph covers its slot
-  return s?'<img class="fh-fit is-photo" src="'+esc(u)+'" alt="" style="'+s+'" loading="lazy">':"";
- };
- const face=(name,cls,slot)=>{const f=slot?fitted(name,slot):"";if(f)return f;const u=pic(name);return u?'<img class="fh-face'+(cls?" "+cls:"")+'" src="'+esc(u)+'" alt="" loading="lazy">':SIL;};
+ // Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.js): the boxer's standard cut-out at 96x120, or
+ // 192x240 / 224x280 for the big champion card (boxing-hub.css). No photo, silhouette or fitted crop; none: empty space.
+ const face=(name,cls)=>{const S=root.BEFNCutoutStd,k=slug(name),u=st.cuts&&st.cuts[k]&&st.cuts[k].ok===true&&S?S.url("boxing",k,"l"):"";
+  return u?'<img class="befn-std fh-face'+(cls?" "+cls:"")+'" src="'+esc(u)+'" alt="" loading="lazy" decoding="async">':'<span class="fh-face fh-std-empty" aria-hidden="true"></span>';};
  const href=f=>f.id?'#fighter/'+encodeURIComponent(f.id):"";
  const tag=(f,inner,cls)=>{const h=href(f);return h?'<a class="'+cls+'" href="'+h+'">'+inner+"</a>":'<div class="'+cls+'">'+inner+"</div>";};
  const l5=f=>f.last&&f.last.length?'<span class="fh-l5" aria-label="Last fights, newest first: '+esc(f.last.join(" "))+'">'+f.last.map(o=>'<b class="is-'+(o==="W"?"w":o==="L"?"l":"d")+'">'+esc(o==="NC"?"N":o)+"</b>").join("")+"</span>":"";
@@ -164,7 +148,7 @@
   if(typeof document==="undefined")return;
   document.querySelectorAll("[data-befn-boxing-hub]").forEach(m=>{
    if(m.dataset.bxhDone)return;m.dataset.bxhDone="1";bind(m);render(m);
-   if(!st.cuts)Promise.all([root.BEFNCutoutFit?root.BEFNCutoutFit.load():null,fetch("data/boxing-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/results.json").then(r=>r.ok?r.json():null).catch(()=>null)])
+   if(!st.cuts)Promise.all([root.BEFNCutoutFit?root.BEFNCutoutFit.load():null,fetch("data/boxing-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/results.json").then(r=>r.ok?r.json():null).catch(()=>null),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null])
     .then(([,c,r])=>{st.cuts=(c&&c.cutouts)||{};st.results=r;document.querySelectorAll("[data-befn-boxing-hub]").forEach(render);});
   });
  }

@@ -145,10 +145,11 @@
   function figureFor(name, sport, regs, portrait) {
     const k = slug(name), fb = regs && regs.fullbody && regs.fullbody[k];
     if (fb && fb.ok === true && fb.sport === sport && fb.attestation) return { kind: 'full', url: 'assets/img/fullbody-cutouts/' + k + '.webp' };
-    const c = regs && regs.cutouts && regs.cutouts[k];
-    if (c && c.ok === true) return { kind: 'cut', url: (sport === 'boxing' ? 'assets/img/boxing-cutouts/' : 'assets/img/ufc-cutouts/') + k + '.webp' };
-    const p = portrait ? portrait(name) : '';
-    if (p) return { kind: 'photo', url: p };
+    // Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.js): no portrait photo, no initials.
+    const c = regs && regs.cutouts && regs.cutouts[k], Std = root.BEFNCutoutStd;
+    // A current UFC champion with no head-and-shoulders cut-out has their standard belt portrait (owner, 1 Dec 2026).
+    const url = Std ? ((c && c.ok === true ? Std.url(sport === 'boxing' ? 'boxing' : 'ufc', k, 'l') : '') || (sport === 'boxing' ? '' : Std.url('champion', k, 'l'))) : '';
+    if (url) return { kind: 'cut', url };
     return { kind: 'none', url: '', initials: initials(name) };
   }
   /* The champion's next title bout on the schedule (eliminators, interim and BMF titles are not theirs to defend). */
@@ -242,8 +243,8 @@
       return '<button type="button" class="fa-cs-arrow ' + cls + '" data-cs-' + dir + ' aria-label="' + esc((dir === 'prev' ? 'Previous ' : 'Next ') + word + ': ' + s.division + ', ' + s.name) + '">' +
         '<span class="fa-cs-ico" aria-hidden="true">' + (dir === 'prev' ? '‹' : '›') + '</span><span class="fa-cs-peek" aria-hidden="true"><small>' + esc(s.division) + '</small><b>' + esc(s.name) + '</b></span></button>'; };
     const figure = (s, i) => { const f = s.figure;
-      if (f.kind === 'none') return '<div class="fa-cs-fig is-none"><span class="fa-cs-ini" aria-hidden="true">' + esc(f.initials) + '</span></div>';
-      return '<div class="fa-cs-fig is-' + f.kind + '"><img src="' + esc(f.url) + '" alt="' + esc(s.name) + '" data-ini="' + esc(initials(s.name)) + '"' + (i < 2 ? '' : ' loading="lazy"') + ' decoding="async"></div>'; };
+      if (f.kind === 'none') return '<div class="fa-cs-fig is-none"></div>';
+      return '<div class="fa-cs-fig is-' + f.kind + '"><img' + (f.kind === 'cut' ? ' class="befn-std befn-std-l" width="224" height="280"' : '') + ' src="' + esc(f.url) + '" alt="' + esc(s.name) + '" data-ini="' + esc(initials(s.name)) + '"' + (i < 2 ? '' : ' loading="lazy"') + ' decoding="async"></div>'; };
     const chip = x => '<b class="is-' + (x === 'W' ? 'w' : x === 'L' ? 'l' : 'd') + '">' + esc(x === 'NC' ? 'NC' : x) + '</b>';
     const slide = (s, i) => '<article class="fa-cs-slide" role="group" aria-roledescription="slide" aria-label="' + esc((i + 1) + ' of ' + N + ': ' + s.name + ', ' + s.division) + '" data-cs-div="' + esc(s.division) + '" data-cs-name="' + esc(s.name) + '">' +
       figure(s, i) + '<div class="fa-cs-info"><p class="fa-cs-div">' + esc(s.eyebrow) + '</p>' +
@@ -276,18 +277,13 @@
     const chip = x => '<b class="is-' + (x === 'W' ? 'w' : x === 'L' ? 'l' : 'd') + '">' + esc(x === 'NC' ? 'NC' : x) + '</b>';
     const stat = (s, label) => (s.stats.find(x => x.label === label) || {}).value || '';
     const hubDiv = d => String(d || '').toLowerCase().replace(/[\u2019']/g, '').replace(/^women?s\s+/, 'womens-').replace(/\s+/g, '-');
-    /* Owner, 28 Nov 2026: the same official belt cut-out for every champion, scaled so each head is the same size and
-       height (assets/cutout-fit.js), borderless: the photo fades into the page above the details. */
-    const belts = o.belts || {}, Fit = root.BEFNCutoutFit;
+    /* Owner, 1 Dec 2026: every champion's standard head-and-shoulders cut-out at 96x120 (the belt shows in Honours); a
+       champion without one leaves the space empty. */
     const tile = (s, i) => {
-      const k = slug(s.name), belt = belts[k];
-      const fitted = belt && Fit ? Fit.style('champion', k, { head: 44, crown: 4 }) : '';
-      const f = s.figure, pic = belt && fitted ? '<img class="is-fit" src="' + esc(belt) + '" alt="" style="' + fitted + '" ' + (i < 4 ? '' : 'loading="lazy" ') + 'decoding="async" onerror="this.remove()">' :
-        f.kind === 'none' ? '<span class="fa-ch-ini" aria-hidden="true">' + esc(f.initials) + '</span>' :
-        '<img src="' + esc(f.url) + '" alt="" ' + (i < 4 ? '' : 'loading="lazy" ') + 'decoding="async" onerror="this.remove()">';
+      const f = s.figure, pic = f.kind === 'none' ? '' : '<img class="befn-std befn-std-s" src="' + esc(f.kind === 'cut' ? f.url.replace(/\.webp$/, '-sm.webp') : f.url) + '" alt="" width="96" height="120" ' + (i < 4 ? '' : 'loading="lazy" ') + 'decoding="async" onerror="this.remove()">';
       const days = stat(s, 'Days as champion'), def = stat(s, 'Title defences'), rec = stat(s, 'UFC record') || stat(s, 'Pro record');
       const name = s.href ? '<a class="fa-ch-name" href="' + esc(s.href) + '">' + esc(s.name) + '</a>' : '<span class="fa-ch-name">' + esc(s.name) + '</span>';
-      return '<li class="fa-ch"><span class="fa-ch-pic is-' + (belt && fitted ? 'belt' : esc(f.kind)) + '">' + pic + '</span><span class="fa-ch-body">' +
+      return '<li class="fa-ch"><span class="fa-ch-pic is-std">' + pic + '</span><span class="fa-ch-body">' +
         '<a class="fa-ch-div" href="#fighters" data-hub-division="' + esc(hubDiv(s.division)) + '">' + esc(shortDiv(s.division)) + '</a>' + name +
         '<span class="fa-ch-meta">' + esc([rec, days ? 'champion ' + days + ' days' : '', def ? (def === '0' ? 'no defences yet' : def + (def === '1' ? ' defence' : ' defences')) : ''].filter(Boolean).join(' · ')) + '</span>' +
         (s.form ? '<span class="fa-cs-l5" role="img" aria-label="' + esc('Last ' + s.form.length + ', newest first: ' + s.form.join(' ')) + '">' + s.form.map(chip).join('') + '</span>' : '') +
@@ -452,19 +448,20 @@
       if (to === null || e.altKey || e.ctrlKey || e.metaKey) return;
       e.preventDefault(); go(to);
     });
-    /* A picture that fails to load gives way to the initials. */
+    /* A picture that fails to load leaves the space empty (owner decision 7, 1 Dec 2026). */
     sec.querySelectorAll('.fa-cs-fig img').forEach(img => img.addEventListener('error', () => {
-      const f = img.parentNode; f.className = 'fa-cs-fig is-none'; f.innerHTML = '<span class="fa-cs-ini" aria-hidden="true">' + esc(img.dataset.ini || '') + '</span>';
+      const f = img.parentNode; f.className = 'fa-cs-fig is-none'; f.innerHTML = '';
     }, { once: true }));
     if (root.addEventListener) root.addEventListener('resize', () => { if (sec.isConnected) track.scrollLeft = slides[cur].offsetLeft; });
   }
   const URLS = { events: 'data/upcoming-cards.json', results: 'data/results.json', form: 'data/ufc-fighter-form.json',
     ufcCutouts: 'data/ufc-cutout-register.json', belts: 'data/ufc-champion-photo-register.json', boxingCutouts: 'data/boxing-cutout-register.json', fullbody: 'data/fullbody-cutout-register.json', film: 'data/fight-film.json' };
-  const NEEDS = { mma: ['events', 'results', 'form', 'ufcCutouts', 'fullbody', 'film', 'belts', 'heads'], boxing: ['events', 'results', 'boxingCutouts', 'fullbody', 'film'] };
+  const NEEDS = { mma: ['events', 'results', 'form', 'ufcCutouts', 'fullbody', 'film', 'belts', 'heads', 'std'], boxing: ['events', 'results', 'boxingCutouts', 'fullbody', 'film', 'std'] };
   const st = {}, pending = {};
   function get(key) {
     // Head measurements come through the shared helper, so the page fetches them once.
     if (key === 'heads') return pending.heads || (pending.heads = (root.BEFNCutoutFit ? root.BEFNCutoutFit.load() : Promise.resolve(null)).then(v => (st.heads = v)));
+    if (key === 'std') return pending.std || (pending.std = (root.BEFNCutoutStd ? root.BEFNCutoutStd.load() : Promise.resolve(null)).then(v => (st.std = v)));
     if (!pending[key]) pending[key] = fetch(URLS[key]).then(r => r.ok ? r.json() : null).catch(() => null).then(v => {
       st[key] = key === 'events' ? (v && Array.isArray(v.events) ? v.events : []) : key === 'results' ? (v || { results: [] }) : v;
       return st[key];
