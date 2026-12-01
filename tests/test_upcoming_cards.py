@@ -200,5 +200,43 @@ class UpcomingCardTests(unittest.TestCase):
         self.assertEqual(len(self.event["bouts"]), before)
 
 
+def ufc_page(sections):
+    """A UFC.com event page shaped like the real one: anchors-bar links, then one block per section."""
+    nav = '<a class="anchors-bar__link" href="#main-card">Main Card</a><a href="#prelims-card">Prelims</a>'
+    blocks = []
+    for anchor, stamp in sections:
+        time = ('<div class="c-event-fight-card-broadcaster__time tz-change-inner" data-locale="en" '
+                f'data-timestamp="{stamp}" data-format="D, M j / g:i A T">'
+                '<time datetime="2026-12-12T21:00:00Z">Sat, Dec 12 / 9:00 PM</time></div>') if stamp else ''
+        blocks.append(f'<div id="{anchor}"><div class="c-event-fight-card-broadcaster__container">{time}</div></div>')
+    return "<html>" + nav + "".join(blocks) + "</html>"
+
+
+class UfcSegmentTimeTests(unittest.TestCase):
+    def test_reads_each_section_from_the_epoch_not_the_mislabelled_time(self):
+        body = ufc_page([("main-card", 1797127200), ("prelims-card", 1797120000), ("early-prelims", 1797112800)])
+        self.assertEqual(upcoming.ufc_segment_times(body, "2026-12-12"), [
+            {"section": "main", "startAt": "2026-12-13T02:00:00Z"},
+            {"section": "prelims", "startAt": "2026-12-13T00:00:00Z"},
+            {"section": "early", "startAt": "2026-12-12T22:00:00Z"},
+        ])
+
+    def test_a_section_without_a_time_is_left_out_not_guessed(self):
+        body = ufc_page([("main-card", 1797127200), ("prelims-card", None), ("early-prelims", 1797112800)])
+        self.assertEqual([s["section"] for s in upcoming.ufc_segment_times(body, "2026-12-12")], ["main", "early"])
+
+    def test_times_far_from_the_event_date_are_rejected(self):
+        body = ufc_page([("main-card", 1791997200)])  # mid-November, a different event
+        self.assertEqual(upcoming.ufc_segment_times(body, "2026-12-12"), [])
+
+    def test_out_of_order_sections_are_rejected(self):
+        body = ufc_page([("main-card", 1797112800), ("prelims-card", 1797127200)])
+        self.assertEqual(upcoming.ufc_segment_times(body, "2026-12-12"), [])
+
+    def test_no_sections_or_no_date_gives_nothing(self):
+        self.assertEqual(upcoming.ufc_segment_times("<html></html>", "2026-12-12"), [])
+        self.assertEqual(upcoming.ufc_segment_times(ufc_page([("main-card", 1797127200)]), None), [])
+
+
 if __name__ == "__main__":
     unittest.main()

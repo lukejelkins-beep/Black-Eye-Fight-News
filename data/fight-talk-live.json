@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-01T06:57:06.625Z",
-  "checkedAt": "2026-12-01T06:57:06.625Z",
-  "updatedAt": "2026-12-01T00:55:09Z",
+  "attemptedAt": "2026-12-01T07:51:08.749Z",
+  "checkedAt": "2026-12-01T07:51:08.749Z",
+  "updatedAt": "2026-12-01T07:21:40Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 3,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 3,
+      "checked": 6,
       "failed": 0,
-      "configured": 3,
-      "message": "3 of 3 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 18,
+      "configured": 34,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 53,
+      "configured": 36,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 0,
+      "configured": 1,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,21 +55,142 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 1,
+    "batchIndex": 4,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 53,
-      "X": 18,
-      "Bluesky": 3,
-      "Threads": 10
+      "Instagram": 36,
+      "X": 34,
+      "Bluesky": 6,
+      "Threads": 7,
+      "Reddit": 1
     },
-    "directlyChecked": 3,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3lpkekylp2h",
+      "cid": "bafyreihyolrwbxditpivfc3vrev3nylbkjjeyfewrqsqfaxyx3lwyv2poa",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Conor Benn’s manager Keith Connolly told talkSPORT that Chris Eubank Jr. must accept B-side status for a trilogy fight to happen in 2027.\n\n“If Eddie Hearn comes in and pretends that Eubank is the A-side, then it won't happen.”\n\nThe rivalry stands at 1-1. 🥊",
+      "postedAt": "2026-12-01T07:21:40Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3lpkekylp2h",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3ll5cxd6e2s",
+      "cid": "bafyreigt344cu4ydyva4cc24fjnpq7bz6lnroboostlc44fngv2yl45e6e",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "New heavyweight champion set to be crowned in 8-man one-night SENSHI Grand Prix",
+      "postedAt": "2026-12-01T06:02:47Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3ll5cxd6e2s",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3lcm7bxzx2l",
+      "cid": "bafyreib25betwlyepi22ebgg44ijcsmygczeup6p3rlm3tn3cyhi6rs2ku",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Raise your hand if you want to see Luke Riley and Tommy McMillen get in a fist fight 🙋‍♂️🙋🙋‍♀️",
+      "postedAt": "2026-12-01T03:30:01.406303Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3lcm7bxzx2l",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 1,
+        "comments": 1,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3lbejkff22d",
+      "cid": "bafyreihskixym2khlqtpzihkfshqev4y2nhryzykvifb7bymqp7hgqqoe4",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Floyd Mayweather’s next opponent insists fight is still happening despite legal issues",
+      "postedAt": "2026-12-01T03:07:51Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3lbejkff22d",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3l7az4ww52i",
+      "cid": "bafyreiachqf7s3qpqcxdtuq5ojijcvazapq6tirmf7j7eyi62wj756yvmq",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Santiago Luna calls :bullsh*t: on Ilia Topuria claiming his brother was injured in their fight at #UFCQatar\n\n📰 mma-fighting.visitlink.me/BopbRH",
+      "postedAt": "2026-12-01T02:30:01.712160Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3l7az4ww52i",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3kzx7zjjd2y",
       "cid": "bafyreigjs3ujowywkotkao6fnyyd6yffsyvbizhh7xtu6i5ehrstzgza7u",
@@ -87,11 +208,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
       "engagement": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -115,7 +236,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -135,11 +256,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
       "engagement": {
-        "likes": 1,
+        "likes": 2,
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -163,7 +284,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -183,11 +304,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
       "engagement": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -211,7 +332,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -235,7 +356,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -283,7 +404,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -307,7 +428,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -331,7 +452,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -375,11 +496,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
       "engagement": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -403,7 +524,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -451,7 +572,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -475,7 +596,7 @@
         "comments": 2,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -499,7 +620,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -523,7 +644,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -571,7 +692,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -595,7 +716,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -619,7 +740,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -643,7 +764,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -691,55 +812,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3jto6mcta2e",
-      "cid": "bafyreiej4xys7qoeiwf5jxr2dcz2xmegesnszycp7bc57xz56h6zk45i5a",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Are UFC events too long? Josh Thomson certainly thinks so\n\n📰 mma-fighting.visitlink.me/9YeWK_?",
-      "postedAt": "2026-11-30T13:30:01.998160Z",
-      "date": "1 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3jto6mcta2e",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3jsbhsr3v23",
-      "cid": "bafyreibrosygd7rhq643modv3quzkbc22utt2bf72wcu2u3kmjgmghnutu",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Morning Report | Josh Thomson calls for more condensed cards like UFC White House: ‘14-16 fights kills me’ www.mmafighting.com/ufc/523911/m...",
-      "postedAt": "2026-11-30T13:05:00.644866Z",
-      "date": "1 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3jsbhsr3v23",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -763,7 +836,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -787,31 +860,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3jouwug5z2f",
-      "cid": "bafyreihnnthnqkipovwr36h65rjjyujwxcjqy2cevvtr76uqckghxzupnu",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Justin Gaethje warns Ilia Topuria ‘it’s over’ if he loses to Paddy Pimblett in comeback fight",
-      "postedAt": "2026-11-30T12:04:21Z",
-      "date": "30 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3jouwug5z2f",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 1,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -835,31 +884,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3ji4kkoy42d",
-      "cid": "bafyreif6lpzcch3e6vlhhdwktu6knfk6pbmatour4kl2ed3zzk7oa6yntq",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "UFC 335 and Saudi Arabia return both lose new fights featuring undefeated stars on late notice",
-      "postedAt": "2026-11-30T10:03:20Z",
-      "date": "30 Nov 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3ji4kkoy42d",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -879,11 +904,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
       "engagement": {
-        "likes": 1,
+        "likes": 0,
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "engagementCheckedAt": "2026-12-01T07:51:08.749Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -932,30 +957,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-01T04:18:42.470Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3i4rctg7j27",
-      "cid": "bafyreihqnr434zu22pnhmi5tddbgweyw7zkynbehsgpdij4vlygv4w7mw4",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Winless Boxer Left Frozen on His Feet by Brutal One-Punch KO #boxing #boxingnews",
-      "postedAt": "2026-11-29T21:07:32Z",
-      "date": "30 Nov 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3i4rctg7j27",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 2,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1723,7 +1724,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1867,7 +1868,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1891,7 +1892,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1915,7 +1916,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1939,7 +1940,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1963,7 +1964,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1987,7 +1988,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -2455,7 +2456,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "engagementCheckedAt": "2026-12-01T07:46:50.171Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
