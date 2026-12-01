@@ -5,7 +5,7 @@ const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const now = Date.parse('2026-11-25T06:00:00Z');
 const fj = { id: 'fury-joshua-2026-12-11', date: '2026-12-11', sport: 'boxing', title: 'Tyson Fury vs Anthony Joshua', location: 'Principality Stadium, Cardiff, Wales', promotion: 'Zuffa Boxing / Netflix',
   bouts: [{ section: 'main', fighters: ['Tyson Fury', 'Anthony Joshua'], division: 'Heavyweight', note: 'Main event' }] };
-const ctx = { area: 'boxing', now, events: [fj], results: [], cutouts: { 'tyson-fury': 'assets/img/boxing-cutouts/tyson-fury.webp', 'anthony-joshua': 'assets/img/boxing-cutouts/anthony-joshua.webp' }, featured: { boxing: ['fury-joshua-2026-12-11'] }, champions: {}, stories: [] };
+const ctx = { area: 'boxing', now, events: [fj], results: [], cutouts: { 'tyson-fury': 'assets/img/cutouts-std/boxing/tyson-fury.webp', 'anthony-joshua': 'assets/img/cutouts-std/boxing/anthony-joshua.webp' }, featured: { boxing: ['fury-joshua-2026-12-11'] }, champions: {}, stories: [] };
 const posters = { 'fury-joshua-2026-12-11': { portrait: { url: 'assets/img/posters/fury-joshua-2026-12-11-portrait.webp', credit: 'Event promotional artwork via www.netflix.com', width: 900, height: 1123 } } };
 const base = { esc, safeURL: x => /^https:|^assets\/|^#/.test(x) ? esc(x) : '#', localImage: () => '' };
 const hero = html => (html.match(/<section class="sov-hero[\s\S]*?<\/section>/) || [''])[0];

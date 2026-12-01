@@ -8,7 +8,8 @@
  * BEFNCutoutStd.ready()                     -> true once loaded
  * BEFNCutoutStd.has(set, slug)              -> set: 'ufc' | 'boxing' | 'mma' | 'champion'
  * BEFNCutoutStd.url(set, slug, size)        -> file URL or '' (size 's' reads the 192x240 file)
- * BEFNCutoutStd.setOf(dir)                  -> the set for an old cut-out folder ('assets/img/boxing-cutouts/' -> 'boxing')
+ * BEFNCutoutStd.setOf(tag)                  -> the set a register was tagged with ('boxing'); an old folder name (boxing-cutouts)
+ *                                              still maps to its set, but the old folders are pipeline sources, never published
  * BEFNCutoutStd.img(set, slug, size, alt)   -> '<img class="befn-std befn-std-<size>" ...>' or ''
  * BEFNCutoutStd.slot(set, slug, size, alt)  -> the image inside a fixed-size empty-able box (the box stays when there is none)
  */
@@ -36,7 +37,7 @@
   }
   const has = (set, slug) => !!(held[set] && SLUG.test(String(slug || '')) && held[set].has(slug));
   const url = (set, slug, size) => (has(set, slug) ? dir + set + '/' + slug + (size === 's' ? '-sm' : '') + '.webp' : '');
-  const setOf = d => (/boxing-cutouts/.test(String(d || '')) ? 'boxing' : /mma-cutouts/.test(String(d || '')) ? 'mma' : /ufc-champions/.test(String(d || '')) ? 'champion' : 'ufc');
+  const setOf = d => (SETS.includes(d) ? d : /boxing-cutouts/.test(String(d || '')) ? 'boxing' : /mma-cutouts/.test(String(d || '')) ? 'mma' : /ufc-champions/.test(String(d || '')) ? 'champion' : 'ufc');
   function img(set, slug, size, alt, extra) {
     const u = url(set, slug, size), wh = SIZES[size] || SIZES.s;
     if (!u) return '';

@@ -519,11 +519,14 @@
  // Honours (owner, 30 Nov 2026: option C, "I like it"): the UFC title (the belt picture) or official rank first, then
  // the credentials that assets/fighter-credentials.js draws into [data-befn-top-credentials]. Empty: not shown.
  const HON_IMG="assets/img/honours/";
+ /* A url() inside a custom property is resolved against the stylesheet that reads it (the bundled assets/site.*.css),
+    so a page-relative path became /assets/assets/... and 404'd. Resolve it against the page instead. */
+ const maskURL=p=>typeof document!=="undefined"&&document.baseURI?new URL(p,document.baseURI).href:p;
  function statusHTML(m){
   const s=m.status;
   if(!s)return "";
   const div=s.division?divWord(s.division):"",t=s.titles;
-  const belt=shine=>'<span class="befn-hon-pic is-belt'+(shine?' is-shine" style="--hon-mask:url('+HON_IMG+'ufc-belt.webp)"':'"')+'><img src="'+HON_IMG+'ufc-belt.webp" alt="UFC championship belt" width="84" height="54" decoding="async"></span>';
+  const belt=shine=>'<span class="befn-hon-pic is-belt'+(shine?' is-shine" style="--hon-mask:url('+maskURL(HON_IMG+'ufc-belt.webp')+')"':'"')+'><img src="'+HON_IMG+'ufc-belt.webp" alt="UFC championship belt" width="84" height="54" decoding="async"></span>';
   // The current reign first; an earlier reign in the same division under it.
   const cur=t&&t.current?'<small class="befn-hon-reign">'+t.current.wins.slice().reverse().map((w,i)=>esc(i?"earlier reign, "+winText(w):winText(w))).join('<br>')+'</small>':'';
   // Former titles (owner, 1 Dec 2026): the same belt picture with no light sweep, so current and former read differently.

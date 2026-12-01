@@ -12,17 +12,19 @@
   /* A picture BEFN holds itself (poster cache, fighter cutout, fighter portrait) is drawn
      borderless: no frame, no plate, edges faded into the card. A publisher's press photo
      keeps its own crop. `cached` decides which of the two an <img> gets. */
-  const ourFighter = url => /^assets\/img\/(?:ufc|ufc-cutouts|boxing-cutouts|mma|mma-cutouts)\//.test(String(url || ''));
+  const ourFighter = url => /^assets\/img\/(?:ufc|boxing|mma|cutouts-std)\//.test(String(url || ''));
 
-  /* Where a cut-out file lives. Each cut-out register carries its own folder, so a boxer's
-     cut-out is read from the boxing folder and a UFC fighter's from the UFC one. UFC is the
-     default, so a register written before boxing cut-outs existed still resolves. */
-  const cutURL = (key, entry) => (entry && entry.dir ? entry.dir : 'assets/img/ufc-cutouts/') + key + '.webp';
+  /* Where a cut-out file lives: the page narrows the registers to the standard set
+     (BEFNCutoutStd.remap), so each entry carries its folder (assets/img/cutouts-std/<set>/).
+     An entry without a folder has no file the site publishes, so it counts as no cut-out
+     (the old per-sport cut-out folders are pipeline sources only, 1 Dec 2026). */
+  const held = entry => !!(entry && entry.ok === true && entry.dir);
+  const cutURL = (key, entry) => (held(entry) ? entry.dir + key + '.webp' : '');
 
-  /* Cut-outs come from one register per sport. Each entry is tagged with the folder its file
-     sits in, so a boxer's cut-out is read from assets/img/boxing-cutouts/ and a UFC fighter's
-     from assets/img/ufc-cutouts/. A slug held in both sports is dropped, the same rule the
-     local image map uses: a name alone cannot pick the right face. */
+  /* Cut-outs come from one register per sport. Each entry is tagged with its sport's set
+     ('ufc', 'boxing', 'mma'), which BEFNCutoutStd.remap turns into the standard folder. A slug
+     held in both sports is dropped, the same rule the local image map uses: a name alone
+     cannot pick the right face. */
   function mergeCutouts(registers) {
     const out = {}, from = {};
     for (const pair of (Array.isArray(registers) ? registers : [])) {
@@ -76,7 +78,7 @@
     if (!cutouts || !event || !Array.isArray(event.bouts)) return null;
     for (const name of billed(event)) {
       const key = slug(name);
-      if (cutouts[key] && cutouts[key].ok === true) return { url: cutURL(key, cutouts[key]), name: name };
+      if (held(cutouts[key])) return { url: cutURL(key, cutouts[key]), name: name };
     }
     return null;
   }
@@ -88,7 +90,7 @@
     if (!cutouts || !title) return null;
     const hay = '-' + slug(title) + '-';
     const hit = Object.keys(cutouts)
-      .filter(k => cutouts[k] && cutouts[k].ok === true && k.indexOf('-') > 0 && hay.indexOf('-' + k + '-') >= 0)
+      .filter(k => held(cutouts[k]) && k.indexOf('-') > 0 && hay.indexOf('-' + k + '-') >= 0)
       .sort((a, b) => b.length - a.length)[0];
     return hit ? { url: cutURL(hit, cutouts[hit]), name: '' } : null;
   }
@@ -128,7 +130,7 @@
       .filter(x => Number.isInteger(x.bout.winner) && x.bout.fighters && x.bout.fighters[x.bout.winner] && x.bout.fighters[1 - x.bout.winner]);
     if (!mains.length) return null;
     const recent = dayKey(now - 7 * 86400000);
-    const hasCutout = x => cutouts && cutouts[slug(x.bout.fighters[x.bout.winner].name)] && cutouts[slug(x.bout.fighters[x.bout.winner].name)].ok === true;
+    const hasCutout = x => !!cutouts && held(cutouts[slug(x.bout.fighters[x.bout.winner].name)]);
     const pick = mains.find(x => x.event.date >= recent && hasCutout(x)) || mains[0];
     const w = pick.bout.fighters[pick.bout.winner].name, l = pick.bout.fighters[1 - pick.bout.winner].name;
     return {

@@ -30,7 +30,7 @@
   /* ---------- pictures ---------- */
   const cutoutURL = (name, cutouts) => {
     const k = slug(name), c = cutouts && cutouts[k];
-    return c && c.ok === true ? (c.dir || 'assets/img/ufc-cutouts/') + k + '.webp' : '';
+    return c && c.ok === true && c.dir ? c.dir + k + '.webp' : '';  // c.dir is the standard folder (BEFNCutoutStd.remap)
   };
   const thumbURL = (name, h, kind) => (h.localImage ? h.localImage(name, kind || 'thumb') : '') || '';
   /* The page's safeURL allows https links and assets/img photos only, so this module vets its own: links

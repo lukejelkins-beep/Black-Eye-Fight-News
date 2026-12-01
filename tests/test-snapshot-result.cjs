@@ -110,7 +110,7 @@ const html = R.analysisHTML(m) + R.statsHTML(m);
 assert.ok(html.includes('<mark>') && html.includes('How it was won') && html.includes('Fight statistics'));
 assert.strictEqual((html.match(/class="sr-row is-hot"/g) || []).length, m.rows.reduce((n, g) => n + g.rows.filter(r => r.hot).length, 0));
 assert.ok(!html.includes('NaN') && !html.includes('undefined'));
-const sides = [{ name: 'A <b>', record: '1-0', fig: { cutout: 'assets/img/ufc-cutouts/a.webp' }, initials: 'A' }, { name: 'B', record: '2-0', fig: { photo: 'assets/img/ufc/b-thumb.webp' }, initials: 'B' }];
+const sides = [{ name: 'A <b>', record: '1-0', fig: { cutout: 'assets/img/cutouts-std/ufc/a.webp' }, initials: 'A' }, { name: 'B', record: '2-0', fig: { photo: 'assets/img/ufc/b-thumb.webp' }, initials: 'B' }];
 const hero = R.heroHTML(sides, { winner: 0, kicker: 'Final', headline: 'A wins', chip: ['Main event', '', '5 rounds'] });
 assert.ok(hero.includes('A &lt;b&gt;') && !hero.includes('A <b>'), 'names are escaped');
 assert.ok(hero.includes('sr-cut') && hero.includes('Won') && hero.includes('Lost'));

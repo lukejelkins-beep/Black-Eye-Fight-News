@@ -526,7 +526,7 @@ window.UpcomingCards=(()=>{
    Promise.all([json('data/ufc-cutout-register.json'),json('data/boxing-cutout-register.json'),json('data/sport-overview-featured.json'),json('data/mma-cutout-register.json'),window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([u,b,f,m])=>{
     const next={};
     /* PFL, ONE, KSW, RIZIN and Cage Warriors cut-outs (photo runner, 24 Nov 2026) sit in their own folder. */
-    for(const [dir,reg] of [['assets/img/ufc-cutouts/',u],['assets/img/boxing-cutouts/',b],['assets/img/mma-cutouts/',m]])for(const [k,v] of Object.entries(reg?.cutouts||{}))if(v)next[k]=next[k]&&next[k].dir!==dir?{ok:false}:{...v,dir};
+    for(const [dir,reg] of [['ufc',u],['boxing',b],['mma',m]])for(const [k,v] of Object.entries(reg?.cutouts||{}))if(v)next[k]=next[k]&&next[k].dir!==dir?{ok:false}:{...v,dir};
     cutouts=next;featured=f;
     if(feed&&location.hash.startsWith('#fights')&&window.BEFNFightsUI?.view!=='results'){const root=document.getElementById('upcoming-cards-root');if(root)root.innerHTML=listing(root.dataset.upcomingSport||'all');}
    });
