@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Verify second key without exposing credentials
         env:
           UFC_STATS_API_CITO: ${{ secrets.UFC_STATS_API_CITO }}

@@ -35,7 +35,9 @@ for(const entry of cases){
  assert(e.sourceCoverage?.officialDatedBouts===1&&e.sourceCoverage?.grecoExactBoutRows===1&&e.sourceCoverage?.officialDebut==='2026-06-27','exhaustive debut-to-snapshot inventory not attested '+entry.slug);
  assert(e.sourceSnapshot?.cutoffLastEvent==='2026-11-07'&&typeof e.sourceCoverage?.sourcePresentationException==='string'&&e.sourceCoverage.sourcePresentationException.length>25,'incomplete historical source cutoff or unresolved official UI spelling/outcome presentation QA '+entry.slug);
  assert(n(p?.name)===n(entry.name)&&!p?.ufcHistoryIdConflicts?.length,'saved fighter identity conflicted '+entry.slug);
- const h=(p.recentHistory||[]).filter(x=>String(x.promotion||x.org||'').toLowerCase()==='ufc');
+ // The certificate covers the career to the frozen roster date; later fights (Tahir Abdullayev, 21 Nov 2026) are
+ // rolled forward by the weekly certification job, not by this one-off check.
+ const h=(p.recentHistory||[]).filter(x=>String(x.promotion||x.org||'').toLowerCase()==='ufc'&&String(x.date||'')<=roster.rosterAsOf);
  assert(h.length===1,'extra or missing official UFC bout in saved history '+entry.slug);
  const b=e.bouts?.[0],row=h[0];
  assert(e.bouts?.length===1&&b.date==='2026-06-27'&&b.fightUrl==='https://ufcstats.com/fight-details/f1cb2e7ef096ec7c','wrong source fight details '+entry.slug);
@@ -50,8 +52,9 @@ for(const entry of cases){
  for(const [key,value] of Object.entries(entry.stats))
   assert(obs.metrics[key]===value,'native measured '+key+' disagreement '+entry.slug);
  const c=candidates.fighters.find(x=>x.slug===entry.slug);
- assert(c?.lastUfcFight==='2026-06-27','roster latest UFC bout not matched '+entry.slug);
- const gate=evaluateCareerEvidence(p,h,c.lastUfcFight,candidates.asOf,e,progress.bouts,roster.rosterAsOf);
+ const latest=c?.lastUfcFight<=roster.rosterAsOf?c.lastUfcFight:h.map(x=>x.date).sort().pop();
+ assert(latest==='2026-06-27','roster latest UFC bout not matched '+entry.slug);
+ const gate=evaluateCareerEvidence(p,h,latest,candidates.asOf,e,progress.bouts,roster.rosterAsOf);
  assert(gate.independentlyVerified===true&&!gate.unresolvedIdentityConflicts,'full historical certification gate blocked '+entry.slug+': '+JSON.stringify(gate));
  results.push({slug:entry.slug,identity:entry.name,certified:true,verifiedSourceFightCount:1,nativeFightId:'82871',nativeFighterId:entry.id,verifiedOutcome:entry.result,stats:{cageSec:obs.cageSec,...entry.stats},independentGate:gate,officialSource:e.officialFighterUrl,ufcStatsSource:e.fighterUrl,sourceFightUrl:b.fightUrl});
 }
