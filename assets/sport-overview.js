@@ -360,11 +360,18 @@
       area === 'boxing' ? 'Whoever holds the most belts in each division. Gold edge: undisputed.' : '') + '<div class="sov-chs">' + rows.slice(0, 12).map(card).join('') + '</div></section>';
   }
 
+  /* A news card's top line and names (owner, 1 Dec 2026, quick win 6): the promotion the story names, else
+     its sport (assets/news-labels.js), the publisher and the date. The headline is the publisher's, unchanged. */
+  function storyLine(h, x, withSport) {
+    const L = root.BEFNNewsLabels, l = L ? L.label(x) : { sport: '', promotion: '' };
+    const date = L ? L.shortDate(x.publishedAt) : String(x.publishedAt || '').slice(0, 10);
+    return h.esc([l.promotion || (withSport ? '' : l.sport), x.source, date, x.language ? 'translated' : ''].filter(Boolean).join(' · '));
+  }
   function newsBlock(h, ctx) {
     const a = (ctx.stories || []).filter(x => x && x.title && x.url).slice(0, 4);
     if (!a.length) return '';
     return '<section class="sov-blk">' + head(h, 'Latest news', ['#news', 'All news']) + '<div class="sov-news">' + a.map(x =>
-      '<a href="' + h.safeURL(x.url) + '" target="_blank" rel="noopener"><span class="sov-ev">' + h.esc([x.source, String(x.publishedAt || '').slice(0, 10)].filter(Boolean).join(' · ')) + '</span><strong>' + h.esc(x.title) + '</strong></a>').join('') + '</div></section>';
+      '<a href="' + h.safeURL(x.url) + '" target="_blank" rel="noopener"><span class="sov-ev">' + storyLine(h, x) + '</span><strong>' + h.esc(x.title) + '</strong></a>').join('') + '</div></section>';
   }
 
   function exploreBlock(h, area) {
@@ -499,7 +506,7 @@
     for (let i = 0; pick.length < 4 && i < 4; i++) for (const s of ['boxing', 'mma', 'sumo']) if (by[s] && by[s][i] && pick.length < 4) pick.push(by[s][i]);
     if (!pick.length) return '';
     return '<section class="sov-blk">' + head(h, 'Latest news', ['#news', 'All news']) + '<div class="sov-news">' + pick.map(a =>
-      '<a href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener">' + tag(h, a.sport) + '<span class="sov-ev">' + h.esc([a.source, String(a.publishedAt || '').slice(0, 10), a.language ? 'translated' : ''].filter(Boolean).join(' · ')) + '</span><strong>' + h.esc(a.title) + '</strong></a>').join('') + '</div></section>';
+      '<a href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener">' + tag(h, a.sport) + '<span class="sov-ev">' + storyLine(h, a, true) + '</span><strong>' + h.esc(a.title) + '</strong></a>').join('') + '</div></section>';
   }
 
   /* ctx: { now, events, results, cutouts, featured, stories, sumoIndex, sumoReleases, sumoPhoto, heroOrder:['mma','sumo','boxing'] } */
