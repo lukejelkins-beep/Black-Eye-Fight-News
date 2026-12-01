@@ -878,6 +878,8 @@ function talkCard(p,hot){
 function talkExpand(idx){
  const p=talkShown[Number(idx)],body=document.querySelector('[data-talk-body="'+idx+'"]');if(!p||!body)return false;
  body.innerHTML='<div class="talk-native-card">'+originalTalkPost(p)+'</div>';
+ /* Once the platform's own post loads it carries the author, time and likes, so BEFN's header and footer
+    step aside (fight-talk-cards.css, .tk-card:has(iframe)) and the post is not shown inside a second card. */
  document.querySelector('button[data-talk-show="'+idx+'"]')?.remove();return true;
 }
 let talkObserver=null;
@@ -1035,6 +1037,7 @@ function recentTalkPosts(windowDays=7){
   // Generic publisher-linked embeds lack readable on-page text and can render as empty frames.
   // Native embeds may contain the original caption even when the feed lacks text.
   const time=Date.parse(p?.postedAt||(p?.nativeEmbed?p?.sourceLinkedAt:''));
+  if(window.BEFNTalkFilters?.isJapanese(p?.quote||p?.summary))continue;
   if(p?.type!=='post'||!Object.hasOwn(talkPlatforms,p.platform)||!Object.hasOwn(talkSports,p.sport)||p.sport==='all'||typeof p.name!=='string'||!p.name.trim()||typeof (p.quote||p.summary)!=='string'||(!(p.quote||'').trim()&&!p.nativeEmbed)||!Number.isFinite(time)||time<now-windowDays*24*60*60*1000||time>now+30*60*1000)continue;
   try{
    const url=new URL(p.url);
