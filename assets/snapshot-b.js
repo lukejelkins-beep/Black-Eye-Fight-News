@@ -100,11 +100,11 @@
   const FORM_CLASS = { W: 'is-win', L: 'is-loss', D: 'is-draw', NC: 'is-nc' };
   function initialsOf(name) { return String(name || '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase(); }
 
-  // One fighter's figure: a cutout over a red disc, else the photo in the disc, else initials.
+  // One fighter's figure (owner decision 7, 1 Dec 2026): the standard cut-out (fig.cutout, assets/img/cutouts-std/),
+  // 96x120 on phones and 192x240 wider, with no disc, flag disc or greyed loser. No standard cut-out: the space is empty.
   function figureHTML(fig, name, esc) {
-    if (fig && fig.cutout) return '<span class="sb-fig" aria-hidden="true"><span class="sb-disc' + (fig.flag ? ' has-flag' : '') + '">' + (fig.flag ? '<img class="sb-flag" src="' + esc(fig.flag) + '" alt="" width="132" height="132" loading="lazy" decoding="async" onerror="this.remove()">' : '') + '</span><img class="sb-cut" src="' + esc(fig.cutout) + '" alt="" width="120" height="150" loading="lazy" decoding="async" onerror="this.remove()"></span>';
-    if (fig && fig.photo) return '<span class="sb-fig sb-fig-photo" aria-hidden="true"><span class="sb-disc"><b>' + esc(initialsOf(name)) + '</b><img src="' + esc(fig.photo) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span></span>';
-    return '<span class="sb-fig sb-fig-initials" aria-hidden="true"><span class="sb-disc"><b>' + esc(initialsOf(name)) + '</b></span></span>';
+    const ok = fig && /^assets\/img\/cutouts-std\/[a-z]+\/[a-z0-9-]+\.webp$/.test(String(fig.cutout || ''));
+    return '<span class="sb-fig befn-std-face" aria-hidden="true">' + (ok ? '<img class="befn-std sb-cut" src="' + esc(fig.cutout) + '" alt="" width="192" height="240" loading="lazy" decoding="async" onerror="this.remove()">' : '') + '</span>';
   }
 
   // Bar widths for a row where a bigger number is simply more (height, reach): each value as a share of the larger,
@@ -113,6 +113,22 @@
     if (!row || !row.n || !isNum(row.n[0]) || !isNum(row.n[1])) return null;
     const max = Math.max(row.n[0], row.n[1]);
     return max > 0 ? row.n.map(v => Math.round(v / max * 100)) : null;
+  }
+
+  // The tale-of-the-tape rows, shared by the upcoming face-off and the finished-bout snapshot (owner, 1 Dec 2026: one
+  // look in both places): the label over the two values, bars for height and reach drawn from zero, the leading side's
+  // value and bar marked. labels: optional { key: text } overrides (e.g. age: 'Age on fight night'). '' with no rows.
+  function tapeRowsHTML(rows, esc, labels) {
+    esc = esc || String;
+    const bar = (w, i, lead) => w ? '<span class="sb-bar sb-bar-' + (i ? 'b' : 'a') + (lead ? ' is-lead' : '') + '" aria-hidden="true"><i style="width:' + w[i] + '%"></i></span>' : '<span class="sb-bar" aria-hidden="true"></span>';
+    const body = (rows || []).map(r => {
+      const w = barWidths(r), label = (labels && labels[r.key]) || r.label;
+      return '<div class="sb-row' + (w ? ' has-bars' : '') + '" role="group" aria-label="' + esc(label) + '">' +
+        '<span class="sb-val' + (r.lead === 0 ? ' is-lead' : '') + '">' + esc(r.v[0]) + '</span>' + bar(w, 0, r.lead === 0) +
+        '<span class="sb-lab">' + esc(label) + '</span>' +
+        bar(w, 1, r.lead === 1) + '<span class="sb-val' + (r.lead === 1 ? ' is-lead' : '') + '">' + esc(r.v[1]) + '</span></div>';
+    }).join('');
+    return body ? '<div class="sb-rows">' + body + '</div>' : '';
   }
 
   // Layout B "face-off" (owner chose option B, 24 Nov 2026): the two figures face each other with a VS badge,
@@ -135,14 +151,7 @@
       (s.form && s.form.length ? '<span class="sb-form" aria-label="Last ' + s.form.length + ' fights, newest first: ' + esc(s.form.join(', ')) + '">' +
         s.form.map(x => '<i class="' + (FORM_CLASS[x] || 'is-draw') + '">' + esc(x) + '</i>').join('') + '</span>' : '') +
       (gymLine ? '<span class="sb-gym"><small>Trains at</small> ' + esc(s.gym && s.gym.length ? s.gym.slice(0, 2).join(', ') : '—') + '</span>' : '') + '</div>';
-    const bar = (w, i, lead) => w ? '<span class="sb-bar sb-bar-' + (i ? 'b' : 'a') + (lead ? ' is-lead' : '') + '" aria-hidden="true"><i style="width:' + w[i] + '%"></i></span>' : '<span class="sb-bar" aria-hidden="true"></span>';
-    const rowHTML = rows.map(r => {
-      const w = barWidths(r);
-      return '<div class="sb-row' + (w ? ' has-bars' : '') + '" role="group" aria-label="' + esc(r.label) + '">' +
-        '<span class="sb-val' + (r.lead === 0 ? ' is-lead' : '') + '">' + esc(r.v[0]) + '</span>' + bar(w, 0, r.lead === 0) +
-        '<span class="sb-lab">' + esc(r.label) + '</span>' +
-        bar(w, 1, r.lead === 1) + '<span class="sb-val' + (r.lead === 1 ? ' is-lead' : '') + '">' + esc(r.v[1]) + '</span></div>';
-    }).join('');
+    const rowHTML = tapeRowsHTML(rows, esc);
     // A long chip ("Main event · Cruiserweight · 12 rounds") wraps on a phone: keep each part whole, break only at the dots.
     const chip = h ? [h.billing, h.division, h.rounds, h.status].filter(Boolean).map(p => String(p).replace(/ /g, ' ')).join(' · ') : '';
     return '<section class="sb-tape" aria-label="Tale of the tape"><h3 class="sb-title sb-title-hidden">Tale of the tape</h3>' +
@@ -151,7 +160,7 @@
       '<div class="sb-stage' + (won === null ? '' : won ? ' sb-won-b' : ' sb-won-a') + '">' + figureHTML(sides[0] && sides[0].fig, sides[0] && sides[0].name, esc) +
       '<span class="sb-vs" aria-hidden="true">VS</span>' + figureHTML(sides[1] && sides[1].fig, sides[1] && sides[1].name, esc) + '</div>' +
       '<div class="sb-head">' + sides.map(info).join('') + '</div>' +
-      (rowHTML ? '<div class="sb-rows">' + rowHTML + '</div>' +
+      (rowHTML ? rowHTML +
         (rows.some(r => r.key === 'weight') ? '<p class="sb-note">Listed weight is as shown on UFCStats, not fight-day weight.</p>' : '') : '') +
       '</section>';
   }
@@ -171,17 +180,18 @@
       '<button type="button" role="tab" data-befn-history-tab="' + esc(id) + '" aria-selected="' + String(active === id) + '" class="' + (active === id ? 'is-active' : '') + '">' + esc(label) + '</button>').join('') + '</div>';
   }
 
-  // Boxing face-off helpers (24 Nov 2026). The boxer's figure: their cutout when data/boxing-cutout-register.json keeps
-  // it, else the photo the card row already shows, else null (initials). The register id is read from the row's
+  // Boxing face-off helpers (24 Nov 2026). The boxer's figure: their standard cut-out when data/boxing-cutout-register.json
+  // keeps one, else null (an empty space). The register id is read from the row's
   // BEFN-held photo (assets/img/boxing/<id>-thumb.webp) when there is one, so a name written differently on the card
   // still finds its cutout; otherwise the name's slug is used.
   function boxingFigure(slug, register, rowSrc) {
     const src = String(rowSrc || '');
     const held = /^assets\/img\/boxing\/([a-z0-9-]+)-(?:thumb|card|portrait)\.webp$/.exec(src);
     const id = held ? held[1] : String(slug || '');
-    if (id && register && register[id] && register[id].ok === true) return { cutout: 'assets/img/boxing-cutouts/' + id + '.webp', flag: '' };
-    if (/^(https:\/\/|assets\/img\/)/.test(src) && !/\.\./.test(src)) return { photo: src };
-    return null;
+    // Standard cut-outs only (owner decision 7, 1 Dec 2026): no photo in a disc; null leaves the space empty.
+    const Std = (typeof window !== 'undefined' && window.BEFNCutoutStd) || null;
+    const url = id && register && register[id] && register[id].ok === true && Std ? Std.url('boxing', id, 'l') : '';
+    return url ? { cutout: url, flag: '' } : null;
   }
   // Stance as a BEFN profile's meta line states it ("Stance: Orthodox Promotion: ..."); '' when not stated.
   function stanceOf(meta) {
@@ -202,7 +212,7 @@
     return ini.startsWith(m[1]) || (m[1].length === 2 && ini.length > 2 && m[1] === ini[0] + ini[ini.length - 1]) ? m[2] : s;
   }
 
-  const api = { GAP, inchesText, ageOn, shortNames, tapeRows, barWidths, analysisLines, figureHTML, tapeHTML, analysisHTML, tabsHTML, initialsOf,
+  const api = { GAP, inchesText, ageOn, shortNames, tapeRows, barWidths, tapeRowsHTML, analysisLines, figureHTML, tapeHTML, analysisHTML, tabsHTML, initialsOf,
     boxingFigure, stanceOf, splitKOs, dropInitials };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.BEFNSnapshotB = api;

@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/refresh-news.py'
+      - 'scripts/news_dedupe.py'
+      - 'tests/test_news_dedupe.py'
       - 'tests/test_news.py'
       - 'tests/test-desk.cjs'
       - 'assets/local-time.js'
@@ -24,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -32,8 +34,8 @@ jobs:
       # python-tests.yml on every PR and push to main, so an unrelated test or
       # dependency (e.g. NumPy for the cutout tests) can no longer stop the feed.
       - name: News collector tests
-        run: python -m unittest tests.test_news
-      - uses: actions/setup-node@v4
+        run: python -m unittest tests.test_news tests.test_news_dedupe
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - run: node tests/test-desk.cjs
@@ -44,7 +46,9 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            python scripts/refresh-news.py
+            python scripts/refresh-news.py | tee -a "$GITHUB_STEP_SUMMARY"
+            # Duplicate audit for this run (owner, 2 Dec 2026): what was folded, and look-alikes left for review.
+            python scripts/news-audit-summary.py >> "$GITHUB_STEP_SUMMARY" || true
             git add data/news-live.json
             if git diff --cached --quiet; then exit 0; fi
             git commit -m 'Refresh boxing and MMA headlines with thumbnails'

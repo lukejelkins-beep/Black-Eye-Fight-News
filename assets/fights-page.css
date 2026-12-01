@@ -95,6 +95,36 @@
 #main #upcoming-cards-root details.upcoming-event.is-lead .upcoming-hero-times{color:#c8cccf!important}
 /* ===== Expanded fight card: light, flat, same family as the rows ===== */
 #main #upcoming-cards-root details.upcoming-event>.upcoming-expanded{background:#fff!important;border:0!important;border-top:1px solid #dee4ea!important;border-radius:0 0 12px 12px!important;padding:12px 14px 14px!important;box-shadow:none!important}
+/* Watch in Australia (owner decision 1 Dec 2026): each card segment's start in the reader's time zone and its
+   Australian channel. A dark band like the hero; the main card is the one red cell. Stacks on a phone. */
+#main #upcoming-cards-root .upcoming-expanded .upcoming-watch{background:var(--ink);color:#fff;border-radius:10px;margin:0 0 14px;overflow:hidden}
+#main #upcoming-cards-root .upcoming-watch-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px 8px}
+#main #upcoming-cards-root .upcoming-watch-head strong{font:700 13px/1 var(--display,"Oswald"),sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+#main #upcoming-cards-root .upcoming-watch-head a{font:600 12px "Inter",sans-serif;color:var(--brand-gold);text-decoration:none}
+#main #upcoming-cards-root .upcoming-watch-head a:hover{text-decoration:underline}
+#main #upcoming-cards-root .upcoming-watch-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--panel2)}
+#main #upcoming-cards-root .upcoming-watch-row{display:grid;gap:2px;align-content:start;padding:10px 12px 12px;border-right:1px solid var(--panel2)}
+#main #upcoming-cards-root .upcoming-watch-row:last-child{border-right:0}
+#main #upcoming-cards-root .upcoming-watch-row.is-main{background:var(--brand-red);border-color:var(--brand-red)}
+#main #upcoming-cards-root .upcoming-watch-part{font:600 12px "Inter",sans-serif;color:var(--muted)}
+#main #upcoming-cards-root .upcoming-watch-row.is-main .upcoming-watch-part{color:#fff}
+#main #upcoming-cards-root .upcoming-watch-time{font:700 20px/1.1 var(--display,"Oswald"),sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+#main #upcoming-cards-root .upcoming-watch-channel{font:500 12px/1.35 "Inter",sans-serif;color:var(--brand-gold)}
+#main #upcoming-cards-root .upcoming-watch-row.is-main .upcoming-watch-channel{color:#fff}
+@media(max-width:420px){#main #upcoming-cards-root .upcoming-watch-list{grid-template-columns:1fr}#main #upcoming-cards-root .upcoming-watch-row{border-right:0;border-bottom:1px solid var(--panel2)}#main #upcoming-cards-root .upcoming-watch-row:last-child{border-bottom:0}#main #upcoming-cards-root .upcoming-watch-time{font-size:18px}}
+/* Source and "last checked" stamp, and cancelled fights (quick win 5, 1 Dec 2026): one quiet line, no new colours. */
+#main #upcoming-cards-root .upcoming-expanded .upcoming-source{margin:0 0 12px;font:500 12px/1.4 "Inter",sans-serif;color:var(--fp-mute)}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-source a{color:var(--fp-ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--fp-line);text-underline-offset:2px;display:inline-block;padding:14px 0;margin:-14px 0}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-source a:hover{text-decoration-color:currentColor}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled{background:#fff;border:1px solid var(--fp-line);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled-head{display:block;font:700 15px/1 var(--display,"Oswald"),sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--fp-ink);margin:0 0 8px}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled li{display:grid;gap:2px;font:500 12px/1.4 "Inter",sans-serif;color:var(--fp-mute)}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled s{font:600 14px/1.35 "Inter",sans-serif;color:var(--fp-mute)}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled .upcoming-source{margin:0}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled-why{color:var(--fp-ink)}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled-why a{color:var(--fp-mute);font-weight:600;text-decoration:underline;text-decoration-color:var(--fp-line);text-underline-offset:2px;display:inline-block;padding:14px 0;margin:-14px 0}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled-why a:hover{text-decoration-color:currentColor}
 #main #upcoming-cards-root .upcoming-expanded .upcoming-card-bar{background:none!important;border:0!important;padding:0 0 8px!important;display:flex;justify-content:space-between;align-items:baseline;color:#64686b!important}
 #main #upcoming-cards-root .upcoming-expanded .upcoming-card-bar strong{font:700 15px/1 var(--display,"Oswald"),sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#14181c!important}
 #main #upcoming-cards-root .upcoming-expanded .upcoming-card-bar span{font:600 12px "Inter",sans-serif;color:#64686b!important}

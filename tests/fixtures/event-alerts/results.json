@@ -1,0 +1,26 @@
+{
+ "_note": "Results as data/results.json would hold them after UFC 335 and UFC Riyadh, for tests/test_event_alerts.py. Outcomes are invented.",
+ "events": [
+  {"id": "ufc-335-2026-12-12", "name": "UFC 335: Oliveira vs Lopes", "date": "2026-12-12", "status": "completed",
+   "mainBoutId": "ufc-335-2026-12-12-charlesoliveira"},
+  {"id": "ufc-riyadh-2026-12-05", "name": "UFC Fight Night: Adesanya vs Magomedov", "date": "2026-12-05", "status": "completed",
+   "mainBoutId": "ufc-riyadh-2026-12-05-israeladesanya"}
+ ],
+ "results": [
+  {"id": "ufc-335-2026-12-12-charlesoliveira", "eventId": "ufc-335-2026-12-12", "event": "UFC 335: Oliveira vs Lopes",
+   "sport": "MMA", "date": "2026-12-12", "division": "Lightweight", "section": "Main card", "status": "completed",
+   "fighters": [{"name": "Charles Oliveira"}, {"name": "Diego Lopes"}], "winner": 0, "method": "KO/TKO", "round": 2},
+  {"id": "ufc-335-2026-12-12-alexpereira", "eventId": "ufc-335-2026-12-12", "event": "UFC 335: Oliveira vs Lopes",
+   "sport": "MMA", "date": "2026-12-12", "division": "Heavyweight", "section": "Main card", "status": "completed",
+   "fighters": [{"name": "Alex Pereira"}, {"name": "Sergei Pavlovich"}], "winner": 0, "method": "Knockout", "round": 1},
+  {"id": "ufc-335-2026-12-12-jacquelinecavalcanti", "eventId": "ufc-335-2026-12-12", "event": "UFC 335: Oliveira vs Lopes",
+   "sport": "MMA", "date": "2026-12-12", "division": "Women's Bantamweight", "section": "Prelims", "status": "completed",
+   "fighters": [{"name": "Jacqueline Cavalcanti"}, {"name": "Michelle Montague"}], "winner": 1, "method": "Split decision", "round": 3},
+  {"id": "ufc-335-2026-12-12-quentinpasley", "eventId": "ufc-335-2026-12-12", "event": "UFC 335: Oliveira vs Lopes",
+   "sport": "MMA", "date": "2026-12-12", "division": "Heavyweight", "section": "Prelims", "status": "completed",
+   "fighters": [{"name": "Quentin Pasley"}, {"name": "Junior Tafa"}], "winner": 1, "method": "Unanimous Decision", "round": 3},
+  {"id": "ufc-riyadh-2026-12-05-israeladesanya", "eventId": "ufc-riyadh-2026-12-05", "event": "UFC Fight Night: Adesanya vs Magomedov",
+   "sport": "MMA", "date": "2026-12-05", "division": "Middleweight", "section": "Main card", "status": "completed",
+   "fighters": [{"name": "Israel Adesanya"}, {"name": "Shara Magomedov"}], "winner": 1, "method": "TKO (punches)", "round": 3}
+ ]
+}

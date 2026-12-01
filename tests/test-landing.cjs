@@ -18,9 +18,10 @@ const results={events:[{id:'e1',name:'UFC Old',date:'2026-11-20',status:'complet
  results:[{id:'b1',event:'UFC Old',winner:0,method:'KO',round:2,fighters:[{name:'Navajo Stirling'},{name:'Jiří Procházka'}]},
           {id:'b2',event:'Box New',winner:1,method:'decision',round:12,fighters:[{name:'A'},{name:'B C'}]},
           {id:'b3',event:'Draw',winner:null,fighters:[{name:'X'},{name:'Y'}]}]};
-const cut={'navajo-stirling':{ok:true},'b-c':{ok:false}};
+// Entries as the page passes them: narrowed to the standard set by BEFNCutoutStd.remap.
+const cut={'navajo-stirling':{ok:true,dir:'assets/img/cutouts-std/ufc/',set:'ufc'},'b-c':{ok:false}};
 let r=L.latestResult(results,cut,now);
-assert.strictEqual(r.winner,'Navajo Stirling');assert.strictEqual(r.cutout,'assets/img/ufc-cutouts/navajo-stirling.webp');
+assert.strictEqual(r.winner,'Navajo Stirling');assert.strictEqual(r.cutout,'assets/img/cutouts-std/ufc/navajo-stirling.webp');
 r=L.latestResult(results,{},now);assert.strictEqual(r.winner,'B C');assert.strictEqual(r.cutout,'');
 assert.strictEqual(L.latestResult(null,null,now),null);
 // HTML: escapes, no placeholder text, no tile without data, cutout only when there is one.
@@ -29,7 +30,7 @@ const html=L.build({stories:[st(1,'mma','<i>Lead</i>'),st(2,'boxing','Box one'),
  sumo:[{url:'https://s.test/1',title:'Sumo head',source:'NHK',sport:'sumo',publishedAt:'2026-11-22T01:00:00Z'}],sumoHref:'https://sumo.test/',now},h);
 assert(!html.includes('<i>Lead'));assert(html.includes('&lt;i&gt;Lead'));
 assert(html.includes('This week and next')&&html.includes('lp-sumo')&&html.includes('lp-boxing')&&html.includes('lp-mma'));
-assert(html.includes('assets/img/ufc-cutouts/navajo-stirling.webp'));
+assert(html.includes('assets/img/cutouts-std/ufc/navajo-stirling.webp'));
 assert(!/tbc|placeholder|lorem/i.test(html));
 const bare=L.build({stories:[],events:[],now},h);
 assert(!bare.includes('lp-fixtures')&&!bare.includes('lp-cols')&&!bare.includes('lp-result'));
@@ -44,21 +45,23 @@ assert.strictEqual(L.posterFor({},null),'');
 // A cut-out stands in for a missing poster, but only for a fighter who has one cleared.
 const boutEv=(id,names)=>({id,date:'2026-11-28',sport:'mma',title:names.join(' vs '),bouts:[{fighters:names}]});
 assert.deepStrictEqual(L.cutoutFor(boutEv('e',['Jiří Procházka','Navajo Stirling']),cut),
- {url:'assets/img/ufc-cutouts/navajo-stirling.webp',name:'Navajo Stirling'});
+ {url:'assets/img/cutouts-std/ufc/navajo-stirling.webp',name:'Navajo Stirling'});
 assert.strictEqual(L.cutoutFor(boutEv('e',['B C']),cut),null);
 assert.strictEqual(L.cutoutFor({id:'e'},cut),null);
 assert.strictEqual(L.cutoutFor(boutEv('e',['Navajo Stirling']),null),null);
 
-// Cut-outs are read from the folder their own register names, so a boxer's file is not
-// looked for among the UFC ones. An entry with no dir still resolves to the UFC folder.
-const mixed={'navajo-stirling':{ok:true,dir:'assets/img/ufc-cutouts/'},'adam-azim':{ok:true,dir:'assets/img/boxing-cutouts/'},'old-entry':{ok:true}};
+// Cut-outs are read from the standard folder their entry names, so a boxer's file is not
+// looked for among the UFC ones. An entry with no folder has no published file (the old
+// per-sport cut-out folders are pipeline sources only, 1 Dec 2026), so it counts as none.
+const mixed={'navajo-stirling':{ok:true,dir:'assets/img/cutouts-std/ufc/',set:'ufc'},'adam-azim':{ok:true,dir:'assets/img/cutouts-std/boxing/',set:'boxing'},'old-entry':{ok:true}};
 assert.deepStrictEqual(L.cutoutFor(boutEv('b',['Adam Azim']),mixed),
- {url:'assets/img/boxing-cutouts/adam-azim.webp',name:'Adam Azim'});
+ {url:'assets/img/cutouts-std/boxing/adam-azim.webp',name:'Adam Azim'});
 assert.deepStrictEqual(L.cutoutFor(boutEv('u',['Navajo Stirling']),mixed),
- {url:'assets/img/ufc-cutouts/navajo-stirling.webp',name:'Navajo Stirling'});
-assert.deepStrictEqual(L.cutoutFor(boutEv('o',['Old Entry']),mixed),
- {url:'assets/img/ufc-cutouts/old-entry.webp',name:'Old Entry'});
-assert.strictEqual(L.cutoutForTitle('Adam Azim wins again',mixed).url,'assets/img/boxing-cutouts/adam-azim.webp');
+ {url:'assets/img/cutouts-std/ufc/navajo-stirling.webp',name:'Navajo Stirling'});
+assert.strictEqual(L.cutoutFor(boutEv('o',['Old Entry']),mixed),null);
+assert.strictEqual(L.cutoutForTitle('Old Entry wins',mixed),null);
+assert.strictEqual(L.latestResult({events:[{id:'e',name:'E',date:'2026-11-21',status:'completed',mainBoutId:'b'}],results:[{id:'b',winner:0,fighters:[{name:'Old Entry'},{name:'Z Z'}]}]},mixed,now).cutout,'');
+assert.strictEqual(L.cutoutForTitle('Adam Azim wins again',mixed).url,'assets/img/cutouts-std/boxing/adam-azim.webp');
 // Only a fighter the card is billed on may stand for it. Someone further down the bill
 // is not used, however many cut-outs they have: the tile reads as though the card is theirs.
 const bill={id:'c',date:'2026-11-28',sport:'boxing',title:'Navajo Stirling vs Alexis Rocha',
@@ -73,17 +76,17 @@ assert.deepStrictEqual(L.billed({title:'Smith vs Jones',bouts:[{fighters:['Ann L
 assert.deepStrictEqual(L.billed({}),[]);
 const boxResult={events:[{id:'e1',name:'Box',date:'2026-11-21',status:'completed',mainBoutId:'b1'}],
  results:[{id:'b1',event:'Box',winner:0,method:'KO',round:3,fighters:[{name:'Adam Azim'},{name:'Someone Else'}]}]};
-assert.strictEqual(L.latestResult(boxResult,mixed,now).cutout,'assets/img/boxing-cutouts/adam-azim.webp');
+assert.strictEqual(L.latestResult(boxResult,mixed,now).cutout,'assets/img/cutouts-std/boxing/adam-azim.webp');
 
-// mergeCutouts: each register's rows are tagged with its folder, a slug held in both
+// mergeCutouts: each register's rows are tagged with its sport's set, a slug held in both
 // sports is dropped, and nothing at all gives null so callers keep their fallback.
-const merged=L.mergeCutouts([['assets/img/ufc-cutouts/',{cutouts:{'a-one':{ok:true},'both-ways':{ok:true}}}],
- ['assets/img/boxing-cutouts/',{cutouts:{'b-two':{ok:true},'both-ways':{ok:true}}}]]);
-assert.strictEqual(merged['a-one'].dir,'assets/img/ufc-cutouts/');
-assert.strictEqual(merged['b-two'].dir,'assets/img/boxing-cutouts/');
+const merged=L.mergeCutouts([['ufc',{cutouts:{'a-one':{ok:true},'both-ways':{ok:true}}}],
+ ['boxing',{cutouts:{'b-two':{ok:true},'both-ways':{ok:true}}}]]);
+assert.strictEqual(merged['a-one'].dir,'ufc');
+assert.strictEqual(merged['b-two'].dir,'boxing');
 assert.strictEqual(merged['both-ways'].ok,false);
 assert.strictEqual(L.cutoutFor(boutEv('x',['Both Ways']),merged),null);
-assert.strictEqual(L.mergeCutouts([['assets/img/ufc-cutouts/',null]]),null);
+assert.strictEqual(L.mergeCutouts([['ufc',null]]),null);
 assert.strictEqual(L.mergeCutouts(null),null);
 
 const withArt=L.build({stories:[
@@ -102,7 +105,7 @@ const withArt=L.build({stories:[
  results,cutouts:cut,posters,sumo:[],now},h);
 // The poster wins where there is one, the cut-out fills in, and a card with neither stays text.
 assert(withArt.includes('assets/img/posters/kab-landscape.webp'));
-assert(withArt.includes('lp-fixture-cutout')&&withArt.includes('assets/img/ufc-cutouts/navajo-stirling.webp'));
+assert(withArt.includes('lp-fixture-cutout')&&withArt.includes('assets/img/cutouts-std/ufc/navajo-stirling.webp'));
 // Every card carries something: two pictures here, and the house tile on the third.
 assert.strictEqual((withArt.match(/lp-fixture-art/g)||[]).length,3);
 assert.strictEqual((withArt.match(/lp-tile lp-tile-mma/g)||[]).length,1);
@@ -117,11 +120,11 @@ assert(withArt.includes('class="lp-latest-photo is-cached"'));
 assert(withArt.includes('class="lp-fixture-art"'));
 assert(withArt.includes('class="lp-lead-photo"'));
 // A headline that names a cleared fighter lends its cut-out to a story with no picture.
-assert.deepStrictEqual(L.cutoutForTitle('Jiří Procházka loses to Navajo Stirling',{'navajo-stirling':{ok:true}}),
- {url:'assets/img/ufc-cutouts/navajo-stirling.webp',name:''});
+assert.deepStrictEqual(L.cutoutForTitle('Jiří Procházka loses to Navajo Stirling',{'navajo-stirling':{ok:true,dir:'assets/img/cutouts-std/ufc/',set:'ufc'}}),
+ {url:'assets/img/cutouts-std/ufc/navajo-stirling.webp',name:''});
 assert.strictEqual(L.cutoutForTitle('Navajo Stirling wins',{'navajo-stirling':{ok:false}}),null);
-assert.strictEqual(L.cutoutForTitle('A story about nobody',{'navajo-stirling':{ok:true}}),null);
-assert.strictEqual(L.cutoutForTitle('Stirling wins again',{'stirling':{ok:true}}),null);
+assert.strictEqual(L.cutoutForTitle('A story about nobody',{'navajo-stirling':{ok:true,dir:'assets/img/cutouts-std/ufc/',set:'ufc'}}),null);
+assert.strictEqual(L.cutoutForTitle('Stirling wins again',{'stirling':{ok:true,dir:'assets/img/cutouts-std/ufc/',set:'ufc'}}),null);
 assert.strictEqual(L.cutoutForTitle('Anything',null),null);
 // A column whose newest story has no picture still shows one from the next story.
 const boxCol=withArt.slice(withArt.indexOf('lp-col lp-boxing'),withArt.indexOf('lp-col lp-mma'));

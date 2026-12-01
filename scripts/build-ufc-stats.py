@@ -1622,6 +1622,17 @@ def rating_row(position: int, r: dict) -> list:
             *[r["skills"][k].get("score") for k in ufc_ratings.SKILLS], (r.get("results") or {}).get("score")]
 
 
+def ufc_record(history: list) -> list:
+    """[W, L, D, NC] over the fighter's UFC fights in the data, shown beside the name on the boards (owner, 1 Dec 2026:
+    the record, with draws and no contests only when there are any, in place of the fight count)."""
+    out = [0, 0, 0, 0]
+    for f in history:
+        i = {"W": 0, "L": 1, "D": 2, "NC": 3}.get(f.get("outcome"))
+        if i is not None:
+            out[i] += 1
+    return out
+
+
 def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_windows: dict | None = None,
                        changes: dict | None = None) -> dict:
     """Compact leaderboard file: fighters once, then per-window rows of values (null = not measured)."""
@@ -1631,7 +1642,7 @@ def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_win
     for slug in slugs:
         c = computed[slug]
         fighters.append([slug, c["entry"]["name"], c["divisionSlug"], c["listed"].get("rank"),
-                         bool(c["listed"].get("champion"))])
+                         bool(c["listed"].get("champion")), True, None, ufc_record(c["history"])])
     windows = {}
     for key in BOARD_WINDOWS:
         rows = []
@@ -1669,7 +1680,8 @@ def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_win
                     "career": "UFC career"},
         "stats": [{"id": i, "label": l, "group": g, "unit": u, "lowerIsBetter": lb} for i, l, g, u, lb, _ in BOARD_STATS],
         "divisions": dict(sorted(labels.items())),
-        "fighterFields": ["slug", "name", "divisionSlug", "officialRank", "champion"],
+        # active and lastYear match the All-time file's fields once shaped (assets/fighter-insights.js shapeAll).
+        "fighterFields": ["slug", "name", "divisionSlug", "officialRank", "champion", "active", "lastYear", "record"],
         "fighters": fighters,
         "rowFields": ["fighter", "statFights", *[b[0] for b in BOARD_STATS]],
         "rows": windows,
@@ -1758,11 +1770,18 @@ CAREER_HIGHS_FILE = DATA / "ufc-career-highs.json"
 # Career-high boards in the All-time view (owner, 1 Dec 2026): the best value each fighter reached while rated, after any
 # UFC fight since UFC 28 (scripts/build-ufc-retired-ratings.py writes data/ufc-career-highs.json). id, label, unit, key,
 # basis. Peak skill percentiles are left out: every fighter who was ever the best in the roster at something reaches
-# 99.9, so 130-150 fighters tied at the top of each of those boards. The number of UFC fights after which a fighter
-# was the #1 rated man or woman takes their place (bracket: the fighter's UFC fights).
+# 99.9, so 130-150 fighters tied at the top of each of those boards. Counts of UFC fights after which a fighter was
+# #1 (overall, or in a skill) take their place (bracket: the fighter's UFC fights). A count missing from an older
+# highs file leaves that board empty, and an empty board is not shown.
 HIGH_STATS = (
     ("scoreHigh", "Peak BEFN score", "chance", "score", "high"),
     ("numberOneFights", "Fights as BEFN's #1", "count", "rankOne", "top"),
+    # The same in each skill (owner, 1 Dec 2026, in place of peak skill percentiles): UFC fights after which the fighter
+    # had the best score of all established fighters of their pool in that skill.
+    ("strikingOneFights", "Fights as the #1 striker", "count", "strikingOne", "top"),
+    ("grapplingOneFights", "Fights as the #1 grappler", "count", "grapplingOne", "top"),
+    ("wrestlingOneFights", "Fights as the #1 wrestler", "count", "wrestlingOne", "top"),
+    ("resultsOneFights", "Fights with the #1 results", "count", "resultsOne", "top"),
 )
 FACT_FALL_MIN_PEAK = 70   # "biggest fall": only careers that peaked at 70 or more, so a fall means a fall from the top
 
@@ -1822,7 +1841,8 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
         c = computed.get(slug)
         division = (c["divisionSlug"], c["division"]) if c else (division_slug(latest.get(slug)), latest.get(slug))
         i = len(fighters)
-        fighters.append([slug, per_fighter[slug]["name"], division[0], bool(c), int(str(history[0]["date"])[:4])])
+        fighters.append([slug, per_fighter[slug]["name"], division[0], bool(c), int(str(history[0]["date"])[:4]),
+                         ufc_record(per_fighter[slug]["history"])])
         w = aggregate(history)
         fights_n = w["W"] + w["L"] + w["D"] + w["NC"]
         h = highs.get(slug) or {}
@@ -1843,13 +1863,14 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
     return {
         "schema": SCHEMA, "asOf": as_of.isoformat(), "from": HISTORY_START,
         "minFights": BOARD_MIN_FIGHTS, "minCageSeconds": BOARD_MIN_SECONDS,
-        "fighterFields": ["slug", "name", "divisionSlug", "active", "lastYear"], "fighters": fighters,
+        "fighterFields": ["slug", "name", "divisionSlug", "active", "lastYear", "record"], "fighters": fighters,
         "divisions": dict(sorted(labels.items())),
         "rowFields": ["fighter", "statFights", *[b[0] for b in BOARD_STATS]], "rows": rows,
         # Career highs ride on the totals rows: value columns, then the year of each high (shown where a total shows
         # its fight count). basis "high": the board's bracket is that year.
         "totalStats": [{"id": i, "label": l, "group": g, "unit": u, "basis": b} for i, l, g, u, b in TOTAL_STATS] +
-                      ([{"id": i, "label": l, "group": "Career highs", "unit": u, "basis": b} for i, l, u, _k, b in HIGH_STATS]
+                      ([{"id": i, "label": l, "group": "Career highs", "unit": u, "basis": b} for i, l, u, k, b in HIGH_STATS
+                        if any(k in h for h in highs.values())]
                        if highs else []),
         "totalFields": ["fighter", "fights", "statFights", *[t[0] for t in TOTAL_STATS],
                         *[x[0] for x in HIGH_STATS], *[x[0] + "Year" for x in HIGH_STATS]],

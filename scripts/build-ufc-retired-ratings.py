@@ -40,6 +40,8 @@ HIGHS = ROOT / "data/ufc-career-highs.json"
 FIGHTERS = ROOT / "data/ufc-stats/fighters"
 CHECKPOINT = ROOT / ".cache/ufc-retired-ratings-checkpoint.json"
 DEPARTED = ROOT / "data/ufc-stats/departed"
+# Checkpoint scope: every fighter (not only retired ones), with skill leaders per snapshot (1 Dec 2026).
+SCOPE = "everyone-skills"
 POINT_FIELDS = ["date", "rating", "eligible", "score", "striking", "grappling", "wrestling", "results", "statFights",
                 "rank", "rankOf", "pool"]
 # Time-relative parts of a rating that mean nothing once the fighter has left: the move over the last 12/24/36 months.
@@ -70,7 +72,7 @@ def fight_days() -> tuple[dict, set]:
     return out, retired
 
 
-def career_highs(points: list, win_chance) -> dict | None:
+def career_highs(points: list, win_chance, tops: list | None = None) -> dict | None:
     """Best value while rated (eligible), with its date: BEFN score (0-100), striking, grappling, wrestling and results
     percentiles, and the best rank with the pool size then. The same rules as the retired profiles' career highs
     (scripts/build-ufc-stats.py, retired_rating_parts)."""
@@ -92,6 +94,13 @@ def career_highs(points: list, win_chance) -> dict | None:
     top = [p["date"] for p in pts if p.get("rank") == 1]
     if top:
         out["rankOne"] = [len(top), top[0], top[-1]]
+    # The same in each skill: UFC fights after which they had the best striking (etc.) score of all established
+    # fighters of their pool. tops: (date, [skills led]) per rated fight. Peak percentiles tie at 99.9; these spread.
+    eligible_days = {p["date"] for p in pts}
+    for k in SKILL_KEYS:
+        led = [d for d, ks in (tops or []) if k in ks and d in eligible_days]
+        if led:
+            out[k + "One"] = [len(led), led[0], led[-1]]
     # The rating after their last rated fight (score), for the drop from the peak to the end of a career.
     last = pts[-1]
     out["final"] = [round(win_chance(last["rating"], last.get("pool") or "men"), 2), last["date"]]
@@ -115,6 +124,36 @@ def history_build():
     return _build["b"]
 
 
+SKILL_KEYS = ("striking", "grappling", "wrestling", "results")
+
+
+def skill_score(r: dict, key: str):
+    part = (r.get("results") if key == "results" else (r.get("skills") or {}).get(key)) or {}
+    v = part.get("score", part.get("percentile" if key == "results" else "roster"))
+    return v if isinstance(v, (int, float)) else None
+
+
+def skill_leaders(folder: Path) -> dict:
+    """(pool, skill) -> the slugs with the best score among the established (eligible) fighters of that pool in this
+    snapshot. Ties all lead. For "fights as BEFN's #1" in each skill (owner, 1 Dec 2026)."""
+    best: dict = {}
+    for p in folder.glob("*.json"):
+        r = json.loads(p.read_text(encoding="utf-8")).get("ratings") or {}
+        if not r.get("eligible"):
+            continue
+        for k in SKILL_KEYS:
+            v = skill_score(r, k)
+            if v is None:
+                continue
+            key = (r.get("pool") or "men", k)
+            cur = best.get(key)
+            if cur is None or v > cur[0]:
+                best[key] = (v, {p.stem})
+            elif v == cur[0]:
+                cur[1].add(p.stem)
+    return {k: v[1] for k, v in best.items()}
+
+
 def snapshot(args):
     """Ratings the day after `day` for the retired fighters who fought on it (runs in a worker process)."""
     day, slugs, retired = args
@@ -123,6 +162,7 @@ def snapshot(args):
     rows = {}
     with tempfile.TemporaryDirectory() as tmp:
         b.build(cut, Path(tmp), None, True, before=cut)
+        tops = skill_leaders(Path(tmp) / "fighters")
         for s in slugs:
             p = Path(tmp) / "fighters" / f"{s}.json"
             if not p.exists():
@@ -136,6 +176,9 @@ def snapshot(args):
                      (r.get("results") or {}).get("score", (r.get("results") or {}).get("percentile")),
                      (r.get("sample") or {}).get("statFights"), r.get("overallRank"), r.get("rankOf"), r.get("pool")]
             rows[s] = {"point": point}
+            led = [k for k in SKILL_KEYS if s in tops.get((r.get("pool") or "men", k), ())]
+            if led:
+                rows[s]["top"] = led
             if s in retired:
                 rows[s]["rating"] = {k: v for k, v in r.items() if k not in DROP_FROM_LAST}
     return day, rows
@@ -156,7 +199,7 @@ def main():
         saved = json.loads(CHECKPOINT.read_text(encoding="utf-8"))
         # A checkpoint is reused only for the same model and the same scope (every fighter since 1 Dec 2026; an older
         # retired-only checkpoint lacks the active fighters' points).
-        if saved.get("model") == model and saved.get("scope") == "everyone":
+        if saved.get("model") == model and saved.get("scope") == SCOPE:
             done = saved.get("days", {})
     todo = [d for d in order if d not in done]
     print(f"{len(order)} event dates, {len(todo)} to build, {a.workers} workers", file=sys.stderr, flush=True)
@@ -165,17 +208,19 @@ def main():
         for i, (day, rows) in enumerate(pool.map(snapshot, [(d, sorted(days[d]), retired & days[d]) for d in todo]), 1):
             done[day] = rows
             if i % 20 == 0 or i == len(todo):
-                CHECKPOINT.write_text(json.dumps({"model": model, "scope": "everyone", "days": done}), encoding="utf-8")
+                CHECKPOINT.write_text(json.dumps({"model": model, "scope": SCOPE, "days": done}), encoding="utf-8")
                 print(f"  {i}/{len(todo)} {day}", file=sys.stderr, flush=True)
-    fighters, everyone = {}, {}
+    fighters, everyone, led = {}, {}, {}
     for day in sorted(done):
         for slug, row in done[day].items():
             everyone.setdefault(slug, []).append(row["point"])
+            if row.get("top"):
+                led.setdefault(slug, []).append((day, row["top"]))
             if slug in retired:
                 f = fighters.setdefault(slug, {"points": [], "last": None})
                 f["points"].append(row["point"])
                 f["last"] = row.get("rating")   # days run in order: the last one kept is after the last fight
-    highs = {s: h for s, pts in sorted(everyone.items()) if (h := career_highs(pts, ratings_mod.win_chance))}
+    highs = {s: h for s, pts in sorted(everyone.items()) if (h := career_highs(pts, ratings_mod.win_chance, led.get(s)))}
     HIGHS.write_text(json.dumps({"schema": 1, "model": model, "from": "2000-11-17",
                                  "note": "Best value while rated after any UFC fight since UFC 28, worked out today's way "
                                          "from every UFC fight since 2000; percentiles and ranks against the fighters "

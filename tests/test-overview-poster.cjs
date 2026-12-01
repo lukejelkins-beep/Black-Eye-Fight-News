@@ -5,7 +5,7 @@ const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const now = Date.parse('2026-11-25T06:00:00Z');
 const fj = { id: 'fury-joshua-2026-12-11', date: '2026-12-11', sport: 'boxing', title: 'Tyson Fury vs Anthony Joshua', location: 'Principality Stadium, Cardiff, Wales', promotion: 'Zuffa Boxing / Netflix',
   bouts: [{ section: 'main', fighters: ['Tyson Fury', 'Anthony Joshua'], division: 'Heavyweight', note: 'Main event' }] };
-const ctx = { area: 'boxing', now, events: [fj], results: [], cutouts: { 'tyson-fury': 'assets/img/boxing-cutouts/tyson-fury.webp', 'anthony-joshua': 'assets/img/boxing-cutouts/anthony-joshua.webp' }, featured: { boxing: ['fury-joshua-2026-12-11'] }, champions: {}, stories: [] };
+const ctx = { area: 'boxing', now, events: [fj], results: [], cutouts: { 'tyson-fury': 'assets/img/cutouts-std/boxing/tyson-fury.webp', 'anthony-joshua': 'assets/img/cutouts-std/boxing/anthony-joshua.webp' }, featured: { boxing: ['fury-joshua-2026-12-11'] }, champions: {}, stories: [] };
 const posters = { 'fury-joshua-2026-12-11': { portrait: { url: 'assets/img/posters/fury-joshua-2026-12-11-portrait.webp', credit: 'Event promotional artwork via www.netflix.com', width: 900, height: 1123 } } };
 const base = { esc, safeURL: x => /^https:|^assets\/|^#/.test(x) ? esc(x) : '#', localImage: () => '' };
 const hero = html => (html.match(/<section class="sov-hero[\s\S]*?<\/section>/) || [''])[0];
@@ -47,7 +47,7 @@ const only = id => i => (i === id ? posters['fury-joshua-2026-12-11'] : null);
 let u = ups(O.build(two, { ...base, poster: only('fury-joshua-2026-12-11') }));
 assert.ok(/<a class="sov-up" href="#calendar"><span class="sov-up-art is-poster"><img class="sov-poster-bg"[^>]*aria-hidden="true"><img class="sov-up-poster" src="assets\/img\/posters\/fury-joshua-2026-12-11-portrait.webp" alt="Fury vs Joshua official event poster"/.test(u), u.slice(0, 600));
 assert.strictEqual((u.match(/sov-up-art is-poster/g) || []).length, 1, 'only the card with a held poster uses one');
-assert.ok(/sov-up-art"><span class="sov-pc">/.test(u), 'the other card keeps its fighters');
+assert.ok(/sov-up-art"><span class="befn-std-slot befn-std-slot-m sov-pc is-a">/.test(u), 'the other card keeps its fighters (standard 192x240 slots, owner decision 7)');
 
 // Front page "Pick a sport": the boxing card (not the hero) uses its poster.
 const ufc = { id: 'ufc-x-2026-12-12', date: '2026-12-12', sport: 'mma', title: 'UFC X: A vs B', location: 'Somewhere', promotion: 'UFC',

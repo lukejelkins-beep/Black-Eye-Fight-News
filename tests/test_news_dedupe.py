@@ -2,7 +2,7 @@
 import sys, unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from news_dedupe import canonical_url, duplicate_of, deduplicate
+from news_dedupe import canonical_url, duplicate_of, deduplicate, same_story, story_df, audit
 
 def article(title,url,when='2026-11-12T01:00:00+00:00',sport='mma',**extra):
     return dict(title=title,url=url,publishedAt=when,sport=sport,**extra)
@@ -164,6 +164,55 @@ class CoverageAndLeadsTests(unittest.TestCase):
         self.assertEqual(pick_leads([stale],self.NOW),{'newest':None,'mostCovered':None})
         solo=self.story('Solo','https://a.test/solo','A',2); solo['coverage']=1
         self.assertIsNone(pick_leads([solo],self.NOW)['mostCovered'])
+
+
+
+class SameStoryTests(unittest.TestCase):
+    """Same news, each publisher's own headline (owner, 2 Dec 2026). Headlines from the feed of 1 Dec 2026."""
+    def feed(self,*titles,sport='mma'):
+        return [article(t,'https://p%d.example/%d'%(i,i),when='2026-12-01T%02d:00:00+00:00'%(10+i),sport=sport,source='P%d'%i)
+                for i,t in enumerate(titles)]
+    def test_reworded_headlines_fold_into_one_story(self):
+        groups=[
+          ('Legendary Cro-Cop Returns, Faces Hatef Moeil at FNC 37',
+           "Mirko 'Cro Cop' ends retirement at 52, fights Hatef Moeil in Germany headliner",
+           '52-year-old Mirko Cro Cop books MMA return after suffering stroke in 2019'),
+          ("RIZIN's Sho Sekihara Passes Away Following Slam Knockout",
+           'Sho Sekihara dies from injuries suffered in slam knockout loss at RIZIN 55',
+           'RIZIN announce the passing of MMA fighter Sho Sekihara after he was hospitalized following recent loss',
+           'MMA fighter dies after slam knockout'),
+          ("Ian Machado Garry responds to claims that he is being 'punished' by the UFC with Yaroslav Amosov matchup",
+           "Ian Machado Garry rubbishes narrative that he's being punished by UFC with Amosov fight")]
+        for titles in groups:
+            kept,removed=deduplicate(self.feed(*titles))
+            self.assertEqual(len(kept),1,titles[0])
+            self.assertEqual(kept[0]['coverage'],len(titles))
+    def test_same_names_different_news_stay_apart(self):
+        pairs=[
+          ("Ian Machado Garry responds to claims that he is being 'punished' by the UFC with Yaroslav Amosov matchup",
+           "Ian Machado Garry comments on 'fake' title fight between Carlos Prates and Michael Morales"),
+          ('Henry Cejudo vs. Arman Tsarukyan headlines RAF 17',
+           'RAF 15: Cejudo blanks Song, Tsarukyan pins Pettis in seconds'),
+          ("'I'll consider it': Israel Adesanya open to fight against top prospect after UFC Saudi Arabia",
+           'UFC Saudi Arabia loses heavyweight clash featuring unbeaten prospect')]
+        for a,b in pairs:
+            self.assertEqual(len(deduplicate(self.feed(a,b))[0]),2,a)
+    def test_busy_names_alone_do_not_merge(self):
+        # Adesanya and Saudi Arabia are in many headlines in fight week: sharing them is not enough.
+        busy=self.feed(*['Israel Adesanya at UFC Saudi Arabia, story %s'%w for w in 'abcdefgh'])
+        a,b=self.feed('Israel Adesanya has wild post-fighting career plans for UFC Saudi Arabia week',
+                      'Israel Adesanya sparring partners revealed before UFC Saudi Arabia')
+        self.assertFalse(duplicate_of(a,b,story_df(busy+[a,b])))
+    def test_not_after_36_hours(self):
+        a,b=self.feed('Sho Sekihara dies after slam knockout at RIZIN','RIZIN fighter Sho Sekihara dies after slam knockout loss')
+        b['publishedAt']='2026-12-03T12:00:00+00:00'
+        self.assertFalse(same_story(a,b))
+    def test_audit_lists_lookalikes_left(self):
+        kept=self.feed('Justin Gaethje: Ilia Topuria has no chance of getting UFC title rematch',
+                       'Justin Gaethje warns Ilia Topuria it is over if he loses rematch')
+        report=audit(kept)
+        self.assertEqual(report['checked'],2)
+        self.assertEqual(report['possibleDuplicateCount'],len(report['possibleDuplicates']))
 
 
 if __name__=='__main__':

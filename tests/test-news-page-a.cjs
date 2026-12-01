@@ -38,7 +38,7 @@ assert.strictEqual(F.dayLabel('2026-11-22T12:00:00Z', NOW, TZ), 'Sun 22 Nov');
   const items = [art({ publishedAt: '2026-11-25T02:00:00Z' }), art({ publishedAt: '2026-11-24T20:00:00Z' }), art({ publishedAt: '2026-11-24T10:00:00Z' }), art({ publishedAt: '2026-11-22T10:00:00Z' })];
   const html = F.timelineHTML(F.order(F.buildClusters(items), 'latest'), { now: NOW, tz: TZ, sort: 'latest' }, h);
   const days = [...html.matchAll(/<div class="nwa-day"><h2>([^<]+)<\/h2>/g)].map(m => m[1]);
-  assert.deepStrictEqual(days, ['Newest first · Today', 'Yesterday', 'Sun 22 Nov'], 'one heading per local day, newest first');
+  assert.deepStrictEqual(days, ['Today', 'Yesterday', 'Sun 22 Nov'], 'one heading per local day, newest first');
 }
 
 // --- page output: no UTC, local relative times, no placeholder tile ---
@@ -71,8 +71,8 @@ for (const tz of [TZ, 'UTC', 'America/New_York']) {
 }
 {
   const all = F.pageHTML({ view: 'all', sort: 'latest', clusters, sumo, updatedAt: live.lastSuccessfulAt, now: liveNow, tz: TZ }, h);
-  assert(/<h1>News<\/h1><p>Boxing, MMA and sumo from the publishers that cover them/.test(all), 'head: News and one context line, no grappling');
-  assert(all.includes('updated <time') && all.includes('>30m ago</time>'), 'updated line is relative and local');
+  assert(/<h1>News<\/h1><p><span>Updated <time/.test(all) && !/publishers that cover/.test(all), 'head: News and when it was updated, no explanatory line (owner, 1 Dec 2026)');
+  assert(all.includes('Updated <time') && all.includes('>30m ago</time>'), 'updated line is relative and local');
   assert(all.includes('Sumo news from Japan') && /More from Japan \(\d+\)/.test(all) && all.includes('translated'), 'sumo box with its translated note');
   assert.strictEqual((all.match(/<li><a [^>]*lang="en"/g) || []).length, sumo.length, 'sumo box holds every translated story (3 shown, the rest behind the button)');
   assert(/id="nwa-sumo-more" hidden/.test(all), 'the extra sumo headlines start closed');
@@ -81,7 +81,8 @@ for (const tz of [TZ, 'UTC', 'America/New_York']) {
   assert(!box.includes('Sumo news from Japan'), 'no sumo box on Boxing');
   const su = F.pageHTML({ view: 'sumo', sort: 'latest', clusters: [], sumo, now: liveNow, tz: TZ }, h);
   assert(su.includes('Sumo news from Japan') && !su.includes('data-nwa-sort'), 'Sumo: the box, no order chips');
-  assert(/data-nwa-sport="sumo" aria-pressed="true"/.test(su));
+  // No chip rows at all (owner, 1 Dec 2026): the top bar picks the sport and there is one feed.
+  for (const pg of [all, box, su]) assert(!/data-nwa-sport|data-nwa-sort|nwa-chips/.test(pg), 'no sport or order chips');
 }
 
 // --- top section only from stories with their own photo ---
@@ -199,7 +200,7 @@ for (const tz of [TZ, 'UTC', 'America/New_York']) {
   assert(site.includes('BEFNNewsFront.pageHTML(newsFrontModel()'), 'renderHome draws design A');
   assert(/x\.dataset\.nav===\(navGroup\[key\]\|\|key\)/.test(site), 'the section bar marks the current page, News included');
   const mobile = fs.readFileSync(path.join(__dirname, '..', 'assets', 'mobile-app.js'), 'utf8');
-  assert(mobile.includes("['#news','News']"), 'News is in the phone menu sheet');
+  assert(!mobile.includes('BEFNMobileMenu'), 'the phone menu sheet is gone (owner, 1 Dec 2026); News has its own tab');
   assert(mobile.includes("['news','News','news']"), 'News is also a bottom tab (owner, 29 Nov 2026: six tabs)');
   for (const f of ['sumo.html', 'sumo-stables.html', 'sumo-stories.html']) {
     assert(fs.readFileSync(path.join(__dirname, '..', f), 'utf8').includes('<a href="index.html#news/sumo" data-sumo-section="news">News</a>'), f + ' lists News beside its sections');
@@ -222,4 +223,33 @@ console.log('news page A: ok');
   const b = window.BEFNNewsClusters(feed);
   assert.deepStrictEqual(a.map(c => [c.item.url, c.dupes.length]), b.map(c => [c.item.url, c.dupes.length]), 'repeat calls give the same clusters');
   assert.ok(ms < 1500, 'dedupe of the saved feed took ' + ms + ' ms');
+}
+
+// The top stories: hottest of the last 48 hours, coverage weighted by freshness (owner, 1 Dec 2026, one feed).
+{
+  const NOW2 = Date.parse('2026-12-01T12:00:00Z');
+  const c = (id, hoursAgo, size) => ({ story: { url: 'https://example.com/' + id, title: id, publishedAt: new Date(NOW2 - hoursAgo * 3600000).toISOString() }, others: [], size });
+  const latest = [c('fresh-single', 0, 1), c('big-6h', 6, 5), c('big-old', 60, 9), c('small-3h', 3, 1)];
+  assert.deepStrictEqual(F.hotOrder(latest, NOW2).map(x => x.story.title), ['big-6h', 'fresh-single', 'small-3h', 'big-old'], 'a widely covered story leads, a fresh one follows, nothing older than 48 hours ranks above them');
+}
+
+
+// Photos (owner, 1 Dec 2026, "as many photos as possible"): the publisher's photo first, else BEFN's held photo of a
+// fighter named in full in the headline. No surname-only matches; possessives and accents handled.
+{
+  const held = { 'conor mcgregor': 'assets/img/ufc/conor-mcgregor-card.webp', 'agit kabayel': 'assets/img/boxing/agit-kabayel-card.webp', 'jiri prochazka': 'assets/img/ufc/jiri-prochazka-card.webp' };
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const L = { has: n => Object.hasOwn(held, norm(n)), url: n => held[norm(n)] || '' };
+  const hh = Object.assign({}, h, { localImages: L, safeURL: x => /^assets\/img\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(x) ? x : h.safeURL(x) });
+  assert.strictEqual(F.headlinePhoto('Conor McGregor Wants Knees To The Head Of Grounded Opponents', L), held['conor mcgregor']);
+  assert.strictEqual(F.headlinePhoto("Tim Bradley Crowns Agit Kabayel's Rise", L), held['agit kabayel'], 'possessive');
+  assert.strictEqual(F.headlinePhoto('Jiří Procházka plans return', L), held['jiri prochazka'], 'accents');
+  assert.strictEqual(F.headlinePhoto('McGregor wants knees to the head', L), '', 'no surname-only guess');
+  const pub = { title: 'Conor McGregor news', image: { url: 'https://example.com/p.jpg' } };
+  assert.strictEqual(F.storyImage(pub, hh), 'https://example.com/p.jpg', 'the publisher photo wins');
+  assert.strictEqual(F.storyImage({ title: 'Conor McGregor news' }, hh), held['conor mcgregor']);
+  assert.strictEqual(F.storyImage({ title: 'x', fighterImage: { url: 'assets/img/ufc/israel-adesanya-card.webp' } }, hh), 'assets/img/ufc/israel-adesanya-card.webp');
+  assert.strictEqual(F.storyImage({ title: 'x', fighterImage: { url: 'https://evil.example/x.webp' } }, hh), '', 'only BEFN paths');
+  const row = F.timelineHTML([{ story: { title: 'Conor McGregor news', url: 'https://example.com/a', sport: 'mma', publishedAt: new Date(NOW).toISOString() }, others: [], size: 1 }], { now: NOW, tz: TZ, page: 1 }, hh);
+  assert(/class="nwa-thumb is-file"><img src="assets\/img\/ufc\/conor-mcgregor-card\.webp"/.test(row), 'a row gets the held photo');
 }

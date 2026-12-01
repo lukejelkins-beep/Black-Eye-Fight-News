@@ -67,26 +67,10 @@
 
  /* ---------- browser ---------- */
  const st={view:"overall",q:"",cuts:null,results:null};
- const pic=(name,kind)=>{
-  const k=slug(name),c=st.cuts&&st.cuts[k];
-  if(c&&c.ok===true)return "assets/img/boxing-cutouts/"+k+".webp";
-  return root.BEFNLocalImages?root.BEFNLocalImages.url(name,kind||"portrait"):"";
- };
- const SIL='<span class="fh-face fh-none" aria-hidden="true"><svg viewBox="0 0 90 120"><circle cx="45" cy="38" r="22"/><path d="M4 120c0-30 18-50 41-50s41 20 41 50z"/></svg></span>';
- /* Consistent pictures (owner, 28 Nov 2026: "make sure athletes pictures are appearing consistently"): in each slot
-    every boxer's head is the same width with the crown at the same height. A cut-out is placed by its measured head
-    (data/ufc-cutout-head-metrics.json, set "boxer"); a photograph with no usable cut-out by the face found in it (set
-    "boxerPhoto"), softened at the edges. Without a measurement the slot keeps the old picture or the silhouette. */
- const FIT={champ:{head:30,crown:12,box:[64,100]},card:{head:44,crown:14,box:[140,124]},next:{head:46,crown:14,box:[220,136]},big:{head:66,crown:22,box:[180,236]},row:{head:24,crown:8,box:[60,64]}};
- const fitted=(name,slot)=>{
-  const Fit=root.BEFNCutoutFit,o=FIT[slot];if(!Fit||!o||!Fit.ready())return "";
-  const k=slug(name);
-  if(st.cuts&&st.cuts[k]&&st.cuts[k].ok===true){const s=Fit.style("boxer",k,{head:o.head,crown:o.crown});return s?'<img class="fh-fit" src="assets/img/boxing-cutouts/'+esc(k)+'.webp" alt="" style="'+s+'" loading="lazy">':"";}
-  const u=root.BEFNLocalImages?root.BEFNLocalImages.url(name,"portrait"):"",m=/\/([a-z0-9-]+)-portrait\.webp$/.exec(u||"");
-  const s=m&&u.indexOf("assets/img/boxing/")===0?Fit.style("boxerPhoto",m[1],o):"";  // o.box: a photograph covers its slot
-  return s?'<img class="fh-fit is-photo" src="'+esc(u)+'" alt="" style="'+s+'" loading="lazy">':"";
- };
- const face=(name,cls,slot)=>{const f=slot?fitted(name,slot):"";if(f)return f;const u=pic(name);return u?'<img class="fh-face'+(cls?" "+cls:"")+'" src="'+esc(u)+'" alt="" loading="lazy">':SIL;};
+ // Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.js): the boxer's standard cut-out at 96x120, or
+ // 192x240 / 224x280 for the big champion card (boxing-hub.css). No photo, silhouette or fitted crop; none: empty space.
+ const face=(name,cls)=>{const S=root.BEFNCutoutStd,k=slug(name),u=st.cuts&&st.cuts[k]&&st.cuts[k].ok===true&&S?S.url("boxing",k,"l"):"";
+  return u?'<img class="befn-std fh-face'+(cls?" "+cls:"")+'" src="'+esc(u)+'" alt="" loading="lazy" decoding="async">':'<span class="fh-face fh-std-empty" aria-hidden="true"></span>';};
  const href=f=>f.id?'#fighter/'+encodeURIComponent(f.id):"";
  const tag=(f,inner,cls)=>{const h=href(f);return h?'<a class="'+cls+'" href="'+h+'">'+inner+"</a>":'<div class="'+cls+'">'+inner+"</div>";};
  const l5=f=>f.last&&f.last.length?'<span class="fh-l5" aria-label="Last fights, newest first: '+esc(f.last.join(" "))+'">'+f.last.map(o=>'<b class="is-'+(o==="W"?"w":o==="L"?"l":"d")+'">'+esc(o==="NC"?"N":o)+"</b>").join("")+"</span>":"";
@@ -103,7 +87,7 @@
  function champGrid(champs){
   const rows=champs.filter(c=>c.holders.length);
   if(!rows.length)return "";
-  return '<section class="fh-sec fh-padded">'+head("Champions","Whoever holds the most belts in each division. Gold edge: undisputed.")+'<div class="bxh-champs">'+
+  return '<section class="fh-sec fh-padded">'+head("Champions")+'<div class="bxh-champs">'+
    rows.map(c=>{const h=c.holders[0];return '<button type="button" class="bxh-champ'+(c.undisputed?" is-und":"")+'" data-fh-div="'+esc(c.division)+'">'+
     '<span class="bxh-champ-pic">'+face(h.name,"","champ")+'</span><span class="bxh-champ-body"><span class="fh-kicker">'+esc(c.division)+"</span>"+
     '<span class="fh-name">'+esc(h.name)+"</span>"+belts(h.belts)+(c.holders.length>1?'<span class="fh-meta">Also: '+esc(c.holders.slice(1,3).map(x=>x.name).join(", "))+"</span>":"")+
@@ -123,9 +107,9 @@
    '</div><span class="fh-champ-pic">'+face(h.name,"","big")+"</span></section>";
   else out+='<p class="fh-note fh-padded">No major belt holder recorded in this division.</p>';
   const inDiv=list.filter(f=>f.division===div);
-  for(const [cat,sub] of [["Contender","Closest to a world title shot"],["Prospect","Coming through"]]){
+  for(const cat of ["Contender","Prospect"]){
    const xs=inDiv.filter(f=>f.category===cat);
-   if(xs.length)out+='<section class="fh-sec fh-padded">'+head(cat+"s",sub)+nextCards(xs)+"</section>";
+   if(xs.length)out+='<section class="fh-sec fh-padded">'+head(cat+"s")+nextCards(xs)+"</section>";
   }
   return out;
  }
@@ -140,11 +124,11 @@
   if(st.q.trim().length>=2)h+=resultsHTML(search(st.q,list,champs));
   else if(st.view==="overall"){
    const by=c=>list.filter(f=>f.category===c);
-   h+=champGrid(champs)+rail("Unbeaten","Contenders and prospects without a loss on their record",unbeaten(list).slice(0,12))+
-    rail("Contenders","Closest to a world title shot. Pick a division for all of them.",by("Contender").filter(f=>f.record).slice(0,13))+
-    rail("Prospects","Coming through. Pick a division for all of them.",by("Prospect").filter(f=>f.record).slice(0,13));
+   h+=champGrid(champs)+rail("Unbeaten","",unbeaten(list).slice(0,12))+
+    rail("Contenders","",by("Contender").filter(f=>f.record).slice(0,13))+
+    rail("Prospects","",by("Prospect").filter(f=>f.record).slice(0,13));
   }else h+=divisionHTML(st.view,list,champs);
-  return h+'<p class="fh-foot">Champions from BEFN\u2019s title tracker. Contenders and prospects from the BEFN scouting roster of 7 November 2026, with records brought up to date from the verified results since then. The coloured squares are the last five fights, newest first.</p>';
+  return h+'<p class="fh-foot">Champions from BEFN\u2019s title tracker. Contenders and prospects from the BEFN scouting roster of 7 November 2026, with records brought up to date from the verified results since then.</p>';
  }
  /* The top bar and search box are drawn once; typing only redraws the pills and the body, so the phone keyboard stays put. */
  function render(mount){
@@ -164,7 +148,7 @@
   if(typeof document==="undefined")return;
   document.querySelectorAll("[data-befn-boxing-hub]").forEach(m=>{
    if(m.dataset.bxhDone)return;m.dataset.bxhDone="1";bind(m);render(m);
-   if(!st.cuts)Promise.all([root.BEFNCutoutFit?root.BEFNCutoutFit.load():null,fetch("data/boxing-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/results.json").then(r=>r.ok?r.json():null).catch(()=>null)])
+   if(!st.cuts)Promise.all([root.BEFNCutoutFit?root.BEFNCutoutFit.load():null,fetch("data/boxing-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/results.json").then(r=>r.ok?r.json():null).catch(()=>null),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null])
     .then(([,c,r])=>{st.cuts=(c&&c.cutouts)||{};st.results=r;document.querySelectorAll("[data-befn-boxing-hub]").forEach(render);});
   });
  }

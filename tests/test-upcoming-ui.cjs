@@ -56,6 +56,8 @@ vm.runInNewContext(source,sandbox,{timeout:5000});
  for(const removed of ['Announced pairing','Reported pairing','Bout source','Event source','Poster source','Other artwork','Local scheduled start','upcoming-event-note','upcoming-bout-note','upcoming-record-source']){
   assert(!html.includes(removed),'Upcoming fixture UI must hide verbose metadata: '+removed);
  }
- assert(!html.includes('<a href='),'Upcoming card previews should be display-only without source links');
+ // Owner decision 2, quick win 5 (1 Dec 2026): one quiet source line per card is the only link.
+ assert(/<p class="upcoming-source">Card from <a href="https:\/\/example\.org\/event" target="_blank" rel="noopener">example\.org<\/a>/.test(html),'Each card names and links its source');
+ assert(!html.replace(/<p class="upcoming-source">[\s\S]*?<\/p>/g,'').includes('<a href='),'Apart from the source line, upcoming card previews stay display-only');
  console.log('Upcoming card UI: sourced records, unknown fallbacks, event poster and verified undercard sections passed');
 })().catch(e=>{console.error(e);process.exitCode=1});

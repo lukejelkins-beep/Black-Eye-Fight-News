@@ -178,6 +178,61 @@
       (rows ? '<div class="fp-rec-card"><h3>Latest results</h3><div class="fa-scroll"><table class="fp-tbl fp-hist"><thead><tr><th scope="col">Date</th><th scope="col">Fight</th><th scope="col">We picked</th><th scope="col">Result</th><th scope="col"></th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' : '') + '</section>';
   }
 
+  /* BEFN pick review on a finished bout (owner, 1 Dec 2026). Only a pick logged before the fight
+   * (data/ufc-prediction-log.json, scripts/update-ufc-prediction-log.py) is shown: no logged pick, no line, and never a
+   * pick worked out afterwards. The favourite is the side the log gave the larger chance (as liveSummary). Who won and how
+   * it ended come from the log's own score when it has one, else from the result row. A draw or no contest gets no verdict.
+   * result: { winner: index into names or null, status: 'completed' | 'draw' | 'no_contest', kind: 'ko' | 'sub' | 'dec' | ... } */
+  const logKey = (eventId, names) => eventId + '|' + names.map(fold).sort().join('|');
+  /* The log's method words (method_kind in scripts/update-ufc-prediction-log.py) from a results row method. */
+  function methodKind(method) {
+    const m = String(method || '').toLowerCase();
+    if (/no contest|draw/.test(m)) return 'other';
+    if (m.includes('sub')) return 'sub';
+    if (/\bt?ko\b|ko\/tko|stoppage|rtd|retire|doctor/.test(m)) return 'ko';
+    if (m.includes('decision')) return 'dec';
+    return 'other';
+  }
+  function pickReview(log, eventId, names, result) {
+    if (!eventId || !Array.isArray(names) || names.length !== 2) return null;
+    const e = ((log && log.entries) || []).find(x => x && x.key === logKey(eventId, names));
+    if (!e || !Array.isArray(e.winProbability) || e.winProbability.length !== 2 || !Array.isArray(e.fighters)) return null;
+    const pick = e.winProbability[0] >= e.winProbability[1] ? 0 : 1, pct = wholePercents(e.winProbability)[pick];
+    let winner = null, kind = '', void_ = false;
+    if (e.result) {
+      winner = Number.isInteger(e.result.winner) ? e.result.winner : null;
+      kind = e.result.method || '';
+      void_ = winner === null;
+    } else if (result) {
+      const st = String(result.status || '').toLowerCase();
+      void_ = st === 'draw' || st === 'no_contest' || result.kind === 'draw' || result.kind === 'nc';
+      if (!void_ && st === 'completed' && (result.winner === 0 || result.winner === 1)) {
+        const i = e.fighters.map(fold).indexOf(fold(names[result.winner]));
+        winner = i >= 0 ? i : null;
+      }
+      kind = result.kind === 'ko' || result.kind === 'sub' || result.kind === 'dec' ? result.kind : '';
+    } else return null;
+    const early = kind === 'ko' || kind === 'sub' ? true : kind === 'dec' ? false : null;
+    const fp = e.finishProbability, callEarly = typeof fp === 'number' ? fp >= .5 : null;
+    return {
+      name: e.fighters[pick], pct, void: void_,
+      correct: void_ || winner === null ? null : winner === pick,
+      finish: callEarly === null ? null : { early: callEarly, pct: Math.round((callEarly ? fp : 1 - fp) * 100),
+        happened: void_ ? null : early, correct: void_ || early === null ? null : early === callEarly }
+    };
+  }
+  const verdict = ok => ok === null ? '' : '<em class="fp-verdict ' + (ok ? 'is-right' : 'is-wrong') + '">' + (ok ? 'Correct' : 'Missed') + '</em>';
+  function reviewHTML(r) {
+    if (!r) return '';
+    const f = r.finish;
+    const finishLine = f ? '<span class="fp-review-row"><span>' + f.pct + '% ' + (f.early ? 'ends early' : 'goes the distance') +
+      (f.happened === null ? '' : ' · ' + (f.happened ? 'it ended early' : 'it went the distance')) + '</span>' + verdict(f.correct) + '</span>' : '';
+    return '<div class="fp-review" role="group" aria-label="BEFN pick, logged before the fight">' +
+      '<span class="fp-review-k">BEFN pick</span>' +
+      '<span class="fp-review-row"><span><b>' + esc(surname(r.name)) + ' ' + r.pct + '%</b>' + (r.void ? ' · no verdict, no winner' : '') + '</span>' + verdict(r.correct) + '</span>' +
+      finishLine + '</div>';
+  }
+
   /* The evidence strip: overall hit rate, the hit rate at 70%+, and the live record. */
   function stripHTML(model, log) {
     const w = (model && model.winner) || {}, pools = Object.values(w).filter(x => x && x.bouts);
@@ -199,7 +254,7 @@
     }).join('');
     const records = liveHTML(log) + recordHTML(model);
     return '<div class="fp"><a class="fp-back" href="#analysis">Analysis</a><h1 class="fa-h1">Fight predictions</h1>' +
-      '<p class="fp-lede">Model picks for every announced UFC card. <span class="fp-key">' + badge('high') + ' favourite at 70% or more</span> Where a fight has a betting-market price, the estimate includes it. Not betting advice.</p>' + stripHTML(model, log) +
+      '<p class="fp-lede"><span class="fp-key">' + badge('high') + ' favourite at 70% or more</span> Not betting advice.</p>' + stripHTML(model, log) +
       (body || '<p class="fp-skip">No announced UFC cards to estimate right now.</p>') +
       (records ? '<details class="fp-more" id="fp-how"><summary>See how it did</summary>' + records + '</details>' : '') + '</div>';
   }
@@ -236,13 +291,18 @@
       }
     });
   }
+  /* The pick review for a finished bout once the log is in; '' meanwhile, and onReady runs when it arrives. */
+  function reviewFor(eventId, names, result, onReady) {
+    if (!st.done) { load().then(() => { if (typeof onReady === 'function') onReady(); }); return ''; }
+    return reviewHTML(pickReview(st.log, eventId, names, result));
+  }
   function scan() {
     if (typeof document === 'undefined') return;
     if (!document.querySelector('.fp-ref[data-fp-ev]:not([data-fp-done]), [data-befn-predictions]:not([data-fp-done])')) return;
     load().then(fill);
   }
   if (typeof document !== 'undefined') document.addEventListener('error', e => { const t = e.target; if (t && t.matches && t.matches('.fp-ph img')) t.remove(); }, true);
-  const api = { basisText, tier, stripHTML, driversHTML, fold, wholePercents, lookup, summary, refHTML, boutHTML, recordHTML, liveSummary, liveHTML, pageHTML, anchor };
+  const api = { basisText, tier, logKey, methodKind, pickReview, reviewHTML, reviewFor, stripHTML, driversHTML, fold, wholePercents, lookup, summary, refHTML, boutHTML, recordHTML, liveSummary, liveHTML, pageHTML, anchor };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.BEFNPredictions = api;
   if (typeof document !== 'undefined') {

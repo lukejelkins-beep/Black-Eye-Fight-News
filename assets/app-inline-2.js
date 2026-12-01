@@ -21,7 +21,8 @@ const D=window.COMBAT_DATA;
 const main=document.querySelector('#main');
 const dialog=document.querySelector('#fighterDialog');
 if(!D||!main){if(main) main.textContent='Fight data unavailable. Please refresh the page.';return;}
-const fightDesk=window.BEFNFightsUI={view:'upcoming',promotion:'all',query:''};
+/* MMA opens on the UFC (owner, 1 Dec 2026; was "All" from 24 Nov). */
+const fightDesk=window.BEFNFightsUI={view:'upcoming',promotion:window.BEFNMMAFilter?.DEFAULT||'ufc',query:''};
 const state={news:'boxing',champions:'boxing',fightersSport:'Boxing',fightersCategory:'All',fightersDivision:'All',fightersQuery:'',social:'all',talkPromotion:'all',talkFighter:'',socialMode:'latest',socialPlatform:'all',socialPage:1,talkRole:'all',talkSort:'balanced',calendar:'boxing',highlights:'boxing'};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeURL=x=>{if(/^assets\/img\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(String(x)))return esc(x);if(x==='sumo.html')return 'sumo.html';try{const u=new URL(x);return u.protocol==='https:'?esc(u.href):'#'}catch(_){return '#'}};
@@ -238,21 +239,41 @@ function eventCard(e){return `<article class="news-card" style="padding:24px"><d
 
 function renderFightsContent(){
  const sport=activeSport();
+ if(fightDesk.view==='live'&&window.BEFNLiveEvent)return window.BEFNLiveEvent.render(fightDesk.liveId);
  if(fightDesk.view==='results')return window.ResultsDesk.render({embedded:true});
  return sport==='grappling'?renderGrapplingEvents(false):window.UpcomingCards.render(sport)+(sport==='all'?renderGrapplingEvents(true):'');
 }
+/* Automated live view (owner, 1 Dec 2026; assets/live-event.js): a "Live now" tab while a UFC card is on, MMA only. */
+const liveTab=()=>['mma','all'].includes(activeSport())&&(fightDesk.view==='live'||(window.BEFNLiveEvent&&window.BEFNLiveEvent.live().length>0));
 function renderFightsControls(film){
  const on=id=>film?id==='film':fightDesk.view===id;
- const views=[['upcoming','Upcoming'],['results','Results']].map(([id,label])=>'<button type="button" role="tab" data-fights-view="'+id+'" class="fights-view-tab'+(on(id)?' is-active':'')+'" aria-selected="'+String(on(id))+'" tabindex="'+(on(id)||(film&&id==='upcoming')?'0':'-1')+'" aria-controls="fights-active-content">'+label+'</button>').join('');
+ const views=[['upcoming','Upcoming'],['results','Results']].concat(liveTab()?[['live',window.BEFNLiveEvent?.live().length?'Live now':'Live feed']]:[]).map(([id,label])=>'<button type="button" role="tab" data-fights-view="'+id+'" class="fights-view-tab'+(id==='live'&&label==='Live now'?' lv-tab':'')+(on(id)?' is-active':'')+'" aria-selected="'+String(on(id))+'" tabindex="'+(on(id)||(film&&id==='upcoming')?'0':'-1')+'" aria-controls="fights-active-content">'+label+'</button>').join('');
  const film_link='<a href="#highlights" class="fights-view-tab'+(film?' is-active':'')+'"'+(film?' aria-current="page"':'')+'>Fight film</a>';
- /* MMA covers every promotion we hold (owner: "All" first), the same as the MMA Overview. */
- const chips=[['all','All'],['ufc','UFC'],['pfl','PFL'],['one','ONE'],['ksw','KSW'],['rizin','RIZIN'],['cw','Cage Warriors']];
- const promotions=activeSport()==='mma'&&!film?'<div class="fights-promotion-chips" role="group" aria-label="MMA promotion">'+chips.map(([id,label])=>'<button type="button" data-fights-promotion="'+id+'" class="fights-promotion-chip'+(fightDesk.promotion===id?' is-active':'')+'" aria-pressed="'+String(fightDesk.promotion===id)+'">'+label+'</button>').join('')+'</div>':'';
+ /* MMA: UFC first (owner, 1 Dec 2026, filter B). A two-way switch UFC | Elsewhere (owner, 1 Dec 2026: the
+    "Australians" option is removed; local fighters carry an AUS / NZ marker on their bouts instead).
+    Elsewhere opens a chip row of All and the single promotions. Every promotion we hold stays reachable. */
+ const mf=window.BEFNMMAFilter;
+ if(mf)fightDesk.promotion=mf.mode(fightDesk.promotion); // an old saved or linked "au" falls back to UFC
+ const mode=fightDesk.promotion,elsewhere=mf?mf.inElsewhere(mode):mode!=='ufc';
+ const seg=([id,label])=>{const on=id==='else'?elsewhere:mode===id;return '<button type="button" data-fights-promotion="'+id+'" class="fights-promo-seg'+(on?' is-active':'')+'" aria-pressed="'+String(on)+'">'+label+'</button>';};
+ const chip=([id,label])=>'<button type="button" data-fights-promotion="'+id+'" class="fights-promotion-chip'+(mode===id?' is-active':'')+'" aria-pressed="'+String(mode===id)+'">'+label+'</button>';
+ const promotions=activeSport()==='mma'&&!film?'<div class="fights-promo-switch" role="group" aria-label="MMA promotion">'+[['ufc','UFC'],['else','Other']].map(seg).join('')+'</div>'+
+  (elsewhere?'<div class="fights-promotion-chips" role="group" aria-label="Other promotions">'+[['else','All'],['pfl','PFL'],['one','ONE'],['ksw','KSW'],['rizin','RIZIN'],['cw','Cage Warriors']].map(chip).join('')+'</div>':''):'';
  const search=film?'':'<label class="fights-search"><span class="fights-search-icon" aria-hidden="true">⌕</span><input type="search" id="fights-event-search" placeholder="Search events or fighters" aria-label="Search events or fighters" value="'+esc(fightDesk.query)+'"></label>';
  /* Upcoming and Results are ARIA tabs (#fights, #fights/results); Fight film is its own page, so it is a link beside them. */
  return '<div class="fights-controls"><div class="fights-view-tabs"><div class="fights-view-tablist" role="tablist" aria-label="Fight schedule or results">'+views+'</div>'+film_link+'</div>'+promotions+search+'</div>';
 }
-function renderFights(){return renderFrame('<section class="fights-unified">'+fightsHeading()+renderFightsControls()+'<div id="fights-active-content" role="tabpanel">'+renderFightsContent()+'</div></section>');}
+/* The AUS / NZ markers on bouts need the country list (assets/mma-filter.js). It is fetched at start-up, so it is
+   nearly always in; if not, draw the Fights page once more when it arrives, unless the reader has a card open. */
+var fightsMarkerWait=false;
+function whenFightsMarkersReady(){
+ const mf=window.BEFNMMAFilter;if(!mf||mf.isReady()||fightsMarkerWait)return;fightsMarkerWait=true;
+ mf.ready.then(()=>{const t=document.getElementById('fights-active-content');if(!t||t.querySelector('details[open]'))return;main.innerHTML=renderFights();});
+}
+function renderFights(){whenFightsMarkersReady();
+ /* After the window (or a card that is not live) the live view falls back to the normal Results card. */
+ if(fightDesk.view==='live'&&!(window.BEFNLiveEvent&&window.BEFNLiveEvent.shows(fightDesk.liveId))){fightDesk.view='results';history.replaceState(null,'','#fights/results');}
+ return renderFrame('<section class="fights-unified">'+fightsHeading()+renderFightsControls()+'<div id="fights-active-content" role="tabpanel">'+renderFightsContent()+'</div></section>');}
 function renderCalendar(){return renderFights();}
 function renderGrapplingEvents(underOtherSports){
  const horizon=window.FightTime.dayKey(new Date(Date.now()+42*86400000));
@@ -487,15 +508,22 @@ function newsFighterNames(){
  newsNameIndex=(D.fighters||[]).filter(f=>f&&f.id&&known.has(f.name)).map(f=>({name:f.name,id:f.id}));
  return newsNameIndex;
 }
+/* MMA news, UFC first (owner, 1 Dec 2026, decision 1; assets/mma-filter.js): the main feed keeps UFC stories,
+   any story naming an Australian or New Zealand fighter, and general MMA; other promotions' stories move to
+   "Elsewhere" (one tap), and up to three that name a UFC-roster fighter sit in a "Big names elsewhere" box. */
+const mmaLayer=a=>a.sport!=='mma'||!window.BEFNMMAFilter?'main':window.BEFNMMAFilter.layer(a);
 function newsFrontModel(){
- const view=newsView(),now=Date.now();
- const pool=view==='sumo'?[]:(desk.articles||[]).filter(headlineEligible).filter(a=>a.sport==='boxing'||a.sport==='mma').filter(a=>view==='all'||a.sport===view).filter(a=>Date.parse(a.publishedAt)<=now+30*60*1000);
+ const view=newsView(),now=Date.now(),promo=view==='mma'&&state.newsPromo==='else'?'else':'main';
+ if(view==='mma')whenMMAFilterReady();
+ const base=view==='sumo'?[]:(desk.articles||[]).filter(headlineEligible).filter(a=>a.sport==='boxing'||a.sport==='mma').filter(a=>view==='all'||a.sport===view).filter(a=>Date.parse(a.publishedAt)<=now+30*60*1000);
+ const pool=base.filter(a=>promo==='else'?mmaLayer(a)!=='main':mmaLayer(a)==='main');
+ const elsewhere=view==='mma'&&promo==='main'?base.filter(a=>mmaLayer(a)==='big').sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,3):[];
  const clusters=window.BEFNNewsFront.buildClusters(pool,desk.deduplication,window.BEFNNewsClusters);
  const sumo=window.BEFNNewsPage.usableLanguageStories(desk.language,'sumo');
  const updatedAt=view==='sumo'?(desk.language&&desk.language.lastSuccessfulAt):desk.lastSuccessfulAt;
- return {view,sort:state.newsSort==='covered'?'covered':'latest',page:state.newsPage,clusters,sumo,updatedAt,names:newsFighterNames(),now,loading:!desk.articles.length&&!desk.error};
+ return {view,sort:state.newsSort==='covered'?'covered':'latest',page:state.newsPage,clusters,sumo,updatedAt,names:newsFighterNames(),now,loading:!desk.articles.length&&!desk.error,promo,elsewhere};
 }
-function renderNewsFeed(){return window.BEFNNewsFront.feedHTML(newsFrontModel(),{esc,safeURL});}
+function renderNewsFeed(){return window.BEFNNewsFront.feedHTML(newsFrontModel(),{esc,safeURL,localImages:window.BEFNLocalImages});}
 document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'){const w=i.closest('.lp-col-photo,.lp-lead-photo,.lp-fixture-art,.lp-latest-photo');if(w){const row=w.parentElement;w.remove();if(row&&row.classList)row.classList.remove('has-art');}}},true);
 const landing={results:null,cutouts:null,featured:null,sumoIndex:null,sumoReleases:null,sumoPhoto:'',events:[],videos:[],started:false};
 /* Front page hero rotates by sport, one step per visit (owner, 24 Nov 2026). */
@@ -511,8 +539,8 @@ function loadSumoPhoto(){
 }
 function loadLandingExtras(){
  if(landing.started)return;landing.started=true;
- Promise.all([deskJSON('data/upcoming-cards.json').catch(()=>null),deskJSON('data/results.json').catch(()=>null),fetch('data/ufc-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/fight-film.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/boxing-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sport-overview-featured.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sumo/basho-archive/index.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sumo/banzuke-release-dates.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/mma-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),window.BEFNCutoutFit?window.BEFNCutoutFit.load():null]).then(([u,r,c,f,bx,ft,si,sr,mm])=>{landing.featured=ft;landing.sumoIndex=si;landing.sumoReleases=sr;loadSumoPhoto();
-  landing.events=u&&Array.isArray(u.events)?u.events:[];landing.results=r;landing.cutouts=window.BEFNLanding.mergeCutouts([['assets/img/ufc-cutouts/',c],['assets/img/boxing-cutouts/',bx],['assets/img/mma-cutouts/',mm]]);landing.videos=f&&Array.isArray(f.videos)?f.videos:[];
+ Promise.all([deskJSON('data/upcoming-cards.json').catch(()=>null),deskJSON('data/results.json').catch(()=>null),fetch('data/ufc-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/fight-film.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/boxing-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sport-overview-featured.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sumo/basho-archive/index.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sumo/banzuke-release-dates.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/mma-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),window.BEFNCutoutFit?window.BEFNCutoutFit.load():null,window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([u,r,c,f,bx,ft,si,sr,mm])=>{landing.featured=ft;landing.sumoIndex=si;landing.sumoReleases=sr;loadSumoPhoto();
+  landing.events=u&&Array.isArray(u.events)?u.events:[];landing.results=r;landing.cutouts=window.BEFNCutoutStd?window.BEFNCutoutStd.remap(window.BEFNLanding.mergeCutouts([['ufc',c],['boxing',bx],['mma',mm]])):null;landing.videos=f&&Array.isArray(f.videos)?f.videos:[];
   const target=document.getElementById('main');if((!location.hash||location.hash==='#home')&&target)target.innerHTML=renderLanding(true);
  });
 }
@@ -522,14 +550,22 @@ function loadChampionPhotos(){
  fetch('data/ufc-champion-photo-register.json').then(r=>r.ok?r.json():null).catch(()=>null).then(reg=>{landing.championPhotos=reg;
   const target=document.getElementById('main');if(reg&&activeSport()==='mma'&&(!location.hash||location.hash==='#home')&&target)target.innerHTML=renderLanding(true);});
 }
+/* The MMA layers need the fighter country list (assets/mma-filter.js): draw the MMA Overview or News again once it is in. */
+var mmaFilterWait=false;
+function whenMMAFilterReady(){
+ const mf=window.BEFNMMAFilter;if(!mf||mf.isReady()||mmaFilterWait)return;mmaFilterWait=true;
+ mf.ready.then(()=>{const t=document.getElementById('main');if(!t||activeSport()!=='mma')return;
+  if((!location.hash||location.hash==='#home')&&t.querySelector('.sov-mma'))t.innerHTML=renderLanding(true);
+  else if(location.hash.startsWith('#news')&&t.querySelector('.nwa')&&!t.querySelector('.nwa [aria-expanded="true"]')){const y=scrollY;t.innerHTML=renderHome();scrollTo(0,y);}});
+}
 function renderLanding(skipLoad){
  if(!skipLoad)loadLandingExtras();
- if(activeSport()==='mma')loadChampionPhotos();
+ if(activeSport()==='mma'){loadChampionPhotos();whenMMAFilterReady();}
  const leads=newsLeads(),h=newsPageHelpers();
  const stories=newsFeedItems().concat(leads.map(l=>l.story)).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  if(['boxing','mma'].includes(activeSport())&&window.BEFNSportOverview){
   /* A sport's Overview (owner, 24 Nov 2026). News comes from the same verified desk as the front page. */
-  return renderFrame(window.BEFNSportOverview.build({area:activeSport(),now:Date.now(),events:landing.events,results:landing.results,cutouts:landing.cutouts,featured:landing.featured,champions:window.COMBAT_DATA&&window.COMBAT_DATA.champions,championPhotos:landing.championPhotos,stories},{esc,safeURL,localImage:(n,k)=>window.BEFNLocalImages?window.BEFNLocalImages.url(n,k):'',poster:id=>(window.BEFNLocalPosters&&window.BEFNLocalPosters[id])||null})+updatedLine());
+  return renderFrame(window.BEFNSportOverview.build({area:activeSport(),now:Date.now(),live:activeSport()==='mma'&&window.BEFNLiveEvent?window.BEFNLiveEvent.live().map(c=>window.BEFNLiveEvent.entryHTML(c,Date.now(),window.BEFNLiveEvent.helpers())).join(''):'',events:landing.events,results:landing.results,cutouts:landing.cutouts,featured:landing.featured,champions:window.COMBAT_DATA&&window.COMBAT_DATA.champions,championPhotos:landing.championPhotos,stories},{esc,safeURL,localImage:(n,k)=>window.BEFNLocalImages?window.BEFNLocalImages.url(n,k):'',poster:id=>(window.BEFNLocalPosters&&window.BEFNLocalPosters[id])||null})+updatedLine());
  }
  if(activeSport()==='all'&&window.BEFNSportOverview){
   /* The all-sports front page in the Overview design (owner, 24 Nov 2026, design A). */
@@ -545,17 +581,18 @@ const updatedLine=()=>desk.lastSuccessfulAt&&agoText(desk.lastSuccessfulAt)?'<p 
 function renderHome(){
  /* MMA keeps its direct link to MMA Junkie, whose stories reach the feed through a search index. */
  const junkie=newsView()==='mma'?'<p class="nwa-more-link"><a class="nwa-pill news-publisher-link" href="https://mmajunkie.usatoday.com/" target="_blank" rel="noopener noreferrer">More at MMA Junkie ↗</a></p>':'';
- return renderFrame(window.BEFNNewsFront.pageHTML(newsFrontModel(),{esc,safeURL}).replace(/<\/div>$/,junkie+'</div>')+window.BEFNCoverage.panel(activeSport()));
+ return renderFrame(window.BEFNNewsFront.pageHTML(newsFrontModel(),{esc,safeURL,localImages:window.BEFNLocalImages}).replace(/<\/div>$/,junkie+'</div>')+window.BEFNCoverage.panel(activeSport()));
 }
 /* A top-section photo that fails to load: draw the page again without it, keeping the scroll position. */
 document.addEventListener('befn:news-photo-failed',()=>{if(!location.hash.startsWith('#news'))return;const t=document.getElementById('main'),y=scrollY;if(t&&t.querySelector('.nwa')&&!t.querySelector('.nwa [aria-expanded="true"]')){t.innerHTML=renderHome();scrollTo(0,y);}});
 /* News chips: All, Boxing and MMA set the site's sport (the top bar follows); Sumo is #news/sumo. Latest / Most covered reorder. */
 document.addEventListener('click',e=>{
- const sp=e.target.closest('[data-nwa-sport]'),so=e.target.closest('[data-nwa-sort]');
- if(!sp&&!so)return;
+ const sp=e.target.closest('[data-nwa-sport]'),so=e.target.closest('[data-nwa-sort]'),pr=e.target.closest('[data-nwa-promo]');
+ if(!sp&&!so&&!pr)return;
  const target=document.getElementById('main');
  const redraw=sel=>{if(target){target.innerHTML=renderHome();target.querySelector(sel)?.focus({preventScroll:true});}};
  state.newsPage=1;
+ if(pr){state.newsPromo=pr.dataset.nwaPromo==='else'?'else':'main';redraw('.nwa-promo [data-nwa-promo="'+state.newsPromo+'"]');return;}
  if(so){state.newsSort=so.dataset.nwaSort==='covered'?'covered':'latest';redraw('[data-nwa-sort="'+state.newsSort+'"]');return;}
  const v=sp.dataset.nwaSport;
  if(v==='sumo'){if(location.hash!=='#news/sumo')history.replaceState(null,'','#news/sumo');pageHash='#news/sumo';redraw('[data-nwa-sport="sumo"]');return;}
@@ -857,6 +894,8 @@ function talkCard(p,hot){
 function talkExpand(idx){
  const p=talkShown[Number(idx)],body=document.querySelector('[data-talk-body="'+idx+'"]');if(!p||!body)return false;
  body.innerHTML='<div class="talk-native-card">'+originalTalkPost(p)+'</div>';
+ /* Once the platform's own post loads it carries the author, time and likes, so BEFN's header and footer
+    step aside (fight-talk-cards.css, .tk-card:has(iframe)) and the post is not shown inside a second card. */
  document.querySelector('button[data-talk-show="'+idx+'"]')?.remove();return true;
 }
 let talkObserver=null;
@@ -1014,6 +1053,7 @@ function recentTalkPosts(windowDays=7){
   // Generic publisher-linked embeds lack readable on-page text and can render as empty frames.
   // Native embeds may contain the original caption even when the feed lacks text.
   const time=Date.parse(p?.postedAt||(p?.nativeEmbed?p?.sourceLinkedAt:''));
+  if(window.BEFNTalkFilters?.isJapanese(p?.quote||p?.summary))continue;
   if(p?.type!=='post'||!Object.hasOwn(talkPlatforms,p.platform)||!Object.hasOwn(talkSports,p.sport)||p.sport==='all'||typeof p.name!=='string'||!p.name.trim()||typeof (p.quote||p.summary)!=='string'||(!(p.quote||'').trim()&&!p.nativeEmbed)||!Number.isFinite(time)||time<now-windowDays*24*60*60*1000||time>now+30*60*1000)continue;
   try{
    const url=new URL(p.url);
@@ -1318,7 +1358,7 @@ if(location.hash.startsWith('#fighter/')){const fid=decodeURIComponent(location.
  if(pageShown&&main.children.length){openFighter(fid);return;}
  const sp=fighterSport(fid);
  if(sp&&activeSport()!==sp&&window.BEFNSport?.set){window.BEFNSport.set(sp);if(activeSport()===sp)return;}
- key='fighters';pageHash='#fighters';}else if(dialog?.open){/* Back, or a tab, leaves the profile: close it so it does not sit over the new page. */pendingFighter='';shownFighterId='';fighterOpener=null;dialog.close?.();if(dialog.open)dialog.removeAttribute('open');}const fr=window.BEFNFightsRoute&&window.BEFNFightsRoute.parse(location.hash);if(fr){fightDesk.view=fr.view;if(location.hash!==fr.canonical)history.replaceState(null,'',fr.canonical);key='fights';}const all=['home','news','champions','fighters','leaderboards','social','fights','highlights','analysis','predictions'];if(!all.includes(key))key='home';/* The front page is the only all-sports page (owner, 28 Nov 2026): a section opened with "all" moves to the last sport; the sport change re-runs navigate(). */if(key!=='home'&&activeSport()==='all'&&window.BEFNSport?.last){window.BEFNSport.set(window.BEFNSport.last());if(activeSport()!=='all')return;}const pages={home:renderLanding,news:renderHome,champions:renderChampions,fighters:renderFighters,leaderboards:renderLeaderboards,social:renderSocial,fights:renderFights,highlights:renderHighlights,analysis:renderAnalysis,predictions:renderPredictions};const sub=document.getElementById('sh-sub');if(sub)sub.innerHTML=subNavHTML(key);main.innerHTML=pages[key]();syncFighterPortraits(main);if(key==='highlights')window.FightFilm.load();hydrateTalkEmbeds();document.querySelectorAll('[data-nav]').forEach(x=>{const yes=x.dataset.nav===(navGroup[key]||key)&&!(key==='home'&&activeSport()==='all');x.classList.toggle('active',yes);if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(location.hash.startsWith('#fighter/')){openFighter(decodeURIComponent(location.hash.slice(9)))}else pageHash=location.hash||'#home';pageShown=true;window.scrollTo({top:0,behavior:'instant'});hydrateMissingPortraits().catch(()=>{});if(key==='social'&&!liveTalk.loading&&Date.now()-liveTalk.lastAttempt>10*60*1000)loadLiveTalk().catch(()=>{});}
+ key='fighters';pageHash='#fighters';}else if(dialog?.open){/* Back, or a tab, leaves the profile: close it so it does not sit over the new page. */pendingFighter='';shownFighterId='';fighterOpener=null;dialog.close?.();if(dialog.open)dialog.removeAttribute('open');}const fr=window.BEFNFightsRoute&&window.BEFNFightsRoute.parse(location.hash);if(fr){fightDesk.view=fr.view;fightDesk.liveId=fr.view==='live'?fr.id||'':'';fightDesk.resultId=fr.view==='results'?fr.id||'':'';if(location.hash!==fr.canonical)history.replaceState(null,'',fr.canonical);key='fights';}const all=['home','news','champions','fighters','leaderboards','social','fights','highlights','analysis','predictions'];if(!all.includes(key))key='home';/* The front page is the only all-sports page (owner, 28 Nov 2026): a section opened with "all" moves to the last sport; the sport change re-runs navigate(). */if(key!=='home'&&activeSport()==='all'&&window.BEFNSport?.last){window.BEFNSport.set(window.BEFNSport.last());if(activeSport()!=='all')return;}const pages={home:renderLanding,news:renderHome,champions:renderChampions,fighters:renderFighters,leaderboards:renderLeaderboards,social:renderSocial,fights:renderFights,highlights:renderHighlights,analysis:renderAnalysis,predictions:renderPredictions};const sub=document.getElementById('sh-sub');if(sub)sub.innerHTML=subNavHTML(key);main.innerHTML=pages[key]();syncFighterPortraits(main);if(key==='highlights')window.FightFilm.load();hydrateTalkEmbeds();document.querySelectorAll('[data-nav]').forEach(x=>{const yes=x.dataset.nav===(navGroup[key]||key)&&!(key==='home'&&activeSport()==='all');x.classList.toggle('active',yes);if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(location.hash.startsWith('#fighter/')){openFighter(decodeURIComponent(location.hash.slice(9)))}else pageHash=location.hash||'#home';pageShown=true;window.scrollTo({top:0,behavior:'instant'});hydrateMissingPortraits().catch(()=>{});if(key==='social'&&!liveTalk.loading&&Date.now()-liveTalk.lastAttempt>10*60*1000)loadLiveTalk().catch(()=>{});}
 document.addEventListener('click',e=>{
  const fightButton=e.target.closest('button[data-fights-view],button[data-fights-promotion]');
  if(fightButton){
@@ -1326,7 +1366,7 @@ document.addEventListener('click',e=>{
    /* From the Fight film page, a tab opens the Fights page at that view. */
    if(!window.BEFNFightsRoute?.parse(location.hash)){location.hash=h;return;}
    if(location.hash!==h)history.replaceState(null,'',h);}
-  if(fightButton.dataset.fightsPromotion)fightDesk.promotion=fightButton.dataset.fightsPromotion;
+  if(fightButton.dataset.fightsPromotion)fightDesk.promotion=window.BEFNMMAFilter?window.BEFNMMAFilter.mode(fightButton.dataset.fightsPromotion):fightButton.dataset.fightsPromotion;
   main.innerHTML=renderFights();
   if(fightButton.dataset.fightsView)main.querySelector('[data-fights-view="'+fightDesk.view+'"]')?.focus({preventScroll:true});
   else main.querySelector('[data-fights-promotion="'+fightDesk.promotion+'"]')?.focus({preventScroll:true});
@@ -1417,6 +1457,8 @@ document.addEventListener('load',e=>{const img=e.target;if(img.tagName!=='IMG')r
  const ratio=img.naturalWidth/Math.max(1,img.naturalHeight);if(ratio<.69&&img.closest('.fighter-image,.dialog-bio,.card-photo'))img.classList.add('photo-contain');
 if(ratio<.8&&img.closest('.thumb'))img.style.objectPosition='50% 6%';},true);
 window.addEventListener('hashchange',navigate);
+/* A UFC card going live or ending redraws the page the reader is on (assets/live-event.js), keeping the scroll. */
+window.BEFNLiveEvent?.setRerender(()=>{const h=location.hash,y=scrollY;if(window.BEFNFightsRoute?.parse(h)){if(document.querySelector('#fights-active-content details[open]'))return;main.innerHTML=renderFights();scrollTo(0,y);}else if((!h||h==='#home')&&activeSport()==='mma'&&main.querySelector('.sov-mma')){main.innerHTML=renderLanding(true);scrollTo(0,y);}});
 // Closing a profile opened from an address (a link or a deep link) gives the address back to the page behind it, so
 // the same name opens again and reloading shows that page.
 /* The dialog's close event arrives a moment after it closes. If another profile was opened in that moment (its #fighter/
