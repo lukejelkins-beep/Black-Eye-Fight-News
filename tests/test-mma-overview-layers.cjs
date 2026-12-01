@@ -56,10 +56,11 @@ const h={esc,safeURL:x=>/^https:|^assets\/|^#/.test(x)?esc(x):'#',localImage:()=
  assert.deepEqual(L.stories.map(a=>a.title),['UFC 335 loses a fight']);
  assert.deepEqual(L.elsewhere.map(x=>x.kind==='card'?x.event.id:x.story.title),['raf','Arman Tsarukyan to compete in RAF Wrestling'],'Big names: cards with UFC-roster names within 3 weeks, then stories; at most three');
  assert.ok(!L.elsewhere.some(x=>x.kind==='card'&&x.event.id==='ksw1'),'A title fight with no known name is not a big name (owner, 1 Dec 2026)');
- assert.equal(L.elsewhere[0].promo,'ksw');
+ assert.equal(L.elsewhere[0].promo,'rizin','A card in the box opens the Fights page on its own promotion');
  const html=O.build(ctx,h);
  assert.match(html,/<h2>Big names elsewhere<\/h2><a href="#fights" data-mma-promo="else">Elsewhere ›<\/a>/);
- assert.match(html,/data-mma-promo="ksw"/);
+ assert.match(html,/data-mma-promo="rizin"/);
+ assert.doesNotMatch(html,/data-mma-promo="ksw"/,'The KSW title fight with no known name is not shown');
  assert.doesNotMatch(html,/Some One vs Another Two/,'A routine non-UFC card is off the Overview');
  assert.doesNotMatch(html,/Nik Bagley/,'A routine non-UFC result is off the Overview');
  assert.match(html,/Robert Whittaker vs Someone Else/);
