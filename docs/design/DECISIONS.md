@@ -2,6 +2,16 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-01 — Fights page: MMA opens on the UFC, with a UFC · Australians · Elsewhere switch
+- **Owner:** decision 1 of the MMA site review ("UFC first, in layers") with filter style B ("three-way switch"), recorded on the research branch (PR #663). Replaces the 24 Nov "MMA covers every promotion we hold … All first" chip row on the Fights page; every promotion stays one tap away.
+- **How:** new `assets/mma-filter.js` (loaded before Results and Upcoming) holds the modes and the match rule; `assets/app-inline-2.js` opens MMA on `ufc` and draws the switch; `assets/upcoming-cards.js` and `assets/results.js` filter through it.
+  - **UFC** (default): UFC cards and results only.
+  - **Australians:** any promotion, any card with a fighter `data/ufc-fighter-countries.json` lists as `au` or `nz` (29 fighters today). An upcoming card shows in full; Results keeps only those fighters' bouts. The list covers the UFC roster, so a former UFC fighter on a PFL card counts and an Australian who never fought in the UFC is not listed yet.
+  - **Elsewhere:** everything outside the UFC, with a chip row: All, PFL, ONE, KSW, RIZIN, Cage Warriors.
+- **Looks:** the switch is a dark bar like the Upcoming / Results switch beside it, at most 480 px wide; the selected part is MMA amber (the sport colour in the MMA area, per DIRECTION.md), not the mock-up's red. Elsewhere's chips are the existing chip style.
+- **Not in this change:** the MMA Overview (still every promotion) and the news river. They follow as their own PRs.
+- **Checked:** Chromium at 390 and 1280 px with the real card and results data: opens on UFC (UFC 335, UFC Riyadh …); Australians shows UFC 335 and Salkilld vs Saint Denis upcoming, and Stirling and Nolan results; Elsewhere shows KSW, ONE and PFL cards; PFL narrows to PFL Lyon and PFL results. No page errors, no sideways scroll. New `tests/test-mma-filter.cjs` passes; all other `tests/*.cjs` give the same result as `main` (two fail there too). Not checked: Safari, a real phone. — Claude, owner decision 2026-12-01 — awaiting owner "Merge N".
+
 ## 2026-11-30 — Ratings and career highs for retired UFC fighters
 - **Owner:** "Can you also create befn, striking, grappling etc ratings for all retired fighters and give them the career highs etc".
 - **Method:** `scripts/build-ufc-retired-ratings.py` runs one point-in-time statistics build per UFC event date on which a retired fighter fought (683 dates, 2000–2023), with the UFC history since 2000 counted, and keeps each retired fighter's rating after every fight: BEFN score, striking, grappling, wrestling and results, as percentiles and ranks against the fighters active then. Same method as the active fighters' score history, today's model throughout. 1,632 retired fighters have points; 1,087 were established at some point. Ages and pre-UFC records are known only for today's roster, so retired fighters get neither adjustment. `data/ufc-retired-ratings.json` (6.7 MB, read by the build only, not published); refreshed monthly by `.github/workflows/refresh-ufc-retired-ratings.yml` (about 90 minutes).
