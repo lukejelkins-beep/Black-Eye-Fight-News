@@ -6,7 +6,11 @@
   'use strict';
   const KEY='befn-alerts-v1', NOW=()=>Date.now();
   const TOPICS={news:'Breaking fight news',results:'Confirmed fight results',upcoming:'New upcoming cards'};
-  const DEFAULT={news:false,results:false,upcoming:false};
+  /* Event alerts (owner, 1 Dec 2026): push only, sent by scripts/send-event-alerts.py to readers tagged '1'.
+     Numbered UFC events and any card with an Australian fighter. Shown only once push is connected. */
+  const EVENT_TOPICS={mainCard:'Main card starting',eventResult:'Result posted'};
+  const TAG={news:'befn_news',results:'befn_results',upcoming:'befn_upcoming',mainCard:'befn_main_card',eventResult:'befn_event_result'};
+  const DEFAULT={news:false,results:false,upcoming:false,mainCard:false,eventResult:false};
   let settings={...DEFAULT};
   try{const value=JSON.parse(localStorage.getItem(KEY)||'{}');for(const key of Object.keys(DEFAULT))settings[key]=value[key]===true;}catch{}
   const history=[];
@@ -18,7 +22,7 @@
   const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   function sync(){
     try{localStorage.setItem(KEY,JSON.stringify(settings));}catch{}
-    if(sdk)sdk.User.addTags({befn_news:settings.news?'1':'0',befn_results:settings.results?'1':'0',befn_upcoming:settings.upcoming?'1':'0'});
+    if(sdk)sdk.User.addTags(Object.fromEntries(Object.entries(TAG).map(([key,tag])=>[tag,settings[key]?'1':'0'])));
   }
   function saveNews(kind,message,href){
     if(!settings[kind]||NOW()-lastAlert[kind]<180000)return;
@@ -118,12 +122,18 @@
     add('h2','Fight alerts',box);
     add('p','Choose the updates you want. In-app alerts appear when this website is open; background push needs a connected delivery service.',box);
     const status=add('p',appId?'Preparing device notifications…':'In-app alerts are available. Background push is not yet connected.',box,'befn-alerts-status');
-    for(const [key,title] of Object.entries(TOPICS)){
+    const row=(key,title)=>{
       const label=document.createElement('label');label.className='befn-alerts-row';
       const cb=document.createElement('input');cb.type='checkbox';cb.checked=settings[key];
       cb.addEventListener('change',()=>{settings[key]=cb.checked;sync();poll();});
       const text=document.createElement('span');text.textContent=title;
       label.append(cb,text);box.append(label);
+    };
+    for(const [key,title] of Object.entries(TOPICS))row(key,title);
+    if(appId){
+      add('h3','Event alerts',box);
+      add('p','Numbered UFC events and any card with an Australian fighter. Sent as push to this device.',box);
+      for(const [key,title] of Object.entries(EVENT_TOPICS))row(key,title);
     }
     if(appId){
       const action=add('button','Enable push on this device',box);action.type='button';
@@ -182,5 +192,5 @@
       document.head.append(script);
     });
   }
-  if(Object.values(settings).some(Boolean))poll();
+  if(Object.keys(TOPICS).some(key=>settings[key]))poll();
 })();

@@ -2,6 +2,12 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-01 — Event push alerts: "Main card starting" and "Result posted"
+- **Owner** (1 Dec 2026): "Event alerts: yes, 'main card starting' and 'result posted', for numbered UFC events and any card with an Australian fighter, through the existing OneSignal Alerts." Spoiler-safe wording: not now, so result alerts name the winner and method ("Result: Oliveira def. Lopes (KO/TKO R2)").
+- **Done:** `scripts/send-event-alerts.py` and `.github/workflows/send-event-alerts.yml` send through the OneSignal REST API to readers tagged `befn_main_card` / `befn_event_result` = 1. Main card: from 10 min before to 45 min after the UFC.com main-card time; result: the main event and every Australian's bout on an in-scope card. Times in Sydney time. Sent-log `data/event-alerts-state.json` (not published); first run sends no existing result. Dry run until the owner adds the `ONESIGNAL_REST_API_KEY` secret. Ops note: `docs/event-alerts.md`.
+- **Alerts panel** (`assets/notifications.js`): an "Event alerts" group with two boxes, off by default, using the panel's existing rows and heading. It appears only when push is connected (a OneSignal app ID), so readers never see a choice that cannot work. No new styles or animation.
+- **Open for the owner:** whether New Zealanders count (they do not now; the Fights page marks both AUS and NZ); boxing cards with Australians (e.g. Tszyu) are not covered, as there is no boxing country list; a card with many Australians (Sydney) sends one result alert per Australian bout. — Claude, owner decision 2026-12-01 — draft PR, branch `claude/event-alerts`.
+
 ## 2026-12-01 — One set of navigation icons and one header shape on every sport
 - **Owner** (1 Dec 2026, iPhone screenshots of the MMA Fighters hub and the Sumo Rikishi page): "ensure there is consistency in icons across the site on mobile and desktop - sumo looks very different and I think the mma areas are more refined".
 - **Found:** the Sumo phone tab bar kept its own copy of the icons and drew Overview with the News page icon (the main site uses a house); Sumo's phone tabs had no News although its desktop row does; the Sumo top bar had no grain while the main site's did; the desktop section row and sport buttons were full pills on Boxing and MMA but 8 px on Sumo since this morning.

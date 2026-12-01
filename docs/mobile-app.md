@@ -48,7 +48,7 @@ The Alerts panel lets a reader choose breaking news, confirmed results, and new 
 1. Create a OneSignal Web Push project for the visitor origin `https://blackeyefightnews.com.au`.
 2. Add its **public Web App ID** to `assets/push-config.js` as `oneSignalAppId`. Never place a OneSignal REST API key or secrets in website files.
 3. The website contains the dedicated `/push/OneSignalSDKWorker.js` for OneSignal, separate from the PWA root `/sw.js`. Configure OneSignal for that path/scope.
-4. In OneSignal, configure actual sending of notifications by editorial approval or trusted event automation. Topic tags are `befn_news`, `befn_results`, `befn_upcoming` with values `1` or `0`. **No push will reach users until sends are configured and tested.**
+4. In OneSignal, configure actual sending of notifications by editorial approval or trusted event automation. Topic tags are `befn_news`, `befn_results`, `befn_upcoming`, `befn_main_card` and `befn_event_result` with values `1` or `0`. The last two are sent automatically by `.github/workflows/send-event-alerts.yml` (see `docs/event-alerts.md`). **No push will reach users until sends are configured and tested.**
 5. Test iPhone home-screen app (iOS 16.4+), Android and desktop using consent-based prompts. iPhone Safari browser tab alone cannot receive mobile Web Push; the PWA must be installed on the Home Screen.
 6. Validate source dates/accuracy before sending alerts. Do not blast duplicate headlines or unsourced results.
 

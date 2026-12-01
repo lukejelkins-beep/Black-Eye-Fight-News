@@ -1,0 +1,86 @@
+name: Send event push alerts
+# "Main card starting" and "Result posted" push alerts through OneSignal for numbered UFC events
+# and any MMA card with an Australian fighter (owner, 1 Dec 2026). scripts/send-event-alerts.py
+# decides what is due from the data the site already publishes and exits in about a second when
+# nothing is (most runs). Cost: a sparse checkout of five files and system Python, no setup or
+# installs; the repository is public, so Actions minutes are free. No paid API is called.
+#
+# Secrets (Settings > Secrets and variables > Actions):
+#   ONESIGNAL_REST_API_KEY  required to send. Without it every run is a dry run that prints
+#                           what it would send and passes.
+#   ONESIGNAL_APP_ID        optional; otherwise the public app ID in assets/push-config.js.
+on:
+  schedule:
+    # Every 10 minutes Friday to Monday (UTC), when cards run and results land; every 30
+    # minutes midweek. "Main card starting" is sent from 10 minutes before to 45 after the
+    # official start, so a late GitHub tick still sends it, and never later than that.
+    - cron: '4-59/10 * * * 0,1,5,6'
+    - cron: '4-59/30 * * * 2,3,4'
+  workflow_run:
+    # Check right after results are published, so "Result posted" follows within minutes.
+    workflows: ['Refresh fight card results', 'Import finished UFC cards into results']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Print what would be sent; send nothing'
+        type: boolean
+        default: true
+      test_to:
+        description: 'OneSignal subscription ID: send one [Test] alert to this device only'
+        type: string
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  # One run at a time, never cancelled mid-send: the sent-log must be committed before the next run.
+  group: send-event-alerts
+  cancel-in-progress: false
+jobs:
+  alerts:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts/send-event-alerts.py
+            data/upcoming-cards.json
+            data/results.json
+            data/ufc-fighter-countries.json
+            data/event-alerts-state.json
+            assets/push-config.js
+          sparse-checkout-cone-mode: false
+      - name: Send due alerts (dry run without the OneSignal key)
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          TEST_TO: ${{ inputs.test_to }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "${DRY_RUN:-false}" = "true" ]; then args+=(--dry-run); fi
+          if [ -n "${TEST_TO:-}" ]; then args+=(--test-to "$TEST_TO"); fi
+          python3 scripts/send-event-alerts.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit the sent-log
+        # Runs even when one send failed, so the alerts that did go out are never sent twice.
+        if: always() && !inputs.test_to
+        run: |
+          set -euo pipefail
+          [ -f data/event-alerts-state.json ] || exit 0
+          git add data/event-alerts-state.json
+          if git diff --cached --quiet; then echo 'Sent-log unchanged'; exit 0; fi
+          git config user.name 'Event alerts'
+          git config user.email 'event-alerts-bot@users.noreply.github.com'
+          # [skip render]: the sent-log is not published, so no site deploy is needed.
+          git commit -q -m 'Record sent event alerts [skip render]'
+          for attempt in 1 2 3; do
+            if git push -q origin HEAD:main; then exit 0; fi
+            git pull -q --rebase origin main
+          done
+          echo 'Push failed after three attempts' >&2
+          exit 1
