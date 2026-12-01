@@ -45,7 +45,7 @@ jobs:
         run: python -m pip install numpy
       - name: Restore UFC odds history (private cache)
         id: history
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .cache/ufc-odds-history.json
           key: ufc-odds-history-none
