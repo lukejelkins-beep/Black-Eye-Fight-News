@@ -970,6 +970,19 @@
   g.innerHTML=totalsData.stats.map(t=>'<option value="'+escapeHTML(t.id)+'">'+escapeHTML(t.label)+'</option>').join("");
   metric.appendChild(g);metric.value=boardState.metric;
  }
+ // The All-time view's career-high boards in the full-table menu, usable only there (as Ratings are only on the roster).
+ const HIGH_IDS=()=>allData?allData.totals.stats.filter(t=>t.group==="Career highs").map(t=>t.id):[];
+ function addHighsOptions(root,on){
+  const metric=root.querySelector("#befn-board-metric");
+  if(!metric||!allData)return;
+  let g=metric.querySelector('optgroup[data-highs]');
+  if(!g&&HIGH_IDS().length){
+   g=document.createElement("optgroup");g.label="Career highs (All-time)";g.dataset.highs="true";
+   g.innerHTML=allData.totals.stats.filter(t=>t.group==="Career highs").map(t=>'<option value="'+escapeHTML(t.id)+'">'+escapeHTML(t.label)+'</option>').join("");
+   metric.appendChild(g);metric.value=boardState.metric;
+  }
+  if(g)g.disabled=!on;
+ }
  const boardWaiters=[];
  function boardDone(){
   // Card snapshots drawn before the ratings arrived are redrawn with the Scores tab (open ones stay open).
@@ -1045,6 +1058,8 @@
     boardState.scope=sc.dataset.boardScope;
     // Ratings are the active roster's only: All-time opens on a statistics board.
     if(boardState.scope==="alltime"){if(!totalStat(boardState.metric)&&!boardData.stats.some(x=>x.id===boardState.metric))boardState.metric="slpm";metric.value=boardState.metric;loadAll();}
+    // Career highs are All-time only: back on the active roster their board falls back to the BEFN score.
+    else if(HIGH_IDS().includes(boardState.metric)){boardState.metric="overall";metric.value="overall";}
     showBoard(root);return;
    }
    if(more){boardState.recordsOpen=!boardState.recordsOpen;const sec=more.closest(".befn-records");
@@ -1117,7 +1132,7 @@
   const total=!rating&&totalStat(st.metric);
   if(total){
    // Totals: everyone with a UFC fight in the window, no minimum; a zero is not a place on the board.
-   const t=TD(),col=t.rowFields.indexOf(total.id),nCol=t.rowFields.indexOf(total.basis==="stat"?"statFights":"fights");
+   const t=TD(),col=t.rowFields.indexOf(total.id),nCol=t.rowFields.indexOf(total.basis==="high"?total.id+"Year":total.basis==="stat"?"statFights":"fights");
    rows=(t.rows[st.window]||[]).map(r=>({f:r[0],v:r[col],n:r[nCol],basis:total.basis})).filter(r=>r.v>0&&inBoardScope(fighters[r.f][2],st.division));
    rows.sort((a,b)=>b.v-a.v||String(fighters[a.f][1]).localeCompare(fighters[b.f][1]));
    let rank=0,prev=null;
@@ -1185,7 +1200,7 @@
    '<b class="befn-board-tag">UFC #'+officialRank+'</b>':'';
   return '<li class="'+(r.rank<=3?'befn-board-podium':r.rank<=10?'befn-board-topten':'')+'">'+
    '<span class="befn-board-place">'+r.rank+'</span>'+boardPhoto(name)+
-   '<span class="befn-board-name">'+who+tag+(unit==="chance"&&r.n<EARLY_UNDER?'<em class="befn-early">Early</em>':'')+'<small>'+(unit==="change"?r.n+' UFC '+(r.n===1?'fight':'fights')+' since then':r.basis==="fights"?r.n+' UFC '+(r.n===1?'fight':'fights'):r.n+' UFC '+(r.n===1?'fight':'fights')+' with full stats')+(division?' · <a href="#fighters" data-hub-division="'+escapeHTML(div)+'">'+escapeHTML(division)+'</a>':'')+'</small></span>'+
+   '<span class="befn-board-name">'+who+tag+(unit==="chance"&&r.n<EARLY_UNDER?'<em class="befn-early">Early</em>':'')+'<small>'+(unit==="change"?r.n+' UFC '+(r.n===1?'fight':'fights')+' since then':r.basis==="high"?'Peak in '+r.n:(r.basis==="fights"||r.basis==="top")?r.n+' UFC '+(r.n===1?'fight':'fights'):r.n+' UFC '+(r.n===1?'fight':'fights')+' with full stats')+(division?' · <a href="#fighters" data-hub-division="'+escapeHTML(div)+'">'+escapeHTML(division)+'</a>':'')+'</small></span>'+
    '<strong class="befn-board-value">'+escapeHTML(boardValue(r.v,unit))+'</strong></li>';
  }
  const shortDivision=div=>String(BD().divisions[div]||"").replace("Women's ","W ").replace("Light Heavyweight","Light heavy");
@@ -1199,9 +1214,9 @@
   const note=view.isRating?(view.isChange?"Points of win chance gained or lost since "+view.from+", fighters who fought since":
    metric==="overall"?"Out of 100 · 50 is an average UFC "+(s.division==="women"||String(s.division).startsWith("womens-")?"woman":s.division==="all"?"fighter":"man"):
    (metric==="form"?"Recent fights · better than this many in 100":"Career · better than this many in 100")):
-   view.isTotal?(view.basis==="fights"?"Every UFC fight":"Fights with full stats"):
+   view.isTotal?(view.basis==="high"?"Best while rated, after any UFC fight":view.basis==="top"?"Top rated man or woman after a UFC fight":view.basis==="fights"?"Every UFC fight":"Fights with full stats"):
    (stat?.unit==="pct"?"Share":stat?.unit==="signed"?"Per minute, + is better":"Rate")+(view.lower?" · lower is better":"");
-  const countNote=view.isChange?"(n) fights since":metric==="form"?"(n) recent fights":view.isTotal&&view.basis==="fights"?"(n) UFC fights":"(n) UFC fights with full stats";
+  const countNote=view.isChange?"(n) fights since":metric==="form"?"(n) recent fights":view.isTotal&&view.basis==="high"?"peak (year reached)":(view.isTotal&&(view.basis==="fights"||view.basis==="top"))?"(n) UFC fights":"(n) UFC fights with full stats";
   const rows=view.rows.slice(0,n);
   const body=rows.length?'<ol>'+rows.map(r=>{
    const [slug,name,div,officialRank,champion]=BD().fighters[r.f];
@@ -1209,7 +1224,9 @@
     '<a class="befn-bc-div" href="#fighters" data-hub-division="'+escapeHTML(div)+'">'+escapeHTML(shortDivision(div))+'</a>';
    const early=metric==="overall"&&!view.isChange&&Number.isFinite(r.n)&&r.n<EARLY_UNDER?'<em class="befn-early">Early</em>':'';
    const c=Number.isFinite(r.c)?r.c:r.n;
-   const count=Number.isFinite(c)?'<span class="befn-bc-n" title="'+c+' '+(c===1?'fight':'fights')+' counted">('+c+')</span>':'';
+   // A career high's bracket is the year it was reached: "peak 2017", so it does not read like the "(r. 2017)" beside it.
+   const count=!Number.isFinite(c)?'':r.basis==="high"?'<span class="befn-bc-n" title="Reached in '+c+'">peak '+c+'</span>':
+    '<span class="befn-bc-n" title="'+c+' '+(c===1?'fight':'fights')+' counted">('+c+')</span>';
    return '<li'+(r.rank<=3?' class="is-top"':'')+'><span class="befn-bc-place">'+r.rank+'</span><span class="befn-bc-name">'+boardLink(slug,name)+exChampMark(BD().fighters[r.f])+count+retiredMark(BD().fighters[r.f])+tag+early+'</span>'+
     '<b class="befn-bc-value">'+escapeHTML(boardValue(r.v,view.unit))+'</b></li>';
   }).join("")+'</ol>':'<p class="befn-bc-empty">'+(view.formLoading?'Loading Form…':'No fighters qualify yet.')+'</p>';
@@ -1251,9 +1268,13 @@
    '<li><b>Other plain numbers, 1 to 99</b> better than that many in 100 rated UFC fighters</li><li><em class="befn-early">Early</em> rated on 3 or 4 UFC fights</li>'+
    '<li><i>UFC #</i> the official UFC ranking, a media vote. BEFN rates from results and statistics, so the order can differ</li></ul>';
   // With a window pressed, the head says plainly that the ratings did not change (panel round 4: 41 of 50 asked).
-  const totals=totalsReady()?sec("Totals",win+" · "+scopeLabel(s.division),TD().stats.map(t=>boardCardHTML(t.id,s,10)),
+  // Career highs (owner, 1 Dec 2026): All-time only, their own group; the Totals group keeps the counts.
+  const highs=totalsReady()?TD().stats.filter(t=>t.group==="Career highs"):[];
+  const highsSec=highs.length?sec("Career highs","Best while rated, after any UFC fight since 2000 · "+scopeLabel(s.division),highs.map(t=>boardCardHTML(t.id,{...s,window:"career"},10)),
+   {key:'<p class="befn-bgroup-key">The best each fighter reached while rated, worked out today’s way from every UFC fight since November 2000. The BEFN score is out of 100, rated against the UFC fighters active at the time, with the year of the peak. Fights as BEFN’s #1 counts the UFC fights after which a fighter was the top rated man or woman in the UFC; the bracket is their UFC fights.</p>'}):'';
+  const totals=totalsReady()?sec("Totals",win+" · "+scopeLabel(s.division),TD().stats.filter(t=>t.group!=="Career highs").map(t=>boardCardHTML(t.id,s,10)),
    {key:'<p class="befn-bgroup-key">Wins and finishes count every UFC fight. Strikes, knockdowns, takedowns and control times count fights with full round-by-round statistics; the number in brackets is how many fights were counted.</p>'}):'';
-  if(allOn())return recordsHTML(s)+totals+
+  if(allOn())return recordsHTML(s)+highsSec+totals+
    Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,{...s,window:"career"},10)))).join("");
   return recordsHTML(s)+moved+sec("Ratings",scopeLabel(s.division)+" · UFC career"+(rw!=="career"?" · the time buttons change Who moved and the statistics, never the ratings":""),ratingCards,{key})+totals+
    Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,s,10)))).join("");
@@ -1328,6 +1349,7 @@
   root.querySelectorAll("[data-board-scope]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.boardScope===boardState.scope)));
   const ratingGroup=root.querySelector('#befn-board-metric optgroup[label="Ratings"]');
   if(ratingGroup)ratingGroup.disabled=wantAll;
+  addHighsOptions(root,wantAll);
   root.querySelectorAll("[data-board-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.boardView===boardState.view)));
   if(found){results.innerHTML=searchHTML(found);return;}
   if(wantAll&&!allData){
@@ -1348,7 +1370,7 @@
    (boardState.metric==="overall"&&!view.isChange?compareHTML(boardState):'')+
    (display.length?'<ol class="befn-board-list">'+display.map(r=>boardRowHTML(r,view.unit)).join("")+'</ol>':
     (view.formLoading?'<p class="befn-board-placeholder">Loading Form…</p>':'<p class="befn-board-placeholder">No fighters qualify for this board yet.</p>'))+
-   '<p class="befn-board-rule">'+(view.isRating?RATING_RULE():view.isTotal?(view.basis==="fights"?'Counts every UFC fight in this window.':
+   '<p class="befn-board-rule">'+(view.isRating?RATING_RULE():view.isTotal?(view.basis==="high"?'The best BEFN score each fighter reached while rated, after any UFC fight since UFC 28, worked out today’s way from every UFC fight since 2000 against the fighters active at the time.':view.basis==="top"?'Counts the UFC fights after which the fighter was BEFN’s top rated man or woman in the UFC, since UFC 28, worked out today’s way.':view.basis==="fights"?'Counts every UFC fight in this window.':
     'Counts UFC fights with full round-by-round statistics in this window; a fighter\'s earliest fights may not have them.'):'A fighter needs '+view.minimum+' UFC fights with full round-by-round statistics and '+
     Math.round(BD().minCageSeconds/60)+' minutes in the cage in this window.')+' Updated '+escapeHTML(BD().asOf)+'.</p>';
  }

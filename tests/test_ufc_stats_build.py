@@ -1015,3 +1015,56 @@ class RetiredRatings(unittest.TestCase):
         self.assertIsNone(parts["ratings"])
         self.assertIsNone(parts["careerHighs"])
         self.assertIsNone(parts["ratingHistory"]["peak"])
+
+
+class CareerHighFacts(unittest.TestCase):
+    """Record-book facts from data/ufc-career-highs.json (owner, 1 Dec 2026)."""
+
+    def test_peak_number_one_and_fall(self):
+        fighters = [["a", "Alpha", "welterweight", False, 2017], ["b", "Bravo", "lightweight", True, 2026],
+                    ["c", "Charlie", "middleweight", False, 2020], ["d", "Delta", "flyweight", False, 2019]]
+        highs = {"a": {"score": [95.3, "2017-11-04"], "rankOne": [12, "2006-11-18", "2017-11-04"], "final": [95.3, "2017-11-04"], "pool": "men"},
+                 "b": {"score": [93.0, "2025-01-01"], "rankOne": [5, "2024-01-01", "2025-01-01"], "final": [90.0, "2026-01-01"], "pool": "men"},
+                 "c": {"score": [92.9, "2012-10-13"], "final": [37.3, "2020-10-31"], "pool": "men"},
+                 "d": {"score": [60.0, "2010-01-01"], "final": [5.0, "2019-01-01"], "pool": "men"}}
+        facts = {f["id"]: f for f in m.highs_facts(fighters, highs)}
+        self.assertEqual((facts["highestPeak"]["big"], facts["highestPeak"]["fighters"]), ("95.3", [0, 1]))
+        self.assertIn("Nov 2017", facts["highestPeak"]["text"])
+        self.assertEqual((facts["mostAtNumberOne"]["big"], facts["mostAtNumberOne"]["fighters"]), ("12", [0]))
+        self.assertIn("12 of their UFC fights, between Nov 2006 and Nov 2017", facts["mostAtNumberOne"]["text"])
+        self.assertEqual(facts["biggestFall"]["fighters"], [2], "only from a peak of 70 or more, and only retired")
+        self.assertEqual(facts["biggestFall"]["big"], "55.6")
+
+    def test_nothing_without_the_file(self):
+        self.assertEqual(m.highs_facts([["a", "Alpha", "welterweight", False, 2017]], {}), [])
+
+
+class RoundOverrides(unittest.TestCase):
+    """data/ufc-round-overrides.json: UFCStats' rounds for archived fights known to be wrong (owner, 1 Dec 2026)."""
+
+    def test_replaces_only_the_matched_fight_in_corner_order(self):
+        fields = UfcHistory.FIELDS
+        side = lambda n: [n if f in ("sigLanded", "sigAttempted", "totalLanded", "totalAttempted", "headLanded",
+                                     "headAttempted", "distanceLanded", "distanceAttempted") else 0 for f in fields]
+        doc = {"fields": fields, "fights": {"k": {"date": "2026-10-31", "fighterA": "Lucia Szabova", "fighterB": "Tainara Lisboa",
+                                                  "round": 1, "time": "5:00", "format": "3 Rnd (5-5-5)",
+                                                  "rounds": [[1, side(25), side(7)]]}}}
+        fight = UfcHistory.fight(UfcHistory(), a="Tainara Lisboa", b="Lucia Szabová", day="2026-10-31", stats=True,
+                                 end_round=1, end_time="5:00")
+        fight["rounds"] = [{"round": 1, "seconds": 300, "a": {"sigLanded": 3}, "b": {"sigLanded": 17}}]
+        other = UfcHistory.fight(UfcHistory(), day="2026-10-31", stats=True, end_round=1, end_time="5:00")
+        other["rounds"] = ["kept"]
+        skipped = {}
+        self.assertEqual(m.apply_round_overrides([fight, other], skipped, doc), 1)
+        self.assertEqual((fight["rounds"][0]["a"]["sigLanded"], fight["rounds"][0]["b"]["sigLanded"]), (7, 25),
+                         "Lisboa is our corner a: the export's corner b")
+        self.assertEqual(fight["roundsOverride"], "ufcstats")
+        self.assertEqual(other["rounds"], ["kept"])
+        self.assertTrue(m.unmeasured(m.side_view(fight, "a"))["statsComplete"],
+                        "corrected rounds stay in the rating inputs, unlike rounds filled from the history")
+
+    def test_the_committed_file_names_its_source_and_reason(self):
+        doc = json.loads((ROOT / "data/ufc-round-overrides.json").read_text())
+        self.assertIn("UFCStats", doc["source"])
+        self.assertIn("Prefer UFCStats", doc["reason"])
+        self.assertEqual(len(doc["fights"]), 2)

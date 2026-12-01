@@ -144,3 +144,21 @@ test("All-time boards mark a fighter no longer active with the year of their las
  api.state.scope="active";
  assert.doesNotMatch(api.boardRowHTML({f:0,v:8,n:12,rank:1,basis:"fights"},"count"),/befn-retired/,"active boards are unchanged");
 });
+
+test("All-time career highs: their own group, the year of the high beside the name, never in the active view",()=>{
+ const api=sandbox();api.set(data,totals);
+ const withHighs={...alltime,totalStats:[...alltime.totalStats,{id:"scoreHigh",label:"Peak BEFN score",group:"Career highs",unit:"chance",basis:"high"}],
+  totalFields:[...alltime.totalFields,"scoreHigh","scoreHighYear"],totals:[[0,12,9,8,71.5,2025],[1,22,22,19,95.3,2017]]};
+ api.setAll(withHighs);
+ Object.assign(api.state,{scope:"alltime",metric:"scoreHigh",window:"l12",division:"all",ratingWindow:"career"});
+ const v=api.boardRows();
+ assert.deepEqual(v.rows.map(r=>[r.f,r.v,r.n]),[[1,95.3,2017],[0,71.5,2025]],"n is the year of the high");
+ assert.match(api.boardRowHTML({f:1,v:95.3,n:2017,rank:1,basis:"high"},"chance"),/Peak in 2017/);
+ const grid=api.boardGridHTML(api.state);
+ assert.match(grid,/<h3>Career highs<\/h3>/);
+ assert.match(grid,/<span class="befn-bc-n" title="Reached in 2017">peak 2017<\/span>/,"the card says peak YEAR, not a bracket that reads like (r. YEAR)");
+ const totalsGroup=grid.slice(grid.indexOf("<h3>Totals</h3>"));
+ assert.doesNotMatch(totalsGroup.slice(0,totalsGroup.indexOf("</section></div></section>")+1),/Peak BEFN score/,"highs are not in Totals");
+ api.state.scope="active";
+ assert.doesNotMatch(api.boardGridHTML(api.state),/Career highs/);
+});

@@ -421,7 +421,8 @@ class RetiredUfc(Base):
                          "held-ufc,555,Held Ufc\n"                  # already has a photo
                          "nobody,1,Nobody\n"                        # not a UFC fighter BEFN has
                          "jon-smith,abc,Jon Smith\n"                # not a number
-                         "jon-smith-ufcstats,,\n", encoding="utf-8")  # no id found: ignored
+                         "jon-smith-ufcstats,,\n"                  # no id found: ignored
+                         "new-ufc,888,New Ufc\n", encoding="utf-8")   # on an upcoming card, no UFC fight yet
         seen = {}
 
         def fake_stage(p, people, stage, log):
@@ -430,8 +431,8 @@ class RetiredUfc(Base):
             return [], [], {}
         with mock.patch.dict(self.runner.STAGE, {"ufc": fake_stage}):
             manifest = self.runner.cmd_espn_ids(SimpleNamespace(csv=str(sheet)), self.p)
-        self.assertEqual([x["slug"] for x in seen["people"]], ["georges-st-pierre"])
-        self.assertEqual(seen["ids"], "georges-st-pierre,2504169\n", "the ESPN script reads ids.csv and skips the search")
+        self.assertEqual([x["slug"] for x in seen["people"]], ["georges-st-pierre", "new-ufc"])
+        self.assertEqual(seen["ids"], "georges-st-pierre,2504169\nnew-ufc,888\n", "the ESPN script reads ids.csv and skips the search")
         refused = {x["name"]: x["reason"] for x in manifest["skipped"]}
         self.assertIn("not this fighter's", refused["Tito Ortiz"])
         self.assertIn("already has a photo", refused["Held Ufc"])
