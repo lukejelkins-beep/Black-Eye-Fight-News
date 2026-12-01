@@ -29,6 +29,8 @@ test('wave34 independently excludes official DWCS feeder and future announced bo
   for(const x of e.sourceVerifiedExcludedFeederBouts){assert.match(cache.bouts[x.nativeBoutId]?.event||'',/contender series/i);
    assert.equal(x.officialSourceUrl,'https://www.ufc.com/news/week-9-results-scorecards-dana-whites-contender-series-season-8');
    assert.ok(!proof.bouts.some(y=>y.nativeBoutId===x.nativeBoutId));}
-  for(const id of e.excludedAnnouncedNativeBoutIds){assert.equal(cache.bouts[id]?.status,'announced');assert.ok(!proof.bouts.some(y=>y.nativeBoutId===id));}
+  // A bout announced at certification may since have been cancelled (the collector's 1 Dec 2026 refresh); either way it
+  // never took place, and it must stay out of the proof.
+  for(const id of e.excludedAnnouncedNativeBoutIds){assert.ok(['announced','cancelled'].includes(cache.bouts[id]?.status),id+' '+cache.bouts[id]?.status);assert.ok(!proof.bouts.some(y=>y.nativeBoutId===id));}
  }
 });
