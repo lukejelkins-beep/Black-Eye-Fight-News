@@ -122,6 +122,9 @@
 #main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled li{display:grid;gap:2px;font:500 12px/1.4 "Inter",sans-serif;color:var(--fp-mute)}
 #main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled s{font:600 14px/1.35 "Inter",sans-serif;color:var(--fp-mute)}
 #main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled .upcoming-source{margin:0}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled-why{color:var(--fp-ink)}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled-why a{color:var(--fp-mute);font-weight:600;text-decoration:underline;text-decoration-color:var(--fp-line);text-underline-offset:2px;display:inline-block;padding:12px 0;margin:-12px 0}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled-why a:hover{text-decoration-color:currentColor}
 #main #upcoming-cards-root .upcoming-expanded .upcoming-card-bar{background:none!important;border:0!important;padding:0 0 8px!important;display:flex;justify-content:space-between;align-items:baseline;color:#64686b!important}
 #main #upcoming-cards-root .upcoming-expanded .upcoming-card-bar strong{font:700 15px/1 var(--display,"Oswald"),sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#14181c!important}
 #main #upcoming-cards-root .upcoming-expanded .upcoming-card-bar span{font:600 12px "Inter",sans-serif;color:#64686b!important}
