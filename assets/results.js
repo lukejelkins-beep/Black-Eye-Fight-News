@@ -340,7 +340,9 @@ window.ResultsDesk=(()=>{
  const art=posterArt(e,poster);
  const surname=f=>String(f?.name||'').trim().split(/\s+/).slice(-1)[0]||'';
  const tile=pairNames.length===2?esc(surname(pairNames[0]))+'<i>v</i>'+esc(surname(pairNames[1])):esc(title);
- const rxpArt=art?'<span class="rxp-art"><img src="'+url(art.url)+'" alt="'+esc((art.kind==='poster'?'Event poster for ':'Event artwork for ')+title)+'" style="object-position:'+art.position+'" loading="'+(size==='lead'?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer"></span>'
+ /* A portrait poster is shown whole on a blurred fill of itself, never cropped to the box (owner, 1 Dec 2026: "the
+    poster is cutting off the top of their heads"), the same way the Overview shows posters. */
+ const rxpArt=art?'<span class="rxp-art'+(art.kind==='poster'?' is-portrait':'')+'">'+(art.kind==='poster'?'<img class="rxp-art-bg" src="'+url(art.url)+'" alt="" aria-hidden="true" loading="'+(size==='lead'?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer">':'')+'<img src="'+url(art.url)+'" alt="'+esc((art.kind==='poster'?'Event poster for ':'Event artwork for ')+title)+'" style="object-position:'+art.position+'" loading="'+(size==='lead'?'eager':'lazy')+'" decoding="async" referrerpolicy="no-referrer"></span>'
   :'<span class="rxp-art is-tile" aria-hidden="true"><span class="rxp-tile">'+tile+'</span></span>';
  const lead=size==='lead';
  const leadClip=lead&&featured&&verifiedClip(featured)?'<span class="rxp-clip">'+clip(featured)+'</span>':'';

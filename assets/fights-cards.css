@@ -14,7 +14,7 @@ html[data-befn-area="mma"] #main .fights-unified{--fx-red:#e0a400}
 #main .fights-unified .fights-view-tab:focus-visible{outline:3px solid var(--fx-gold);outline-offset:2px}
 /* MMA promotion switch (owner, 1 Dec 2026, filter B): UFC · Australians · Elsewhere on a dark bar,
    the selected part in the sport colour (MMA amber, via --fx-red in the MMA area). */
-#main .fights-unified .fights-promo-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--fx-ink);border-radius:12px;padding:4px;flex:1 1 100%;max-width:480px;order:3}
+#main .fights-unified .fights-promo-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--fx-ink);border-radius:12px;padding:4px;flex:1 1 100%;max-width:480px;order:3}
 #main .fights-unified .fights-promo-seg{min-height:44px;padding:0 8px;border:0;border-radius:9px;background:transparent;color:#fff;font:800 14px/1 'Inter',system-ui,sans-serif;cursor:pointer}
 #main .fights-unified .fights-promo-seg.is-active{background:var(--fx-red);color:var(--fx-ink)}
 #main .fights-unified .fights-promo-seg:focus-visible{outline:3px solid var(--fx-gold);outline-offset:2px}
@@ -196,3 +196,9 @@ html[data-befn-area="mma"] #main .fights-unified{--fx-red:#e0a400}
  #main #fights-active-content details.rxp-card.is-lead .rxp-open,#main #fights-active-content details.rxp-card[open] .rxp-open{right:24px;bottom:20px}
  #main #fights-active-content details.rxp-card>.befn-result-expanded{padding:18px 20px}
 }
+/* Portrait posters on result cards (owner, 1 Dec 2026, "the poster is cutting off the top of their heads"): the whole
+   poster, contained, on a blurred and darkened fill of itself, as on the Overview. The Result of the week on a phone
+   gets a taller 4:5 box so the poster reads at a useful size. */
+#main #fights-active-content .rxp-art.is-portrait .rxp-art-bg{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(22px) brightness(.55) saturate(1.1)}
+#main #fights-active-content .rxp-art.is-portrait img:not(.rxp-art-bg){position:relative;object-fit:contain;object-position:center!important}
+@media(max-width:760px){#main #fights-active-content details.rxp-card.is-lead .rxp-art.is-portrait{aspect-ratio:4/5}}

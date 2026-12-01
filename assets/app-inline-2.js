@@ -254,7 +254,7 @@ function renderFightsControls(film){
  const mode=fightDesk.promotion,elsewhere=mf?mf.inElsewhere(mode):mode!=='ufc';
  const seg=([id,label])=>{const on=id==='else'?elsewhere:mode===id;return '<button type="button" data-fights-promotion="'+id+'" class="fights-promo-seg'+(on?' is-active':'')+'" aria-pressed="'+String(on)+'">'+label+'</button>';};
  const chip=([id,label])=>'<button type="button" data-fights-promotion="'+id+'" class="fights-promotion-chip'+(mode===id?' is-active':'')+'" aria-pressed="'+String(mode===id)+'">'+label+'</button>';
- const promotions=activeSport()==='mma'&&!film?'<div class="fights-promo-switch" role="group" aria-label="MMA promotion">'+[['ufc','UFC'],['else','Elsewhere']].map(seg).join('')+'</div>'+
+ const promotions=activeSport()==='mma'&&!film?'<div class="fights-promo-switch" role="group" aria-label="MMA promotion">'+[['ufc','UFC'],['else','Other']].map(seg).join('')+'</div>'+
   (elsewhere?'<div class="fights-promotion-chips" role="group" aria-label="Other promotions">'+[['else','All'],['pfl','PFL'],['one','ONE'],['ksw','KSW'],['rizin','RIZIN'],['cw','Cage Warriors']].map(chip).join('')+'</div>':''):'';
  const search=film?'':'<label class="fights-search"><span class="fights-search-icon" aria-hidden="true">⌕</span><input type="search" id="fights-event-search" placeholder="Search events or fighters" aria-label="Search events or fighters" value="'+esc(fightDesk.query)+'"></label>';
  /* Upcoming and Results are ARIA tabs (#fights, #fights/results); Fight film is its own page, so it is a link beside them. */

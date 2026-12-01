@@ -428,7 +428,7 @@
   }
   function elsewhereBlock(h, ctx) {
     const items = ctx.elsewhere || [];
-    const link = '<a href="#fights" data-mma-promo="else">Elsewhere ›</a>';
+    const link = '<a href="#fights" data-mma-promo="else">Other promotions ›</a>';
     const cards = items.map(x => {
       if (x.kind === 'card') {
         const e = x.event, b = e.bouts[0], n = daysUntil(e.date, ctx.now);
@@ -439,7 +439,7 @@
       const a = x.story;
       return '<a href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener"><span class="sov-ev">' + h.esc([a.source, String(a.publishedAt || '').slice(0, 10)].filter(Boolean).join(' · ')) + '</span><strong>' + h.esc(a.title) + '</strong></a>';
     });
-    return '<section class="sov-blk sov-else"><div class="sov-hd"><h2>' + (cards.length ? 'Big names elsewhere' : 'Elsewhere') + '</h2>' + link + '</div>' +
+    return '<section class="sov-blk sov-else"><div class="sov-hd"><h2>' + (cards.length ? 'Big names elsewhere' : 'Other promotions') + '</h2>' + link + '</div>' +
       (cards.length ? '<div class="sov-news">' + cards.join('') + '</div>' : '') + '</section>';
   }
 

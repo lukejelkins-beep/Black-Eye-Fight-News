@@ -37,7 +37,7 @@ const noSideScroll = page => page.evaluate(() => document.documentElement.scroll
       await page.waitForSelector('[data-upcoming-card]', { timeout: 20000 });
 
       // 1. Two options; an old "au" falls back to UFC when the switch is drawn.
-      assert.deepEqual(await page.$$eval('.fights-promo-seg', b => b.map(x => x.textContent.trim())), ['UFC', 'Elsewhere']);
+      assert.deepEqual(await page.$$eval('.fights-promo-seg', b => b.map(x => x.textContent.trim())), ['UFC', 'Other']);
       await page.evaluate(() => { window.BEFNFightsUI.promotion = 'au'; });
       await page.click('[data-fights-view="upcoming"]');
       assert.equal(await page.evaluate(() => window.BEFNFightsUI.promotion), 'ufc');

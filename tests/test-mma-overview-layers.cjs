@@ -58,7 +58,7 @@ const h={esc,safeURL:x=>/^https:|^assets\/|^#/.test(x)?esc(x):'#',localImage:()=
  assert.ok(!L.elsewhere.some(x=>x.kind==='card'&&x.event.id==='ksw1'),'A title fight with no known name is not a big name (owner, 1 Dec 2026)');
  assert.equal(L.elsewhere[0].promo,'rizin','A card in the box opens the Fights page on its own promotion');
  const html=O.build(ctx,h);
- assert.match(html,/<h2>Big names elsewhere<\/h2><a href="#fights" data-mma-promo="else">Elsewhere ›<\/a>/);
+ assert.match(html,/<h2>Big names elsewhere<\/h2><a href="#fights" data-mma-promo="else">Other promotions ›<\/a>/);
  assert.match(html,/data-mma-promo="rizin"/);
  assert.doesNotMatch(html,/data-mma-promo="ksw"/,'The KSW title fight with no known name is not shown');
  assert.doesNotMatch(html,/Some One vs Another Two/,'A routine non-UFC card is off the Overview');
@@ -67,7 +67,7 @@ const h={esc,safeURL:x=>/^https:|^assets\/|^#/.test(x)?esc(x):'#',localImage:()=
  assert.ok(html.indexOf('sov-else')>html.indexOf('Coming up')&&html.indexOf('sov-else')<html.indexOf('Latest news'),'The box sits after Coming up');
  // No box items: a plain Elsewhere link stays one tap away.
  const bare=O.build(Object.assign({},ctx,{events:[events[0]],stories:[]}),h);
- assert.match(bare,/<h2>Elsewhere<\/h2><a href="#fights" data-mma-promo="else">/);
+ assert.match(bare,/<h2>Other promotions<\/h2><a href="#fights" data-mma-promo="else">/);
  // Top of the MMA Overview (owner, 1 Dec 2026): latest result, then the next UFC event as a hero, then the
  // biggest coming fight as a second hero in the same style; no "Next fight night" strip.
  const ppv=ev('ufc335','2026-12-12','UFC',['Charles Oliveira','Mateus Lopes'],'BMF title');

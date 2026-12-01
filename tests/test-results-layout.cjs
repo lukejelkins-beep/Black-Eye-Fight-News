@@ -84,7 +84,8 @@ assert.ok(/^https:/.test(L.posterArt({ id: 'no-such-event' }, { url: 'https://ex
   const cards = html.split('<details class="result-event befn-result-list-event rxp-card').slice(1);
   assert.ok(cards.length >= 8);
   for (const c of cards) {
-    assert.ok(/class="rxp-art"><img src="[^"]+"/.test(c) || /rxp-art is-tile/.test(c), 'poster or tile');
+    // A portrait poster carries a blurred fill copy first, then the whole poster (owner, 1 Dec 2026).
+    assert.ok(/class="rxp-art(?: is-portrait)?">(?:<img class="rxp-art-bg" [^>]+>)?<img src="[^"]+"/.test(c) || /rxp-art is-tile/.test(c), 'poster or tile');
     assert.ok(c.includes('class="result-event-bouts"'), 'full card inside');
   }
   assert.ok(html.includes('<span class="rxp-tile">'), 'a card without a poster gets a name tile');
