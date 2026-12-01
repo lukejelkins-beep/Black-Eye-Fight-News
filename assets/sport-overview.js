@@ -3,8 +3,11 @@
  * The hero picks itself: the latest main event for 3 days after it, otherwise the biggest
  * upcoming fight with a countdown. "Biggest" is the owner's headline list
  * (data/sport-overview-featured.json) when one of those fights is within 45 days, otherwise
- * the strongest title fight in the next 3 weeks. MMA covers every promotion we hold results
- * and cards for; its champions are the UFC's, the only ones the site holds.
+ * the strongest title fight in the next 3 weeks. MMA opens on the UFC, in layers (owner, 1 Dec 2026;
+ * replaces the 24 Nov "every promotion" rule): UFC cards, results and news, plus any card, result or story
+ * with an Australian or New Zealand fighter whatever the promotion (assets/mma-filter.js); a "Big names
+ * elsewhere" box of at most three; the other promotions one tap away on the Fights page. Its champions
+ * are the UFC's, the only ones the site holds.
  * Pure functions so tests run in Node. The page passes h = { esc, safeURL, localImage }. */
 (function (root) {
   'use strict';
@@ -287,6 +290,12 @@
     const c = root.querySelector('.sov-spot-n'); if (c) c.textContent = (i + 1) + ' / ' + n;
   }
   if (typeof document !== 'undefined' && document.addEventListener) {
+    /* "Elsewhere" links open the Fights page on that promotion (the Fights page switch, assets/app-inline-2.js). */
+    document.addEventListener('click', e => {
+      const a = e.target && e.target.closest && e.target.closest('a[data-mma-promo]');
+      const ui = root.BEFNFightsUI, F = root.BEFNMMAFilter;
+      if (a && ui) { ui.promotion = F ? F.mode(a.getAttribute('data-mma-promo')) : a.getAttribute('data-mma-promo'); ui.view = 'upcoming'; }
+    });
     const spotOf = e => e.target && e.target.closest && e.target.closest('.sov-spot');
     const cur = r => Number(r.getAttribute('data-i')) || 0;
     let swipe = null, swiped = false;
@@ -369,18 +378,74 @@
 
   function exploreBlock(h, area) {
     const items = area === 'mma'
-      ? [['#fights', 'Fights', 'UFC, PFL, ONE, RIZIN, KSW'], ['#fighters', 'Fighters', 'Profiles, records, form'], ['#analysis', 'Analysis', 'Rankings and stats leaders'], ['#social', 'Fight Talk', 'What fighters are saying']]
+      ? [['#fights', 'Fights', 'UFC first, Australians, elsewhere'], ['#fighters', 'Fighters', 'Profiles, records, form'], ['#analysis', 'Analysis', 'Rankings and stats leaders'], ['#social', 'Fight Talk', 'What fighters are saying']]
       : [['#fights', 'Fights', 'Results and the schedule'], ['#fighters', 'Fighters', 'Profiles and records'], ['#analysis', 'Analysis', 'Rankings and breakdowns'], ['#social', 'Fight Talk', 'What fighters are saying']];
     return '<section class="sov-blk">' + head(h, 'Explore') + '<div class="sov-exp">' + items.map(x => '<a href="' + x[0] + '"><b>' + h.esc(x[1]) + '</b><span>' + h.esc(x[2]) + '</span></a>').join('') + '</div></section>';
   }
 
-  /* ctx: { area, now, events, results, cutouts, champions:{boxing,mma}, championPhotos, featured, stories } */
+  /* ---------- MMA layers (owner, 1 Dec 2026, decision 1 "UFC first, in layers") ----------
+     F is assets/mma-filter.js (window.BEFNMMAFilter). Main layer: UFC cards and results, and any card or
+     result with a fighter the country list holds as Australian or New Zealander. A non-UFC event stays in
+     Latest results through its local fighter's bout. Stories: F.layer(). Without F nothing is filtered. */
+  const eventText = e => [e.promotion, e.title, e.name].filter(Boolean).join(' ').toLowerCase();
+  const cardFighters = e => (e.bouts || []).flatMap(b => b.fighters || []);
+  function mmaLayers(ctx, F) {
+    const isMain = e => F.match('ufc', eventText(e), []) || F.match('au', eventText(e), cardFighters(e));
+    const events = (ctx.events || []).filter(e => !inArea(e, 'mma') || isMain(e));
+    let results = ctx.results;
+    if (results && Array.isArray(results.events)) {
+      const bouts = (results.results || []).filter(b => inArea(b, 'mma'));
+      const names = b => (b.fighters || []).map(f => f && f.name);
+      results = Object.assign({}, results, { events: results.events.map(e => {
+        const main = bouts.find(b => b.id === e.mainBoutId);
+        if (!main || F.match('ufc', eventText(e), [])) return e;
+        const local = F.match('au', '', names(main)) ? main : bouts.find(b => b.eventId === e.id && F.match('au', '', names(b)));
+        return local ? (local === main ? e : Object.assign({}, e, { mainBoutId: local.id })) : null;
+      }).filter(Boolean) });
+    }
+    const stories = (ctx.stories || []).filter(a => a && (a.sport && a.sport !== 'mma' || F.layer(a) === 'main'));
+    return Object.assign({}, ctx, { events, results, stories, elsewhere: bigElsewhere(ctx, F, events) });
+  }
+  /* "Big names elsewhere", at most three: a card outside the main layer in the next 3 weeks whose main
+     event is billed as a title fight or that has a fighter on the UFC roster list, soonest first; then
+     other promotions' stories that name a fighter on that list, newest first. */
+  function bigElsewhere(ctx, F, mainEvents) {
+    const shown = new Set(mainEvents);
+    const promoKey = e => (F.ELSEWHERE || []).find(k => F.PROMOS[k] && F.PROMOS[k].test(eventText(e))) || 'else';
+    const cards = upcoming(ctx.events, 'mma', ctx.now).filter(e => !shown.has(e) && daysUntil(e.date, ctx.now) <= BIG_DAYS &&
+      (titleScore(e.bouts[0]) >= 3 || cardFighters(e).some(F.isRoster || (() => false))))
+      .map(e => ({ kind: 'card', event: e, promo: promoKey(e) }));
+    const stories = (ctx.stories || []).filter(a => a && a.title && a.url && a.sport === 'mma' && F.layer(a) === 'big')
+      .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).map(a => ({ kind: 'story', story: a }));
+    return cards.concat(stories).slice(0, 3);
+  }
+  function elsewhereBlock(h, ctx) {
+    const items = ctx.elsewhere || [];
+    const link = '<a href="#fights" data-mma-promo="else">Elsewhere ›</a>';
+    const cards = items.map(x => {
+      if (x.kind === 'card') {
+        const e = x.event, b = e.bouts[0], n = daysUntil(e.date, ctx.now);
+        const note = String(b.note || '').split('·')[0].trim();
+        return '<a href="#fights" data-mma-promo="' + h.esc(x.promo) + '"><span class="sov-ev">' + h.esc([e.promotion, fmt(e.date), daysText(n)].filter(Boolean).join(' · ')) + '</span><strong>' +
+          h.esc(b.fighters.join(' vs ')) + '</strong>' + (note && !/tbc|pending|awaiting|reported/i.test(note) ? '<span class="sov-m">' + h.esc(note) + '</span>' : '') + '</a>';
+      }
+      const a = x.story;
+      return '<a href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener"><span class="sov-ev">' + h.esc([a.source, String(a.publishedAt || '').slice(0, 10)].filter(Boolean).join(' · ')) + '</span><strong>' + h.esc(a.title) + '</strong></a>';
+    });
+    return '<section class="sov-blk sov-else"><div class="sov-hd"><h2>' + (cards.length ? 'Big names elsewhere' : 'Elsewhere') + '</h2>' + link + '</div>' +
+      '<p class="sov-sub">' + (cards.length ? 'Title fights and UFC-roster names in other promotions.' : 'PFL, ONE, RIZIN, KSW and Cage Warriors cards and results.') + '</p>' +
+      (cards.length ? '<div class="sov-news">' + cards.join('') + '</div>' : '') + '</section>';
+  }
+
+  /* ctx: { area, now, events, results, cutouts, champions:{boxing,mma}, championPhotos, featured, stories, mmaFilter? } */
   function build(ctx, h) {
     const area = AREA[ctx.area] ? ctx.area : 'boxing';
     if (!(ctx.events || []).length && !ctx.results) return '<div class="sov sov-' + area + '"><p class="front-loading" role="status">Loading the latest ' + AREA[area] + ' fights…</p></div>';
+    const F = area === 'mma' ? (ctx.mmaFilter || root.BEFNMMAFilter) : null;
+    if (F) ctx = mmaLayers(ctx, F);
     const next = upcoming(ctx.events, area, ctx.now)[0];
     return '<div class="sov sov-' + area + '">' + nextStrip(h, next, ctx.now) + heroBlock(h, pickHero(ctx, area), ctx, area) +
-      resultsBlock(h, ctx, area) + upcomingBlock(h, ctx, area) + championsBlock(h, ctx, area) + newsBlock(h, ctx) + exploreBlock(h, area) + '</div>';
+      resultsBlock(h, ctx, area) + upcomingBlock(h, ctx, area) + (F ? elsewhereBlock(h, ctx) : '') + championsBlock(h, ctx, area) + newsBlock(h, ctx) + exploreBlock(h, area) + '</div>';
   }
 
 
@@ -511,7 +576,7 @@
     return '<div class="sov fp">' + frontNext(h, ctx, sumo) + hero + frontCards(h, ctx, heroSport, sumo) + frontResults(h, ctx, sumo) + frontNews(h, ctx.stories) + '</div>';
   }
 
-  const api = { ownLink, ownSrc, build, buildFront, sumoSummary, bashoStart, pickHero, bigUpcoming, mainEvents, outcome, resultHeadline, methodShort, titleScore, boxingChampions, championPhotoURL, championCutoutURL, spotOffset, upcoming, daysUntil, slug };
+  const api = { ownLink, ownSrc, build, mmaLayers, bigElsewhere, buildFront, sumoSummary, bashoStart, pickHero, bigUpcoming, mainEvents, outcome, resultHeadline, methodShort, titleScore, boxingChampions, championPhotoURL, championCutoutURL, spotOffset, upcoming, daysUntil, slug };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.BEFNSportOverview = api;
 })(typeof window !== 'undefined' ? window : globalThis);

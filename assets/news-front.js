@@ -237,23 +237,39 @@
     return '<div class="nwa-timeline">' + html + '</div>' + more;
   }
 
-  function chipsHTML(view, sort, h) {
+  function chipsHTML(view, sort, h, promo) {
     const b = (attr, v, label, on) => '<button type="button" class="nwa-chip" ' + attr + '="' + v + '" aria-pressed="' + on + '">' + label + '</button>';
+    /* MMA: UFC first (owner, 1 Dec 2026, decision 1). The other promotions' stories are one tap away. */
+    const mma = view === 'mma' ? '<div class="nwa-chip-group nwa-promo" role="group" aria-label="MMA promotions">' +
+      b('data-nwa-promo', 'main', 'UFC first', promo !== 'else') + b('data-nwa-promo', 'else', 'Elsewhere', promo === 'else') + '</div>' : '';
     return '<div class="nwa-chips"><div class="nwa-chip-group" role="group" aria-label="Sport">' +
       [['all', 'All'], ['boxing', 'Boxing'], ['mma', 'MMA'], ['sumo', 'Sumo']].map(([v, l]) => b('data-nwa-sport', v, l, view === v)).join('') +
-      '</div>' + (view === 'sumo' ? '' : '<div class="nwa-chip-group nwa-sort" role="group" aria-label="Order">' +
+      '</div>' + mma + (view === 'sumo' ? '' : '<div class="nwa-chip-group nwa-sort" role="group" aria-label="Order">' +
       b('data-nwa-sort', 'latest', 'Latest', sort !== 'covered') + b('data-nwa-sort', 'covered', 'Most covered', sort === 'covered') + '</div>') + '</div>';
+  }
+
+  /* "Big names elsewhere" (owner, 1 Dec 2026): at most three stories from other promotions that name a
+     fighter on the UFC roster list; the page passes them in (assets/mma-filter.js decides). */
+  function elsewhereBoxHTML(stories, o, h) {
+    const list = (stories || []).filter(s => s && s.title && s.url).slice(0, 3);
+    if (!list.length) return '';
+    const li = s => '<li><a href="' + h.safeURL(s.url) + '" target="_blank" rel="noopener noreferrer"><span class="nwa-sumo-title">' + h.esc(s.title) + '</span>' +
+      '<span class="nwa-sumo-meta">' + h.esc(s.source || 'Publisher') + (time(s) ? ' · ' + '<time datetime="' + new Date(time(s)).toISOString() + '" data-nwa-rel="' + time(s) + '">' + relTime(time(s), o.now, o.tz) + '</time>' : '') + '</span></a></li>';
+    return '<section class="nwa-sumo nwa-else" aria-labelledby="nwa-else-h"><div class="nwa-sumo-head"><h2 id="nwa-else-h">Big names elsewhere</h2>' +
+      '<span class="nwa-note">other promotions, UFC-roster names</span></div><ul class="nwa-sumo-list">' + list.map(li).join('') + '</ul>' +
+      '<button type="button" class="nwa-pill" data-nwa-promo="else">All other promotions</button></section>';
   }
 
   const CONTEXT = {
     all: 'Boxing, MMA and sumo from the publishers that cover them',
     boxing: 'Boxing from the publishers that cover it',
-    mma: 'MMA from the publishers that cover it',
+    mma: 'MMA from the publishers that cover it, UFC first',
+    mmaElse: 'MMA outside the UFC: PFL, ONE, RIZIN, KSW, Cage Warriors and more',
     sumo: 'Sumo headlines from Japanese publishers, translated'
   };
 
   /* model: {view, sort, page, clusters (already filtered to the view), sumo (translated stories), updatedAt,
-   *         names (matcher entries), now, tz, loading} */
+   *         names (matcher entries), now, tz, loading, promo ('main' | 'else', MMA only), elsewhere (stories)} */
   function build(model) {
     const m = model || {}, o = { now: Number.isFinite(m.now) ? m.now : Date.now(), tz: m.tz, matcher: nameMatcher(m.names), sort: m.sort === 'covered' ? 'covered' : 'latest', page: m.page };
     const ordered = order(m.clusters || [], o.sort);
@@ -266,12 +282,13 @@
     const m = model || {}, view = SPORT[m.view] ? m.view : 'all';
     const { o, top, rows } = build(m);
     const upd = Date.parse(m.updatedAt);
-    const head = '<header class="nwa-head"><h1>News</h1><p>' + h.esc(CONTEXT[view]) +
+    const promo = view === 'mma' && m.promo === 'else' ? 'else' : 'main';
+    const head = '<header class="nwa-head"><h1>News</h1><p>' + h.esc(CONTEXT[promo === 'else' ? 'mmaElse' : view]) +
       (Number.isFinite(upd) ? '<span class="nwa-dot" aria-hidden="true">·</span><span>updated <time datetime="' + new Date(upd).toISOString() + '" data-nwa-rel="' + upd + '">' + relTime(upd, o.now, o.tz) + '</time></span>' : '') + '</p></header>';
-    const sumo = view === 'all' || view === 'sumo' ? sumoBoxHTML(m.sumo, o, h) : '';
+    const sumo = view === 'all' || view === 'sumo' ? sumoBoxHTML(m.sumo, o, h) : view === 'mma' && promo === 'main' ? elsewhereBoxHTML(m.elsewhere, o, h) : '';
     const empty = m.loading ? 'Checking the latest fight news…' : view === 'sumo' ? 'No sumo headlines right now.' : 'No stories for this sport right now.';
     const sumoLink = view === 'sumo' ? '<p class="nwa-more-link"><a class="nwa-pill" href="sumo.html#home">Basho results, banzuke and rikishi</a></p>' : '';
-    return '<div class="nwa" data-portrait-ignore>' + head + chipsHTML(view, o.sort, h) + topHTML(top, o, h) + sumo +
+    return '<div class="nwa" data-portrait-ignore>' + head + chipsHTML(view, o.sort, h, promo) + topHTML(top, o, h) + sumo +
       '<section id="news-feed" aria-label="' + (o.sort === 'covered' ? 'News, most covered first' : 'Latest news by day') + '">' + timelineHTML(rows, Object.assign({}, o, { emptyText: top.length || sumo ? '' : empty }), h) + '</section>' + sumoLink + '</div>';
   }
 
@@ -317,7 +334,7 @@
     }, 60000);
   }
 
-  const api = { failed, relTime, dayLabel, dayKey, realImage, buildClusters, order, pickTop, nameMatcher, titleHTML, sumoBoxHTML, timelineHTML, pageHTML, feedHTML, PAGE };
+  const api = { failed, relTime, dayLabel, dayKey, realImage, buildClusters, order, pickTop, nameMatcher, titleHTML, sumoBoxHTML, elsewhereBoxHTML, timelineHTML, pageHTML, feedHTML, PAGE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.BEFNNewsFront = api;
 })(typeof window !== 'undefined' ? window : globalThis);
