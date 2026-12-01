@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-01T02:06:11.654Z",
-  "checkedAt": "2026-12-01T02:06:11.654Z",
-  "updatedAt": "2026-12-01T00:17:31Z",
+  "attemptedAt": "2026-12-01T02:07:02.507Z",
+  "checkedAt": "2026-12-01T02:07:02.507Z",
+  "updatedAt": "2026-12-01T00:55:09Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 4,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 4,
+      "checked": 6,
       "failed": 0,
-      "configured": 4,
-      "message": "4 of 4 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 27,
+      "configured": 34,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 39,
+      "configured": 36,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 2,
+      "configured": 1,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,22 +55,46 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 3,
+    "batchIndex": 4,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Threads": 12,
-      "X": 27,
-      "Instagram": 39,
-      "Bluesky": 4,
-      "Reddit": 2
+      "Instagram": 36,
+      "X": 34,
+      "Bluesky": 6,
+      "Threads": 7,
+      "Reddit": 1
     },
-    "directlyChecked": 4,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3kzx7zjjd2y",
+      "cid": "bafyreigjs3ujowywkotkao6fnyyd6yffsyvbizhh7xtu6i5ehrstzgza7u",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "The WBO has postponed the scheduled purse bid for Shakur Stevenson's mandatory super lightweight title defense against Raymond Muratalla after Top Rank reported significant progress in negotiations. 🥊\n\nBoth sides have now been granted an extension through Monday, December 7.",
+      "postedAt": "2026-12-01T00:55:09Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3kzx7zjjd2y",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3kxtxa2ke2v",
       "cid": "bafyreiel6yzfeadywrrrcurf2y7onlkgceb3pizadkezv62b3g2g4qakba",
@@ -96,6 +120,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3kx7ge4i522",
+      "cid": "bafyreigm4apyaj5f3mqm3ozi3h3qsx4go27edvanzow6g4al7nen4nxn3u",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Senator-elect Abdul El-Sayed praises Khabib Nurmagomedov for beating ‘truly terrible human being’ Conor McGregor www.mmafighting.com/ufc/524007/s...",
+      "postedAt": "2026-12-01T00:06:01.018582Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3kx7ge4i522",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3kvkvn4nc2f",
       "cid": "bafyreig5zxigq66kexoanonsk3ts6hm7hled2wtoh5iajf6ut2ewvsocuq",
       "platform": "Bluesky",
@@ -117,6 +165,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-01T02:06:11.654Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3kqh427oq2v",
+      "cid": "bafyreic2j3e7zajg2c3bwgrqcofpifnr2uh2ourfrrxatxtsyqfpgc26yu",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Israel Adesanya doesn’t ‘feel any kind of pressure of needing to prove anything to anyone’ ahead of UFC Saudi Arabia www.mmafighting.com/ufc/523999/i...",
+      "postedAt": "2026-11-30T22:05:01.288784Z",
+      "date": "1 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3kqh427oq2v",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -164,7 +236,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -208,11 +280,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
       "engagement": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -236,7 +308,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -308,7 +380,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -332,7 +404,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -380,7 +452,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -404,7 +476,7 @@
         "comments": 2,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -496,11 +568,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
       "engagement": {
-        "likes": 1,
+        "likes": 2,
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -524,7 +596,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -572,7 +644,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -620,7 +692,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -644,7 +716,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -668,7 +740,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -716,7 +788,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -764,7 +836,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -812,7 +884,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -837,54 +909,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-11-30T21:38:55.260Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3ilgp7mbt2v",
-      "cid": "bafyreibpryc3go4pc34p5abquymjhzrg2efgp67zv6m5feow6erjsbozq4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Did Ian Machado Garry really \"piss off\" the UFC? 🤔",
-      "postedAt": "2026-11-30T01:30:01.270517Z",
-      "date": "30 Nov 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3ilgp7mbt2v",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3ieq52wjv2a",
-      "cid": "bafyreicne77aolxk4lpsmhsht436p37cdnwf7kgl7pysw2sldejl6zxksa",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Joe Rogan has a theory about why so few elite BJJ athletes find success in the UFC ",
-      "postedAt": "2026-11-29T23:30:01.626629Z",
-      "date": "30 Nov 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3ieq52wjv2a",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -932,31 +956,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3i3miuqnv2q",
-      "cid": "bafyreigkbh7ciqgci222inhlr6shqeioiize3lafgpjunqbxxgpvqlpfn4",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Hanna Gabriels spoke exclusively to World Boxing News about why her rematch with Claressa Shields collapsed. 🥊\n\nShields has yet to respond to Gabriels' comments.",
-      "postedAt": "2026-11-29T20:46:57Z",
-      "date": "30 Nov 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3i3miuqnv2q",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-30T21:21:27.936Z",
+      "engagementCheckedAt": "2026-12-01T02:07:02.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
