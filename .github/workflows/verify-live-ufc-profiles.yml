@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
       - uses: actions/setup-node@v7
@@ -70,7 +70,7 @@ jobs:
         run: node "$GITHUB_WORKSPACE/tests/test-ufc-profile-visual.mjs"
       - name: Upload per-fighter desktop/mobile screenshots and reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: befn-live-ufc-profile-qa
           path: ${{ runner.temp }}/befn-live-release/qa/ufc-profile-screenshots/

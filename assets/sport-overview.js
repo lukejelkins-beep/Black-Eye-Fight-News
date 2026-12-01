@@ -30,7 +30,7 @@
   /* ---------- pictures ---------- */
   const cutoutURL = (name, cutouts) => {
     const k = slug(name), c = cutouts && cutouts[k];
-    return c && c.ok === true ? (c.dir || 'assets/img/ufc-cutouts/') + k + '.webp' : '';
+    return c && c.ok === true && c.dir ? c.dir + k + '.webp' : '';  // c.dir is the standard folder (BEFNCutoutStd.remap)
   };
   const thumbURL = (name, h, kind) => (h.localImage ? h.localImage(name, kind || 'thumb') : '') || '';
   /* The page's safeURL allows https links and assets/img photos only, so this module vets its own: links
@@ -461,13 +461,15 @@
       (big && big !== next ? heroBlock(h, { type: 'upcoming', event: big }, plain, area, true) : '');
   }
 
-  /* ctx: { area, now, events, results, cutouts, champions:{boxing,mma}, championPhotos, featured, stories, mmaFilter? } */
+  /* ctx: { area, now, live?, events, results, cutouts, champions:{boxing,mma}, championPhotos, featured, stories, mmaFilter? } */
   function build(ctx, h) {
     const area = AREA[ctx.area] ? ctx.area : 'boxing';
     if (!(ctx.events || []).length && !ctx.results) return '<div class="sov sov-' + area + '"><p class="front-loading" role="status">Loading the latest ' + AREA[area] + ' fights…</p></div>';
     const F = area === 'mma' ? (ctx.mmaFilter || root.BEFNMMAFilter) : null;
     if (F) ctx = mmaLayers(ctx, F);
-    return '<div class="sov sov-' + area + '">' + topBlock(h, ctx, area) +
+    /* ctx.live: the "Live now" entry while a UFC card is on (assets/live-event.js entryHTML), first on the MMA Overview. */
+    const live = area === 'mma' && ctx.live ? '<div class="sov-live">' + ctx.live + '</div>' : '';
+    return '<div class="sov sov-' + area + '">' + live + topBlock(h, ctx, area) +
       resultsBlock(h, ctx, area) + upcomingBlock(h, ctx, area) + (F ? elsewhereBlock(h, ctx) : '') + championsBlock(h, ctx, area) + newsBlock(h, ctx) + exploreBlock(h, area) + '</div>';
   }
 

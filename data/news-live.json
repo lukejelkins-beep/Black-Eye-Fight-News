@@ -1,6 +1,6 @@
 {
-  "attemptedAt": "2026-12-01T10:31:07.272335+00:00",
-  "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00",
+  "attemptedAt": "2026-12-01T11:56:15.929636+00:00",
+  "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00",
   "sources": [
     {
       "name": "World Boxing News",
@@ -8,7 +8,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.worldboxingnews.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "MMA Fighting",
@@ -16,15 +16,14 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmafighting.com/rss/index.xml",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "MMA Junkie",
       "sport": "mma",
-      "ok": true,
-      "items": 10,
-      "feedUrl": "https://www.bing.com/news/search?q=site%3Ammajunkie.usatoday.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "ok": false,
+      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00",
+      "error": "mmajunkie.usatoday.com: HTTP Error 402: Payment Required | mmajunkie.com: HTTP Error 402: Payment Required | api.gdeltproject.org: No recent, source-verified ar"
     },
     {
       "name": "Sherdog",
@@ -32,7 +31,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.sherdog.com/rss/news.xml",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "UFC",
@@ -40,7 +39,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.ufc.com/rss/news",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "ONE MMA",
@@ -48,7 +47,7 @@
       "ok": true,
       "items": 9,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "ONE Submission Grappling",
@@ -60,10 +59,9 @@
     {
       "name": "Cage Warriors",
       "sport": "mma",
-      "ok": true,
-      "items": 8,
-      "feedUrl": "https://www.bing.com/news/search?q=site%3Acagewarriors.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "ok": false,
+      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00",
+      "error": "cagewarriors.com: HTTP Error 403: Forbidden | www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "RIZIN",
@@ -71,7 +69,7 @@
       "ok": true,
       "items": 5,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Ajp.rizinff.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "KSW",
@@ -79,14 +77,14 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Akswmma.com%2Fen&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "ADCC",
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "adcombat.com: No recent, source-verified articles | www.bing.com: No recent, source-verified articles"
+      "error": "adcombat.com: No recent, source-verified articles | www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "NCAA Division I Wrestling",
@@ -94,7 +92,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.ncaa.com/news/wrestling-men/d1/rss.xml",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "NCAA Division II Wrestling",
@@ -115,22 +113,22 @@
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.bing.com: No recent, source-verified articles"
+      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "IBJJF",
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.bing.com: No recent, source-verified articles"
+      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "FloGrappling",
       "sport": "grappling",
       "ok": true,
-      "items": 6,
+      "items": 5,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Aflograppling.com%2Farticles&format=rss",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "Real American Freestyle",
@@ -152,7 +150,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.onefc.com/category/live-results/feed/",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "Bloody Elbow",
@@ -160,7 +158,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bloodyelbow.com/feed",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "MMA Weekly",
@@ -168,7 +166,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmaweekly.com/feed",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "GracieMag",
@@ -176,7 +174,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.graciemag.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "D3 Wrestle",
@@ -184,7 +182,7 @@
       "ok": true,
       "items": 8,
       "feedUrl": "https://d3wrestle.com/feed",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "BoxingScene",
@@ -192,7 +190,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingscene.com/feed",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "BBC Sport Boxing",
@@ -200,7 +198,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://feeds.bbci.co.uk/sport/boxing/rss.xml",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "Boxing News 24",
@@ -208,7 +206,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingnews24.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "Boxing Insider",
@@ -223,15 +221,15 @@
       "ok": true,
       "items": 6,
       "feedUrl": "https://www.theguardian.com/sport/boxing/rss",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "BBC Sport MMA",
       "sport": "mma",
       "ok": true,
-      "items": 4,
+      "items": 3,
       "feedUrl": "https://www.bbc.co.uk/sport/mixed-martial-arts/rss.xml",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "MMA News",
@@ -239,7 +237,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmanews.com/feed",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     },
     {
       "name": "Cageside Press",
@@ -247,10 +245,105 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.cagesidepress.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T10:31:07.272335+00:00"
+      "lastSuccessfulAt": "2026-12-01T11:56:15.929636+00:00"
     }
   ],
   "articles": [
+    {
+      "id": "919f32875888cd560e3c",
+      "title": "Israel Adesanya has wild post-fighting career plans",
+      "url": "https://www.mmaweekly.com/news/israel-adesanya-has-wild-post-fighting-career-plans",
+      "source": "MMA Weekly",
+      "sport": "mma",
+      "publishedAt": "2026-12-01T11:45:00+00:00",
+      "score": 0,
+      "image": {
+        "url": "https://www.mmaweekly.com/.image/Mjk6MDAwMDAwMDAwMTEzNDg2/israel-adesanya-zuffa-1600.jpg?profile=rss",
+        "alt": "Article image: Israel Adesanya has wild post-fighting career plans",
+        "credit": "",
+        "sourceUrl": "https://www.mmaweekly.com/news/israel-adesanya-has-wild-post-fighting-career-plans",
+        "kind": "publisher",
+        "checkedAt": "2026-12-01T11:56:15.929636+00:00"
+      },
+      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Former two-time middleweight champ Israel Adesanya has plans when he retires.",
+        "He’ll enter Saturday’s UFC Saudi Arabia main event against Shara Magomedov looking to snap a four-fight losing streak.",
+        "Another loss could be the end for “The Last Stylebender.” When the time comes to step away from competition, Adesanya has some wild bucket list items."
+      ],
+      "firstSeenAt": "2026-12-01T11:56:15.929636+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "e2b8f9e71ede6778dd30",
+      "title": "Nelson Hysa’s Injury Admissions Leave 53,000 Fans Shortchanged",
+      "url": "https://www.worldboxingnews.com/nelson-hysa-injury-admissions/",
+      "source": "World Boxing News",
+      "sport": "boxing",
+      "publishedAt": "2026-12-01T11:14:54+00:00",
+      "score": 0,
+      "image": {
+        "url": "https://www.worldboxingnews.com/wp-content/uploads/2026/12/kabayel-vs-hysa-action.jpg",
+        "alt": "Nelson Hysa’s Injury Admissions Leave 53,000 Fans Shortchanged",
+        "credit": "",
+        "sourceUrl": "https://www.worldboxingnews.com/nelson-hysa-injury-admissions/",
+        "kind": "publisher",
+        "checkedAt": "2026-12-01T11:56:15.929636+00:00"
+      },
+      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Nelson Hysa’s attempts to explain his heavyweight title defeat to Agit Kabayel have done little for the 53,000 spectators who turned up in Düsseldorf on Saturday night.",
+        "The Albanian has spent much of the 48 hours since his defeat releasing evidence that makes his decision to enter the ring increasingly difficult to understand.",
+        "Nelson Hysa's pre-fight injury admissions put his decision to face Agit Kabayel under scrutiny after 53k fans were denied a competitive main event."
+      ],
+      "firstSeenAt": "2026-12-01T11:56:15.929636+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "13a6e6397df1185793a8",
+      "title": "Anthony Joshua contacted Tyson Fury's manager over fight uncertainty",
+      "url": "https://www.boxingscene.com/articles/anthony-joshua-contacted-tyson-furys-manager-over-fight-uncertainty",
+      "source": "BoxingScene",
+      "sport": "boxing",
+      "publishedAt": "2026-12-01T11:10:17+00:00",
+      "score": 1,
+      "image": null,
+      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Tyson Fury's manager has revealed that Anthony Joshua personally contacted him to check whether their long-awaited fight was still going ahead."
+      ],
+      "firstSeenAt": "2026-12-01T11:56:15.929636+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "9c0ed6eeaca980f949da",
+      "title": "3 Bouts That Could Steal The Show At ONE SAMURAI 6",
+      "url": "https://www.onefc.com/features/3-bouts-that-could-steal-the-show-at-one-samurai-6/",
+      "source": "ONE MMA",
+      "sport": "mma",
+      "publishedAt": "2026-12-01T11:03:53+00:00",
+      "score": 0,
+      "image": {
+        "url": "https://cdn.onefc.com/wp-content/uploads/2026/04/Hiromi-Wajima-Ricardo-Bravo-ONE-SAMURAI-1-7-1200x800.jpg",
+        "alt": "Hiromi Wajima lands a body kick on Ricardo Bravo at ONE SAMURAI 1.",
+        "credit": "",
+        "sourceUrl": "https://www.onefc.com/features/3-bouts-that-could-steal-the-show-at-one-samurai-6/",
+        "kind": "publisher",
+        "checkedAt": "2026-12-01T11:56:15.929636+00:00"
+      },
+      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Yokohama Buntai is set to erupt on December 2, and these three clashes could be the spark that lights the fuse.",
+        "ONE SAMURAI 6 is set to close out the 2026 slate with a thunderclap when it lands inside Yokohama Buntai on Wednesday, December 2.",
+        "The final Japanese showcase of the year from the world’s largest martial arts organization features nine intriguing battles across kickboxing, MMA, and Muay Thai."
+      ],
+      "firstSeenAt": "2026-12-01T11:56:15.929636+00:00",
+      "coverage": 1
+    },
     {
       "id": "71cc6609c3fa8616233c",
       "title": "RIZIN announce the passing of MMA fighter Sho Sekihara after he was hospitalized following recent loss",
@@ -871,12 +964,12 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T10:31:07.272335+00:00"
       },
+      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "David Benavidez says he still plans on fighting Jai Opetaia in May before going after Oleksandr Usyk.",
         "Benavidez said there have been talks about a David Benavidez Puts Jai Opetaia Before Usyk @ Boxing News 24"
       ],
-      "summaryCheckedAt": "2026-11-30T23:15:44.654952+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T23:15:44.654952+00:00",
       "coverage": 1
     },
@@ -1901,13 +1994,13 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryPoints": [
-        "Anvarbek Daniyalbekov is a man of few words."
-      ],
-      "summaryCheckedAt": "2026-11-30T23:15:44.654952+00:00",
+      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T23:15:44.654952+00:00",
-      "coverage": 1
+      "coverage": 1,
+      "summaryPoints": [
+        "Anvarbek Daniyalbekov is a man of few words."
+      ]
     },
     {
       "id": "25e471025d70ccaf77c8",
@@ -3215,11 +3308,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T10:31:07.272335+00:00"
       },
+      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Eddie Hearn thinks Devin Haney is pinching pennies over VADA drug testing because he does not want to pay the $30,000 bill himself."
       ],
-      "summaryCheckedAt": "2026-11-30T23:15:44.654952+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T21:26:48.693088+00:00",
       "coverage": 1
     },
@@ -3239,7 +3332,7 @@
         "kind": "publisher",
         "checkedAt": "2026-11-29T21:26:48.693088+00:00"
       },
-      "summaryCheckedAt": "2026-11-30T23:15:44.654952+00:00",
+      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T21:26:48.693088+00:00",
       "coverage": 1,
@@ -3340,7 +3433,7 @@
         "kind": "publisher",
         "checkedAt": "2026-11-29T21:26:48.693088+00:00"
       },
-      "summaryCheckedAt": "2026-11-30T23:15:44.654952+00:00",
+      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T21:26:48.693088+00:00",
       "coverage": 1,
@@ -3419,7 +3512,7 @@
         "kind": "publisher",
         "checkedAt": "2026-11-29T21:26:48.693088+00:00"
       },
-      "summaryCheckedAt": "2026-11-30T23:15:44.654952+00:00",
+      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T21:26:48.693088+00:00",
       "coverage": 1,
@@ -3961,7 +4054,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-11-30T23:15:44.654952+00:00",
+      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T21:26:48.693088+00:00",
       "coverage": 1,
@@ -4063,7 +4156,7 @@
         "credit": "",
         "sourceUrl": "https://www.worldboxingnews.com/agit-kabayel-hysa-bizarre-injury/",
         "kind": "publisher",
-        "checkedAt": "2026-11-30T11:16:29.387361+00:00"
+        "checkedAt": "2026-12-01T11:56:15.929636+00:00"
       },
       "summaryPoints": [
         "Agit Kabayel extended his undefeated record to 28-0 in bizarre circumstances as Nelson Hysa appeared to injure his left hand before taking a full-blooded punch with his guard down.",
@@ -5407,7 +5500,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-11-30T23:15:44.654952+00:00",
+      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-28T20:25:37.740260+00:00",
       "coverage": 1,
@@ -6632,86 +6725,6 @@
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-27T13:57:20.091314+00:00",
       "coverage": 1
-    },
-    {
-      "id": "ed9aae2231ce8c2e196a",
-      "title": "Morning Report: Chael Sonnen suggests radical interpretation of existing eye poke rules",
-      "url": "https://www.mmafighting.com/ufc/523455/morning-report-chael-sonnen-suggests-radical-interpretation-of-existing-eye-poke-rules",
-      "source": "MMA Fighting",
-      "sport": "mma",
-      "publishedAt": "2026-11-27T13:00:00+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://platform.mmafighting.com/wp-content/uploads/sites/109/2025/10/gettyimages-2242956312.jpg?quality=90&strip=all&crop=0,0,100,100",
-        "alt": "Tom Aspinall",
-        "credit": "Giuseppe Cacace, AFP via Getty Images",
-        "sourceUrl": "https://www.mmafighting.com/ufc/523455/morning-report-chael-sonnen-suggests-radical-interpretation-of-existing-eye-poke-rules",
-        "kind": "publisher",
-        "checkedAt": "2026-11-28T14:32:02.898760+00:00"
-      },
-      "summaryPoints": [
-        "Chael Sonnen doesn’t think MMA needs to look far to fix its eye poke problem: The solution has been there all along.",
-        "In the standing position, a fighter that moves their arm(s) toward their opponent with an open hand, fingers pointing at the opponent’s face/eyes, will be a foul.",
-        "Referees are to prevent this dangerous behavior by communicating clearly to fighters."
-      ],
-      "summaryCheckedAt": "2026-11-27T13:57:20.091314+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-11-27T13:57:20.091314+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "36a7cc862f027ce4c501",
-      "title": "Rappers Russ Millions and Kirky book new fight date for next week after Unhinged Promotions chaos",
-      "url": "https://bloodyelbow.com/2026/11/27/rappers-russ-millions-and-kirky-book-new-fight-date-for-next-week-after-unhinged-promotions-chaos/",
-      "source": "Bloody Elbow",
-      "sport": "mma",
-      "publishedAt": "2026-11-27T13:00:00+00:00",
-      "score": 1,
-      "image": null,
-      "summaryPoints": [
-        "Russ Millions and Kirky will finally settle their feud next week after their initial fight was called off moments before they were due to walk.",
-        "Chart-topping rapper Russ was minutes away from making his boxing debut in Kilkenny, Ireland at Unhinged Promotions’ last event earlier this month.",
-        "He and fellow musician Kirky had been feuding in the lead-up, and their pre-fight press conference was as chaotic as expected."
-      ],
-      "summaryCheckedAt": "2026-11-27T13:57:20.091314+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-11-27T13:57:20.091314+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "d6fb45bed1c104d871e4",
-      "title": "USPS, UPS, FedEx shipping deadlines for Christmas, new priority prices",
-      "url": "https://mmajunkie.usatoday.com/story/news/2026/11/27/christmas-mail-deadlines/92982049007/",
-      "source": "MMA Junkie",
-      "sport": "mma",
-      "publishedAt": "2026-11-27T12:56:00+00:00",
-      "score": 0,
-      "sourceMethod": "Bing News indexed MMA Junkie original",
-      "timeBasis": "Bing News feed timestamp",
-      "image": null,
-      "summaryCheckedAt": "2026-12-01T02:24:23.107622+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-11-28T22:21:50.906984+00:00",
-      "coverage": 1,
-      "summaryPoints": [
-        "Shipping with UPS will give you more time."
-      ]
-    },
-    {
-      "id": "62654a07cff85b3bfc73",
-      "title": "'Korean Zombie' pens heartfelt tribute after coach Eddie Cha's death",
-      "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/11/27/ufc-news-korean-zombie-tribute-eddie-cha/92980338007/",
-      "source": "MMA Junkie",
-      "sport": "mma",
-      "publishedAt": "2026-11-27T12:30:00+00:00",
-      "score": 0,
-      "sourceMethod": "Bing News indexed MMA Junkie original",
-      "timeBasis": "Bing News feed timestamp",
-      "image": null,
-      "summaryCheckedAt": "2026-12-01T02:24:23.107622+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-11-27T21:32:14.313382+00:00",
-      "coverage": 1
     }
   ],
   "resultReports": [
@@ -7474,11 +7487,11 @@
     }
   ],
   "leads": {
-    "newest": "https://bloodyelbow.com/2026/12/01/rizin-announce-the-passing-of-mma-fighter-sho-sekihara-after-he-was-hospitalized-following-recent-loss/",
+    "newest": "https://www.mmaweekly.com/news/israel-adesanya-has-wild-post-fighting-career-plans",
     "mostCovered": "https://www.mmafighting.com/ufc/523921/justin-gaethje-ilia-topuria-has-no-chance-of-getting-ufc-championship-rematch-next"
   },
   "deduplication": {
-    "checkedAt": "2026-12-01T10:31:07.272335+00:00",
+    "checkedAt": "2026-12-01T11:56:15.929636+00:00",
     "removedArticles": 2,
     "removedResultReports": 0,
     "examples": [

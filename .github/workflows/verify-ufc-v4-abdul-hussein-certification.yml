@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
@@ -23,7 +23,7 @@ jobs:
       - name: Verify official and Greco source-linked bout against saved native identity, outcome and full round metrics
         run: node scripts/verify-ufc-v4-abdul-hussein-certification.mjs
       - name: Preserve evidence outside production
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: befn-ufc-v4-abdul-hussein-first-complete-career
           path: qa/ufc-v4-abdul-hussein-certified-career.json

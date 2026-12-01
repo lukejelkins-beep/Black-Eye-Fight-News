@@ -2074,7 +2074,9 @@
   const frame=hero?.querySelector('.befn-pro-photo [data-fighter-portrait]');
   if(!hero||!name||!frame)return;
   const slug=/^UFC\b/.test(hero.querySelector('.befn-pro-eyebrow')?.textContent||"")?slugOf(name):"";
-  if(!slug||cutoutRegister?.[slug]?.ok!==true){hero.classList.remove('has-cut');hero.querySelector(':scope > .befn-hero-cut')?.remove();return;}
+  // Only the standard cut-out is published (the old assets/img/ufc-cutouts folder is a pipeline source, 1 Dec 2026).
+  const src=slug&&cutoutRegister?.[slug]?.ok===true?window.BEFNCutoutStd?.url('ufc',slug,'l')||'':'';
+  if(!src){hero.classList.remove('has-cut');hero.querySelector(':scope > .befn-hero-cut')?.remove();return;}
   if(hero.dataset.cut===slug&&!force)return;
   hero.dataset.cut=slug;
   const cc=fighterCountries?.[window.BEFNSnapshotTiles?.fold(name)||""];
@@ -2084,7 +2086,6 @@
    (/^[a-z]{2}(-[a-z]{3})?$/.test(cc||"")?'<img class="befn-hero-flag" src="assets/img/flags/'+cc+'.svg" alt="" onerror="this.remove()">':'')+'</div>');
   let img=frame.querySelector('img');
   if(!img){img=document.createElement('img');img.alt='Photograph of '+name;frame.appendChild(img);}
-  const src=window.BEFNCutoutStd?.url('ufc',slug,'l')||'assets/img/ufc-cutouts/'+slug+'.webp';  // the standard cut-out (owner decision 7)
   if(img.getAttribute('src')!==src){frame.classList.remove('is-loaded');img.classList.remove('is-error');img.removeAttribute('referrerpolicy');img.src=src;}
  }
  // Profile design A "One profile" (owner, 2026-11-25): the hero, the Overview and the tabs are drawn by
