@@ -24,7 +24,7 @@ jobs:
         run: python3 scripts/download-sumo-portrait-candidates.py
       - name: Upload source candidates for identity QA
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sumo-official-portrait-source-candidates
           path: |
