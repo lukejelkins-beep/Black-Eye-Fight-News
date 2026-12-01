@@ -145,6 +145,18 @@ class StandardiseTest(unittest.TestCase):
         self.assertFalse((self.root / "assets/img/cutouts-std/ufc/good-one.webp").exists())
         self.assertNotIn("good-one", json.loads((self.root / "data/cutout-standard-index.json").read_text())["ufc"])
 
+    def test_a_kept_champion_is_written_even_when_soft(self):
+        self.mod.KEEP["ufc/small-head"] = "current champion"
+        reg, _ = self.run_all()
+        row = reg["sets"]["ufc"]["small-head"]
+        self.assertTrue(row["use"])
+        self.assertIn("kept", row["flags"])
+        self.assertTrue((self.root / "assets/img/cutouts-std/ufc/small-head.webp").exists())
+
+    def test_current_champions_listed_in_keep(self):
+        self.assertIn("ufc/natalia-silva", self.mod.KEEP)
+        self.assertNotIn("ufc/natalia-silva", self.mod.BY_EYE)
+
     def test_limit_is_the_owners_1_6x(self):
         self.assertEqual(self.mod.MAX_SCALE, 1.6)
         self.assertIsNotNone(self.mod.standardise(figure(130))[0])  # 200/131 = 1.53x: used since 1 Dec 2026

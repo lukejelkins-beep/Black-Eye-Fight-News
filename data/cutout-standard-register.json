@@ -366,16 +366,21 @@
    },
    "devin-haney": {
     "credit": "MILLION DOLLAZ WORTH OF GAME \u00b7 CC BY 3.0 via Wikimedia Commons",
-    "flags": [
-     "small"
+    "files": [
+     "assets/img/cutouts-std/boxing/devin-haney.webp",
+     "assets/img/cutouts-std/boxing/devin-haney-sm.webp"
     ],
-    "reason": "the face fills the source: scale 0.84x is under 0.85x, its edges would show",
+    "flags": [
+     "edge-left-right-bottom",
+     "kept"
+    ],
+    "reason": "kept: current WBO super lightweight champion; the face fills the source, so its edges are softened inside the frame",
     "rights": "wikimedia-cc",
     "scale": 0.842,
     "sha256": "9521115f2f4b048af6f5c7f3e5c7418205cfedc1148719a3261b9cba6e8f86e1",
     "soft": false,
     "source": "assets/img/boxing-cutouts/devin-haney.webp",
-    "use": false
+    "use": true
    },
    "diego-pacheco": {
     "credit": "Matchroom Boxing",
@@ -22032,16 +22037,20 @@
    },
    "natalia-silva": {
     "credit": "ESPN",
-    "flags": [
-     "eye"
+    "files": [
+     "assets/img/cutouts-std/ufc/natalia-silva.webp",
+     "assets/img/cutouts-std/ufc/natalia-silva-sm.webp"
     ],
-    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "flags": [
+     "kept"
+    ],
+    "reason": "kept: current UFC women's flyweight champion; face-only crop, enlarged 1.54x and soft",
     "rights": "owner-cleared",
     "scale": 1.538,
     "sha256": "e6f63107a2899c8a4ee86901f0d770e65817445cf428cf52e9a5d6fc804ff2c4",
     "soft": false,
     "source": "assets/img/ufc-cutouts/natalia-silva.webp",
-    "use": false
+    "use": true
    },
    "natan-levy": {
     "credit": "ESPN",

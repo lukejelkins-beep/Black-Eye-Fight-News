@@ -63,6 +63,12 @@ QUALITY = 82
 SPEC = (f"v1 {W}x{H} top{TOP} head{HEAD_W} fade{FADE}^{FADE_POWER} edge{EDGE_PX} rows{HEAD_ROWS} q{QUALITY} sm{SM_W}x{SM_H} "
         f"max{MAX_SCALE} min{MIN_SCALE}")
 # Looked at by eye and not used (set/slug -> reason): enlarged within MAX_SCALE but still too soft to show.
+# Current champions are never shown blank (owner, 1 Dec 2026: "a soft photo beats an empty space until a better one
+# exists"): these are written even when soft, small or on the by-eye list, flagged "kept", and listed for better photos.
+KEEP = {
+    "ufc/natalia-silva": "current UFC women's flyweight champion; face-only crop, enlarged 1.54x and soft",
+    "boxing/devin-haney": "current WBO super lightweight champion; the face fills the source, so its edges are softened inside the frame",
+}
 BY_EYE = {
     "ufc/godofredo-pepey": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "ufc/chelsea-chandler": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
@@ -72,7 +78,6 @@ BY_EYE = {
     "ufc/alex-da-silva": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "ufc/josh-grispi": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "ufc/ricardo-lamas": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
-    "ufc/natalia-silva": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "ufc/jeremy-stephens": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "ufc/colton-smith": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "ufc/john-lineker": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
@@ -149,7 +154,7 @@ def measure(alpha):
     return top, right - left + 1, (left + right) / 2, bottom
 
 
-def standardise(im, hair=1.0):
+def standardise(im, hair=1.0, keep=False):
     """im: RGBA PIL image. Returns (canvas or None, info). info: scale, flags, reason."""
     import numpy as np
     from PIL import Image
@@ -161,10 +166,12 @@ def standardise(im, hair=1.0):
     top, head_w, cx, bottom = m
     s = HEAD_W / (head_w * hair)
     info = {"scale": round(s, 3), "flags": [], "reason": ""}
-    if s > MAX_SCALE:
+    if keep:
+        pass
+    elif s > MAX_SCALE:
         info.update(flags=["soft"], reason=f"head {head_w:.0f}px wide in the source: would be enlarged {s:.2f}x (over {MAX_SCALE}x)")
         return None, info
-    if s < MIN_SCALE:
+    if s < MIN_SCALE and not keep:
         info.update(flags=["small"], reason=f"the face fills the source: scale {s:.2f}x is under {MIN_SCALE}x, its edges would show")
         return None, info
     if top <= 1:
@@ -237,12 +244,17 @@ def run(sports, only=None, force=False, root=ROOT, log=print):
             old = rows.get(slug)
             if (not force and same_spec and old and old.get("sha256") == digest
                     and (f"{sport}/{slug}" in BY_EYE) == ("eye" in old.get("flags", []))
+                    and (f"{sport}/{slug}" in KEEP) == ("kept" in old.get("flags", []))
                     and (not old.get("use") or (full.exists() and small.exists()))):
                 old.update(credit=src["credit"], rights=src["rights"])  # follow the source register, never edited here
                 old.pop("spec", None)  # older registers kept the spec on every row
                 continue
-            canvas, info = standardise(Image.open(src["file"]), (hair.get(SETS[sport]["hair"] or "", {}) or {}).get(slug, 1.0))
-            if canvas is not None and f"{sport}/{slug}" in BY_EYE:
+            keep = f"{sport}/{slug}" in KEEP
+            canvas, info = standardise(Image.open(src["file"]), (hair.get(SETS[sport]["hair"] or "", {}) or {}).get(slug, 1.0), keep)
+            if keep and canvas is not None:
+                info["flags"] = info["flags"] + ["kept"]
+                info["reason"] = "kept: " + KEEP[f"{sport}/{slug}"]
+            if canvas is not None and f"{sport}/{slug}" in BY_EYE and not keep:
                 canvas = None
                 info["flags"] = info["flags"] + ["eye"]
                 info["reason"] = "dropped by eye: " + BY_EYE[f"{sport}/{slug}"]
