@@ -406,14 +406,15 @@
     const stories = (ctx.stories || []).filter(a => a && (a.sport && a.sport !== 'mma' || F.layer(a) === 'main'));
     return Object.assign({}, ctx, { events, results, stories, elsewhere: bigElsewhere(ctx, F, events) });
   }
-  /* "Big names elsewhere", at most three: a card outside the main layer in the next 3 weeks whose main
-     event is billed as a title fight or that has a fighter on the UFC roster list, soonest first; then
-     other promotions' stories that name a fighter on that list, newest first. */
+  /* "Big names elsewhere", at most three: a card outside the main layer in the next 3 weeks with a
+     fighter on the UFC roster list, soonest first; then other promotions' stories that name a fighter on
+     that list, newest first. Known names only: title billing does not count (owner, 1 Dec 2026, since KSW
+     and ONE bill most main events as title fights). */
   function bigElsewhere(ctx, F, mainEvents) {
     const shown = new Set(mainEvents);
     const promoKey = e => (F.ELSEWHERE || []).find(k => F.PROMOS[k] && F.PROMOS[k].test(eventText(e))) || 'else';
     const cards = upcoming(ctx.events, 'mma', ctx.now).filter(e => !shown.has(e) && daysUntil(e.date, ctx.now) <= BIG_DAYS &&
-      (titleScore(e.bouts[0]) >= 3 || cardFighters(e).some(F.isRoster || (() => false))))
+      cardFighters(e).some(F.isRoster || (() => false)))
       .map(e => ({ kind: 'card', event: e, promo: promoKey(e) }));
     const stories = (ctx.stories || []).filter(a => a && a.title && a.url && a.sport === 'mma' && F.layer(a) === 'big')
       .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).map(a => ({ kind: 'story', story: a }));
@@ -433,7 +434,7 @@
       return '<a href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener"><span class="sov-ev">' + h.esc([a.source, String(a.publishedAt || '').slice(0, 10)].filter(Boolean).join(' · ')) + '</span><strong>' + h.esc(a.title) + '</strong></a>';
     });
     return '<section class="sov-blk sov-else"><div class="sov-hd"><h2>' + (cards.length ? 'Big names elsewhere' : 'Elsewhere') + '</h2>' + link + '</div>' +
-      '<p class="sov-sub">' + (cards.length ? 'Title fights and UFC-roster names in other promotions.' : 'PFL, ONE, RIZIN, KSW and Cage Warriors cards and results.') + '</p>' +
+      '<p class="sov-sub">' + (cards.length ? 'UFC-roster names fighting in other promotions.' : 'PFL, ONE, RIZIN, KSW and Cage Warriors cards and results.') + '</p>' +
       (cards.length ? '<div class="sov-news">' + cards.join('') + '</div>' : '') + '</section>';
   }
 

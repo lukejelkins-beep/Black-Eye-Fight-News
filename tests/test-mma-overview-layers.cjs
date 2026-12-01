@@ -54,7 +54,8 @@ const h={esc,safeURL:x=>/^https:|^assets\/|^#/.test(x)?esc(x):'#',localImage:()=
  assert.deepEqual(L.results.events.map(e=>e.id),['E1','E3'],'Results: UFC, and other promotions only through a local fighter');
  assert.equal(L.results.events.find(e=>e.id==='E3').mainBoutId,'p2','A non-UFC event shows its local fighter\'s bout');
  assert.deepEqual(L.stories.map(a=>a.title),['UFC 335 loses a fight']);
- assert.deepEqual(L.elsewhere.map(x=>x.kind==='card'?x.event.id:x.story.title),['ksw1','raf','Arman Tsarukyan to compete in RAF Wrestling'],'Big names: title fights and UFC-roster names within 3 weeks, then stories; at most three');
+ assert.deepEqual(L.elsewhere.map(x=>x.kind==='card'?x.event.id:x.story.title),['raf','Arman Tsarukyan to compete in RAF Wrestling'],'Big names: cards with UFC-roster names within 3 weeks, then stories; at most three');
+ assert.ok(!L.elsewhere.some(x=>x.kind==='card'&&x.event.id==='ksw1'),'A title fight with no known name is not a big name (owner, 1 Dec 2026)');
  assert.equal(L.elsewhere[0].promo,'ksw');
  const html=O.build(ctx,h);
  assert.match(html,/<h2>Big names elsewhere<\/h2><a href="#fights" data-mma-promo="else">Elsewhere ›<\/a>/);
