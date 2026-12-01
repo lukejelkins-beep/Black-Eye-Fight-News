@@ -49,7 +49,7 @@ class StandardiseTest(unittest.TestCase):
             (self.root / "assets/img" / d).mkdir(parents=True)
         (self.root / "data").mkdir()
         figure(180).save(self.root / "assets/img/ufc-cutouts/good-one.webp", lossless=True)
-        figure(120).save(self.root / "assets/img/ufc-cutouts/small-head.webp", lossless=True)  # 200/120 = 1.67x: soft
+        figure(100).save(self.root / "assets/img/ufc-cutouts/small-head.webp", lossless=True)  # 200/101 = 1.98x: soft
         figure(300, top=10).save(self.root / "assets/img/ufc-cutouts/face-fills.webp", lossless=True)  # 0.67x: small
         figure(190).save(self.root / "assets/img/boxing-cutouts/boxer-one.webp", lossless=True)
         self.write("data/ufc-cutout-register.json", {"version": 1, "cutouts": {
@@ -92,8 +92,8 @@ class StandardiseTest(unittest.TestCase):
         self.assertEqual(a[self.mod.H - 1, mid], 0)
 
     def test_soft_and_small_are_not_written(self):
-        self.assertEqual(self.mod.standardise(figure(120))[1]["flags"], ["soft"])
-        self.assertIsNone(self.mod.standardise(figure(120))[0])
+        self.assertEqual(self.mod.standardise(figure(100))[1]["flags"], ["soft"])
+        self.assertIsNone(self.mod.standardise(figure(100))[0])
         self.assertEqual(self.mod.standardise(figure(300, top=10))[1]["flags"], ["small"])
 
     def test_register_index_and_files(self):
@@ -134,6 +134,20 @@ class StandardiseTest(unittest.TestCase):
         self.assertNotIn("good-one", reg["sets"]["ufc"])
         self.assertFalse((self.root / "assets/img/cutouts-std/ufc/good-one.webp").exists())
         self.assertFalse((self.root / "assets/img/cutouts-std/ufc/good-one-sm.webp").exists())
+
+    def test_by_eye_drops_a_cut_out_within_the_limit(self):
+        self.run_all()
+        self.mod.BY_EYE["ufc/good-one"] = "too soft"
+        reg, _ = self.run_all()
+        row = reg["sets"]["ufc"]["good-one"]
+        self.assertFalse(row["use"])
+        self.assertIn("eye", row["flags"])
+        self.assertFalse((self.root / "assets/img/cutouts-std/ufc/good-one.webp").exists())
+        self.assertNotIn("good-one", json.loads((self.root / "data/cutout-standard-index.json").read_text())["ufc"])
+
+    def test_limit_is_the_owners_1_6x(self):
+        self.assertEqual(self.mod.MAX_SCALE, 1.6)
+        self.assertIsNotNone(self.mod.standardise(figure(130))[0])  # 200/131 = 1.53x: used since 1 Dec 2026
 
     def test_real_register_is_consistent(self):
         """The committed register and index agree with each other and with the files on disk."""

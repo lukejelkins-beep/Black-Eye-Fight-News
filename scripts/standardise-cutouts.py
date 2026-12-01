@@ -22,7 +22,8 @@ How each one is made (the prototype normaliser of the 1 Dec mock-ups, built in):
   4. Write <slug>.webp (W x H, for the 192x240 and 224x280 slots) and <slug>-sm.webp (SM_W x SM_H, for 96x120).
 
 Not written (recorded in the register with the reason, and the page leaves the space empty):
-  soft   scale above MAX_SCALE: the head is small in the source, so it would be enlarged and look soft;
+  soft   scale above MAX_SCALE (1.6x, owner 1 Dec 2026): the head is small in the source, so it would look soft;
+  eye    within MAX_SCALE but dropped by eye as too soft (BY_EYE);
   small  scale below MIN_SCALE: the face fills the source, so the canvas would show the source's edges;
   crown  the outline touches the top of the source: the crown was cut away.
 
@@ -56,10 +57,27 @@ FADE = 0.24  # chest fade over the bottom 24% of the canvas
 FADE_POWER = 1.4
 EDGE_PX = 12  # soft ramp on a source edge that lands inside the canvas
 HEAD_ROWS = (0.06, 0.14)  # head width measured over these fractions of the image height below the crown
-MAX_SCALE = 1.3  # owner brief, 1 Dec 2026: avoid enlarging beyond about 1.3x; flag those instead
+MAX_SCALE = 1.6  # owner, 1 Dec 2026: "Allow up to 1.6x enlarging" (was 1.3x); above it the cut-out is flagged soft
 MIN_SCALE = 0.85
 QUALITY = 82
-SPEC = f"v1 {W}x{H} top{TOP} head{HEAD_W} fade{FADE}^{FADE_POWER} edge{EDGE_PX} rows{HEAD_ROWS} q{QUALITY} sm{SM_W}x{SM_H}"
+SPEC = (f"v1 {W}x{H} top{TOP} head{HEAD_W} fade{FADE}^{FADE_POWER} edge{EDGE_PX} rows{HEAD_ROWS} q{QUALITY} sm{SM_W}x{SM_H} "
+        f"max{MAX_SCALE} min{MIN_SCALE}")
+# Looked at by eye and not used (set/slug -> reason): enlarged within MAX_SCALE but still too soft to show.
+BY_EYE = {
+    "ufc/godofredo-pepey": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "ufc/chelsea-chandler": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "ufc/brandon-thatch": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "ufc/takanori-gomi": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "ufc/rony-jason": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "ufc/alex-da-silva": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "ufc/josh-grispi": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "ufc/ricardo-lamas": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "ufc/natalia-silva": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "ufc/jeremy-stephens": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "ufc/colton-smith": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "ufc/john-lineker": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "ufc/kurt-pellegrino": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+}
 
 SETS = {
     "ufc": {"register": "ufc-cutout-register.json", "dir": "assets/img/ufc-cutouts", "hair": "fighter"},
@@ -218,11 +236,16 @@ def run(sports, only=None, force=False, root=ROOT, log=print):
             full, small = outdir / f"{slug}.webp", outdir / f"{slug}-sm.webp"
             old = rows.get(slug)
             if (not force and same_spec and old and old.get("sha256") == digest
+                    and (f"{sport}/{slug}" in BY_EYE) == ("eye" in old.get("flags", []))
                     and (not old.get("use") or (full.exists() and small.exists()))):
                 old.update(credit=src["credit"], rights=src["rights"])  # follow the source register, never edited here
                 old.pop("spec", None)  # older registers kept the spec on every row
                 continue
             canvas, info = standardise(Image.open(src["file"]), (hair.get(SETS[sport]["hair"] or "", {}) or {}).get(slug, 1.0))
+            if canvas is not None and f"{sport}/{slug}" in BY_EYE:
+                canvas = None
+                info["flags"] = info["flags"] + ["eye"]
+                info["reason"] = "dropped by eye: " + BY_EYE[f"{sport}/{slug}"]
             row = {"source": rel(src["file"], root), "sha256": digest, "scale": info["scale"], "flags": info["flags"],
                    "soft": "soft" in info["flags"], "use": canvas is not None, "credit": src["credit"],
                    "rights": src["rights"]}
@@ -242,7 +265,7 @@ def run(sports, only=None, force=False, root=ROOT, log=print):
                note=("Standard head-and-shoulders cut-outs (owner decision 7, 2026-12-01), made by "
                      "scripts/standardise-cutouts.py from the cut-outs named in `source`. Each file is a derivative of its "
                      "source and carries the same credit and rights, copied here from the source's register. use=false: "
-                     "not written (soft = would be enlarged over 1.3x; small = the face fills the source; crown = crown cut "
+                     "not written (soft = would be enlarged over 1.6x; eye = dropped by eye, see BY_EYE; small = the face fills the source; crown = crown cut "
                      "away); the page leaves the space empty."))
     reg["sets"] = dict(sorted(reg["sets"].items()))
     (root / "data/cutout-standard-register.json").write_text(json.dumps(reg, indent=1, sort_keys=True) + "\n", encoding="utf-8")

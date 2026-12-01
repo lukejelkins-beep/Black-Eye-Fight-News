@@ -1,5 +1,5 @@
 {
- "note": "Standard head-and-shoulders cut-outs (owner decision 7, 2026-12-01), made by scripts/standardise-cutouts.py from the cut-outs named in `source`. Each file is a derivative of its source and carries the same credit and rights, copied here from the source's register. use=false: not written (soft = would be enlarged over 1.3x; small = the face fills the source; crown = crown cut away); the page leaves the space empty.",
+ "note": "Standard head-and-shoulders cut-outs (owner decision 7, 2026-12-01), made by scripts/standardise-cutouts.py from the cut-outs named in `source`. Each file is a derivative of its source and carries the same credit and rights, copied here from the source's register. use=false: not written (soft = would be enlarged over 1.6x; eye = dropped by eye, see BY_EYE; small = the face fills the source; crown = crown cut away); the page leaves the space empty.",
  "sets": {
   "boxing": {
    "abdullah-mason": {
@@ -469,16 +469,17 @@
    },
    "francesca-hennessy": {
     "credit": "BOXXER",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/boxing/francesca-hennessy.webp",
+     "assets/img/cutouts-std/boxing/francesca-hennessy-sm.webp"
     ],
-    "reason": "head 136px wide in the source: would be enlarged 1.47x (over 1.3x)",
+    "flags": [],
     "rights": "promoter-press-kit",
     "scale": 1.471,
     "sha256": "e07fdf26f337d963f6818c25256b42ae2758dd4a2ef75e687eabf6ea4be1ea2c",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/boxing-cutouts/francesca-hennessy.webp",
-    "use": false
+    "use": true
    },
    "frank-espinoza": {
     "credit": "Matchroom Boxing",
@@ -904,16 +905,17 @@
    },
    "skye-nicolson": {
     "credit": "Matchroom Boxing",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/boxing/skye-nicolson.webp",
+     "assets/img/cutouts-std/boxing/skye-nicolson-sm.webp"
     ],
-    "reason": "head 132px wide in the source: would be enlarged 1.51x (over 1.3x)",
+    "flags": [],
     "rights": "promoter-press-kit",
     "scale": 1.509,
     "sha256": "733317a108e7a09f54024fd7a93fdc3230294da827909f0d34431dc218d8ccbd",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/boxing-cutouts/skye-nicolson.webp",
-    "use": false
+    "use": true
    },
    "stephanie-pineiro": {
     "credit": "Salita Promotions",
@@ -950,7 +952,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 113px wide in the source: would be enlarged 1.77x (over 1.3x)",
+    "reason": "head 113px wide in the source: would be enlarged 1.77x (over 1.6x)",
     "rights": "promoter-press-kit",
     "scale": 1.77,
     "sha256": "dee1411000b770e220f95a0cf3c5b3613324a32011448b6878a00036978e11a0",
@@ -1039,7 +1041,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 104px wide in the source: would be enlarged 1.92x (over 1.3x)",
+    "reason": "head 104px wide in the source: would be enlarged 1.92x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.923,
     "sha256": "ab8cbfe4f05dda74313c87e8cdd410f03d9e219a9efb73dd37eb1b2feaa3882e",
@@ -1052,7 +1054,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 103px wide in the source: would be enlarged 1.94x (over 1.3x)",
+    "reason": "head 103px wide in the source: would be enlarged 1.94x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.942,
     "sha256": "aef3a218866365087646b9b6e7abc3c60e57098bd2f8fa95820695d6f77ce71b",
@@ -1065,7 +1067,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 95px wide in the source: would be enlarged 2.11x (over 1.3x)",
+    "reason": "head 95px wide in the source: would be enlarged 2.11x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 2.105,
     "sha256": "335b37e51e6f209d922855c3d33efd965cc09c38e1c951e3666ce7315661aa4a",
@@ -1078,7 +1080,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 118px wide in the source: would be enlarged 1.69x (over 1.3x)",
+    "reason": "head 118px wide in the source: would be enlarged 1.69x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.688,
     "sha256": "c4352d44c0250c67012b779161eb551b084153fbe24eb6be5551199619528eb7",
@@ -1091,7 +1093,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 118px wide in the source: would be enlarged 1.69x (over 1.3x)",
+    "reason": "head 118px wide in the source: would be enlarged 1.69x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.695,
     "sha256": "43855603b4aea67a25c91a23dfb247be6711d7b140e6d287baf337781a1f6b4a",
@@ -1104,7 +1106,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 106px wide in the source: would be enlarged 1.89x (over 1.3x)",
+    "reason": "head 106px wide in the source: would be enlarged 1.89x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.887,
     "sha256": "644e9206bba06b88a5298e1017fdd8cd55125d3975251227b8a7851efde127a8",
@@ -1117,7 +1119,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 106px wide in the source: would be enlarged 2.19x (over 1.3x)",
+    "reason": "head 106px wide in the source: would be enlarged 2.19x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 2.194,
     "sha256": "f06b4937368dd7ec22d85327fa88ce25ab422e8dd6e9b735399b83b110dc2c6c",
@@ -1128,13 +1130,13 @@
    "mackenzie-dern": {
     "credit": "UFC",
     "flags": [
-     "soft"
+     "crown"
     ],
-    "reason": "head 146px wide in the source: would be enlarged 1.59x (over 1.3x)",
+    "reason": "the outline touches the top of the source: the crown is cut away",
     "rights": "owner-supplied",
     "scale": 1.593,
     "sha256": "60599b7a4ebdbdec203726c62507bf0017f657b15e5ce106cf06dc886a5ea749",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-champions/cutout/mackenzie-dern.webp",
     "use": false
    },
@@ -1143,7 +1145,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 138px wide in the source: would be enlarged 1.68x (over 1.3x)",
+    "reason": "head 138px wide in the source: would be enlarged 1.68x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.679,
     "sha256": "58815b17a2587389f67cf35a6ce3833597b29760faa26377387b7ea4bfd59f91",
@@ -1156,7 +1158,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 124px wide in the source: would be enlarged 1.61x (over 1.3x)",
+    "reason": "head 124px wide in the source: would be enlarged 1.61x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.613,
     "sha256": "9992c904148e028e49b7c03da8377187d80d01e1aaca4e36937c00b101898e95",
@@ -1169,7 +1171,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 99px wide in the source: would be enlarged 2.02x (over 1.3x)",
+    "reason": "head 99px wide in the source: would be enlarged 2.02x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 2.02,
     "sha256": "df855411233dc7dd5a84da6b83bef093d1b4fbc3db66f3e457a9ad7c84336046",
@@ -1281,16 +1283,17 @@
    },
    "adam-soldaev": {
     "credit": "KSW",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/mma/adam-soldaev.webp",
+     "assets/img/cutouts-std/mma/adam-soldaev-sm.webp"
     ],
-    "reason": "head 152px wide in the source: would be enlarged 1.32x (over 1.3x)",
+    "flags": [],
     "rights": "promoter-press-kit",
     "scale": 1.316,
     "sha256": "964f0c0b5dc0ae93ccf6d531b3e220715325986b42dbf09b0df36fa542585ed8",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/mma-cutouts/adam-soldaev.webp",
-    "use": false
+    "use": true
    },
    "ahmed-albrahim": {
     "credit": "PFL",
@@ -1534,16 +1537,17 @@
    },
    "cris-cyborg": {
     "credit": "PFL",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/mma/cris-cyborg.webp",
+     "assets/img/cutouts-std/mma/cris-cyborg-sm.webp"
     ],
-    "reason": "head 144px wide in the source: would be enlarged 1.39x (over 1.3x)",
+    "flags": [],
     "rights": "promoter-press-kit",
     "scale": 1.394,
     "sha256": "1ef83bd57b41dfc3aed3595fc8ac63680181cb2281c353c8a122bad7e17ecd29",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/mma-cutouts/cris-cyborg.webp",
-    "use": false
+    "use": true
    },
    "cyprian-wieczorek": {
     "credit": "KSW",
@@ -1589,16 +1593,17 @@
    },
    "eko-roni-saputra": {
     "credit": "ONE Championship",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/mma/eko-roni-saputra.webp",
+     "assets/img/cutouts-std/mma/eko-roni-saputra-sm.webp"
     ],
-    "reason": "head 152px wide in the source: would be enlarged 1.32x (over 1.3x)",
+    "flags": [],
     "rights": "promoter-press-kit",
     "scale": 1.32,
     "sha256": "8c4c43443f428025c757c1a5677e77121df0d6ccc30fc05a30a5a1e9d48759c0",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/mma-cutouts/eko-roni-saputra.webp",
-    "use": false
+    "use": true
    },
    "elias-boudegzdame": {
     "credit": "PFL",
@@ -1902,16 +1907,17 @@
    },
    "kacper-sochacki": {
     "credit": "KSW",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/mma/kacper-sochacki.webp",
+     "assets/img/cutouts-std/mma/kacper-sochacki-sm.webp"
     ],
-    "reason": "head 153px wide in the source: would be enlarged 1.31x (over 1.3x)",
+    "flags": [],
     "rights": "promoter-press-kit",
     "scale": 1.307,
     "sha256": "f5cf41a37b37baa6dcecd901e394783d3236a54c48b12960805c3fa0f05684e2",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/mma-cutouts/kacper-sochacki.webp",
-    "use": false
+    "use": true
    },
    "karol-durszlewicz": {
     "credit": "KSW",
@@ -1943,16 +1949,17 @@
    },
    "lito-adiwang": {
     "credit": "ONE Championship",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/mma/lito-adiwang.webp",
+     "assets/img/cutouts-std/mma/lito-adiwang-sm.webp"
     ],
-    "reason": "head 136px wide in the source: would be enlarged 1.48x (over 1.3x)",
+    "flags": [],
     "rights": "promoter-press-kit",
     "scale": 1.476,
     "sha256": "5a3645d5a78c0c728898bdef5996820fe8f1114ad28bc8577a6b70a0b5b60685",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/mma-cutouts/lito-adiwang.webp",
-    "use": false
+    "use": true
    },
    "lucas-gabriel": {
     "credit": "ONE Championship",
@@ -1998,16 +2005,17 @@
    },
    "maciej-rozanski": {
     "credit": "KSW",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/mma/maciej-rozanski.webp",
+     "assets/img/cutouts-std/mma/maciej-rozanski-sm.webp"
     ],
-    "reason": "head 139px wide in the source: would be enlarged 1.44x (over 1.3x)",
+    "flags": [],
     "rights": "promoter-press-kit",
     "scale": 1.439,
     "sha256": "345ad1b12a3a6e60d2165cfc1cdc1c06115b616254b95c37026d18ea09a30f01",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/mma-cutouts/maciej-rozanski.webp",
-    "use": false
+    "use": true
    },
    "makoto-shinryu": {
     "credit": "RIZIN",
@@ -2139,16 +2147,17 @@
    },
    "piotr-kuberski": {
     "credit": "KSW",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/mma/piotr-kuberski.webp",
+     "assets/img/cutouts-std/mma/piotr-kuberski-sm.webp"
     ],
-    "reason": "head 142px wide in the source: would be enlarged 1.40x (over 1.3x)",
+    "flags": [],
     "rights": "promoter-press-kit",
     "scale": 1.404,
     "sha256": "1bd1d2860ac594624ca084de437ca1c2aa8281d657aee4784a14baed7dedc7b2",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/mma-cutouts/piotr-kuberski.webp",
-    "use": false
+    "use": true
    },
    "pouya-rahmani": {
     "credit": "PFL",
@@ -2668,16 +2677,17 @@
    },
    "abdul-kareem-al-selwady": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/abdul-kareem-al-selwady.webp",
+     "assets/img/cutouts-std/ufc/abdul-kareem-al-selwady-sm.webp"
     ],
-    "reason": "head 144px wide in the source: would be enlarged 1.38x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.384,
     "sha256": "76457a60fdf714ed791ab906ef44352dee1a1c8994b8e93ab128136e1b272620",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/abdul-kareem-al-selwady.webp",
-    "use": false
+    "use": true
    },
    "abdul-kerim-edilov": {
     "credit": "ESPN",
@@ -2937,16 +2947,17 @@
    },
    "aisling-daly": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/aisling-daly.webp",
+     "assets/img/cutouts-std/ufc/aisling-daly-sm.webp"
     ],
-    "reason": "head 148px wide in the source: would be enlarged 1.36x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.356,
     "sha256": "d1d97e70d1ebfc187509dc58746aaf959eb55422b52464c7536178b979598d54",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/aisling-daly.webp",
-    "use": false
+    "use": true
    },
    "aj-cunningham": {
     "credit": "ESPN",
@@ -3367,13 +3378,13 @@
    "alex-da-silva": {
     "credit": "ESPN",
     "flags": [
-     "soft"
+     "eye"
     ],
-    "reason": "head 129px wide in the source: would be enlarged 1.55x (over 1.3x)",
+    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "rights": "owner-supplied",
     "scale": 1.55,
     "sha256": "14dcdd2a0fd3224f0ce2286a2a954cb95c86877d1ff96f3d9d1da49467b8a37f",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/alex-da-silva.webp",
     "use": false
    },
@@ -3424,7 +3435,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 122px wide in the source: would be enlarged 1.65x (over 1.3x)",
+    "reason": "head 122px wide in the source: would be enlarged 1.65x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.646,
     "sha256": "eccaf15c298795058ab22a888afa7352f61aa52d94bc8ec29c32d5c4afae06f0",
@@ -3738,16 +3749,17 @@
    },
    "alistair-overeem": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/alistair-overeem.webp",
+     "assets/img/cutouts-std/ufc/alistair-overeem-sm.webp"
     ],
-    "reason": "head 147px wide in the source: would be enlarged 1.36x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.361,
     "sha256": "42334f0f2985ea6ee3377a5c0c730300b32e79e194aba1c7f31afebc61d36149",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/alistair-overeem.webp",
-    "use": false
+    "use": true
    },
    "aljamain-sterling": {
     "credit": "UFC",
@@ -3807,16 +3819,17 @@
    },
    "alptekin-ozkilic": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/alptekin-ozkilic.webp",
+     "assets/img/cutouts-std/ufc/alptekin-ozkilic-sm.webp"
     ],
-    "reason": "head 145px wide in the source: would be enlarged 1.38x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.379,
     "sha256": "64524842e88dac6b61941191f51fab72f25a14ff2a899be7ff33ba538000cf28",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/alptekin-ozkilic.webp",
-    "use": false
+    "use": true
    },
    "alvin-hines": {
     "credit": "ESPN",
@@ -3909,7 +3922,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 109px wide in the source: would be enlarged 1.83x (over 1.3x)",
+    "reason": "head 109px wide in the source: would be enlarged 1.83x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.835,
     "sha256": "80aa36486673c6b758e4ec2e1286450f91be2805887843969a4d9774ca9e90d1",
@@ -4292,7 +4305,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 110px wide in the source: would be enlarged 1.81x (over 1.3x)",
+    "reason": "head 110px wide in the source: would be enlarged 1.81x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.81,
     "sha256": "c65ea657e820e4f9579df05c99ea55103f19a2f444084bae6fa05ac4649b5d45",
@@ -4484,29 +4497,31 @@
    },
    "anton-turkalj": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/anton-turkalj.webp",
+     "assets/img/cutouts-std/ufc/anton-turkalj-sm.webp"
     ],
-    "reason": "head 152px wide in the source: would be enlarged 1.31x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.311,
     "sha256": "84d1cf55c5e7b442396902969b7fe65105241b463d4b10ea4eca0b7bb2f2a404",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/anton-turkalj.webp",
-    "use": false
+    "use": true
    },
    "antonina-shevchenko": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/antonina-shevchenko.webp",
+     "assets/img/cutouts-std/ufc/antonina-shevchenko-sm.webp"
     ],
-    "reason": "head 144px wide in the source: would be enlarged 1.38x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.384,
     "sha256": "d0313253d1fff7efff5849528fadabce1784735bc786350ee2add825e1092580",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/antonina-shevchenko.webp",
-    "use": false
+    "use": true
    },
    "antonio-arroyo": {
     "credit": "ESPN",
@@ -4762,16 +4777,17 @@
    },
    "ashley-yoder": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/ashley-yoder.webp",
+     "assets/img/cutouts-std/ufc/ashley-yoder-sm.webp"
     ],
-    "reason": "head 147px wide in the source: would be enlarged 1.36x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.361,
     "sha256": "5d26211fda58f56d9845f8821bdee85314c4c0f3970c44fbfff508528954d37b",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/ashley-yoder.webp",
-    "use": false
+    "use": true
    },
    "askar-askarov": {
     "credit": "ESPN",
@@ -4803,16 +4819,17 @@
    },
    "aspen-ladd": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/aspen-ladd.webp",
+     "assets/img/cutouts-std/ufc/aspen-ladd-sm.webp"
     ],
-    "reason": "head 134px wide in the source: would be enlarged 1.49x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.487,
     "sha256": "c298664cd3bbd4d89f80cd502f69ba697f0254289c8d5705b24fdd612564063a",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/aspen-ladd.webp",
-    "use": false
+    "use": true
    },
    "asu-almabayev": {
     "credit": "ESPN",
@@ -4888,29 +4905,31 @@
    },
    "austen-lane": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/austen-lane.webp",
+     "assets/img/cutouts-std/ufc/austen-lane-sm.webp"
     ],
-    "reason": "head 134px wide in the source: would be enlarged 1.49x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.493,
     "sha256": "bd9217a87379f05446bed71365b55148c176137bdb1952252d227d0dff75d8dc",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/austen-lane.webp",
-    "use": false
+    "use": true
    },
    "austin-arnett": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/austin-arnett.webp",
+     "assets/img/cutouts-std/ufc/austin-arnett-sm.webp"
     ],
-    "reason": "head 152px wide in the source: would be enlarged 1.31x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.311,
     "sha256": "1d4a8897adc88c0c4da3ae135d5df0336e4b896ee9ddf44cbbf71c409dc5ae0b",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/austin-arnett.webp",
-    "use": false
+    "use": true
    },
    "austin-bashi": {
     "credit": "ESPN",
@@ -5085,7 +5104,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 119px wide in the source: would be enlarged 1.68x (over 1.3x)",
+    "reason": "head 119px wide in the source: would be enlarged 1.68x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.681,
     "sha256": "577a7d0dfc9ab49a56b16f9fe341b6bd3aedd1bb87b41d9d3cd85372309be59b",
@@ -5337,16 +5356,17 @@
    },
    "bethe-correia": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/bethe-correia.webp",
+     "assets/img/cutouts-std/ufc/bethe-correia-sm.webp"
     ],
-    "reason": "head 150px wide in the source: would be enlarged 1.33x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.329,
     "sha256": "d86332d539bba3ce8638440a39ce762f6259ab113d2fda93ca1345415e21ef3f",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/bethe-correia.webp",
-    "use": false
+    "use": true
    },
    "bevon-lewis": {
     "credit": "ESPN",
@@ -5378,16 +5398,17 @@
    },
    "bia-mesquita": {
     "credit": "gidstats.com",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/bia-mesquita.webp",
+     "assets/img/cutouts-std/ufc/bia-mesquita-sm.webp"
     ],
-    "reason": "head 149px wide in the source: would be enlarged 1.34x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.342,
     "sha256": "11636ee6930e064eda56180585c1ee2d46fe57282a23fe6ea764477cbaacde85",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/bia-mesquita.webp",
-    "use": false
+    "use": true
    },
    "bibulatov-magomed": {
     "credit": "ESPN",
@@ -5489,16 +5510,17 @@
    },
    "blake-bilder": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/blake-bilder.webp",
+     "assets/img/cutouts-std/ufc/blake-bilder-sm.webp"
     ],
-    "reason": "head 146px wide in the source: would be enlarged 1.37x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.365,
     "sha256": "c3d614fd56bb17b94c898a3d356d7470ea2595c21df5843d9155579a75d6ffb0",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/blake-bilder.webp",
-    "use": false
+    "use": true
    },
    "blood-diamond": {
     "credit": "ESPN",
@@ -5787,13 +5809,13 @@
    "brandon-thatch": {
     "credit": "ESPN",
     "flags": [
-     "soft"
+     "eye"
     ],
-    "reason": "head 128px wide in the source: would be enlarged 1.56x (over 1.3x)",
+    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "rights": "owner-supplied",
     "scale": 1.562,
     "sha256": "9bf2e05d9fdbc104e2c556c32f78be48ebd65e1536baa993e6e8f4824d6f5f55",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/brandon-thatch.webp",
     "use": false
    },
@@ -5983,16 +6005,17 @@
    },
    "brian-melancon": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/brian-melancon.webp",
+     "assets/img/cutouts-std/ufc/brian-melancon-sm.webp"
     ],
-    "reason": "head 136px wide in the source: would be enlarged 1.47x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.471,
     "sha256": "27a6c58e9995fb3b8cd9895f5c094c04c0444d3363ed36112a0734800b45403d",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/brian-melancon.webp",
-    "use": false
+    "use": true
    },
    "brian-ortega": {
     "credit": "UFC",
@@ -6079,16 +6102,17 @@
    },
    "brogan-walker": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/brogan-walker.webp",
+     "assets/img/cutouts-std/ufc/brogan-walker-sm.webp"
     ],
-    "reason": "head 152px wide in the source: would be enlarged 1.32x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.316,
     "sha256": "e906d6fde0905cfe9a8b1d3049aba9dc75280ecb904ba6645d3a248f71db2567",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/brogan-walker.webp",
-    "use": false
+    "use": true
    },
    "brok-weaver": {
     "credit": "ESPN",
@@ -6120,16 +6144,17 @@
    },
    "bruna-brasil": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/bruna-brasil.webp",
+     "assets/img/cutouts-std/ufc/bruna-brasil-sm.webp"
     ],
-    "reason": "head 152px wide in the source: would be enlarged 1.32x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.32,
     "sha256": "0b0d7e9475594f2a658410b701b3e47249f84b35eac535f21c1a2075f4cb79e1",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/bruna-brasil.webp",
-    "use": false
+    "use": true
    },
    "brunno-ferreira": {
     "credit": "ESPN",
@@ -6189,16 +6214,17 @@
    },
    "bryan-barberena": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/bryan-barberena.webp",
+     "assets/img/cutouts-std/ufc/bryan-barberena-sm.webp"
     ],
-    "reason": "head 131px wide in the source: would be enlarged 1.53x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.527,
     "sha256": "4b6483029917b9bc49564859361376490c8bcd8a6f4efe42f4166de645357278",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/bryan-barberena.webp",
-    "use": false
+    "use": true
    },
    "bryan-battle": {
     "credit": "ESPN",
@@ -6401,7 +6427,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 62px wide in the source: would be enlarged 3.25x (over 1.3x)",
+    "reason": "head 62px wide in the source: would be enlarged 3.25x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 3.252,
     "sha256": "d94a9e38cbe26150d3989a92c16ea8c6ab304ffd5d2acfa2fc5b8c8d7b0ff16c",
@@ -6763,16 +6789,17 @@
    },
    "caros-fodor": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/caros-fodor.webp",
+     "assets/img/cutouts-std/ufc/caros-fodor-sm.webp"
     ],
-    "reason": "head 140px wide in the source: would be enlarged 1.42x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.423,
     "sha256": "8787606b326a2ea75149327dd6220bce7e1e7290b4f67d0de45323a4c99ba93d",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/caros-fodor.webp",
-    "use": false
+    "use": true
    },
    "casey-kenney": {
     "credit": "ESPN",
@@ -7203,13 +7230,13 @@
    "chelsea-chandler": {
     "credit": "ESPN",
     "flags": [
-     "soft"
+     "eye"
     ],
-    "reason": "head 128px wide in the source: would be enlarged 1.57x (over 1.3x)",
+    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "rights": "owner-cleared",
     "scale": 1.569,
     "sha256": "ff85c86017365c9f831b39af278938f4c2e0f609bf8a31444174414d8af7b08a",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/chelsea-chandler.webp",
     "use": false
    },
@@ -7628,7 +7655,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 95px wide in the source: would be enlarged 2.11x (over 1.3x)",
+    "reason": "head 95px wide in the source: would be enlarged 2.11x (over 1.6x)",
     "rights": "owner-cleared",
     "scale": 2.105,
     "sha256": "67f30f28a2a8f34c8157996fe078876284fb4a8cd7909cbe87fbc41195443f96",
@@ -7683,7 +7710,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 88px wide in the source: would be enlarged 2.29x (over 1.3x)",
+    "reason": "head 88px wide in the source: would be enlarged 2.29x (over 1.6x)",
     "rights": "owner-cleared",
     "scale": 2.286,
     "sha256": "c386349670b277b451c3ef518f882daae159ccca3c410f7196117fdeabbf00d8",
@@ -7796,7 +7823,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 120px wide in the source: would be enlarged 1.67x (over 1.3x)",
+    "reason": "head 120px wide in the source: would be enlarged 1.67x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.667,
     "sha256": "783e7a5a4afd396dedc4080a99627e430b0a94e16c950db9ee3ac17745923466",
@@ -8090,16 +8117,17 @@
    },
    "collin-anglin": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/collin-anglin.webp",
+     "assets/img/cutouts-std/ufc/collin-anglin-sm.webp"
     ],
-    "reason": "head 144px wide in the source: would be enlarged 1.39x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.394,
     "sha256": "ee0b0fbcf6d8f9970190767a27a831ab01178053cfd62a15d94b72c71b0353be",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/collin-anglin.webp",
-    "use": false
+    "use": true
    },
    "collin-hart": {
     "credit": "ESPN",
@@ -8118,13 +8146,13 @@
    "colton-smith": {
     "credit": "ESPN",
     "flags": [
-     "soft"
+     "eye"
     ],
-    "reason": "head 132px wide in the source: would be enlarged 1.52x (over 1.3x)",
+    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "rights": "owner-supplied",
     "scale": 1.515,
     "sha256": "817f967c2ed2e3923c5bb80a6f3c326652fa9590feea995fc57a0d9b58bedd8f",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/colton-smith.webp",
     "use": false
    },
@@ -8185,16 +8213,17 @@
    },
    "cortney-casey": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/cortney-casey.webp",
+     "assets/img/cutouts-std/ufc/cortney-casey-sm.webp"
     ],
-    "reason": "head 141px wide in the source: would be enlarged 1.42x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.418,
     "sha256": "db933789e010e56bcbd06e35334c93cf519fdc5e053a47342d88489f450e143c",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/cortney-casey.webp",
-    "use": false
+    "use": true
    },
    "cory-hendricks": {
     "credit": "ESPN",
@@ -8301,7 +8330,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 113px wide in the source: would be enlarged 1.77x (over 1.3x)",
+    "reason": "head 113px wide in the source: would be enlarged 1.77x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.77,
     "sha256": "7f824ec0280b3401c71741841554be7e0b97c88699ed837e58d6e491f3d6a1bc",
@@ -8466,16 +8495,17 @@
    },
    "damacio-page": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/damacio-page.webp",
+     "assets/img/cutouts-std/ufc/damacio-page-sm.webp"
     ],
-    "reason": "head 134px wide in the source: would be enlarged 1.49x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.493,
     "sha256": "1cdac77afcb5bd379840a4ed7dffb9c256ac630822931a2972e2823d0b8da15c",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/damacio-page.webp",
-    "use": false
+    "use": true
    },
    "damarques-johnson": {
     "credit": "ESPN",
@@ -8594,7 +8624,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 94px wide in the source: would be enlarged 2.14x (over 1.3x)",
+    "reason": "head 94px wide in the source: would be enlarged 2.14x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 2.139,
     "sha256": "67901325fd64195925c09d2d6feb632b7837a3eca804119f83693334cf820849",
@@ -8889,7 +8919,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 101px wide in the source: would be enlarged 1.98x (over 1.3x)",
+    "reason": "head 101px wide in the source: would be enlarged 1.98x (over 1.6x)",
     "rights": "owner-cleared",
     "scale": 1.98,
     "sha256": "444f711d21eded00a123da8ff1e9eff6dc82cb755faa7c076c784e47255ad779",
@@ -9067,16 +9097,17 @@
    },
    "darian-weeks": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/darian-weeks.webp",
+     "assets/img/cutouts-std/ufc/darian-weeks-sm.webp"
     ],
-    "reason": "head 135px wide in the source: would be enlarged 1.48x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.481,
     "sha256": "d8abd41264cdeb682f8b7ba5c76d81ecde348a27ea4d72cb5f40a61e5cbd3767",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/darian-weeks.webp",
-    "use": false
+    "use": true
    },
    "darko-stosic": {
     "credit": "ESPN",
@@ -9364,16 +9395,17 @@
    },
    "david-zawada": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/david-zawada.webp",
+     "assets/img/cutouts-std/ufc/david-zawada-sm.webp"
     ],
-    "reason": "head 146px wide in the source: would be enlarged 1.37x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.375,
     "sha256": "e06a55d2908d9d7a7bf3ce953d202985815f82b26b5d9bd1c453a89e2121ab86",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/david-zawada.webp",
-    "use": false
+    "use": true
    },
    "dean-barry": {
     "credit": "ESPN",
@@ -9474,16 +9506,17 @@
    },
    "denise-gomes": {
     "credit": "dmxg5wxfqgb4u.cloudfront.net",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/denise-gomes.webp",
+     "assets/img/cutouts-std/ufc/denise-gomes-sm.webp"
     ],
-    "reason": "head 139px wide in the source: would be enlarged 1.44x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.439,
     "sha256": "8f0799338a64e610a357af5267371e3e1b042bb19a5035808272fbee693c8889",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/denise-gomes.webp",
-    "use": false
+    "use": true
    },
    "dennis-bermudez": {
     "credit": "ESPN",
@@ -9631,16 +9664,17 @@
    },
    "desmond-green": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/desmond-green.webp",
+     "assets/img/cutouts-std/ufc/desmond-green-sm.webp"
     ],
-    "reason": "head 146px wide in the source: would be enlarged 1.37x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.375,
     "sha256": "9f613f8054777b35f6a044843d1d3927a1b7dfe44826d046ebe543dce499230a",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/desmond-green.webp",
-    "use": false
+    "use": true
    },
    "devin-clark": {
     "credit": "ESPN",
@@ -9674,16 +9708,17 @@
    },
    "devonte-smith": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/devonte-smith.webp",
+     "assets/img/cutouts-std/ufc/devonte-smith-sm.webp"
     ],
-    "reason": "head 154px wide in the source: would be enlarged 1.30x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.303,
     "sha256": "346c908e376a9d5f0791249b1d46bb84257e419067e9f33afe872e414e30f4ed",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/devonte-smith.webp",
-    "use": false
+    "use": true
    },
    "dhiego-lima": {
     "credit": "ESPN",
@@ -10310,7 +10345,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 94px wide in the source: would be enlarged 2.14x (over 1.3x)",
+    "reason": "head 94px wide in the source: would be enlarged 2.14x (over 1.6x)",
     "rights": "owner-cleared",
     "scale": 2.139,
     "sha256": "f397f24bd967a1229a2b86d74cbbcdc3d91b0703a202c85881c90c30cf400a95",
@@ -10505,7 +10540,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 121px wide in the source: would be enlarged 1.65x (over 1.3x)",
+    "reason": "head 121px wide in the source: would be enlarged 1.65x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.653,
     "sha256": "8cd238a186d2acd9e5274eff731584263c421c46d7d7e47faa8f90eeb8cc4219",
@@ -10515,16 +10550,17 @@
    },
    "efrain-escudero": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/efrain-escudero.webp",
+     "assets/img/cutouts-std/ufc/efrain-escudero-sm.webp"
     ],
-    "reason": "head 136px wide in the source: would be enlarged 1.47x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.471,
     "sha256": "6344a4cfea789543e2e08e4bac50717dd3e1f17a04eb595f4b446e5b81bdab0c",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/efrain-escudero.webp",
-    "use": false
+    "use": true
    },
    "eiji-mitsuoka": {
     "credit": "ESPN",
@@ -10787,7 +10823,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 104px wide in the source: would be enlarged 1.93x (over 1.3x)",
+    "reason": "head 104px wide in the source: would be enlarged 1.93x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.932,
     "sha256": "71ac6dc555b129a238967548b1fcdfbc98f896338f7e45fa6f4848e42f8d2aae",
@@ -10813,7 +10849,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 104px wide in the source: would be enlarged 1.93x (over 1.3x)",
+    "reason": "head 104px wide in the source: would be enlarged 1.93x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.932,
     "sha256": "1e5a4bb65eb83edfeb709be73008054d4752f72e7f7947ff9856db2c99fa2b71",
@@ -10854,7 +10890,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 76px wide in the source: would be enlarged 2.63x (over 1.3x)",
+    "reason": "head 76px wide in the source: would be enlarged 2.63x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 2.632,
     "sha256": "5c3cdb303a389b9e1da5c12469e98d6e878c2e043e05efb39534d57ca0c9a87c",
@@ -10892,16 +10928,17 @@
    },
    "erin-blanchfield": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/erin-blanchfield.webp",
+     "assets/img/cutouts-std/ufc/erin-blanchfield-sm.webp"
     ],
-    "reason": "head 150px wide in the source: would be enlarged 1.33x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.333,
     "sha256": "59d9dd954164c0ec1d60d28282e4fbbcdaac4df4ddb4ee6a8710c930ab3a12cd",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/erin-blanchfield.webp",
-    "use": false
+    "use": true
    },
    "ernest-chavez": {
     "credit": "ESPN",
@@ -10919,16 +10956,17 @@
    },
    "ernesta-kareckaite": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/ernesta-kareckaite.webp",
+     "assets/img/cutouts-std/ufc/ernesta-kareckaite-sm.webp"
     ],
-    "reason": "head 134px wide in the source: would be enlarged 1.49x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.493,
     "sha256": "892c7b55830bd68d4a7786dfff4b68a05a3d46552051ac0d0a3dd33ebfe58059",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/ernesta-kareckaite.webp",
-    "use": false
+    "use": true
    },
    "eryk-anders": {
     "credit": "UFC",
@@ -11107,7 +11145,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 80px wide in the source: would be enlarged 2.48x (over 1.3x)",
+    "reason": "head 80px wide in the source: would be enlarged 2.48x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 2.484,
     "sha256": "104417254fbc8e7868cdd8196f5afe85811444ebae35a84504c1d15b0bb76f12",
@@ -11233,16 +11271,17 @@
    },
    "fernando-padilla": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/fernando-padilla.webp",
+     "assets/img/cutouts-std/ufc/fernando-padilla-sm.webp"
     ],
-    "reason": "head 154px wide in the source: would be enlarged 1.30x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.303,
     "sha256": "7fc7d4f9c3de469a27b8c9cfcb08c637d7e624ce1c4988df11649dfba9cb9403",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/fernando-padilla.webp",
-    "use": false
+    "use": true
    },
    "fernie-garcia": {
     "credit": "UFC",
@@ -11826,16 +11865,17 @@
    },
    "george-roop": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/george-roop.webp",
+     "assets/img/cutouts-std/ufc/george-roop-sm.webp"
     ],
-    "reason": "head 148px wide in the source: would be enlarged 1.35x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.351,
     "sha256": "59acb516c3d1e578f8e6e64658458cb8056236d0d1324c89a227c244fce4de45",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/george-roop.webp",
-    "use": false
+    "use": true
    },
    "george-sotiropoulos": {
     "credit": "ESPN",
@@ -11925,16 +11965,17 @@
    },
    "germaine-de-randamie": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/germaine-de-randamie.webp",
+     "assets/img/cutouts-std/ufc/germaine-de-randamie-sm.webp"
     ],
-    "reason": "head 142px wide in the source: would be enlarged 1.40x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.404,
     "sha256": "22d1dee4a4839660189af820b8f4125c4c06a03843931af4887c2ad7f951f524",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/germaine-de-randamie.webp",
-    "use": false
+    "use": true
    },
    "gian-villante": {
     "credit": "ESPN",
@@ -12113,13 +12154,13 @@
    "godofredo-pepey": {
     "credit": "ESPN",
     "flags": [
-     "soft"
+     "eye"
     ],
-    "reason": "head 125px wide in the source: would be enlarged 1.60x (over 1.3x)",
+    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "rights": "owner-supplied",
     "scale": 1.6,
     "sha256": "1c28b3a5821fad034b81b861a0159b7867ce2b939331373fadbf6d9dc858fb88",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/godofredo-pepey.webp",
     "use": false
    },
@@ -12198,7 +12239,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 32px wide in the source: would be enlarged 6.25x (over 1.3x)",
+    "reason": "head 32px wide in the source: would be enlarged 6.25x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 6.25,
     "sha256": "9c8ad2608f80baa7fc7441fe9c2a251687f0196fbb0f01b7135f36a4cc58bd60",
@@ -12560,16 +12601,17 @@
    },
    "henry-briones": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/henry-briones.webp",
+     "assets/img/cutouts-std/ufc/henry-briones-sm.webp"
     ],
-    "reason": "head 134px wide in the source: would be enlarged 1.49x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.493,
     "sha256": "cc1014aa289d49fb9ee956e6b15da1a2ee0d8e8933504eb972aa057f1178cda3",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/henry-briones.webp",
-    "use": false
+    "use": true
    },
    "henry-cejudo": {
     "credit": "ESPN",
@@ -13074,7 +13116,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 98px wide in the source: would be enlarged 2.04x (over 1.3x)",
+    "reason": "head 98px wide in the source: would be enlarged 2.04x (over 1.6x)",
     "rights": "owner-cleared",
     "scale": 2.041,
     "sha256": "338e0f9e2d940588add0875523cce60480f02f87492823e5f775aa7661139735",
@@ -13140,16 +13182,17 @@
    },
    "ismail-naurdiev": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/ismail-naurdiev.webp",
+     "assets/img/cutouts-std/ufc/ismail-naurdiev-sm.webp"
     ],
-    "reason": "head 148px wide in the source: would be enlarged 1.36x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.356,
     "sha256": "cdb0310592aedf7d23cee976760ba5313d8a5c72e67b4e7fb58872c74e1e8b79",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/ismail-naurdiev.webp",
-    "use": false
+    "use": true
    },
    "israel-adesanya": {
     "credit": "UFC",
@@ -13195,16 +13238,17 @@
    },
    "iuri-alcantara": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/iuri-alcantara.webp",
+     "assets/img/cutouts-std/ufc/iuri-alcantara-sm.webp"
     ],
-    "reason": "head 150px wide in the source: would be enlarged 1.33x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.329,
     "sha256": "c2c64ca193e22809732a6508714e6d219b1ccea5891e136223a457806df6b3ce",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/iuri-alcantara.webp",
-    "use": false
+    "use": true
    },
    "ivan-erslan": {
     "credit": "ESPN",
@@ -13912,16 +13956,17 @@
    },
    "jasmine-jasudavicius": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/jasmine-jasudavicius.webp",
+     "assets/img/cutouts-std/ufc/jasmine-jasudavicius-sm.webp"
     ],
-    "reason": "head 136px wide in the source: would be enlarged 1.47x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.465,
     "sha256": "54b8c2d561a72a73d7a0fb0c3048626ff7e2e22badfc26830af3ae6f32cc2b95",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/jasmine-jasudavicius.webp",
-    "use": false
+    "use": true
    },
    "jason-brilz": {
     "credit": "ESPN",
@@ -13967,16 +14012,17 @@
    },
    "jason-macdonald": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/jason-macdonald.webp",
+     "assets/img/cutouts-std/ufc/jason-macdonald-sm.webp"
     ],
-    "reason": "head 150px wide in the source: would be enlarged 1.33x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.333,
     "sha256": "a247cff6b367c4dcb4b2658b83e0d23be11b73dfc3f23c5dfa7d51087fb0665e",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/jason-macdonald.webp",
-    "use": false
+    "use": true
    },
    "jason-miller": {
     "credit": "ESPN",
@@ -14294,27 +14340,28 @@
    },
    "jeremy-larsen": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/jeremy-larsen.webp",
+     "assets/img/cutouts-std/ufc/jeremy-larsen-sm.webp"
     ],
-    "reason": "head 136px wide in the source: would be enlarged 1.47x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.471,
     "sha256": "432e60279e7976ac3219ecad933fdce053f5dbd64a3eeaa105864daf870f8a09",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/jeremy-larsen.webp",
-    "use": false
+    "use": true
    },
    "jeremy-stephens": {
     "credit": "UFC",
     "flags": [
-     "soft"
+     "eye"
     ],
-    "reason": "head 130px wide in the source: would be enlarged 1.54x (over 1.3x)",
+    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "rights": "owner-cleared",
     "scale": 1.538,
     "sha256": "a9a78fe7e8589f36ebb857a950b968cc9e29b3eb86e436cefb538cdb0bcda092",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/jeremy-stephens.webp",
     "use": false
    },
@@ -14745,7 +14792,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 106px wide in the source: would be enlarged 1.88x (over 1.3x)",
+    "reason": "head 106px wide in the source: would be enlarged 1.88x (over 1.6x)",
     "rights": "owner-cleared",
     "scale": 1.878,
     "sha256": "c02ea9cf11dbd9b724c93b0da21e20fd098a0fa79cee2e874c73c7ef6f221c72",
@@ -14855,16 +14902,17 @@
    },
    "jocelyn-jones-lybarger": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/jocelyn-jones-lybarger.webp",
+     "assets/img/cutouts-std/ufc/jocelyn-jones-lybarger-sm.webp"
     ],
-    "reason": "head 150px wide in the source: would be enlarged 1.33x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.329,
     "sha256": "ceed6bab36cebcf59f9b1885ee02acd0a071392dc0daabc4c523dec73fd1c550",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/jocelyn-jones-lybarger.webp",
-    "use": false
+    "use": true
    },
    "jodie-esquibel": {
     "credit": "ESPN",
@@ -14965,16 +15013,17 @@
    },
    "joe-pyfer": {
     "credit": "dmxg5wxfqgb4u.cloudfront.net",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/joe-pyfer.webp",
+     "assets/img/cutouts-std/ufc/joe-pyfer-sm.webp"
     ],
-    "reason": "head 153px wide in the source: would be enlarged 1.31x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.307,
     "sha256": "bebc272b4a53bc50105ed4bd8ef43e95debfda31a7805733db9aa6f8d3d85213",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/joe-pyfer.webp",
-    "use": false
+    "use": true
    },
    "joe-riggs": {
     "credit": "ESPN",
@@ -15062,16 +15111,17 @@
    },
    "joey-gambino": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/joey-gambino.webp",
+     "assets/img/cutouts-std/ufc/joey-gambino-sm.webp"
     ],
-    "reason": "head 153px wide in the source: would be enlarged 1.31x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.307,
     "sha256": "60064f0c291a25405125e107123069ee116ab01d692084dbb0370acb8169f6e9",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/joey-gambino.webp",
-    "use": false
+    "use": true
    },
    "joey-gomez": {
     "credit": "ESPN",
@@ -15232,13 +15282,13 @@
    "john-lineker": {
     "credit": "ESPN",
     "flags": [
-     "soft"
+     "eye"
     ],
-    "reason": "head 132px wide in the source: would be enlarged 1.51x (over 1.3x)",
+    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "rights": "owner-supplied",
     "scale": 1.509,
     "sha256": "e65ee53634e525c8740633a658c49d0fc3fbe18c797371feb9b1cebcf45ddb1c",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/john-lineker.webp",
     "use": false
    },
@@ -15799,7 +15849,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 84px wide in the source: would be enlarged 2.40x (over 1.3x)",
+    "reason": "head 84px wide in the source: would be enlarged 2.40x (over 1.6x)",
     "rights": "owner-cleared",
     "scale": 2.395,
     "sha256": "76247e7f6730cc31c189abed2c6d64fa0e2be4ffcfd343f69d369ef1caddd6ac",
@@ -15992,13 +16042,13 @@
    "josh-grispi": {
     "credit": "ESPN",
     "flags": [
-     "soft"
+     "eye"
     ],
-    "reason": "head 130px wide in the source: would be enlarged 1.54x (over 1.3x)",
+    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "rights": "owner-supplied",
     "scale": 1.544,
     "sha256": "0080b992edba3a7fe5b7665fb7668bfde8e524a2b33bfe907f531c45ef8dac9a",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/josh-grispi.webp",
     "use": false
    },
@@ -16429,16 +16479,17 @@
    },
    "jumabieke-tuerxun": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/jumabieke-tuerxun.webp",
+     "assets/img/cutouts-std/ufc/jumabieke-tuerxun-sm.webp"
     ],
-    "reason": "head 154px wide in the source: would be enlarged 1.30x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.303,
     "sha256": "325cb8e1d73165cbb35401afd445ee3000492b97d094a9f049436840ce10bb1c",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/jumabieke-tuerxun.webp",
-    "use": false
+    "use": true
    },
    "junior-albini": {
     "credit": "ESPN",
@@ -16870,16 +16921,17 @@
    },
    "karol-rosa": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/karol-rosa.webp",
+     "assets/img/cutouts-std/ufc/karol-rosa-sm.webp"
     ],
-    "reason": "head 150px wide in the source: would be enlarged 1.34x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.338,
     "sha256": "ea6cce04d62ea13fe2c39888b7732a8f51b8c14dc5abe409bb351ab13f212921",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/karol-rosa.webp",
-    "use": false
+    "use": true
    },
    "karolina-kowalkiewicz": {
     "credit": "UFC",
@@ -17313,16 +17365,17 @@
    },
    "kevin-natividad": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/kevin-natividad.webp",
+     "assets/img/cutouts-std/ufc/kevin-natividad-sm.webp"
     ],
-    "reason": "head 150px wide in the source: would be enlarged 1.33x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.329,
     "sha256": "10d6c39277528c4de14959bcd690ebae4be158437c4243a65c2b970676be3570",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/kevin-natividad.webp",
-    "use": false
+    "use": true
    },
    "kevin-vallejos": {
     "credit": "gidstats.com",
@@ -17552,16 +17605,17 @@
    },
    "kris-mccray": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/kris-mccray.webp",
+     "assets/img/cutouts-std/ufc/kris-mccray-sm.webp"
     ],
-    "reason": "head 142px wide in the source: would be enlarged 1.41x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.408,
     "sha256": "0f26eb0d75c9349ef2b79eeb9397228e4973be59bce5488608083858e49f88be",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/kris-mccray.webp",
-    "use": false
+    "use": true
    },
    "kris-moutinho": {
     "credit": "ESPN",
@@ -17623,27 +17677,28 @@
    },
    "kurt-holobaugh": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/kurt-holobaugh.webp",
+     "assets/img/cutouts-std/ufc/kurt-holobaugh-sm.webp"
     ],
-    "reason": "head 148px wide in the source: would be enlarged 1.35x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.351,
     "sha256": "308ce4e67c3ef0e12aa016b5e6f385f44065322cc09f3a5ef73a40c20d49b411",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/kurt-holobaugh.webp",
-    "use": false
+    "use": true
    },
    "kurt-pellegrino": {
     "credit": "ESPN",
     "flags": [
-     "soft"
+     "eye"
     ],
-    "reason": "head 148px wide in the source: would be enlarged 1.35x (over 1.3x)",
+    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "rights": "owner-supplied",
     "scale": 1.347,
     "sha256": "d132a29a40247a0e6162350882a03bf61f0ef5b3ab087be6bfecc03f9589e3e4",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/kurt-pellegrino.webp",
     "use": false
    },
@@ -18036,7 +18091,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 95px wide in the source: would be enlarged 2.11x (over 1.3x)",
+    "reason": "head 95px wide in the source: would be enlarged 2.11x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 2.105,
     "sha256": "f8c1c13b3dd2c845ec6b9e6f12d2765fbc4dd3842f17e8b12b641d268ac3daca",
@@ -18461,29 +18516,31 @@
    },
    "luana-carolina": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/luana-carolina.webp",
+     "assets/img/cutouts-std/ufc/luana-carolina-sm.webp"
     ],
-    "reason": "head 144px wide in the source: would be enlarged 1.38x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.384,
     "sha256": "4246377b163eb1d70cae7448ad10c2c2aad8545cb1f695d9b1686698a84444da",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/luana-carolina.webp",
-    "use": false
+    "use": true
    },
    "luana-pinheiro": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/luana-pinheiro.webp",
+     "assets/img/cutouts-std/ufc/luana-pinheiro-sm.webp"
     ],
-    "reason": "head 153px wide in the source: would be enlarged 1.31x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.307,
     "sha256": "24d2e5267e174a98a5b8d2615061f9d9efc495a3d9d294e6cad3e44393cf0858",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/luana-pinheiro.webp",
-    "use": false
+    "use": true
    },
    "luana-santos": {
     "credit": "gidstats.com",
@@ -18832,7 +18889,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 76px wide in the source: would be enlarged 2.61x (over 1.3x)",
+    "reason": "head 76px wide in the source: would be enlarged 2.61x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 2.614,
     "sha256": "e260e2dbfe08d189a8f177de9ba9a8fb8f9fb32d000d78f06a90e8708ae5810c",
@@ -18914,16 +18971,17 @@
    },
    "mackenzie-stiller": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/mackenzie-stiller.webp",
+     "assets/img/cutouts-std/ufc/mackenzie-stiller-sm.webp"
     ],
-    "reason": "head 146px wide in the source: would be enlarged 1.37x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.37,
     "sha256": "d5214e56624ccb014a640d27ce61ba18c03133e45317d9812613a0a3226c5750",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/mackenzie-stiller.webp",
-    "use": false
+    "use": true
    },
    "macy-chiasson": {
     "credit": "UFC",
@@ -19205,16 +19263,17 @@
    },
    "manel-kape": {
     "credit": "dmxg5wxfqgb4u.cloudfront.net",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/manel-kape.webp",
+     "assets/img/cutouts-std/ufc/manel-kape-sm.webp"
     ],
-    "reason": "head 132px wide in the source: would be enlarged 1.52x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.515,
     "sha256": "3c9be6b9823491e10714367743f86ca9871932d2e48206274e585a5c1d485c06",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/manel-kape.webp",
-    "use": false
+    "use": true
    },
    "manny-bermudez": {
     "credit": "ESPN",
@@ -19999,7 +20058,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 94px wide in the source: would be enlarged 2.12x (over 1.3x)",
+    "reason": "head 94px wide in the source: would be enlarged 2.12x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 2.116,
     "sha256": "fb121fde4e0738b328c4243a60e8da0cd4a7cc3aa68e1d700e27c9fa52ffeb09",
@@ -20054,7 +20113,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 70px wide in the source: would be enlarged 2.84x (over 1.3x)",
+    "reason": "head 70px wide in the source: would be enlarged 2.84x (over 1.6x)",
     "rights": "owner-cleared",
     "scale": 2.837,
     "sha256": "10c0b859a0011ef325d64221e2881cc4b0001d154191f9cf8ad5a828c68f7a24",
@@ -20237,7 +20296,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 112px wide in the source: would be enlarged 1.78x (over 1.3x)",
+    "reason": "head 112px wide in the source: would be enlarged 1.78x (over 1.6x)",
     "rights": "owner-cleared",
     "scale": 1.778,
     "sha256": "2eaca768b13ab80144664aec9c7c09b47f732b5dafef47f2a6fee2745c3e3a65",
@@ -20470,16 +20529,17 @@
    },
    "max-gimenis": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/max-gimenis.webp",
+     "assets/img/cutouts-std/ufc/max-gimenis-sm.webp"
     ],
-    "reason": "head 151px wide in the source: would be enlarged 1.32x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.325,
     "sha256": "fbd17fa186f32ba70f37e484ca1f997e246a42416f3fa093a9f8f1e4678fe429",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/max-gimenis.webp",
-    "use": false
+    "use": true
    },
    "max-griffin": {
     "credit": "UFC",
@@ -21053,16 +21113,17 @@
    },
    "miesha-tate": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/miesha-tate.webp",
+     "assets/img/cutouts-std/ufc/miesha-tate-sm.webp"
     ],
-    "reason": "head 148px wide in the source: would be enlarged 1.35x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.347,
     "sha256": "aa781af5b4190578f099210f6e9b30363b632f31b19dbe6f7417becb257c67cb",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/miesha-tate.webp",
-    "use": false
+    "use": true
    },
    "miguel-baeza": {
     "credit": "UFC",
@@ -21080,16 +21141,17 @@
    },
    "miguel-torres": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/miguel-torres.webp",
+     "assets/img/cutouts-std/ufc/miguel-torres-sm.webp"
     ],
-    "reason": "head 149px wide in the source: would be enlarged 1.34x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.342,
     "sha256": "2dc6449a6a07785a1bb528d5d005f6b2bda621ad5fe05f6a18fecd48685de12e",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/miguel-torres.webp",
-    "use": false
+    "use": true
    },
    "mike-breeden": {
     "credit": "ESPN",
@@ -21261,23 +21323,24 @@
    },
    "mike-pyle": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/mike-pyle.webp",
+     "assets/img/cutouts-std/ufc/mike-pyle-sm.webp"
     ],
-    "reason": "head 146px wide in the source: would be enlarged 1.37x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.365,
     "sha256": "87fdf65904de710c63792c954c68dfdfad3b2152591463c1a572b358226e5172",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/mike-pyle.webp",
-    "use": false
+    "use": true
    },
    "mike-rhodes": {
     "credit": "ESPN",
     "flags": [
      "soft"
     ],
-    "reason": "head 113px wide in the source: would be enlarged 1.77x (over 1.3x)",
+    "reason": "head 113px wide in the source: would be enlarged 1.77x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.77,
     "sha256": "334e422ffb80e7d379b7e361f5ed743c4289f1b00e7a7b61979b18527cdcbf77",
@@ -21613,16 +21676,17 @@
    },
    "mohammed-usman": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/mohammed-usman.webp",
+     "assets/img/cutouts-std/ufc/mohammed-usman-sm.webp"
     ],
-    "reason": "head 152px wide in the source: would be enlarged 1.31x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.311,
     "sha256": "c7201d4eb0329b1cc5634492ceb4b7f722b3d0b061b6ef11dcf4ac06231120eb",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/mohammed-usman.webp",
-    "use": false
+    "use": true
    },
    "molly-mccann": {
     "credit": "ESPN",
@@ -21684,16 +21748,17 @@
    },
    "motonobu-tezuka": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/motonobu-tezuka.webp",
+     "assets/img/cutouts-std/ufc/motonobu-tezuka-sm.webp"
     ],
-    "reason": "head 153px wide in the source: would be enlarged 1.31x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.307,
     "sha256": "67c2d844928fb61841aa84353f332ae8f43ecf9ed9379a151facc8b03a6359d8",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/motonobu-tezuka.webp",
-    "use": false
+    "use": true
    },
    "mounir-lazzez": {
     "credit": "ESPN",
@@ -21968,13 +22033,13 @@
    "natalia-silva": {
     "credit": "ESPN",
     "flags": [
-     "soft"
+     "eye"
     ],
-    "reason": "head 130px wide in the source: would be enlarged 1.54x (over 1.3x)",
+    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "rights": "owner-cleared",
     "scale": 1.538,
     "sha256": "e6f63107a2899c8a4ee86901f0d770e65817445cf428cf52e9a5d6fc804ff2c4",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/natalia-silva.webp",
     "use": false
    },
@@ -22577,7 +22642,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 74px wide in the source: would be enlarged 2.70x (over 1.3x)",
+    "reason": "head 74px wide in the source: would be enlarged 2.70x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 2.703,
     "sha256": "305425222c6d3fa99046dc9fcb2ccb586a0f59cb38055277f50d58f81baedab7",
@@ -22861,16 +22926,17 @@
    },
    "pablo-garza": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/pablo-garza.webp",
+     "assets/img/cutouts-std/ufc/pablo-garza-sm.webp"
     ],
-    "reason": "head 146px wide in the source: would be enlarged 1.37x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.37,
     "sha256": "3b28414a37c6704dae238cf5471622eb83d0703568fc8c9c8a092a2d2448ad57",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/pablo-garza.webp",
-    "use": false
+    "use": true
    },
    "paddy-pimblett": {
     "credit": "ESPN",
@@ -23046,16 +23112,17 @@
    },
    "paul-craig": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/paul-craig.webp",
+     "assets/img/cutouts-std/ufc/paul-craig-sm.webp"
     ],
-    "reason": "head 152px wide in the source: would be enlarged 1.31x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.311,
     "sha256": "d4304b43db6649b8075f36961b3c1747387dffced1c7aad1045c7554ea84209b",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/paul-craig.webp",
-    "use": false
+    "use": true
    },
    "paul-daley": {
     "credit": "ESPN",
@@ -23243,16 +23310,17 @@
    },
    "peter-barrett": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/peter-barrett.webp",
+     "assets/img/cutouts-std/ufc/peter-barrett-sm.webp"
     ],
-    "reason": "head 142px wide in the source: would be enlarged 1.40x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.404,
     "sha256": "513fdefd6f8ecf634042363818d5172cc0b132b3cde1d2a664df22afa62a914d",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/peter-barrett.webp",
-    "use": false
+    "use": true
    },
    "peter-sobotta": {
     "credit": "ESPN",
@@ -23500,16 +23568,17 @@
    },
    "punahele-soriano": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/punahele-soriano.webp",
+     "assets/img/cutouts-std/ufc/punahele-soriano-sm.webp"
     ],
-    "reason": "head 152px wide in the source: would be enlarged 1.31x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.311,
     "sha256": "7bcb6c9afa1edc3222245f6b2cb78b9d5094c24859011108fc961263013dd684",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/punahele-soriano.webp",
-    "use": false
+    "use": true
    },
    "quang-le": {
     "credit": "UFC",
@@ -24085,16 +24154,17 @@
    },
    "renan-barao": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/renan-barao.webp",
+     "assets/img/cutouts-std/ufc/renan-barao-sm.webp"
     ],
-    "reason": "head 146px wide in the source: would be enlarged 1.37x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.37,
     "sha256": "fd1ecf95154a7424ec4acabe799683b722a9478cdd480d27aa6a60f051341445",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/renan-barao.webp",
-    "use": false
+    "use": true
    },
    "renato-moicano": {
     "credit": "ESPN",
@@ -24143,7 +24213,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 104px wide in the source: would be enlarged 1.93x (over 1.3x)",
+    "reason": "head 104px wide in the source: would be enlarged 1.93x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.932,
     "sha256": "d21e792d470e94392956167213a4fb16b988e3b5e28a463c4d228f564c422817",
@@ -24196,13 +24266,13 @@
    "ricardo-lamas": {
     "credit": "ESPN",
     "flags": [
-     "soft"
+     "eye"
     ],
-    "reason": "head 130px wide in the source: would be enlarged 1.54x (over 1.3x)",
+    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "rights": "owner-supplied",
     "scale": 1.538,
     "sha256": "c5b129bca51d409f864a5809db54a711f8bd9b0182f26a00e79f860c3e9d41ec",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/ricardo-lamas.webp",
     "use": false
    },
@@ -24633,16 +24703,17 @@
    },
    "robert-whiteford": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/robert-whiteford.webp",
+     "assets/img/cutouts-std/ufc/robert-whiteford-sm.webp"
     ],
-    "reason": "head 147px wide in the source: would be enlarged 1.36x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.361,
     "sha256": "d43286a0fb386ca92996f4863021c51e39f43790ec9726276d63a2248305bf6f",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/robert-whiteford.webp",
-    "use": false
+    "use": true
    },
    "robert-whittaker": {
     "credit": "ESPN",
@@ -25001,7 +25072,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 110px wide in the source: would be enlarged 1.81x (over 1.3x)",
+    "reason": "head 110px wide in the source: would be enlarged 1.81x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 1.81,
     "sha256": "3baa82e4c5056f70f49a3fe997852b22335ff6955191893d696f448badd7520c",
@@ -25056,13 +25127,13 @@
    "rony-jason": {
     "credit": "ESPN",
     "flags": [
-     "soft"
+     "eye"
     ],
-    "reason": "head 129px wide in the source: would be enlarged 1.55x (over 1.3x)",
+    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "rights": "owner-supplied",
     "scale": 1.55,
     "sha256": "62bc3f1c000165e8324344440cd01957aae142c1ae10f1012e4e62dcc8d8730a",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/rony-jason.webp",
     "use": false
    },
@@ -25608,16 +25679,17 @@
    },
    "sam-hughes": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/sam-hughes.webp",
+     "assets/img/cutouts-std/ufc/sam-hughes-sm.webp"
     ],
-    "reason": "head 136px wide in the source: would be enlarged 1.47x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.471,
     "sha256": "b330208ccddba7052281cb04f7f98bd573ed36b0740070eb7e16ed43e1bece20",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/sam-hughes.webp",
-    "use": false
+    "use": true
    },
    "sam-patterson": {
     "credit": "ESPN",
@@ -25866,7 +25938,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 95px wide in the source: would be enlarged 2.11x (over 1.3x)",
+    "reason": "head 95px wide in the source: would be enlarged 2.11x (over 1.6x)",
     "rights": "owner-supplied",
     "scale": 2.105,
     "sha256": "3cb892315f501b01cbe47d666372eb548131501892e48319d046b47cf81e1604",
@@ -26216,16 +26288,17 @@
    },
    "seth-petruzelli": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/seth-petruzelli.webp",
+     "assets/img/cutouts-std/ufc/seth-petruzelli-sm.webp"
     ],
-    "reason": "head 146px wide in the source: would be enlarged 1.37x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.37,
     "sha256": "719297a1614a098e342304c31b9f9e79decdda7f4db5706a6cfdd5e796490ec6",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/seth-petruzelli.webp",
-    "use": false
+    "use": true
    },
    "seungguk-choi": {
     "credit": "ESPN",
@@ -26555,16 +26628,17 @@
    },
    "sheldon-westcott": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/sheldon-westcott.webp",
+     "assets/img/cutouts-std/ufc/sheldon-westcott-sm.webp"
     ],
-    "reason": "head 140px wide in the source: would be enlarged 1.43x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.434,
     "sha256": "5422f657687666413299b6dd5eaf50e756b82b9677a67a3aa1685d28759e5c9f",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/sheldon-westcott.webp",
-    "use": false
+    "use": true
    },
    "shem-rock": {
     "credit": "UFC",
@@ -26624,16 +26698,17 @@
    },
    "shunichi-shimizu": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/shunichi-shimizu.webp",
+     "assets/img/cutouts-std/ufc/shunichi-shimizu-sm.webp"
     ],
-    "reason": "head 141px wide in the source: would be enlarged 1.42x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.418,
     "sha256": "d6d30766a411db1ddfe530406787887b079859a3065e6ca469b4f82a1f7795d6",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/shunichi-shimizu.webp",
-    "use": false
+    "use": true
    },
    "sijara-eubanks": {
     "credit": "ESPN",
@@ -26755,16 +26830,17 @@
    },
    "song-kenan": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/song-kenan.webp",
+     "assets/img/cutouts-std/ufc/song-kenan-sm.webp"
     ],
-    "reason": "head 154px wide in the source: would be enlarged 1.30x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.303,
     "sha256": "6be4768b7d19338b2656d768ee8833dec31ad45b658a3f29a3f0cd8676d0591f",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/song-kenan.webp",
-    "use": false
+    "use": true
    },
    "song-yadong": {
     "credit": "ESPN",
@@ -27248,16 +27324,17 @@
    },
    "taila-santos": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/taila-santos.webp",
+     "assets/img/cutouts-std/ufc/taila-santos-sm.webp"
     ],
-    "reason": "head 133px wide in the source: would be enlarged 1.50x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.504,
     "sha256": "fd737b601598867c8fe6df258faf2eb2f25a3904b58f1749be98ca01cfa7ac91",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/taila-santos.webp",
-    "use": false
+    "use": true
    },
    "tainara-lisboa": {
     "credit": "ESPN",
@@ -27290,13 +27367,13 @@
    "takanori-gomi": {
     "credit": "ESPN",
     "flags": [
-     "soft"
+     "eye"
     ],
-    "reason": "head 128px wide in the source: would be enlarged 1.56x (over 1.3x)",
+    "reason": "dropped by eye: face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "rights": "owner-supplied",
     "scale": 1.556,
     "sha256": "ae64ceb6efcec8c21cc36658314388843a4137446d9f686dbed35447315acdd3",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/takanori-gomi.webp",
     "use": false
    },
@@ -27544,16 +27621,17 @@
    },
    "tereza-bleda": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/tereza-bleda.webp",
+     "assets/img/cutouts-std/ufc/tereza-bleda-sm.webp"
     ],
-    "reason": "head 153px wide in the source: would be enlarged 1.31x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.307,
     "sha256": "efaa643a73d9e0de3dbfa2fc60c838140b1226acaaba0f9f41131f9149595329",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/tereza-bleda.webp",
-    "use": false
+    "use": true
    },
    "terrance-chatman": {
     "credit": "ESPN",
@@ -27909,16 +27987,17 @@
    },
    "tj-brown": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/tj-brown.webp",
+     "assets/img/cutouts-std/ufc/tj-brown-sm.webp"
     ],
-    "reason": "head 145px wide in the source: would be enlarged 1.38x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.379,
     "sha256": "5a453884fcff07d5777c4089cd68bb4df85da7a34b1c2b69e7b695c2adf03585",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/tj-brown.webp",
-    "use": false
+    "use": true
    },
    "tj-dillashaw": {
     "credit": "ESPN",
@@ -28661,7 +28740,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 104px wide in the source: would be enlarged 1.91x (over 1.3x)",
+    "reason": "head 104px wide in the source: would be enlarged 1.91x (over 1.6x)",
     "rights": "owner-cleared",
     "scale": 1.914,
     "sha256": "eda95dfe32af73ccddd1e69521088c206367c7b1c0d139123485218722136be0",
@@ -28671,16 +28750,17 @@
    },
    "valentina-shevchenko": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/valentina-shevchenko.webp",
+     "assets/img/cutouts-std/ufc/valentina-shevchenko-sm.webp"
     ],
-    "reason": "head 153px wide in the source: would be enlarged 1.31x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.307,
     "sha256": "7859d8cbb176c77663fc5ccf349dd23ed27cca6d3462a2c753ef10f5358c0451",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/valentina-shevchenko.webp",
-    "use": false
+    "use": true
    },
    "valerie-letourneau": {
     "credit": "ESPN",
@@ -28754,16 +28834,17 @@
    },
    "veronica-hardy": {
     "credit": "UFC",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/veronica-hardy.webp",
+     "assets/img/cutouts-std/ufc/veronica-hardy-sm.webp"
     ],
-    "reason": "head 142px wide in the source: would be enlarged 1.41x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.408,
     "sha256": "dbaca3a98f2d3cec35eefb808979ab01c7c164eb4559c73035b1e4929b167bad",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/veronica-hardy.webp",
-    "use": false
+    "use": true
    },
    "viacheslav-borshchev": {
     "credit": "ESPN",
@@ -29231,16 +29312,17 @@
    },
    "waylon-lowe": {
     "credit": "ESPN",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/waylon-lowe.webp",
+     "assets/img/cutouts-std/ufc/waylon-lowe-sm.webp"
     ],
-    "reason": "head 140px wide in the source: would be enlarged 1.43x (over 1.3x)",
+    "flags": [],
     "rights": "owner-supplied",
     "scale": 1.429,
     "sha256": "58d5f910258b6a76e1bf6e644057f8882815974eccb47c6757a745c8c2b9b96e",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/waylon-lowe.webp",
-    "use": false
+    "use": true
    },
    "wellington-turman": {
     "credit": "ESPN",
@@ -29463,7 +29545,7 @@
     "flags": [
      "soft"
     ],
-    "reason": "head 122px wide in the source: would be enlarged 1.65x (over 1.3x)",
+    "reason": "head 122px wide in the source: would be enlarged 1.65x (over 1.6x)",
     "rights": "owner-cleared",
     "scale": 1.646,
     "sha256": "9c4fd5600db31912b3b4b78cb2b39292de9d6990e1735af995c05cc1949caf3b",
@@ -29713,16 +29795,17 @@
    },
    "youssef-zalal": {
     "credit": "gidstats.ru",
-    "flags": [
-     "soft"
+    "files": [
+     "assets/img/cutouts-std/ufc/youssef-zalal.webp",
+     "assets/img/cutouts-std/ufc/youssef-zalal-sm.webp"
     ],
-    "reason": "head 148px wide in the source: would be enlarged 1.35x (over 1.3x)",
+    "flags": [],
     "rights": "owner-cleared",
     "scale": 1.347,
     "sha256": "bdb320e5af4fbe6f990f7e31d98c570c94fadbba8161091c488e510340ec3311",
-    "soft": true,
+    "soft": false,
     "source": "assets/img/ufc-cutouts/youssef-zalal.webp",
-    "use": false
+    "use": true
    },
    "yui-chul-nam": {
     "credit": "ESPN",
@@ -30092,6 +30175,6 @@
    120
   ]
  },
- "spec": "v1 400x500 top14 head200 fade0.24^1.4 edge12 rows(0.06, 0.14) q82 sm192x240",
+ "spec": "v1 400x500 top14 head200 fade0.24^1.4 edge12 rows(0.06, 0.14) q82 sm192x240 max1.6 min0.85",
  "version": 1
 }
