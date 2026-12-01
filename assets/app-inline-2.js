@@ -239,12 +239,15 @@ function eventCard(e){return `<article class="news-card" style="padding:24px"><d
 
 function renderFightsContent(){
  const sport=activeSport();
+ if(fightDesk.view==='live'&&window.BEFNLiveEvent)return window.BEFNLiveEvent.render(fightDesk.liveId);
  if(fightDesk.view==='results')return window.ResultsDesk.render({embedded:true});
  return sport==='grappling'?renderGrapplingEvents(false):window.UpcomingCards.render(sport)+(sport==='all'?renderGrapplingEvents(true):'');
 }
+/* Automated live view (owner, 1 Dec 2026; assets/live-event.js): a "Live now" tab while a UFC card is on, MMA only. */
+const liveTab=()=>['mma','all'].includes(activeSport())&&(fightDesk.view==='live'||(window.BEFNLiveEvent&&window.BEFNLiveEvent.live().length>0));
 function renderFightsControls(film){
  const on=id=>film?id==='film':fightDesk.view===id;
- const views=[['upcoming','Upcoming'],['results','Results']].map(([id,label])=>'<button type="button" role="tab" data-fights-view="'+id+'" class="fights-view-tab'+(on(id)?' is-active':'')+'" aria-selected="'+String(on(id))+'" tabindex="'+(on(id)||(film&&id==='upcoming')?'0':'-1')+'" aria-controls="fights-active-content">'+label+'</button>').join('');
+ const views=[['upcoming','Upcoming'],['results','Results']].concat(liveTab()?[['live',window.BEFNLiveEvent?.live().length?'Live now':'Live feed']]:[]).map(([id,label])=>'<button type="button" role="tab" data-fights-view="'+id+'" class="fights-view-tab'+(id==='live'&&label==='Live now'?' lv-tab':'')+(on(id)?' is-active':'')+'" aria-selected="'+String(on(id))+'" tabindex="'+(on(id)||(film&&id==='upcoming')?'0':'-1')+'" aria-controls="fights-active-content">'+label+'</button>').join('');
  const film_link='<a href="#highlights" class="fights-view-tab'+(film?' is-active':'')+'"'+(film?' aria-current="page"':'')+'>Fight film</a>';
  /* MMA: UFC first (owner, 1 Dec 2026, filter B). A two-way switch UFC | Elsewhere (owner, 1 Dec 2026: the
     "Australians" option is removed; local fighters carry an AUS / NZ marker on their bouts instead).
@@ -267,7 +270,10 @@ function whenFightsMarkersReady(){
  const mf=window.BEFNMMAFilter;if(!mf||mf.isReady()||fightsMarkerWait)return;fightsMarkerWait=true;
  mf.ready.then(()=>{const t=document.getElementById('fights-active-content');if(!t||t.querySelector('details[open]'))return;main.innerHTML=renderFights();});
 }
-function renderFights(){whenFightsMarkersReady();return renderFrame('<section class="fights-unified">'+fightsHeading()+renderFightsControls()+'<div id="fights-active-content" role="tabpanel">'+renderFightsContent()+'</div></section>');}
+function renderFights(){whenFightsMarkersReady();
+ /* After the window (or a card that is not live) the live view falls back to the normal Results card. */
+ if(fightDesk.view==='live'&&!(window.BEFNLiveEvent&&window.BEFNLiveEvent.shows(fightDesk.liveId))){fightDesk.view='results';history.replaceState(null,'','#fights/results');}
+ return renderFrame('<section class="fights-unified">'+fightsHeading()+renderFightsControls()+'<div id="fights-active-content" role="tabpanel">'+renderFightsContent()+'</div></section>');}
 function renderCalendar(){return renderFights();}
 function renderGrapplingEvents(underOtherSports){
  const horizon=window.FightTime.dayKey(new Date(Date.now()+42*86400000));
@@ -559,7 +565,7 @@ function renderLanding(skipLoad){
  const stories=newsFeedItems().concat(leads.map(l=>l.story)).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  if(['boxing','mma'].includes(activeSport())&&window.BEFNSportOverview){
   /* A sport's Overview (owner, 24 Nov 2026). News comes from the same verified desk as the front page. */
-  return renderFrame(window.BEFNSportOverview.build({area:activeSport(),now:Date.now(),events:landing.events,results:landing.results,cutouts:landing.cutouts,featured:landing.featured,champions:window.COMBAT_DATA&&window.COMBAT_DATA.champions,championPhotos:landing.championPhotos,stories},{esc,safeURL,localImage:(n,k)=>window.BEFNLocalImages?window.BEFNLocalImages.url(n,k):'',poster:id=>(window.BEFNLocalPosters&&window.BEFNLocalPosters[id])||null})+updatedLine());
+  return renderFrame(window.BEFNSportOverview.build({area:activeSport(),now:Date.now(),live:activeSport()==='mma'&&window.BEFNLiveEvent?window.BEFNLiveEvent.live().map(c=>window.BEFNLiveEvent.entryHTML(c,Date.now(),window.BEFNLiveEvent.helpers())).join(''):'',events:landing.events,results:landing.results,cutouts:landing.cutouts,featured:landing.featured,champions:window.COMBAT_DATA&&window.COMBAT_DATA.champions,championPhotos:landing.championPhotos,stories},{esc,safeURL,localImage:(n,k)=>window.BEFNLocalImages?window.BEFNLocalImages.url(n,k):'',poster:id=>(window.BEFNLocalPosters&&window.BEFNLocalPosters[id])||null})+updatedLine());
  }
  if(activeSport()==='all'&&window.BEFNSportOverview){
   /* The all-sports front page in the Overview design (owner, 24 Nov 2026, design A). */
@@ -1352,7 +1358,7 @@ if(location.hash.startsWith('#fighter/')){const fid=decodeURIComponent(location.
  if(pageShown&&main.children.length){openFighter(fid);return;}
  const sp=fighterSport(fid);
  if(sp&&activeSport()!==sp&&window.BEFNSport?.set){window.BEFNSport.set(sp);if(activeSport()===sp)return;}
- key='fighters';pageHash='#fighters';}else if(dialog?.open){/* Back, or a tab, leaves the profile: close it so it does not sit over the new page. */pendingFighter='';shownFighterId='';fighterOpener=null;dialog.close?.();if(dialog.open)dialog.removeAttribute('open');}const fr=window.BEFNFightsRoute&&window.BEFNFightsRoute.parse(location.hash);if(fr){fightDesk.view=fr.view;if(location.hash!==fr.canonical)history.replaceState(null,'',fr.canonical);key='fights';}const all=['home','news','champions','fighters','leaderboards','social','fights','highlights','analysis','predictions'];if(!all.includes(key))key='home';/* The front page is the only all-sports page (owner, 28 Nov 2026): a section opened with "all" moves to the last sport; the sport change re-runs navigate(). */if(key!=='home'&&activeSport()==='all'&&window.BEFNSport?.last){window.BEFNSport.set(window.BEFNSport.last());if(activeSport()!=='all')return;}const pages={home:renderLanding,news:renderHome,champions:renderChampions,fighters:renderFighters,leaderboards:renderLeaderboards,social:renderSocial,fights:renderFights,highlights:renderHighlights,analysis:renderAnalysis,predictions:renderPredictions};const sub=document.getElementById('sh-sub');if(sub)sub.innerHTML=subNavHTML(key);main.innerHTML=pages[key]();syncFighterPortraits(main);if(key==='highlights')window.FightFilm.load();hydrateTalkEmbeds();document.querySelectorAll('[data-nav]').forEach(x=>{const yes=x.dataset.nav===(navGroup[key]||key)&&!(key==='home'&&activeSport()==='all');x.classList.toggle('active',yes);if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(location.hash.startsWith('#fighter/')){openFighter(decodeURIComponent(location.hash.slice(9)))}else pageHash=location.hash||'#home';pageShown=true;window.scrollTo({top:0,behavior:'instant'});hydrateMissingPortraits().catch(()=>{});if(key==='social'&&!liveTalk.loading&&Date.now()-liveTalk.lastAttempt>10*60*1000)loadLiveTalk().catch(()=>{});}
+ key='fighters';pageHash='#fighters';}else if(dialog?.open){/* Back, or a tab, leaves the profile: close it so it does not sit over the new page. */pendingFighter='';shownFighterId='';fighterOpener=null;dialog.close?.();if(dialog.open)dialog.removeAttribute('open');}const fr=window.BEFNFightsRoute&&window.BEFNFightsRoute.parse(location.hash);if(fr){fightDesk.view=fr.view;fightDesk.liveId=fr.id||'';if(location.hash!==fr.canonical)history.replaceState(null,'',fr.canonical);key='fights';}const all=['home','news','champions','fighters','leaderboards','social','fights','highlights','analysis','predictions'];if(!all.includes(key))key='home';/* The front page is the only all-sports page (owner, 28 Nov 2026): a section opened with "all" moves to the last sport; the sport change re-runs navigate(). */if(key!=='home'&&activeSport()==='all'&&window.BEFNSport?.last){window.BEFNSport.set(window.BEFNSport.last());if(activeSport()!=='all')return;}const pages={home:renderLanding,news:renderHome,champions:renderChampions,fighters:renderFighters,leaderboards:renderLeaderboards,social:renderSocial,fights:renderFights,highlights:renderHighlights,analysis:renderAnalysis,predictions:renderPredictions};const sub=document.getElementById('sh-sub');if(sub)sub.innerHTML=subNavHTML(key);main.innerHTML=pages[key]();syncFighterPortraits(main);if(key==='highlights')window.FightFilm.load();hydrateTalkEmbeds();document.querySelectorAll('[data-nav]').forEach(x=>{const yes=x.dataset.nav===(navGroup[key]||key)&&!(key==='home'&&activeSport()==='all');x.classList.toggle('active',yes);if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(location.hash.startsWith('#fighter/')){openFighter(decodeURIComponent(location.hash.slice(9)))}else pageHash=location.hash||'#home';pageShown=true;window.scrollTo({top:0,behavior:'instant'});hydrateMissingPortraits().catch(()=>{});if(key==='social'&&!liveTalk.loading&&Date.now()-liveTalk.lastAttempt>10*60*1000)loadLiveTalk().catch(()=>{});}
 document.addEventListener('click',e=>{
  const fightButton=e.target.closest('button[data-fights-view],button[data-fights-promotion]');
  if(fightButton){
@@ -1451,6 +1457,8 @@ document.addEventListener('load',e=>{const img=e.target;if(img.tagName!=='IMG')r
  const ratio=img.naturalWidth/Math.max(1,img.naturalHeight);if(ratio<.69&&img.closest('.fighter-image,.dialog-bio,.card-photo'))img.classList.add('photo-contain');
 if(ratio<.8&&img.closest('.thumb'))img.style.objectPosition='50% 6%';},true);
 window.addEventListener('hashchange',navigate);
+/* A UFC card going live or ending redraws the page the reader is on (assets/live-event.js), keeping the scroll. */
+window.BEFNLiveEvent?.setRerender(()=>{const h=location.hash,y=scrollY;if(window.BEFNFightsRoute?.parse(h)){if(document.querySelector('#fights-active-content details[open]'))return;main.innerHTML=renderFights();scrollTo(0,y);}else if((!h||h==='#home')&&activeSport()==='mma'&&main.querySelector('.sov-mma')){main.innerHTML=renderLanding(true);scrollTo(0,y);}});
 // Closing a profile opened from an address (a link or a deep link) gives the address back to the page behind it, so
 // the same name opens again and reloading shows that page.
 /* The dialog's close event arrives a moment after it closes. If another profile was opened in that moment (its #fighter/
