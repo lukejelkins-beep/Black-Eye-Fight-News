@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "since": "2026-11-26",
+ "_note": "Test fixture for tests/test-fight-pick-review.cjs. Invented fighters and events; not BEFN data.",
+ "entries": [
+  {"key": "ufc-test-2026-12-05|alphaone|bravotwo", "eventId": "ufc-test-2026-12-05", "date": "2026-12-05", "fighters": ["Alpha One", "Bravo Two"], "pool": "men", "loggedOn": "2026-11-26", "winProbability": [0.5876, 0.4124], "finishProbability": 0.552, "confidence": "normal", "result": null},
+  {"key": "ufc-test-2026-12-05|charliethree|deltafour", "eventId": "ufc-test-2026-12-05", "date": "2026-12-05", "fighters": ["Charlie Three", "Delta Four"], "pool": "men", "loggedOn": "2026-11-26", "winProbability": [0.71, 0.29], "finishProbability": 0.38, "confidence": "high", "result": null},
+  {"key": "ufc-test-2026-12-05|echofive|foxtrotsix", "eventId": "ufc-test-2026-12-05", "date": "2026-12-05", "fighters": ["Echo Five", "Foxtrot Six"], "pool": "women", "loggedOn": "2026-11-26", "winProbability": [0.45, 0.55], "finishProbability": 0.6, "confidence": "normal", "result": null},
+  {"key": "ufc-test-2026-12-05|golfseven|hoteleight", "eventId": "ufc-test-2026-12-05", "date": "2026-12-05", "fighters": ["Golf Seven", "Hotel Eight"], "pool": "men", "loggedOn": "2026-11-26", "winProbability": [0.62, 0.38], "finishProbability": 0.41, "confidence": "normal", "result": {"winner": 1, "method": "sub", "round": 1, "date": "2026-12-05"}},
+  {"key": "ufc-test-2026-12-05|indianine|julietten", "eventId": "ufc-test-2026-12-05", "date": "2026-12-05", "fighters": ["India Nine", "Juliet Ten"], "pool": "men", "loggedOn": "2026-11-26", "winProbability": [0.66, 0.34], "finishProbability": 0.5, "confidence": "normal", "result": {"winner": null, "method": "other", "round": 3, "date": "2026-12-05"}}
+ ]
+}
