@@ -89,7 +89,9 @@ def image_candidates(item):
 def valid_image(url):
     # Only publisher image hosts are fetched by the collector. No arbitrary URL fetches.
     host=urllib.parse.urlsplit(url).hostname or ''
-    allowed=('worldboxingnews.com','worldboxingnews.net','mmafighting.com','vox-cdn.com','ufc.com','ufc.tv','cloudfront.net','mmajunkie.usatoday.com','mmajunkie.com','sherdog.com','gannett-cdn.com','usatoday.com','onefc.com','cagewarriors.com','adcombat.com','ncaa.com','floassets.com','flosports.tv','flograppling.com','kswmma.com','rizinff.com','ibjjf.com','realamericanfreestyle.com','uww.org')
+    allowed=('worldboxingnews.com','worldboxingnews.net','mmafighting.com','vox-cdn.com','ufc.com','ufc.tv','cloudfront.net','mmajunkie.usatoday.com','mmajunkie.com','sherdog.com','gannett-cdn.com','usatoday.com','onefc.com','cagewarriors.com','adcombat.com','ncaa.com','floassets.com','flosports.tv','flograppling.com','kswmma.com','rizinff.com','ibjjf.com','realamericanfreestyle.com','uww.org',
+             # Owner, 1 Dec 2026 ("as many photos as possible"): the same publisher-own photo rule for the other feeds BEFN already reads.
+             'boxingnews24.com','bbci.co.uk','mmaweekly.com','mmanews.com','cagesidepress.com','boxinginsider.com','guim.co.uk')
     if not any(host==d or host.endswith('.'+d) for d in allowed):return False
     try:
         req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Range':'bytes=0-1023'})
@@ -107,7 +109,7 @@ def enrich_image(a,previous,now):
     if not candidates:
         try:
             host=urllib.parse.urlsplit(a['url']).hostname or ''
-            if host in ('www.worldboxingnews.com','www.worldboxingnews.net','www.mmafighting.com','www.ufc.com','mmajunkie.usatoday.com','www.mmajunkie.usatoday.com','www.onefc.com','www.sherdog.com','cagewarriors.com','www.cagewarriors.com','adcombat.com','www.adcombat.com','www.kswmma.com','jp.rizinff.com','www.realamericanfreestyle.com','uww.org','www.flograppling.com','ibjjf.com'):
+            if host in ('www.worldboxingnews.com','www.worldboxingnews.net','www.mmafighting.com','www.ufc.com','mmajunkie.usatoday.com','www.mmajunkie.usatoday.com','www.onefc.com','www.sherdog.com','cagewarriors.com','www.cagewarriors.com','adcombat.com','www.adcombat.com','www.kswmma.com','jp.rizinff.com','www.realamericanfreestyle.com','uww.org','www.flograppling.com','ibjjf.com','www.boxingnews24.com','cagesidepress.com','www.boxinginsider.com'):
                 req=urllib.request.Request(a['url'],headers={'User-Agent':'Mozilla/5.0'})
                 with urllib.request.urlopen(req,timeout=10) as r:page=r.read(1_000_000).decode('utf-8','replace')
                 parser=ArticleImages();parser.feed(page);candidates=parser.images[:4]

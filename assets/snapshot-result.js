@@ -347,8 +347,7 @@
         (r.note ? '<p class="sr-rownote">Total strikes include light strikes the stats do not count as significant, so they can run far above the significant figure, most often in fights with a lot of grappling control.</p>' : '');
     }).join('')).join('');
     const chipHTML = m.chips.length ? '<div class="sr-chips">' + m.chips.map(c => '<div class="sr-chip"><b>' + esc(c.big) + '</b><span>' + esc(c.small) + '</span></div>').join('') + '</div>' : '';
-    return '<section class="sr-stats" aria-label="Fight statistics"><h3 class="sr-h3">Fight statistics</h3>' + chipHTML + rows +
-      '<p class="sr-note">Totals for this fight from the saved round-by-round numbers. Highlighted rows are where one fighter clearly led; the lead is bold.</p></section>';
+    return '<section class="sr-stats" aria-label="Fight statistics"><h3 class="sr-h3">Fight statistics</h3>' + chipHTML + rows + '</section>';
   }
   function lastFiveHTML(rows, names) {
     if (!rows || !rows[0] || !rows[1]) return '';
@@ -397,8 +396,7 @@
     return '<section class="sr-video" aria-label="Fight video"><div class="sr-vlab"><h3 class="sr-h3">' + esc(label) + '</h3><span>' + esc(clip.publisher || 'UFC') + '</span></div>' +
       '<div class="sr-vwrap"><button type="button" class="befn-finish-play sr-vid" data-finish-id="' + esc(clip.id) + '" data-finish-title="' + esc(title) + '" aria-label="' + esc(label + ': ' + title) + '">' +
       '<span class="sr-vbg"></span>' + img(sides[0], 0) + img(sides[1], 1) + '<span class="sr-play" aria-hidden="true"></span>' +
-      '<span class="sr-vcap"><span>' + esc(sides[0].name + ' vs ' + sides[1].name) + '</span><span>Tap to play here</span></span></button></div>' +
-      '<p class="sr-note">Official upload. The player loads only when you tap, and this block shows only for a clip confirmed playable in your country.</p></section>';
+      '<span class="sr-vcap"><span>' + esc(sides[0].name + ' vs ' + sides[1].name) + '</span><span>Tap to play here</span></span></button></div></section>';
   }
 
   const api = { FORM_GAP, MIN_PRIOR, PRIOR_N, SHIFT_POINTS, HELD_RATIO, NOTABLE, fold, surname, shortNames, sumSide, profileOf, fightOf, priorOf, lastFive, isNotable,

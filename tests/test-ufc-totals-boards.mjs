@@ -70,7 +70,7 @@ test("the record book links fighters, escapes names, shows only for all division
  const html=api.recordsHTML({division:"all"});
  assert.match(html,/<strong>2h 27m<\/strong><span>in control of opponents<\/span><p><a href="#fighter\/ufc--b-two">B &lt;Two&gt;<\/a> leads\. Next: <a href="#fighter\/ufc--a-one">A One<\/a>, 1h 00m\.<\/p>/);
  assert.match(html,/data-records-more aria-expanded="false">3 more records</,"5 facts: two shown on a phone");
- assert.match(html,/of the 3 fighters active/);
+ assert.match(html,/<h3 id="befn-records-h">Record book<\/h3><\/div>/); // no scope line under the title (owner, 1 Dec 2026)
  assert.equal(api.recordsHTML({division:"lightweight"}),"","division pages have no roster-wide facts");
  api.set(data,{...totals,facts:[{id:"bad",big:"1",label:"x",text:"{0}",fighters:[9]}]});
  assert.equal(api.recordsHTML({division:"all"}),"","a fact naming an unknown fighter is dropped");
@@ -105,7 +105,7 @@ test("All-time boards read every fighter's career and link every fighter, includ
  assert.match(html,/<a href="#fighter\/ufc--gone-legend">Gone Legend<\/a>/);
  assert.match(api.boardRowHTML({f:0,v:4.1,n:9,rank:2},"rate"),/href="#fighter\/ufc--a-one"/);
  const rec=api.recordsHTML({division:"all"});
- assert.match(rec,/Every UFC fighter since November 2000 \(2\)/);
+ assert.doesNotMatch(rec,/Every UFC fighter since November 2000/);
  assert.match(rec,/<a href="#fighter\/ufc--gone-legend">Gone Legend<\/a> leads every UFC fighter since 2000/);
  api.set(data,{...totals,facts:[{id:"x",big:"1",label:"x",text:"{0}",fighters:[1]}]});
  api.state.scope="active";

@@ -290,3 +290,8 @@
 #main .fa-ch-pic.is-std{height:120px;background:none;border-radius:0}
 #main .fa-ch-pic.is-std img.befn-std{width:96px!important;height:120px!important}
 @media (min-width:900px){#main .fa-cs-fig.is-cut,#main .fa-cs-fig.is-none{height:280px}}
+/* Result chips say how the fight ended (owner, 1 Dec 2026): KO, TKO, SUB, DEC, so they size to their word and wrap. */
+/* One line (owner, 1 Dec 2026): the codes are set in Oswald, the condensed headline face, at the 12 px floor. */
+#main .fa-cs-l5{flex-wrap:nowrap;gap:3px}
+#main .fa-cs-l5 b{min-width:0;padding:0 4px;font:600 12px/1 Oswald,'Inter',sans-serif;letter-spacing:.03em}
+#main .fa-ch .fa-cs-l5 b{height:22px;padding:0 3px}

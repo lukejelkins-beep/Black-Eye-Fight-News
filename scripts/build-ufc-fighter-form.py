@@ -492,6 +492,9 @@ def build_form(as_of_str=None, previous=None, status=None, news=None):
                      "record": [career["W"], career["L"], career["D"], career["NC"]], "rankMove": moves.get(slug),
                      "lastFight": last_date, "monthsOut": round(gap, 1), "debut": first,
                      "last5": [f["outcome"] for f in history[:5]],
+                     # How each of those ended (owner, 1 Dec 2026: the result chips say KO, TKO, SUB or DEC everywhere):
+                     # ko, tko, ko_tko (not yet told apart), sub, dec, dq, draw, or null when the source has no method.
+                     "last5Methods": [f.get("method") for f in history[:5]],
                      "overall": (d.get("ratings") or {}).get("overall"),
                      "overallRank": (d.get("ratings") or {}).get("overallRank"),
                      "_dec": dec, "_ratings": ratings}

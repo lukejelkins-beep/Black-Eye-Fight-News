@@ -68,18 +68,33 @@ const h={esc,safeURL:x=>/^https:|^assets\/|^#/.test(x)?esc(x):'#',localImage:()=
  // No box items: a plain Elsewhere link stays one tap away.
  const bare=O.build(Object.assign({},ctx,{events:[events[0]],stories:[]}),h);
  assert.match(bare,/<h2>Elsewhere<\/h2><a href="#fights" data-mma-promo="else">/);
+ // Top of the MMA Overview (owner, 1 Dec 2026): latest result, then the next UFC event as a hero, then the
+ // biggest coming fight as a second hero in the same style; no "Next fight night" strip.
+ const ppv=ev('ufc335','2026-12-12','UFC',['Charles Oliveira','Mateus Lopes'],'BMF title');
+ const top=O.build(Object.assign({},ctx,{events:events.concat(ppv),featured:{mma:['ufc335']}}),h);
+ const at=s=>top.indexOf(s);
+ assert.doesNotMatch(top,/Next fight night/);
+ assert.ok(at('Latest result')>-1&&at('Latest result')<at('<h1>Adesanya vs Magomedov'),'The latest result leads, then the next UFC event');
+ assert.ok(at('<h1>Adesanya vs Magomedov')<at('<h2 class="sov-hero-t">Oliveira vs Lopes'),'The bigger PPV follows as a second hero');
+ assert.equal((top.match(/<section class="sov-hero/g)||[]).length,2);
+ assert.doesNotMatch(top.slice(at('<h1>Adesanya'),at('<h2 class="sov-hero-t">')),/Also coming up: [^<]*Oliveira/,'The first hero does not list the fight shown right below it');
+ // When the next UFC event is also the biggest, there is one hero.
+ assert.equal((O.build(Object.assign({},ctx,{featured:{mma:['ufc1']}}),h).match(/<section class="sov-hero/g)||[]).length,1);
+ // No UFC event on the schedule: the next card in the main layer takes the hero.
+ const noUfc=O.build(Object.assign({},ctx,{events:events.filter(e=>e.promotion!=='UFC')}),h);
+ assert.match(noUfc,/<h1>Whittaker vs Else/);
  // Boxing is untouched.
  const box=O.build(Object.assign({},ctx,{area:'boxing'}),h);
  assert.doesNotMatch(box,/sov-else/);
 
  // ---- News page ----
  const page=NF.pageHTML({view:'mma',clusters:[],elsewhere:[stories[2]],promo:'main',now},h);
- assert.match(page,/aria-label="MMA promotions"/);
- assert.match(page,/data-nwa-promo="main" aria-pressed="true">UFC first/);
+ assert.doesNotMatch(page,/UFC first|aria-label="MMA promotions"/,'No UFC first / Elsewhere switch (owner, 1 Dec 2026)');
+ assert.match(page,/data-nwa-promo="else">All other promotions/,'The other promotions are one tap away from the box');
  assert.match(page,/Big names elsewhere/);
  const other=NF.pageHTML({view:'mma',clusters:[],elsewhere:[stories[2]],promo:'else',now},h);
  assert.doesNotMatch(other,/Big names elsewhere/);
- assert.match(other,/data-nwa-promo="else" aria-pressed="true">Elsewhere/);
+ assert.match(other,/data-nwa-promo="main">‹ UFC news/,'And one tap back');
  assert.doesNotMatch(NF.pageHTML({view:'boxing',clusters:[],now},h),/nwa-promo/,'Boxing news has no promotion chips');
  const app=fs.readFileSync('assets/app-inline-2.js','utf8');
  assert.match(app,/const mmaLayer=a=>/);

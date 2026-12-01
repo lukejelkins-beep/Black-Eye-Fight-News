@@ -300,7 +300,9 @@
  }
  function fightRow(r,h,full){
   const meta=[r.method,dateText(r.date),r.event].filter(Boolean).join(" · ");
-  return '<li class="befn-pa-fight">'+chip(r.outcome)+oppFace(r.opponent,h)+
+  // The row's chip says how it ended (owner, 1 Dec 2026), like the last-five tiles; its colour gives the result.
+  const how=r.outcome==="NC"?"NC":(r.outcome==="W"||r.outcome==="L")&&methodShort(r.method)||r.outcome;
+  return '<li class="befn-pa-fight"><b class="befn-pa-chip is-'+(r.outcome==="W"?"w":r.outcome==="L"?"l":r.outcome==="NC"?"nc":"d")+'" aria-label="'+esc(tileWords(r.outcome,r.method))+'">'+esc(how)+'</b>'+oppFace(r.opponent,h)+
    '<span class="befn-pa-fight-main"><strong>vs '+esc(r.opponent)+'</strong>'+(meta?'<small>'+esc(meta)+'</small>':'')+
    (full&&r.record?'<small>Record after: '+esc(r.record)+'</small>':'')+'</span>'+
    (r.band?'<em class="befn-pa-band is-'+esc(r.band.toLowerCase())+'">'+esc(r.band)+' opponent</em>':'')+'</li>';
@@ -377,9 +379,7 @@
   return '<section class="befn-pa-sec befn-pa-skills"><h3>'+(pct?'Percentiles <small>'+(then?'at their last UFC fight, better than this many in 100 rated UFC '+group+' then':'better than this many in 100 rated UFC '+group)+'</small>':'BEFN ratings')+'</h3>'+
    m.skills.map(s=>'<div class="befn-pa-meter"><div><span>'+esc(s.label)+'</span><b>'+(pct?esc(Math.max(1,Math.min(99,Math.round(+s.score)))):esc(s.score)+' / 100')+'</b></div>'+
     '<i role="meter" aria-label="'+esc(s.label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+esc(s.score)+'"><s style="width:'+Math.max(2,Math.min(100,+s.score))+'%"></s></i></div>').join("")+
-   (pct&&m.skills.some(s=>s.label==="Form")?'<p class="befn-pa-note">Form is how well they have gone in their recent UFC fights, against other active fighters; the BEFN rating is their whole UFC career.</p>':'')+
-   (pct?'<p class="befn-pa-note"><button type="button" class="befn-pa-link" data-pa-tab="stats" data-pa-open-how>How the rating works</button></p>':
-    '<p class="befn-pa-note">BEFN’s estimate from the record and results on file.</p>')+'</section>';
+   (pct?'<p class="befn-pa-note"><button type="button" class="befn-pa-link" data-pa-tab="stats" data-pa-open-how>How the rating works</button></p>':'')+'</section>';
  }
  // How the rating is built (rule 5, nothing hidden): results and skills, then age, then height, in points of win chance.
  function buildHTML(m){

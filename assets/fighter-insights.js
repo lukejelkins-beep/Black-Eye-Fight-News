@@ -1394,8 +1394,7 @@
   if(!facts.length)return "";
   const line=f=>escapeHTML(f.text).replace(/\{(\d)\}/g,(m,i)=>{const x=BD().fighters[f.fighters[+i]];return x?boardLink(x[0],x[1])+exChampMark(x)+retiredMark(x):m;});
   return '<section class="befn-records'+(boardState.recordsOpen?' is-open':'')+'" aria-labelledby="befn-records-h"><div class="befn-records-head">'+
-   '<h3 id="befn-records-h">Record book</h3><span>'+(allOn()?'Every UFC fighter since November 2000 ('+BD().fighters.length+')':
-   'UFC careers of the '+BD().fighters.length+' fighters active in the last three years')+'</span></div>'+
+   '<h3 id="befn-records-h">Record book</h3></div>'+
    '<ol class="befn-records-list">'+facts.map(f=>'<li class="befn-record"><strong>'+escapeHTML(f.big)+'</strong><span>'+escapeHTML(f.label)+'</span><p>'+line(f)+'</p></li>').join("")+'</ol>'+
    (facts.length>RECORDS_PHONE?'<button type="button" class="befn-records-more" data-records-more aria-expanded="'+boardState.recordsOpen+'">'+recordsMoreLabel(facts.length)+'</button>':'')+
    '</section>';
@@ -1440,7 +1439,7 @@
   const lo=p=>Math.log(p/(100-p)),pa=100/(1+Math.exp(-(lo(ra[col])-lo(rb[col])))),A=Math.round(pa),B=100-A;
   const na=boardData.fighters[a][1],nb=boardData.fighters[b][1];
   return '<div class="befn-compare-bar"><b>'+escapeHTML(na)+'</b><strong>'+A+'%</strong><i style="--w:'+pa.toFixed(1)+'%"></i><strong>'+B+'%</strong><b>'+escapeHTML(nb)+'</b></div>'+
-   '<p class="befn-compare-note">Chance to win if they fought, from the two BEFN scores ('+ra[col].toFixed(1)+' and '+rb[col].toFixed(1)+'). 50% is a coin flip.</p>';
+   '<p class="befn-compare-note">Chance to win if they fought, from the two BEFN scores ('+ra[col].toFixed(1)+' and '+rb[col].toFixed(1)+').</p>';
  }
  // "How the numbers work" (owner, 1 Dec 2026): every definition in one closed dropdown under the boards, instead of a
  // key under each group heading and a paragraph at the foot. A full table adds its own rule first.
@@ -1573,7 +1572,8 @@
   const mark=result==="W"||result==="WIN"?"W":result==="L"||result==="LOSS"?"L":result==="NC"||result==="NO CONTEST"?"NC":"D";
   const className=mark==="W"?"is-win":mark==="L"?"is-loss":mark==="NC"?"is-no-contest":"is-draw";
   const meth=String(item.method||"").toUpperCase();
-  const tag=/KO|TKO/.test(meth)?"TKO":/SUB|CHOKE|ARMBAR/.test(meth)?"SUB":/DEC|UD|SD|MD/.test(meth)?"DEC":mark==="NC"?"NC":"";
+  // KO and TKO stay apart where the source says which (owner, 1 Dec 2026); "KO/TKO" where it does not.
+  const tag=/KO\/TKO/.test(meth)?"KO/TKO":/\bTKO\b/.test(meth)?"TKO":/\bKO\b/.test(meth)?"KO":/SUB|CHOKE|ARMBAR/.test(meth)?"SUB":/DEC|UD|SD|MD/.test(meth)?"DEC":mark==="NC"?"NC":"";
   return '<span class="befn-history-outcome '+className+'"><b>'+mark+'</b>'+(tag?'<small>'+tag+'</small>':'')+'</span>';
  }
  // Read exact elapsed bout time from BEFN's UFC statistical archive when older

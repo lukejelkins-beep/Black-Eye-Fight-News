@@ -517,7 +517,7 @@ function newsFrontModel(){
  const updatedAt=view==='sumo'?(desk.language&&desk.language.lastSuccessfulAt):desk.lastSuccessfulAt;
  return {view,sort:state.newsSort==='covered'?'covered':'latest',page:state.newsPage,clusters,sumo,updatedAt,names:newsFighterNames(),now,loading:!desk.articles.length&&!desk.error,promo,elsewhere};
 }
-function renderNewsFeed(){return window.BEFNNewsFront.feedHTML(newsFrontModel(),{esc,safeURL});}
+function renderNewsFeed(){return window.BEFNNewsFront.feedHTML(newsFrontModel(),{esc,safeURL,localImages:window.BEFNLocalImages});}
 document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'){const w=i.closest('.lp-col-photo,.lp-lead-photo,.lp-fixture-art,.lp-latest-photo');if(w){const row=w.parentElement;w.remove();if(row&&row.classList)row.classList.remove('has-art');}}},true);
 const landing={results:null,cutouts:null,featured:null,sumoIndex:null,sumoReleases:null,sumoPhoto:'',events:[],videos:[],started:false};
 /* Front page hero rotates by sport, one step per visit (owner, 24 Nov 2026). */
@@ -575,7 +575,7 @@ const updatedLine=()=>desk.lastSuccessfulAt&&agoText(desk.lastSuccessfulAt)?'<p 
 function renderHome(){
  /* MMA keeps its direct link to MMA Junkie, whose stories reach the feed through a search index. */
  const junkie=newsView()==='mma'?'<p class="nwa-more-link"><a class="nwa-pill news-publisher-link" href="https://mmajunkie.usatoday.com/" target="_blank" rel="noopener noreferrer">More at MMA Junkie ↗</a></p>':'';
- return renderFrame(window.BEFNNewsFront.pageHTML(newsFrontModel(),{esc,safeURL}).replace(/<\/div>$/,junkie+'</div>')+window.BEFNCoverage.panel(activeSport()));
+ return renderFrame(window.BEFNNewsFront.pageHTML(newsFrontModel(),{esc,safeURL,localImages:window.BEFNLocalImages}).replace(/<\/div>$/,junkie+'</div>')+window.BEFNCoverage.panel(activeSport()));
 }
 /* A top-section photo that fails to load: draw the page again without it, keeping the scroll position. */
 document.addEventListener('befn:news-photo-failed',()=>{if(!location.hash.startsWith('#news'))return;const t=document.getElementById('main'),y=scrollY;if(t&&t.querySelector('.nwa')&&!t.querySelector('.nwa [aria-expanded="true"]')){t.innerHTML=renderHome();scrollTo(0,y);}});

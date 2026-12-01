@@ -82,7 +82,8 @@ assert(/rating only/.test(P.basisText(rb)) && /rating only/.test(P.basisText(dat
 const mh = P.boutHTML(data.events[0], mb, true);
 assert(/Includes betting-market prices\./.test(mh) && !/41%/.test(mh), 'the rating-only number is not shown either');
 assert(/rating only/.test(P.boutHTML(data.events[0], rb, true)));
-assert(/Where a fight has a betting-market price, the estimate includes it/.test(P.pageHTML(data, model, now, log)));
+// Owner, 1 Dec 2026: no explanatory lede under the page title; the key and "Not betting advice" stay.
+assert(!/Model picks for every|Where a fight has a betting-market price/.test(P.pageHTML(data, model, now, log)) && /Not betting advice/.test(P.pageHTML(data, model, now, log)));
 const withMarket = { ...model, market: { weights: { market: 1.04, rating: 0.26 }, walkForward: { all: { bouts: 1180,
   rating: { brier: .2126, accuracy: .67 }, blend: { brier: .1969, accuracy: .708, gain: .0157, interval: [.0075, .0236] } } } } };
 const rec = P.recordHTML(withMarket);
