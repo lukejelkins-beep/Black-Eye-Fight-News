@@ -1,4 +1,4 @@
-/* Five high-priority mobile tabs and one complete sections menu. */
+/* Mobile tabs. The sections menu was removed (owner, 1 Dec 2026); see assets/phone-nav.js. */
 (() => {
  'use strict';
  const $=(selector,scope=document)=>scope.querySelector(selector);
@@ -16,7 +16,6 @@
  /* News is a tab (owner, 29 Nov 2026, after the MMA panel found it hard to reach on a phone): six tabs. */
  const items=[['home','Home','home'],['news','News','news'],['fights','Fights','fights'],['fighters','Fighters','fighters'],['analysis','Analysis','analysis'],['social','Fight Talk','social']];
  const groupOf={calendar:'fights',results:'fights',highlights:'fights',champions:'fighters',leaderboards:'analysis'};
- let sheet=null, opener=null, inerted=[];
  function active(){
    const route=location.hash.slice(1).split('/')[0]||'home';
    const key=groupOf[route]||route;
@@ -25,75 +24,11 @@
      else a.removeAttribute('aria-current');
    });
  }
- function close(){
-   if(!sheet)return;
-   sheet.remove();sheet=null;
-   inerted.forEach(el=>{el.inert=false;});inerted=[];
-   window.removeEventListener('keydown',esc);
-   opener?.focus();opener=null;
- }
- /* Keep keyboard focus inside the open menu and hide the page behind it from assistive tech
-    (QA audit D04): Tab and Shift+Tab wrap; everything else in <body> is inert until it closes. */
- const trap=e=>{
-   const f=[...sheet.querySelectorAll('a[href],button:not([disabled])')];
-   if(!f.length)return;
-   const first=f[0],last=f[f.length-1],at=document.activeElement;
-   if(!sheet.contains(at)){e.preventDefault();first.focus();}
-   else if(e.shiftKey&&at===first){e.preventDefault();last.focus();}
-   else if(!e.shiftKey&&at===last){e.preventDefault();first.focus();}
- };
- const esc=e=>{if(e.key==='Escape')close();else if(e.key==='Tab'&&sheet)trap(e);};
- function openMenu(button){
-   if(sheet){close();return;}
-   opener=button;
-   const cover=document.createElement('div');
-   cover.className='befn-mobile-overlay';
-   const panel=document.createElement('section');
-   panel.className='befn-mobile-sheet';
-   panel.setAttribute('role','dialog');
-   panel.setAttribute('aria-modal','true');
-   panel.setAttribute('aria-label','All Black Eye Fight News sections');
-   const heading=document.createElement('div');heading.className='befn-mobile-sheet-head';
-   const h2=document.createElement('h2');h2.textContent='Explore the fight desk';
-   const x=document.createElement('button');x.type='button';x.textContent='Close';x.addEventListener('click',close);
-   heading.append(h2,x);
-   const grid=document.createElement('div');grid.className='befn-mobile-sheet-grid';
-   const area=window.BEFNSport?.get?.()||'all';
-   // Sections always belong to a sport (owner, 28 Nov 2026); on the front page they are the last sport's.
-   const sectionSport=area==='all'?(window.BEFNSport?.last?.()||'mma'):area;
-   const areaName=window.BEFNSport?.name?.(sectionSport)||'MMA';
-   const sports=document.createElement('div');sports.className='befn-mobile-sheet-grid';
-   [['#home','All sports (front page)','all'],['#home','Boxing','boxing'],['#home','MMA','mma'],['sumo.html','Sumo','']].forEach(([href,label,key])=>{
-     const a=document.createElement('a');a.href=href;a.textContent=label;if(key)a.dataset.area=key;
-     if(key===area)a.setAttribute('aria-current','true');
-     a.addEventListener('click',close);sports.append(a);
-   });
-   const sportsHead=document.createElement('h3');sportsHead.className='befn-mobile-sheet-sub';sportsHead.textContent='Sports';
-   const sectionsHead=document.createElement('h3');sectionsHead.className='befn-mobile-sheet-sub';sectionsHead.textContent=areaName;
-   const sections=[
-     ['#home','Overview'],
-     ['#news','News'],
-     ['#fights','Upcoming fights'],['#results','Results'],['#highlights','Fight film'],
-     ['#fighters','Fighters'],
-     ['#analysis',sectionSport==='mma'?'Analysis: UFC stats':'Analysis'],['#social','Fight Talk']
-   ];
-   const here=(location.hash||'#home').split('/')[0];
-   sections.forEach(([href,label])=>{const a=document.createElement('a');a.href=href;a.textContent=label;if(href==='#home'&&area==='all')a.dataset.area=sectionSport;else if(href===here)a.setAttribute('aria-current','page');a.addEventListener('click',close);grid.append(a);});
-   const alerts=document.createElement('button');alerts.type='button';alerts.textContent='Alerts: notification preferences';
-   alerts.addEventListener('click',()=>{close();window.BEFNAlerts?.open?.();});
-   grid.append(alerts);
-   const install=document.querySelector('.befn-install-button');
-   if(install){const b=document.createElement('button');b.type='button';b.textContent='Install the app';b.addEventListener('click',()=>{close();install.click();});grid.append(b);}
-   panel.append(heading,sportsHead,sports,sectionsHead,grid);cover.append(panel);
-   cover.addEventListener('click',e=>{if(e.target===cover)close();});
-   document.body.append(cover);sheet=cover;
-   inerted=[...document.body.children].filter(el=>el!==cover&&!el.inert);inerted.forEach(el=>{el.inert=true;});window.addEventListener('keydown',esc);x.focus();
- }
  function init(){
    if(document.querySelector('.befn-mobile-tabs'))return;
    const rail=$('.navrail');if(!rail)return;
-   /* The phone top bar (logo, sport tabs, menu icon) is built by assets/phone-nav.js, which opens
-      this menu; Alerts and Install now live in the menu (owner, 24 Nov 2026, phone nav option B). */
+   /* The phone top bar (logo, sport tabs) is built by assets/phone-nav.js, which also puts Alerts
+      and Install in the footer. */
    const dock=document.createElement('nav');dock.className='befn-mobile-tabs';dock.setAttribute('aria-label','Mobile quick navigation');
    items.forEach(([key,label,iconKey])=>{
      const a=document.createElement('a');a.href='#'+key;a.dataset.key=key;
@@ -105,7 +40,6 @@
    const homeLabel=()=>{const span=dock.querySelector('a[data-key="home"] span');if(span)span.textContent=(window.BEFNSport?.get?.()||'all')==='all'?'Home':'Overview';};
    homeLabel();document.addEventListener('befn:sport-change',()=>{homeLabel();active();});
  }
- window.BEFNMobileMenu={open:openMenu};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
  else init();
 })();

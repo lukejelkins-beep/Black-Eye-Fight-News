@@ -1,0 +1,134 @@
+/* One shape for the Sumo pages (owner, 1 Dec 2026): every control (tab, chip, button, search box,
+   select, toggle) has 8 px corners and every card or panel 12 px, the 8-12 px range in
+   docs/design/DIRECTION.md. Before this the pages mixed 3, 4, 5, 6, 7, 9, 10, 22 px and full pills.
+   Loaded last on every Sumo page so it wins over the older per-page rules. Photos, flags and portrait
+   discs that are meant to be round are not touched. */
+:root{--radius-control:8px;--radius-card:12px}
+
+/* controls */
+html[data-befn-area="sumo"] .sh-sub a,
+html[data-befn-area="sumo"] .sh-sections a,
+html[data-befn-area="sumo"] .sh-sports-group a,
+html[data-befn-area="sumo"] .pill,
+html[data-befn-area="sumo"] .btn,
+html[data-befn-area="sumo"] .search,
+html[data-befn-area="sumo"] .filters input,
+html[data-befn-area="sumo"] .heya-field input,
+html[data-befn-area="sumo"] .heya-field select,
+html[data-befn-area="sumo"] .heya-filterbar button,
+html[data-befn-area="sumo"] .sumo-directory-layout button,
+html[data-befn-area="sumo"] .sumo-chart-controls button,
+html[data-befn-area="sumo"] .sumo-workspace-controls select,
+html[data-befn-area="sumo"] .sumo-opponent-controls input,
+html[data-befn-area="sumo"] .sumo-opponent-controls select,
+html[data-befn-area="sumo"] .sumo-daily-calendar select,
+html[data-befn-area="sumo"] .sumo-daily-calendar button,
+html[data-befn-area="sumo"] .sumo-hero-actions a,
+html[data-befn-area="sumo"] .sumo-segmented,
+html[data-befn-area="sumo"] .sumo-basho-views,
+html[data-befn-area="sumo"] .sumo-basho-views button,
+html[data-befn-area="sumo"] .sumo-section-menu,
+html[data-befn-area="sumo"] .sumo-section-menu select,
+html[data-befn-area="sumo"] .sumo-section-nav,
+html[data-befn-area="sumo"] .st-tabs>button,
+html[data-befn-area="sumo"] .st-presets button,
+html[data-befn-area="sumo"] .st-all,
+html[data-befn-area="sumo"] .st-people a,
+html[data-befn-area="sumo"] .facts-filters button,
+html[data-befn-area="sumo"] .facts-find input,
+html[data-befn-area="sumo"] .facts-linkrow a,
+html[data-befn-area="sumo"] .facts-rolling-select select,
+html[data-befn-area="sumo"] .sumo-km-filters button,
+html[data-befn-area="sumo"] #sumo-km-search,
+html[data-befn-area="sumo"] .sumo-km-clip-button,
+html[data-befn-area="sumo"] .fo-rank,
+html[data-befn-area="sumo"] .sumo-poster-chip,
+html[data-befn-area="sumo"] .befn-mobile-tabs a,
+html[data-befn-area="sumo"] .befn-footer-actions button,
+html[data-befn-area="sumo"] .shome-btn,
+html[data-befn-area="sumo"] .shome-cup,
+html[data-befn-area="sumo"] .srev-step,
+html[data-befn-area="sumo"] .sbz-filters button,
+html[data-befn-area="sumo"] .sin-jump a,
+html[data-befn-area="sumo"] .slive-recap-act button,
+html[data-befn-area="sumo"] .sana-dayhead button,
+html[data-befn-area="sumo"] .spr-swap,
+html[data-befn-area="sumo"] .sana-divs,
+html[data-befn-area="sumo"] .sana-divs button,
+html[data-befn-area="sumo"] .slive-daypick button,
+html[data-befn-area="sumo"] .srev-pick select,
+html[data-befn-area="sumo"] .sbz-pick select,
+html[data-befn-area="sumo"] .spr-pick select{border-radius:var(--radius-control)}
+/* the inner buttons of a segmented control sit 2 px tighter than their 8 px frame */
+html[data-befn-area="sumo"] .sumo-basho-views button{border-radius:calc(var(--radius-control) - 2px)}
+html[data-befn-area="sumo"] button.h2h-rec,html[data-befn-area="sumo"] .h2h-close{border-radius:var(--radius-control)}
+html[data-befn-area="sumo"] .sumo-segmented button{border-radius:0}
+
+/* cards and panels */
+html[data-befn-area="sumo"] .tile,
+html[data-befn-area="sumo"] .stat,
+html[data-befn-area="sumo"] .heya-card,
+html[data-befn-area="sumo"] .heya-member,
+html[data-befn-area="sumo"] .heya-detail-stats div,
+html[data-befn-area="sumo"] .heya-hero,
+html[data-befn-area="sumo"] .heya-empty,
+html[data-befn-area="sumo"] .heya-no-tracked,
+html[data-befn-area="sumo"] .directory-card,
+html[data-befn-area="sumo"] .sumo-page-head,
+html[data-befn-area="sumo"] .profile-hero,
+html[data-befn-area="sumo"] .sumo-daily-card,
+html[data-befn-area="sumo"] .sumo-latest-results,
+html[data-befn-area="sumo"] .sumo-summary-strip,
+html[data-befn-area="sumo"] .sumo-results-desk,
+html[data-befn-area="sumo"] .sumo-career-strip,
+html[data-befn-area="sumo"] .sumo-career-panel,
+html[data-befn-area="sumo"] .sumo-career-overview,
+html[data-befn-area="sumo"] .sumo-rival-grid,
+html[data-befn-area="sumo"] .sumo-techniques-list,
+html[data-befn-area="sumo"] .sumo-sources,
+html[data-befn-area="sumo"] .sumo-rank-grid,
+html[data-befn-area="sumo"] .sumo-standings-row,
+html[data-befn-area="sumo"] .sumo-basho-history-item,
+html[data-befn-area="sumo"] .sumo-kimarite-panel,
+html[data-befn-area="sumo"] .sumo-overview-lede,
+html[data-befn-area="sumo"] .sumo-data-coverage,
+html[data-befn-area="sumo"] .sumo-fact-panel,
+html[data-befn-area="sumo"] .sumo-km-controls,
+html[data-befn-area="sumo"] .sumo-km-tile,
+html[data-befn-area="sumo"] .st-card,
+html[data-befn-area="sumo"] .st-today,
+html[data-befn-area="sumo"] .facts-statbar div,
+html[data-befn-area="sumo"] .facts-tile,
+html[data-befn-area="sumo"] .facts-side-card,
+html[data-befn-area="sumo"] .facts-rolling-card,
+html[data-befn-area="sumo"] .facts-empty,
+html[data-befn-area="sumo"] .sumo-poster-bout,
+html[data-befn-area="sumo"] .shome-chip,
+html[data-befn-area="sumo"] .sbz-tile,
+html[data-befn-area="sumo"] .spr-ph,
+html[data-befn-area="sumo"] .sbz-hero,
+html[data-befn-area="sumo"] .sin-sz,
+html[data-befn-area="sumo"] .slive-up{border-radius:var(--radius-card)}
+
+/* chips fit their words (owner, 1 Dec 2026): one line, even width, no clipping */
+html[data-befn-area="sumo"] .pill,
+html[data-befn-area="sumo"] .heya-filterbar button,
+html[data-befn-area="sumo"] .sumo-directory-layout button{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1.1}
+html[data-befn-area="sumo"] .division-tabs{gap:8px;margin:16px 0}
+html[data-befn-area="sumo"] .division-tabs .pill{flex:1 1 0;min-width:0;padding:10px 6px;font-size:14px;font-weight:800}
+html[data-befn-area="sumo"] .division-tabs .pill .count{margin-left:6px;font-weight:700}
+html[data-befn-area="sumo"] .heya-filterbar{flex-wrap:wrap;overflow:visible;gap:8px;padding:0 0 12px}
+html[data-befn-area="sumo"] .heya-filterbar button{flex:1 1 auto;min-height:44px;padding:10px 12px;font-size:14px}
+html[data-befn-area="sumo"] .sumo-directory-layout{display:flex;justify-content:flex-end;gap:8px}
+
+/* stables: toolbar without field captions, plain countline and footnote */
+html[data-befn-area="sumo"] .heya-toolbar{gap:10px;margin-bottom:12px}
+html[data-befn-area="sumo"] .heya-field{display:block}
+html[data-befn-area="sumo"] .heya-countline{margin:4px 0 12px}
+html[data-befn-area="sumo"] .heya-footnote{margin:24px 0 0;font-size:13px;line-height:1.5;color:#565b60}
+html[data-befn-area="sumo"] .heya-footnote a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* search boxes and selects share one height and size */
+html[data-befn-area="sumo"] .search,
+html[data-befn-area="sumo"] .heya-field input,
+html[data-befn-area="sumo"] .heya-field select{min-height:44px;padding:10px 13px;font:600 14px 'Inter',system-ui,sans-serif}
