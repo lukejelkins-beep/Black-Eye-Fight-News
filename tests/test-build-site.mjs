@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { build, referencedDataFiles, DATA_DIRS, OPTIONAL_DATA } from '../scripts/build-site.mjs';
+import { build, referencedDataFiles, DATA_DIRS, OPTIONAL_DATA, SOURCE_ONLY } from '../scripts/build-site.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const out = mkdtempSync(join(tmpdir(), 'befn-dist-'));
@@ -80,6 +80,15 @@ test('internal files and research data stay off the public site', () => {
   }
 });
 
+// 1 Dec 2026 (owner: "old cut-out folders are removed once every page is switched"): the old per-sport cut-outs stay in
+// the repository as scripts/standardise-cutouts.py's input, but only the standard set is published.
+test('the old cut-out folders stay in the repository but off the site; the standard set is published', () => {
+  assert.deepEqual([...SOURCE_ONLY].sort(), ['assets/img/boxing-cutouts', 'assets/img/mma-cutouts', 'assets/img/ufc-cutouts']);
+  for (const dir of SOURCE_ONLY) assert.ok(!existsSync(join(out, dir)), dir + ' must not be published');
+  assert.ok(existsSync(join(out, 'assets', 'img', 'cutouts-std', 'ufc')), 'the standard cut-outs are published');
+  assert.ok(existsSync(join(out, 'assets', 'img', 'ufc-champions')), 'the belt portraits are still published');
+});
+
 test('derived per-fighter statistics are published, JSON only', () => {
   const stats = join(out, 'data', 'ufc-stats');
   if (!existsSync(join(ROOT, 'data', 'ufc-stats'))) return;
@@ -101,6 +110,8 @@ test('derived per-fighter statistics are published, JSON only', () => {
 // for 1,118 retired UFC fighters (portrait, card and thumbnail crops about 21 MB, cut-outs about
 // 39 MB) on top of the retired fighters' profile files (data/ufc-stats/departed, #655/#656).
 // 410 MB keeps the same ~30% headroom.
+// 2026-12-01: 392 MB with the standard cut-outs (#683/#686) beside the old ones; about 323 MB once the old
+// per-sport cut-out folders became source-only (about 69 MB off). The 410 MB line stays.
 test('the build does not grow unexpectedly', () => {
   assert.ok(report.megabytes < 410,`dist is ${report.megabytes} MB; if this growth is intended, raise the limit deliberately`);
 });

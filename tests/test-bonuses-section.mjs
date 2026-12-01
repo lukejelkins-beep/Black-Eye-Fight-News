@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 const SP = createRequire(import.meta.url)('../assets/fighter-stats-profile.js');
 const doc = JSON.parse(readFileSync(new URL('../data/ufc-bonuses.json', import.meta.url)));
-const cut = k => 'assets/img/ufc-cutouts/' + k + '.webp';
+const cut = k => 'assets/img/cutouts-std/ufc/' + k + '-sm.webp';
 
 test('a fighter with no bonus gets no section', () => {
   assert.equal(SP.bonuses('nobody-here', doc, cut), '');

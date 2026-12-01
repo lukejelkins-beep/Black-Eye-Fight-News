@@ -104,7 +104,8 @@ assert.equal(R.parse('#fights/live/%E0%A4%A').view, 'live', 'a malformed id does
 // 8. The service worker never answers for the live feed (same-origin /data/ or the GitHub raw copy), so a cached copy
 // can never stand in for a fresh one. The release cache name carries -live1 and the new files are in the shell.
 const sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
-assert.match(sw, /const CACHE_NAME = '[^']*-live1';/);
+// The live tag must stay in the cache name; later changes append their own tags after it.
+assert.match(sw, /const CACHE_NAME = '[^']*-live1(-[a-z0-9]+)*';/);
 assert.ok(sw.includes("'/assets/live-event.js'") && sw.includes("'/assets/live-event.css'"));
 const listeners = {};
 vm.runInNewContext(sw, { self: { addEventListener: (t, f) => { listeners[t] = f; }, location: { origin: 'https://befn.test' } }, URL, caches: {}, fetch: () => { throw Error('fetch'); }, Promise, console });
