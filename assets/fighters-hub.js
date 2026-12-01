@@ -164,13 +164,13 @@
 
  function risingHTML(list){
   if(!list.length)return "";
-  return '<section class="fh-sec">'+head("Rising stars","3–6 UFC fights, debut in the last 3 years, aged 32 or under")+'<div class="fh-rail fh-rising">'+
+  return '<section class="fh-sec">'+head("Rising stars")+'<div class="fh-rail fh-rising">'+
    list.map(f=>'<a class="fh-rise" href="'+url(f)+'">'+img(f)+'<span class="fh-name">'+esc(f.name)+"</span>"+
     '<span class="fh-meta">'+esc(SHORT(f.division))+" · "+rec(f)+"</span>"+nums(f)+last5(f)+"</a>").join("")+"</div></section>";
  }
  function breakoutHTML(list){
   if(!list.length)return "";
-  return '<section class="fh-sec fh-padded">'+head("Breakout","Unranked, winning their way towards the top 15")+'<div class="fh-list">'+
+  return '<section class="fh-sec fh-padded">'+head("Breakout")+'<div class="fh-list">'+
    list.map(f=>'<a class="fh-row" href="'+url(f)+'"><span class="fh-row-pic">'+img(f)+'</span><span class="fh-row-body"><span>'+
     '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta">'+esc(SHORT(f.division))+" · "+rec(f)+"</span>"+last5(f)+"</span>"+
     '<span class="fh-row-score"><b class="fh-red">'+form(f)+'</b><small>form</small><span class="fh-meta">Rating '+ovr(f)+"</span></span></span></a>").join("")+
@@ -178,7 +178,7 @@
  }
  function slippingHTML(list){
   if(!list.length)return "";
-  return '<section class="fh-sec">'+head("Slipping","In the UFC top 15, failing the form check")+'<div class="fh-rail fh-slip">'+
+  return '<section class="fh-sec">'+head("Slipping")+'<div class="fh-rail fh-slip">'+
    list.map(f=>'<a class="fh-card is-slip" href="'+url(f)+'"><span class="fh-pic">'+img(f,"is-dim")+'</span><span class="fh-body">'+
     '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta is-blue">'+esc(SHORT(f.division))+" · UFC #"+f.rank+"</span>"+
     '<span class="fh-meta">'+esc(f.why?.[0]||"")+'</span><span class="fh-meta">Form '+form(f)+" · Rating "+ovr(f)+"</span></span></a>").join("")+
@@ -188,7 +188,7 @@
   if(!list.length)return "";
   const d=list.map(p=>p.top5Form),lo=Math.min(...d),hi=Math.max(...d);
   const mix=t=>{const a=[42,30,34],b=[179,0,27];return "rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")+")";};
-  return '<section class="fh-sec fh-padded">'+head("Division pulse","Average form of each division's top 5")+'<div class="fh-pulse">'+
+  return '<section class="fh-sec fh-padded">'+head("Division pulse")+'<div class="fh-pulse">'+
    list.map((p,i)=>{
     const t=hi===lo?1:(p.top5Form-lo)/(hi-lo),h=p.hottest,f=h&&st.data.fighters[h.slug];
     return '<div class="fh-tile'+(i===0?" is-top":"")+'" style="background:linear-gradient(135deg,'+mix(t)+" 0%,"+mix(Math.max(0,t-.35))+' 100%)">'+

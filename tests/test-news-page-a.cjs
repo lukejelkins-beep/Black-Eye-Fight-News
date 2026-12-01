@@ -71,8 +71,8 @@ for (const tz of [TZ, 'UTC', 'America/New_York']) {
 }
 {
   const all = F.pageHTML({ view: 'all', sort: 'latest', clusters, sumo, updatedAt: live.lastSuccessfulAt, now: liveNow, tz: TZ }, h);
-  assert(/<h1>News<\/h1><p>Boxing, MMA and sumo from the publishers that cover them/.test(all), 'head: News and one context line, no grappling');
-  assert(all.includes('updated <time') && all.includes('>30m ago</time>'), 'updated line is relative and local');
+  assert(/<h1>News<\/h1><p><span>Updated <time/.test(all) && !/publishers that cover/.test(all), 'head: News and when it was updated, no explanatory line (owner, 1 Dec 2026)');
+  assert(all.includes('Updated <time') && all.includes('>30m ago</time>'), 'updated line is relative and local');
   assert(all.includes('Sumo news from Japan') && /More from Japan \(\d+\)/.test(all) && all.includes('translated'), 'sumo box with its translated note');
   assert.strictEqual((all.match(/<li><a [^>]*lang="en"/g) || []).length, sumo.length, 'sumo box holds every translated story (3 shown, the rest behind the button)');
   assert(/id="nwa-sumo-more" hidden/.test(all), 'the extra sumo headlines start closed');

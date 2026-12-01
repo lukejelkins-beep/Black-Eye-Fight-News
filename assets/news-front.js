@@ -260,17 +260,10 @@
     const li = s => '<li><a href="' + h.safeURL(s.url) + '" target="_blank" rel="noopener noreferrer"><span class="nwa-sumo-title">' + h.esc(s.title) + '</span>' +
       '<span class="nwa-sumo-meta">' + h.esc(s.source || 'Publisher') + (time(s) ? ' · ' + '<time datetime="' + new Date(time(s)).toISOString() + '" data-nwa-rel="' + time(s) + '">' + relTime(time(s), o.now, o.tz) + '</time>' : '') + '</span></a></li>';
     return '<section class="nwa-sumo nwa-else" aria-labelledby="nwa-else-h"><div class="nwa-sumo-head"><h2 id="nwa-else-h">Big names elsewhere</h2>' +
-      '<span class="nwa-note">other promotions, UFC-roster names</span></div><ul class="nwa-sumo-list">' + list.map(li).join('') + '</ul>' +
+      '</div><ul class="nwa-sumo-list">' + list.map(li).join('') + '</ul>' +
       '<button type="button" class="nwa-pill" data-nwa-promo="else">All other promotions</button></section>';
   }
 
-  const CONTEXT = {
-    all: 'Boxing, MMA and sumo from the publishers that cover them',
-    boxing: 'Boxing from the publishers that cover it',
-    mma: 'MMA from the publishers that cover it, UFC first',
-    mmaElse: 'MMA outside the UFC: PFL, ONE, RIZIN, KSW, Cage Warriors and more',
-    sumo: 'Sumo headlines from Japanese publishers, translated'
-  };
 
   /* model: {view, sort, page, clusters (already filtered to the view), sumo (translated stories), updatedAt,
    *         names (matcher entries), now, tz, loading, promo ('main' | 'else', MMA only), elsewhere (stories)} */
@@ -287,8 +280,9 @@
     const { o, top, rows } = build(m);
     const upd = Date.parse(m.updatedAt);
     const promo = view === 'mma' && m.promo === 'else' ? 'else' : 'main';
-    const head = '<header class="nwa-head"><h1>News</h1><p>' + h.esc(CONTEXT[promo === 'else' ? 'mmaElse' : view]) +
-      (Number.isFinite(upd) ? '<span class="nwa-dot" aria-hidden="true">·</span><span>updated <time datetime="' + new Date(upd).toISOString() + '" data-nwa-rel="' + upd + '">' + relTime(upd, o.now, o.tz) + '</time></span>' : '') + '</p></header>';
+    /* Owner, 1 Dec 2026: no line explaining what the page is ("this is noise"); only when it was updated. */
+    const head = '<header class="nwa-head"><h1>News</h1>' +
+      (Number.isFinite(upd) ? '<p><span>Updated <time datetime="' + new Date(upd).toISOString() + '" data-nwa-rel="' + upd + '">' + relTime(upd, o.now, o.tz) + '</time></span></p>' : '') + '</header>';
     const sumo = view === 'all' || view === 'sumo' ? sumoBoxHTML(m.sumo, o, h) : view === 'mma' && promo === 'main' ? elsewhereBoxHTML(m.elsewhere, o, h) : '';
     const empty = m.loading ? 'Checking the latest fight news…' : view === 'sumo' ? 'No sumo headlines right now.' : 'No stories for this sport right now.';
     const sumoLink = view === 'sumo' ? '<p class="nwa-more-link"><a class="nwa-pill" href="sumo.html#home">Basho results, banzuke and rikishi</a></p>' : '';

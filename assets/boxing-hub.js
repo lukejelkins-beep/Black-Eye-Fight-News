@@ -103,7 +103,7 @@
  function champGrid(champs){
   const rows=champs.filter(c=>c.holders.length);
   if(!rows.length)return "";
-  return '<section class="fh-sec fh-padded">'+head("Champions","Whoever holds the most belts in each division. Gold edge: undisputed.")+'<div class="bxh-champs">'+
+  return '<section class="fh-sec fh-padded">'+head("Champions")+'<div class="bxh-champs">'+
    rows.map(c=>{const h=c.holders[0];return '<button type="button" class="bxh-champ'+(c.undisputed?" is-und":"")+'" data-fh-div="'+esc(c.division)+'">'+
     '<span class="bxh-champ-pic">'+face(h.name,"","champ")+'</span><span class="bxh-champ-body"><span class="fh-kicker">'+esc(c.division)+"</span>"+
     '<span class="fh-name">'+esc(h.name)+"</span>"+belts(h.belts)+(c.holders.length>1?'<span class="fh-meta">Also: '+esc(c.holders.slice(1,3).map(x=>x.name).join(", "))+"</span>":"")+
@@ -123,9 +123,9 @@
    '</div><span class="fh-champ-pic">'+face(h.name,"","big")+"</span></section>";
   else out+='<p class="fh-note fh-padded">No major belt holder recorded in this division.</p>';
   const inDiv=list.filter(f=>f.division===div);
-  for(const [cat,sub] of [["Contender","Closest to a world title shot"],["Prospect","Coming through"]]){
+  for(const cat of ["Contender","Prospect"]){
    const xs=inDiv.filter(f=>f.category===cat);
-   if(xs.length)out+='<section class="fh-sec fh-padded">'+head(cat+"s",sub)+nextCards(xs)+"</section>";
+   if(xs.length)out+='<section class="fh-sec fh-padded">'+head(cat+"s")+nextCards(xs)+"</section>";
   }
   return out;
  }
@@ -140,11 +140,11 @@
   if(st.q.trim().length>=2)h+=resultsHTML(search(st.q,list,champs));
   else if(st.view==="overall"){
    const by=c=>list.filter(f=>f.category===c);
-   h+=champGrid(champs)+rail("Unbeaten","Contenders and prospects without a loss on their record",unbeaten(list).slice(0,12))+
-    rail("Contenders","Closest to a world title shot. Pick a division for all of them.",by("Contender").filter(f=>f.record).slice(0,13))+
-    rail("Prospects","Coming through. Pick a division for all of them.",by("Prospect").filter(f=>f.record).slice(0,13));
+   h+=champGrid(champs)+rail("Unbeaten","",unbeaten(list).slice(0,12))+
+    rail("Contenders","",by("Contender").filter(f=>f.record).slice(0,13))+
+    rail("Prospects","",by("Prospect").filter(f=>f.record).slice(0,13));
   }else h+=divisionHTML(st.view,list,champs);
-  return h+'<p class="fh-foot">Champions from BEFN\u2019s title tracker. Contenders and prospects from the BEFN scouting roster of 7 November 2026, with records brought up to date from the verified results since then. The coloured squares are the last five fights, newest first.</p>';
+  return h+'<p class="fh-foot">Champions from BEFN\u2019s title tracker. Contenders and prospects from the BEFN scouting roster of 7 November 2026, with records brought up to date from the verified results since then.</p>';
  }
  /* The top bar and search box are drawn once; typing only redraws the pills and the body, so the phone keyboard stays put. */
  function render(mount){

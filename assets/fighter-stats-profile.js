@@ -312,8 +312,7 @@
   return '<div class="befn-pro-tiles bsp-bonus-tiles">'+tiles.map(([v,l,sm])=>'<div><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span>'+
    (sm?'<small>'+esc(sm)+'</small>':'')+'</div>').join("")+'</div>'+
    '<details class="bsp-history"><summary>Bonus history <small>'+r.bouts.length+(r.bouts.length===1?' fight':' fights')+'</small></summary><ul class="bsp-bonus-list">'+rows+'</ul></details>'+
-   '<small class="bsp-note">Fight of the Night counts for both fighters; Performance, Knockout and Submission of the Night for the winner. '+
-   'Earnings are an estimate: '+rateText(doc)+'. Earlier awards varied by event and are counted but not priced, '+
+   '<small class="bsp-note">Earnings are an estimate: '+rateText(doc)+'. Earlier awards varied by event and are counted but not priced, '+
    'and special-event amounts and the $25,000 finish bonus are not included.</small>';
  }
 

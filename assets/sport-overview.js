@@ -382,8 +382,7 @@
         (c.belts.length ? '<span class="sov-belts">' + c.belts.map(o => '<i>' + h.esc(o) + '</i>').join('') + '</span>' : '') +
         (c.others.length ? '<small>Also: ' + h.esc(c.others.join(', ')) + '</small>' : '') + '</div></article>';
     };
-    return '<section class="sov-blk">' + head(h, area === 'mma' ? 'UFC champions' : 'Champions', ['#champions', 'All divisions'],
-      area === 'boxing' ? 'Whoever holds the most belts in each division. Gold edge: undisputed.' : '') + '<div class="sov-chs">' + rows.slice(0, 12).map(card).join('') + '</div></section>';
+    return '<section class="sov-blk">' + head(h, area === 'mma' ? 'UFC champions' : 'Champions', ['#champions', 'All divisions']) + '<div class="sov-chs">' + rows.slice(0, 12).map(card).join('') + '</div></section>';
   }
 
   /* A news card's top line and names (owner, 1 Dec 2026, quick win 6): the promotion the story names, else
@@ -458,7 +457,6 @@
       return '<a href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener"><span class="sov-ev">' + h.esc([a.source, String(a.publishedAt || '').slice(0, 10)].filter(Boolean).join(' · ')) + '</span><strong>' + h.esc(a.title) + '</strong></a>';
     });
     return '<section class="sov-blk sov-else"><div class="sov-hd"><h2>' + (cards.length ? 'Big names elsewhere' : 'Elsewhere') + '</h2>' + link + '</div>' +
-      '<p class="sov-sub">' + (cards.length ? 'UFC-roster names fighting in other promotions.' : 'PFL, ONE, RIZIN, KSW and Cage Warriors cards and results.') + '</p>' +
       (cards.length ? '<div class="sov-news">' + cards.join('') + '</div>' : '') + '</section>';
   }
 
