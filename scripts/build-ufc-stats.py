@@ -1622,6 +1622,17 @@ def rating_row(position: int, r: dict) -> list:
             *[r["skills"][k].get("score") for k in ufc_ratings.SKILLS], (r.get("results") or {}).get("score")]
 
 
+def ufc_record(history: list) -> list:
+    """[W, L, D, NC] over the fighter's UFC fights in the data, shown beside the name on the boards (owner, 1 Dec 2026:
+    the record, with draws and no contests only when there are any, in place of the fight count)."""
+    out = [0, 0, 0, 0]
+    for f in history:
+        i = {"W": 0, "L": 1, "D": 2, "NC": 3}.get(f.get("outcome"))
+        if i is not None:
+            out[i] += 1
+    return out
+
+
 def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_windows: dict | None = None,
                        changes: dict | None = None) -> dict:
     """Compact leaderboard file: fighters once, then per-window rows of values (null = not measured)."""
@@ -1631,7 +1642,7 @@ def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_win
     for slug in slugs:
         c = computed[slug]
         fighters.append([slug, c["entry"]["name"], c["divisionSlug"], c["listed"].get("rank"),
-                         bool(c["listed"].get("champion"))])
+                         bool(c["listed"].get("champion")), True, None, ufc_record(c["history"])])
     windows = {}
     for key in BOARD_WINDOWS:
         rows = []
@@ -1669,7 +1680,8 @@ def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_win
                     "career": "UFC career"},
         "stats": [{"id": i, "label": l, "group": g, "unit": u, "lowerIsBetter": lb} for i, l, g, u, lb, _ in BOARD_STATS],
         "divisions": dict(sorted(labels.items())),
-        "fighterFields": ["slug", "name", "divisionSlug", "officialRank", "champion"],
+        # active and lastYear match the All-time file's fields once shaped (assets/fighter-insights.js shapeAll).
+        "fighterFields": ["slug", "name", "divisionSlug", "officialRank", "champion", "active", "lastYear", "record"],
         "fighters": fighters,
         "rowFields": ["fighter", "statFights", *[b[0] for b in BOARD_STATS]],
         "rows": windows,
@@ -1829,7 +1841,8 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
         c = computed.get(slug)
         division = (c["divisionSlug"], c["division"]) if c else (division_slug(latest.get(slug)), latest.get(slug))
         i = len(fighters)
-        fighters.append([slug, per_fighter[slug]["name"], division[0], bool(c), int(str(history[0]["date"])[:4])])
+        fighters.append([slug, per_fighter[slug]["name"], division[0], bool(c), int(str(history[0]["date"])[:4]),
+                         ufc_record(per_fighter[slug]["history"])])
         w = aggregate(history)
         fights_n = w["W"] + w["L"] + w["D"] + w["NC"]
         h = highs.get(slug) or {}
@@ -1850,7 +1863,7 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
     return {
         "schema": SCHEMA, "asOf": as_of.isoformat(), "from": HISTORY_START,
         "minFights": BOARD_MIN_FIGHTS, "minCageSeconds": BOARD_MIN_SECONDS,
-        "fighterFields": ["slug", "name", "divisionSlug", "active", "lastYear"], "fighters": fighters,
+        "fighterFields": ["slug", "name", "divisionSlug", "active", "lastYear", "record"], "fighters": fighters,
         "divisions": dict(sorted(labels.items())),
         "rowFields": ["fighter", "statFights", *[b[0] for b in BOARD_STATS]], "rows": rows,
         # Career highs ride on the totals rows: value columns, then the year of each high (shown where a total shows
