@@ -68,11 +68,12 @@
   if(!name||!data.loading)return;
   const now=Date.now();
   const rows=[];
-  // Recent fights cards (fighter-insights) and the "Earlier UFC fights" list (fighter-stats-profile).
+  // Recent fights cards or the fights-by-year rows (fighter-insights; the year rows print the date as "29 Jun 2025" and
+  // carry it as datetime) and the "Earlier UFC fights" list (fighter-stats-profile).
   for(const li of pa.querySelectorAll('[data-pa-deep="fights"] .befn-pro-fight-list>li')){
    const main=li.querySelector('.befn-pro-fight-main');
    rows.push({li,host:main,opponent:(li.querySelector('.befn-v3-opponent')||{}).textContent,
-    date:(li.querySelector('.befn-v3-date')||{}).textContent,method:(li.querySelector('.befn-v3-method')||{}).textContent});
+    date:(t=>t&&(t.getAttribute('datetime')||t.textContent))(li.querySelector('.befn-v3-date')),method:(li.querySelector('.befn-v3-method')||{}).textContent});
   }
   for(const li of pa.querySelectorAll('[data-pa-deep="fights"] .bsp-history>ul>li')){
    const host=li.querySelector('.bsp-history-row>div');
