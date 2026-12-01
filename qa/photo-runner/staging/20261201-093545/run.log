@@ -1,0 +1,22 @@
+$ /Users/lukeelkins/BEFN-photo-run/scripts/boxing-portrait-intake.py --names-file /Users/lukeelkins/BEFN-photo-run/qa/photo-runner/staging/20261201-093545/boxing/names.txt --stage /Users/lukeelkins/BEFN-photo-run/qa/photo-runner/staging/20261201-093545
+matchroom: 89 boxers on the roster page
+boxxer: 21 boxers on the roster page
+salita: 30 boxers on the roster page
+toprank: 36 boxers on the roster page
+wikimedia commons: 0 taken
+PBC: not fetched, premierboxingchampions.com answers an automated request with HTTP 403
+MVP: not fetched, mostvaluablepromotions.com robots.txt disallows ClaudeBot and sets ai-train=no
+Queensberry: not fetched, queensberry.co.uk is the merchandise store and carries no fighter roster; queensberrypromotions.com is a parked domain (checked 2026-11-24)
+added 6: Adam Maca, Connor Mitchell, Galal Yafai, Harley Burrows, Leo Atang, Louie Ward
+not taken 266
+
+
+$ /Users/lukeelkins/BEFN-photo-run/scripts/pull-ufc-hires-photos.py --work /Users/lukeelkins/BEFN-photo-run/qa/photo-runner/staging/20261201-093545/ufc/work fetch --new-fighters /Users/lukeelkins/BEFN-photo-run/qa/photo-runner/staging/20261201-093545/ufc/work/new-fighters.tsv --no-search
+0 headshots downloaded; report in /Users/lukeelkins/BEFN-photo-run/qa/photo-runner/staging/20261201-093545/ufc/work/fetch-report.json. Next: check a few in /Users/lukeelkins/BEFN-photo-run/qa/photo-runner/staging/20261201-093545/ufc/work/raw, then run apply.
+
+
+$ /Users/lukeelkins/BEFN-photo-run/scripts/mma-portrait-intake.py --names-file /Users/lukeelkins/BEFN-photo-run/qa/photo-runner/staging/20261201-093545/mma/people.tsv --stage /Users/lukeelkins/BEFN-photo-run/qa/photo-runner/staging/20261201-093545
+added 9: Amin Bouazza, Andreeas Binder, Bafode Gassama, Brandon Brachet, Gocha Shainidze, Ilian Bouafia, Mauricio Partida, Stiven Shehu, Zakaria Hamou
+not taken 131; blocked: {'Cage Warriors': 'www.cagewarriors.com: robots.txt unreadable: HTTP Error 403: Forbidden'}
+
+
