@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fallback photos for the retired UFC fighters the ESPN pass could not cover.
 
-    python3 scripts/retired-photo-fallback.py [--limit N] [--names "A,B"] [--retry-missing]
+    python3 scripts/retired-photo-fallback.py [--limit N] [--names "A,B"] [--retry-missing] [--wikimedia-only]
 
 Reads photo-download-misses.csv (priority, name, file_name, reason) and works through it in priority
 order (lowest number first). For each fighter it tries, in order:
@@ -328,7 +328,11 @@ def main():
     ap.add_argument("--max-priority", type=int, help="stop before fighters above this priority (split work)")
     ap.add_argument("--wikipedia-approved", action="store_true",
                     help="retry fighters still missing a Wikipedia photo under the owner's 2026-12-01 Wikipedia approval")
+    ap.add_argument("--wikimedia-only", action="store_true",
+                    help="skip UFC.com; only for named fighters whose UFC.com page had no photo on an earlier run")
     a = ap.parse_args()
+    if a.wikimedia_only and not a.names:
+        ap.error("--wikimedia-only needs --names (fighters already checked on UFC.com)")
 
     with MISSES.open(newline="", encoding="utf-8") as f:
         todo = sorted(csv.DictReader(f), key=lambda r: int(r["priority"]))
@@ -364,7 +368,10 @@ def main():
                 names.append(m.group(1).strip())
             notes = []
             try:
-                url, page, kind = ufc_lookup(names)
+                if a.wikimedia_only:
+                    url, page, kind = None, None, "UFC.com page had no photo of the fighter (earlier run)"
+                else:
+                    url, page, kind = ufc_lookup(names)
                 if url:
                     _, _, raw = get(url)
                     img = Image.open(io.BytesIO(raw))
