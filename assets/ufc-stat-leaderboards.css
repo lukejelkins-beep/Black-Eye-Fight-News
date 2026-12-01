@@ -213,3 +213,17 @@
  .befn-bgroup:not(.is-on){display:none}
 }
 @media (min-width:681px){.befn-scope-switch{max-width:440px}}
+/* Desktop option 3 (owner, 1 Dec 2026): the group chips and one group at a time on every screen, and the Record book as
+   one row of four facts with a button for the rest. */
+.befn-bchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:2px 0 8px}
+.befn-bgroup:not(.is-on){display:none}
+.befn-records-more .is-wide{display:none}
+@media (min-width:681px){
+ .befn-records-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .befn-records:not(.is-open) .befn-record:nth-child(n+5){display:none}
+ .befn-records-more.has-wide{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:4px 0 6px;border:0;border-radius:8px;
+  background:var(--rb-raised);color:#fff;font:700 13px 'Inter',sans-serif;cursor:pointer}
+ .befn-records-more .is-phone{display:none}
+ .befn-records-more .is-wide{display:inline}
+}
+@media (max-width:680px){.befn-bchips{flex-wrap:nowrap}}

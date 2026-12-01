@@ -69,7 +69,8 @@ test("the record book links fighters, escapes names, shows only for all division
  api.state.recordsOpen=false;
  const html=api.recordsHTML({division:"all"});
  assert.match(html,/<strong>2h 27m<\/strong><span>in control of opponents<\/span><p><a href="#fighter\/ufc--b-two">B &lt;Two&gt;<\/a> leads\. Next: <a href="#fighter\/ufc--a-one">A One<\/a>, 1h 00m\.<\/p>/);
- assert.match(html,/data-records-more aria-expanded="false">3 more records</,"5 facts: two shown on a phone");
+ // 5 facts: two on a phone, four on wider screens (owner, 1 Dec 2026, desktop option 3); each count in its own span.
+ assert.match(html,/class="befn-records-more has-wide" data-records-more aria-expanded="false"><span class="is-phone">3 more records<\/span><span class="is-wide">1 more record<\/span></);
  assert.match(html,/<h3 id="befn-records-h">Record book<\/h3><\/div>/); // no scope line under the title (owner, 1 Dec 2026)
  assert.equal(api.recordsHTML({division:"lightweight"}),"","division pages have no roster-wide facts");
  api.set(data,{...totals,facts:[{id:"bad",big:"1",label:"x",text:"{0}",fighters:[9]}]});

@@ -1154,7 +1154,7 @@
    }
    if(more){boardState.recordsOpen=!boardState.recordsOpen;const sec=more.closest(".befn-records");
     sec.classList.toggle("is-open",boardState.recordsOpen);more.setAttribute("aria-expanded",String(boardState.recordsOpen));
-    more.textContent=recordsMoreLabel(sec.querySelectorAll(".befn-record").length);return;}
+    more.innerHTML=recordsMoreLabel(sec.querySelectorAll(".befn-record").length);return;}
    if(w){boardState.window=w.dataset.boardWindow;boardState.ratingWindow=w.dataset.boardWindow;showBoard(root);}
    else if(v){boardState.view=v.dataset.boardView;showBoard(root);root.scrollIntoView({block:"start",behavior:"smooth"});}
    else if(open){boardState.metric=open.dataset.boardOpen;boardState.view="table";metric.value=boardState.metric;showBoard(root);
@@ -1386,8 +1386,11 @@
  }
  // Record book: facts from the stats build (totals.json), about the whole roster, so only with "All divisions". Phones
  // show the first four and a button for the rest; wider screens show them all.
- const RECORDS_PHONE=2;
- const recordsMoreLabel=n=>boardState.recordsOpen?"Fewer records":(n-RECORDS_PHONE)+" more "+(n-RECORDS_PHONE===1?"record":"records");
+ // Phones show two facts, wider screens one row of four (owner, 1 Dec 2026, desktop option 3); the rest open with the button.
+ const RECORDS_PHONE=2,RECORDS_WIDE=4;
+ const moreWord=k=>k+" more "+(k===1?"record":"records");
+ const recordsMoreLabel=n=>boardState.recordsOpen?"Fewer records":'<span class="is-phone">'+moreWord(n-RECORDS_PHONE)+'</span>'+
+  (n>RECORDS_WIDE?'<span class="is-wide">'+moreWord(n-RECORDS_WIDE)+'</span>':'');
  function recordsHTML(s){
   if(!totalsReady()||s.division!=="all"||!Array.isArray(TD().facts)||!TD().facts.length)return "";
   const facts=TD().facts.filter(f=>Array.isArray(f.fighters)&&f.fighters.every(i=>BD().fighters[i]));
@@ -1396,7 +1399,7 @@
   return '<section class="befn-records'+(boardState.recordsOpen?' is-open':'')+'" aria-labelledby="befn-records-h"><div class="befn-records-head">'+
    '<h3 id="befn-records-h">Record book</h3></div>'+
    '<ol class="befn-records-list">'+facts.map(f=>'<li class="befn-record"><strong>'+escapeHTML(f.big)+'</strong><span>'+escapeHTML(f.label)+'</span><p>'+line(f)+'</p></li>').join("")+'</ol>'+
-   (facts.length>RECORDS_PHONE?'<button type="button" class="befn-records-more" data-records-more aria-expanded="'+boardState.recordsOpen+'">'+recordsMoreLabel(facts.length)+'</button>':'')+
+   (facts.length>RECORDS_PHONE?'<button type="button" class="befn-records-more'+(facts.length>RECORDS_WIDE?' has-wide':'')+'" data-records-more aria-expanded="'+boardState.recordsOpen+'">'+recordsMoreLabel(facts.length)+'</button>':'')+
    '</section>';
  }
  // Who wins: the head-to-head chance from two career ratings (panel, 28 Nov 2026: the one task nobody could do from the
