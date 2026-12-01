@@ -19,7 +19,7 @@ Merged 1 Dec 2026 (owner: "Merge 656", then "Merge all five"): #656 retired figh
 
 ## 2. Agreed, being built
 - **Photos for the 49 active UFC fighters without one**: the owner looks up ESPN ids on the Mac (`~/Desktop/BEFN-espn-ids-active.csv`), then `photo-runner.py espn-ids`, contact sheet, owner OK.
-- **Fallback photos for the 551 retired fighters ESPN had no headshot for** (owner, 1 Dec): UFC.com first, then Wikimedia Commons; `scripts/retired-photo-fallback.py`, logs `photo-fallback-log.csv` (and `-agent2` for the second half). Next (owner chose 1 Dec): a contact sheet of every fallback photo for the owner's OK, then the approved ones and the 1,118 ESPN headshots through the photo runner (`drop --sport ufc`).
+- **Retired-fighter photos** (owner, 1 Dec): the ESPN set is on the site; 268 fallback photos (UFC.com, Wikipedia) are in the PR for branch `photos/retired-ufc`. Still open: 278 fighters with no photo anywhere found; 7 unreachable today (Wikimedia rate limit, UFC.com 403), retry later; 3 held for the owner (Henrique da Silva / Luis Henrique share one UFC image; Bruno Gustavo da Silva may duplicate the active Bruno Silva).
 
 ## 3. Open questions for the owner
 - None open. Answered 1 Dec: interim-only champions get no belt; the retired marker stays "(r. 2022)"; the rounds-won minimum is 27 judge-rounds (three judged fights).
