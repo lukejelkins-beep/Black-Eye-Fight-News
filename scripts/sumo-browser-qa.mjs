@@ -141,7 +141,7 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
       return {sports:read('.befn-phonebar-sports a'),tabs:read('.befn-mobile-tabs a')};
     });
     assert.deepEqual(nav.sports.map(n=>n.label),['Boxing','MMA','Sumo'],'Phone sports row: '+JSON.stringify(nav.sports));
-    assert.deepEqual(nav.tabs.map(n=>n.label),['Overview','Fights','Fighters','Analysis'],'Phone section tabs: '+JSON.stringify(nav.tabs));
+    assert.deepEqual(nav.tabs.map(n=>n.label),['Overview','News','Fights','Fighters','Analysis'],'Phone section tabs: '+JSON.stringify(nav.tabs));
     for(const row of [nav.sports,nav.tabs]){
       assert.ok(row.every((item,i)=>item.scroll<=item.client+2&&item.left>=-1&&item.right<=item.viewport+1&&item.height>=44&&
         (i===0||item.left>=row[i-1].right-2)),

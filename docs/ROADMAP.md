@@ -13,6 +13,8 @@ this file only says where each thing is. Last updated 2026-12-01 (late evening).
 | #654 | Weekly UFC bonuses refresh | Bot PR, draft. |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
 
+Merged 1 Dec 2026: #691 same navigation icons and header shape on every sport (Sumo Overview house icon, Sumo phone News tab, top-bar grain, 8 px header controls; owner: "Merge 691").
+
 Merged 1 Dec 2026: #684 stats boards on phones (owner: "Merge 684"). #674 belt for current champions, ties go to more fights, UFC record beside names (owner: "Merge 674"). #670 Fights as the #1 in each skill; listing test fix (owner: "Merge 670 when green"). #668 268 fallback photos for retired UFC fighters and `ufc-photo-credits.html` (owner: "Merge 668"; live at 7f8b1647). #667 career highs and Record book facts with retired fighters.
 
 Merged 1 Dec 2026: #666 photos for 1,118 retired fighters (ESPN headshots, owner: "Merge 666 now").

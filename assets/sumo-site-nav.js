@@ -3,23 +3,22 @@
    - saves the sport when Boxing, MMA or the logo is chosen, so the main site opens in that area;
    - marks the current section (Overview, Fights, Fighters, Analysis) and shows only that
      section's sumo pages in the row below it;
-   - builds the phone bottom tab bar, matching the main site (the top bar is assets/phone-nav.js).
+   - builds the phone bottom tab bar, matching the main site and the desktop section row: Overview, News,
+     Fights, Fighters, Analysis (the top bar is assets/phone-nav.js).
    Sumo has no Fight Talk posts yet, so that section is left out here. */
 (() => {
   'use strict';
   const KEY = 'befn-selected-sport-v1.0.3';
   const SECTIONS = [
-    ['overview', 'Overview', 'sumo.html#home', 'news'],
+    ['overview', 'Overview', 'sumo.html#home', 'home'],
+    ['news', 'News', 'index.html#news/sumo', 'news'],
     ['fights', 'Fights', 'sumo.html#basho', 'fights'],
     ['fighters', 'Fighters', 'sumo.html#rikishi', 'fighters'],
     ['analysis', 'Analysis', 'sumo-stories.html', 'analysis']
   ];
-  const icon = {
-    news: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
-    fights: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4"/>',
-    fighters: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-    analysis: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
-  };
+  /* The same icons as the main site's tab bar (assets/nav-icons.js, owner 1 Dec 2026): Overview is the house
+     everywhere, not the News page icon it used to borrow. */
+  const glyph = key => (window.BEFNNavIcons ? window.BEFNNavIcons.svg(key) : '');
 
   /* Which section and sumo page the reader is on. */
   function where() {
@@ -76,13 +75,13 @@
   });
 
   function phone() {
-    /* The phone top bar (logo, sport tabs, menu icon) comes from assets/phone-nav.js, as on the main site. */
+    /* The phone top bar (logo, sport tabs) comes from assets/phone-nav.js, as on the main site. */
     if (!document.querySelector('.befn-mobile-tabs')) {
       const dock = document.createElement('nav');
-      dock.className = 'befn-mobile-tabs befn-mobile-tabs-four';
+      dock.className = 'befn-mobile-tabs';
       dock.setAttribute('aria-label', 'Sumo sections');
       dock.innerHTML = SECTIONS.map(([key, label, href, ic]) =>
-        '<a href="' + href + '" data-sumo-section="' + key + '"><svg aria-hidden="true" viewBox="0 0 24 24">' + icon[ic] + '</svg><span>' + label + '</span></a>').join('');
+        '<a href="' + href + '" data-sumo-section="' + key + '">' + glyph(ic) + '<span>' + label + '</span></a>').join('');
       document.body.append(dock);
     }
   }
