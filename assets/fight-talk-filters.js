@@ -81,7 +81,20 @@
     return ranked.sort((a, b) => b.heat - a.heat).slice(0, limit || 3).map(r => r.p);
   }
 
-  const api = { PROMOTIONS, cardIndex, postPromotions, matchesFighter, filterPosts, engagementScore, hottest, HOT_WINDOW_HOURS };
+  /* Owner, 1 Dec 2026: no posts written in Japanese. A post counts as Japanese when kana or kanji make up
+     at least a third of its letters, so an English post with a Japanese name or a few Japanese words stays.
+     Only the post's own words are tested, never the author's display name. */
+  const JAPANESE = /[\u3040-\u30ff\u31f0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f]/gu;
+  const LATIN = /[A-Za-z\u00c0-\u024f]/g;
+  function isJapanese(text) {
+    const t = String(text || '').replace(/https?:\/\/\S+/g, '').replace(/[@#][\w.]+/g, '');
+    const ja = (t.match(JAPANESE) || []).length;
+    if (!ja) return false;
+    const latin = (t.match(LATIN) || []).length;
+    return ja * 2 >= latin;
+  }
+
+  const api = { PROMOTIONS, cardIndex, postPromotions, matchesFighter, filterPosts, engagementScore, hottest, HOT_WINDOW_HOURS, isJapanese };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.BEFNTalkFilters = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
