@@ -97,6 +97,18 @@
     return clusters.slice().sort(by);
   }
 
+  /* One feed (owner, 1 Dec 2026: "is 'latest and most covered' really useful or could we just have a more dynamic
+     feed?"). The top stories are the hottest of the last 48 hours: how many publishers covered a story, weighted
+     by how fresh it is (size / (hours + 4)), so a story everyone has covered leads, but not for days, and a fresh
+     single story can still make the top. Older stories follow newest first if fewer than four are hot. */
+  const HOT_HOURS = 48;
+  function hotOrder(latest, now) {
+    const at = Number.isFinite(now) ? now : Date.now();
+    const heat = c => { const hrs = (at - time(c.story)) / 3600000; return hrs >= -1 && hrs <= HOT_HOURS ? (c.size || 1) / (Math.max(hrs, 0) + 4) : -1; };
+    const hot = latest.filter(c => heat(c) >= 0).sort((a, b) => heat(b) - heat(a) || time(b.story) - time(a.story));
+    return hot.concat(latest.filter(c => !hot.includes(c)));
+  }
+
   /* Up to four stories with their own photo, in the current order. */
   function pickTop(ordered, max) {
     return ordered.filter(c => realImage(c.story)).slice(0, max || 4);
@@ -232,7 +244,7 @@
       let label = null;
       shown.forEach(c => {
         const l = dayLabel(time(c.story), o.now, o.tz);
-        if (l !== label) { html += (label === null ? '' : '</div>') + '<div class="nwa-day"><h2>' + h.esc((label === null ? 'Newest first · ' : '') + l) + '</h2>'; label = l; }
+        if (l !== label) { html += (label === null ? '' : '</div>') + '<div class="nwa-day"><h2>' + h.esc(l) + '</h2>'; label = l; }
         html += rowHTML(c, o, h);
       });
       html += '</div>';
@@ -241,15 +253,12 @@
     return '<div class="nwa-timeline">' + html + '</div>' + more;
   }
 
+  /* No chips (owner, 1 Dec 2026): the sport comes from the top bar ("All" could not work inside a sport area),
+     MMA is UFC first by default and there is one feed, so the All / Boxing / MMA / Sumo, UFC first / Elsewhere
+     and Latest / Most covered rows are gone. The other promotions are reached from the Big names elsewhere box;
+     from there one pill leads back. */
   function chipsHTML(view, sort, h, promo) {
-    const b = (attr, v, label, on) => '<button type="button" class="nwa-chip" ' + attr + '="' + v + '" aria-pressed="' + on + '">' + label + '</button>';
-    /* MMA: UFC first (owner, 1 Dec 2026, decision 1). The other promotions' stories are one tap away. */
-    const mma = view === 'mma' ? '<div class="nwa-chip-group nwa-promo" role="group" aria-label="MMA promotions">' +
-      b('data-nwa-promo', 'main', 'UFC first', promo !== 'else') + b('data-nwa-promo', 'else', 'Elsewhere', promo === 'else') + '</div>' : '';
-    return '<div class="nwa-chips"><div class="nwa-chip-group" role="group" aria-label="Sport">' +
-      [['all', 'All'], ['boxing', 'Boxing'], ['mma', 'MMA'], ['sumo', 'Sumo']].map(([v, l]) => b('data-nwa-sport', v, l, view === v)).join('') +
-      '</div>' + mma + (view === 'sumo' ? '' : '<div class="nwa-chip-group nwa-sort" role="group" aria-label="Order">' +
-      b('data-nwa-sort', 'latest', 'Latest', sort !== 'covered') + b('data-nwa-sort', 'covered', 'Most covered', sort === 'covered') + '</div>') + '</div>';
+    return view === 'mma' && promo === 'else' ? '<p class="nwa-back"><button type="button" class="nwa-pill" data-nwa-promo="main">‹ UFC news</button></p>' : '';
   }
 
   /* "Big names elsewhere" (owner, 1 Dec 2026): at most three stories from other promotions that name a
@@ -270,7 +279,7 @@
   function build(model) {
     const m = model || {}, o = { now: Number.isFinite(m.now) ? m.now : Date.now(), tz: m.tz, matcher: nameMatcher(m.names), sort: m.sort === 'covered' ? 'covered' : 'latest', page: m.page };
     const ordered = order(m.clusters || [], o.sort);
-    const top = pickTop(ordered, 4), inTop = new Set(top.map(c => c.story.url));
+    const top = pickTop(o.sort === 'covered' ? ordered : hotOrder(ordered, o.now), 4), inTop = new Set(top.map(c => c.story.url));
     const rows = ordered.filter(c => !inTop.has(c.story.url));
     return { o, top, rows };
   }
@@ -332,7 +341,7 @@
     }, 60000);
   }
 
-  const api = { failed, relTime, dayLabel, dayKey, realImage, buildClusters, order, pickTop, nameMatcher, titleHTML, sumoBoxHTML, elsewhereBoxHTML, timelineHTML, pageHTML, feedHTML, PAGE };
+  const api = { hotOrder, failed, relTime, dayLabel, dayKey, realImage, buildClusters, order, pickTop, nameMatcher, titleHTML, sumoBoxHTML, elsewhereBoxHTML, timelineHTML, pageHTML, feedHTML, PAGE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.BEFNNewsFront = api;
 })(typeof window !== 'undefined' ? window : globalThis);

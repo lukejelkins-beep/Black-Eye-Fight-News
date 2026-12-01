@@ -38,7 +38,7 @@ assert.strictEqual(F.dayLabel('2026-11-22T12:00:00Z', NOW, TZ), 'Sun 22 Nov');
   const items = [art({ publishedAt: '2026-11-25T02:00:00Z' }), art({ publishedAt: '2026-11-24T20:00:00Z' }), art({ publishedAt: '2026-11-24T10:00:00Z' }), art({ publishedAt: '2026-11-22T10:00:00Z' })];
   const html = F.timelineHTML(F.order(F.buildClusters(items), 'latest'), { now: NOW, tz: TZ, sort: 'latest' }, h);
   const days = [...html.matchAll(/<div class="nwa-day"><h2>([^<]+)<\/h2>/g)].map(m => m[1]);
-  assert.deepStrictEqual(days, ['Newest first · Today', 'Yesterday', 'Sun 22 Nov'], 'one heading per local day, newest first');
+  assert.deepStrictEqual(days, ['Today', 'Yesterday', 'Sun 22 Nov'], 'one heading per local day, newest first');
 }
 
 // --- page output: no UTC, local relative times, no placeholder tile ---
@@ -81,7 +81,8 @@ for (const tz of [TZ, 'UTC', 'America/New_York']) {
   assert(!box.includes('Sumo news from Japan'), 'no sumo box on Boxing');
   const su = F.pageHTML({ view: 'sumo', sort: 'latest', clusters: [], sumo, now: liveNow, tz: TZ }, h);
   assert(su.includes('Sumo news from Japan') && !su.includes('data-nwa-sort'), 'Sumo: the box, no order chips');
-  assert(/data-nwa-sport="sumo" aria-pressed="true"/.test(su));
+  // No chip rows at all (owner, 1 Dec 2026): the top bar picks the sport and there is one feed.
+  for (const pg of [all, box, su]) assert(!/data-nwa-sport|data-nwa-sort|nwa-chips/.test(pg), 'no sport or order chips');
 }
 
 // --- top section only from stories with their own photo ---
@@ -223,3 +224,12 @@ console.log('news page A: ok');
   assert.deepStrictEqual(a.map(c => [c.item.url, c.dupes.length]), b.map(c => [c.item.url, c.dupes.length]), 'repeat calls give the same clusters');
   assert.ok(ms < 1500, 'dedupe of the saved feed took ' + ms + ' ms');
 }
+
+// The top stories: hottest of the last 48 hours, coverage weighted by freshness (owner, 1 Dec 2026, one feed).
+{
+  const NOW2 = Date.parse('2026-12-01T12:00:00Z');
+  const c = (id, hoursAgo, size) => ({ story: { url: 'https://example.com/' + id, title: id, publishedAt: new Date(NOW2 - hoursAgo * 3600000).toISOString() }, others: [], size });
+  const latest = [c('fresh-single', 0, 1), c('big-6h', 6, 5), c('big-old', 60, 9), c('small-3h', 3, 1)];
+  assert.deepStrictEqual(F.hotOrder(latest, NOW2).map(x => x.story.title), ['big-6h', 'fresh-single', 'small-3h', 'big-old'], 'a widely covered story leads, a fresh one follows, nothing older than 48 hours ranks above them');
+}
+

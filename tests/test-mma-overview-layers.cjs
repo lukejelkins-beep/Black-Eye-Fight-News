@@ -89,12 +89,12 @@ const h={esc,safeURL:x=>/^https:|^assets\/|^#/.test(x)?esc(x):'#',localImage:()=
 
  // ---- News page ----
  const page=NF.pageHTML({view:'mma',clusters:[],elsewhere:[stories[2]],promo:'main',now},h);
- assert.match(page,/aria-label="MMA promotions"/);
- assert.match(page,/data-nwa-promo="main" aria-pressed="true">UFC first/);
+ assert.doesNotMatch(page,/UFC first|aria-label="MMA promotions"/,'No UFC first / Elsewhere switch (owner, 1 Dec 2026)');
+ assert.match(page,/data-nwa-promo="else">All other promotions/,'The other promotions are one tap away from the box');
  assert.match(page,/Big names elsewhere/);
  const other=NF.pageHTML({view:'mma',clusters:[],elsewhere:[stories[2]],promo:'else',now},h);
  assert.doesNotMatch(other,/Big names elsewhere/);
- assert.match(other,/data-nwa-promo="else" aria-pressed="true">Elsewhere/);
+ assert.match(other,/data-nwa-promo="main">‹ UFC news/,'And one tap back');
  assert.doesNotMatch(NF.pageHTML({view:'boxing',clusters:[],now},h),/nwa-promo/,'Boxing news has no promotion chips');
  const app=fs.readFileSync('assets/app-inline-2.js','utf8');
  assert.match(app,/const mmaLayer=a=>/);
