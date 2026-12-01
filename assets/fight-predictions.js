@@ -254,7 +254,7 @@
     }).join('');
     const records = liveHTML(log) + recordHTML(model);
     return '<div class="fp"><a class="fp-back" href="#analysis">Analysis</a><h1 class="fa-h1">Fight predictions</h1>' +
-      '<p class="fp-lede">Model picks for every announced UFC card. <span class="fp-key">' + badge('high') + ' favourite at 70% or more</span> Where a fight has a betting-market price, the estimate includes it. Not betting advice.</p>' + stripHTML(model, log) +
+      '<p class="fp-lede"><span class="fp-key">' + badge('high') + ' favourite at 70% or more</span> Not betting advice.</p>' + stripHTML(model, log) +
       (body || '<p class="fp-skip">No announced UFC cards to estimate right now.</p>') +
       (records ? '<details class="fp-more" id="fp-how"><summary>See how it did</summary>' + records + '</details>' : '') + '</div>';
   }

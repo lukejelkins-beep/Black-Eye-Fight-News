@@ -330,8 +330,8 @@
 
   function gridHTML(H, grid) {
     const n = k => grid.filter(g => g.kind === k).length;
-    return '<section class="sov-blk">' + head('The title picture', 'Who holds the four major belts in each division. Gold row: undisputed. Tinted cells: one boxer holding more than one belt. Regular titles in grey.') +
-      '<div class="fa-stats"><div><b>' + n('undisputed') + '</b><span>undisputed</span></div><div><b>' + n('unified') + '</b><span>unified (2 or 3 belts)</span></div><div><b>' + n('split') + '</b><span>split: no one holds two</span></div></div>' +
+    return '<section class="sov-blk">' + head('The title picture') +
+      '<div class="fa-stats"><div><b>' + n('undisputed') + '</b><span>undisputed</span></div><div><b>' + n('unified') + '</b><span>unified</span></div><div><b>' + n('split') + '</b><span>split</span></div></div>' +
       '<div class="fa-scroll"><table class="fa-grid"><thead><tr><th scope="col">Division</th>' + ORGS.map(o => '<th scope="col">' + o + '</th>').join('') + '</tr></thead><tbody>' +
       grid.map(g => '<tr class="is-' + g.kind + '"><th scope="row">' + esc(g.division) + '</th>' + ORGS.map(o => { const c = g.cells[o];
         if (!c) return '<td><span class="fa-vac">Vacant</span></td>';
@@ -378,7 +378,7 @@
   }
   function defencesHTML(H, list) {
     if (!list.length) return '';
-    return '<section class="sov-blk">' + head('Most title defences', 'Current champions, from BEFN’s title tracker') + '<ol class="fa-def">' + list.map((r, i) =>
+    return '<section class="sov-blk">' + head('Most title defences') + '<ol class="fa-def">' + list.map((r, i) =>
       '<li><span class="fa-rank">' + (i + 1) + '</span>' + H.face(r.name) + '<span class="fa-def-n"><b>' + esc(r.name) + '</b><small>' + esc(r.division + ' · ' + r.belts.join(', ')) + '</small></span><em>' + r.defences + '</em></li>').join('') + '</ol></section>';
   }
   function zerosHTML(H, list) {
@@ -389,7 +389,7 @@
   }
   function unbeatenHTML(H, list) {
     if (!list.length) return '';
-    return '<section class="sov-blk">' + head('Unbeaten watch', 'Contenders and prospects without a loss, most wins first') + '<div class="fa-ub">' + list.map(f =>
+    return '<section class="sov-blk">' + head('Unbeaten watch') + '<div class="fa-ub">' + list.map(f =>
       '<a href="#fighter/' + encodeURIComponent(f.id) + '">' + H.face(f.name) + '<span><b>' + esc(f.name) + '</b><small>' + esc(f.division + ' · ' + String(f.record).split(' (')[0]) + '</small></span></a>').join('') + '</div></section>';
   }
   /* Where the local portrait for a name lives ('' when BEFN holds none). */
@@ -406,12 +406,12 @@
     const unbeaten = root.BEFNBoxingHub ? root.BEFNBoxingHub.unbeaten(roster).slice(0, 8) : [];
     const slides = boxingSlides({ champions: D.champions && D.champions.boxing, roster, now, events: ctx.events, regs: regsOf(ctx, 'boxing'), portrait: portraitOf(ctx) });
     return '<div class="sov fa"><h1 class="fa-h1">Boxing analysis</h1>' +
-      carouselHTML(slides, { title: 'World champions', sub: 'WBA, WBC, IBF and WBO, from BEFN’s title tracker. One division at a time, heaviest first.' }) +
+      carouselHTML(slides, { title: 'World champions' }) +
       gridHTML(H, titleGrid(D.champions && D.champions.boxing)) +
       fightsHTML(H, titleFights(ctx.events, 'boxing', now), 'Title fights coming up') +
       '<div class="fa-two">' + endedHTML(H, withClips(ended(rows), ctx, 'boxing'), 'boxing') + defencesHTML(H, defences(D.champions && D.champions.boxing, 6)) + '</div>' +
       zerosHTML(H, zerosEnded(rows)) + unbeatenHTML(H, unbeaten) +
-      '<p class="sov-sub fa-foot">From BEFN’s title tracker, the schedule and the verified results feed. Results cover the last two weeks BEFN holds.</p></div>';
+      '</div>';
   }
   function mmaTop(ctx) {
     const H = helpers(), D = ctx.data || {}, now = ctx.now;

@@ -1063,8 +1063,7 @@ function opponentResults(w){
     (STATE.h2hOpponentLimit>16?'<button type="button" class="btn light" data-h2h-fewer>Show fewer opponents</button>':'');
 }
 function profileRivalries(w){
-  return '<p class="section-intro">Search for an opponent or select a tile to see the full head-to-head history.</p>'+
-    '<div class="sumo-opponent-controls"><label for="sumo-opponent-search">Search opponent</label>'+
+  return '<div class="sumo-opponent-controls"><label for="sumo-opponent-search">Search opponent</label>'+
     '<input id="sumo-opponent-search" type="search" value="'+e(STATE.opponentQuery)+'" placeholder="Ring name…" autocomplete="off">'+
     '<label for="sumo-opponent-sort">Sort opponents</label><select id="sumo-opponent-sort">'+
     [['meetings','Most meetings'],['name','Name A–Z'],['record','Best W–L difference']].map(([val,text])=>
