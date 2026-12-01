@@ -3,7 +3,7 @@
 The owner's running list of what is waiting, agreed, or still open, so nothing is forgotten.
 Every Claude or Codex session should read this before starting work, and update it in the same PR when
 an item ships, is agreed or is dropped. Decisions and their reasons still go in `docs/design/DECISIONS.md`;
-this file only says where each thing is. Last updated 2026-12-01 (evening).
+this file only says where each thing is. Last updated 2026-12-01 (late evening).
 
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
@@ -13,14 +13,15 @@ this file only says where each thing is. Last updated 2026-12-01 (evening).
 | #654 | Weekly UFC bonuses refresh | Bot PR, draft. |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
 
-Merged 1 Dec 2026: #667 career highs and Record book facts with retired fighters (owner: "Merge 667 now"); #666 photos for 1,118 retired fighters (ESPN headshots, owner: "Merge 666 now").
+Merged 1 Dec 2026: #668 268 fallback photos for retired UFC fighters and `ufc-photo-credits.html` (owner: "Merge 668"; live at 7f8b1647). #667 career highs and Record book facts with retired fighters.
+
+Merged 1 Dec 2026: #666 photos for 1,118 retired fighters (ESPN headshots, owner: "Merge 666 now").
 
 Merged 1 Dec 2026 (owner: "Merge 656", then "Merge all five"): #656 retired fighters' ratings and career highs; #661 this roadmap; #665 rounds-won tile needs 27 judge-rounds; #662 percentage boards need attempts; #664 belt for former champions; #660 "(r. YYYY)" on the all-time boards.
 
 ## 2. Agreed, being built
 - **Photos for the 49 active UFC fighters without one**: the owner looks up ESPN ids on the Mac (`~/Desktop/BEFN-espn-ids-active.csv`), then `photo-runner.py espn-ids`, contact sheet, owner OK.
-- **Fallback photos, next step:** 263 found (220 UFC.com, 43 Wikimedia/Wikipedia) zipped on the Mac at `assets/fighter-portraits/fallback-photos.zip` (SHA-256 29f7385d…5626). The Mac's Claude Code sandbox must allow github.com (owner edits `~/.claude/settings.json` on the Mac: `sandbox.network.allowedDomains`), then it is pushed as branch `photos-fallback`, staged, contact sheet, owner OK. Wikimedia credits on the credits page only.
-- **Fallback photos for the 551 retired fighters ESPN had no headshot for** (owner, 1 Dec): UFC.com first, then Wikimedia Commons; `scripts/retired-photo-fallback.py`, logs `photo-fallback-log.csv` (and `-agent2` for the second half). Next (owner chose 1 Dec): a contact sheet of every fallback photo for the owner's OK, then the approved ones and the 1,118 ESPN headshots through the photo runner (`drop --sport ufc`).
+- **Retired-fighter photos** (owner, 1 Dec): the ESPN set and 268 fallback photos (UFC.com, Wikipedia) are on the site. Still open: 278 fighters with no photo found anywhere; 3 held for the owner (Henrique da Silva / Luis Henrique share one UFC image; Bruno Gustavo da Silva may duplicate the active Bruno Silva). Retried 1 Dec (late): UFC.com answers 403 to the cloud container, so Billy Miles, Brandon Melendez and Lance Gibson wait for a run from the Mac. Jonathan Goulet, Kalib Starnes and Mike Whitehead have only Commons photos under 400 px (312, 342, 209 px) and Mike van Arsdale only a non-free en.wikipedia file: owner to say whether the 1 Dec Wikipedia approval should cover them (`retired-photo-fallback.py --wikimedia-only --wikipedia-approved --names ...`), then contact sheet as before.
 
 ## 3. Open questions for the owner
 - None open. Answered 1 Dec: interim-only champions get no belt; the retired marker stays "(r. 2022)"; the rounds-won minimum is 27 judge-rounds (three judged fights).
