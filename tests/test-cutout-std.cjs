@@ -29,6 +29,15 @@ assert.strictEqual(S.img('ufc', 'nobody', 's'), '');
 const empty = S.slot('ufc', 'nobody', 's');
 assert.ok(empty.includes('befn-std-slot-s') && !empty.includes('<img'));
 
+// remap: a merged register map narrowed to fighters with a standard cut-out, pointing at the standard folder.
+S._take({ version: 1, dir: 'assets/img/cutouts-std/', ufc: ['ilia-topuria'], boxing: ['tyson-fury'], mma: [], champion: [] });
+assert.deepStrictEqual(S.remap({ 'ilia-topuria': { ok: true, dir: 'assets/img/ufc-cutouts/' }, 'tyson-fury': { ok: true, dir: 'assets/img/boxing-cutouts/' },
+  'no-std': { ok: true, dir: 'assets/img/ufc-cutouts/' }, 'dropped': { ok: false } }),
+  { 'ilia-topuria': { ok: true, dir: 'assets/img/cutouts-std/ufc/', set: 'ufc' }, 'tyson-fury': { ok: true, dir: 'assets/img/cutouts-std/boxing/', set: 'boxing' } });
+assert.strictEqual(S.first(['mma', 'ufc'], 'ilia-topuria', 's'), 'assets/img/cutouts-std/ufc/ilia-topuria-sm.webp');
+assert.strictEqual(S.slugOf('Jan Błachowicz'), 'jan-blachowicz');
+// No page draws a greyed loser or a disc around a standard cut-out (owner decision 7).
+for (const f of ['snapshot-result.css', 'snapshot-b.css']) assert.ok(!/is-lost\{filter|sb-disc/.test(fs.readFileSync(path.join(ROOT, 'assets', f), 'utf8')), f);
 // A malformed index leaves every set empty rather than throwing.
 S._take(null);
 assert.strictEqual(S.has('ufc', 'ilia-topuria'), false);

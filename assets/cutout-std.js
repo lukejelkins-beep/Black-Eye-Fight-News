@@ -46,7 +46,24 @@
   function slot(set, slug, size, alt, extra) {
     return '<span class="befn-std-slot befn-std-slot-' + (SIZES[size] ? size : 's') + (extra ? ' ' + esc(extra) : '') + '" data-portrait-ignore>' + img(set, slug, size, alt) + '</span>';
   }
-  const api = { load, ready: () => !!index, has, url, setOf, img, slot, SIZES, _take: take };
+  /* Pages that merge the cut-out registers (BEFNLanding.mergeCutouts: {slug: {ok, dir}}) narrow the map to the fighters
+     with a standard cut-out, each entry pointing at its standard folder, so dir + slug + '.webp' is the 400x500 file and
+     a fighter without one is simply absent: {slug: {ok: true, dir: 'assets/img/cutouts-std/<set>/', set}}. */
+  function remap(merged) {
+    const out = {};
+    for (const k of Object.keys(merged || {})) {
+      const v = merged[k];
+      if (!v || v.ok !== true) continue;
+      const set = setOf(v.dir);
+      if (has(set, k)) out[k] = { ok: true, dir: dir + set + '/', set };
+    }
+    return out;
+  }
+  /* The standard file for a fighter in any of the given sets, in order: '' when none holds one. */
+  function first(sets, slug, size) { for (const s of sets) { const u = url(s, slug, size); if (u) return u; } return ''; }
+  /* The fighter's slug as the pages write it (accents folded, l and o for the Polish and Nordic letters). */
+  const slugOf = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[łŁ]/g, 'l').replace(/[øØ]/g, 'o').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const api = { load, ready: () => !!index, has, url, setOf, img, slot, remap, first, slugOf, SIZES, _take: take };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.BEFNCutoutStd = api;
 })(typeof window !== 'undefined' ? window : globalThis);

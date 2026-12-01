@@ -127,24 +127,15 @@ window.UpcomingCards=(()=>{
    (first.src?'<img class="upcoming-hero-fighter" src="'+href(first.src)+'" data-upcoming-fighter-options="'+esc(JSON.stringify(options))+'" data-upcoming-fighter-index="0" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+
    '<span class="upcoming-hero-fighter-name">'+esc(first.name)+'</span></span>';
  }
- /* No poster: a photo card with both main-event fighters (owner, 24 Nov 2026). Each side tries a
-    BEFN cut-out, then BEFN's own photo, then the sourced portrait, and shows initials if none load. */
- const slugName=n=>String(n||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- function sideOptions(name,e){
-  const out=[],k=slugName(name),c=cutouts[k];
-  if(c&&c.ok===true)out.push({name,src:c.dir+k+'.webp',cut:true});
-  const local=window.BEFNLocalImages?.url?.(name,'portrait');if(local)out.push({name,src:local});
-  const sourced=sourcePhoto(name);if(sourced)out.push({name,src:sourced});
-  const custom=e.fighterFallback;if(custom?.name===name&&/^https:\/\//i.test(custom.url||''))out.push({name,src:custom.url});
-  return out;
- }
+ /* No poster: both main-event fighters (owner, 24 Nov 2026) as their standard cut-outs at 192x240 (owner decision 7,
+    1 Dec 2026; assets/cutout-std.js). A fighter without one leaves the space empty: no photo, no initials. */
  function heroPair(e){
-  const main=e.bouts.find(b=>b.section==='main')||e.bouts[0];
+  const main=e.bouts.find(b=>b.section==='main')||e.bouts[0],S=window.BEFNCutoutStd;
   return (main?.fighters||[]).slice(0,2).map((name,i)=>{
-   const options=sideOptions(name,e),first=options[0];
-   return (i?'<span class="fxc-vs" aria-hidden="true">vs</span>':'')+'<span class="upcoming-hero-fighter-slot fxc-side'+(first?.cut?' is-cutout':'')+'">'+
-    '<span class="upcoming-hero-fighter-initials" aria-hidden="true">'+esc(initials(name))+'</span>'+
-    (first?'<img class="upcoming-hero-fighter" src="'+(first.cut||/^assets\//.test(first.src)?esc(first.src):href(first.src))+'" data-upcoming-fighter-options="'+esc(JSON.stringify(options))+'" data-upcoming-fighter-index="0" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+
+   const k=String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[øØ]/g,'o').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+   const c=cutouts[k],src=c&&c.ok===true&&S?S.url(S.setOf(c.dir),k,'l'):'';
+   return (i?'<span class="fxc-vs" aria-hidden="true">vs</span>':'')+'<span class="upcoming-hero-fighter-slot fxc-side is-std">'+
+    (src?'<img class="befn-std befn-std-m" src="'+esc(src)+'" alt="" width="192" height="240" loading="lazy" decoding="async" onerror="this.remove()">':'')+
     '<span class="upcoming-hero-fighter-name">'+esc(name)+'</span></span>';
   }).join('');
  }
