@@ -26,12 +26,12 @@ const totals={schema:1,asOf:"2026-11-21",fighterCount:3,
         {id:"x",big:"1",label:"a",text:"{0}",fighters:[0]},{id:"y",big:"1",label:"b",text:"{0}",fighters:[0]},
         {id:"z",big:"1",label:"c",text:"{0}",fighters:[0]},{id:"w",big:"1",label:"d",text:"{0}",fighters:[2]}]};
 
-test("a totals board counts everyone with the stat, ranks ties together and leaves zeros off",()=>{
+test("a totals board counts everyone with the stat, breaks ties on fights and leaves zeros off",()=>{
  const api=sandbox();api.set(data,totals);
  Object.assign(api.state,{metric:"winsTotal",window:"career",division:"all"});
  const v=api.boardRows();
  assert.equal(v.isTotal,true);
- assert.deepEqual(v.rows.map(r=>[r.f,r.rank,r.n]),[[0,1,12],[1,1,20]],"ties share first; n is every UFC fight; zero left off");
+ assert.deepEqual(v.rows.map(r=>[r.f,r.rank,r.n]),[[1,1,20],[0,2,12]],"8 wins each: more UFC fights first; n is every UFC fight; zero left off");
  api.state.metric="controlTotal";
  assert.deepEqual(api.boardRows().rows.map(r=>[r.f,r.n]),[[1,5],[0,9],[2,4]],"n is fights with full stats");
  api.state.division="lightweight";
@@ -121,13 +121,16 @@ test("All-time leaves out the ratings, and the hub always shows the active roste
  assert.doesNotMatch(hub,/Gone Legend/,"the hub is never switched to all-time");
  assert.equal(api.state.scope,"alltime","and the page keeps its choice");
 });
-test("former UFC champions carry a small belt picture; current champions and everyone else do not",()=>{
+test("current and former UFC champions carry a small belt picture; everyone else does not",()=>{
  const api=sandbox();api.set({...data,fighters:[["a-one","A One","lightweight",null,true],["b-two","B <Two>","welterweight",2,false],["c-three","C Three","lightweight",null,false]]},totals);
- api.setEx({"a-one":{undisputed:[{label:"Lightweight",won:"2020-01-01"}]},
+ api.setEx({"a-one":{undisputed:[{division:"lightweight",label:"Lightweight",won:"2020-01-01"},{division:"welterweight",label:"Welterweight",won:"2016-01-01"}]},
   "b-two":{undisputed:[{label:"Middleweight",won:"2017-11-04"},{label:"Welterweight",won:"2006-11-18"},{label:"Welterweight",won:"2008-04-19"}]}});
  const row=api.boardRowHTML({f:1,v:8,n:12,rank:1,basis:"fights"},"count");
  assert.match(row,/<img class="befn-ex-champ" src="assets\/img\/honours\/ufc-belt.webp"[^>]*title="Former UFC champion · Welterweight 2006, 2008 · Middleweight 2017"/);
- assert.doesNotMatch(api.boardRowHTML({f:0,v:8,n:12,rank:1,basis:"fights"},"count"),/befn-ex-champ/,"the current champion keeps only the Champion tag");
+ // Owner, 1 Dec 2026: current champions get the belt too, in place of the Champion tag.
+ const champ=api.boardRowHTML({f:0,v:8,n:12,rank:1,basis:"fights"},"count");
+ assert.match(champ,/<img class="befn-ex-champ is-now"[^>]*title="UFC champion · Lightweight · Former champion · Welterweight 2016"/);
+ assert.doesNotMatch(champ,/befn-board-tag is-champ|>Champion</);
  assert.doesNotMatch(api.boardRowHTML({f:2,v:8,n:12,rank:1,basis:"fights"},"count"),/befn-ex-champ/,"never a champion");
  Object.assign(api.state,{metric:"winsTotal",window:"career",division:"all"});
  assert.match(api.boardCardHTML("winsTotal",{window:"career",division:"all"},5),/B &lt;Two&gt;<\/a> <img class="befn-ex-champ"/,"top-10 cards too");
