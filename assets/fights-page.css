@@ -112,6 +112,16 @@
 #main #upcoming-cards-root .upcoming-watch-channel{font:500 12px/1.35 "Inter",sans-serif;color:var(--brand-gold)}
 #main #upcoming-cards-root .upcoming-watch-row.is-main .upcoming-watch-channel{color:#fff}
 @media(max-width:420px){#main #upcoming-cards-root .upcoming-watch-list{grid-template-columns:1fr}#main #upcoming-cards-root .upcoming-watch-row{border-right:0;border-bottom:1px solid var(--panel2)}#main #upcoming-cards-root .upcoming-watch-row:last-child{border-bottom:0}#main #upcoming-cards-root .upcoming-watch-time{font-size:18px}}
+/* Source and "last checked" stamp, and cancelled fights (quick win 5, 1 Dec 2026): one quiet line, no new colours. */
+#main #upcoming-cards-root .upcoming-expanded .upcoming-source{margin:0 0 12px;font:500 12px/1.4 "Inter",sans-serif;color:var(--fp-mute)}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-source a{color:var(--fp-ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--fp-line);text-underline-offset:2px;display:inline-block;padding:12px 0;margin:-12px 0}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-source a:hover{text-decoration-color:currentColor}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled{background:#fff;border:1px solid var(--fp-line);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled-head{display:block;font:700 15px/1 var(--display,"Oswald"),sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--fp-ink);margin:0 0 8px}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled li{display:grid;gap:2px;font:500 12px/1.4 "Inter",sans-serif;color:var(--fp-mute)}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled s{font:600 14px/1.35 "Inter",sans-serif;color:var(--fp-mute)}
+#main #upcoming-cards-root .upcoming-expanded .upcoming-cancelled .upcoming-source{margin:0}
 #main #upcoming-cards-root .upcoming-expanded .upcoming-card-bar{background:none!important;border:0!important;padding:0 0 8px!important;display:flex;justify-content:space-between;align-items:baseline;color:#64686b!important}
 #main #upcoming-cards-root .upcoming-expanded .upcoming-card-bar strong{font:700 15px/1 var(--display,"Oswald"),sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#14181c!important}
 #main #upcoming-cards-root .upcoming-expanded .upcoming-card-bar span{font:600 12px "Inter",sans-serif;color:#64686b!important}
