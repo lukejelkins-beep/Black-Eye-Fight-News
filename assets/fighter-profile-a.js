@@ -154,6 +154,35 @@
  // The profile id a card name opens. A roster or UFC profile wins; otherwise a basic one when BEFN holds the name.
  function idFor(name,kind){const s=slugOf(name);return s&&(kind==="mma"||kind==="boxing")?kind+"--"+s:"";}
 
+ // ---------- UFC titles ----------
+ // Undisputed UFC reigns (data/ufc-former-champions.json, via fighter-insights.js) as Honours lines (owner, 1 Dec 2026:
+ // "former champion and the belt and weight class(es)"). One line per division, oldest first, each win with its month and
+ // the event of the fight that won it, taken from the fighter's own UFC fights (a win within two days of the reign's
+ // start, since sources date some cards a day apart); failing that, a numbered UFC event the list names; else no event.
+ // The division the fighter holds now (currentDiv) is split off as "current". Interim reigns are never shown.
+ const ISO=/^\d{4}-\d{2}-\d{2}$/;
+ function titleEvent(won,listed,fights){
+  const t=Date.parse(won+"T12:00:00Z");
+  const f=(fights||[]).find(x=>x&&x.outcome==="W"&&x.event&&ISO.test(String(x.date))&&Math.abs(Date.parse(x.date+"T12:00:00Z")-t)<=2*864e5);
+  const num=s=>(/\bUFC (\d+)\b/.exec(String(s||""))||[])[0]||"";
+  if(f)return num(f.event)||(root.BEFNEventTitle||(x=>x))(f.event);
+  return num(listed);
+ }
+ function titleLines(entry,fights,currentDiv){
+  const by=new Map();
+  const reigns=(entry&&Array.isArray(entry.undisputed)?entry.undisputed:[]).filter(r=>r&&ISO.test(String(r.won||""))&&r.division&&r.label);
+  for(const r of reigns.sort((a,b)=>String(a.won).localeCompare(String(b.won)))){
+   if(!by.has(r.division))by.set(r.division,{division:r.division,label:String(r.label),wins:[]});
+   by.get(r.division).wins.push({won:r.won,event:titleEvent(r.won,r.event,fights)});
+  }
+  const current=currentDiv&&by.get(currentDiv)||null;
+  if(current)by.delete(currentDiv);
+  return {current,former:[...by.values()]};
+ }
+ // "won Feb 2024 · UFC 298"; "won again Dec 2018 · UFC 232"; "from Sep 2026" when no fight or event dates it.
+ const monthOf=d=>MONTHS[+String(d).slice(5,7)-1]+" "+String(d).slice(0,4);
+ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" · "+w.event:"from "+monthOf(w.won));
+
  // ---------- the model ----------
  function winLoss(list){
   const w=list.filter(x=>x==="W").length,l=list.filter(x=>x==="L").length,d=list.filter(x=>x==="D").length;
@@ -204,8 +233,12 @@
   if(ufc){
    const stage=ins.pills.find(p=>p.stage||["Contender","Prospect"].includes(p.text));
    const ranked=ins.pills.map(p=>/^UFC #(\d+)\s/.exec(p.text)).find(Boolean);
-   if(ins.pills.some(p=>p.text==="Champion"))status={type:"champion",division};
+   const champ=ins.pills.some(p=>p.text==="Champion");
+   if(champ)status={type:"champion",division};
    else if(ranked)status={type:"rank",rank:+ranked[1],division,contender:!!stage&&stage.text==="Title contender"};
+   // Former UFC titles (owner, 1 Dec 2026): first in Honours, under a current title and above a ranking.
+   const t=ins.titles?titleLines(ins.titles.entry,ins.titles.fights,champ?ins.divisionSlug:""):null;
+   if(t&&(t.current||t.former.length))status={...(status||{type:"none"}),titles:t};
    if(stage&&!(status&&status.contender))meta.push(stage.text);
    if(unbeaten.length)meta.push("Unbeaten");
    for(const p of ins.pills)if(/^Age \d+$/.test(p.text))meta.push(p.text);
@@ -489,11 +522,18 @@
  function statusHTML(m){
   const s=m.status;
   if(!s)return "";
-  const div=s.division?divWord(s.division):"";
-  if(s.type==="champion")return '<div class="befn-hon-row befn-hon-status is-champion">'+
-   '<span class="befn-hon-pic is-belt is-shine" style="--hon-mask:url('+HON_IMG+'ufc-belt.webp)"><img src="'+HON_IMG+'ufc-belt.webp" alt="UFC championship belt" width="84" height="54" decoding="async"></span>'+
-   '<div class="befn-hon-text"><b>UFC champion</b><small>'+(div?esc(cap(div))+' · ':'')+'<i>current</i></small></div></div>';
-  return '<div class="befn-hon-row befn-hon-status is-rank"><span class="befn-hon-mark is-rank" aria-hidden="true">#'+esc(s.rank)+'</span>'+
+  const div=s.division?divWord(s.division):"",t=s.titles;
+  const belt=shine=>'<span class="befn-hon-pic is-belt'+(shine?' is-shine" style="--hon-mask:url('+HON_IMG+'ufc-belt.webp)"':'"')+'><img src="'+HON_IMG+'ufc-belt.webp" alt="UFC championship belt" width="84" height="54" decoding="async"></span>';
+  // The current reign first; an earlier reign in the same division under it.
+  const cur=t&&t.current?'<small class="befn-hon-reign">'+t.current.wins.slice().reverse().map((w,i)=>esc(i?"earlier reign, "+winText(w):winText(w))).join('<br>')+'</small>':'';
+  // Former titles (owner, 1 Dec 2026): the same belt picture with no light sweep, so current and former read differently.
+  const former=t&&t.former.length?'<div class="befn-hon-row befn-hon-status is-former">'+belt(false)+
+   '<div class="befn-hon-text"><b>Former UFC champion</b><ul class="befn-hon-reigns">'+t.former.map(d=>
+    '<li><span class="befn-hon-div">'+esc(cap(divWord(d.label)))+'</span> <span>'+d.wins.map((w,i)=>'<span class="befn-hon-win">'+esc(winText(w,i>0))+'</span>').join(' · ')+'</span></li>').join('')+'</ul></div></div>':'';
+  if(s.type==="champion")return '<div class="befn-hon-row befn-hon-status is-champion">'+belt(true)+
+   '<div class="befn-hon-text"><b>UFC champion</b><small>'+(div?esc(cap(div))+' · ':'')+'<i>current</i></small>'+cur+'</div></div>'+former;
+  if(s.type!=="rank")return former;
+  return former+'<div class="befn-hon-row befn-hon-status is-rank"><span class="befn-hon-mark is-rank" aria-hidden="true">#'+esc(s.rank)+'</span>'+
    '<div class="befn-hon-text"><b>'+(s.contender?'Title contender':'Ranked #'+esc(s.rank))+'</b><small>UFC '+esc(div||"")+' ranking</small></div></div>';
  }
  function honoursCellHTML(m){
@@ -768,7 +808,7 @@
    e.preventDefault();select(tab.closest(".befn-pa"),tabs[next].dataset.paTab,true);
   });
  }
- const api={slugOf,promoName,sportOfId,parseRecord,dateText,daysBetween,countdownText,dayDateText,nextHTML,dropInitials,fightsFor,nextFightFor,boxingBelts,basicProfile,idFor,model,shellHTML,
+ const api={titleLines,titleEvent,statusHTML,slugOf,promoName,sportOfId,parseRecord,dateText,daysBetween,countdownText,dayDateText,nextHTML,dropInitials,fightsFor,nextFightFor,boxingBelts,basicProfile,idFor,model,shellHTML,
   render,layout,absorb,basicFor,load,select,_data:data};
  root.BEFNProfileA=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
