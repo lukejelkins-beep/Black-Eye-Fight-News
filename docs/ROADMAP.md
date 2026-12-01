@@ -26,7 +26,7 @@ Merged 1 Dec 2026 (owner: "Merge 656", then "Merge all five"): #656 retired figh
 - **Retired-fighter photos** (owner, 1 Dec): the ESPN set and 268 fallback photos (UFC.com, Wikipedia) are on the site. Still open: 278 fighters with no photo found anywhere; 3 held for the owner (Henrique da Silva / Luis Henrique share one UFC image; Bruno Gustavo da Silva may duplicate the active Bruno Silva). Retried 1 Dec (late): UFC.com answers 403 to the cloud container, so Billy Miles, Brandon Melendez and Lance Gibson wait for a run from the Mac. Jonathan Goulet, Kalib Starnes and Mike Whitehead have only Commons photos under 400 px (312, 342, 209 px) and Mike van Arsdale only a non-free en.wikipedia file: owner to say whether the 1 Dec Wikipedia approval should cover them (`retired-photo-fallback.py --wikimedia-only --wikipedia-approved --names ...`), then contact sheet as before.
 
 ## 3. Open questions for the owner
-- Not going ahead (owner, 1 Dec): picks, round scoring and fan ratings. The plan stays in research PR #663; nothing is built until the owner reopens it.
+- Not going ahead (owner, 1 Dec): picks, round scoring and fan ratings. The plan stays on the branch of research PR #663 (closed); nothing is built until the owner reopens it.
 - None open. Answered 1 Dec: interim-only champions get no belt; the retired marker stays "(r. 2022)"; the rounds-won minimum is 27 judge-rounds (three judged fights).
 
 ## 4. Old drafts to review or close
