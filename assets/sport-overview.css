@@ -73,6 +73,9 @@
 /* news, explore */
 #main .sov-news{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 #main .sov-news a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}#main .sov-news strong{display:block;font-size:15px;line-height:1.3}
+/* MMA "Big names elsewhere" (owner, 1 Dec 2026): up to three cards in the news card pattern, MMA amber edge. */
+@media (min-width:761px){#main .sov-else .sov-news{grid-template-columns:repeat(3,1fr)}}
+#main .sov-else .sov-news a{border-left:4px solid var(--ac)}#main .sov-else .sov-m{display:block;margin-top:4px}
 #main .sov-exp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 #main .sov-exp a{background:#14181c;color:#fff;border-radius:10px;padding:18px;border-bottom:4px solid var(--ac)}
 #main .sov-exp b{display:block;font:800 17px var(--display,'Oswald',sans-serif)}#main .sov-exp span{color:#bcc0c4;font-size:14px}
