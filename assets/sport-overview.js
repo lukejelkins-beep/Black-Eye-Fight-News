@@ -158,7 +158,7 @@
       '<span class="sov-next-when">' + h.esc([how, e.name, fmt(e.date)].filter(Boolean).join(' · ')) + '</span></a>';
   }
 
-  function heroBlock(h, hero, ctx, area) {
+  function heroBlock(h, hero, ctx, area, second) {
     if (!hero) return '';
     const pre = latestStrip(h, ctx, area, hero);
     if (pre) return pre + heroBlock(h, hero, Object.assign({}, ctx, { area: null }), area);
@@ -175,7 +175,7 @@
       const e = hero.event, b = e.bouts[0], n = daysUntil(e.date, ctx.now);
       kicker = [b.division, placeOf(e.location), fmt(e.date)];
       title = h.esc(pairName(e)) + ' <span class="sov-nw">' + (n <= 0 ? 'tonight' : n === 1 ? 'tomorrow' : 'in ' + n + ' days') + '</span>';
-      const others = upcoming(ctx.events, area, ctx.now).filter(x => x !== e && titleScore(x.bouts[0]) >= 2 && daysUntil(x.date, ctx.now) <= 30).slice(0, 4).map(x => x.bouts[0].fighters.map(surname).join('–'));
+      const others = upcoming(ctx.events, area, ctx.now).filter(x => x !== e && !(ctx.shown || []).includes(x) && titleScore(x.bouts[0]) >= 2 && daysUntil(x.date, ctx.now) <= 30).slice(0, 4).map(x => x.bouts[0].fighters.map(surname).join('–'));
       const note = b.note && !/^main event$/i.test(b.note) ? b.note.split('·')[0].trim() : '';
       para = (note ? note + '. ' : '') + (others.length ? 'Also coming up: ' + list(others) + '.' : '');
       names = b.fighters;
@@ -195,7 +195,7 @@
     // With a poster: poster on top, edge to edge, details below (owner, 25 Nov 2026). Otherwise as before.
     const isPoster = art.startsWith('<figure');
     return '<section class="sov-hero' + (isPoster ? ' has-poster' : art ? '' : ' is-flat') + '">' + (isPoster ? art : '') + '<div class="sov-hero-copy"><div class="sov-k">' + h.esc(kicker.filter(Boolean).join(' · ')) + '</div>' +
-      '<h1>' + title + '</h1>' + (para ? '<p>' + h.esc(para) + '</p>' : '') +
+      (second ? '<h2 class="sov-hero-t">' + title + '</h2>' : '<h1>' + title + '</h1>') + (para ? '<p>' + h.esc(para) + '</p>' : '') +
       '<a class="sov-btn" href="' + btn[0] + '">' + h.esc(btn[1]) + ' ›</a><a class="sov-btn is-ghost" href="#fights">All fights</a></div>' +
       (isPoster ? '' : art) + '</section>';
   }
@@ -460,6 +460,23 @@
       (cards.length ? '<div class="sov-news">' + cards.join('') + '</div>' : '') + '</section>';
   }
 
+  /* MMA top (owner, 1 Dec 2026: "the poster should be for the next main UFC event whether it's Fight Night or
+     PPV … the headline about Navajo at the top, then Adesanya poster and card same style as Oliveira, then below
+     that Oliveira"). The latest result strip (or the result hero for 3 days after a main event), then the next UFC
+     event as a poster hero, then the biggest coming fight as a second hero when it is a different event. The
+     "Next fight night" strip is dropped here because the next UFC event now has its own hero. Without a UFC
+     event on the schedule it falls back to the strip and the single hero. */
+  function mmaTop(h, ctx) {
+    const hero = pickHero(ctx, 'mma');
+    const ufc = upcoming(ctx.events, 'mma', ctx.now).find(e => /^UFC\b/i.test(e.promotion || ''));
+    if (!ufc) return nextStrip(h, upcoming(ctx.events, 'mma', ctx.now)[0], ctx.now) + heroBlock(h, hero, ctx, 'mma');
+    const big = bigUpcoming(ctx.events, 'mma', ctx.featured, ctx.now);
+    const first = hero && hero.type === 'result' ? heroBlock(h, hero, ctx, 'mma') : latestStrip(h, ctx, 'mma', null);
+    const plain = Object.assign({}, ctx, { area: null, shown: [ufc, big] }); // "Also coming up" skips the fights that have their own hero
+    return first + heroBlock(h, { type: 'upcoming', event: ufc }, plain, 'mma', hero && hero.type === 'result') +
+      (big && big !== ufc ? heroBlock(h, { type: 'upcoming', event: big }, plain, 'mma', true) : '');
+  }
+
   /* ctx: { area, now, events, results, cutouts, champions:{boxing,mma}, championPhotos, featured, stories, mmaFilter? } */
   function build(ctx, h) {
     const area = AREA[ctx.area] ? ctx.area : 'boxing';
@@ -467,7 +484,7 @@
     const F = area === 'mma' ? (ctx.mmaFilter || root.BEFNMMAFilter) : null;
     if (F) ctx = mmaLayers(ctx, F);
     const next = upcoming(ctx.events, area, ctx.now)[0];
-    return '<div class="sov sov-' + area + '">' + nextStrip(h, next, ctx.now) + heroBlock(h, pickHero(ctx, area), ctx, area) +
+    return '<div class="sov sov-' + area + '">' + (F ? mmaTop(h, ctx) : nextStrip(h, next, ctx.now) + heroBlock(h, pickHero(ctx, area), ctx, area)) +
       resultsBlock(h, ctx, area) + upcomingBlock(h, ctx, area) + (F ? elsewhereBlock(h, ctx) : '') + championsBlock(h, ctx, area) + newsBlock(h, ctx) + exploreBlock(h, area) + '</div>';
   }
 

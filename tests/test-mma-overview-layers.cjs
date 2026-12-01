@@ -68,6 +68,21 @@ const h={esc,safeURL:x=>/^https:|^assets\/|^#/.test(x)?esc(x):'#',localImage:()=
  // No box items: a plain Elsewhere link stays one tap away.
  const bare=O.build(Object.assign({},ctx,{events:[events[0]],stories:[]}),h);
  assert.match(bare,/<h2>Elsewhere<\/h2><a href="#fights" data-mma-promo="else">/);
+ // Top of the MMA Overview (owner, 1 Dec 2026): latest result, then the next UFC event as a hero, then the
+ // biggest coming fight as a second hero in the same style; no "Next fight night" strip.
+ const ppv=ev('ufc335','2026-12-12','UFC',['Charles Oliveira','Mateus Lopes'],'BMF title');
+ const top=O.build(Object.assign({},ctx,{events:events.concat(ppv),featured:{mma:['ufc335']}}),h);
+ const at=s=>top.indexOf(s);
+ assert.doesNotMatch(top,/Next fight night/);
+ assert.ok(at('Latest result')>-1&&at('Latest result')<at('<h1>Adesanya vs Magomedov'),'The latest result leads, then the next UFC event');
+ assert.ok(at('<h1>Adesanya vs Magomedov')<at('<h2 class="sov-hero-t">Oliveira vs Lopes'),'The bigger PPV follows as a second hero');
+ assert.equal((top.match(/<section class="sov-hero/g)||[]).length,2);
+ assert.doesNotMatch(top.slice(at('<h1>Adesanya'),at('<h2 class="sov-hero-t">')),/Also coming up: [^<]*Oliveira/,'The first hero does not list the fight shown right below it');
+ // When the next UFC event is also the biggest, there is one hero.
+ assert.equal((O.build(Object.assign({},ctx,{featured:{mma:['ufc1']}}),h).match(/<section class="sov-hero/g)||[]).length,1);
+ // No UFC event on the schedule: the strip and the single hero as before.
+ const noUfc=O.build(Object.assign({},ctx,{events:events.filter(e=>e.promotion!=='UFC')}),h);
+ assert.match(noUfc,/Next fight night/);
  // Boxing is untouched.
  const box=O.build(Object.assign({},ctx,{area:'boxing'}),h);
  assert.doesNotMatch(box,/sov-else/);
