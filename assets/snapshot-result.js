@@ -358,22 +358,15 @@
   }
 
   // Tale of the tape for a finished bout. rows: BEFNSnapshotB.tapeRows (age is age on the fight day). Listed weight is left
-  // out (the chip above already names the weight class and the listed figure is not fight-day weight). A row nobody has
-  // is left out and a missing side shows a dash; bars only for height and reach, drawn from zero.
-  function tapeHTML(rows, barWidths) {
+  // out (the row above already names the weight class and the listed figure is not fight-day weight). The rows are drawn
+  // by BEFNSnapshotB.tapeRowsHTML, the same renderer as the upcoming face-off (owner, 1 Dec 2026: one look in both).
+  // B: the BEFNSnapshotB api. '' when no row is held.
+  function tapeHTML(rows, B) {
     const list = (rows || []).filter(r => r && r.key !== 'weight');
-    if (!list.length) return '';
-    const bar = (w, i, lead) => '<span class="sr-tb sr-' + (i ? 'b' : 'a') + (lead ? ' is-lead' : '') + '" aria-hidden="true">' + (w ? '<i style="width:' + w[i] + '%"></i>' : '') + '</span>';
-    const body = list.map(r => {
-      const w = barWidths ? barWidths(r) : null;
-      const label = r.key === 'age' ? 'Age on fight night' : r.label;
-      return '<div class="sr-trow' + (w ? ' has-bars' : '') + '" role="group" aria-label="' + esc(label) + '">' +
-        '<span class="sr-tv' + (r.lead === 0 ? ' is-lead' : '') + '">' + esc(r.v[0]) + '</span>' + (w ? bar(w, 0, r.lead === 0) : '<span></span>') +
-        '<span class="sr-tl">' + esc(label) + '</span>' + (w ? bar(w, 1, r.lead === 1) : '<span></span>') +
-        '<span class="sr-tv' + (r.lead === 1 ? ' is-lead' : '') + '">' + esc(r.v[1]) + '</span></div>';
-    }).join('');
-    return '<section class="sr-tape" aria-label="Tale of the tape"><h3 class="sr-h3">Tale of the tape</h3>' + body +
-      '<p class="sr-note">Age is on fight night. Height, reach and stance are today’s figures listed by UFCStats. — means not listed.</p></section>';
+    const body = list.length && B && B.tapeRowsHTML ? B.tapeRowsHTML(list, esc, { age: 'Age on fight night' }) : '';
+    if (!body) return '';
+    return '<section class="sr-tape sb-tape-rows" aria-label="Tale of the tape"><h3 class="sr-h3">Tale of the tape</h3>' + body +
+      '<p class="sb-note">Age is on fight night. Height, reach and stance are today’s figures listed by UFCStats. — means not listed.</p></section>';
   }
 
   // Hero: the standard cut-outs (owner decision 7, 1 Dec 2026) on a dark stage at 192x240, the loser shown exactly like the

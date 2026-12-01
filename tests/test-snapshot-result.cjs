@@ -139,12 +139,15 @@ assert.ok(!R.chips([{ sigLanded: 8, totalLanded: 22, knockdowns: 0, headLanded: 
 const B = require('../assets/snapshot-b.js');
 const tp = n => ({ tape: n });
 const rows = B.tapeRows(tp({ heightIn: 75, reachIn: 80, weightLb: 205, born: '1992-10-14', stance: 'Orthodox' }), tp({ heightIn: 76, reachIn: 79, weightLb: 205, born: '2001-03-02', stance: 'Orthodox' }), new Date(Date.UTC(2026, 10, 21, 12)));
-const tapeHtml = R.tapeHTML(rows, B.barWidths);
+// The finished bout uses the same row renderer as the upcoming face-off (owner, 1 Dec 2026).
+const tapeHtml = R.tapeHTML(rows, B);
 assert.ok(tapeHtml.includes('Tale of the tape') && tapeHtml.includes('Age on fight night') && tapeHtml.includes('34') && tapeHtml.includes('25'), 'age is on the fight day');
 assert.ok(!/Listed weight/i.test(tapeHtml), 'weight is left out');
-assert.strictEqual((tapeHtml.match(/sr-trow has-bars/g) || []).length, 2, 'bars for height and reach only');
-assert.ok(/aria-label="Reach"[^]*?sr-tv is-lead">80/.test(tapeHtml), 'the longer reach leads');
-assert.strictEqual(R.tapeHTML(B.tapeRows(tp({}), tp({}), new Date()), B.barWidths), '', 'no tape for either fighter: no section');
-const partial = R.tapeHTML(B.tapeRows(tp({ stance: 'Southpaw' }), tp({}), new Date()), B.barWidths);
+assert.strictEqual((tapeHtml.match(/sb-row has-bars/g) || []).length, 2, 'bars for height and reach only');
+assert.ok(/aria-label="Reach"[^]*?sb-val is-lead">80/.test(tapeHtml), 'the longer reach leads');
+assert.ok(tapeHtml.includes(B.tapeRowsHTML(rows.filter(r => r.key !== 'weight'), x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), { age: 'Age on fight night' })), 'one shared renderer');
+assert.ok(!tapeHtml.includes('sr-trow'), 'the old results-only rows are gone');
+assert.strictEqual(R.tapeHTML(B.tapeRows(tp({}), tp({}), new Date()), B), '', 'no tape for either fighter: no section');
+const partial = R.tapeHTML(B.tapeRows(tp({ stance: 'Southpaw' }), tp({}), new Date()), B);
 assert.ok(partial.includes('Southpaw') && partial.includes('—') && !partial.includes('has-bars'), 'a missing side is a dash, and no bars');
 console.log('snapshot-result tests ok');

@@ -1,10 +1,12 @@
 /* MMA promotion filter for the Fights page (Upcoming and Results).
-   Owner, 1 Dec 2026 (MMA site review, decision 1, filter B): MMA opens on the UFC; a three-way switch
-   UFC · Australians · Elsewhere; Elsewhere holds All and the single promotions (PFL, ONE, KSW, RIZIN,
-   Cage Warriors). "Australians" is any card, any promotion, with a fighter data/ufc-fighter-countries.json
-   lists as Australian or New Zealander (au, nz). That list covers fighters on the UFC roster, so a former
-   UFC fighter on a PFL card counts; an Australian who never fought in the UFC is not listed yet.
-   Replaces the 24 Nov 2026 "All first" chip row.
+   Owner, 1 Dec 2026 (MMA site review, decision 1, filter B): MMA opens on the UFC; Elsewhere holds All and
+   the single promotions (PFL, ONE, KSW, RIZIN, Cage Warriors). Replaces the 24 Nov 2026 "All first" chip row.
+   Owner, 1 Dec 2026 (later the same day, from a phone): the "Australians" option is removed, so the switch is
+   two-way, UFC | Elsewhere. A saved or linked "au" falls back to the UFC (mode()). Australian and New Zealand
+   fighters (data/ufc-fighter-countries.json, au and nz; fighters on the UFC roster list, so a former UFC
+   fighter on a PFL card counts, an Australian who never fought in the UFC does not) stay findable through a
+   small "AUS" / "NZ" marker beside their name on every bout (localTag()), and the MMA Overview keeps their
+   cards and results in its main layer (hasLocal()).
    The same layers order the MMA Overview and the MMA news (story(), layer()): UFC first; Australians and
    New Zealanders whatever the promotion; at most three "Big names elsewhere"; the rest one tap away. */
 window.BEFNMMAFilter=(()=>{
@@ -12,14 +14,19 @@ window.BEFNMMAFilter=(()=>{
  const PROMOS={ufc:/\bufc\b|ultimate fighting championship/,one:/\bone\b|one championship/,pfl:/\bpfl\b|professional fighters league/,
   ksw:/\bksw\b/,rizin:/\brizin\b/,cw:/cage warriors|\bcw\b/};
  const ELSEWHERE=['pfl','one','ksw','rizin','cw'];
- const MODES=['ufc','au','else','all',...ELSEWHERE];
+ const MODES=['ufc','else','all',...ELSEWHERE];
  const DEFAULT='ufc';
- const LABELS={ufc:'UFC',au:'Australian and New Zealand',else:'non-UFC',all:'MMA',one:'ONE Championship',pfl:'PFL',ksw:'KSW',rizin:'RIZIN',cw:'Cage Warriors'};
+ const LABELS={ufc:'UFC',else:'non-UFC',all:'MMA',one:'ONE Championship',pfl:'PFL',ksw:'KSW',rizin:'RIZIN',cw:'Cage Warriors'};
  const key=name=>String(name||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z]/g,'');
  let local=null,roster=null;
  const ready=(typeof fetch==='function'?fetch('data/ufc-fighter-countries.json').then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null))
-  .then(d=>{const all=Object.entries(d&&d.fighters||{});roster=new Set(all.map(([k])=>k));local=new Set(all.filter(([,cc])=>cc==='au'||cc==='nz').map(([k])=>k));return local;});
+  .then(d=>{const all=Object.entries(d&&d.fighters||{});roster=new Set(all.map(([k])=>k));local=new Map(all.filter(([,cc])=>cc==='au'||cc==='nz'));return local;});
  const isLocal=name=>!!local&&local.has(key(name));
+ /* Any Australian or New Zealander among these names (the Overview's main layer). */
+ const hasLocal=fighters=>(fighters||[]).some(isLocal);
+ /* The marker beside a local fighter's name on a bout: 'AUS', 'NZ' or ''. */
+ const localCode=name=>{const cc=local&&local.get(key(name));return cc==='au'?'AUS':cc==='nz'?'NZ':'';};
+ const localTag=name=>{const c=localCode(name);return c?'<abbr class="befn-local" title="'+(c==='AUS'?'Australian':'New Zealander')+'">'+c+'</abbr>':'';};
  /* On the UFC roster list (the same file: Wikipedia's list of current UFC fighters, so a fighter who has
     since left can still be on it). */
  const isRoster=name=>!!roster&&roster.has(key(name));
@@ -31,7 +38,6 @@ window.BEFNMMAFilter=(()=>{
   if(m==='all')return true;
   const text=String(promotionText||'').toLowerCase(),isUfc=PROMOS.ufc.test(text);
   if(m==='ufc')return isUfc;
-  if(m==='au')return (fighters||[]).some(isLocal);
   if(m==='else')return !isUfc;
   return PROMOS[m].test(text);
  }
@@ -68,5 +74,5 @@ window.BEFNMMAFilter=(()=>{
   const s=story(a);
   return s.promo==='ufc'||s.promo===''||s.local?'main':s.names.length?'big':'else';
  }
- return {PROMOS,ELSEWHERE,MODES,DEFAULT,LABELS,STORY_LABELS,match,ready,isLocal,isRoster,isReady:()=>!!local,mode,inElsewhere,key,namesIn,story,layer};
+ return {PROMOS,ELSEWHERE,MODES,DEFAULT,LABELS,STORY_LABELS,match,ready,isLocal,hasLocal,localCode,localTag,isRoster,isReady:()=>!!local,mode,inElsewhere,key,namesIn,story,layer};
 })();

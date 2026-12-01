@@ -389,7 +389,7 @@
 
   function exploreBlock(h, area) {
     const items = area === 'mma'
-      ? [['#fights', 'Fights', 'UFC first, Australians, elsewhere'], ['#fighters', 'Fighters', 'Profiles, records, form'], ['#analysis', 'Analysis', 'Rankings and stats leaders'], ['#social', 'Fight Talk', 'What fighters are saying']]
+      ? [['#fights', 'Fights', 'UFC first, then elsewhere'], ['#fighters', 'Fighters', 'Profiles, records, form'], ['#analysis', 'Analysis', 'Rankings and stats leaders'], ['#social', 'Fight Talk', 'What fighters are saying']]
       : [['#fights', 'Fights', 'Results and the schedule'], ['#fighters', 'Fighters', 'Profiles and records'], ['#analysis', 'Analysis', 'Rankings and breakdowns'], ['#social', 'Fight Talk', 'What fighters are saying']];
     return '<section class="sov-blk">' + head(h, 'Explore') + '<div class="sov-exp">' + items.map(x => '<a href="' + x[0] + '"><b>' + h.esc(x[1]) + '</b><span>' + h.esc(x[2]) + '</span></a>').join('') + '</div></section>';
   }
@@ -401,7 +401,7 @@
   const eventText = e => [e.promotion, e.title, e.name].filter(Boolean).join(' ').toLowerCase();
   const cardFighters = e => (e.bouts || []).flatMap(b => b.fighters || []);
   function mmaLayers(ctx, F) {
-    const isMain = e => F.match('ufc', eventText(e), []) || F.match('au', eventText(e), cardFighters(e));
+    const isMain = e => F.match('ufc', eventText(e), []) || F.hasLocal(cardFighters(e));
     const events = (ctx.events || []).filter(e => !inArea(e, 'mma') || isMain(e));
     let results = ctx.results;
     if (results && Array.isArray(results.events)) {
@@ -410,7 +410,7 @@
       results = Object.assign({}, results, { events: results.events.map(e => {
         const main = bouts.find(b => b.id === e.mainBoutId);
         if (!main || F.match('ufc', eventText(e), [])) return e;
-        const local = F.match('au', '', names(main)) ? main : bouts.find(b => b.eventId === e.id && F.match('au', '', names(b)));
+        const local = F.hasLocal(names(main)) ? main : bouts.find(b => b.eventId === e.id && F.hasLocal(names(b)));
         return local ? (local === main ? e : Object.assign({}, e, { mainBoutId: local.id })) : null;
       }).filter(Boolean) });
     }

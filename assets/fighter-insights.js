@@ -1524,7 +1524,10 @@
   const el=article.querySelectorAll(".result-contender-info > strong")[side];
   if(!el)return "";
   const nodes=[...el.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join(" ").trim();
-  return nodes||el.textContent.replace(/\s+#\d+\s*$/,"").trim();
+  if(nodes)return nodes;
+  // Name already linked: read the name, not the AUS / NZ marker or the rank and tier tags beside it.
+  const copy=el.cloneNode(true);copy.querySelectorAll(".befn-local,.result-fighter-rank,.result-fighter-tier").forEach(x=>x.remove());
+  return copy.textContent.replace(/\s+#\d+\s*$/,"").trim();
  }
  function sportFor(article,a,b){
   if(a?.sport)return a.sport;
@@ -1732,7 +1735,7 @@
   const buttons=profileLinks(f,names,article);
   return '<details class="befn-fight-snapshot" data-snapshot-key="'+escapeHTML(key)+'" data-b="1" data-tiles="1"'+
    (fighterTape?' data-tape="1"':'')+(cutoutRegister?' data-cuts="1"':'')+(fighterCountries?' data-flags="1"':'')+(fighterGyms?' data-gyms="1"':'')+(cardScores?' data-scores="1"':'')+(boardData?' data-ratings="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
-   '<summary><span>Fight snapshot</span></summary><div class="befn-snapshot-body">'+
+   '<summary>'+SNAP_SUMMARY+'</summary><div class="befn-snapshot-body">'+
    B.tapeHTML(sides,side(0),side(1),h)+
    B.analysisHTML(B.analysisLines(side(0),side(1),names,h.today),h)+
    B.tabsHTML(tabs,active,h)+
@@ -1750,6 +1753,8 @@
  // five up to this fight. Everything after the hero is built from data/ufc-stats/fighters/<slug>.json; a part with no data
  // is left out and the older recent-fight tables take the last-five place.
  let clipsReady=false;
+ // Every fight snapshot opens with the same toggle (owner, 1 Dec 2026): the label and the shared chevron (assets/chevron.js).
+ const SNAP_SUMMARY='<span>Fight snapshot</span>'+(window.BEFNChevron||'');
  function renderResultB(article,names,f){
   const R=window.BEFNSnapshotResult,B=window.BEFNSnapshotB;
   const key=matchupKey(article,names);
@@ -1770,7 +1775,12 @@
   const short=R.shortNames(names);
   const methodWord=model?({ko:"KO",tko:"TKO",ko_tko:"KO/TKO",sub:"submission",dec:"decision"}[model.fight.method]||""):/^ko/i.test(methodDetail)?"KO/TKO":/^sub/i.test(methodDetail)?"submission":methodDetail.replace(/\s*\(.*$/,"").toLowerCase();
   const paren=/\(([^)]+)\)/.exec(methodDetail)?.[1]||"";
-  const hero=R.heroHTML(sides,{winner:winner>=0?winner:null,
+  // Inside a result row (owner, 1 Dec 2026) the row above already shows both photos, names, records, the result, the
+  // division and the rounds, so the open snapshot adds only what is new: the BEFN pick review, the tale of the tape,
+  // the finish video, the analysis, the statistics and the last five. The poster hero is kept only for a bout drawn
+  // without that row.
+  const inRow=!!article.querySelector(":scope > .result-matchup .result-contender");
+  const hero=inRow?"":R.heroHTML(sides,{winner:winner>=0?winner:null,
    kicker:model?"Final · Round "+model.fight.endRound+(model.fight.endTime?" · "+model.fight.endTime:""):rd?"Final · Round "+rd[1]+(rd[2]?" · "+rd[2]:""):"Final",
    headline:winner>=0?short[winner]+(methodWord?" wins by "+methodWord:" wins"):(methodDetail.replace(/\s*\(.*$/,"")||"Draw"),
    sub:paren?paren.charAt(0).toUpperCase()+paren.slice(1):"",
@@ -1787,12 +1797,16 @@
   // tale of the tape: age on fight night, then today's listed height, reach and stance (data/ufc-fighter-tape.json)
   const T=window.BEFNSnapshotTiles;
   const tapeOf=n=>({tape:(T&&fighterTape?.fighters?.[T.fold(n)])||{}});
-  const tape=dateISO?R.tapeHTML(B.tapeRows(tapeOf(names[0]),tapeOf(names[1]),new Date(dateISO+"T12:00:00Z")),B.barWidths):"";
+  const tape=dateISO?R.tapeHTML(B.tapeRows(tapeOf(names[0]),tapeOf(names[1]),new Date(dateISO+"T12:00:00Z")),B):"";
+  // BEFN pick review: only a pick logged before the fight (data/ufc-prediction-log.json, assets/fight-predictions.js).
+  const eventId=article.closest("[data-result-event]")?.dataset?.resultEvent||"";
+  const P=window.BEFNPredictions;
+  const pick=P&&P.reviewFor&&/^ufc-/i.test(eventId)&&openSnapshots.has(key)?P.reviewFor(eventId,names,{winner:winner>=0?winner:null,status:article.dataset.resultStatus||"",kind:article.dataset.resultKind||""},()=>update()):"";
   const left=tape+video+(model?R.analysisHTML(model):"");
   const right=(model?R.statsHTML(model):"")+(lastFive||historyHTML(f,names,key));
   return '<details class="befn-fight-snapshot sb-result-snap sr-snap" data-snapshot-key="'+escapeHTML(key)+'" data-b="1" data-sr="'+(model?"1":"0")+'"'+
    (fighterTape?' data-tape="1"':'')+(cutoutRegister?' data-cuts="1"':'')+(fighterCountries?' data-flags="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
-   '<summary><span>Fight snapshot</span></summary><div class="befn-snapshot-body sr-body">'+hero+
+   '<summary>'+SNAP_SUMMARY+'</summary><div class="befn-snapshot-body sr-body'+(inRow?' is-in-row':'')+'">'+hero+pick+
    '<div class="sr-layout"><div class="sr-col">'+left+'</div><div class="sr-col">'+right+profileLinks(f,names,article)+'</div></div>'+
    '<p class="befn-snapshot-disclaimer">— indicates unavailable data.</p></div></details>';
  }
@@ -1872,7 +1886,7 @@
   const buttons=profileLinks(f,names,article);
   return '<details class="befn-fight-snapshot sb-boxing'+(finished?' sb-result-snap':'')+'" data-snapshot-key="'+escapeHTML(key)+'" data-b="1" data-sport="boxing"'+
    (boxingCutouts?' data-bcuts="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
-   '<summary><span>Fight snapshot</span></summary><div class="befn-snapshot-body">'+
+   '<summary>'+SNAP_SUMMARY+'</summary><div class="befn-snapshot-body">'+
    B.tapeHTML(sides,side(0),side(1),h)+bars+creds+fights+
    buttons+
    '<p class="befn-snapshot-disclaimer">— indicates unavailable data.</p></div></details>';
@@ -1984,7 +1998,7 @@
   const historyTab=historyHTML(f,names,key);
   const tiles=tilesFor(article,names),scores=scoresFor(article,names);
   return '<details class="befn-fight-snapshot" data-snapshot-key="'+escapeHTML(key)+'"'+(tiles?' data-tiles="1"':'')+(scores?' data-scores="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
-   '<summary><span>Fight snapshot</span></summary>'+
+   '<summary>'+SNAP_SUMMARY+'</summary>'+
    '<div class="befn-snapshot-body">'+
    '<div class="befn-snapshot-head"><div><strong>'+escapeHTML(names[0])+'</strong>'+
    '</div><div><strong>'+escapeHTML(names[1])+'</strong></div></div>'+
