@@ -51,6 +51,34 @@
     return typeof u === 'string' && /^https:\/\//.test(u) && !failed.has(u) ? u : '';
   }
 
+  /* As many photos as possible (owner, 1 Dec 2026: "I really like photos that relate to the news articles … as many
+     photos as possible for the visual experience"; replaces the 25 Nov rule that fighter file photos do not count).
+     A story without its own publisher photo shows BEFN's held photo of the first fighter named in its headline:
+     the collector's `fighterImage` (UFC register), else any held UFC, boxing or other-MMA photo
+     (window.BEFNLocalImages, passed in as h.localImages) whose full name appears in the headline. Two- or three-word
+     names only, matched exactly (accents and possessives ignored), so no surname-only guess. The 16:9 card file. */
+  const LOCAL_PHOTO = /^assets\/img\/[a-z0-9-]+\/[a-z0-9-]+-(?:card|thumb|portrait)\.webp$/;
+  function headlinePhoto(title, L) {
+    if (!L || typeof L.has !== 'function') return '';
+    const words = String(title || '').replace(/[’‘]/g, "'").split(/[\s:;,!?"“”()\u2013\u2014|]+/).map(w => w.replace(/'s$/i, '').replace(/[.']+$/, ''));
+    for (let i = 0; i < words.length; i++) {
+      for (const n of [3, 2]) {
+        const part = words.slice(i, i + n);
+        if (part.length < n || !part.every(w => /^[A-Z\u00C0-\u024F]/.test(w))) continue;
+        const name = part.join(' ');
+        if (L.has(name)) { const u = L.url(name, 'card'); if (LOCAL_PHOTO.test(u)) return u; }
+      }
+    }
+    return '';
+  }
+  function filePhoto(a, h) {
+    const f = a && a.fighterImage && a.fighterImage.url;
+    const u = typeof f === 'string' && LOCAL_PHOTO.test(f) ? f.replace(/-(?:thumb|portrait)\.webp$/, '-card.webp') : headlinePhoto(a && a.title, h && h.localImages);
+    return u && !failed.has(u) ? u : '';
+  }
+  /* The story's picture: its own publisher photo first, else a held fighter photo. */
+  function storyImage(a, h) { return realImage(a) || filePhoto(a, h); }
+
   /* ---- Duplicate groups ----
    * Two existing sources, no new similarity rule:
    * 1. publishing-time deduplication (scripts/news_dedupe.py): each kept story names the other outlets in
@@ -110,8 +138,8 @@
   }
 
   /* Up to four stories with their own photo, in the current order. */
-  function pickTop(ordered, max) {
-    return ordered.filter(c => realImage(c.story)).slice(0, max || 4);
+  function pickTop(ordered, max, h) {
+    return ordered.filter(c => storyImage(c.story, h)).slice(0, max || 4);
   }
 
   /* ---- Fighter names: exact spelling only, from the names the page passes in. ---- */
@@ -184,21 +212,21 @@
     return '<a class="nwa-hit" href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + h.esc(a.title) + ' (' + h.esc(a.source || 'publisher') + ')"></a>';
   }
   function img(url, h, cls) {
-    return '<span class="' + cls + '"><img src="' + h.safeURL(url) + '" alt="" loading="' + (cls === 'nwa-thumb' ? 'lazy' : 'eager') + '" decoding="async" referrerpolicy="no-referrer" data-nwa-img data-src="' + h.esc(url) + '"></span>';
+    return '<span class="' + cls + (/^assets\//.test(url) ? ' is-file' : '') + '"><img src="' + h.safeURL(url) + '" alt="" loading="' + (cls === 'nwa-thumb' ? 'lazy' : 'eager') + '" decoding="async" referrerpolicy="no-referrer" data-nwa-img data-src="' + h.esc(url) + '"></span>';
   }
 
   function leadHTML(c, o, h) {
     const a = c.story, id = 'nwa-o' + (++uid);
-    return '<article class="nwa-lead" data-sport="' + h.esc(a.sport) + '">' + hit(a, h) + img(realImage(a), h, 'nwa-lead-img') +
+    return '<article class="nwa-lead" data-sport="' + h.esc(a.sport) + '">' + hit(a, h) + img(storyImage(a, h), h, 'nwa-lead-img') +
       '<div class="nwa-lead-copy">' + meta(c, id, o, h) + '<h2 class="nwa-lead-title">' + titleHTML(a.title, o.matcher, h) + '</h2>' + outletsList(c, id, h) + '</div></article>';
   }
   function compactHTML(c, o, h) {
     const a = c.story, id = 'nwa-o' + (++uid);
-    return '<article class="nwa-card" data-sport="' + h.esc(a.sport) + '">' + hit(a, h) + img(realImage(a), h, 'nwa-card-img') +
+    return '<article class="nwa-card" data-sport="' + h.esc(a.sport) + '">' + hit(a, h) + img(storyImage(a, h), h, 'nwa-card-img') +
       '<div class="nwa-card-copy">' + meta(c, id, o, h) + '<h3 class="nwa-card-title">' + titleHTML(a.title, o.matcher, h) + '</h3>' + outletsList(c, id, h) + '</div></article>';
   }
   function rowHTML(c, o, h) {
-    const a = c.story, id = 'nwa-o' + (++uid), pic = realImage(a);
+    const a = c.story, id = 'nwa-o' + (++uid), pic = storyImage(a, h);
     return '<article class="nwa-row' + (pic ? ' has-img' : '') + '" data-sport="' + h.esc(a.sport) + '" data-url="' + h.esc(a.url) + '">' + hit(a, h) +
       (pic ? img(pic, h, 'nwa-thumb') : '') +
       '<div class="nwa-row-copy">' + meta(c, id, o, h) + '<h3 class="nwa-row-title">' + titleHTML(a.title, o.matcher, h) + '</h3>' + outletsList(c, id, h) + '</div></article>';
@@ -276,17 +304,17 @@
 
   /* model: {view, sort, page, clusters (already filtered to the view), sumo (translated stories), updatedAt,
    *         names (matcher entries), now, tz, loading, promo ('main' | 'else', MMA only), elsewhere (stories)} */
-  function build(model) {
+  function build(model, h) {
     const m = model || {}, o = { now: Number.isFinite(m.now) ? m.now : Date.now(), tz: m.tz, matcher: nameMatcher(m.names), sort: m.sort === 'covered' ? 'covered' : 'latest', page: m.page };
     const ordered = order(m.clusters || [], o.sort);
-    const top = pickTop(o.sort === 'covered' ? ordered : hotOrder(ordered, o.now), 4), inTop = new Set(top.map(c => c.story.url));
+    const top = pickTop(o.sort === 'covered' ? ordered : hotOrder(ordered, o.now), 4, h), inTop = new Set(top.map(c => c.story.url));
     const rows = ordered.filter(c => !inTop.has(c.story.url));
     return { o, top, rows };
   }
 
   function pageHTML(model, h) {
     const m = model || {}, view = SPORT[m.view] ? m.view : 'all';
-    const { o, top, rows } = build(m);
+    const { o, top, rows } = build(m, h);
     const upd = Date.parse(m.updatedAt);
     const promo = view === 'mma' && m.promo === 'else' ? 'else' : 'main';
     /* Owner, 1 Dec 2026: no line explaining what the page is ("this is noise"); only when it was updated. */
@@ -300,7 +328,7 @@
   }
 
   function feedHTML(model, h) {
-    const { o, top, rows } = build(model);
+    const { o, top, rows } = build(model, h);
     return timelineHTML(rows, Object.assign({}, o, { emptyText: top.length ? '' : 'No stories for this sport right now.' }), h);
   }
 
@@ -341,7 +369,7 @@
     }, 60000);
   }
 
-  const api = { hotOrder, failed, relTime, dayLabel, dayKey, realImage, buildClusters, order, pickTop, nameMatcher, titleHTML, sumoBoxHTML, elsewhereBoxHTML, timelineHTML, pageHTML, feedHTML, PAGE };
+  const api = { hotOrder, storyImage, headlinePhoto, failed, relTime, dayLabel, dayKey, realImage, buildClusters, order, pickTop, nameMatcher, titleHTML, sumoBoxHTML, elsewhereBoxHTML, timelineHTML, pageHTML, feedHTML, PAGE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.BEFNNewsFront = api;
 })(typeof window !== 'undefined' ? window : globalThis);

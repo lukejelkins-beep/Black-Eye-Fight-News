@@ -93,6 +93,8 @@
 .nwa-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--nwa-line)}
 .nwa-thumb{flex:none;width:112px;height:72px;border-radius:8px;overflow:hidden;background:#dee4ea}
 .nwa-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+/* BEFN-held fighter photos (owner, 1 Dec 2026): keep the face in frame when the box crops the 16:9 file. */
+.is-file img{object-position:50% 22%}
 .nwa-row-copy{min-width:0;flex:1}
 .nwa-row-title{font-size:16px!important;margin-top:3px}
 .nwa-morebtn{display:flex;margin:18px auto 0;background:var(--nwa-ink);border-color:var(--nwa-ink);color:#fff;padding:0 26px}

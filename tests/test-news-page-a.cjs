@@ -233,3 +233,23 @@ console.log('news page A: ok');
   assert.deepStrictEqual(F.hotOrder(latest, NOW2).map(x => x.story.title), ['big-6h', 'fresh-single', 'small-3h', 'big-old'], 'a widely covered story leads, a fresh one follows, nothing older than 48 hours ranks above them');
 }
 
+
+// Photos (owner, 1 Dec 2026, "as many photos as possible"): the publisher's photo first, else BEFN's held photo of a
+// fighter named in full in the headline. No surname-only matches; possessives and accents handled.
+{
+  const held = { 'conor mcgregor': 'assets/img/ufc/conor-mcgregor-card.webp', 'agit kabayel': 'assets/img/boxing/agit-kabayel-card.webp', 'jiri prochazka': 'assets/img/ufc/jiri-prochazka-card.webp' };
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const L = { has: n => Object.hasOwn(held, norm(n)), url: n => held[norm(n)] || '' };
+  const hh = Object.assign({}, h, { localImages: L, safeURL: x => /^assets\/img\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(x) ? x : h.safeURL(x) });
+  assert.strictEqual(F.headlinePhoto('Conor McGregor Wants Knees To The Head Of Grounded Opponents', L), held['conor mcgregor']);
+  assert.strictEqual(F.headlinePhoto("Tim Bradley Crowns Agit Kabayel's Rise", L), held['agit kabayel'], 'possessive');
+  assert.strictEqual(F.headlinePhoto('Jiří Procházka plans return', L), held['jiri prochazka'], 'accents');
+  assert.strictEqual(F.headlinePhoto('McGregor wants knees to the head', L), '', 'no surname-only guess');
+  const pub = { title: 'Conor McGregor news', image: { url: 'https://example.com/p.jpg' } };
+  assert.strictEqual(F.storyImage(pub, hh), 'https://example.com/p.jpg', 'the publisher photo wins');
+  assert.strictEqual(F.storyImage({ title: 'Conor McGregor news' }, hh), held['conor mcgregor']);
+  assert.strictEqual(F.storyImage({ title: 'x', fighterImage: { url: 'assets/img/ufc/israel-adesanya-card.webp' } }, hh), 'assets/img/ufc/israel-adesanya-card.webp');
+  assert.strictEqual(F.storyImage({ title: 'x', fighterImage: { url: 'https://evil.example/x.webp' } }, hh), '', 'only BEFN paths');
+  const row = F.timelineHTML([{ story: { title: 'Conor McGregor news', url: 'https://example.com/a', sport: 'mma', publishedAt: new Date(NOW).toISOString() }, others: [], size: 1 }], { now: NOW, tz: TZ, page: 1 }, hh);
+  assert(/class="nwa-thumb is-file"><img src="assets\/img\/ufc\/conor-mcgregor-card\.webp"/.test(row), 'a row gets the held photo');
+}
