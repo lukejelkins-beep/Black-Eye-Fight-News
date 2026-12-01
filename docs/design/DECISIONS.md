@@ -18,10 +18,11 @@ Format: date — decision — who — where it shows up.
     - cards and tiles at 96×120;
     - the hottest fighter and the champion card at 192×240, or 224×280 on desktop;
     - no photo, silhouette or greyed "slipping" fighter.
-    - Compact list rows (rank vs form, the division list, search hits) no longer carry a picture, as in the rankings mock-up.
+    - Compact list rows (rank vs form, the division list, search hits) carry no picture, as in the rankings mock-up. **Owner, 1 Dec 2026: "keep no faces"** in those rows.
   - **Boxing hub:** 96×120.
   - **Analysis:** the champions carousel at 224×280 and the champion strip at 96×120, with no portrait photo or initials disc.
   - **Profile bonus lists:** the opponent at 96×120, empty when there is none.
+- **Current champions are never blank** (owner, 1 Dec 2026, recorded in the entry below): Natália Silva's soft standard cut-out shows in the spotlight, the Fighters hub champion card and the Analysis champions.
 - **Not changed:**
   - sumo (its own JSA cut-outs, outside decision 7);
   - the small photo thumbnails in tables (Analysis leaderboards, "How fights ended", 30 px);
