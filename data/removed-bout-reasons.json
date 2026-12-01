@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "about": "Editorial reasons for bouts listed under 'Off this card' on upcoming cards. A reason is shown only from a linked, dated news report (owner, 1 Dec 2026). Keyed by the event id in data/upcoming-cards.json; fighters as spelled on the card. Check with: node scripts/validate-removed-bout-reasons.mjs",
+  "events": {
+    "ufc-335-2026-12-12": {
+      "removedBouts": [
+        {
+          "fighters": ["Joe Pyfer", "Bo Nickal"],
+          "reason": "Nickal said the bout was moved to headline a February card in Cleveland",
+          "sourceName": "Cageside Press",
+          "sourceUrl": "https://cagesidepress.com/2026/10/16/ufc-bo-nickal-says-hes-headlining-feb-cleveland-card-against-joe-pyfer/",
+          "reportedAt": "2026-10-16",
+          "addedBy": "Claude Code session (owner request)",
+          "addedAt": "2026-12-01"
+        },
+        {
+          "fighters": ["Maycee Barber", "Carli Judice"],
+          "reason": "Barber withdrew for an undisclosed reason; the UFC plans to rebook the fight",
+          "sourceName": "Heavy",
+          "sourceUrl": "https://heavy.com/sports/ufc/maycee-barber-out-of-ufc-335/",
+          "reportedAt": "2026-11-07",
+          "addedBy": "Claude Code session (owner request)",
+          "addedAt": "2026-12-01"
+        }
+      ]
+    }
+  }
+}
