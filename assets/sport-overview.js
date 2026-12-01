@@ -143,8 +143,25 @@
       alt: pairName(event) + ' official event poster' };
   }
 
+  /* MMA first phone screen (owner, 1 Dec 2026, quick win 3, "Just happened / Up next"): the latest result sits
+     right under the next fight night strip, so a 390 px phone shows both before the hero. Only on a sport's
+     own Overview (ctx.area), and not when the hero is already that result. */
+  function latestStrip(h, ctx, area, hero) {
+    if (area !== 'mma' || ctx.area !== area || (hero && hero.type === 'result')) return '';
+    const last = mainEvents(ctx.results, area)[0];
+    if (!last) return '';
+    const e = last.event, b = last.bout, o = outcome(b);
+    if (o.kind === 'unknown') return '';
+    const line = o.winner ? o.winner + ' beat ' + o.loser : b.fighters.map(f => f.name).join(' and ') + (o.kind === 'draw' ? ', draw' : ', no contest');
+    const how = [methodShort(b.method) + (o.winner && b.round ? ' R' + b.round : ''), b.division].filter(Boolean).join(' · ');
+    return '<a class="sov-next sov-last" href="#results"><span class="sov-k">Latest result</span><b>' + h.esc(line) + '</b>' +
+      '<span class="sov-next-when">' + h.esc([how, e.name, fmt(e.date)].filter(Boolean).join(' · ')) + '</span></a>';
+  }
+
   function heroBlock(h, hero, ctx, area) {
     if (!hero) return '';
+    const pre = latestStrip(h, ctx, area, hero);
+    if (pre) return pre + heroBlock(h, hero, Object.assign({}, ctx, { area: null }), area);
     let kicker, title, para, names, btn;
     if (hero.type === 'result') {
       const e = hero.event, b = hero.bout, o = outcome(b);

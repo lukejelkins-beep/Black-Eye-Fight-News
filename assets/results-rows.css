@@ -82,3 +82,18 @@
  #main #results-content .befn-result-expanded .result-contender-info>strong{font-size:13px!important}
  #main #results-content .befn-result-expanded .result-matchup-result{min-width:50px}
 }
+/* Richer result rows (owner decision 2026-12-01, quick win 1): the detail line under a finished row carries the hold or
+   strike, the judges' scores, a title tag and a UFC bonus tag. One wrapping line, so rows stay compact. Tags are plain
+   labels in the DIRECTION tokens (gunmetal for a title, steel for a bonus); result colours stay on the W/L marks only. */
+#main #results-content .befn-result-expanded .result-bout-detail.has-rich{flex-wrap:wrap!important;align-items:center!important;row-gap:4px!important;column-gap:4px!important;text-align:center}
+#main #results-content .befn-result-expanded .result-bout-detail>:is(.rr-how,.rr-cards)::before{content:"· "}
+#main #results-content .befn-result-expanded .result-bout-detail>.rr-how{color:var(--t-ink,#14181c)!important;font-weight:600!important}
+#main #results-content .befn-result-expanded .result-bout-detail>.rr-cards{font-variant-numeric:tabular-nums;white-space:nowrap}
+#main #results-content .befn-result-expanded .result-bout-detail>.rr-tag{display:inline-block;font:700 12px/1.4 'Inter',sans-serif!important;padding:0 6px!important;border-radius:4px;white-space:nowrap}
+#main #results-content .befn-result-expanded .result-bout-detail>.rr-tag.is-title{background:var(--t-ink,#14181c)!important;color:#fff!important}
+#main #results-content .befn-result-expanded .result-bout-detail>.rr-tag.is-bonus{background:var(--t-gold,#c5ccd3)!important;color:var(--t-ink,#14181c)!important}
+/* The fight snapshot still reads the full division and scheduled rounds from the row; with richer detail they are kept
+   in the row but the rounds are not shown (the round reached sits in the middle), and a title bout shows its division
+   without the words the Title tag already says. */
+#main #results-content .befn-result-expanded .result-bout-detail.has-rich>.result-bout-rounds{display:none!important}
+#main #results-content .befn-result-expanded .result-bout-detail>.result-bout-division.rr-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}

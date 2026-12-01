@@ -130,6 +130,34 @@ window.ResultsDesk=(()=>{
   const tier=verifiedTier?`<span class="result-fighter-tier is-${verifiedTier}">${verifiedTier.toUpperCase()}</span>`:'';
   return {rankLabel,tier};
  }
+ /* Richer result rows (owner decision 2026-12-01, quick win 1). Under the row, beside the division: the hold or strike
+    that ended it, the judges' scores where the result's source printed them, a title tag where the source names the bout
+    a title fight, and a UFC bonus where data/ufc-bonuses.json holds one. Each part is left out when the data lacks it. */
+ function finishDetail(method){
+  const m=String(method||'').trim(),inner=m.match(/\(([^()]+)\)\s*$/);
+  if(inner){const t=inner[1].trim();return t.charAt(0).toUpperCase()+t.slice(1)}
+  if(/^technical (?:(?:unanimous|split|majority) )?decision$/i.test(m))return 'Technical decision';
+  if(/^(dq|disqualification)\b/i.test(m))return 'Disqualification';
+  return '';
+ }
+ function judgesScores(r){
+  if(!/decision|draw|points/i.test(String(r.method||''))&&String(r.status||'').toLowerCase()!=='draw')return [];
+  const cards=String(r.scores||'').split(/\s*[,;]\s*/).map(x=>x.trim()).filter(Boolean);
+  return cards.length&&cards.length<=3&&cards.every(x=>/^\d{1,3}\s*[-–]\s*\d{1,3}$/.test(x))?cards.map(x=>x.replace(/\s*[-–]\s*/,'–')):[];
+ }
+ function titleTag(r){const d=String(r.division||'');return /\binterim\b/i.test(d)&&/\b(title|championship)\b/i.test(d)?'Interim title':/\btitle\b|\bworld championship\b/i.test(d)?'Title':''}
+ const bonusesFor=r=>window.BEFNBonusLookup?window.BEFNBonusLookup.get(r):[];
+ function richDetail(r,finished){
+  if(!finished)return {lead:'',tail:'',division:''};
+  const how=finishDetail(r.method),cards=judgesScores(r),title=titleTag(r),bonus=bonusesFor(r);
+  const lead=title?`<span class="rr-extra rr-tag is-title">${esc(title)}</span>`:'';
+  const tail=(how?`<span class="rr-extra rr-how">${esc(how)}</span>`:'')+
+   (cards.length?`<span class="rr-extra rr-cards" aria-label="Judges' scores ${esc(cards.join(', '))}">${cards.map(esc).join(' · ')}</span>`:'')+
+   bonus.map(b=>`<span class="rr-extra rr-tag is-bonus">${esc(b.label)}</span>`).join('');
+  return {lead,tail,division:title?divisionWithoutTitle(r.division):''};
+ }
+ // With a title tag, the division line drops the words the tag already says ("Flyweight title" -> "Flyweight").
+ function divisionWithoutTitle(d){const t=String(d||'').replace(/\binterim\b\s*/i,'').replace(/\s*\b(world\s+)?(title|championship)\b/i,'').trim();return t||String(d||'')}
  function row(r,position={}){
   const finished=isFinalStatus(r.status),winner=finished&&(r.winner===0||r.winner===1);
   const first=(r.fighters||[])[0]||{name:'Fighter TBC'},second=(r.fighters||[])[1]||{name:'Fighter TBC'};
@@ -137,6 +165,7 @@ window.ResultsDesk=(()=>{
   const side=(f,i)=>`<div class="result-contender result-contender-${i===0?'left':'right'}${winner&&r.winner===i?' is-winner':''}">${i===0?pic(f,winner&&r.winner===i):''}<div class="result-contender-info"><strong>${esc(f.name)} ${fighterLabels(f).rankLabel}</strong>${boutRecord(f,finished)}${fighterLabels(f).tier}</div>${i===1?pic(f,winner&&r.winner===i):''}</div>`;
   const roundText=Number.isInteger(r.scheduledRounds)&&r.scheduledRounds>0?`<span class="result-bout-rounds">${r.scheduledRounds} rounds</span>`:'';
   const extra=r.divisionNote?'<span class="result-division-caution">Weigh-in note</span>':'';
+  const rich=richDetail(r,finished);
   return `<article class="result-bout result-bout-compact${finished?' is-completed':''}${position.main?' is-main-event':''}${position.coMain?' is-co-main-event':''}" aria-label="${esc(first.name)} versus ${esc(second.name)}${winner?'; '+esc(r.fighters[r.winner].name)+' winner':''}">
    <div class="result-matchup ${finished?'has-result':''}${winner?' has-winner':''}">\n    ${position.main?'<span class="result-featured-bout-label">MAIN EVENT</span>':position.coMain?'<span class="result-featured-bout-label">CO-MAIN EVENT</span>':''}
     ${countryFlag(first,'left')}${countryFlag(second,'right')}
@@ -144,9 +173,9 @@ window.ResultsDesk=(()=>{
     ${matchResult(r)}
     ${side(first,0)}${side(second,1)}
    </div>
-   <div class="result-bout-detail">
-    <span class="result-bout-division">${esc(r.division||'Weight class not confirmed')}${extra}</span>
-    ${roundText}
+   <div class="result-bout-detail${rich.lead||rich.tail?' has-rich':''}">
+    ${rich.lead}${rich.division?`<span class="rr-division" aria-hidden="true">${esc(rich.division)}${extra}</span>`:''}<span class="result-bout-division${rich.division?' rr-sr':''}">${esc(r.division||'Weight class not confirmed')}${extra}</span>
+    ${roundText}${rich.tail}
    </div>
    <div class="result-bout-secondary">${r.highlights?clip(r):''}</div>
   </article>`;
@@ -321,7 +350,7 @@ window.ResultsDesk=(()=>{
   });
   return '<section class="rxp-group"><div class="rxp-wkh"><h2>Cards matching “'+esc(query)+'”</h2><span>'+cards.length+' '+(cards.length===1?'card':'cards')+'</span></div><div class="rxp-grid is-big">'+cards.join('')+'</div></section>';
  }
-  function content(){if(!data)return `<div class="empty" role="status">${error?'Results could not be loaded. <button id="results-retry">Try again</button>':'Loading sourced results…'}</div>`;
+  function content(){window.BEFNBonusLookup?.load();if(!data)return `<div class="empty" role="status">${error?'Results could not be loaded. <button id="results-retry">Try again</button>':'Loading sourced results…'}</div>`;
 
  const rows=selected(),events=groups(rows);
  const sport=window.BEFNSport?.get()||'all',promo=window.BEFNFightsUI?.promotion||filters.promotion;
@@ -355,6 +384,7 @@ function hydrateResultPhotos(){
  pump();
 }
  if(window.BEFNCutoutFit)window.BEFNCutoutFit.load().then(()=>{if(data&&document.getElementById('results-content'))update();});
+ if(window.BEFNBonusLookup){window.BEFNBonusLookup.onLoad(()=>{if(data&&document.getElementById('results-content'))update();});} // loaded on the first Results render (content())
  function update(){
  const el=document.getElementById('results-content');
  if(el){
@@ -464,5 +494,5 @@ function hydrateResultPhotos(){
 },true);
  const css=document.createElement('style');css.textContent=`.befn-promotion-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:420px;min-width:0;box-sizing:border-box;margin:0 0 18px;padding:4px 2px}.befn-promotion-strip[hidden]{display:none!important}.befn-promotion-tab{width:100%;min-width:0;min-height:64px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #aeb3b9;border-radius:12px;box-shadow:0 2px 3px #0002;padding:9px;color:#191d21;font-weight:900;font-size:13px;cursor:pointer;overflow:hidden}.befn-promotion-tab img{display:block;width:90px;height:42px;max-width:100%;object-fit:contain}.befn-promotion-tab.selected{background:#b70c26;border:3px solid #ef334f;color:#fff;box-shadow:0 0 0 2px #b70c26}.befn-promotion-tab:focus-visible{outline:3px solid #111;outline-offset:2px}@media(max-width:600px){.befn-promotion-strip{max-width:100%;gap:6px}.befn-promotion-tab{min-height:60px;padding:6px}.befn-promotion-tab img{width:82px;height:40px}.results-page{min-width:0;max-width:100%;overflow-x:clip}.befn-promotion-tab span:not([hidden]){font-size:12px;line-height:1.1;text-align:center}}`;document.head.appendChild(css);
  // Pure helpers, exposed for tests/test-results-layout.cjs.
- return {render,layout:{weekStart,weekLabel,weekRange,shortDay,posterArt}};
+ return {render,layout:{weekStart,weekLabel,weekRange,shortDay,posterArt},rows:{finishDetail,judgesScores,titleTag,divisionWithoutTitle}};
 })();
