@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Find photos for every fighter still missing one, from the owner's own computer.
 #
+# Easiest: paste the one line from docs/find-missing-photos.md into Terminal. Or, inside a checkout:
 #     bash scripts/find-missing-photos-mac.sh            # everything (about 2 hours: UFC.com allows one page per 15 s)
 #     bash scripts/find-missing-photos-mac.sh --quick    # skip the long retired-UFC retry; the 3 UFC.com fighters only
 #
@@ -26,6 +27,7 @@ VENV="$HOME/.befn-photo-venv"
 RET=assets/fighter-portraits/retired-fighter-photos
 LOG=qa/photo-fallback/photo-fallback-log.csv
 
+command -v python3 >/dev/null || { echo "Python 3 is needed. A window will offer to install Apple's developer tools; accept it, then paste the command again."; xcode-select --install 2>/dev/null; exit 1; }
 cd "$(git rev-parse --show-toplevel)"
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   echo "This checkout has uncommitted changes. Commit or stash them first, then run this again." >&2
@@ -118,13 +120,14 @@ for d in $RUNS; do
 done
 
 echo
-read -r -p "Push these staged runs to GitHub ($WORK_BRANCH) so Claude can approve the ones you OK? [y/N] " yn
-if [ "$yn" = "y" ] || [ "$yn" = "Y" ]; then
+read -r -p "Press Enter to send these to Claude for your review (nothing goes on the site), or type n to keep them here: " yn
+if [ "$yn" != "n" ] && [ "$yn" != "N" ]; then
   git add -f $RUNS
   git add qa/photo-fallback qa/photo-runner/state.json qa/photo-runner/missing.json qa/photo-runner/missing.md 2>/dev/null || true
   git commit -q -m "Mac photo run: staged finds for the owner's review (nothing registered)"
   git push -u origin "$WORK_BRANCH"
-  echo "Pushed. Tell Claude which photos to keep from each contact sheet."
+  echo
+  echo "Done. Tell Claude: \"photos pushed\" and which photos to keep from each contact sheet."
 else
   echo "Not pushed. The staged runs stay in qa/photo-runner/staging/ on this Mac."
 fi
