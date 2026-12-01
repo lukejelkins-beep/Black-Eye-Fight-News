@@ -1758,11 +1758,18 @@ CAREER_HIGHS_FILE = DATA / "ufc-career-highs.json"
 # Career-high boards in the All-time view (owner, 1 Dec 2026): the best value each fighter reached while rated, after any
 # UFC fight since UFC 28 (scripts/build-ufc-retired-ratings.py writes data/ufc-career-highs.json). id, label, unit, key,
 # basis. Peak skill percentiles are left out: every fighter who was ever the best in the roster at something reaches
-# 99.9, so 130-150 fighters tied at the top of each of those boards. The number of UFC fights after which a fighter
-# was the #1 rated man or woman takes their place (bracket: the fighter's UFC fights).
+# 99.9, so 130-150 fighters tied at the top of each of those boards. Counts of UFC fights after which a fighter was
+# #1 (overall, or in a skill) take their place (bracket: the fighter's UFC fights). A count missing from an older
+# highs file leaves that board empty, and an empty board is not shown.
 HIGH_STATS = (
     ("scoreHigh", "Peak BEFN score", "chance", "score", "high"),
     ("numberOneFights", "Fights as BEFN's #1", "count", "rankOne", "top"),
+    # The same in each skill (owner, 1 Dec 2026, in place of peak skill percentiles): UFC fights after which the fighter
+    # had the best score of all established fighters of their pool in that skill.
+    ("strikingOneFights", "Fights as the #1 striker", "count", "strikingOne", "top"),
+    ("grapplingOneFights", "Fights as the #1 grappler", "count", "grapplingOne", "top"),
+    ("wrestlingOneFights", "Fights as the #1 wrestler", "count", "wrestlingOne", "top"),
+    ("resultsOneFights", "Fights with the #1 results", "count", "resultsOne", "top"),
 )
 FACT_FALL_MIN_PEAK = 70   # "biggest fall": only careers that peaked at 70 or more, so a fall means a fall from the top
 
@@ -1849,7 +1856,8 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
         # Career highs ride on the totals rows: value columns, then the year of each high (shown where a total shows
         # its fight count). basis "high": the board's bracket is that year.
         "totalStats": [{"id": i, "label": l, "group": g, "unit": u, "basis": b} for i, l, g, u, b in TOTAL_STATS] +
-                      ([{"id": i, "label": l, "group": "Career highs", "unit": u, "basis": b} for i, l, u, _k, b in HIGH_STATS]
+                      ([{"id": i, "label": l, "group": "Career highs", "unit": u, "basis": b} for i, l, u, k, b in HIGH_STATS
+                        if any(k in h for h in highs.values())]
                        if highs else []),
         "totalFields": ["fighter", "fights", "statFights", *[t[0] for t in TOTAL_STATS],
                         *[x[0] for x in HIGH_STATS], *[x[0] + "Year" for x in HIGH_STATS]],
