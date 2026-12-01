@@ -59,7 +59,9 @@
     }
     return out;
   }
-  /* The standard file for a fighter in any of the given sets, in order: '' when none holds one. */
+  /* The standard file for a fighter in any of the given sets, in order: '' when none holds one. A UFC fighter reads
+     ['ufc', 'champion']: a current champion with no head-and-shoulders cut-out has their standard belt portrait
+     (owner, 1 Dec 2026: a current champion is never shown blank). */
   function first(sets, slug, size) { for (const s of sets) { const u = url(s, slug, size); if (u) return u; } return ''; }
   /* The fighter's slug as the pages write it (accents folded, l and o for the Polish and Nordic letters). */
   const slugOf = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[łŁ]/g, 'l').replace(/[øØ]/g, 'o').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

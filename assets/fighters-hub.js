@@ -66,7 +66,7 @@
  // cut-out at one of the three sizes (set in fighters-hub.css), with no photo, silhouette or greyed "slipping" fighter.
  // A fighter without one leaves the space empty. Compact list rows carry no picture (the rankings mock-up).
  function img(f,cls){
-  const S=window.BEFNCutoutStd,u=S?S.url("ufc",f.slug,"l"):"";
+  const S=window.BEFNCutoutStd,u=S?S.first(["ufc","champion"],f.slug,"l"):"";
   return u?'<img class="befn-std fh-face'+(cls?" "+cls:"")+'" src="'+esc(u)+'" alt="'+esc(f.name)+'" loading="lazy" decoding="async">':'<span class="fh-face fh-std-empty'+(cls?" "+cls:"")+'" aria-hidden="true"></span>';
  }
  // The champion card and the division tiles: the champion's standard head-and-shoulders cut-out too (owner, 1 Dec 2026:

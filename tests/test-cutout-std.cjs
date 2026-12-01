@@ -38,6 +38,11 @@ assert.strictEqual(S.first(['mma', 'ufc'], 'ilia-topuria', 's'), 'assets/img/cut
 assert.strictEqual(S.slugOf('Jan Błachowicz'), 'jan-blachowicz');
 // No page draws a greyed loser or a disc around a standard cut-out (owner decision 7).
 for (const f of ['snapshot-result.css', 'snapshot-b.css']) assert.ok(!/is-lost\{filter|sb-disc/.test(fs.readFileSync(path.join(ROOT, 'assets', f), 'utf8')), f);
+// A UFC fighter reads the ufc set, then the champion set (a current champion is never shown blank, owner 1 Dec 2026).
+S._take({ version: 1, dir: 'assets/img/cutouts-std/', ufc: ['a-b'], boxing: [], mma: [], champion: ['islam-makhachev'] });
+assert.strictEqual(S.first(['ufc', 'champion'], 'islam-makhachev', 'l'), 'assets/img/cutouts-std/champion/islam-makhachev.webp');
+assert.strictEqual(S.first(['ufc', 'champion'], 'a-b', 's'), 'assets/img/cutouts-std/ufc/a-b-sm.webp');
+assert.strictEqual(S.first(['ufc', 'champion'], 'nobody', 'l'), '');
 // A malformed index leaves every set empty rather than throwing.
 S._take(null);
 assert.strictEqual(S.has('ufc', 'ilia-topuria'), false);

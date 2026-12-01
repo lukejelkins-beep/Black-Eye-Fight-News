@@ -67,6 +67,8 @@ SPEC = (f"v1 {W}x{H} top{TOP} head{HEAD_W} fade{FADE}^{FADE_POWER} edge{EDGE_PX}
 # exists"): these are written even when soft, small or on the by-eye list, flagged "kept", and listed for better photos.
 KEEP = {
     "ufc/natalia-silva": "current UFC women's flyweight champion; face-only crop, enlarged 1.54x and soft",
+    "champion/islam-makhachev": "current UFC welterweight champion with no head-and-shoulders cut-out: the official belt portrait, enlarged 1.69x and soft",
+    "champion/alexander-volkanovski": "current UFC featherweight champion with no head-and-shoulders cut-out: the official belt portrait, enlarged 1.92x and soft",
     "boxing/devin-haney": "current WBO champion; the face fills the source, so its edges are softened inside the frame",
 }
 BY_EYE = {
@@ -174,7 +176,7 @@ def standardise(im, hair=1.0, keep=False):
     if s < MIN_SCALE and not keep:
         info.update(flags=["small"], reason=f"the face fills the source: scale {s:.2f}x is under {MIN_SCALE}x, its edges would show")
         return None, info
-    if top <= 1:
+    if top <= 1 and not keep:
         info.update(flags=["crown"], reason="the outline touches the top of the source: the crown is cut away")
         return None, info
     sw, sh = max(1, round(im.width * s)), max(1, round(im.height * s))

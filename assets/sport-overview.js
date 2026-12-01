@@ -280,7 +280,7 @@
     const n = list.length, still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const figs = list.map((c, j) => {
       // Owner, 1 Dec 2026: "Use their standard head-and-shoulders cut-outs" (the belt shows in Honours); none: empty.
-      const o = spotOffset(j, 0, n), cut = cutoutURL(c.name, ctx.cutouts);
+      const o = spotOffset(j, 0, n), cut = cutoutURL(c.name, ctx.cutouts) || (root.BEFNCutoutStd ? root.BEFNCutoutStd.url('champion', slug(c.name), 'l') : '');
       const pic = cut ? '<img class="befn-std befn-std-l" src="' + ownSrc(h, cut) + '" alt="' + h.esc(c.name + ', UFC ' + c.division + ' champion') + '" width="224" height="280"' + (Math.abs(o) > 1 ? ' loading="lazy"' : '') + ' decoding="async" draggable="false">' : '';
       return '<a class="sov-spot-f ' + spotClass(o) + '" data-spot-i="' + j + '" href="' + ownLink(h, '#fighter/ufc--' + slug(c.name)) + '"' +
         (o ? ' tabindex="-1" aria-hidden="true"' : '') + ' draggable="false">' + pic + '</a>';

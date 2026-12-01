@@ -575,7 +575,7 @@
  // Snapshot figure (owner decision 7, 1 Dec 2026): the UFC fighter's standard cut-out (assets/cutout-std.js), else null,
  // which leaves the space empty (no photo in a disc, no flag disc).
  function figureFor(entry,name){
-  const slug=entry?.slug,url=slug&&window.BEFNCutoutStd?window.BEFNCutoutStd.url("ufc",slug,"l"):"";
+  const slug=entry?.slug,url=slug&&window.BEFNCutoutStd?window.BEFNCutoutStd.first(["ufc","champion"],slug,"l"):"";
   return url?{cutout:url}:null;
  }
  const formLetters=p=>latestRows(p).map(x=>{
@@ -612,7 +612,7 @@
  // Bonus counts per fighter slug (scripts/build-ufc-bonuses.py). Optional: no file, no section.
  let bonusDoc=null;
  fetch("data/ufc-bonuses.json").then(r=>r.ok?r.json():null).then(d=>{bonusDoc=d;update();}).catch(()=>{});
- const bonusSection=stats=>{const b=window.BEFNStatsProfile?.bonuses?.(stats?.slug,bonusDoc,k=>cutoutRegister?.[k]?.ok===true&&window.BEFNCutoutStd?window.BEFNCutoutStd.url('ufc',k,'s'):'');return b?proSection('bonuses','Bonuses','Fight and Performance of the Night',b):'';};
+ const bonusSection=stats=>{const b=window.BEFNStatsProfile?.bonuses?.(stats?.slug,bonusDoc,k=>window.BEFNCutoutStd?window.BEFNCutoutStd.first(['ufc','champion'],k,'s'):'');return b?proSection('bonuses','Bonuses','Fight and Performance of the Night',b):'';};
  const careerFor=stats=>window.BEFNStatsProfile.careerState(stats,careerList,careerFlags);
  // Overall (all-promotion) records from scripts/build-ufc-overall-records.py. A fighter without one
  // keeps showing the UFC record, labelled as that.

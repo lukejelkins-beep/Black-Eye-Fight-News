@@ -147,7 +147,8 @@
     if (fb && fb.ok === true && fb.sport === sport && fb.attestation) return { kind: 'full', url: 'assets/img/fullbody-cutouts/' + k + '.webp' };
     // Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.js): no portrait photo, no initials.
     const c = regs && regs.cutouts && regs.cutouts[k], Std = root.BEFNCutoutStd;
-    const url = c && c.ok === true && Std ? Std.url(sport === 'boxing' ? 'boxing' : 'ufc', k, 'l') : '';
+    // A current UFC champion with no head-and-shoulders cut-out has their standard belt portrait (owner, 1 Dec 2026).
+    const url = Std ? ((c && c.ok === true ? Std.url(sport === 'boxing' ? 'boxing' : 'ufc', k, 'l') : '') || (sport === 'boxing' ? '' : Std.url('champion', k, 'l'))) : '';
     if (url) return { kind: 'cut', url };
     return { kind: 'none', url: '', initials: initials(name) };
   }
