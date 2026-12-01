@@ -8,11 +8,12 @@ this file only says where each thing is. Last updated 2026-12-01 (late evening).
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
-| (this PR) | Fighters hub chips, switch and panels in the Sumo shape (8 / 12 px); page-pill row in sentence case | Owner: "Bring them in line", 1 Dec. |
 | #687 | Result chips say KO, TKO, SUB or DEC (champions strip, Fighters hub, profile fight list) | Owner asked 1 Dec. |
 | #628 | Skill top 10s beside the BEFN score; time windows rebuild the skill and Results boards; 12-month window takes 2 fights | Draft. Needs a board-data rebuild after #662. |
 | #654 | Weekly UFC bonuses refresh | Bot PR, draft. |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
+
+Merged 1 Dec 2026: #693 Fighters hub controls and panels in the Sumo shape, page-pill row in sentence case (owner: "Merge 693").
 
 Merged 1 Dec 2026: #691 same navigation icons and header shape on every sport (Sumo Overview house icon, Sumo phone News tab, top-bar grain, 8 px header controls; owner: "Merge 691").
 
