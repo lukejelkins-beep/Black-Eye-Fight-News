@@ -20,11 +20,11 @@ jobs:
     timeout-minutes: 14
     steps:
       - name: Checkout current repository and existing cached data
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Checkout immutable successful zero-exception audit commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: 65d66aa3d6d0d8e91e7c96858d000253163a9892
           path: .approval-snapshot
