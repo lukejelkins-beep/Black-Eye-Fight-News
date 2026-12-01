@@ -3,6 +3,52 @@
  "source": "ufc.com/rankings",
  "observedOn": "2026-11-25",
  "fetchedDivisions": 11,
+ "diagnostics": {
+  "womens-featherweight": {
+   "reason": "not on the page"
+  }
+ },
+ "rosterSource": "cito",
+ "rosterObservedOn": "2026-12-01",
+ "rosterDiagnostics": {
+  "activeRows": 1140,
+  "matchedWithDivision": 661,
+  "added": 4,
+  "unmatchedToSiteStats": 322,
+  "activeWithoutDivision": 157,
+  "conflicts": [
+   {
+    "slug": "alex-pereira",
+    "saved": "light-heavyweight",
+    "cito": "heavyweight"
+   },
+   {
+    "slug": "anna-melisano",
+    "saved": "womens-flyweight",
+    "cito": "womens-strawweight"
+   },
+   {
+    "slug": "anthony-romero-3",
+    "saved": "featherweight",
+    "cito": "lightweight"
+   },
+   {
+    "slug": "brian-ortega",
+    "saved": "featherweight",
+    "cito": "lightweight"
+   },
+   {
+    "slug": "melquizael-costa",
+    "saved": "lightweight",
+    "cito": "featherweight"
+   },
+   {
+    "slug": "zhang-weili",
+    "saved": "womens-strawweight",
+    "cito": "womens-flyweight"
+   }
+  ]
+ },
  "divisions": {
   "heavyweight": {
    "label": "Heavyweight",
@@ -809,6 +855,7 @@
     "jeremy-stephens",
     "jim-miller",
     "joaquim-silva",
+    "john-mitchell",
     "josiah-harrell",
     "justin-gaethje",
     "kaue-fernandes",
@@ -859,6 +906,7 @@
     "rongzhu",
     "salahdine-parnasse",
     "samuel-sanches",
+    "shoaib-yousaf",
     "silvestre-sanchez",
     "sodiq-yusuff",
     "stan-dorsainvil",
@@ -1179,6 +1227,7 @@
     "hecher-sosa",
     "hector-santiago",
     "heili-alateng",
+    "ilimbek-akylbek",
     "ilimbek-akylbek-uulu",
     "jakub-wiklacz",
     "jamie-siraj",
@@ -1194,6 +1243,7 @@
     "lawrence-lui",
     "louis-jourdain",
     "louis-lee-scott",
+    "mahammadali-osmanli",
     "malcolm-wellmaker",
     "marcus-mcghee",
     "mario-bautista",
@@ -4408,6 +4458,15 @@
    "rank": null,
    "champion": false
   },
+  "ilimbek-akylbek": {
+   "divisions": [
+    "bantamweight"
+   ],
+   "division": "bantamweight",
+   "label": "Bantamweight",
+   "rank": null,
+   "champion": false
+  },
   "ilimbek-akylbek-uulu": {
    "divisions": [
     "bantamweight"
@@ -4945,6 +5004,15 @@
    ],
    "division": "bantamweight",
    "label": "Bantamweight",
+   "rank": null,
+   "champion": false
+  },
+  "john-mitchell": {
+   "divisions": [
+    "lightweight"
+   ],
+   "division": "lightweight",
+   "label": "Lightweight",
    "rank": null,
    "champion": false
   },
@@ -5957,6 +6025,15 @@
    ],
    "division": "light-heavyweight",
    "label": "Light Heavyweight",
+   "rank": null,
+   "champion": false
+  },
+  "mahammadali-osmanli": {
+   "divisions": [
+    "bantamweight"
+   ],
+   "division": "bantamweight",
+   "label": "Bantamweight",
    "rank": null,
    "champion": false
   },
@@ -7916,6 +7993,15 @@
    "rank": null,
    "champion": false
   },
+  "shoaib-yousaf": {
+   "divisions": [
+    "lightweight"
+   ],
+   "division": "lightweight",
+   "label": "Lightweight",
+   "rank": null,
+   "champion": false
+  },
   "silvestre-sanchez": {
    "divisions": [
     "lightweight"
@@ -8790,46 +8876,5 @@
    "rank": null,
    "champion": false
   }
- },
- "diagnostics": {
-  "womens-featherweight": {
-   "reason": "not on the page"
-  }
- },
- "rosterSource": "cito",
- "rosterObservedOn": "2026-11-22",
- "rosterDiagnostics": {
-  "activeRows": 1139,
-  "matchedWithDivision": 699,
-  "added": 331,
-  "unmatchedToSiteStats": 286,
-  "activeWithoutDivision": 154,
-  "conflicts": [
-   {
-    "slug": "alex-pereira",
-    "saved": "light-heavyweight",
-    "cito": "heavyweight"
-   },
-   {
-    "slug": "anthony-romero-3",
-    "saved": "featherweight",
-    "cito": "lightweight"
-   },
-   {
-    "slug": "marcus-mcghee",
-    "saved": "bantamweight",
-    "cito": "featherweight"
-   },
-   {
-    "slug": "melquizael-costa",
-    "saved": "lightweight",
-    "cito": "featherweight"
-   },
-   {
-    "slug": "zhang-weili",
-    "saved": "womens-strawweight",
-    "cito": "womens-flyweight"
-   }
-  ]
  }
 }

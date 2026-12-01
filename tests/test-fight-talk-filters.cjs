@@ -86,3 +86,13 @@ console.log('fight-talk-filters tests passed');
   assert.strictEqual(tf.hottest([post('x', 49, 1000)], now).length, 0);
   assert.strictEqual(tf.engagementScore({ engagement: { likes: 1, comments: 1, shares: 1 } }), 6);
 }
+
+// Posts written in Japanese stay out of Fight Talk; English posts with Japanese names or a word or two stay in.
+assert(tf.isJapanese('サイエンスフィクション眼鏡、初のアドリブ劇・宇都宮公演が無事に終了しました！ https://t.co/abc'));
+assert(tf.isJapanese('RIZIN 55 試合結果です。ありがとうございました'));
+assert(!tf.isJapanese('@Zuffa_Boxing debut coming soon💪'));
+assert(!tf.isJapanese('Great win tonight 平岡アンディ, back to training next week'));
+assert(!tf.isJapanese('@平岡アンディ congrats on the win, champion!'));
+assert(!tf.isJapanese(''));
+assert(!tf.isJapanese(undefined));
+console.log('isJapanese ok');
