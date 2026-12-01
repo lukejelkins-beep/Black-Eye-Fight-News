@@ -350,7 +350,7 @@ def main():
         prev = log.get(fn)
         if a.wikipedia_approved:
             st = (prev or {}).get("status", "")
-            if st.startswith("found") or not re.search(r"not on Commons|licence not accepted|under 400 px", st):
+            if st.startswith("found") or not re.search(r"^error|not on Commons|licence not accepted|under 400 px", st):
                 continue
         elif prev and not prev["status"].startswith("error") and (prev["status"].startswith("found") or not a.retry_missing):
             continue
