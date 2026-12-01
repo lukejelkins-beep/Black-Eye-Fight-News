@@ -2,6 +2,12 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-01 — MMA Overview: the latest result and the next fight on the first phone screen
+- **Owner:** decision 2 of the MMA site review, quick win 3 ("latest result and next fight on the first phone screen"; UFC.com's "Just happened / Up next" pair, mock-up `Main.dc.html`).
+- **Before:** at 390 px the first screen held the "Next fight night" strip and the hero; when the hero was an upcoming fight (its poster fills the screen) the latest result was first seen about two screens down, in Latest results.
+- **How:** `assets/sport-overview.js` adds a "Latest result" strip, the same white strip as "Next fight night" with an ink edge instead of the amber one, straight under it: winner beat loser, method and round, division, event and date, linking to Results. It is left out when the hero is already that result (the 3 days after a main event), so nothing shows twice. Phone strips are a little tighter (10 px padding, 8 px apart). Existing data only (the same main-event result the Latest results list shows). MMA Overview only: Boxing and the all-sports front page are unchanged. No reordering of the other sections.
+- **Checked:** Chromium at 390 × 844: Next fight night at 77–169 px and Latest result ("Navajo Stirling beat Jiří Procházka", KO/TKO R2) at 177–279 px, both on the first screen; at 1280 px the same two strips above the hero. Boxing shows no extra strip. No page errors, no sideways scroll, nothing under 12 px. New `tests/test-overview-first-screen.cjs` passes; all other `tests/*.cjs` give the same result as `main` (two fail there too). Not checked: Safari, a real phone, smaller phones (the hero's headline moves about 90 px down at 390 px). — Claude, owner decision 2026-12-01 — awaiting owner "Merge N".
+
 ## 2026-12-01 — MMA Overview and MMA news open on the UFC, in layers
 - **Owner:** decision 1 of the MMA site review ("UFC first, in layers"), filter style B, as built on the Fights page in #673. **Replaces the 24 Nov 2026 Overview rule "MMA covers every promotion we hold"** (owner chose "all promotions" then): the MMA Overview no longer lists PFL, ONE, RIZIN, KSW and Cage Warriors cards and results alongside the UFC's. The 24 Nov rule that the champions block is the UFC's only is unchanged. Boxing, sumo and the all-sports front page are not touched.
 - **Overview** (`assets/sport-overview.js`, through `assets/mma-filter.js`):
