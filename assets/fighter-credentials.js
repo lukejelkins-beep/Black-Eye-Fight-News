@@ -141,12 +141,12 @@
  // A medal picture for an official gold, silver or bronze; a steel tick for any other verified line; reported lines go
  // under their own label with a grey dash. Pictures: assets/img/honours/ (owner-supplied, see IMAGE-GUIDE.md).
  const IMG='assets/img/honours/';
- /* A url() inside a custom property is resolved against the stylesheet that reads it (the bundled assets/site.*.css),
-    so a page-relative path became /assets/assets/... and 404'd. Resolve it against the page instead. */
- const maskURL=p=>typeof document!=='undefined'&&document.baseURI?new URL(p,document.baseURI).href:p;
+ const absUrl=p=>typeof document!=='undefined'&&document.baseURI?new URL(p,document.baseURI).href:'/'+p;
  const MEDAL_WORD={gold:'Gold medal',silver:'Silver medal',bronze:'Bronze medal'};
  function medalHTML(medal,{shine=false,size=56}={}){
-  return '<span class="befn-hon-pic is-medal is-'+esc(medal)+(shine?' is-shine':'')+'" style="--hon-mask:url('+esc(maskURL(IMG+'medal-'+medal+'.webp'))+')">'+
+  // The mask url() is resolved where the custom property is used (inside assets/*.css), so it must be absolute or
+  // the browser asks for assets/assets/img/... (404, no shine).
+  return '<span class="befn-hon-pic is-medal is-'+esc(medal)+(shine?' is-shine':'')+'" style="--hon-mask:url('+esc(absUrl(IMG+'medal-'+medal+'.webp'))+')">'+
    '<img src="'+IMG+'medal-'+esc(medal)+'.webp" alt="'+esc(MEDAL_WORD[medal])+'" width="'+size+'" height="'+size+'" loading="lazy" decoding="async"></span>';
  }
  function honourRowHTML(i){

@@ -154,9 +154,12 @@ test("flag on, not verified: the existing switcher, never the new views",()=>{
   assert.deepEqual(labels(sp.statsPanel(st,mode)),["last5","l12","l36","career"]);
  }
 });
-test("the 12 and 36 month windows are replaced, and the first view states its measured count",()=>{
+test("the 12 and 36 month windows are replaced, and the first view says so only when fights lack stats",()=>{
  const st=big(12),html=sp.statsPanel(st,sp.periodMode(st,certN(12),p_on));
- assert.match(html,/5 fights with stats/,"Last 5: all five measured");
+ // Since 30 Nov 2026 (#645) the head names the record and finishes, and adds "N of M with stats" only when some fights
+ // have no round statistics; all five measured needs no note.
+ assert.match(html,/bsp-table-head"><span>5–0 · /,"the first view opens with the record");
+ assert.doesNotMatch(html,/with stats|no stats/,"Last 5: all five measured, so no note");
  assert(!/data-bsp-window="l12"|data-bsp-window="l36"/.test(html));
 });
 

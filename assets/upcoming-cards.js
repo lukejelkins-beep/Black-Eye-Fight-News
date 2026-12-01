@@ -1,7 +1,7 @@
 /* Sourced future boxing/MMA cards; never assign unverified fights to prelims. */
 window.UpcomingCards=(()=>{
  'use strict';
- let feed=null,error='',loading=null,lastCheck=0,newsStories=null,cutouts={},featured=null;
+ let feed=null,error='',loading=null,lastCheck=0,newsStories=null,cutouts={},featured=null,reasons=null;
  const opened=new Set(),active=new Map();
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const href=x=>{if(/^assets\/img\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(String(x)))return esc(x);try{const u=new URL(x);return u.protocol==='https:'?esc(u.href):'#'}catch{return '#'}};
@@ -279,8 +279,28 @@ window.UpcomingCards=(()=>{
    (others?' + '+others+' more source'+(others>1?'s':''):'')+
    (checked?' · checked '+esc(checked):verified?' · verified '+esc(verified):'')+'</p>';
  }
+ /* Reasons for fights taken off a card (owner, 1 Dec 2026): an editorial list, data/removed-bout-reasons.json,
+    one record per pairing with a linked, dated news report. A reason shows only when the record matches a
+    pairing already in the box and passes the same checks as scripts/validate-removed-bout-reasons.mjs. */
+ const realDay=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
+ function validReason(r){
+  if(!r||!Array.isArray(r.fighters)||r.fighters.length!==2||!r.fighters.every(x=>typeof x==='string'&&x.trim()))return false;
+  if(typeof r.reason!=='string'||r.reason.trim().length<8||r.reason.length>160||/["“”«»<>\n]/.test(r.reason))return false;
+  if(typeof r.sourceName!=='string'||!r.sourceName.trim()||r.sourceName.length>40)return false;
+  try{if(new URL(r.sourceUrl).protocol!=='https:')return false}catch{return false}
+  return realDay(r.reportedAt)&&r.reportedAt<=new Date().toISOString().slice(0,10);
+ }
+ function reasonFor(id,key){
+  const list=reasons&&reasons.schema===1&&reasons.events&&reasons.events[id]&&reasons.events[id].removedBouts;
+  return Array.isArray(list)?list.find(r=>validReason(r)&&matchup(r)===key)||null:null;
+ }
+ function reportDay(s){
+  const d=new Date(s+'T12:00:00Z'),opts={day:'numeric',month:'short',timeZone:'UTC'};
+  if(String(d.getUTCFullYear())!==localDate().slice(0,4))opts.year='numeric';
+  return d.toLocaleDateString('en-AU',opts);
+ }
  /* Cancelled fights (quick win 5): only pairings UFCalendar marks "cancelled" on a card that matches
-    a verified BEFN card (attachCancellations). No reason is shown: the feed holds none. A pairing
+    a verified BEFN card (attachCancellations). The feed holds no reason; one shows only from the editorial list above. A pairing
     now listed on another card says so; a fighter still on this card shows the new opponent. */
  function cancelledHTML(e){
   if(!Array.isArray(e.cancelled)||!e.cancelled.length)return '';
@@ -294,7 +314,9 @@ window.UpcomingCards=(()=>{
     const opp=b&&b.fighters.find(x=>normalizeFighter(x)!==n);
     if(opp)notes.push(nm(f)+' now faces '+nm(opp));
    }
-   return '<li><s>'+nm(c.fighters[0])+' vs '+nm(c.fighters[1])+'</s>'+(notes.length?'<span>'+notes.join(' · ')+'</span>':'')+'</li>';
+   const why=reasonFor(e.id,key);
+   return '<li><s>'+nm(c.fighters[0])+' vs '+nm(c.fighters[1])+'</s>'+(notes.length?'<span>'+notes.join(' · ')+'</span>':'')+
+    (why?'<span class="upcoming-cancelled-why">'+esc(why.reason)+' — <a href="'+href(why.sourceUrl)+'" target="_blank" rel="noopener">'+esc(why.sourceName)+', '+esc(reportDay(why.reportedAt))+'</a></span>':'')+'</li>';
   }).join('');
   return '<div class="upcoming-cancelled"><strong class="upcoming-cancelled-head">Off this card</strong><ul>'+rows+'</ul>'+
    '<p class="upcoming-source">Source: <a href="'+href(e.cancelledSource)+'" target="_blank" rel="noopener">UFCalendar</a></p></div>';
@@ -539,12 +561,17 @@ window.UpcomingCards=(()=>{
       const bonus=await (window.BEFNFeed?window.BEFNFeed.local:p=>fetch(p,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null))('data/ufcalendar-card-enhancements.json',{timeoutMs:9000});
       if(bonus)enriched=attachCancellations(mergeUfcResearch(next,bonus),bonus);
     }catch{}
+    let reasonsChanged=false;
+    try{
+     const why=await (window.BEFNFeed?window.BEFNFeed.local:p=>fetch(p,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null))('data/removed-bout-reasons.json',{timeoutMs:9000});
+     if(why&&why.schema===1&&JSON.stringify(why)!==JSON.stringify(reasons)){reasons=why;reasonsChanged=true}
+    }catch{}
     let newsChanged=false;
     try{
      const fresh=await (window.BEFNFeed?window.BEFNFeed.newest:(p,ok)=>fetch(p+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>d&&(!ok||ok(d))?d:null).catch(()=>null))('data/news-live.json',d=>Array.isArray(d.articles),{timeoutMs:9000,stamp:d=>Date.parse(d.lastSuccessfulAt)||0});
      if(fresh&&JSON.stringify(fresh.articles)!==JSON.stringify(newsStories)){newsStories=fresh.articles;newsChanged=true}
     }catch{}
-    if(!feed||JSON.stringify(feed)!==JSON.stringify(enriched)||newsChanged){feed=enriched;update()}
+    if(!feed||JSON.stringify(feed)!==JSON.stringify(enriched)||newsChanged||reasonsChanged){feed=enriched;update()}
     error='';
    }catch{error='unavailable';if(!feed)update()}
    finally{lastCheck=Date.now();loading=null}
