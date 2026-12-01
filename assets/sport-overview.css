@@ -11,6 +11,8 @@
 #main .sov-next .sov-k{color:var(--ac)}#main .sov-mma .sov-next .sov-k{color:#8a6500}
 #main .sov-next>b{font-size:17px}#main .sov-next-when{color:var(--mute)}
 #main .sov-cd{margin-left:auto;white-space:nowrap}#main .sov-cd b{font:800 24px var(--display,'Oswald',sans-serif)}
+/* latest result, under the next fight night (MMA, owner 1 Dec 2026): same strip, ink edge */
+#main .sov-last{margin-top:8px;border-left-color:var(--ink)}#main .sov-mma .sov-last .sov-k{color:var(--ink)}
 /* hero */
 #main .sov-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:end;margin-top:20px;background:var(--dark);color:#fff;border-radius:12px;padding:0 32px;min-height:320px;border-bottom:4px solid var(--ac);overflow:hidden}
 #main .sov-hero.is-flat{grid-template-columns:1fr;min-height:0}
@@ -77,6 +79,7 @@
 #main .sov a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 @media (max-width:760px){
  #main .sov-next{margin-top:12px}#main .sov-next>b{font-size:15px;width:100%}#main .sov-cd b{font-size:20px}
+ #main .sov-next{padding:10px 14px}#main .sov-last{margin-top:8px}#main .sov-hero{margin-top:12px}
  #main .sov-hero{grid-template-columns:1fr;padding:0 16px;min-height:0;gap:0}
  #main .sov-cast{height:200px;margin-top:4px}#main .sov-cast img{margin:0 -16px}
  #main .sov-hero.has-poster{padding:0}#main .sov-hero.has-poster .sov-hero-copy{padding:14px 16px 20px}#main .sov-poster-img{width:100%;max-height:none}#main .sov-poster figcaption{padding:4px 8px 6px}
