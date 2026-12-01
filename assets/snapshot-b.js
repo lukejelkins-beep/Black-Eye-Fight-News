@@ -115,6 +115,22 @@
     return max > 0 ? row.n.map(v => Math.round(v / max * 100)) : null;
   }
 
+  // The tale-of-the-tape rows, shared by the upcoming face-off and the finished-bout snapshot (owner, 1 Dec 2026: one
+  // look in both places): the label over the two values, bars for height and reach drawn from zero, the leading side's
+  // value and bar marked. labels: optional { key: text } overrides (e.g. age: 'Age on fight night'). '' with no rows.
+  function tapeRowsHTML(rows, esc, labels) {
+    esc = esc || String;
+    const bar = (w, i, lead) => w ? '<span class="sb-bar sb-bar-' + (i ? 'b' : 'a') + (lead ? ' is-lead' : '') + '" aria-hidden="true"><i style="width:' + w[i] + '%"></i></span>' : '<span class="sb-bar" aria-hidden="true"></span>';
+    const body = (rows || []).map(r => {
+      const w = barWidths(r), label = (labels && labels[r.key]) || r.label;
+      return '<div class="sb-row' + (w ? ' has-bars' : '') + '" role="group" aria-label="' + esc(label) + '">' +
+        '<span class="sb-val' + (r.lead === 0 ? ' is-lead' : '') + '">' + esc(r.v[0]) + '</span>' + bar(w, 0, r.lead === 0) +
+        '<span class="sb-lab">' + esc(label) + '</span>' +
+        bar(w, 1, r.lead === 1) + '<span class="sb-val' + (r.lead === 1 ? ' is-lead' : '') + '">' + esc(r.v[1]) + '</span></div>';
+    }).join('');
+    return body ? '<div class="sb-rows">' + body + '</div>' : '';
+  }
+
   // Layout B "face-off" (owner chose option B, 24 Nov 2026): the two figures face each other with a VS badge,
   // billing and weight class said once above them, then names, records and form, then the tape rows.
   // sides: [{ name, record, form: ['W','L',...], fig: { cutout, photo } }]; h.billing e.g. "Main event", h.division.
@@ -135,14 +151,7 @@
       (s.form && s.form.length ? '<span class="sb-form" aria-label="Last ' + s.form.length + ' fights, newest first: ' + esc(s.form.join(', ')) + '">' +
         s.form.map(x => '<i class="' + (FORM_CLASS[x] || 'is-draw') + '">' + esc(x) + '</i>').join('') + '</span>' : '') +
       (gymLine ? '<span class="sb-gym"><small>Trains at</small> ' + esc(s.gym && s.gym.length ? s.gym.slice(0, 2).join(', ') : '—') + '</span>' : '') + '</div>';
-    const bar = (w, i, lead) => w ? '<span class="sb-bar sb-bar-' + (i ? 'b' : 'a') + (lead ? ' is-lead' : '') + '" aria-hidden="true"><i style="width:' + w[i] + '%"></i></span>' : '<span class="sb-bar" aria-hidden="true"></span>';
-    const rowHTML = rows.map(r => {
-      const w = barWidths(r);
-      return '<div class="sb-row' + (w ? ' has-bars' : '') + '" role="group" aria-label="' + esc(r.label) + '">' +
-        '<span class="sb-val' + (r.lead === 0 ? ' is-lead' : '') + '">' + esc(r.v[0]) + '</span>' + bar(w, 0, r.lead === 0) +
-        '<span class="sb-lab">' + esc(r.label) + '</span>' +
-        bar(w, 1, r.lead === 1) + '<span class="sb-val' + (r.lead === 1 ? ' is-lead' : '') + '">' + esc(r.v[1]) + '</span></div>';
-    }).join('');
+    const rowHTML = tapeRowsHTML(rows, esc);
     // A long chip ("Main event · Cruiserweight · 12 rounds") wraps on a phone: keep each part whole, break only at the dots.
     const chip = h ? [h.billing, h.division, h.rounds, h.status].filter(Boolean).map(p => String(p).replace(/ /g, ' ')).join(' · ') : '';
     return '<section class="sb-tape" aria-label="Tale of the tape"><h3 class="sb-title sb-title-hidden">Tale of the tape</h3>' +
@@ -151,7 +160,7 @@
       '<div class="sb-stage' + (won === null ? '' : won ? ' sb-won-b' : ' sb-won-a') + '">' + figureHTML(sides[0] && sides[0].fig, sides[0] && sides[0].name, esc) +
       '<span class="sb-vs" aria-hidden="true">VS</span>' + figureHTML(sides[1] && sides[1].fig, sides[1] && sides[1].name, esc) + '</div>' +
       '<div class="sb-head">' + sides.map(info).join('') + '</div>' +
-      (rowHTML ? '<div class="sb-rows">' + rowHTML + '</div>' +
+      (rowHTML ? rowHTML +
         (rows.some(r => r.key === 'weight') ? '<p class="sb-note">Listed weight is as shown on UFCStats, not fight-day weight.</p>' : '') : '') +
       '</section>';
   }
@@ -202,7 +211,7 @@
     return ini.startsWith(m[1]) || (m[1].length === 2 && ini.length > 2 && m[1] === ini[0] + ini[ini.length - 1]) ? m[2] : s;
   }
 
-  const api = { GAP, inchesText, ageOn, shortNames, tapeRows, barWidths, analysisLines, figureHTML, tapeHTML, analysisHTML, tabsHTML, initialsOf,
+  const api = { GAP, inchesText, ageOn, shortNames, tapeRows, barWidths, tapeRowsHTML, analysisLines, figureHTML, tapeHTML, analysisHTML, tabsHTML, initialsOf,
     boxingFigure, stanceOf, splitKOs, dropInitials };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.BEFNSnapshotB = api;
