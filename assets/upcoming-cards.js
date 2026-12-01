@@ -299,7 +299,7 @@ window.UpcomingCards=(()=>{
    }
    return '<li><s>'+nm(c.fighters[0])+' vs '+nm(c.fighters[1])+'</s>'+(notes.length?'<span>'+notes.join(' · ')+'</span>':'')+'</li>';
   }).join('');
-  return '<div class="upcoming-cancelled"><strong class="upcoming-cancelled-head">Cancelled fights</strong><ul>'+rows+'</ul>'+
+  return '<div class="upcoming-cancelled"><strong class="upcoming-cancelled-head">Off this card</strong><ul>'+rows+'</ul>'+
    '<p class="upcoming-source">Source: <a href="'+href(e.cancelledSource)+'" target="_blank" rel="noopener">UFCalendar</a></p></div>';
  }
  function eventCard(e){
