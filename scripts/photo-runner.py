@@ -1090,6 +1090,9 @@ def cmd_approve(args, p=None):
                                                        "sourcePage": e.get("sourcePage", "")})
                 state["attempts"][f"{sport}|{fold(e['name'])}"] = {"date": today().isoformat(), "run": args.run_id,
                                                                  "category": "added", "reason": "approved by eye"}
+        if not args.no_cutouts:
+            # Standard cut-outs (owner decision 7, 2026-12-01): one crop, head size and chest fade for the new ones.
+            run_tool([ROOT / "scripts/standardise-cutouts.py"], log)
         run_tool([ROOT / "scripts/build-local-image-map.py"], log)
         run_tool([ROOT / "scripts/build-photo-credits.py"], log)
     manifest["approved"] = True
@@ -1149,6 +1152,9 @@ def cmd_reject_cutout(args, p=None):
         folder = {"boxing": "boxing-cutouts", "mma": "mma-cutouts", "ufc": "ufc-cutouts"}[sport]
         (ROOT / "assets/img" / folder / f"{rid}.webp").unlink(missing_ok=True)
         print(f"{sport}: {rid} cut-out dropped by eye ({reason}); recorded in {CUTOUT_LISTS[sport][0]} {CUTOUT_LISTS[sport][1]}")
+        # Its standard copy goes too (scripts/standardise-cutouts.py drops rows whose source is no longer kept).
+        if (ROOT / "scripts/standardise-cutouts.py").exists():
+            run_tool([ROOT / "scripts/standardise-cutouts.py", "--sport", sport, "--only", rid], sys.stdout)
         return rid
     raise SystemExit(f"no boxing, UFC or MMA photograph is registered for {name}")
 

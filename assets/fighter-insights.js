@@ -1599,7 +1599,6 @@
   // Rank, champion and tier tags from the card row travel with the name, since the open snapshot hides that row.
   const rowTags=i=>{const c=article.querySelectorAll(".result-contender-info")[i];return c?[...c.querySelectorAll(".result-fighter-rank,.result-fighter-tier")].map(x=>x.textContent.trim()).filter(Boolean):[]};
   const sides=names.map((n,i)=>({name:n,record:f[i]?.record?shortRecord(f[i]):rowRecord(i)||"—",form:formLetters(f[i]),fig:figureFor(pair[i],n),tags:rowTags(i),gym:fighterGyms?.[T.fold(n)]||null}));
-  upgradeRowPhotos(article,sides);
   const shared=pair[0]?.division&&pair[0].division===pair[1]?.division?pair[0].division:"";
   const tabs=bTabs(article,names),stored=selectedTabs.get(key);
   const active=tabs.some(t=>t[0]===stored)?stored:"stats";
@@ -1676,19 +1675,8 @@
    '<div class="sr-layout"><div class="sr-col">'+left+'</div><div class="sr-col">'+right+profileLinks(f,names,article)+'</div></div>'+
    '<p class="befn-snapshot-disclaimer">— indicates unavailable data.</p></div></details>';
  }
- // Closed card row (layout B): a fighter with a cutout is shown as that cutout on their flag disc, the same picture
- // the open snapshot shows, instead of the square-cropped photo. Others keep the photo.
- function upgradeRowPhotos(article,sides){
-  article.querySelectorAll(".result-contender .upcoming-photo").forEach((slot,i)=>{
-   const fig=sides[i]?.fig;
-   if(!fig?.cutout||slot.dataset.sbCut===fig.cutout)return;
-   slot.dataset.sbCut=fig.cutout;
-   slot.classList.add("sb-row-cut");
-   slot.querySelector(":scope > .sb-row-fig")?.remove();
-   slot.insertAdjacentHTML("afterbegin",'<span class="sb-row-fig" aria-hidden="true">'+(fig.flag?'<img class="sb-row-flag" src="'+escapeHTML(fig.flag)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+
-    '<img class="sb-row-cutimg" src="'+escapeHTML(fig.cutout)+'" alt="" loading="lazy" decoding="async" onerror="this.closest(\'.upcoming-photo\')?.classList.remove(\'sb-row-cut\');this.parentNode.remove()"></span>');
-  });
- }
+ // Closed card row: the standard cut-out is drawn by the row itself (assets/upcoming-cards.js, owner decision 7 of
+ // 1 Dec 2026), so the row no longer swaps in a cut-out on a flag disc here.
  // Ratings bars (Power, Defence, ...) for the older snapshot and the boxing face-off.
  function metricRows(f,sport){
   const rows=f.map(x=>ratingsFor(x,sport)),labels=rows[0].map(x=>x.label);
@@ -1744,7 +1732,6 @@
    return {name:n,record:r.record,note:r.note,form:finished?[]:formLetters(f[i]),
     fig:B.boxingFigure(slugOf(n),boxingCutouts,rowSrc(i)),tags:finished?(i===winner?["Won"]:[]):rowTags(i)};
   });
-  if(!finished)upgradeRowPhotos(article,sides);
   const side=i=>({tape:{stance:B.stanceOf(f[i]?.meta)}});
   const label=article.querySelector(".result-featured-bout-label")?.textContent.trim()||"";
   const result=[article.querySelector(".result-matchup-result strong")?.textContent.trim(),

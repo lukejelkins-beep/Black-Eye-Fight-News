@@ -54,13 +54,16 @@ window.ResultsDesk=(()=>{
  }
  function media(r){return r.image?`<div class="result-cover"><img src="${url(r.image)}" alt="${esc(r.fighters.map(f=>f.name).join(' vs '))}" loading="lazy"><small>${esc(r.imageCredit)}</small></div>`:`<div class="result-faceoff">${r.fighters.map((f,i)=>photo(f,r.status==='completed'&&r.winner===i)).join('<span class="result-vs">VS</span>')}</div>`}
  function card(r){return `<article class="result-feature">${media(r)}<div class="result-feature-body"><div class="result-eyebrow">${esc(r.sport)} / ${esc(r.division||"Weight class not confirmed")} / ${date(r.date)}</div><h2>${esc(r.fighters[r.winner].name)} wins</h2><p>${esc(r.summary)}</p><div class="result-method">${esc(r.method)} <span>${r.round?`ROUND ${esc(r.round)}`:''}${r.time?` · ${esc(r.time)}`:''}</span></div><div class="result-card-records">${r.fighters.map(f=>`<div><strong>${esc(f.name)}</strong>${record(f)}</div>`).join('')}</div><div class="result-links">${clip(r)}${link(r.source,'Result report')}</div></div></article>`}
- /* The fighter's UFC cut-out, scaled so every head is the same size (assets/cutout-fit.js); '' when there is none. */
  const slugOf=n=>String(n||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[øØ]/g,'o').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- function fitPhoto(f,winner){
-  const Fit=window.BEFNCutoutFit,k=slugOf(f.name),fit=Fit&&Fit.style('fighter',k,{head:30,crown:9});
-  // The older result styles size every photo with !important, so the fitted placement carries !important too.
-  const style=fit&&fit.split(';').map(x=>x+'!important').join(';');
-  return style?`<span class="result-photo rr-fit${winner?' is-winner':''}" data-portrait-ignore><img src="assets/img/ufc-cutouts/${esc(k)}.webp" alt="" style="${style}" loading="lazy" onerror="this.parentNode.classList.add('is-gone')"></span>`:'';
+ /* The fighter's standard cut-out (owner decision 7, 1 Dec 2026; assets/cutout-std.js): 96x120, no disc, no fading of
+    the loser. A fighter without one leaves the space empty: no photo in a disc, no initials. UFC cards read the UFC set,
+    other MMA cards the other promotions' set first, boxing the boxing set. */
+ const ufcEvent=r=>/\bufc\b/i.test([r.event,r.promotion,r.organization,r.eventId].filter(Boolean).join(' '));
+ function stdPhoto(f,r){
+  const S=window.BEFNCutoutStd,k=slugOf(f.name);
+  const sets=r.sport==='Boxing'?['boxing']:r.sport==='MMA'?(ufcEvent(r)?['ufc']:['mma','ufc']):['ufc','mma','boxing'];
+  const set=S?sets.find(x=>S.has(x,k)):'';
+  return `<span class="result-photo rr-std" data-portrait-ignore>${set?S.img(set,k,'s',''):''}</span>`;
  }
  function boutRecord(f, complete){
  if(complete&&f.record){const context=f.recordContext==='event-listing'?'as listed for event':f.recordVerifiedAt?'as of '+f.recordVerifiedAt:'after fight';return `<span class="result-bout-record" title="Record ${esc(context)}">${esc(f.record)} <small>${esc(context)}</small></span>`;}
@@ -133,7 +136,7 @@ window.ResultsDesk=(()=>{
  function row(r,position={}){
   const finished=isFinalStatus(r.status),winner=finished&&(r.winner===0||r.winner===1);
   const first=(r.fighters||[])[0]||{name:'Fighter TBC'},second=(r.fighters||[])[1]||{name:'Fighter TBC'};
-  const pic=(f,w)=>(r.sport==='MMA'&&fitPhoto(f,w))||photo(f,w);
+  const pic=f=>stdPhoto(f,r);
   const side=(f,i)=>`<div class="result-contender result-contender-${i===0?'left':'right'}${winner&&r.winner===i?' is-winner':''}">${i===0?pic(f,winner&&r.winner===i):''}<div class="result-contender-info"><strong>${esc(f.name)} ${fighterLabels(f).rankLabel}</strong>${boutRecord(f,finished)}${fighterLabels(f).tier}</div>${i===1?pic(f,winner&&r.winner===i):''}</div>`;
   const roundText=Number.isInteger(r.scheduledRounds)&&r.scheduledRounds>0?`<span class="result-bout-rounds">${r.scheduledRounds} rounds</span>`:'';
   const extra=r.divisionNote?'<span class="result-division-caution">Weigh-in note</span>':'';
@@ -354,7 +357,7 @@ function hydrateResultPhotos(){
  }
  pump();
 }
- if(window.BEFNCutoutFit)window.BEFNCutoutFit.load().then(()=>{if(data&&document.getElementById('results-content'))update();});
+ if(window.BEFNCutoutStd)window.BEFNCutoutStd.load().then(()=>{if(data&&document.getElementById('results-content'))update();});
  function update(){
  const el=document.getElementById('results-content');
  if(el){

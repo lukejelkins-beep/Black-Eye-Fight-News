@@ -21,7 +21,7 @@ from PIL import Image
 REPO = Path(__file__).resolve().parents[1]
 SCRIPTS = ["photo-runner.py", "boxing-portrait-intake.py", "mma-portrait-intake.py", "pull-ufc-hires-photos.py",
            "process-fighter-images.py", "build-local-image-map.py", "build-photo-credits.py",
-           "sumo-portrait-intake.py", "build-boxing-cutouts.py", "build-ufc-cutouts.py"]
+           "sumo-portrait-intake.py", "build-boxing-cutouts.py", "build-ufc-cutouts.py", "standardise-cutouts.py"]
 RECENT = (date.today() - timedelta(days=10)).isoformat()
 FUTURE = (date.today() + timedelta(days=20)).isoformat()
 
@@ -321,7 +321,16 @@ class Approve(Base):
     def test_reject_cutout_goes_into_by_eye(self):
         (self.root / "assets/img/ufc-cutouts").mkdir(parents=True)
         Image.new("RGBA", (40, 50)).save(self.root / "assets/img/ufc-cutouts/held-ufc.webp")
+        std = self.root / "assets/img/cutouts-std/ufc"
+        std.mkdir(parents=True)
+        for f in ("held-ufc.webp", "held-ufc-sm.webp"):
+            Image.new("RGBA", (40, 50)).save(std / f)
+        write(self.root, "data/cutout-standard-register.json", {"version": 1, "sets": {"ufc": {"held-ufc": {"use": True, "flags": []}}}})
         self.runner.cmd_reject_cutout(SimpleNamespace(item="Held Ufc:glove across the face", sport="all"), self.p)
+        # The standard copy goes with it (scripts/standardise-cutouts.py, owner decision 7 of 2026-12-01).
+        self.assertNotIn("held-ufc", json.loads((self.root / "data/cutout-standard-register.json").read_text())["sets"]["ufc"])
+        self.assertFalse((std / "held-ufc.webp").exists())
+        self.assertFalse((std / "held-ufc-sm.webp").exists())
         self.assertIn("held-ufc", load(self.root, "build-ufc-cutouts.py").BY_EYE)
         reg = json.loads((self.root / "data/ufc-cutout-register.json").read_text())
         self.assertEqual(reg["cutouts"]["held-ufc"], {"ok": False, "reason": "dropped by eye: glove across the face"})
