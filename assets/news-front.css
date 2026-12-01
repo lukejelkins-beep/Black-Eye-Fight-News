@@ -19,6 +19,10 @@
 .nwa-chip:hover{border-color:var(--nwa-ink)}
 .nwa-chip[aria-pressed="true"]{background:var(--nwa-ink);border-color:var(--nwa-ink);color:#fff}
 .nwa-sort .nwa-chip[aria-pressed="true"]{background:var(--nwa-red);border-color:var(--nwa-red)}
+/* MMA: UFC first · Elsewhere (owner, 1 Dec 2026); the active one in the MMA amber, like the Fights page switch. */
+.nwa-promo{margin-left:10px;padding-left:10px;border-left:1px solid #c9ced4}
+.nwa-promo .nwa-chip[aria-pressed="true"]{background:var(--sport-mma,#e0a400);border-color:var(--sport-mma,#e0a400);color:var(--nwa-ink)}
+.nwa-sumo.nwa-else{border-left-color:var(--sport-mma,#e0a400)}
 
 /* Meta line: sport · source · time · +N outlets. */
 .nwa-meta{display:flex;flex-wrap:wrap;align-items:center;margin:0;font-size:12px;line-height:1.5;font-weight:700;color:var(--nwa-mute)}
@@ -104,5 +108,5 @@
 }
 @media (max-width:520px){
   .nwa-chips{gap:8px}
-  .nwa-sort{margin-left:0;padding-left:0;border-left:0;flex-basis:100%}
+  .nwa-sort,.nwa-promo{margin-left:0;padding-left:0;border-left:0;flex-basis:100%}
 }

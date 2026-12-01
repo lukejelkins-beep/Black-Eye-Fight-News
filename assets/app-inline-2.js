@@ -492,13 +492,20 @@ function newsFighterNames(){
  newsNameIndex=(D.fighters||[]).filter(f=>f&&f.id&&known.has(f.name)).map(f=>({name:f.name,id:f.id}));
  return newsNameIndex;
 }
+/* MMA news, UFC first (owner, 1 Dec 2026, decision 1; assets/mma-filter.js): the main feed keeps UFC stories,
+   any story naming an Australian or New Zealand fighter, and general MMA; other promotions' stories move to
+   "Elsewhere" (one tap), and up to three that name a UFC-roster fighter sit in a "Big names elsewhere" box. */
+const mmaLayer=a=>a.sport!=='mma'||!window.BEFNMMAFilter?'main':window.BEFNMMAFilter.layer(a);
 function newsFrontModel(){
- const view=newsView(),now=Date.now();
- const pool=view==='sumo'?[]:(desk.articles||[]).filter(headlineEligible).filter(a=>a.sport==='boxing'||a.sport==='mma').filter(a=>view==='all'||a.sport===view).filter(a=>Date.parse(a.publishedAt)<=now+30*60*1000);
+ const view=newsView(),now=Date.now(),promo=view==='mma'&&state.newsPromo==='else'?'else':'main';
+ if(view==='mma')whenMMAFilterReady();
+ const base=view==='sumo'?[]:(desk.articles||[]).filter(headlineEligible).filter(a=>a.sport==='boxing'||a.sport==='mma').filter(a=>view==='all'||a.sport===view).filter(a=>Date.parse(a.publishedAt)<=now+30*60*1000);
+ const pool=base.filter(a=>promo==='else'?mmaLayer(a)!=='main':mmaLayer(a)==='main');
+ const elsewhere=view==='mma'&&promo==='main'?base.filter(a=>mmaLayer(a)==='big').sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,3):[];
  const clusters=window.BEFNNewsFront.buildClusters(pool,desk.deduplication,window.BEFNNewsClusters);
  const sumo=window.BEFNNewsPage.usableLanguageStories(desk.language,'sumo');
  const updatedAt=view==='sumo'?(desk.language&&desk.language.lastSuccessfulAt):desk.lastSuccessfulAt;
- return {view,sort:state.newsSort==='covered'?'covered':'latest',page:state.newsPage,clusters,sumo,updatedAt,names:newsFighterNames(),now,loading:!desk.articles.length&&!desk.error};
+ return {view,sort:state.newsSort==='covered'?'covered':'latest',page:state.newsPage,clusters,sumo,updatedAt,names:newsFighterNames(),now,loading:!desk.articles.length&&!desk.error,promo,elsewhere};
 }
 function renderNewsFeed(){return window.BEFNNewsFront.feedHTML(newsFrontModel(),{esc,safeURL});}
 document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'){const w=i.closest('.lp-col-photo,.lp-lead-photo,.lp-fixture-art,.lp-latest-photo');if(w){const row=w.parentElement;w.remove();if(row&&row.classList)row.classList.remove('has-art');}}},true);
@@ -527,9 +534,17 @@ function loadChampionPhotos(){
  fetch('data/ufc-champion-photo-register.json').then(r=>r.ok?r.json():null).catch(()=>null).then(reg=>{landing.championPhotos=reg;
   const target=document.getElementById('main');if(reg&&activeSport()==='mma'&&(!location.hash||location.hash==='#home')&&target)target.innerHTML=renderLanding(true);});
 }
+/* The MMA layers need the fighter country list (assets/mma-filter.js): draw the MMA Overview or News again once it is in. */
+var mmaFilterWait=false;
+function whenMMAFilterReady(){
+ const mf=window.BEFNMMAFilter;if(!mf||mf.isReady()||mmaFilterWait)return;mmaFilterWait=true;
+ mf.ready.then(()=>{const t=document.getElementById('main');if(!t||activeSport()!=='mma')return;
+  if((!location.hash||location.hash==='#home')&&t.querySelector('.sov-mma'))t.innerHTML=renderLanding(true);
+  else if(location.hash.startsWith('#news')&&t.querySelector('.nwa')&&!t.querySelector('.nwa [aria-expanded="true"]')){const y=scrollY;t.innerHTML=renderHome();scrollTo(0,y);}});
+}
 function renderLanding(skipLoad){
  if(!skipLoad)loadLandingExtras();
- if(activeSport()==='mma')loadChampionPhotos();
+ if(activeSport()==='mma'){loadChampionPhotos();whenMMAFilterReady();}
  const leads=newsLeads(),h=newsPageHelpers();
  const stories=newsFeedItems().concat(leads.map(l=>l.story)).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  if(['boxing','mma'].includes(activeSport())&&window.BEFNSportOverview){
@@ -556,11 +571,12 @@ function renderHome(){
 document.addEventListener('befn:news-photo-failed',()=>{if(!location.hash.startsWith('#news'))return;const t=document.getElementById('main'),y=scrollY;if(t&&t.querySelector('.nwa')&&!t.querySelector('.nwa [aria-expanded="true"]')){t.innerHTML=renderHome();scrollTo(0,y);}});
 /* News chips: All, Boxing and MMA set the site's sport (the top bar follows); Sumo is #news/sumo. Latest / Most covered reorder. */
 document.addEventListener('click',e=>{
- const sp=e.target.closest('[data-nwa-sport]'),so=e.target.closest('[data-nwa-sort]');
- if(!sp&&!so)return;
+ const sp=e.target.closest('[data-nwa-sport]'),so=e.target.closest('[data-nwa-sort]'),pr=e.target.closest('[data-nwa-promo]');
+ if(!sp&&!so&&!pr)return;
  const target=document.getElementById('main');
  const redraw=sel=>{if(target){target.innerHTML=renderHome();target.querySelector(sel)?.focus({preventScroll:true});}};
  state.newsPage=1;
+ if(pr){state.newsPromo=pr.dataset.nwaPromo==='else'?'else':'main';redraw('.nwa-promo [data-nwa-promo="'+state.newsPromo+'"]');return;}
  if(so){state.newsSort=so.dataset.nwaSort==='covered'?'covered':'latest';redraw('[data-nwa-sort="'+state.newsSort+'"]');return;}
  const v=sp.dataset.nwaSport;
  if(v==='sumo'){if(location.hash!=='#news/sumo')history.replaceState(null,'','#news/sumo');pageHash='#news/sumo';redraw('[data-nwa-sport="sumo"]');return;}
