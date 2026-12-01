@@ -45,7 +45,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Cache the segmentation model
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.u2net
           key: rembg-isnet-general-use-v1
