@@ -1,0 +1,29 @@
+/* Standard cut-outs (owner decision 7, 1 Dec 2026): one crop, head size and chest fade, three sizes, no circle, frame,
+   mirroring or faded loser (assets/cutout-std.js, scripts/standardise-cutouts.py). The fade is in the file itself, so
+   nothing here masks, filters, rounds or flips the picture. The slot keeps its size when there is no picture: the space
+   is left empty. */
+.befn-std-slot{display:block;position:relative;flex:none;overflow:hidden;background:none;border:0;border-radius:0;box-shadow:none}
+.befn-std-slot-s{width:96px;height:120px}
+.befn-std-slot-m{width:192px;height:240px}
+.befn-std-slot-l{width:224px;height:280px}
+img.befn-std{display:block!important;max-width:none!important;object-fit:contain!important;object-position:50% 100%!important;
+ background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;transform:none!important;
+ opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important;mix-blend-mode:normal!important}
+img.befn-std-s{width:96px!important;height:120px!important}
+img.befn-std-m{width:192px!important;height:240px!important}
+img.befn-std-l{width:224px!important;height:280px!important}
+/* Upcoming bout rows (assets/upcoming-cards.js): the cut-out stands on the row's bottom edge. */
+#main #upcoming-cards-root .upcoming-bout .upcoming-std{align-self:flex-end}
+#main #upcoming-cards-root .upcoming-bout.result-bout-compact .result-matchup{padding-bottom:0!important}
+#main #upcoming-cards-root .upcoming-bout.result-bout-compact .result-contender-info{padding-bottom:12px}
+/* Phone: the two 96 px cut-outs at the ends, the two names stacked between them, so the names keep their room. */
+@media (max-width:640px){
+ #main #upcoming-cards-root .upcoming-bout.result-bout-compact .result-matchup{display:grid!important;grid-template-columns:96px minmax(0,1fr) 96px!important;grid-template-rows:auto auto;align-items:end;gap:6px 6px!important;padding-left:0!important;padding-right:0!important}
+ #main #upcoming-cards-root .upcoming-bout.result-bout-compact .result-contender{display:contents!important}
+ #main #upcoming-cards-root .upcoming-bout.result-bout-compact .result-contender-left .upcoming-std{grid-column:1;grid-row:1/3}
+ #main #upcoming-cards-root .upcoming-bout.result-bout-compact .result-contender-right .upcoming-std{grid-column:3;grid-row:1/3}
+ #main #upcoming-cards-root .upcoming-bout.result-bout-compact .result-contender-info{align-items:center!important;text-align:center!important;padding-bottom:0}
+ #main #upcoming-cards-root .upcoming-bout.result-bout-compact .result-contender-left .result-contender-info{grid-column:2;grid-row:1;align-self:end}
+ #main #upcoming-cards-root .upcoming-bout.result-bout-compact .result-contender-right .result-contender-info{grid-column:2;grid-row:2;align-self:start;padding-bottom:14px}
+ #main #upcoming-cards-root .upcoming-bout.result-bout-compact .result-contender-info>strong{font-size:13px!important;overflow-wrap:normal!important}
+}
