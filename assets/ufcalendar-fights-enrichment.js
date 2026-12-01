@@ -38,7 +38,7 @@
     const rows = [...article.querySelectorAll(".result-contender-info strong")];
     if (rows.length !== 2) return null;
     const names = rows.map(x => [...x.childNodes].filter(node => node.nodeType === 3)
-      .map(node => node.textContent).join(" ").trim() || x.textContent.trim());
+      .map(node => node.textContent).join(" ").trim() || (() => { const c = x.cloneNode(true); c.querySelectorAll(".befn-local,.result-fighter-rank,.result-fighter-tier").forEach(e => e.remove()); return c.textContent.trim(); })());
     return names.every(Boolean) ? names : null;
   }
   function findEvent(details, events) {
@@ -81,7 +81,7 @@
       esc(bout.a)+"</strong></span><span><strong>"+esc(bout.b)+"</strong></span></div>";
     const rows = bout.roundPreview.map(r => "<div class='befn-cal-row'><b>R"+
       esc(r.round)+"</b>"+line(r,"a")+line(r,"b")+"</div>").join("");
-    section.innerHTML = "<summary>Round statistics</summary><div class='befn-cal-table'>" +
+    section.innerHTML = "<summary><span>Round statistics</span>" + (window.BEFNChevron || "") + "</summary><div class='befn-cal-table'>" +
       head + rows + "</div><p class='befn-cal-sub' style='margin:0 10px 9px'>Sig = significant strikes landed/attempted; TD = takedowns; Ctrl = control time. — means unavailable.</p>";
     article.appendChild(section);
   }

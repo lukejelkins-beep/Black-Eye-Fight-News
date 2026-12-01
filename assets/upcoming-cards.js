@@ -63,13 +63,15 @@ window.UpcomingCards=(()=>{
   const champion=supplied.champion===true&&supplied.championSource;
   const rankLabel=champion?'<span class="result-fighter-rank is-champion">CHAMPION</span>':
    Number.isInteger(rank)&&rank>=1&&rank<=15&&rankSource?'<span class="result-fighter-rank" title="Source-verified divisional ranking">#'+rank+'</span>':'';
-  return {rankLabel,tier};
+  /* AUS / NZ marker (owner, 1 Dec 2026: the Australians filter is gone; local fighters stay findable on their bouts). */
+  const local=String(event.sport||'').toLowerCase()==='mma'&&window.BEFNMMAFilter?.localTag?window.BEFNMMAFilter.localTag(name):'';
+  return {rankLabel,tier,local};
  }
  function contender(name,right,record,labels,e){
   const detail=record?'<span class="upcoming-fighter-record" aria-label="Professional record '+esc(record)+'">'+esc(record)+'</span>':
    '<span class="upcoming-fighter-record is-unverified">Record not verified</span>';
   return '<div class="result-contender result-contender-'+(right?'right':'left')+'">'+(!right?stdSlot(name,e):'')+
-   '<div class="result-contender-info"><strong>'+esc(name)+(labels.rankLabel?' '+labels.rankLabel:'')+'</strong>'+detail+labels.tier+photoAttribution(name)+'</div>'+(right?stdSlot(name,e):'')+'</div>';
+   '<div class="result-contender-info"><strong>'+esc(name)+(labels.local?' '+labels.local:'')+(labels.rankLabel?' '+labels.rankLabel:'')+'</strong>'+detail+labels.tier+photoAttribution(name)+'</div>'+(right?stdSlot(name,e):'')+'</div>';
  }
  function flag(code,side){
   const c=String(code||'').toLowerCase();
@@ -311,8 +313,8 @@ window.UpcomingCards=(()=>{
   // Show the actual fight-card sections only; Main Card is first by default.
   const choices=sections;
   const selected=choices.find(g=>g.key===active.get(e.id))||choices[0];
-  const tabs=choices.length>1?'<div class="result-card-tabs upcoming-tabs" role="group" aria-label="'+esc((globalThis.BEFNEventTitle||(x=>x))(e.title))+' sections" style="grid-template-columns:repeat('+choices.length+',minmax(0,1fr))">'+choices.map(g=>
-   '<button type="button" class="result-card-tab'+(g.key===selected.key?' is-active':'')+'" data-upcoming-tab="'+esc(e.id)+'" data-upcoming-section="'+esc(g.key)+'" aria-controls="upcoming-'+esc(e.id)+'-'+g.key+'" aria-pressed="'+String(g.key===selected.key)+'"><span>'+esc(g.label)+'</span><small>'+g.rows.length+'</small></button>').join('')+'</div>':
+  const tabs=choices.length>1?'<div class="result-card-tabs upcoming-tabs befn-seg" role="group" aria-label="'+esc((globalThis.BEFNEventTitle||(x=>x))(e.title))+' sections">'+choices.map(g=>
+   '<button type="button" class="result-card-tab befn-seg-btn'+(g.key===selected.key?' is-active':'')+'" data-upcoming-tab="'+esc(e.id)+'" data-upcoming-section="'+esc(g.key)+'" aria-controls="upcoming-'+esc(e.id)+'-'+g.key+'" aria-pressed="'+String(g.key===selected.key)+'"><span class="befn-seg-label">'+esc(g.label)+'</span><small class="befn-seg-n">'+g.rows.length+'</small></button>').join('')+'</div>':
    '<div class="upcoming-single-section">'+esc(selected?.label||'Announced bouts')+'</div>';
   const panels=sections.map(g=>'<div id="upcoming-'+esc(e.id)+'-'+esc(g.key)+'" class="result-bouts upcoming-fights" data-upcoming-panel="'+esc(g.key)+'" role="list" aria-label="'+esc(g.label)+'" '+(g.key===selected.key?'':'hidden')+'>'+g.rows.map(b=>'<div role="listitem">'+bout(b,e)+'</div>').join('')+'</div>').join('');
   const artCandidates=posterCandidates(e),first=artCandidates[0],art=first?(/^assets\//.test(first.url)?esc(first.url):href(first.url)):'';
@@ -336,7 +338,7 @@ window.UpcomingCards=(()=>{
    '<span class="upcoming-hero-times">'+rowTimes(e)+'</span>'+
    '<span class="upcoming-hero-location">'+esc(e.location||'Venue TBC')+'</span>'+
    (e.sourceStatus==='reported'?'<span class="upcoming-row-provisional">Reported · UFC confirmation pending</span>':'')+
-   '<span class="fxc-more">Full card · '+e.bouts.length+(e.bouts.length===1?' bout':' bouts')+' <span class="upcoming-row-chevron" aria-hidden="true">⌄</span></span></span></summary>';
+   '<span class="fxc-more">Full card · '+e.bouts.length+(e.bouts.length===1?' bout':' bouts')+' <span class="upcoming-row-chevron" aria-hidden="true">'+(window.BEFNChevron||'⌄')+'</span></span></span></summary>';
   // The compact header shows the main start. When expanded, a UFC card opens with
   // "Watch in Australia" (each segment's start and Australian channel, owner decision
   // 1 Dec 2026), then the card itself, without long editorial notes. Source URLs
@@ -354,7 +356,7 @@ window.UpcomingCards=(()=>{
    if((sport!=='all'&&e.sport!==sport)||!Array.isArray(e.bouts)||!e.bouts.length)return false;
    if(sport==='mma'){
     const name=String(e.promotion||'').toLowerCase();
-    /* UFC · Australians · Elsewhere (assets/mma-filter.js). An Australians card shows in full. */
+    /* UFC | Elsewhere (assets/mma-filter.js). */
     if(filter?!filter.match(promo,name,e.bouts.flatMap(b=>b.fighters||[])):(promo!=='all'&&!PROMOTIONS[promo]?.test(name)))return false;
    }
    if(query&&!String([e.title,e.promotion,e.location,...e.bouts.flatMap(b=>b.fighters||[])].join(' ')).toLowerCase().includes(query))return false;
