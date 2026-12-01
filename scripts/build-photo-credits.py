@@ -18,6 +18,8 @@ PAGES = [  # register, page, sport label, attestation wording for press-kit phot
     (ROOT / "data/mma-image-register.json", ROOT / "mma-photo-credits.html", "MMA", "fighter",
      "Published under the BEFN operator's attestation of 24 November 2026 that press-kit and media fighter "
      "photographs from PFL, ONE Championship, KSW, RIZIN and Cage Warriors may be republished with the promoter credited"),
+    (ROOT / "data/ufc-image-register.json", ROOT / "ufc-photo-credits.html", "UFC", "UFC fighter",
+     "Published under the BEFN operator's permissions"),
 ]
 FULLBODY = ROOT / "data/fullbody-cutout-register.json"
 FULLBODY_ON = {"Boxing": "boxing", "MMA": "ufc"}  # which page lists which sport's full-body cut-outs
