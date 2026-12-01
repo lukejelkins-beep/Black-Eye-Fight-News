@@ -136,9 +136,13 @@
 
   /* ---- Pieces ---- */
   let uid = 0;
+  /* Sport, then the promotion the story names (assets/news-labels.js; owner, 1 Dec 2026, quick win 6);
+     the sport alone when it names none. The headline itself is the publisher's and is never changed. */
   function sportTag(a) {
     const s = SPORT[a.sport] ? a.sport : '';
-    return s ? '<span class="nwa-sport nwa-sp-' + s + '">' + SPORT[s] + '</span><span class="nwa-dot" aria-hidden="true">·</span>' : '';
+    const L = root.BEFNNewsLabels, promo = s && L ? L.label(a).promotion : '';
+    return s ? '<span class="nwa-sport nwa-sp-' + s + '">' + SPORT[s] + '</span><span class="nwa-dot" aria-hidden="true">·</span>' +
+      (promo ? '<span class="nwa-promo-tag">' + promo + '</span><span class="nwa-dot" aria-hidden="true">·</span>' : '') : '';
   }
   function timeTag(a, now, tz) {
     const t = time(a);

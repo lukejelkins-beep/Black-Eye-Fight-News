@@ -33,6 +33,7 @@ node tests/test-talk-status.cjs
 node tests/test-sport-url.cjs
 node tests/test-overview-poster.cjs
 node tests/test-news-page-a.cjs
+node tests/test-news-labels.cjs
 node --test tests/test-ufc-async-authority.cjs
 node --test tests/test-ufc-profile-queue.mjs
 node --test tests/test-ufc-postfight-metrics.mjs
