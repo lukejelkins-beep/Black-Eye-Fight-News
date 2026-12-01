@@ -4,11 +4,13 @@ Owner, 1 Dec 2026, on the standard cut-outs (decision 7): a current champion is 
 
 **How to add one:** the photo runner's drop folder (`python3 scripts/photo-runner.py drop <folder> --sport ufc --credit "…" --attest "owner, YYYY-MM-DD: <wording>"`), then `approve`; the cut-out and its standard copy follow (`docs/design/IMAGE-GUIDE.md`). Tick a box when the photo is in.
 
-## Shown soft for now (current champion)
+## Shown soft for now (current champions)
 
 | | Fighter | Why | Shown now |
 |---|---|---|---|
 | ☐ | Natália Silva | Current UFC women's flyweight champion. Face-only crop measured on braided hair: enlarged 1.54×, oversized and soft | yes, kept (`KEEP`) |
+| ☐ | Islam Makhachev | Current UFC welterweight champion. No head-and-shoulders cut-out (the ESPN cut-out failed its checks), so the official belt portrait is standardised instead: enlarged 1.69× and soft | yes, kept (`KEEP`, belt portrait) |
+| ☐ | Alexander Volkanovski | Current UFC featherweight champion. Same: no head-and-shoulders cut-out; the belt portrait enlarged 1.92× and soft | yes, kept (`KEEP`, belt portrait) |
 
 ## Not shown (dropped by eye, 1 Dec 2026)
 

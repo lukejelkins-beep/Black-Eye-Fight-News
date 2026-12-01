@@ -29,6 +29,11 @@ assert.strictEqual(S.img('ufc', 'nobody', 's'), '');
 const empty = S.slot('ufc', 'nobody', 's');
 assert.ok(empty.includes('befn-std-slot-s') && !empty.includes('<img'));
 
+// A UFC fighter reads the ufc set, then the champion set (a current champion is never shown blank, owner 1 Dec 2026).
+S._take({ version: 1, dir: 'assets/img/cutouts-std/', ufc: ['a-b'], boxing: [], mma: [], champion: ['islam-makhachev'] });
+assert.strictEqual(S.first(['ufc', 'champion'], 'islam-makhachev', 'l'), 'assets/img/cutouts-std/champion/islam-makhachev.webp');
+assert.strictEqual(S.first(['ufc', 'champion'], 'a-b', 's'), 'assets/img/cutouts-std/ufc/a-b-sm.webp');
+assert.strictEqual(S.first(['ufc', 'champion'], 'nobody', 'l'), '');
 // A malformed index leaves every set empty rather than throwing.
 S._take(null);
 assert.strictEqual(S.has('ufc', 'ilia-topuria'), false);

@@ -576,7 +576,7 @@
  // Hero picture (owner decision 7, 1 Dec 2026): the fighter's standard cut-out at 224x280 (assets/cutout-std.js), from the
  // sport's own set. A fighter without one leaves the space empty: no photograph, no initials, no "Photo unavailable".
  function pictureFor(f,m){
-  const S=root.BEFNCutoutStd,set=m.kind==="boxing"?"boxing":m.ufc?"ufc":"mma",src=S&&m.slug?S.url(set,m.slug,"l"):"";
+  const S=root.BEFNCutoutStd,sets=m.kind==="boxing"?["boxing"]:m.ufc?["ufc","champion"]:["mma"],src=S&&m.slug?S.first(sets,m.slug,"l"):"";
   return src?{src,cut:true}:null;
  }
  function portraitHTML(name,pic){

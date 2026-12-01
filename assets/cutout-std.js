@@ -46,7 +46,11 @@
   function slot(set, slug, size, alt, extra) {
     return '<span class="befn-std-slot befn-std-slot-' + (SIZES[size] ? size : 's') + (extra ? ' ' + esc(extra) : '') + '" data-portrait-ignore>' + img(set, slug, size, alt) + '</span>';
   }
-  const api = { load, ready: () => !!index, has, url, setOf, img, slot, SIZES, _take: take };
+  /* The standard file for a fighter in any of the given sets, in order: '' when none holds one. A UFC fighter reads
+     ['ufc', 'champion']: a current champion with no head-and-shoulders cut-out has their standard belt portrait
+     (owner, 1 Dec 2026: a current champion is never shown blank). */
+  function first(sets, slug, size) { for (const s of sets) { const u = url(s, slug, size); if (u) return u; } return ''; }
+  const api = { load, ready: () => !!index, has, url, setOf, img, slot, first, SIZES, _take: take };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.BEFNCutoutStd = api;
 })(typeof window !== 'undefined' ? window : globalThis);

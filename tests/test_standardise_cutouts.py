@@ -156,6 +156,8 @@ class StandardiseTest(unittest.TestCase):
     def test_current_champions_listed_in_keep(self):
         self.assertIn("ufc/natalia-silva", self.mod.KEEP)
         self.assertNotIn("ufc/natalia-silva", self.mod.BY_EYE)
+        for k in ("champion/islam-makhachev", "champion/alexander-volkanovski"):
+            self.assertIn(k, self.mod.KEEP)
 
     def test_limit_is_the_owners_1_6x(self):
         self.assertEqual(self.mod.MAX_SCALE, 1.6)
@@ -171,7 +173,10 @@ class StandardiseTest(unittest.TestCase):
             for k, r in rows.items():
                 self.assertEqual(r["soft"], "soft" in r["flags"])
                 if r["use"]:
-                    self.assertLessEqual(r["scale"], self.mod.MAX_SCALE)
+                    if "kept" not in r["flags"]:  # current champions are kept even when soft (owner, 1 Dec 2026)
+                        self.assertLessEqual(r["scale"], self.mod.MAX_SCALE)
+                    else:
+                        self.assertIn(f"{sport}/{k}", self.mod.KEEP)
                     for f in r["files"]:
                         self.assertTrue((REPO / f).exists(), f)
 
