@@ -1,6 +1,6 @@
 {
-  "attemptedAt": "2026-12-01T18:47:55.610Z",
-  "checkedAt": "2026-12-01T18:47:55.610Z",
+  "attemptedAt": "2026-12-01T19:05:48.410Z",
+  "checkedAt": "2026-12-01T19:05:48.410Z",
   "updatedAt": "2026-12-01T18:32:00.715671Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
@@ -18,7 +18,7 @@
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 34,
+      "configured": 27,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 36,
+      "configured": 43,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 1,
+      "configured": 0,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,17 +55,16 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 4,
+    "batchIndex": 0,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 36,
-      "X": 34,
+      "Instagram": 43,
       "Bluesky": 6,
-      "Threads": 7,
-      "Reddit": 1
+      "X": 27,
+      "Threads": 8
     },
     "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
@@ -288,6 +287,54 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3mhbal5vi2o",
+      "cid": "bafyreidollznpm22qt5nvv6fkx24veeqiwlhl4e5t5ovrhufb4s4zlbey4",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Souleymane Cissokho Reacts to Further Ryan Garcia WBC Title Delay #boxing #boxingnews",
+      "postedAt": "2026-12-01T14:26:03Z",
+      "date": "2 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n3mhbal5vi2o",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n3mghdfyds24",
+      "cid": "bafyreiar5ok33nwn2asktspg4cxotzdmsktk3pyyn36jp7zrtnfikuglzq",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Jack Wannan",
+      "handle": "@jackwannan.bsky.social",
+      "role": "commentator",
+      "quote": "RIZIN fighter Sho Sekihara has passed away at 35. Suffered really bad slam KO defeat last month and battled a brain hematoma after. Didn’t pull through unfortunately. First death in a major MMA promotion in a long time. Some uncomfortable discussions should be had I think",
+      "postedAt": "2026-12-01T14:11:34.388Z",
+      "date": "2 Dec 2026",
+      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n3mghdfyds24",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
+      "engagement": {
+        "likes": 3,
+        "comments": 0,
+        "shares": 1
+      },
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3mfzuhqhk2p",
       "cid": "bafyreid6frhbffrm7pxbbzkyewj3e4oqdqn53iazruvnbe6vgnyrmic5iy",
       "platform": "Bluesky",
@@ -476,7 +523,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -572,7 +619,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -860,7 +907,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -884,7 +931,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -908,7 +955,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -932,7 +979,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -956,7 +1003,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -980,7 +1027,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1004,7 +1051,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1028,7 +1075,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1052,7 +1099,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1076,7 +1123,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1100,7 +1147,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1124,31 +1171,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3ezwdd6242n",
-      "cid": "bafyreihheaiyi3mdct2x6ictuaw75oo6iazdfmrf7xpwx5fw6x3akbu5ea",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "Kabayel vs. Hysa Results From Düsseldorf #boxing #boxingnews",
-      "postedAt": "2026-11-28T15:38:40Z",
-      "date": "29 Nov 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n3ezwdd6242n",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1172,7 +1195,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1196,7 +1219,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1220,7 +1243,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1244,7 +1267,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1268,7 +1291,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1364,7 +1387,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1412,7 +1435,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1436,7 +1459,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1460,7 +1483,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1484,7 +1507,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1508,7 +1531,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1532,7 +1555,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-01T11:35:55.318Z",
+      "engagementCheckedAt": "2026-12-01T19:05:48.410Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1677,30 +1700,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-11-21T02:34:56.654Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n2hznqembs2n",
-      "cid": "bafyreif2oxwnv4pzjpsntvgadjrgnzfpxnv3ho5x4dpeokqsqnroh2whee",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Jack Wannan",
-      "handle": "@jackwannan.bsky.social",
-      "role": "commentator",
-      "quote": "i feel silly that i just stared at an ESPN box score for 10 minutes, because in some weird way its connected to this wrestling thing i care about",
-      "postedAt": "2026-11-17T02:46:40.076Z",
-      "date": "17 Nov 2026",
-      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n2hznqembs2n",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
-      "engagement": {
-        "likes": 2,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-18T21:32:39.021Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
