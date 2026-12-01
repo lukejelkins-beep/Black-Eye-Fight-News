@@ -92,39 +92,29 @@ function refreshResults() {
   const wrap=document.getElementById('heya-results');
   if(!wrap) return;
   const list=filteredStables();
-  wrap.innerHTML='<p class="heya-countline"><span>Showing '+list.length+' of '+state.stables.length+' official stables</span><span>Tracked: Makuuchi · Jūryō · Makushita</span></p>'+
+  wrap.innerHTML='<p class="heya-countline"><span>'+(list.length<state.stables.length?list.length+' of '+state.stables.length:state.stables.length)+' stables</span></p>'+
     (list.length?'<div class="heya-grid">'+list.map(renderCard).join('')+'</div>':
     '<div class="heya-empty">No stables match. Try another search or division.</div>');
   document.querySelectorAll('[data-heya-filter]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.heyaFilter===state.filter)));
 }
 function disclaimer(){
- return '<aside class="heya-disclaimer"><strong>Coverage note:</strong> The stable names come from the '+
- '<a href="'+JSA+'" target="_blank" rel="noopener noreferrer">official Japan Sumo Association directory</a>. '+
- 'BEFN membership and totals show only the '+state.roster.length+' wrestlers tracked in the current Makuuchi, Jūryō and Makushita snapshot, not every wrestler in each stable. '+
- 'A count of zero does not mean the stable is empty. Current ranks and affiliations are based on the cached Sumo API snapshot.</aside>';
+ return '<p class="heya-footnote">Counts cover the '+state.roster.length+' wrestlers tracked in Makuuchi, Jūryō and Makushita, a count of zero does not mean an empty stable. Stable names: <a href="'+JSA+'" target="_blank" rel="noopener noreferrer">Japan Sumo Association</a>.</p>';
 }
 function renderDirectory(){
- const represented=state.stables.filter(s=>s.members.length).length;
- root.innerHTML='<div class="sumo-stables"><header class="heya-top"><div><div class="heya-kicker">THE WORLD OF SUMO · HEYA</div>'+
-  '<h1>Sumo stables</h1><p>Explore the training houses behind the rikishi. Find a stable, discover its highest-ranked wrestlers and open individual profiles.</p></div>'+
-  '<a class="heya-source" href="'+JSA+'" target="_blank" rel="noopener noreferrer">Official JSA directory ↗</a></header>'+
-  '<section class="heya-intro" aria-label="Directory statistics">'+
-   '<div class="heya-stat"><strong>'+state.stables.length+'</strong><span>Official stables</span></div>'+
-   '<div class="heya-stat"><strong>'+state.roster.length+'</strong><span>Tracked rikishi</span></div>'+
-   '<div class="heya-stat"><strong>'+represented+'</strong><span>Stables represented</span></div></section>'+
-  '<div class="heya-toolbar"><label class="heya-field heya-search"><span>Find a stable or rikishi</span>'+
-   '<input id="heya-query" type="search" placeholder="Search e.g. Nishonoseki or Onosato" autocomplete="off" value="'+escapeHtml(state.query)+'"></label>'+
-   '<label class="heya-field heya-sort"><span>Sort by</span><select id="heya-sort">'+
-    '<option value="alpha"'+(state.sort==='alpha'?' selected':'')+'>Stable name A–Z</option>'+
-    '<option value="tracked"'+(state.sort==='tracked'?' selected':'')+'>Most tracked wrestlers</option>'+
-    '<option value="ranking"'+(state.sort==='ranking'?' selected':'')+'>Highest ranked wrestler</option></select></label></div>'+
+ root.innerHTML='<div class="sumo-stables"><header class="sumo-page-head"><h1>Stables</h1></header>'+
+  '<div class="heya-toolbar"><label class="heya-field heya-search">'+
+   '<input id="heya-query" type="search" aria-label="Search stables or rikishi" placeholder="Search stable or rikishi" autocomplete="off" value="'+escapeHtml(state.query)+'"></label>'+
+   '<label class="heya-field heya-sort"><select id="heya-sort" aria-label="Sort stables">'+
+    '<option value="alpha"'+(state.sort==='alpha'?' selected':'')+'>A–Z</option>'+
+    '<option value="tracked"'+(state.sort==='tracked'?' selected':'')+'>Most tracked</option>'+
+    '<option value="ranking"'+(state.sort==='ranking'?' selected':'')+'>Highest ranked</option></select></label></div>'+
   '<div class="heya-filterbar" role="group" aria-label="Filter by division">'+
-   [['all','All stables'],['Makuuchi','Makuuchi'],['Juryo','Jūryō'],['Makushita','Makushita'],['none','No tracked rikishi']]
+   [['Makuuchi','Makuuchi'],['Juryo','Jūryō'],['Makushita','Makushita'],['none','None tracked']]
      .map(([v,l])=>'<button type="button" data-heya-filter="'+v+'" aria-pressed="'+(state.filter===v)+'">'+l+'</button>').join('')+
   '</div><section id="heya-results" aria-label="Sumo stable cards"></section>'+disclaimer()+'</div>';
  document.getElementById('heya-query').addEventListener('input',e=>{state.query=e.target.value;refreshResults();});
  document.getElementById('heya-sort').addEventListener('change',e=>{state.sort=e.target.value;refreshResults();});
- root.querySelectorAll('[data-heya-filter]').forEach(b=>b.addEventListener('click',()=>{state.filter=b.dataset.heyaFilter;refreshResults();}));
+ root.querySelectorAll('[data-heya-filter]').forEach(b=>b.addEventListener('click',()=>{state.filter=state.filter===b.dataset.heyaFilter?'all':b.dataset.heyaFilter;refreshResults();}));
  refreshResults();
 }
 function recordFor(w){

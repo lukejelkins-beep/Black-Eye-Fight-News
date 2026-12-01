@@ -15,8 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Verify independent source-links cannot falsely attest complete UFC histories
@@ -24,7 +24,7 @@ jobs:
       - name: Compare official UFC.com careers and source fight detail URLs to saved native histories
         run: node scripts/audit-ufc-three-pilot-source-links.mjs
       - name: Store private-source-review QA artifact without adding source data to production
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: befn-ufc-three-pilot-independent-source-link-review
           path: qa/ufc-three-pilot-source-link-audit.json

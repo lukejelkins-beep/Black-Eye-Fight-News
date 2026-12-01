@@ -10,13 +10,7 @@
 #main :is(#upcoming-cards-root,#results-content) .sb-chip{display:table;max-width:100%;margin:0 auto 8px!important;padding:4px 12px;border-radius:14px;text-align:center;background:#b3001b;color:#fff!important;-webkit-text-fill-color:#fff!important;font:700 12px "Inter",sans-serif;letter-spacing:.06em;text-transform:uppercase;line-height:1.35;text-wrap:balance}
 #main :is(#upcoming-cards-root,#results-content) .sb-stage{position:relative;display:flex;justify-content:space-between;align-items:flex-end;max-width:420px;margin:0 auto}
 #main :is(#upcoming-cards-root,#results-content) .sb-vs{position:absolute;left:50%;bottom:38px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:#14181c;color:#c5ccd3!important;-webkit-text-fill-color:#c5ccd3!important;font:900 14px Oswald,sans-serif}
-#main :is(#upcoming-cards-root,#results-content) .sb-fig{position:relative;display:block;flex:none;width:128px;height:146px;clip-path:inset(0 round 0 0 64px 64px)}
-#main :is(#upcoming-cards-root,#results-content) .sb-disc{position:absolute;left:0;right:0;bottom:0;height:128px;border-radius:50%;background:#b3001b;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#main :is(#upcoming-cards-root,#results-content) .sb-disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-#main :is(#upcoming-cards-root,#results-content) .sb-disc b{position:relative;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 34px Oswald,sans-serif}
-#main :is(#upcoming-cards-root,#results-content) .sb-disc.has-flag{background:#eef0f2}
-#main :is(#upcoming-cards-root,#results-content) .sb-disc .sb-flag{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-#main :is(#upcoming-cards-root,#results-content) .sb-cut{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:146px;width:auto;max-width:none}
+#main :is(#upcoming-cards-root,#results-content) .sb-fig{position:relative;display:block;flex:none;width:96px;height:120px;overflow:hidden}
 #main :is(#upcoming-cards-root,#results-content) .sb-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:420px;margin:10px auto 12px}
 #main :is(#upcoming-cards-root,#results-content) .sb-fighter{display:flex;flex-direction:column;gap:3px;min-width:0;align-items:flex-start;text-align:left}
 #main :is(#upcoming-cards-root,#results-content) .sb-fighter.sb-b{align-items:flex-end;text-align:right}
@@ -37,20 +31,13 @@
 #main :is(#upcoming-cards-root,#results-content) .sb-row>:nth-child(4){grid-column:3;grid-row:2}
 #main :is(#upcoming-cards-root,#results-content) .sb-row>:nth-child(5){grid-column:4;grid-row:2;justify-self:end}
 #main :is(#upcoming-cards-root,#results-content) .sb-val{color:#14181c!important;-webkit-text-fill-color:#14181c!important;font-size:16px;font-weight:700;padding:2px 6px;border-radius:6px;margin:0 -6px;white-space:nowrap}
-#main :is(#upcoming-cards-root,#results-content) .sb-val.is-lead{background:#d1dae2;font-weight:800}
+#main :is(#upcoming-cards-root,#results-content) .sb-val.is-lead{background:var(--t-cream,#eef0f2);font-weight:800}
 #main :is(#upcoming-cards-root,#results-content) .sb-lab{color:#64686b;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-align:center;line-height:1.2}
 #main :is(#upcoming-cards-root,#results-content) .sb-bar{display:flex;height:10px}
 #main :is(#upcoming-cards-root,#results-content) .sb-bar-a{justify-content:flex-end}
-#main :is(#upcoming-cards-root,#results-content) .sb-bar i{display:block;height:10px;border-radius:5px;background:#e7a3ad}
-#main :is(#upcoming-cards-root,#results-content) .sb-bar-b i{background:#b8c0c8}
-#main :is(#upcoming-cards-root,#results-content) .sb-bar-a.is-lead i{background:#b3001b}
-#main :is(#upcoming-cards-root,#results-content) .sb-bar-b.is-lead i{background:#c5ccd3}
-/* Closed card row: the fighter's cutout on their flag disc, inside the existing photo slot. */
-#main #upcoming-cards-root .upcoming-photo.sb-row-cut>img{display:none}
-#main :is(#upcoming-cards-root,#results-content) .sb-row-fig{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#b3001b}
-#main :is(#upcoming-cards-root,#results-content) .sb-row-fig img{position:absolute;display:block;border-radius:0!important;background:none!important}
-#main :is(#upcoming-cards-root,#results-content) .sb-row-fig .sb-row-flag{inset:0;width:100%;height:100%;object-fit:cover}
-#main :is(#upcoming-cards-root,#results-content) .sb-row-fig .sb-row-cutimg{bottom:0;left:50%;transform:translateX(-50%);width:auto!important;height:100%!important;max-width:none;object-fit:contain}
+/* Tale of the tape bars (owner, 1 Dec 2026: the same on Upcoming and Results): steel, the leading side in blood red. */
+#main :is(#upcoming-cards-root,#results-content) .sb-bar i{display:block;height:10px;border-radius:5px;background:var(--t-gold,#c5ccd3)}
+#main :is(#upcoming-cards-root,#results-content) .sb-bar.is-lead i{background:var(--t-red,#b3001b)}
 #main :is(#upcoming-cards-root,#results-content) .sb-note{margin:10px 0 0;color:#64686b;font-size:12px;line-height:1.45}
 #main :is(#upcoming-cards-root,#results-content) .sb-analysis ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
 #main :is(#upcoming-cards-root,#results-content) .sb-analysis li{margin:0;padding:6px 0 6px 12px;border-left:4px solid #bfc6cd;color:#14181c;font-size:15px;line-height:1.4}
@@ -74,9 +61,7 @@
  #main :is(#upcoming-cards-root,#results-content) .sb-row>:nth-child(5){grid-column:5}
  #main :is(#upcoming-cards-root,#results-content) .sb-val{font-size:17px}
  #main :is(#upcoming-cards-root,#results-content) .sb-stage,#main :is(#upcoming-cards-root,#results-content) .sb-head{max-width:480px}
- #main :is(#upcoming-cards-root,#results-content) .sb-fig{width:176px;height:200px;clip-path:inset(0 round 0 0 88px 88px)}
- #main :is(#upcoming-cards-root,#results-content) .sb-disc{height:176px}
- #main :is(#upcoming-cards-root,#results-content) .sb-cut{height:200px}
+ #main :is(#upcoming-cards-root,#results-content) .sb-fig{width:192px;height:240px}
  #main :is(#upcoming-cards-root,#results-content) .sb-vs{width:58px;height:58px;bottom:58px;font-size:17px;border-width:4px}
  #main :is(#upcoming-cards-root,#results-content) .sb-head .sb-fighter{align-items:center;text-align:center}
  #main :is(#upcoming-cards-root,#results-content) .sb-name{font-size:17px}
@@ -95,9 +80,6 @@
 #main #results-content .befn-fight-snapshot.sb-result-snap .befn-snapshot-body{background:#fff;color:#14181c;border-radius:0 0 10px 10px;padding:16px 12px}
 #main #results-content .sb-result-snap .sb-result{display:block;margin:0 0 10px!important;text-align:center;color:#14181c!important;-webkit-text-fill-color:#14181c!important;font-size:14px;font-weight:700;line-height:1.35}
 #main #results-content .sb-result-snap .sb-result b{margin-right:6px;padding:2px 8px;border-radius:6px;background:#2f8f2b;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-#main #results-content .sb-won-a>.sb-fig:last-of-type .sb-disc,#main #results-content .sb-won-b>.sb-fig:first-child .sb-disc{background:#d7dee6}
-#main #results-content .sb-won-a>.sb-fig:last-of-type .sb-flag,#main #results-content .sb-won-b>.sb-fig:first-child .sb-flag{display:none}
-#main #results-content .sb-won-a>.sb-fig:last-of-type :is(.sb-cut,.sb-disc img),#main #results-content .sb-won-b>.sb-fig:first-child :is(.sb-cut,.sb-disc img){filter:grayscale(1);opacity:.6}
 #main #results-content .sb-fighter.is-loser .sb-record,#main #results-content .sb-fighter.is-loser .sb-name{opacity:.7}
 #main #results-content .sb-fighter.is-winner .sb-tags em{padding:1px 8px;border-radius:6px;background:#2f8f2b;color:#fff!important;-webkit-text-fill-color:#fff!important}
 #main :is(#upcoming-cards-root,#results-content) .sb-record small{display:block;margin-top:2px;font:700 12px "Inter",sans-serif;color:#64686b;letter-spacing:0}
@@ -112,3 +94,6 @@
 #main .befn-name-link,#fighterDialog .befn-name-link{color:inherit;-webkit-text-fill-color:currentColor;font:inherit;text-decoration:none;border:0!important;background:none;padding:0}
 #main .befn-name-link:hover,#fighterDialog .befn-name-link:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 #main .befn-name-link:focus-visible,#fighterDialog .befn-name-link:focus-visible{outline:3px solid var(--ac,#b3001b);outline-offset:2px;border-radius:3px}
+/* Standard cut-outs (owner decision 7, 1 Dec 2026): the picture fills its slot (96x120, 192x240 on wider screens); no
+   disc, flag disc or greyed loser, and an empty slot when there is none. */
+#main :is(#upcoming-cards-root,#results-content) .sb-fig .sb-cut{position:absolute;inset:0;width:100%!important;height:100%!important}

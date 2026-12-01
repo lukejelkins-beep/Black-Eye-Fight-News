@@ -34,6 +34,7 @@ import { KIMARITE, renderKimariteGallery, hydrateKimariteGallery, linkKimariteMe
 const ROOT = document.querySelector('#sumo-main');
 const tabs = [...document.querySelectorAll('[data-page]')];
 const DIVS = ['Makuuchi','Juryo','Makushita'];
+const DIV_LABEL = {Juryo:'Jūryō'};
 const STATE = {
   roster: null, details: null, careerHistory: null, officialStyles: null, photoIndex: null, apiTrust: null, divisionStats: null, error: null, query: '', division: 'All',
   visible: 24, directoryLayout: 'cards', bashoDivision: 'Makuuchi', bashoView: 'results', banzukeDivision: 'Makuuchi',
@@ -463,8 +464,7 @@ function wrestlerLink(row,small=false) {
 }
 function divisionTabs(active, attr, all=false) {
   return '<div class="division-tabs" role="group" aria-label="Choose division">' +
-    (all?'<button type="button" class="pill '+(active==='All'?'active':'')+'" aria-pressed="'+(active==='All')+'" '+attr+'="All">All 3 divisions</button>':'') +
-    DIVS.map(d=>'<button type="button" class="pill '+(active===d?'active':'')+'" aria-pressed="'+(active===d)+'" '+attr+'="'+d+'">'+e(d)+(all?'<span class="count">'+(counts()[d]||0)+'</span>':'')+'</button>').join('') +
+    DIVS.map(d=>'<button type="button" class="pill '+(active===d?'active':'')+'" aria-pressed="'+(active===d)+'" '+attr+'="'+d+'">'+e(DIV_LABEL[d]||d)+(all?'<span class="count">'+(counts()[d]||0)+'</span>':'')+'</button>').join('') +
     '</div>';
 }
 function standingsTable(rows,limit=10) {
@@ -611,11 +611,11 @@ function directoryMatches() {
 }
 function directoryResults() {
   const found=directoryMatches(), selected=found.slice(0,STATE.visible);
-  const scoped=STATE.division==='All'?'all three divisions':STATE.division;
+  const scoped=STATE.division==='All'?'all divisions':(DIV_LABEL[STATE.division]||STATE.division);
   const q=STATE.query.trim();
   const message='No matches in '+scoped+(q?' for “'+q+'”':'')+'.';
   const reset='<button type="button" class="btn light" data-directory-reset>Search all divisions</button>';
-  return '<p class="directory-count" role="status" aria-live="polite">'+found.length+' matching current wrestler'+(found.length===1?'':'s')+' in '+e(scoped)+' · '+selected.length+' shown</p>'+
+  return '<p class="directory-count" role="status" aria-live="polite">'+(selected.length<found.length?'Showing '+selected.length+' of '+found.length:found.length+' wrestler'+(found.length===1?'':'s'))+'</p>'+
     '<div class="sumo-directory-layout" role="group" aria-label="Directory layout">'+
       '<button type="button" data-directory-layout="cards" aria-pressed="'+(STATE.directoryLayout==='cards')+'">Photo cards</button>'+
       '<button type="button" data-directory-layout="list" aria-pressed="'+(STATE.directoryLayout==='list')+'">Compact list</button></div>'+
@@ -625,7 +625,7 @@ function directoryResults() {
     (STATE.visible>24?'<div class="more-wrap"><button type="button" class="btn light" data-fewer-rikishi>Show fewer</button></div>':'');
 }
 function renderDirectory() {
-  return pageHead('Rikishi',number(STATE.roster?.count)+' wrestlers · Makuuchi, Jūryō and Makushita')+
+  return pageHead('Rikishi')+
     '<div class="filters"><input id="sumo-search" class="search" type="search" aria-label="Search wrestlers" placeholder="Search wrestler, stable or location…" value="'+e(STATE.query)+'" autocomplete="off"></div>'+
     '<div id="directory-filters">'+divisionTabs(STATE.division,'data-directory-division',true)+'</div>'+
     '<div id="directory-results">'+directoryResults()+'</div>'+sourceFooter();
@@ -1063,8 +1063,7 @@ function opponentResults(w){
     (STATE.h2hOpponentLimit>16?'<button type="button" class="btn light" data-h2h-fewer>Show fewer opponents</button>':'');
 }
 function profileRivalries(w){
-  return '<p class="section-intro">Search for an opponent or select a tile to see the full head-to-head history.</p>'+
-    '<div class="sumo-opponent-controls"><label for="sumo-opponent-search">Search opponent</label>'+
+  return '<div class="sumo-opponent-controls"><label for="sumo-opponent-search">Search opponent</label>'+
     '<input id="sumo-opponent-search" type="search" value="'+e(STATE.opponentQuery)+'" placeholder="Ring name…" autocomplete="off">'+
     '<label for="sumo-opponent-sort">Sort opponents</label><select id="sumo-opponent-sort">'+
     [['meetings','Most meetings'],['name','Name A–Z'],['record','Best W–L difference']].map(([val,text])=>
@@ -1086,9 +1085,8 @@ function banzukeCard(row) {
 }
 function renderBanzuke() {
   const d=STATE.banzukeDivision,data=getBanzuke(d),rows=data?rankTable(data):[];
-  return pageHead('Rankings',bashoLabel(details().bashoId)+' banzuke · current and previous rank')+
+  return pageHead('Rankings',bashoLabel(details().bashoId)+' banzuke')+
     divisionTabs(d,'data-banzuke-division')+
-    '<div class="panel-head"><h2>'+e(bashoLabel(details().bashoId))+' · '+e(d)+'</h2><span>'+rows.length+' wrestlers</span></div>'+
     '<div class="sumo-rank-table-head" aria-hidden="true"><span>Rank</span><span>Wrestler</span><span>Previous</span><span>Movement</span><span>Current W–L–A</span></div>'+
     (rows.length?'<div class="sumo-rank-grid">'+rows.map(banzukeCard).join('')+'</div>':
       '<p class="missing">Current banzuke unavailable for this division.</p>')+
@@ -1905,7 +1903,8 @@ document.addEventListener('click',ev=>{
   if(el.dataset.bashoView){STATE.bashoView=el.dataset.bashoView;render();}
   if(el.hasAttribute('data-directory-reset')){STATE.division='All';STATE.visible=24;refreshDir();}
   if(el.dataset.directoryLayout){STATE.directoryLayout=el.dataset.directoryLayout;refreshDir();}
-  if(el.dataset.directoryDivision){STATE.division=el.dataset.directoryDivision;STATE.visible=24;refreshDir();}
+  /* No "All" chip (owner, 1 Dec 2026): tap the chosen division again to see every division. */
+  if(el.dataset.directoryDivision){STATE.division=STATE.division===el.dataset.directoryDivision?'All':el.dataset.directoryDivision;STATE.visible=24;refreshDir();}
   if(el.hasAttribute('data-more-rikishi')){
     const before=STATE.visible;STATE.visible+=24;refreshDir();
     document.querySelectorAll('#directory-results .directory-card')[before]?.focus({preventScroll:true});

@@ -141,7 +141,7 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
       return {sports:read('.befn-phonebar-sports a'),tabs:read('.befn-mobile-tabs a')};
     });
     assert.deepEqual(nav.sports.map(n=>n.label),['Boxing','MMA','Sumo'],'Phone sports row: '+JSON.stringify(nav.sports));
-    assert.deepEqual(nav.tabs.map(n=>n.label),['Overview','Fights','Fighters','Analysis'],'Phone section tabs: '+JSON.stringify(nav.tabs));
+    assert.deepEqual(nav.tabs.map(n=>n.label),['Overview','News','Fights','Fighters','Analysis'],'Phone section tabs: '+JSON.stringify(nav.tabs));
     for(const row of [nav.sports,nav.tabs]){
       assert.ok(row.every((item,i)=>item.scroll<=item.client+2&&item.left>=-1&&item.right<=item.viewport+1&&item.height>=44&&
         (i===0||item.left>=row[i-1].right-2)),
@@ -158,13 +158,13 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
   await page.locator('[data-directory-division="Juryo"]').click();
   await page.locator('#sumo-search').fill('Onosato');
   assert.equal(await page.locator('.sumo-empty-search').count(),1,'Conflicting division search has a scoped empty state');
-  assertContains(await page.locator('.sumo-empty-search').innerText(),'Juryo','Search names selected division');
+  assertContains(await page.locator('.sumo-empty-search').innerText(),'Jūryō','Search names selected division');
   await page.locator('[data-directory-reset]').click();
   assert.equal(await page.locator('#directory-results .directory-card').count(),1,'Search all keeps Onosato query and reveals match');
   await page.locator('#sumo-search').fill('');
   await page.locator('[data-directory-division="Makushita"]').click();
   assert.equal(await page.locator('#directory-results .directory-card').count(),24);
-  assertContains(await page.locator('#directory-results').innerText(),'120 matching current wrestlers','Makushita filter');
+  assertContains(await page.locator('#directory-results').innerText(),'of 120','Makushita filter');
   await page.locator('[data-directory-layout="list"]').click();
   assert.equal(await page.locator('.directory-grid.is-list .directory-card').count(),24,
     'Compact directory keeps all currently filtered rikishi');

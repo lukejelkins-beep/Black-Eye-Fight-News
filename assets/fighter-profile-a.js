@@ -154,6 +154,35 @@
  // The profile id a card name opens. A roster or UFC profile wins; otherwise a basic one when BEFN holds the name.
  function idFor(name,kind){const s=slugOf(name);return s&&(kind==="mma"||kind==="boxing")?kind+"--"+s:"";}
 
+ // ---------- UFC titles ----------
+ // Undisputed UFC reigns (data/ufc-former-champions.json, via fighter-insights.js) as Honours lines (owner, 1 Dec 2026:
+ // "former champion and the belt and weight class(es)"). One line per division, oldest first, each win with its month and
+ // the event of the fight that won it, taken from the fighter's own UFC fights (a win within two days of the reign's
+ // start, since sources date some cards a day apart); failing that, a numbered UFC event the list names; else no event.
+ // The division the fighter holds now (currentDiv) is split off as "current". Interim reigns are never shown.
+ const ISO=/^\d{4}-\d{2}-\d{2}$/;
+ function titleEvent(won,listed,fights){
+  const t=Date.parse(won+"T12:00:00Z");
+  const f=(fights||[]).find(x=>x&&x.outcome==="W"&&x.event&&ISO.test(String(x.date))&&Math.abs(Date.parse(x.date+"T12:00:00Z")-t)<=2*864e5);
+  const num=s=>(/\bUFC (\d+)\b/.exec(String(s||""))||[])[0]||"";
+  if(f)return num(f.event)||(root.BEFNEventTitle||(x=>x))(f.event);
+  return num(listed);
+ }
+ function titleLines(entry,fights,currentDiv){
+  const by=new Map();
+  const reigns=(entry&&Array.isArray(entry.undisputed)?entry.undisputed:[]).filter(r=>r&&ISO.test(String(r.won||""))&&r.division&&r.label);
+  for(const r of reigns.sort((a,b)=>String(a.won).localeCompare(String(b.won)))){
+   if(!by.has(r.division))by.set(r.division,{division:r.division,label:String(r.label),wins:[]});
+   by.get(r.division).wins.push({won:r.won,event:titleEvent(r.won,r.event,fights)});
+  }
+  const current=currentDiv&&by.get(currentDiv)||null;
+  if(current)by.delete(currentDiv);
+  return {current,former:[...by.values()]};
+ }
+ // "won Feb 2024 · UFC 298"; "won again Dec 2018 · UFC 232"; "from Sep 2026" when no fight or event dates it.
+ const monthOf=d=>MONTHS[+String(d).slice(5,7)-1]+" "+String(d).slice(0,4);
+ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" · "+w.event:"from "+monthOf(w.won));
+
  // ---------- the model ----------
  function winLoss(list){
   const w=list.filter(x=>x==="W").length,l=list.filter(x=>x==="L").length,d=list.filter(x=>x==="D").length;
@@ -204,8 +233,12 @@
   if(ufc){
    const stage=ins.pills.find(p=>p.stage||["Contender","Prospect"].includes(p.text));
    const ranked=ins.pills.map(p=>/^UFC #(\d+)\s/.exec(p.text)).find(Boolean);
-   if(ins.pills.some(p=>p.text==="Champion"))status={type:"champion",division};
+   const champ=ins.pills.some(p=>p.text==="Champion");
+   if(champ)status={type:"champion",division};
    else if(ranked)status={type:"rank",rank:+ranked[1],division,contender:!!stage&&stage.text==="Title contender"};
+   // Former UFC titles (owner, 1 Dec 2026): first in Honours, under a current title and above a ranking.
+   const t=ins.titles?titleLines(ins.titles.entry,ins.titles.fights,champ?ins.divisionSlug:""):null;
+   if(t&&(t.current||t.former.length))status={...(status||{type:"none"}),titles:t};
    if(stage&&!(status&&status.contender))meta.push(stage.text);
    if(unbeaten.length)meta.push("Unbeaten");
    for(const p of ins.pills)if(/^Age \d+$/.test(p.text))meta.push(p.text);
@@ -243,7 +276,7 @@
    crumb:[kind==="boxing"?"Boxing":"MMA",kind==="boxing"?"":promotion,division].filter(Boolean).join(" · "),
    eyebrow:[kind==="boxing"?"Boxing":promotion||"MMA",division].filter(Boolean).join(" · "),
    record:rec?rec.text:"",recordSmall:rec&&rec.kos!==null?rec.kos+" KOs":rec?recordLabel:"",
-   pills,status,meta,next,rating:ufc?ins.rating:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
+   pills,status,meta,next,rating:ufc?ins.rating:null,careerHighs:ufc?ins.careerHighs||null:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
    keyNumbers:keys,recent,fights,skills:ufc?ins.skills:(ins&&ins.ratings||[]).map(r=>({label:r.label,score:r.score})),
    credentials:ins&&ins.credentials||"",about};
  }
@@ -267,7 +300,9 @@
  }
  function fightRow(r,h,full){
   const meta=[r.method,dateText(r.date),r.event].filter(Boolean).join(" · ");
-  return '<li class="befn-pa-fight">'+chip(r.outcome)+oppFace(r.opponent,h)+
+  // The row's chip says how it ended (owner, 1 Dec 2026), like the last-five tiles; its colour gives the result.
+  const how=r.outcome==="NC"?"NC":(r.outcome==="W"||r.outcome==="L")&&methodShort(r.method)||r.outcome;
+  return '<li class="befn-pa-fight"><b class="befn-pa-chip is-'+(r.outcome==="W"?"w":r.outcome==="L"?"l":r.outcome==="NC"?"nc":"d")+'" aria-label="'+esc(tileWords(r.outcome,r.method))+'">'+esc(how)+'</b>'+oppFace(r.opponent,h)+
    '<span class="befn-pa-fight-main"><strong>vs '+esc(r.opponent)+'</strong>'+(meta?'<small>'+esc(meta)+'</small>':'')+
    (full&&r.record?'<small>Record after: '+esc(r.record)+'</small>':'')+'</span>'+
    (r.band?'<em class="befn-pa-band is-'+esc(r.band.toLowerCase())+'">'+esc(r.band)+' opponent</em>':'')+'</li>';
@@ -287,6 +322,16 @@
    // place in their division under it. What the number means is in "How the rating works", not repeated here.
    // One decimal (owner, 29 Nov 2026): whole numbers left many fighters looking tied.
    const score=Number.isFinite(r.value)?r.value.toFixed(1):r.value;
+   // A fighter who has left the UFC (owner, 30 Nov 2026): the score after their last UFC fight and their career high,
+   // never a place in today's division.
+   if(r.retired){
+    const hi=m.careerHighs&&m.careerHighs.score;
+    return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN score '+esc(score)+' out of 100 at their last UFC fight"><span class="befn-pa-label">BEFN score at last UFC fight</span>'+
+     '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(score)+'<small>/100</small></strong>'+
+     (r.asOfFight?'<p class="befn-pa-standing">After '+esc(monthYear(r.asOfFight))+'</p>':'')+
+     (hi?'<p class="befn-pa-standing befn-pa-divrank"><b>Career high '+esc((+hi[0]).toFixed(1))+' · '+esc(monthYear(hi[1]))+'</b></p>':'')+'</div>'+
+     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
+   }
    return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN score '+esc(score)+' out of 100"><span class="befn-pa-label">BEFN score'+(Number.isInteger(r.fights)&&r.fights<5?' · <em class="befn-early">Early</em>':'')+'</span>'+
     '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(score)+'<small>/100</small></strong>'+
     (r.divRank&&r.divOf&&m.division?'<p class="befn-pa-standing befn-pa-divrank"><b>#'+esc(r.divRank)+' of '+esc(r.divOf)+' '+esc(divWord(m.division,true))+'</b></p>':'')+
@@ -330,16 +375,15 @@
   const group=m.rating?.pool==="women"?"women":"men";
   if(pct&&m.rating?.provisional)return '<section class="befn-pa-sec befn-pa-skills"><h3>Percentiles</h3><p class="befn-pa-note">Striking, wrestling, grappling and results percentiles appear after 3 UFC fights with full statistics.</p></section>';
   // Percentiles print as a plain number (87 = better than 87 in 100); only the win chance carries "%" (owner, 28 Nov 2026).
-  return '<section class="befn-pa-sec befn-pa-skills"><h3>'+(pct?'Percentiles <small>better than this many in 100 rated UFC '+group+'</small>':'BEFN ratings')+'</h3>'+
+  const then=m.rating&&m.rating.retired;
+  return '<section class="befn-pa-sec befn-pa-skills"><h3>'+(pct?'Percentiles <small>'+(then?'at their last UFC fight, better than this many in 100 rated UFC '+group+' then':'better than this many in 100 rated UFC '+group)+'</small>':'BEFN ratings')+'</h3>'+
    m.skills.map(s=>'<div class="befn-pa-meter"><div><span>'+esc(s.label)+'</span><b>'+(pct?esc(Math.max(1,Math.min(99,Math.round(+s.score)))):esc(s.score)+' / 100')+'</b></div>'+
     '<i role="meter" aria-label="'+esc(s.label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+esc(s.score)+'"><s style="width:'+Math.max(2,Math.min(100,+s.score))+'%"></s></i></div>').join("")+
-   (pct&&m.skills.some(s=>s.label==="Form")?'<p class="befn-pa-note">Form is how well they have gone in their recent UFC fights, against other active fighters; the BEFN rating is their whole UFC career.</p>':'')+
-   (pct?'<p class="befn-pa-note"><button type="button" class="befn-pa-link" data-pa-tab="stats" data-pa-open-how>How the rating works</button></p>':
-    '<p class="befn-pa-note">BEFN’s estimate from the record and results on file.</p>')+'</section>';
+   (pct?'<p class="befn-pa-note"><button type="button" class="befn-pa-link" data-pa-tab="stats" data-pa-open-how>How the rating works</button></p>':'')+'</section>';
  }
  // How the rating is built (rule 5, nothing hidden): results and skills, then age, then height, in points of win chance.
  function buildHTML(m){
-  const r=m.rating,p=r&&!r.provisional&&r.parts;
+  const r=m.rating,p=r&&!r.provisional&&!r.retired&&r.parts;
   if(!p)return "";
   const sg=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(1);
   const row=(l,v,n)=>'<div class="befn-pa-bu"><span>'+esc(l)+'</span><b>'+esc(v)+'</b><small>'+esc(n)+'</small></div>';
@@ -350,6 +394,19 @@
    '<div class="befn-pa-bu is-total"><span>BEFN rating</span><b>'+esc(p.total.toFixed(1))+'%</b></div>'+
    '<details class="befn-pa-why"><summary>Why this number moves without a fight</summary><p>Every rating is re-measured each week against the whole roster. '+
    'A year or more out of the cage pulls a rating back toward average, the age effect grows each birthday, and new results for past opponents change what beating them was worth.</p></details></section>';
+ }
+ // Career highs (owner, 30 Nov 2026, retired fighters): the best BEFN score, skill and results percentiles and rank
+ // they reached while rated, each with its date; as of then, against the UFC fighters active at the time.
+ function highsHTML(m){
+  const h=m.careerHighs;
+  if(!h||!(m.rating&&m.rating.retired))return "";
+  const when=x=>monthYear(x);
+  const row=(l,v,n)=>'<div class="befn-pa-bu"><span>'+esc(l)+'</span><b>'+esc(v)+'</b><small>'+esc(n)+'</small></div>';
+  const pct=(k,l)=>h[k]?row(l,String(Math.max(1,Math.min(99,Math.round(+h[k][0])))),when(h[k][1])):"";
+  const rows=(h.score?row("BEFN score",(+h.score[0]).toFixed(1),when(h.score[1])):"")+
+   (h.rank?row("Best rank","#"+h.rank[0]+(h.rank[1]?" of "+h.rank[1]:""),when(h.rank[2])+" · all rated UFC "+(m.rating.pool==="women"?"women":"men")):"")+
+   pct("striking","Striking")+pct("wrestling","Wrestling")+pct("grappling","Grappling")+pct("results","Results");
+  return rows?'<section class="befn-pa-sec befn-pa-build befn-pa-highs"><h3>Career highs <small>best while rated</small></h3>'+rows+'</section>':"";
  }
  function ordinal(n){n=+n;const t=n%100,o=n%10;return n+(t>=11&&t<=13?"th":o===1?"st":o===2?"nd":o===3?"rd":"th");}
  // Score history (owner, 29 Nov 2026): the BEFN score after every UFC fight, on a time axis, with the peak marked.
@@ -376,7 +433,7 @@
   const rdots=pts.map((p,i)=>!p[3]?'':'<span class="befn-pa-rdot is-'+(p[3]==="W"?"w":p[3]==="L"?"l":"d")+(p[4]?" is-title":"")+'" style="left:'+X(i).toFixed(2)+'%;top:'+Y(p[1]).toFixed(2)+'%"></span>').join("");
   const anyTitle=pts.some(p=>p[4]);
   return '<section class="befn-pa-sec befn-pa-hist"><h3>BEFN score after each UFC fight</h3>'+
-   (peak?'<p class="befn-pa-peak">Peak <b>'+esc(peak[1].toFixed(1))+'</b> · '+esc(monthYear(peak[0]))+' <span>Now '+esc(pts[last][1].toFixed(1))+'</span></p>':'')+
+   (peak?'<p class="befn-pa-peak">Peak <b>'+esc(peak[1].toFixed(1))+'</b> · '+esc(monthYear(peak[0]))+' <span>'+(m.rating.retired?'Final ':'Now ')+esc(pts[last][1].toFixed(1))+'</span></p>':'')+
    '<div class="befn-pa-chart" data-pa-chart=\''+esc(JSON.stringify(data))+'\' aria-hidden="true">'+
     '<svg viewBox="0 0 100 100" preserveAspectRatio="none">'+
      (lo<50&&hi>50?'<line class="befn-pa-havg" x1="0" x2="100" y1="'+Y(50).toFixed(2)+'" y2="'+Y(50).toFixed(2)+'"/>':'')+
@@ -397,7 +454,7 @@
   // One latest fight; the rest are a tap away on the Fights tab (owner, 28 Nov 2026: no double-up).
   const more=fightsPanelHTML(m,h)?'<button type="button" class="befn-pa-more" data-pa-tab="fights">All fights ›</button>':"";
   const fights=m.recent.length?'<section class="befn-pa-sec befn-pa-recent"><h3>Latest fight'+more+'</h3><ul class="befn-pa-fights">'+fightRow(m.recent[0],h)+'</ul></section>':"";
-  const skills=buildHTML(m)+skillsHTML(m);
+  const skills=buildHTML(m)+highsHTML(m)+skillsHTML(m);
   return keysHTML(m)+historyHTML(m)+(fights||skills?'<div class="befn-pa-two'+(fights&&skills?'':' is-one')+'">'+fights+skills+'</div>':"");
  }
  const overviewNewsHTML=h=>h.newsOne?'<div class="befn-pa-news1">'+h.newsOne+(h.news&&h.news!==h.newsOne?'<button type="button" class="befn-pa-more" data-pa-tab="news">All news ›</button>':"")+'</div>':"";
@@ -462,14 +519,23 @@
  // Honours (owner, 30 Nov 2026: option C, "I like it"): the UFC title (the belt picture) or official rank first, then
  // the credentials that assets/fighter-credentials.js draws into [data-befn-top-credentials]. Empty: not shown.
  const HON_IMG="assets/img/honours/";
+ // A mask url() resolves inside assets/*.css, so it must be absolute (else assets/assets/img/... 404s).
+ const absUrl=p=>typeof document!=="undefined"&&document.baseURI?new URL(p,document.baseURI).href:"/"+p;
  function statusHTML(m){
   const s=m.status;
   if(!s)return "";
-  const div=s.division?divWord(s.division):"";
-  if(s.type==="champion")return '<div class="befn-hon-row befn-hon-status is-champion">'+
-   '<span class="befn-hon-pic is-belt is-shine" style="--hon-mask:url('+HON_IMG+'ufc-belt.webp)"><img src="'+HON_IMG+'ufc-belt.webp" alt="UFC championship belt" width="84" height="54" decoding="async"></span>'+
-   '<div class="befn-hon-text"><b>UFC champion</b><small>'+(div?esc(cap(div))+' · ':'')+'<i>current</i></small></div></div>';
-  return '<div class="befn-hon-row befn-hon-status is-rank"><span class="befn-hon-mark is-rank" aria-hidden="true">#'+esc(s.rank)+'</span>'+
+  const div=s.division?divWord(s.division):"",t=s.titles;
+  const belt=shine=>'<span class="befn-hon-pic is-belt'+(shine?' is-shine" style="--hon-mask:url('+absUrl(HON_IMG+'ufc-belt.webp')+')"':'"')+'><img src="'+HON_IMG+'ufc-belt.webp" alt="UFC championship belt" width="84" height="54" decoding="async"></span>';
+  // The current reign first; an earlier reign in the same division under it.
+  const cur=t&&t.current?'<small class="befn-hon-reign">'+t.current.wins.slice().reverse().map((w,i)=>esc(i?"earlier reign, "+winText(w):winText(w))).join('<br>')+'</small>':'';
+  // Former titles (owner, 1 Dec 2026): the same belt picture with no light sweep, so current and former read differently.
+  const former=t&&t.former.length?'<div class="befn-hon-row befn-hon-status is-former">'+belt(false)+
+   '<div class="befn-hon-text"><b>Former UFC champion</b><ul class="befn-hon-reigns">'+t.former.map(d=>
+    '<li><span class="befn-hon-div">'+esc(cap(divWord(d.label)))+'</span> <span>'+d.wins.map((w,i)=>'<span class="befn-hon-win">'+esc(winText(w,i>0))+'</span>').join(' · ')+'</span></li>').join('')+'</ul></div></div>':'';
+  if(s.type==="champion")return '<div class="befn-hon-row befn-hon-status is-champion">'+belt(true)+
+   '<div class="befn-hon-text"><b>UFC champion</b><small>'+(div?esc(cap(div))+' · ':'')+'<i>current</i></small>'+cur+'</div></div>'+former;
+  if(s.type!=="rank")return former;
+  return former+'<div class="befn-hon-row befn-hon-status is-rank"><span class="befn-hon-mark is-rank" aria-hidden="true">#'+esc(s.rank)+'</span>'+
    '<div class="befn-hon-text"><b>'+(s.contender?'Title contender':'Ranked #'+esc(s.rank))+'</b><small>UFC '+esc(div||"")+' ranking</small></div></div>';
  }
  function honoursCellHTML(m){
@@ -485,7 +551,7 @@
   if(data.loading||typeof fetch!=="function")return data.loading||Promise.resolve();
   const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
   data.loading=Promise.all([get("data/results.json"),get("data/upcoming-cards.json"),get("data/ufc-cutout-register.json"),
-   get("data/boxing-cutout-register.json"),get("data/mma-cutout-register.json"),get("data/ufc-fighter-countries.json"),get("data/ufc-fighter-gyms.json")]).then(([r,u,c1,c2,c3,cc,gg])=>{
+   get("data/boxing-cutout-register.json"),get("data/mma-cutout-register.json"),get("data/ufc-fighter-countries.json"),get("data/ufc-fighter-gyms.json"),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null]).then(([r,u,c1,c2,c3,cc,gg])=>{
    data.countries=cc&&cc.schema===1&&cc.fighters||null;
    data.gyms=gg&&gg.schema===1&&gg.fighters||null;
    data.results=r&&Array.isArray(r.results)?r:null;data.upcoming=u&&Array.isArray(u.events)?u:null;
@@ -509,16 +575,14 @@
   if(f)basics.set(id,f);
   return f;
  }
- // Hero picture: a cut-out where the register approves one, else BEFN's local photo, else the roster photo.
+ // Hero picture (owner decision 7, 1 Dec 2026): the fighter's standard cut-out at 224x280 (assets/cutout-std.js), from the
+ // sport's own set. A fighter without one leaves the space empty: no photograph, no initials, no "Photo unavailable".
  function pictureFor(f,m){
-  const slug=m.slug,cut=m.kind==="boxing"?data.cuts.boxing:m.ufc?data.cuts.ufc:data.cuts.mma;
-  if(cut&&cut[slug]&&cut[slug].ok===true)return {src:"assets/img/"+(m.kind==="boxing"?"boxing":m.ufc?"ufc":"mma")+"-cutouts/"+slug+".webp",cut:true};
-  const local=root.BEFNLocalImages&&root.BEFNLocalImages.url(f.name,"portrait");
-  if(local)return {src:local,cut:false};
-  if(!f.basic&&!f.noPortrait&&typeof f.photo==="string"&&/^https:\/\//.test(f.photo))return {src:f.photo,cut:false};
-  return null;
+  const S=root.BEFNCutoutStd,sets=m.kind==="boxing"?["boxing"]:m.ufc?["ufc","champion"]:["mma"],src=S&&m.slug?S.first(sets,m.slug,"l"):"";
+  return src?{src,cut:true}:null;
  }
  function portraitHTML(name,pic){
+  if(!pic)return '<div class="befn-pa-portrait is-empty" aria-hidden="true"></div>';
   return '<div class="befn-portrait-slot befn-pa-portrait" data-fighter-portrait="'+esc(name)+'" data-portrait-state="fallback">'+
    '<div class="befn-portrait-fallback" role="img" aria-label="Photograph unavailable for '+esc(name)+'"><strong aria-hidden="true">'+esc(initials(name))+'</strong><span aria-hidden="true">Photo unavailable</span></div>'+
    (pic?'<img loading="eager" src="'+esc(pic.src)+'" alt="Photograph of '+esc(name)+'"'+(pic.cut?'':' referrerpolicy="no-referrer"')+'>':'')+'</div>';
@@ -551,6 +615,7 @@
   dialog.querySelector("#fighter-dialog-content").innerHTML=shellHTML(f,m,h);
   const hero=dialog.querySelector(".befn-pa-hero");
   hero.classList.toggle("has-cutout",!!(pic&&pic.cut));
+  hero.classList.toggle("no-pic",!pic);
   hero.dataset.paPicSrc=pic?pic.src:"";
   heroFlag(hero,f,m,pic);
   dialog.dataset.paTab="overview";
@@ -578,7 +643,7 @@
   if(nextSlot&&nextSlot.dataset.paHtml!==nextNew){nextSlot.innerHTML=nextNew;nextSlot.dataset.paHtml=nextNew;}
   const pic=pictureFor(f,m),hero=pa.querySelector(".befn-pa-hero");
   if(pic&&hero.dataset.paPicSrc!==pic.src){
-   hero.dataset.paPicSrc=pic.src;hero.classList.toggle("has-cutout",pic.cut);
+   hero.dataset.paPicSrc=pic.src;hero.classList.toggle("has-cutout",pic.cut);hero.classList.remove("no-pic");
    pa.querySelector("[data-pa-pic]").innerHTML=portraitHTML(f.name,pic);
   }
   heroFlag(hero,f,m,pic);
@@ -744,7 +809,7 @@
    e.preventDefault();select(tab.closest(".befn-pa"),tabs[next].dataset.paTab,true);
   });
  }
- const api={slugOf,promoName,sportOfId,parseRecord,dateText,daysBetween,countdownText,dayDateText,nextHTML,dropInitials,fightsFor,nextFightFor,boxingBelts,basicProfile,idFor,model,shellHTML,
+ const api={titleLines,titleEvent,statusHTML,slugOf,promoName,sportOfId,parseRecord,dateText,daysBetween,countdownText,dayDateText,nextHTML,dropInitials,fightsFor,nextFightFor,boxingBelts,basicProfile,idFor,model,shellHTML,
   render,layout,absorb,basicFor,load,select,_data:data};
  root.BEFNProfileA=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;

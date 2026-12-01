@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { build, referencedDataFiles, DATA_DIRS, OPTIONAL_DATA } from '../scripts/build-site.mjs';
+import { build, referencedDataFiles, DATA_DIRS, OPTIONAL_DATA, SOURCE_ONLY } from '../scripts/build-site.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const out = mkdtempSync(join(tmpdir(), 'befn-dist-'));
@@ -66,12 +66,27 @@ test('internal files and research data stay off the public site', () => {
   assert.ok(published.every(name => name.endsWith('.json') || allowedDirs.has(name)), published.join(', '));
   // 44 -> 45 on 28 Nov 2026: data/ufc-fighter-gyms.json (UFC profile "Trains at" line) is a referenced file.
   // 45 -> 46 on 28 Nov 2026: data/ufc-cutout-head-metrics.json (head measurements for consistent cut-outs).
-  assert.ok(published.filter(name => name.endsWith('.json')).length <= 46, 'only referenced data files are published');
+  // 46 -> 47 on 1 Dec 2026: data/ufc-former-champions.json (belt picture beside former champions on the boards).
+  // 47 -> 48 on 1 Dec 2026: data/cutout-standard-index.json (which fighters have a standard cut-out, assets/cutout-std.js);
+  // its full register, data/cutout-standard-register.json, is not referenced and stays off the site.
+  // 48 -> 49 on 1 Dec 2026: data/removed-bout-reasons.json (editorial reasons under "Off this card", assets/upcoming-cards.js).
+  // 49 -> 50 on 1 Dec 2026: data/live-results.json (automated live results while a UFC card is on, assets/live-event.js).
+  assert.ok(published.filter(name => name.endsWith('.json')).length <= 50, 'only referenced data files are published');
+  assert.ok(!existsSync(join(out, 'data', 'cutout-standard-register.json')), 'the standard cut-out register stays off the site');
   // Widening allowedDirs must not let a research file ride along inside a published folder:
   // only the files a page actually asks for are copied.
   for (const ref of ['data/sumo/official-portrait-research.json', 'data/sumo/portrait-intake-status.json']) {
     if (existsSync(join(ROOT, ref))) assert.ok(!existsSync(join(out, ref)), ref + ' must not be published');
   }
+});
+
+// 1 Dec 2026 (owner: "old cut-out folders are removed once every page is switched"): the old per-sport cut-outs stay in
+// the repository as scripts/standardise-cutouts.py's input, but only the standard set is published.
+test('the old cut-out folders stay in the repository but off the site; the standard set is published', () => {
+  assert.deepEqual([...SOURCE_ONLY].sort(), ['assets/img/boxing-cutouts', 'assets/img/mma-cutouts', 'assets/img/ufc-cutouts']);
+  for (const dir of SOURCE_ONLY) assert.ok(!existsSync(join(out, dir)), dir + ' must not be published');
+  assert.ok(existsSync(join(out, 'assets', 'img', 'cutouts-std', 'ufc')), 'the standard cut-outs are published');
+  assert.ok(existsSync(join(out, 'assets', 'img', 'ufc-champions')), 'the belt portraits are still published');
 });
 
 test('derived per-fighter statistics are published, JSON only', () => {
@@ -91,8 +106,14 @@ test('derived per-fighter statistics are published, JSON only', () => {
 // 44 -> 84 MB, #487); kimarite 54, Sumo portraits 43, data 52. The 200 MB line would have tripped
 // on the next photo batch. 260 MB keeps about 30% headroom, as before: room for more approved
 // photos, small enough that an unintended folder (raw research, video masters) still trips it.
+// 2026-11-30: 276 MB before cut-outs, about 315 MB with them, after the owner approved ESPN headshots
+// for 1,118 retired UFC fighters (portrait, card and thumbnail crops about 21 MB, cut-outs about
+// 39 MB) on top of the retired fighters' profile files (data/ufc-stats/departed, #655/#656).
+// 410 MB keeps the same ~30% headroom.
+// 2026-12-01: 392 MB with the standard cut-outs (#683/#686) beside the old ones; about 323 MB once the old
+// per-sport cut-out folders became source-only (about 69 MB off). The 410 MB line stays.
 test('the build does not grow unexpectedly', () => {
-  assert.ok(report.megabytes < 260, `dist is ${report.megabytes} MB; if this growth is intended, raise the limit deliberately`);
+  assert.ok(report.megabytes < 410,`dist is ${report.megabytes} MB; if this growth is intended, raise the limit deliberately`);
 });
 
 test.after(() => rmSync(out, { recursive: true, force: true }));

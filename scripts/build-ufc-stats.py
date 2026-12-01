@@ -1017,6 +1017,41 @@ def apply_history(fights: list, skipped: dict, history: dict | None = None) -> l
     return added
 
 
+ROUND_OVERRIDES = DATA / "ufc-round-overrides.json"
+
+
+def apply_round_overrides(fights: list, skipped: dict, doc: dict | None = None) -> int:
+    """Use UFCStats' rounds for the few fights whose archived rounds are known to be wrong (data/ufc-round-overrides.json,
+    each entry reviewed with its reason; owner, 1 Dec 2026: "Prefer UFCStats"). The archive file is the collector's and
+    is never edited. A fight is matched by date and both fighters' names; its rounds are replaced only when the override
+    measures every round fought, in five-minute rounds. Unlike history-filled rounds these feed the ratings: they
+    correct numbers the ratings already read."""
+    if doc is None:
+        try:
+            doc = json.loads(ROUND_OVERRIDES.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return 0
+    fields, done = doc.get("fields") or [], 0
+    for o in (doc.get("fights") or {}).values():
+        for f in fights:
+            if str(f["date"])[:10] != o["date"]:
+                continue
+            names = (name_keys(f["a"]["name"]), name_keys(f["b"]["name"]))
+            ka, kb = name_keys(o["fighterA"]), name_keys(o["fighterB"])
+            if names[0] & ka and names[1] & kb:
+                swap = False
+            elif names[0] & kb and names[1] & ka:
+                swap = True
+            else:
+                continue
+            rounds = history_rounds(o, fields, swap, f.get("endRound") or o.get("round"), f.get("endTime") or o.get("time"))
+            if rounds:
+                f["rounds"], f["statsComplete"], f["roundsOverride"] = rounds, True, "ufcstats"
+                done += 1
+    skipped["roundOverrides"] = done
+    return done
+
+
 def is_rated(fight: dict) -> bool:
     """False for a certified result-only win, loss or draw (certified_result_only_bouts) and for a fight added from the
     UFC history (apply_history): neither ever feeds a rating."""
@@ -1124,6 +1159,7 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
     fights += results_only_fights(results_rows(), bouts, archive, collected_to, skipped, showcases)
     fights += certified_no_contests(fights, skipped)
     fights += certified_result_only_bouts(fights, skipped)
+    apply_round_overrides(fights, skipped)
     if history:
         fights += apply_history(fights, skipped)
     skipped["breakdownRoundsRepaired"] = apply_breakdown_repairs(fights, load_repairs()) if repairs else 0
@@ -1544,14 +1580,37 @@ def rating_changes(ratings: dict, as_of: dt.date) -> dict:
     return out
 
 
-def board_value(window: dict, source: str, stat: str):
+# Percentage boards need volume behind the percentage, not only fights (owner, 1 Dec 2026: the takedown defence top 10
+# was all 100% from three-fight careers; owner chose a minimum of attempts). Board-only: the ratings keep their own
+# minimums in aggregate(). Minimums are for a whole career and scale down for the shorter windows, so those boards
+# are not emptied.
+BOARD_MIN_ATTEMPTS = {
+    "tdAcc": ("own", "takedownAttempts", 20),   # takedowns tried
+    "tdDef": ("opp", "takedownAttempts", 20),   # opponents' takedown attempts faced
+    "strAcc": ("own", "sigAttempted", 300),     # significant strikes thrown
+    "strDef": ("opp", "sigAttempted", 300),     # significant strikes thrown at them
+}
+BOARD_MIN_WINS = 6             # finish share: UFC wins
+BOARD_MIN_JUDGED_ROUNDS = 27   # rounds won on the cards: judge-rounds (3 judges each), three judged 3-round fights
+BOARD_WINDOW_SCALE = {"career": 1.0, "l36": 0.75, "l24": 0.6, "last5": 0.5, "l12": 0.35}
+
+
+def board_minimum(base: int, window_key: str, floor: int) -> int:
+    return max(floor, round(base * BOARD_WINDOW_SCALE.get(window_key, 1.0)))
+
+
+def board_value(window: dict, source: str, stat: str, window_key: str = "career"):
     if source == "rate":
         value = (window.get("rates") or {}).get(stat)
+        need = BOARD_MIN_ATTEMPTS.get(stat)
+        if need and ((window.get("totals") or {}).get(need[0]) or {}).get(need[1], 0) < \
+                board_minimum(need[2], window_key, 3 if need[1] == "takedownAttempts" else 10):
+            value = None
     elif source == "window":
-        value = window.get(stat) if (window.get("W") or 0) >= 3 else None   # finish share needs 3+ wins
+        value = window.get(stat) if (window.get("W") or 0) >= board_minimum(BOARD_MIN_WINS, window_key, 3) else None
     else:
         judging = window.get("judging") or {}
-        value = judging.get(stat) if (judging.get("roundsScored") or 0) >= 9 else None  # 3+ judged fights' worth
+        value = judging.get(stat) if (judging.get("roundsScored") or 0) >= board_minimum(BOARD_MIN_JUDGED_ROUNDS, window_key, 18) else None
     return round(value, 3) if isinstance(value, (int, float)) else None
 
 
@@ -1563,6 +1622,17 @@ def rating_row(position: int, r: dict) -> list:
             *[r["skills"][k].get("score") for k in ufc_ratings.SKILLS], (r.get("results") or {}).get("score")]
 
 
+def ufc_record(history: list) -> list:
+    """[W, L, D, NC] over the fighter's UFC fights in the data, shown beside the name on the boards (owner, 1 Dec 2026:
+    the record, with draws and no contests only when there are any, in place of the fight count)."""
+    out = [0, 0, 0, 0]
+    for f in history:
+        i = {"W": 0, "L": 1, "D": 2, "NC": 3}.get(f.get("outcome"))
+        if i is not None:
+            out[i] += 1
+    return out
+
+
 def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_windows: dict | None = None,
                        changes: dict | None = None) -> dict:
     """Compact leaderboard file: fighters once, then per-window rows of values (null = not measured)."""
@@ -1572,7 +1642,7 @@ def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_win
     for slug in slugs:
         c = computed[slug]
         fighters.append([slug, c["entry"]["name"], c["divisionSlug"], c["listed"].get("rank"),
-                         bool(c["listed"].get("champion"))])
+                         bool(c["listed"].get("champion")), True, None, ufc_record(c["history"])])
     windows = {}
     for key in BOARD_WINDOWS:
         rows = []
@@ -1580,7 +1650,7 @@ def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_win
             w = computed[slug]["windows"].get(key) or aggregate(window_fights(computed[slug]["history"], as_of, key))
             if (w.get("statFights") or 0) < BOARD_MIN_FIGHTS or (w.get("cageSeconds") or 0) < BOARD_MIN_SECONDS:
                 continue
-            values = [board_value(w, source, stat) for stat, *_rest, source in BOARD_STATS]
+            values = [board_value(w, source, stat, key) for stat, *_rest, source in BOARD_STATS]
             if any(v is not None for v in values):
                 rows.append([position[slug], w["statFights"], *values])
         windows[key] = rows
@@ -1610,7 +1680,8 @@ def build_leaderboards(computed: dict, ratings: dict, as_of: dt.date, rating_win
                     "career": "UFC career"},
         "stats": [{"id": i, "label": l, "group": g, "unit": u, "lowerIsBetter": lb} for i, l, g, u, lb, _ in BOARD_STATS],
         "divisions": dict(sorted(labels.items())),
-        "fighterFields": ["slug", "name", "divisionSlug", "officialRank", "champion"],
+        # active and lastYear match the All-time file's fields once shaped (assets/fighter-insights.js shapeAll).
+        "fighterFields": ["slug", "name", "divisionSlug", "officialRank", "champion", "active", "lastYear", "record"],
         "fighters": fighters,
         "rowFields": ["fighter", "statFights", *[b[0] for b in BOARD_STATS]],
         "rows": windows,
@@ -1695,11 +1766,72 @@ def departed_histories(per_fighter: dict, computed: dict) -> dict:
     return out
 
 
+CAREER_HIGHS_FILE = DATA / "ufc-career-highs.json"
+# Career-high boards in the All-time view (owner, 1 Dec 2026): the best value each fighter reached while rated, after any
+# UFC fight since UFC 28 (scripts/build-ufc-retired-ratings.py writes data/ufc-career-highs.json). id, label, unit, key,
+# basis. Peak skill percentiles are left out: every fighter who was ever the best in the roster at something reaches
+# 99.9, so 130-150 fighters tied at the top of each of those boards. Counts of UFC fights after which a fighter was
+# #1 (overall, or in a skill) take their place (bracket: the fighter's UFC fights). A count missing from an older
+# highs file leaves that board empty, and an empty board is not shown.
+HIGH_STATS = (
+    ("scoreHigh", "Peak BEFN score", "chance", "score", "high"),
+    ("numberOneFights", "Fights as BEFN's #1", "count", "rankOne", "top"),
+    # The same in each skill (owner, 1 Dec 2026, in place of peak skill percentiles): UFC fights after which the fighter
+    # had the best score of all established fighters of their pool in that skill.
+    ("strikingOneFights", "Fights as the #1 striker", "count", "strikingOne", "top"),
+    ("grapplingOneFights", "Fights as the #1 grappler", "count", "grapplingOne", "top"),
+    ("wrestlingOneFights", "Fights as the #1 wrestler", "count", "wrestlingOne", "top"),
+    ("resultsOneFights", "Fights with the #1 results", "count", "resultsOne", "top"),
+)
+FACT_FALL_MIN_PEAK = 70   # "biggest fall": only careers that peaked at 70 or more, so a fall means a fall from the top
+
+
+def month_year(day: str) -> str:
+    d = parse_date(day)
+    return d.strftime("%b %Y") if d else ""
+
+
+def highs_facts(fighters: list, highs: dict) -> list:
+    """Record-book facts from the career highs (owner, 1 Dec 2026): the highest peak BEFN score since 2000, the most UFC
+    fights after which a fighter was ranked #1 of all rated fighters of their pool, and the biggest fall from a peak of
+    70 or more to the score after a retired fighter's last fight. Left out when the data does not hold them."""
+    by = {f[0]: (i, f) for i, f in enumerate(fighters)}
+    have = [(by[s][0], by[s][1], h) for s, h in highs.items() if s in by]
+    facts = []
+    peaks = sorted((x for x in have if x[2].get("score")), key=lambda x: (-x[2]["score"][0], x[1][1]))
+    if len(peaks) >= 2:
+        (ia, fa, ha), (ib, fb, hb) = peaks[0], peaks[1]
+        facts.append({"id": "highestPeak", "big": f"{ha['score'][0]:.1f}", "label": "peak BEFN score",
+                      "text": "{0} reached the highest BEFN score of any UFC fighter since 2000 (" + month_year(ha["score"][1]) +
+                              "). Next: {1}, " + f"{hb['score'][0]:.1f}" + ".", "fighters": [ia, ib]})
+    tops = sorted((x for x in have if x[2].get("rankOne")), key=lambda x: (-x[2]["rankOne"][0], x[1][1]))
+    if tops and (len(tops) < 2 or tops[0][2]["rankOne"][0] > tops[1][2]["rankOne"][0]):
+        i, f, h = tops[0]
+        n, first, last = h["rankOne"]
+        who = "women" if h.get("pool") == "women" else "men"
+        facts.append({"id": "mostAtNumberOne", "big": str(n), "label": "UFC fights as the #1 rated " + ("woman" if who == "women" else "man"),
+                      "text": "{0} was BEFN's #1 rated UFC " + ("woman" if who == "women" else "man") + " after " + str(n) +
+                              " of their UFC fights, between " + month_year(first) + " and " + month_year(last) + ".", "fighters": [i]})
+    falls = [(x, x[2]["score"][0] - x[2]["final"][0]) for x in have
+             if not x[1][3] and x[2].get("score") and x[2].get("final") and x[2]["score"][0] >= FACT_FALL_MIN_PEAK]
+    if falls:
+        (i, f, h), drop = max(falls, key=lambda t: (t[1], t[0][1][1]))
+        facts.append({"id": "biggestFall", "big": f"{drop:.1f}", "label": "points from peak to last fight",
+                      "text": "{0} fell from a peak of " + f"{h['score'][0]:.1f}" + " (" + month_year(h["score"][1]) + ") to " +
+                              f"{h['final'][0]:.1f}" + " after their last UFC fight (" + month_year(h["final"][1]) + ").",
+                      "fighters": [i]})
+    return facts
+
+
 def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels: dict, as_of: dt.date) -> dict:
     """data/ufc-stats/alltime.json: the statistics boards, totals and record book over every UFC fighter's career
     since UFC 28 (owner, 30 Nov 2026), active or not. Career only; ratings stay with the active roster. Every fighter
     here has a profile file: active ones in fighters/, departed ones in departed/ (field "active" says which)."""
     latest = latest_labelled_divisions(fights, weight_labels)
+    try:
+        highs = (json.loads(CAREER_HIGHS_FILE.read_text(encoding="utf-8")).get("fighters") or {})
+    except (OSError, ValueError):
+        highs = {}
     fighters, rows, totals = [], [], []
     for slug in sorted(per_fighter):
         history = [f for f in per_fighter[slug]["history"] if str(f.get("date") or "") >= HISTORY_START]
@@ -1709,11 +1841,15 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
         c = computed.get(slug)
         division = (c["divisionSlug"], c["division"]) if c else (division_slug(latest.get(slug)), latest.get(slug))
         i = len(fighters)
-        fighters.append([slug, per_fighter[slug]["name"], division[0], bool(c)])
+        fighters.append([slug, per_fighter[slug]["name"], division[0], bool(c), int(str(history[0]["date"])[:4]),
+                         ufc_record(per_fighter[slug]["history"])])
         w = aggregate(history)
         fights_n = w["W"] + w["L"] + w["D"] + w["NC"]
-        totals.append([i, fights_n, w["statFights"], *window_totals(w), w["winsBy"]["dec"], w["finishedLosses"],
-                       sum(w["lossesBy"][m] for m in STRIKE_FINISHES)])
+        h = highs.get(slug) or {}
+        high_vals = [(h.get(key) or [None])[0] for _id, _l, _u, key, _b in HIGH_STATS]
+        high_years = [int(str((h.get(key) or [None, "0"])[-1])[:4]) if h.get(key) else None for _id, _l, _u, key, _b in HIGH_STATS]
+        totals.append([i, fights_n, w["statFights"], *window_totals(w), *high_vals, *high_years, w["winsBy"]["dec"],
+                       w["finishedLosses"], sum(w["lossesBy"][m] for m in STRIKE_FINISHES)])
         if (w.get("statFights") or 0) >= BOARD_MIN_FIGHTS and (w.get("cageSeconds") or 0) >= BOARD_MIN_SECONDS:
             values = [board_value(w, source, stat) for stat, *_rest, source in BOARD_STATS]
             if any(v is not None for v in values):
@@ -1727,21 +1863,73 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
     return {
         "schema": SCHEMA, "asOf": as_of.isoformat(), "from": HISTORY_START,
         "minFights": BOARD_MIN_FIGHTS, "minCageSeconds": BOARD_MIN_SECONDS,
-        "fighterFields": ["slug", "name", "divisionSlug", "active"], "fighters": fighters,
+        "fighterFields": ["slug", "name", "divisionSlug", "active", "lastYear", "record"], "fighters": fighters,
         "divisions": dict(sorted(labels.items())),
         "rowFields": ["fighter", "statFights", *[b[0] for b in BOARD_STATS]], "rows": rows,
-        "totalStats": [{"id": i, "label": l, "group": g, "unit": u, "basis": b} for i, l, g, u, b in TOTAL_STATS],
-        "totalFields": ["fighter", "fights", "statFights", *[t[0] for t in TOTAL_STATS]],
-        "totals": [r[:3 + len(TOTAL_STATS)] for r in totals],
-        "facts": build_facts(fighters, {"career": totals}, {"career": rows}, as_of, pool="alltime"),
+        # Career highs ride on the totals rows: value columns, then the year of each high (shown where a total shows
+        # its fight count). basis "high": the board's bracket is that year.
+        "totalStats": [{"id": i, "label": l, "group": g, "unit": u, "basis": b} for i, l, g, u, b in TOTAL_STATS] +
+                      ([{"id": i, "label": l, "group": "Career highs", "unit": u, "basis": b} for i, l, u, k, b in HIGH_STATS
+                        if any(k in h for h in highs.values())]
+                       if highs else []),
+        "totalFields": ["fighter", "fights", "statFights", *[t[0] for t in TOTAL_STATS],
+                        *[x[0] for x in HIGH_STATS], *[x[0] + "Year" for x in HIGH_STATS]],
+        "totals": [r[:3 + len(TOTAL_STATS) + 2 * len(HIGH_STATS)] for r in totals],
+        "facts": build_facts(fighters, {"career": [r[:3 + len(TOTAL_STATS)] + r[-3:] for r in totals]}, {"career": rows},
+                             as_of, pool="alltime") + highs_facts(fighters, highs),
     }
+
+
+RETIRED_RATINGS = DATA / "ufc-retired-ratings.json"
+CAREER_HIGHS = ("score", "striking", "grappling", "wrestling", "results")
+
+
+def retired_rating_parts(slug: str, history: list, doc: dict) -> dict:
+    """A retired fighter's rating, rating history and career highs from data/ufc-retired-ratings.json
+    (scripts/build-ufc-retired-ratings.py; owner, 30 Nov 2026): the rating after their last UFC fight (never today's:
+    they are not in today's pool), the score after each fight in the shape of rating_timeline(), and the best value of
+    the score, each skill and the results percentile while rated, with its date, plus the best rank. All as of then:
+    percentiles and ranks are against the UFC fighters active at that time. {} when the file holds nothing for them."""
+    entry = ((doc or {}).get("fighters") or {}).get(slug)
+    fields = (doc or {}).get("pointFields") or []
+    if not entry or not entry.get("points") or not fields:
+        return {}
+    pts = [dict(zip(fields, p)) for p in entry["points"]]
+    by_date = {}
+    for f in history:
+        by_date.setdefault(str(f.get("date") or "")[:10], f)
+    series = []
+    for p in pts:
+        f = by_date.get(p["date"]) or {}
+        series.append([p["date"], ufc_ratings.win_chance(p["rating"], p.get("pool") or "men"), p["eligible"],
+                       f.get("outcome"), 1 if f.get("titleFight") else 0, f.get("opponent")])
+    rated = [s_ for s_ in series if s_[2]]
+    peak = max(rated, key=lambda x: (x[1], x[0])) if rated else None
+    highs = {}
+    for key in CAREER_HIGHS:
+        vals = [(ufc_ratings.win_chance(p["rating"], p.get("pool") or "men") if key == "score" else p.get(key), p["date"])
+                for p in pts if p["eligible"]]
+        vals = [v for v in vals if isinstance(v[0], (int, float))]
+        if vals:
+            best = max(vals, key=lambda v: (v[0], v[1]))
+            highs[key] = [round(best[0], 2), best[1]]
+    ranks = [(p["rank"], p["rankOf"], p["date"]) for p in pts if p["eligible"] and isinstance(p.get("rank"), int)]
+    if ranks:
+        best = min(ranks, key=lambda r: (r[0], r[2]))
+        highs["rank"] = [best[0], best[1], best[2]]
+    last = entry.get("last")
+    rating = None
+    if last and (last.get("eligible") or last.get("provisional")):
+        rating = {**last, "retired": True, "asOfFight": pts[-1]["date"]}
+    return {"ratings": rating, "ratingHistory": {"points": series, "peak": [peak[0], peak[1]] if peak else None},
+            "careerHighs": highs or None}
 
 
 def write_departed_profiles(out_dir: Path, per_fighter: dict, computed: dict, fights: list, weight_labels: dict,
                             as_of: dt.date) -> int:
     """Profile files for fighters who have left the UFC (owner, 30 Nov 2026: "Add profiles for the retired fighters
     too"), in data/ufc-stats/departed/<slug>.json: the same shape as an active fighter's, so #fighter/ufc--<slug>
-    opens them, with "departed": true, no rating (BEFN rates the active roster only) and only UFC fights since UFC 28
+    opens them, with "departed": true, the rating as it stood after their last UFC fight (data/ufc-retired-ratings.json, never today's pool) and only UFC fights since UFC 28
     (the page says so beside the record). A separate folder because many scripts read every file in fighters/ as the
     active roster (Form, overall records, bonuses, card scores); none of them should see these."""
     fighter_dir = out_dir / "departed"
@@ -1749,6 +1937,10 @@ def write_departed_profiles(out_dir: Path, per_fighter: dict, computed: dict, fi
     for old in fighter_dir.glob("*.json"):
         old.unlink()
     latest = latest_labelled_divisions(fights, weight_labels)
+    try:
+        retired_doc = json.loads(RETIRED_RATINGS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        retired_doc = {}
     written = 0
     for slug, history in sorted(departed_histories(per_fighter, computed).items()):
         label = latest.get(slug)
@@ -1756,8 +1948,10 @@ def write_departed_profiles(out_dir: Path, per_fighter: dict, computed: dict, fi
                    "division": label, "divisionSlug": division_slug(label), "divisionSource": "latest-bout" if label else None,
                    "officialRank": None, "champion": False, "departed": True, "since": HISTORY_START,
                    "lastFight": history[0]["date"], "roundFields": list(COUNTS), "ratings": None, "ratingHistory": None,
+                   "careerHighs": None,
                    "windows": {k: public_window(v) for k, v in windows_for(history, as_of).items()},
                    "fights": [compact_fight(f) for f in history]}
+        profile.update(retired_rating_parts(slug, history, retired_doc))
         (fighter_dir / f"{slug}.json").write_text(json.dumps(profile, separators=(",", ":")), encoding="utf-8")
         written += 1
     return written

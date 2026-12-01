@@ -3,8 +3,11 @@
  * The hero picks itself: the latest main event for 3 days after it, otherwise the biggest
  * upcoming fight with a countdown. "Biggest" is the owner's headline list
  * (data/sport-overview-featured.json) when one of those fights is within 45 days, otherwise
- * the strongest title fight in the next 3 weeks. MMA covers every promotion we hold results
- * and cards for; its champions are the UFC's, the only ones the site holds.
+ * the strongest title fight in the next 3 weeks. MMA opens on the UFC, in layers (owner, 1 Dec 2026;
+ * replaces the 24 Nov "every promotion" rule): UFC cards, results and news, plus any card, result or story
+ * with an Australian or New Zealand fighter whatever the promotion (assets/mma-filter.js); a "Big names
+ * elsewhere" box of at most three; the other promotions one tap away on the Fights page. Its champions
+ * are the UFC's, the only ones the site holds.
  * Pure functions so tests run in Node. The page passes h = { esc, safeURL, localImage }. */
 (function (root) {
   'use strict';
@@ -27,7 +30,7 @@
   /* ---------- pictures ---------- */
   const cutoutURL = (name, cutouts) => {
     const k = slug(name), c = cutouts && cutouts[k];
-    return c && c.ok === true ? (c.dir || 'assets/img/ufc-cutouts/') + k + '.webp' : '';
+    return c && c.ok === true && c.dir ? c.dir + k + '.webp' : '';  // c.dir is the standard folder (BEFNCutoutStd.remap)
   };
   const thumbURL = (name, h, kind) => (h.localImage ? h.localImage(name, kind || 'thumb') : '') || '';
   /* The page's safeURL allows https links and assets/img photos only, so this module vets its own: links
@@ -35,10 +38,17 @@
   const ownLink = (h, u) => /^(#[a-z0-9/_-]*|sumo(-[a-z]+)?\.html(#[a-z0-9/_-]*)?)$/i.test(String(u)) ? String(u) : h.safeURL(u);
   const ownSrc = (h, u) => /\.\./.test(String(u)) ? '#' : /^assets\/(img|sumo-photos)\/[a-z0-9_/-]+\.webp$/i.test(String(u)) ? String(u) : h.safeURL(u);
   const img = (h, url, cls, alt) => '<img class="' + cls + '" src="' + ownSrc(h, url) + '" alt="' + h.esc(alt || '') + '" loading="lazy" decoding="async">';
-  function face(h, name, cutouts, cls) {
-    const url = thumbURL(name, h) || cutoutURL(name, cutouts);
-    return url ? img(h, url, 'sov-f ' + (cls || ''), '') : '<span class="sov-f is-none ' + (cls || '') + '" aria-hidden="true">' + h.esc(initials(name)) + '</span>';
+  /* Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.js). ctx.cutouts holds only fighters with a
+     standard cut-out (BEFNCutoutStd.remap), so cutoutURL is the 400x500 file; stdPic draws one of the three sizes
+     (s 96x120, m 192x240, l 224x280) with no disc, frame or greyed loser. With none the slot stays, empty. */
+  const STD = { s: [96, 120], m: [192, 240], l: [224, 280] };
+  function stdPic(h, name, cutouts, size, cls, alt) {
+    const k = slug(name), c = cutouts && cutouts[k], wh = STD[size] || STD.s;
+    const u = c && c.ok === true && c.set ? c.dir + k + (size === 's' ? '-sm' : '') + '.webp' : '';
+    return '<span class="befn-std-slot befn-std-slot-' + (STD[size] ? size : 's') + (cls ? ' ' + cls : '') + '">' + (u ? '<img class="befn-std befn-std-' + (STD[size] ? size : 's') +
+      '" src="' + ownSrc(h, u) + '" alt="' + h.esc(alt || '') + '" width="' + wh[0] + '" height="' + wh[1] + '" loading="lazy" decoding="async">' : '') + '</span>';
   }
+  const face = (h, name, cutouts, cls) => stdPic(h, name, cutouts, 's', 'sov-rf' + (cls ? ' ' + cls : ''));
 
   /* ---------- data ---------- */
   function upcoming(events, area, now) {
@@ -140,7 +150,20 @@
       alt: pairName(event) + ' official event poster' };
   }
 
-  function heroBlock(h, hero, ctx, area) {
+  /* The latest main-event result as a strip at the top of a sport's Overview (owner, 1 Dec 2026, MMA first,
+     then boxing: "same user experience and design feel"). */
+  function latestStrip(h, ctx, area) {
+    const last = mainEvents(ctx.results, area)[0];
+    if (!last) return '';
+    const e = last.event, b = last.bout, o = outcome(b);
+    if (o.kind === 'unknown') return '';
+    const line = o.winner ? o.winner + ' beat ' + o.loser : b.fighters.map(f => f.name).join(' and ') + (o.kind === 'draw' ? ', draw' : ', no contest');
+    const how = [methodShort(b.method) + (o.winner && b.round ? ' R' + b.round : ''), b.division].filter(Boolean).join(' · ');
+    return '<a class="sov-next sov-last" href="#results"><span class="sov-k">Latest result</span><b>' + h.esc(line) + '</b>' +
+      '<span class="sov-next-when">' + h.esc([how, e.name, fmt(e.date)].filter(Boolean).join(' · ')) + '</span></a>';
+  }
+
+  function heroBlock(h, hero, ctx, area, second) {
     if (!hero) return '';
     let kicker, title, para, names, btn;
     if (hero.type === 'result') {
@@ -155,9 +178,9 @@
       const e = hero.event, b = e.bouts[0], n = daysUntil(e.date, ctx.now);
       kicker = [b.division, placeOf(e.location), fmt(e.date)];
       title = h.esc(pairName(e)) + ' <span class="sov-nw">' + (n <= 0 ? 'tonight' : n === 1 ? 'tomorrow' : 'in ' + n + ' days') + '</span>';
-      const others = upcoming(ctx.events, area, ctx.now).filter(x => x !== e && titleScore(x.bouts[0]) >= 2 && daysUntil(x.date, ctx.now) <= 30).slice(0, 4).map(x => x.bouts[0].fighters.map(surname).join('–'));
+      const others = upcoming(ctx.events, area, ctx.now).filter(x => x !== e && !(ctx.shown || []).includes(x) && titleScore(x.bouts[0]) >= 2 && daysUntil(x.date, ctx.now) <= 30).slice(0, 4).map(x => x.bouts[0].fighters.map(surname).join('–'));
       const note = b.note && !/^main event$/i.test(b.note) ? b.note.split('·')[0].trim() : '';
-      para = (note ? note + '. ' : '') + (others.length ? 'Also coming up: ' + list(others) + '.' : '');
+      para = (note ? note + '. ' : '') + (others.length && !second ? 'Also coming up: ' + list(others) + '.' : ''); // once, on the first hero
       names = b.fighters;
       btn = ['#calendar', 'Fight card'];
     }
@@ -171,11 +194,11 @@
         h.esc(poster.alt) + '" loading="eager" decoding="async"' +
         (poster.width && poster.height ? ' width="' + Number(poster.width) + '" height="' + Number(poster.height) + '"' : '') + '>' +
         (poster.credit ? '<figcaption>' + h.esc(poster.credit) + '</figcaption>' : '') + '</figure>'
-      : (pics.length ? '<div class="sov-cast">' + pics.map(u => img(h, u, '', '')).join('') + '</div>' : '');
+      : (pics.length ? '<div class="sov-cast">' + names.filter(n => cutoutURL(n, ctx.cutouts)).map(n => stdPic(h, n, ctx.cutouts, 'l')).join('') + '</div>' : '');
     // With a poster: poster on top, edge to edge, details below (owner, 25 Nov 2026). Otherwise as before.
     const isPoster = art.startsWith('<figure');
     return '<section class="sov-hero' + (isPoster ? ' has-poster' : art ? '' : ' is-flat') + '">' + (isPoster ? art : '') + '<div class="sov-hero-copy"><div class="sov-k">' + h.esc(kicker.filter(Boolean).join(' · ')) + '</div>' +
-      '<h1>' + title + '</h1>' + (para ? '<p>' + h.esc(para) + '</p>' : '') +
+      (second ? '<h2 class="sov-hero-t">' + title + '</h2>' : '<h1>' + title + '</h1>') + (para ? '<p>' + h.esc(para) + '</p>' : '') +
       '<a class="sov-btn" href="' + btn[0] + '">' + h.esc(btn[1]) + ' ›</a><a class="sov-btn is-ghost" href="#fights">All fights</a></div>' +
       (isPoster ? '' : art) + '</section>';
   }
@@ -186,8 +209,8 @@
       const first = o.winner || a, second = o.winner ? o.loser : c;
       const line = o.winner ? '<b class="befn-nm">' + h.esc(o.winner) + '</b> beat <span class="befn-nm">' + h.esc(o.loser) + '</span>' : '<b>' + h.esc(a) + '</b> and <b>' + h.esc(c) + '</b>';
       const how = methodShort(b.method) + (o.winner && b.round ? ' R' + b.round : '');
-      return '<article class="sov-res"><span class="sov-pair">' + face(h, first, ctx.cutouts) + face(h, second, ctx.cutouts, 'is-l') + '</span><div><span class="sov-ev">' + h.esc(fmt(e.date) + ' · ' + (e.name || b.event || '')) + '</span>' +
-        '<strong>' + line + '</strong><span class="sov-m">' + h.esc(how + (b.division ? ' · ' + b.division : '')) + '</span></div></article>';
+      return '<article class="sov-res is-std">' + face(h, first, ctx.cutouts) + '<div><span class="sov-ev">' + h.esc(fmt(e.date) + ' · ' + (e.name || b.event || '')) + '</span>' +
+        '<strong>' + line + '</strong><span class="sov-m">' + h.esc(how + (b.division ? ' · ' + b.division : '')) + '</span></div>' + face(h, second, ctx.cutouts) + '</article>';
     });
     return rows.length ? '<section class="sov-blk">' + head(h, 'Latest results', ['#results', 'All results']) + '<div class="sov-grid2">' + rows.join('') + '</div></section>' : '';
   }
@@ -196,7 +219,7 @@
     const cards = upcoming(ctx.events, area, ctx.now).slice(0, 6).map(e => {
       const b = e.bouts[0], n = daysUntil(e.date, ctx.now);
       const note = String(b.note || '').split('·')[0].trim();
-      const sides = b.fighters.map(name => { const c = cutoutURL(name, ctx.cutouts); return '<span class="sov-pc">' + (c ? img(h, c, '', name) : face(h, name, null, 'is-big')) + '</span>'; }).join('');
+      const sides = b.fighters.map((name, i) => stdPic(h, name, ctx.cutouts, 'm', 'sov-pc is-' + (i ? 'b' : 'a'), name)).join('');
       const poster = heldPoster(h, e);
       const art = poster
         ? '<span class="sov-up-art is-poster"><img class="sov-poster-bg" src="' + poster.src + '" alt="" aria-hidden="true"><img class="sov-up-poster" src="' + poster.src + '" alt="' + h.esc(poster.alt) + '" loading="lazy" decoding="async"></span>'
@@ -252,10 +275,10 @@
   function championSpotlight(h, ctx, list) {
     const n = list.length, still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const figs = list.map((c, j) => {
-      const o = spotOffset(j, 0, n), cut = championCutoutURL(c.name, ctx.championPhotos), photo = cut ? '' : championPhotoURL(c.name, ctx.championPhotos);
-      const pic = cut || photo ? '<img src="' + ownSrc(h, cut || photo) + '" alt="' + h.esc(c.name + ', UFC ' + c.division + ' champion') + '"' + (Math.abs(o) > 1 ? ' loading="lazy"' : '') + ' decoding="async" draggable="false">'
-        : '<span class="sov-spot-none">' + h.esc(initials(c.name)) + '</span>';
-      return '<a class="sov-spot-f ' + spotClass(o) + (cut ? '' : ' is-photo') + '" data-spot-i="' + j + '" href="' + ownLink(h, '#fighter/ufc--' + slug(c.name)) + '"' +
+      // Owner, 1 Dec 2026: "Use their standard head-and-shoulders cut-outs" (the belt shows in Honours); none: empty.
+      const o = spotOffset(j, 0, n), cut = cutoutURL(c.name, ctx.cutouts) || (root.BEFNCutoutStd ? root.BEFNCutoutStd.url('champion', slug(c.name), 'l') : '');
+      const pic = cut ? '<img class="befn-std befn-std-l" src="' + ownSrc(h, cut) + '" alt="' + h.esc(c.name + ', UFC ' + c.division + ' champion') + '" width="224" height="280"' + (Math.abs(o) > 1 ? ' loading="lazy"' : '') + ' decoding="async" draggable="false">' : '';
+      return '<a class="sov-spot-f ' + spotClass(o) + '" data-spot-i="' + j + '" href="' + ownLink(h, '#fighter/ufc--' + slug(c.name)) + '"' +
         (o ? ' tabindex="-1" aria-hidden="true"' : '') + ' draggable="false">' + pic + '</a>';
     }).join('');
     const infos = list.map((c, j) => '<div class="sov-spot-info" data-spot-info="' + j + '"' + (j ? ' hidden' : '') + '><span class="sov-spot-div">' + h.esc(c.division) + ' champion</span>' +
@@ -287,6 +310,12 @@
     const c = root.querySelector('.sov-spot-n'); if (c) c.textContent = (i + 1) + ' / ' + n;
   }
   if (typeof document !== 'undefined' && document.addEventListener) {
+    /* "Elsewhere" links open the Fights page on that promotion (the Fights page switch, assets/app-inline-2.js). */
+    document.addEventListener('click', e => {
+      const a = e.target && e.target.closest && e.target.closest('a[data-mma-promo]');
+      const ui = root.BEFNFightsUI, F = root.BEFNMMAFilter;
+      if (a && ui) { ui.promotion = F ? F.mode(a.getAttribute('data-mma-promo')) : a.getAttribute('data-mma-promo'); ui.view = 'upcoming'; }
+    });
     const spotOf = e => e.target && e.target.closest && e.target.closest('.sov-spot');
     const cur = r => Number(r.getAttribute('data-i')) || 0;
     let swipe = null, swiped = false;
@@ -322,65 +351,126 @@
     }, 5000);
   }
 
-  /* Consistent champion pictures (owner, 28 Nov 2026): the head is the same size and height in every tile. A cut-out
-     is placed by its measured head; a photograph with no usable cut-out by the face found in it, covering the slot
-     (assets/cutout-fit.js, data/ufc-cutout-head-metrics.json). '' when nothing is measured: the tile keeps its picture. */
-  const SLOT = { head: 30, crown: 10, box: [78, 90] };
-  function fittedChampion(h, name, cutouts) {
-    const Fit = root.BEFNCutoutFit;
-    if (!Fit || !Fit.ready || !Fit.ready()) return '';
-    const k = slug(name), c = cutouts && cutouts[k];
-    const wrap = (src, style, cls) => '<span class="sov-chp is-fit"><img class="' + cls + '" src="' + ownSrc(h, src) + '" alt="" style="' + style + '" loading="lazy" decoding="async"></span>';
-    if (c && c.ok === true) {
-      const set = /boxing-cutouts/.test(c.dir || '') ? 'boxer' : 'fighter', st = Fit.style(set, k, { head: SLOT.head, crown: SLOT.crown });
-      return st ? wrap((c.dir || 'assets/img/ufc-cutouts/') + k + '.webp', st, 'sov-fit') : '';
-    }
-    const u = thumbURL(name, h, 'portrait'), m = /^assets\/img\/boxing\/([a-z0-9-]+)-portrait\.webp$/.exec(u);
-    const st = m ? Fit.style('boxerPhoto', m[1], SLOT) : '';
-    return st ? wrap(u, st, 'sov-fit is-photo') : '';
-  }
-
   function championsBlock(h, ctx, area) {
     if (area === 'mma') {
       const list = ((ctx.champions && ctx.champions.mma) || []).filter(c => c && c.name && !/vacant/i.test(c.name));
-      if (list.length && ctx.championPhotos && (ctx.championPhotos.photos || []).length) return championSpotlight(h, ctx, list);
+      if (list.length) return championSpotlight(h, ctx, list);
     }
     const rows = area === 'boxing' ? boxingChampions(ctx.champions && ctx.champions.boxing)
       : ((ctx.champions && ctx.champions.mma) || []).filter(c => c && c.name && !/vacant/i.test(c.name)).map(c => ({ division: c.division, name: c.name, belts: [], others: [] }));
     if (!rows.length) return '';
     const card = c => {
-      const url = cutoutURL(c.name, ctx.cutouts) || thumbURL(c.name, h, 'card') || thumbURL(c.name, h);
-      const fitted = fittedChampion(h, c.name, ctx.cutouts);
-      return '<article class="sov-ch' + (c.undisputed ? ' is-und' : '') + '">' + (fitted || (url ? img(h, url, 'sov-chp', '') : '<span class="sov-chp is-none" aria-hidden="true">' + h.esc(initials(c.name)) + '</span>')) +
+      return '<article class="sov-ch' + (c.undisputed ? ' is-und' : '') + '">' + stdPic(h, c.name, ctx.cutouts, 's', 'sov-chp') +
         '<div><span class="sov-ev">' + h.esc(c.division) + '</span><strong>' + h.esc(c.name) + '</strong>' +
         (c.belts.length ? '<span class="sov-belts">' + c.belts.map(o => '<i>' + h.esc(o) + '</i>').join('') + '</span>' : '') +
         (c.others.length ? '<small>Also: ' + h.esc(c.others.join(', ')) + '</small>' : '') + '</div></article>';
     };
-    return '<section class="sov-blk">' + head(h, area === 'mma' ? 'UFC champions' : 'Champions', ['#champions', 'All divisions'],
-      area === 'boxing' ? 'Whoever holds the most belts in each division. Gold edge: undisputed.' : '') + '<div class="sov-chs">' + rows.slice(0, 12).map(card).join('') + '</div></section>';
+    return '<section class="sov-blk">' + head(h, area === 'mma' ? 'UFC champions' : 'Champions', ['#champions', 'All divisions']) + '<div class="sov-chs">' + rows.slice(0, 12).map(card).join('') + '</div></section>';
   }
 
+  /* A news card's top line and names (owner, 1 Dec 2026, quick win 6): the promotion the story names, else
+     its sport (assets/news-labels.js), the publisher and the date. The headline is the publisher's, unchanged. */
+  function storyLine(h, x, withSport) {
+    const L = root.BEFNNewsLabels, l = L ? L.label(x) : { sport: '', promotion: '' };
+    const date = L ? L.shortDate(x.publishedAt) : String(x.publishedAt || '').slice(0, 10);
+    return h.esc([l.promotion || (withSport ? '' : l.sport), x.source, date, x.language ? 'translated' : ''].filter(Boolean).join(' · '));
+  }
   function newsBlock(h, ctx) {
     const a = (ctx.stories || []).filter(x => x && x.title && x.url).slice(0, 4);
     if (!a.length) return '';
     return '<section class="sov-blk">' + head(h, 'Latest news', ['#news', 'All news']) + '<div class="sov-news">' + a.map(x =>
-      '<a href="' + h.safeURL(x.url) + '" target="_blank" rel="noopener"><span class="sov-ev">' + h.esc([x.source, String(x.publishedAt || '').slice(0, 10)].filter(Boolean).join(' · ')) + '</span><strong>' + h.esc(x.title) + '</strong></a>').join('') + '</div></section>';
+      '<a href="' + h.safeURL(x.url) + '" target="_blank" rel="noopener"><span class="sov-ev">' + storyLine(h, x) + '</span><strong>' + h.esc(x.title) + '</strong></a>').join('') + '</div></section>';
   }
 
   function exploreBlock(h, area) {
     const items = area === 'mma'
-      ? [['#fights', 'Fights', 'UFC, PFL, ONE, RIZIN, KSW'], ['#fighters', 'Fighters', 'Profiles, records, form'], ['#analysis', 'Analysis', 'Rankings and stats leaders'], ['#social', 'Fight Talk', 'What fighters are saying']]
+      ? [['#fights', 'Fights', 'UFC first, then elsewhere'], ['#fighters', 'Fighters', 'Profiles, records, form'], ['#analysis', 'Analysis', 'Rankings and stats leaders'], ['#social', 'Fight Talk', 'What fighters are saying']]
       : [['#fights', 'Fights', 'Results and the schedule'], ['#fighters', 'Fighters', 'Profiles and records'], ['#analysis', 'Analysis', 'Rankings and breakdowns'], ['#social', 'Fight Talk', 'What fighters are saying']];
     return '<section class="sov-blk">' + head(h, 'Explore') + '<div class="sov-exp">' + items.map(x => '<a href="' + x[0] + '"><b>' + h.esc(x[1]) + '</b><span>' + h.esc(x[2]) + '</span></a>').join('') + '</div></section>';
   }
 
-  /* ctx: { area, now, events, results, cutouts, champions:{boxing,mma}, championPhotos, featured, stories } */
+  /* ---------- MMA layers (owner, 1 Dec 2026, decision 1 "UFC first, in layers") ----------
+     F is assets/mma-filter.js (window.BEFNMMAFilter). Main layer: UFC cards and results, and any card or
+     result with a fighter the country list holds as Australian or New Zealander. A non-UFC event stays in
+     Latest results through its local fighter's bout. Stories: F.layer(). Without F nothing is filtered. */
+  const eventText = e => [e.promotion, e.title, e.name].filter(Boolean).join(' ').toLowerCase();
+  const cardFighters = e => (e.bouts || []).flatMap(b => b.fighters || []);
+  function mmaLayers(ctx, F) {
+    const isMain = e => F.match('ufc', eventText(e), []) || F.hasLocal(cardFighters(e));
+    const events = (ctx.events || []).filter(e => !inArea(e, 'mma') || isMain(e));
+    let results = ctx.results;
+    if (results && Array.isArray(results.events)) {
+      const bouts = (results.results || []).filter(b => inArea(b, 'mma'));
+      const names = b => (b.fighters || []).map(f => f && f.name);
+      results = Object.assign({}, results, { events: results.events.map(e => {
+        const main = bouts.find(b => b.id === e.mainBoutId);
+        if (!main || F.match('ufc', eventText(e), [])) return e;
+        const local = F.hasLocal(names(main)) ? main : bouts.find(b => b.eventId === e.id && F.hasLocal(names(b)));
+        return local ? (local === main ? e : Object.assign({}, e, { mainBoutId: local.id })) : null;
+      }).filter(Boolean) });
+    }
+    const stories = (ctx.stories || []).filter(a => a && (a.sport && a.sport !== 'mma' || F.layer(a) === 'main'));
+    return Object.assign({}, ctx, { events, results, stories, elsewhere: bigElsewhere(ctx, F, events) });
+  }
+  /* "Big names elsewhere", at most three: a card outside the main layer in the next 3 weeks with a
+     fighter on the UFC roster list, soonest first; then other promotions' stories that name a fighter on
+     that list, newest first. Known names only: title billing does not count (owner, 1 Dec 2026, since KSW
+     and ONE bill most main events as title fights). */
+  function bigElsewhere(ctx, F, mainEvents) {
+    const shown = new Set(mainEvents);
+    const promoKey = e => (F.ELSEWHERE || []).find(k => F.PROMOS[k] && F.PROMOS[k].test(eventText(e))) || 'else';
+    const cards = upcoming(ctx.events, 'mma', ctx.now).filter(e => !shown.has(e) && daysUntil(e.date, ctx.now) <= BIG_DAYS &&
+      cardFighters(e).some(F.isRoster || (() => false)))
+      .map(e => ({ kind: 'card', event: e, promo: promoKey(e) }));
+    const stories = (ctx.stories || []).filter(a => a && a.title && a.url && a.sport === 'mma' && F.layer(a) === 'big')
+      .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).map(a => ({ kind: 'story', story: a }));
+    return cards.concat(stories).slice(0, 3);
+  }
+  function elsewhereBlock(h, ctx) {
+    const items = ctx.elsewhere || [];
+    const link = '<a href="#fights" data-mma-promo="else">Other promotions ›</a>';
+    const cards = items.map(x => {
+      if (x.kind === 'card') {
+        const e = x.event, b = e.bouts[0], n = daysUntil(e.date, ctx.now);
+        const note = String(b.note || '').split('·')[0].trim();
+        return '<a href="#fights" data-mma-promo="' + h.esc(x.promo) + '"><span class="sov-ev">' + h.esc([e.promotion, fmt(e.date), daysText(n)].filter(Boolean).join(' · ')) + '</span><strong>' +
+          h.esc(b.fighters.join(' vs ')) + '</strong>' + (note && !/tbc|pending|awaiting|reported/i.test(note) ? '<span class="sov-m">' + h.esc(note) + '</span>' : '') + '</a>';
+      }
+      const a = x.story;
+      return '<a href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener"><span class="sov-ev">' + h.esc([a.source, String(a.publishedAt || '').slice(0, 10)].filter(Boolean).join(' · ')) + '</span><strong>' + h.esc(a.title) + '</strong></a>';
+    });
+    return '<section class="sov-blk sov-else"><div class="sov-hd"><h2>' + (cards.length ? 'Big names elsewhere' : 'Other promotions') + '</h2>' + link + '</div>' +
+      (cards.length ? '<div class="sov-news">' + cards.join('') + '</div>' : '') + '</section>';
+  }
+
+  /* Top of a sport's Overview, the same for boxing and MMA (owner, 1 Dec 2026: MMA "the poster should be for the
+     next main UFC event whether it's Fight Night or PPV … the headline about Navajo at the top, then Adesanya poster
+     and card same style as Oliveira, then below that Oliveira"; boxing "same user experience and design feel").
+     1. The latest result strip. 2. The next fight night as a poster hero: on MMA the next UFC event, on boxing (or
+     when no UFC event is scheduled) the next card. 3. The biggest coming fight (bigUpcoming: the owner's featured list, else the strongest title fight)
+     as a second hero in the same style, when it is a different event. A fresh result no longer takes the hero:
+     it is the strip. The "Next fight night" strip is dropped because the next card has its own hero; with nothing
+     scheduled the result hero (pickHero) stands alone. */
+  function topBlock(h, ctx, area) {
+    const list = upcoming(ctx.events, area, ctx.now);
+    const next = (area === 'mma' && list.find(e => /^UFC\b/i.test(e.promotion || ''))) || list[0];
+    if (!next) return heroBlock(h, pickHero(ctx, area), ctx, area);
+    const big = bigUpcoming(ctx.events, area, ctx.featured, ctx.now);
+    const plain = Object.assign({}, ctx, { shown: [next, big] }); // "Also coming up" skips the fights that have their own hero
+    return latestStrip(h, ctx, area) + heroBlock(h, { type: 'upcoming', event: next }, plain, area) +
+      (big && big !== next ? heroBlock(h, { type: 'upcoming', event: big }, plain, area, true) : '');
+  }
+
+  /* ctx: { area, now, live?, events, results, cutouts, champions:{boxing,mma}, championPhotos, featured, stories, mmaFilter? } */
   function build(ctx, h) {
     const area = AREA[ctx.area] ? ctx.area : 'boxing';
     if (!(ctx.events || []).length && !ctx.results) return '<div class="sov sov-' + area + '"><p class="front-loading" role="status">Loading the latest ' + AREA[area] + ' fights…</p></div>';
-    const next = upcoming(ctx.events, area, ctx.now)[0];
-    return '<div class="sov sov-' + area + '">' + nextStrip(h, next, ctx.now) + heroBlock(h, pickHero(ctx, area), ctx, area) +
-      resultsBlock(h, ctx, area) + upcomingBlock(h, ctx, area) + championsBlock(h, ctx, area) + newsBlock(h, ctx) + exploreBlock(h, area) + '</div>';
+    const F = area === 'mma' ? (ctx.mmaFilter || root.BEFNMMAFilter) : null;
+    if (F) ctx = mmaLayers(ctx, F);
+    /* ctx.live: the "Live now" entry while a UFC card is on (assets/live-event.js entryHTML), first on the MMA Overview. */
+    const live = area === 'mma' && ctx.live ? '<div class="sov-live">' + ctx.live + '</div>' : '';
+    return '<div class="sov sov-' + area + '">' + live + topBlock(h, ctx, area) +
+      resultsBlock(h, ctx, area) + upcomingBlock(h, ctx, area) + (F ? elsewhereBlock(h, ctx) : '') + championsBlock(h, ctx, area) + newsBlock(h, ctx) + exploreBlock(h, area) + '</div>';
   }
 
 
@@ -451,7 +541,7 @@
       const poster = event ? heldPoster(h, event) : null;
       return '<a class="fp-sc fp-' + s + (poster ? ' has-poster' : '') + '" href="' + overviewHref(s) + '"' + areaAttr(s) + '><span class="fp-sc-copy">' + tag(h, s) +
         '<span class="sov-ev">' + h.esc(kicker) + '</span><strong>' + h.esc(title) + '</strong><span>' + h.esc(sub) + '</span><em>' + SPORT[s] + ' overview ›</em></span>' +
-        (poster ? '<img class="fp-sc-poster is-' + poster.orient + '" src="' + poster.src + '" alt="' + h.esc(poster.alt) + '" loading="lazy" decoding="async">' : pic ? img(h, pic, '', '') : '') + '</a>';
+        (poster ? '<img class="fp-sc-poster is-' + poster.orient + '" src="' + poster.src + '" alt="' + h.esc(poster.alt) + '" loading="lazy" decoding="async">' : pic ? img(h, pic, /cutouts-std\//.test(pic) ? 'befn-std befn-std-m' : '', '') : '') + '</a>';
     };
     const out = [];
     for (const s of ['boxing', 'mma']) {
@@ -499,7 +589,7 @@
     for (let i = 0; pick.length < 4 && i < 4; i++) for (const s of ['boxing', 'mma', 'sumo']) if (by[s] && by[s][i] && pick.length < 4) pick.push(by[s][i]);
     if (!pick.length) return '';
     return '<section class="sov-blk">' + head(h, 'Latest news', ['#news', 'All news']) + '<div class="sov-news">' + pick.map(a =>
-      '<a href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener">' + tag(h, a.sport) + '<span class="sov-ev">' + h.esc([a.source, String(a.publishedAt || '').slice(0, 10), a.language ? 'translated' : ''].filter(Boolean).join(' · ')) + '</span><strong>' + h.esc(a.title) + '</strong></a>').join('') + '</div></section>';
+      '<a href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener">' + tag(h, a.sport) + '<span class="sov-ev">' + storyLine(h, a, true) + '</span><strong>' + h.esc(a.title) + '</strong></a>').join('') + '</div></section>';
   }
 
   /* ctx: { now, events, results, cutouts, featured, stories, sumoIndex, sumoReleases, sumoPhoto, heroOrder:['mma','sumo','boxing'] } */
@@ -511,7 +601,7 @@
     return '<div class="sov fp">' + frontNext(h, ctx, sumo) + hero + frontCards(h, ctx, heroSport, sumo) + frontResults(h, ctx, sumo) + frontNews(h, ctx.stories) + '</div>';
   }
 
-  const api = { ownLink, ownSrc, build, buildFront, sumoSummary, bashoStart, pickHero, bigUpcoming, mainEvents, outcome, resultHeadline, methodShort, titleScore, boxingChampions, championPhotoURL, championCutoutURL, spotOffset, upcoming, daysUntil, slug };
+  const api = { ownLink, ownSrc, build, mmaLayers, bigElsewhere, buildFront, sumoSummary, bashoStart, pickHero, bigUpcoming, mainEvents, outcome, resultHeadline, methodShort, titleScore, boxingChampions, championPhotoURL, championCutoutURL, spotOffset, upcoming, daysUntil, slug };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.BEFNSportOverview = api;
 })(typeof window !== 'undefined' ? window : globalThis);

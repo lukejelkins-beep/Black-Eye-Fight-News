@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Run full career gate regression tests
@@ -23,7 +23,7 @@ jobs:
       - name: Certify both native fight corners, UFC outcomes and full round metric archives offline
         run: node scripts/verify-ufc-v4-elliott-anderson-certification.mjs
       - name: Retain independently certified fighter proofs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: befn-ufc-v4-two-reciprocal-debut-career-certificates
           path: qa/ufc-v4-elliott-anderson-paired-certificates.json

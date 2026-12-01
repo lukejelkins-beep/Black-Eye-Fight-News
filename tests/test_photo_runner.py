@@ -21,7 +21,7 @@ from PIL import Image
 REPO = Path(__file__).resolve().parents[1]
 SCRIPTS = ["photo-runner.py", "boxing-portrait-intake.py", "mma-portrait-intake.py", "pull-ufc-hires-photos.py",
            "process-fighter-images.py", "build-local-image-map.py", "build-photo-credits.py",
-           "sumo-portrait-intake.py", "build-boxing-cutouts.py", "build-ufc-cutouts.py"]
+           "sumo-portrait-intake.py", "build-boxing-cutouts.py", "build-ufc-cutouts.py", "standardise-cutouts.py"]
 RECENT = (date.today() - timedelta(days=10)).isoformat()
 FUTURE = (date.today() + timedelta(days=20)).isoformat()
 
@@ -321,7 +321,16 @@ class Approve(Base):
     def test_reject_cutout_goes_into_by_eye(self):
         (self.root / "assets/img/ufc-cutouts").mkdir(parents=True)
         Image.new("RGBA", (40, 50)).save(self.root / "assets/img/ufc-cutouts/held-ufc.webp")
+        std = self.root / "assets/img/cutouts-std/ufc"
+        std.mkdir(parents=True)
+        for f in ("held-ufc.webp", "held-ufc-sm.webp"):
+            Image.new("RGBA", (40, 50)).save(std / f)
+        write(self.root, "data/cutout-standard-register.json", {"version": 1, "sets": {"ufc": {"held-ufc": {"use": True, "flags": []}}}})
         self.runner.cmd_reject_cutout(SimpleNamespace(item="Held Ufc:glove across the face", sport="all"), self.p)
+        # The standard copy goes with it (scripts/standardise-cutouts.py, owner decision 7 of 2026-12-01).
+        self.assertNotIn("held-ufc", json.loads((self.root / "data/cutout-standard-register.json").read_text())["sets"]["ufc"])
+        self.assertFalse((std / "held-ufc.webp").exists())
+        self.assertFalse((std / "held-ufc-sm.webp").exists())
         self.assertIn("held-ufc", load(self.root, "build-ufc-cutouts.py").BY_EYE)
         reg = json.loads((self.root / "data/ufc-cutout-register.json").read_text())
         self.assertEqual(reg["cutouts"]["held-ufc"], {"ok": False, "reason": "dropped by eye: glove across the face"})
@@ -357,6 +366,93 @@ class Drop(Base):
         d = self.folder("Agit Kabayel.jpg")
         with self.assertRaises(SystemExit):
             self.runner.cmd_drop(SimpleNamespace(folder=str(d), sport="boxing", credit="x", attest="yes"), self.p)
+
+
+class RetiredUfc(Base):
+    """`drop --sport ufc` for fighters who have left the UFC (owner, 30 Nov 2026: "make the site changes for retired
+    photos now"): any fighter in data/ufc-stats/alltime.json with "active" false, named by name or by profile slug."""
+    attest = "owner, 2026-11-30: I hold permission for these photographs and BEFN may publish them"
+
+    def setUp(self):
+        super().setUp()
+        write(self.root, "data/ufc-stats/alltime.json", {"fighters": [
+            ["georges-st-pierre", "Georges St-Pierre", "middleweight", False],
+            ["tito-ortiz", "Tito Ortiz", "light-heavyweight", False],
+            ["held-ufc", "Held Ufc", "welterweight", True],
+            ["jon-smith", "Jon Smith", "lightweight", False], ["jon-smith-ufcstats", "Jon Smith", "welterweight", False],
+            ["hub-only-2", "Hub Only", "flyweight", False]]})
+
+    def folder(self, *names):
+        d = self.root / "drop-retired"
+        d.mkdir(exist_ok=True)
+        for n in names:
+            (d / n).write_bytes(png())
+        return d
+
+    def test_retired_fighters_are_dropped_under_their_profile_slug(self):
+        d = self.folder("Georges St-Pierre.jpg", "tito-ortiz.png", "Jon Smith.jpg", "jon-smith-ufcstats.jpg",
+                        "Hub Only.jpg", "Nobody Here.jpg")
+        manifest = self.runner.cmd_drop(SimpleNamespace(folder=str(d), sport="ufc", credit="Photo: The Owner",
+                                                        attest=self.attest), self.p)
+        staged = {e["name"]: e["id"] for e in manifest["entries"]}
+        self.assertEqual(staged, {"Georges St-Pierre": "georges-st-pierre", "Tito Ortiz": "tito-ortiz",
+                                  "Jon Smith": "jon-smith-ufcstats"},
+                         "by name or by profile slug; a name two retired fighters share only by slug")
+        refused = {s["name"]: s["reason"] for s in manifest["skipped"]}
+        self.assertIn("share this name", refused["Jon Smith.jpg"])
+        self.assertIn("share this name", refused["Hub Only.jpg"], "an active and a retired fighter share it: never guessed")
+        self.assertIn("matches no ufc fighter", refused["Nobody Here.jpg"])
+        self.runner.cmd_approve(SimpleNamespace(run_id=manifest["runId"], all=True, only="", reject="",
+                                                owner_cleared=False, no_cutouts=True), self.p)
+        reg = json.loads((self.root / "data/ufc-image-register.json").read_text())
+        gsp = next(r for r in reg["images"] if r["id"] == "georges-st-pierre")
+        self.assertEqual((gsp["rights"], gsp["attestation"], gsp["name"]), ("owner-supplied", self.attest, "Georges St-Pierre"))
+        self.assertTrue((self.root / "assets/img/ufc/georges-st-pierre-portrait.webp").exists())
+        names_map = (self.root / "assets/local-images.js").read_text()
+        self.assertIn('"georges st-pierre":["georges-st-pierre"', names_map)
+        self.assertNotIn('"jon smith"', names_map, "two fighters share the name: a name alone cannot pick the face")
+        again = self.runner.cmd_drop(SimpleNamespace(folder=str(self.folder("Georges St-Pierre.jpg")), sport="ufc",
+                                                     credit="x", attest=self.attest), self.p)
+        self.assertIsNone(again, "a retired fighter who now has a photo is refused")
+
+    def test_retired_fighters_stay_out_of_the_weekly_fetch(self):
+        doc = self.runner.cmd_missing(SimpleNamespace(sport="ufc"), self.p)
+        names = {m["name"] for m in doc["sports"]["ufc"]["missing"]}
+        self.assertNotIn("Georges St-Pierre", names)
+        self.assertNotIn("Tito Ortiz", names)
+
+    def test_espn_ids_from_the_owner_are_checked_then_staged_by_id(self):
+        """`espn-ids` (owner, 30 Nov 2026): ids the owner looked up on their own computer, never a name search here."""
+        sheet = self.root / "ids.csv"
+        sheet.write_text("slug,espn_id,espn_name\n"
+                         "georges-st-pierre,2504169,Georges St-Pierre\n"
+                         "tito-ortiz,777,Tito Ortiz Jr\n"          # ESPN's name is someone else's
+                         "held-ufc,555,Held Ufc\n"                  # already has a photo
+                         "nobody,1,Nobody\n"                        # not a UFC fighter BEFN has
+                         "jon-smith,abc,Jon Smith\n"                # not a number
+                         "jon-smith-ufcstats,,\n"                  # no id found: ignored
+                         "new-ufc,888,New Ufc\n", encoding="utf-8")   # on an upcoming card, no UFC fight yet
+        seen = {}
+
+        def fake_stage(p, people, stage, log):
+            seen["people"] = people
+            seen["ids"] = (stage / "ufc/work/ids.csv").read_text()
+            return [], [], {}
+        with mock.patch.dict(self.runner.STAGE, {"ufc": fake_stage}):
+            manifest = self.runner.cmd_espn_ids(SimpleNamespace(csv=str(sheet)), self.p)
+        self.assertEqual([x["slug"] for x in seen["people"]], ["georges-st-pierre", "new-ufc"])
+        self.assertEqual(seen["ids"], "georges-st-pierre,2504169\nnew-ufc,888\n", "the ESPN script reads ids.csv and skips the search")
+        refused = {x["name"]: x["reason"] for x in manifest["skipped"]}
+        self.assertIn("not this fighter's", refused["Tito Ortiz"])
+        self.assertIn("already has a photo", refused["Held Ufc"])
+        self.assertIn("not a UFC fighter", refused["nobody"])
+        self.assertIn("not a number", refused["Jon Smith"])
+        self.assertNotIn("jon-smith-ufcstats", str(refused))
+
+    def test_full_body_drops_are_still_for_the_active_roster_only(self):
+        manifest = self.runner.cmd_drop(SimpleNamespace(folder=str(self.folder("Tito Ortiz.jpg")), sport="ufc",
+                                                        credit="x", attest=self.attest, kind="fullbody"), self.p)
+        self.assertIsNone(manifest)
 
 
 def fake_remover(span=0.8):

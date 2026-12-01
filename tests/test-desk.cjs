@@ -14,7 +14,7 @@ assert(fullSite.includes('function newsFeedItems()'),'Home and News share the sa
 assert(fullSite.includes('function renderNews(){return renderHome();}'),'Old news links use unified home');
 assert((fullSite.match(/data-nav="news"/g)||[]).length===1,'News is one section in the section bar (owner, 25 Nov 2026)');
 assert((installedAppSource.match(/\['news','News','news'\]/g)||[]).length===1,'One News tab on mobile (owner, 29 Nov 2026)');
-assert(installedAppSource.includes("['#news','News']")&&installedAppSource.includes('const key=groupOf[route]||route;'),'News is in the phone menu and has its own bottom tab');
+assert(installedAppSource.includes('const key=groupOf[route]||route;')&&!installedAppSource.includes('BEFNMobileMenu'),'News has its own bottom tab and the phone menu is gone (owner, 1 Dec 2026)');
 assert(!installedAppSource.includes('Newsletter editions'),'Private newsletter remains separate from public website');
 
 assert(!fullSite.includes('THE FIGHT<br>WORLD'),'Promotional home hero removed');

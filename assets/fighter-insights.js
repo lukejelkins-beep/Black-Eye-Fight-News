@@ -300,9 +300,11 @@
     (v2?.provisional?'<p class="befn-pro-note">'+escapeHTML(provisionalNote(v2))+'</p>':v2?'<p class="befn-pro-note">'+escapeHTML(ratingsNote(v2.pool))+'</p>':'')):
     (stats?.departed?departedNote(stats):stats?.ratings?'<p class="befn-pro-note" data-pa-about>Unrated: a rating needs '+stats.ratings.sample.minimum+
      ' UFC fights with full round statistics, and this fighter has '+stats.ratings.sample.statFights+'.</p>':''))+
+   // With the stats file: every UFC fight grouped by year (owner, 1 Dec 2026, quick win 7).
+   (SP?.yearGroups&&stats?.fights?.length?proSection('fights','Fights by year',stats.fights.length+(stats.fights.length===1?' UFC fight':' UFC fights')+' · newest first',yearsHTML(stats,[])):
    proSection('fights','Recent fights','Up to five recorded UFC fights',
     (history?'<ul class="befn-v3-fights befn-pro-fight-list">'+history+'</ul>':'')+
-    (SP&&stats?SP.history(stats,matched,careerFor(stats)):''))+
+    (SP&&stats?SP.history(stats,matched,careerFor(stats)):'')))+
    '</div>'+
    // Stats and Compare are one table (owner, 28 Nov 2026): the fighter beside the division average.
    proSection('stats',SP&&stats?statsTitle(stats):'Recent performance',SP&&stats?'':'Per-fight averages appear once UFC statistics are recorded',
@@ -540,7 +542,8 @@
   for(const el of document.querySelectorAll(".befn-fight-snapshot[data-b]:not([data-tape])"))el.remove();
   schedule();
  }).catch(()=>{});
- fetch("data/ufc-cutout-register.json").then(r=>r.ok?r.json():null).then(d=>{
+ // Read with the standard cut-out list (assets/cutout-std.js), so a snapshot drawn with data-cuts has its standard figures.
+ Promise.all([fetch("data/ufc-cutout-register.json").then(r=>r.ok?r.json():null),window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([d])=>{
   if(!d?.cutouts)return;
   cutoutRegister=d.cutouts;
   for(const el of document.querySelectorAll(".befn-fight-snapshot[data-b]:not([data-cuts])"))el.remove();
@@ -563,20 +566,17 @@
  }).catch(()=>{});
  // Boxing face-off (owner, 24 Nov 2026): boxing cutouts from data/boxing-cutout-register.json. Optional, like the UFC ones.
  let boxingCutouts=null;
- fetch("data/boxing-cutout-register.json").then(r=>r.ok?r.json():null).then(d=>{
+ Promise.all([fetch("data/boxing-cutout-register.json").then(r=>r.ok?r.json():null),window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([d])=>{
   if(!d?.cutouts)return;
   boxingCutouts=d.cutouts;
   for(const el of document.querySelectorAll('.befn-fight-snapshot[data-sport="boxing"]:not([data-bcuts])'))el.remove();
   schedule();
  }).catch(()=>{});
+ // Snapshot figure (owner decision 7, 1 Dec 2026): the UFC fighter's standard cut-out (assets/cutout-std.js), else null,
+ // which leaves the space empty (no photo in a disc, no flag disc).
  function figureFor(entry,name){
-  const slug=entry?.slug;
-  if(!slug)return null;
-  if(cutoutRegister?.[slug]?.ok===true){
-   const cc=fighterCountries?.[window.BEFNSnapshotTiles.fold(name||entry?.name||"")];
-   return {cutout:"assets/img/ufc-cutouts/"+slug+".webp",flag:/^[a-z]{2}(-[a-z]{3})?$/.test(cc||"")?"assets/img/flags/"+cc+".svg":""};
-  }
-  return {photo:"assets/img/ufc/"+slug+"-thumb.webp"};
+  const slug=entry?.slug,url=slug&&window.BEFNCutoutStd?window.BEFNCutoutStd.first(["ufc","champion"],slug,"l"):"";
+  return url?{cutout:url}:null;
  }
  const formLetters=p=>latestRows(p).map(x=>{
   const r=String(x.outcome||x.result||"").toUpperCase().trim();
@@ -612,7 +612,7 @@
  // Bonus counts per fighter slug (scripts/build-ufc-bonuses.py). Optional: no file, no section.
  let bonusDoc=null;
  fetch("data/ufc-bonuses.json").then(r=>r.ok?r.json():null).then(d=>{bonusDoc=d;update();}).catch(()=>{});
- const bonusSection=stats=>{const b=window.BEFNStatsProfile?.bonuses?.(stats?.slug,bonusDoc,k=>cutoutRegister?.[k]?.ok===true?'assets/img/ufc-cutouts/'+k+'.webp':'');return b?proSection('bonuses','Bonuses','Fight and Performance of the Night',b):'';};
+ const bonusSection=stats=>{const b=window.BEFNStatsProfile?.bonuses?.(stats?.slug,bonusDoc,k=>window.BEFNCutoutStd?window.BEFNCutoutStd.first(['ufc','champion'],k,'s'):'');return b?proSection('bonuses','Bonuses','Fight and Performance of the Night',b):'';};
  const careerFor=stats=>window.BEFNStatsProfile.careerState(stats,careerList,careerFlags);
  // Overall (all-promotion) records from scripts/build-ufc-overall-records.py. A fighter without one
  // keeps showing the UFC record, labelled as that.
@@ -648,8 +648,10 @@
  const noScore=stats=>stats?'Unrated':'—';
  // A fighter who has left the UFC (owner, 30 Nov 2026: profiles for every fighter since UFC 28) is never rated: BEFN
  // rates the active roster only. Their file holds UFC fights since UFC 28 alone, so the record says so.
- const departedNote=()=>'<p class="befn-pro-note" data-pa-about>Not rated: BEFN rates fighters with a UFC fight in the last three years. '+
-  'The record, fights and statistics here cover UFC fights since November 2000 (UFC 28) only.</p>';
+ const departedNote=stats=>'<p class="befn-pro-note" data-pa-about>'+(stats?.ratings?
+  'The BEFN rating here is the one after their last UFC fight, worked out today\'s way from every UFC fight since November 2000; percentiles and ranks are against the UFC fighters active at that time.':
+  'Not rated: fewer than 3 UFC fights with full statistics.')+
+  ' The record, fights and statistics cover UFC fights since November 2000 (UFC 28) only.</p>';
  // A fighter with one or two measured fights is rated provisionally (scripts/ufc_ratings.py): the same percentiles,
  // placed against the established roster, and clearly tagged. They are never counted in the roster or a leaderboard.
  const provisionalNote=r=>'Provisional: based on '+r.sample.statFights+' measured UFC '+(r.sample.statFights===1?'fight':'fights')+
@@ -662,6 +664,67 @@
   const get=dir=>fetch("data/ufc-stats/"+dir+"/"+encodeURIComponent(slug)+".json").then(r=>r.ok?r.json():null).catch(()=>null);
   return get(dirs[0]).then(d=>d||get(dirs[1]));
  }
+ // Fights grouped by year (owner, 1 Dec 2026, quick win 7; mock-up "Fight history grouped by year"). Newest year first,
+ // each with its W-L(-D) for the year; the newest two years open, older ones closed (the reader's choice is kept while
+ // the profile redraws). A row: result, opponent (a link when BEFN has their profile), the opponent's UFC record going
+ // in when their own file allows it, how and when it ended, event and date, and the round-by-round totals.
+ // No referee: the stats build does not hold one. bands: [[boutId,{q,band}]] for the recent fights only, as before.
+ const yearsOpen=new Map();  // stats slug -> Map(year -> open)
+ function yearsHTML(stats,bands){
+  const SP=window.BEFNStatsProfile,slug=stats.slug,band=new Map(bands||[]);
+  const keep=yearsOpen.get(slug)||new Map();
+  const row=b=>{
+   const [symbol,klass]=resultSymbol(b.outcome);
+   const opp=b.opponentSlug&&statsCache.has(b.opponentSlug)?SP.recordThenText(SP.recordThen(statsCache.get(b.opponentSlug),b,slug)):null;
+   const rec=opp===null&&b.opponentSlug?'<small class="bsp-yr-opp" data-opp-rec="'+escapeHTML(b.opponentSlug+'|'+b.boutId)+'" hidden></small>':
+    opp?'<small class="bsp-yr-opp">'+escapeHTML(opp)+'</small>':'';
+   const bd=band.get(String(b.boutId)),ev=b.event?(globalThis.BEFNEventTitle||(t=>t))(b.event):'';
+   return '<li class="'+klass+'">'+opponentPhoto(b.opponent)+
+    '<div class="befn-pro-fight-main"><span class="bsp-yr-who"><strong class="befn-v3-opponent befn-nm">'+escapeHTML(b.opponent)+'</strong>'+rec+'</span>'+
+    '<span class="befn-v3-method">'+escapeHTML(SP.boutText(b))+'</span>'+
+    '<span class="bsp-yr-ev">'+(ev?escapeHTML(ev)+' · ':'')+'<time class="befn-v3-date" datetime="'+escapeHTML(b.date)+'">'+escapeHTML(SP.longDate(b.date))+'</time></span></div>'+
+    '<div class="befn-pro-fight-side"><span class="befn-power-result '+klass+'">'+symbol+'</span>'+
+    (bd?.band?'<small class="befn-pro-opp is-'+bd.band.toLowerCase()+'" title="Opponent strength: '+Math.round(bd.q*100)+'th percentile">'+bd.band+' opp.</small>':'')+
+    '</div>'+SP.fightDetail(stats,{boutId:b.boutId,date:b.date,opponent:b.opponent})+'</li>';
+  };
+  const groups=SP.yearGroups(stats);
+  return '<div class="bsp-years">'+groups.map((g,i)=>{
+   const open=keep.has(g.year)?keep.get(g.year):i<2,n=g.fights.length;
+   const tone=g.W>g.L?'is-w':g.L>g.W?'is-l':'is-d';
+   return '<details class="bsp-yr" data-year="'+g.year+'" data-yr-slug="'+escapeHTML(slug)+'"'+(open?' open':'')+'>'+
+    '<summary><span class="bsp-yr-y">'+g.year+'</span><span class="bsp-yr-sum">'+n+(n===1?' fight':' fights')+' · <b class="'+tone+'">'+escapeHTML(SP.tally(g))+'</b></span></summary>'+
+    '<ul class="befn-v3-fights befn-pro-fight-list">'+g.fights.map(row).join('')+'</ul></details>';
+  }).join('')+'</div>'+
+   // The career line (verified or on record) still goes to "About this profile"; every fight is listed above.
+   SP.history(stats,(stats.fights||[]).map(b=>b.boutId),careerFor(stats));
+ }
+ // Opponents' records going in: their files are fetched only for the years that are open, once each, and the rows are
+ // filled in place (no redraw, so an open round-by-round panel stays open).
+ const oppAsked=new Set();
+ function fillOppRecords(){
+  const SP=window.BEFNStatsProfile;if(!SP?.recordThen)return;
+  for(const el of document.querySelectorAll('#fighterDialog .bsp-yr[open] [data-opp-rec]')){
+   const [opp,bout]=el.dataset.oppRec.split('|'),self=el.closest('.bsp-yr')?.dataset.yrSlug;
+   if(statsCache.has(opp)){
+    const fight=statsCache.get(self)?.fights?.find(x=>String(x.boutId)===bout);
+    const t=SP.recordThenText(SP.recordThen(statsCache.get(opp),fight,self));
+    el.removeAttribute('data-opp-rec');
+    if(t){el.textContent=t;el.hidden=false;}else el.remove();
+    continue;
+   }
+   if(oppAsked.has(opp))continue;
+   oppAsked.add(opp);
+   fetchStatsFile(opp).then(d=>{if(!statsCache.has(opp))statsCache.set(opp,d?.schema===1?d:null);fillOppRecords();}).catch(()=>{});
+  }
+ }
+ document.addEventListener('toggle',e=>{
+  const d=e.target;
+  if(!d?.classList?.contains('bsp-yr'))return;
+  const slug=d.dataset.yrSlug;
+  if(!yearsOpen.has(slug))yearsOpen.set(slug,new Map());
+  yearsOpen.get(slug).set(d.dataset.year,d.open);
+  if(d.open)fillOppRecords();
+ },true);
  function statsFor(f){
   const slug=f?.statsSlug||statsNames.get(norm(f?.name));
   if(!slug)return null;
@@ -688,7 +751,8 @@
    if(known&&isUfcProfile(known)&&statsNames.get(norm(d.name))===slug)return known;
    if(!statsProfiles.has(slug)){
     const c=d.windows?.career||{},ranked=Number.isInteger(d.officialRank)&&d.officialRank>0;
-    const f={id,statsSlug:slug,noPortrait:statsNames.get(norm(d.name))!==slug,name:d.name,sport:"MMA",organisation:"UFC",division:d.division||"",credentials:[],
+    // A departed fighter carries the profile slug, so the hero finds the cut-out the photo runner made under it.
+    const f={id,statsSlug:slug,...(d.departed?{slug}:{}),noPortrait:statsNames.get(norm(d.name))!==slug,name:d.name,sport:"MMA",organisation:"UFC",division:d.division||"",credentials:[],
      category:d.champion?"Champion":ranked?"Ranked #"+d.officialRank:d.departed?"Former UFC fighter":"UFC fighter",
      recordLabel:overallRecords.has(slug)?"Overall record":d.departed?"UFC record since 2000":"UFC record",
      record:overallRecords.has(slug)?recordText(overallRecords.get(slug)):c.fights?recordText(c):"",
@@ -844,6 +908,11 @@
     (band?'<small class="befn-pro-opp is-'+band.toLowerCase()+'" title="Opponent strength: '+Math.round(q*100)+'th percentile">'+band+' opp.</small>':'')+
     '</div>'+(SP&&stats?SP.fightDetail(stats,{boutId:b.boutId,date:b.date,opponent:b.opponent}):'')+'</li>';
   }).join('')+'</ul>'+(SP&&stats?SP.history(stats,v3.recent.map(b=>b.boutId),careerFor(stats)):'');
+  // With the stats file the Fights tab is every UFC fight grouped by year (owner, 1 Dec 2026, quick win 7).
+  const byYear=SP?.yearGroups&&stats?.fights?.length?yearsHTML(stats,v3.recent.map(b=>{
+   const q=v2?strength.get(norm(b.opponent)):strength.get(norm(b.opponent)+':'+(b.date||''));
+   return [String(b.boutId),{q,band:opponentBand(q)}];
+  })):'';
   const statsBody=SP&&stats?SP.statsPanel(stats,SP.periodMode(stats,careerList,careerFlags),statsDivisions):'<div class="befn-pro-tiles">'+tiles.map(([value,label,sample,rank])=>
    '<div><strong>'+escapeHTML(value)+'</strong><span>'+escapeHTML(label)+'</span><small>'+escapeHTML(sample)+'</small>'+
    (rank?'<b class="befn-pro-rank">'+escapeHTML(rank)+'</b>':'')+'</div>').join('')+'</div>';
@@ -854,7 +923,8 @@
    (ratingsBody.includes('befn-pro-meter ')?proSection('ratings','Ratings',rosterSize?'Percentile vs. UFC roster':'UFC ratings',ratingsBody):
     (built&&stats?.departed?departedNote(stats):built&&stats?.ratings&&!v2?'<p class="befn-pro-note" data-pa-about>Unrated: a rating needs '+stats.ratings.sample.minimum+
      ' UFC fights with full round statistics, and this fighter has '+stats.ratings.sample.statFights+'.</p>':''))+
-   proSection('fights','Recent fights','Last five UFC bouts',fightCards)+
+   (byYear?proSection('fights','Fights by year',stats.fights.length+(stats.fights.length===1?' UFC fight':' UFC fights')+' · newest first',byYear):
+    proSection('fights','Recent fights','Last five UFC bouts',fightCards))+
    '</div>'+
    // With the stats file, one table against the division average; the older last-five highlights and rank list only without it.
    proSection('stats',SP&&stats?statsTitle(stats):'Recent performance',SP&&stats?'':'Per-fight averages, last five UFC bouts',statsBody+
@@ -869,7 +939,45 @@
  // Two views (owner, 28 Nov 2026: "leaderboards for each of the ratings and then an area for striking, grappling etc
  // with top 10 on each"): "Top 10s" shows every board as a compact card, grouped; "Full table" is the one long board.
  // The same cards are used on each division page of the Fighters hub (window.BEFNBoards), so the two areas agree.
+ // Former UFC champions (owner, 1 Dec 2026: "a little icon for former champions in stats/leaderboards"): a small belt
+ // picture beside anyone who has held an undisputed UFC title and is not champion now. data/ufc-former-champions.json
+ // comes from scripts/build-ufc-former-champions.py; until it arrives (or if it fails) the boards simply show no belts.
+ let exChamps=null,exChampsAsked=false,exChampsAsOf="";
+ function loadExChamps(){
+  if(exChampsAsked)return;
+  exChampsAsked=true;
+  fetch("data/ufc-former-champions.json").then(r=>r.ok?r.json():null).then(d=>{
+   if(d?.schema!==1||!d.champions)return;
+   exChamps=new Map(Object.entries(d.champions).filter(([,c])=>Array.isArray(c.undisputed)&&c.undisputed.length));
+   exChampsAsOf=typeof d.asOf==="string"?d.asOf:"";
+   const root=document.querySelector("[data-befn-v3-leaderboards]");if(root?.dataset.ready)showBoard(root);
+   // An open profile gains its title lines in Honours (owner, 1 Dec 2026).
+   if(document.querySelector("#fighterDialog[open] .befn-profile-insights[data-befn-profile]"))update();
+  }).catch(()=>{});
+ }
+ // The belt follows the name of current and former UFC champions (owner, 1 Dec 2026: current champions get it too,
+ // in place of the Champion and C tags). The All-time view has no champion flag, so it asks the active roster.
+ // UFC record beside a name, in the site's usual form: "22–1", "14–5–1", "22–1 (1 NC)" (draws and no contests only
+ // when there are any).
+ const boardRecord=x=>Array.isArray(x)&&x.length===4?x[0]+"–"+x[1]+(x[2]?"–"+x[2]:"")+(x[3]?" ("+x[3]+" NC)":""):"";
+ const champNow=slug=>boardData?.fighters.find(f=>f[0]===slug&&f[4])||null;
+ const exChampMark=x=>{
+  if(!x)return "";
+  const now=x[4]?x:champNow(x[0]);
+  const c=exChamps?.get(x[0]);
+  if(!now&&!c)return "";
+  const nowLabel=now?(boardData?.divisions?.[now[2]]||""):"";
+  const by=new Map();
+  // Former reigns; the current division's newest reign is the one being held now.
+  const reigns=[...(c?.undisputed||[])].sort((p,q)=>String(p.won).localeCompare(String(q.won)));
+  const held=now?reigns.filter(r=>r.division===now[2]).pop():null;
+  reigns.filter(r=>r!==held).forEach(r=>{if(!by.has(r.label))by.set(r.label,[]);by.get(r.label).push(String(r.won||"").slice(0,4));});
+  const former=[...by].map(([d,y])=>d+" "+[...new Set(y)].join(", ")).join(" · ");
+  const t=now?"UFC champion"+(nowLabel?" · "+nowLabel:"")+(former?" · Former champion · "+former:""):"Former UFC champion · "+former;
+  return ' <img class="befn-ex-champ'+(now?' is-now':'')+'" src="assets/img/honours/ufc-belt.webp" width="19" height="12" alt="'+escapeHTML(t)+'" title="'+escapeHTML(t)+'">';
+ };
  function loadBoards(){
+  loadExChamps();
   if(boardData||boardLoading||boardFailed)return;
   boardLoading=true;
   fetch("data/ufc-stats/leaderboards.json").then(r=>r.ok?r.json():null).then(d=>{
@@ -912,10 +1020,10 @@
   }).catch(()=>{allLoading=false;allFailed=true;redraw();});
  }
  function shapeAll(d){
-  const fighters=d.fighters.map(f=>[f[0],f[1],f[2],null,false,!!f[3]]);
+  const fighters=d.fighters.map(f=>[f[0],f[1],f[2],null,false,!!f[3],Number.isInteger(f[4])?f[4]:null,Array.isArray(f[5])?f[5]:null]);
   return {view:{schema:1,asOf:d.asOf,minFights:d.minFights,minCageSeconds:d.minCageSeconds,from:d.from,
     windows:{career:"UFC careers since November 2000"},stats:boardData.stats,divisions:d.divisions,
-    fighterFields:["slug","name","divisionSlug","officialRank","champion","active"],fighters,rowFields:d.rowFields,
+    fighterFields:["slug","name","divisionSlug","officialRank","champion","active","lastYear","record"],fighters,rowFields:d.rowFields,
     rows:{career:d.rows},ratingFields:boardData.ratingFields,ratings:[],ratingWindows:{},ratingChange:{}},
    totals:{schema:1,asOf:d.asOf,fighterCount:fighters.length,stats:d.totalStats,rowFields:d.totalFields,rows:{career:d.totals},facts:d.facts}};
  }
@@ -941,6 +1049,23 @@
   const g=document.createElement("optgroup");g.label="Totals";g.dataset.totals="true";
   g.innerHTML=totalsData.stats.map(t=>'<option value="'+escapeHTML(t.id)+'">'+escapeHTML(t.label)+'</option>').join("");
   metric.appendChild(g);metric.value=boardState.metric;
+ }
+ // The All-time view's career-high boards in the full-table menu, usable only there (as Ratings are only on the roster).
+ // "Fights as #1" boards: what being #1 meant on each (overall BEFN rating, or one skill's score).
+ const TOP_SKILL={strikingOneFights:"striking",grapplingOneFights:"grappling",wrestlingOneFights:"wrestling",resultsOneFights:"results"};
+ const TOP_WHAT=id=>TOP_SKILL[id]?"the best in "+TOP_SKILL[id]:"BEFN’s #1 overall";
+ const TOP_NOTE=id=>TOP_SKILL[id]?"Best "+TOP_SKILL[id]+" after a UFC fight":"Top rated man or woman after a UFC fight";
+ const HIGH_IDS=()=>allData?allData.totals.stats.filter(t=>t.group==="Career highs").map(t=>t.id):[];
+ function addHighsOptions(root,on){
+  const metric=root.querySelector("#befn-board-metric");
+  if(!metric||!allData)return;
+  let g=metric.querySelector('optgroup[data-highs]');
+  if(!g&&HIGH_IDS().length){
+   g=document.createElement("optgroup");g.label="Career highs (All-time)";g.dataset.highs="true";
+   g.innerHTML=allData.totals.stats.filter(t=>t.group==="Career highs").map(t=>'<option value="'+escapeHTML(t.id)+'">'+escapeHTML(t.label)+'</option>').join("");
+   metric.appendChild(g);metric.value=boardState.metric;
+  }
+  if(g)g.disabled=!on;
  }
  const boardWaiters=[];
  function boardDone(){
@@ -970,11 +1095,11 @@
   const divs=Object.entries(boardData.divisions);
   root.innerHTML='<label class="befn-board-field befn-board-search"><span>Find a fighter</span>'+
    '<input id="befn-board-search" class="field" type="search" autocomplete="off" placeholder="Search '+boardData.fighters.length+' UFC fighters"></label>'+
+   // Controls (owner, 1 Dec 2026): a plain two-way switch for who is on the boards, then Division and Period menus. Top
+   // 10s are the default; "All N ›" on a card opens that board's full table, with the board menu and a way back.
+   '<div class="befn-board-scope befn-scope-switch" role="group" aria-label="Which fighters">'+
+   [["active","Current roster"],["alltime","All-time"]].map(([k,l])=>'<button type="button" data-board-scope="'+k+'" aria-pressed="false">'+l+'</button>').join("")+'</div>'+
    '<div class="befn-board-bar">'+
-   '<div class="befn-board-scope segment" role="group" aria-label="Which fighters">'+
-   [["active","Active roster"],["alltime","All-time"]].map(([k,l])=>'<button type="button" data-board-scope="'+k+'" aria-pressed="false">'+l+'</button>').join("")+'</div>'+
-   '<div class="befn-board-views segment" role="group" aria-label="Leaderboard view">'+
-   [["grid","Top 10s"],["table","Full table"]].map(([k,l])=>'<button type="button" data-board-view="'+k+'" aria-pressed="false">'+l+'</button>').join("")+'</div>'+
    '<label class="befn-board-field befn-board-metric-field"><span>Leaderboard</span><select id="befn-board-metric" class="field" aria-label="Choose UFC leaderboard">'+
    '<optgroup label="Ratings">'+BOARD_RATINGS.map(([id,l])=>'<option value="'+id+'">'+escapeHTML(l)+'</option>').join("")+'</optgroup>'+
    Object.entries(groups).map(([g,list])=>'<optgroup label="'+escapeHTML(g)+'">'+list.map(s=>
@@ -983,8 +1108,9 @@
    '<label class="befn-board-field"><span>Division</span><select id="befn-board-division" class="field" aria-label="Choose division">'+
    '<option value="all">All divisions</option><option value="men">All men</option><option value="women">All women</option>'+
    divs.map(([k,l])=>'<option value="'+escapeHTML(k)+'">'+escapeHTML(l)+'</option>').join("")+'</select></label>'+
-   '</div><div class="befn-board-windows segment" role="group" aria-label="Time window">'+
-   Object.entries(boardData.windows).map(([k,l])=>'<button type="button" data-board-window="'+escapeHTML(k)+'" aria-pressed="false">'+escapeHTML(l)+'</button>').join("")+
+   '<label class="befn-board-field befn-board-windows"><span>Period</span><select id="befn-board-window" class="field" aria-label="Choose period">'+
+   [...BOARD_WINDOW_ORDER.filter(k=>boardData.windows[k]),...Object.keys(boardData.windows).filter(k=>!BOARD_WINDOW_ORDER.includes(k))]
+    .map(k=>'<option value="'+escapeHTML(k)+'">'+escapeHTML(boardData.windows[k])+'</option>').join("")+'</select></label>'+
    '</div><div class="befn-v3-board-results" aria-live="polite"></div>';
   const metric=root.querySelector("#befn-board-metric"),division=root.querySelector("#befn-board-division");
   metric.value=boardState.metric;division.value=boardState.division;
@@ -994,6 +1120,10 @@
   search.addEventListener("input",()=>{boardState.query=search.value;showBoard(root);});
   metric.addEventListener("change",()=>{boardState.metric=metric.value;showBoard(root);});
   division.addEventListener("change",()=>{boardState.division=division.value;showBoard(root);});
+  root.addEventListener("toggle",e=>{if(e.target.matches?.(".befn-board-how"))boardState.howOpen=e.target.open;},true);
+  const period=root.querySelector("#befn-board-window");
+  period.value=boardState.window;
+  period.addEventListener("change",()=>{boardState.window=period.value;boardState.ratingWindow=period.value;showBoard(root);});
   root.addEventListener("change",e=>{
    const c=e.target.closest?.("[data-cmp]");
    if(!c||!boardState.compare)return;
@@ -1012,18 +1142,21 @@
   });
   root.addEventListener("click",e=>{
    const w=e.target.closest("[data-board-window]"),v=e.target.closest("[data-board-view]"),open=e.target.closest("[data-board-open]");
-   const more=e.target.closest("[data-records-more]"),sc=e.target.closest("[data-board-scope]");
+   const more=e.target.closest("[data-records-more]"),sc=e.target.closest("[data-board-scope]"),chip=e.target.closest("[data-board-group]");
+   if(chip){boardState.group=chip.dataset.boardGroup;showBoard(root);return;}
    if(sc){
     boardState.scope=sc.dataset.boardScope;
     // Ratings are the active roster's only: All-time opens on a statistics board.
     if(boardState.scope==="alltime"){if(!totalStat(boardState.metric)&&!boardData.stats.some(x=>x.id===boardState.metric))boardState.metric="slpm";metric.value=boardState.metric;loadAll();}
+    // Career highs are All-time only: back on the active roster their board falls back to the BEFN score.
+    else if(HIGH_IDS().includes(boardState.metric)){boardState.metric="overall";metric.value="overall";}
     showBoard(root);return;
    }
    if(more){boardState.recordsOpen=!boardState.recordsOpen;const sec=more.closest(".befn-records");
     sec.classList.toggle("is-open",boardState.recordsOpen);more.setAttribute("aria-expanded",String(boardState.recordsOpen));
-    more.textContent=recordsMoreLabel(sec.querySelectorAll(".befn-record").length);return;}
+    more.innerHTML=recordsMoreLabel(sec.querySelectorAll(".befn-record").length);return;}
    if(w){boardState.window=w.dataset.boardWindow;boardState.ratingWindow=w.dataset.boardWindow;showBoard(root);}
-   else if(v){boardState.view=v.dataset.boardView;showBoard(root);}
+   else if(v){boardState.view=v.dataset.boardView;showBoard(root);root.scrollIntoView({block:"start",behavior:"smooth"});}
    else if(open){boardState.metric=open.dataset.boardOpen;boardState.view="table";metric.value=boardState.metric;showBoard(root);
     root.scrollIntoView({block:"start",behavior:"smooth"});}
   });
@@ -1037,7 +1170,9 @@
  // button is pressed, and the Fighters hub always asks for career.
  // Panel, 28 Nov 2026: the page opened with "Last 36 months" pressed while the Ratings showed the career rating (31 of 50
  // noticed). It now opens on UFC career for every board, so the pressed button always matches what is shown.
- const boardState={metric:"overall",window:"career",ratingWindow:"career",division:"all",query:"",view:"grid",jump:false,compare:null,recordsOpen:false,scope:"active"};
+ const boardState={metric:"overall",window:"career",ratingWindow:"career",division:"all",query:"",view:"grid",jump:false,compare:null,recordsOpen:false,scope:"active",group:""};
+ // The Period menu: whole career first, then the recent windows.
+ const BOARD_WINDOW_ORDER=["career","last5","l12","l24","l36"];
  // A link from a Fighters hub division page opens these boards on that division.
  if(typeof document.addEventListener==="function")document.addEventListener("click",e=>{
   const a=e.target.closest?.("a[data-board-division]");
@@ -1089,11 +1224,13 @@
   const total=!rating&&totalStat(st.metric);
   if(total){
    // Totals: everyone with a UFC fight in the window, no minimum; a zero is not a place on the board.
-   const t=TD(),col=t.rowFields.indexOf(total.id),nCol=t.rowFields.indexOf(total.basis==="stat"?"statFights":"fights");
+   const t=TD(),col=t.rowFields.indexOf(total.id),nCol=t.rowFields.indexOf(total.basis==="high"?total.id+"Year":total.basis==="stat"?"statFights":"fights");
    rows=(t.rows[st.window]||[]).map(r=>({f:r[0],v:r[col],n:r[nCol],basis:total.basis})).filter(r=>r.v>0&&inBoardScope(fighters[r.f][2],st.division));
-   rows.sort((a,b)=>b.v-a.v||String(fighters[a.f][1]).localeCompare(fighters[b.f][1]));
+   // Equal totals: more fights first, except career highs, whose bracket is a year.
+   const byFights=total.basis!=="high";
+   rows.sort((a,b)=>b.v-a.v||(byFights?(b.n||0)-(a.n||0):0)||String(fighters[a.f][1]).localeCompare(fighters[b.f][1]));
    let rank=0,prev=null;
-   rows.forEach((r,i)=>{if(prev===null||r.v!==prev)rank=i+1;r.rank=rank;prev=r.v;});
+   rows.forEach((r,i)=>{const key=byFights?r.v+"|"+r.n:r.v;if(prev===null||key!==prev)rank=i+1;r.rank=rank;prev=key;});
    return {rows,unit:total.unit,lower:false,label:total.label,total:rows.length,isRating:false,isTotal:true,basis:total.basis,ratingWindow:"career",minimum:1,formLoading:false};
   }
   if(rating){
@@ -1120,14 +1257,19 @@
   rows=rows.filter(r=>Number.isFinite(r.v)&&r.n>=minimum&&inBoardScope(fighters[r.f][2],st.division));
   // Ranks run inside a pool (women, men), so a board that mixes pools is ordered by score instead.
   const ranked=rows.length&&rows.every(r=>Number.isInteger(r.k))&&new Set(rows.map(r=>r.p)).size<=1;
-  rows.sort((a,b)=>(ranked?a.k-b.k:0)||(lower?a.v-b.v:b.v-a.v)||String(fighters[a.f][1]).localeCompare(fighters[b.f][1]));
+  // Equal values: more fights first (owner, 1 Dec 2026: no knockdowns absorbed in 20 fights beats none in 3), and only
+  // an equal value over an equal number of fights shares a place. Ratings keep their own order.
+  const byFights=!rating;
+  rows.sort((a,b)=>(ranked?a.k-b.k:0)||(lower?a.v-b.v:b.v-a.v)||(byFights?(b.n||0)-(a.n||0):0)||String(fighters[a.f][1]).localeCompare(fighters[b.f][1]));
   let rank=0,prev=null;
-  rows.forEach((r,i)=>{const key=ranked?r.k:r.v;if(prev===null||key!==prev)rank=i+1;r.rank=rank;prev=key;});
+  rows.forEach((r,i)=>{const key=ranked?r.k:byFights?r.v+"|"+r.n:r.v;if(prev===null||key!==prev)rank=i+1;r.rank=rank;prev=key;});
   return {rows,unit,lower,label,total:rows.length,isRating:!!rating,ratingWindow,minimum,formLoading:!!rating&&st.metric==="form"&&!formData};
  }
  // Photos are matched on name, so two fighters with one name get initials.
  const boardPhoto=name=>BD().fighters.filter(f=>norm(f[1])===norm(name)).length>1?
   '<span class="befn-pro-opp-photo" aria-hidden="true"><b>'+escapeHTML(name.split(/\s+/).map(x=>x[0]).slice(0,2).join(""))+'</b></span>':opponentPhoto(name);
+ // Fighters no longer on the active roster (no UFC fight in three years) carry the year of their last UFC fight.
+ const retiredMark=x=>x&&x[5]===false&&Number.isInteger(x[6])?' <span class="befn-retired" title="Last UFC fight in '+x[6]+'">(r. '+x[6]+')</span>':'';
  const boardLink=(slug,name)=>hasProfile(slug)?'<a href="#fighter/ufc--'+encodeURIComponent(slug)+'">'+escapeHTML(name)+'</a>':
   '<span class="befn-name-plain">'+escapeHTML(name)+'</span>';
  // Name search covers everyone in the build, including those below a board's minimum.
@@ -1149,13 +1291,13 @@
  }
  function boardRowHTML(r,unit){
   const [slug,name,div,officialRank,champion]=BD().fighters[r.f];
-  const who=boardLink(slug,name);
+  const who=boardLink(slug,name)+exChampMark(BD().fighters[r.f])+retiredMark(BD().fighters[r.f]);
   const division=BD().divisions[div]||"";
-  const tag=champion?'<b class="befn-board-tag is-champ">Champion</b>':Number.isInteger(officialRank)&&officialRank>0?
+  const tag=champion?'':Number.isInteger(officialRank)&&officialRank>0?
    '<b class="befn-board-tag">UFC #'+officialRank+'</b>':'';
   return '<li class="'+(r.rank<=3?'befn-board-podium':r.rank<=10?'befn-board-topten':'')+'">'+
    '<span class="befn-board-place">'+r.rank+'</span>'+boardPhoto(name)+
-   '<span class="befn-board-name">'+who+tag+(unit==="chance"&&r.n<EARLY_UNDER?'<em class="befn-early">Early</em>':'')+'<small>'+(unit==="change"?r.n+' UFC '+(r.n===1?'fight':'fights')+' since then':r.basis==="fights"?r.n+' UFC '+(r.n===1?'fight':'fights'):r.n+' UFC '+(r.n===1?'fight':'fights')+' with full stats')+(division?' · <a href="#fighters" data-hub-division="'+escapeHTML(div)+'">'+escapeHTML(division)+'</a>':'')+'</small></span>'+
+   '<span class="befn-board-name">'+who+tag+(unit==="chance"&&r.n<EARLY_UNDER?'<em class="befn-early">Early</em>':'')+'<small>'+(boardRecord(BD().fighters[r.f][7])?boardRecord(BD().fighters[r.f][7])+' · ':'')+(unit==="change"?r.n+' UFC '+(r.n===1?'fight':'fights')+' since then':r.basis==="high"?'Peak in '+r.n:(r.basis==="fights"||r.basis==="top")?r.n+' UFC '+(r.n===1?'fight':'fights'):r.n+' UFC '+(r.n===1?'fight':'fights')+' with full stats')+(division?' · <a href="#fighters" data-hub-division="'+escapeHTML(div)+'">'+escapeHTML(division)+'</a>':'')+'</small></span>'+
    '<strong class="befn-board-value">'+escapeHTML(boardValue(r.v,unit))+'</strong></li>';
  }
  const shortDivision=div=>String(BD().divisions[div]||"").replace("Women's ","W ").replace("Light Heavyweight","Light heavy");
@@ -1169,18 +1311,24 @@
   const note=view.isRating?(view.isChange?"Points of win chance gained or lost since "+view.from+", fighters who fought since":
    metric==="overall"?"Out of 100 · 50 is an average UFC "+(s.division==="women"||String(s.division).startsWith("womens-")?"woman":s.division==="all"?"fighter":"man"):
    (metric==="form"?"Recent fights · better than this many in 100":"Career · better than this many in 100")):
-   view.isTotal?(view.basis==="fights"?"Every UFC fight":"Fights with full stats"):
+   view.isTotal?(view.basis==="high"?"Best while rated, after any UFC fight":view.basis==="top"?TOP_NOTE(metric):view.basis==="fights"?"Every UFC fight":"Fights with full stats"):
    (stat?.unit==="pct"?"Share":stat?.unit==="signed"?"Per minute, + is better":"Rate")+(view.lower?" · lower is better":"");
-  const countNote=view.isChange?"(n) fights since":metric==="form"?"(n) recent fights":view.isTotal&&view.basis==="fights"?"(n) UFC fights":"(n) UFC fights with full stats";
+  const countNote=view.isTotal&&view.basis==="high"?"peak (year reached)":Array.isArray(BD().fighters[0]?.[7])?"UFC record beside the name":view.isChange?"(n) fights since":metric==="form"?"(n) recent fights":view.isTotal&&view.basis==="high"?"peak (year reached)":(view.isTotal&&(view.basis==="fights"||view.basis==="top"))?"(n) UFC fights":"(n) UFC fights with full stats";
   const rows=view.rows.slice(0,n);
   const body=rows.length?'<ol>'+rows.map(r=>{
    const [slug,name,div,officialRank,champion]=BD().fighters[r.f];
-   const tag=single?(champion?'<i class="is-champ">C</i>':Number.isInteger(officialRank)&&officialRank>0?'<i>UFC #'+officialRank+'</i>':''):
+   const tag=single?(champion?'':Number.isInteger(officialRank)&&officialRank>0?'<i>UFC #'+officialRank+'</i>':''):
     '<a class="befn-bc-div" href="#fighters" data-hub-division="'+escapeHTML(div)+'">'+escapeHTML(shortDivision(div))+'</a>';
    const early=metric==="overall"&&!view.isChange&&Number.isFinite(r.n)&&r.n<EARLY_UNDER?'<em class="befn-early">Early</em>':'';
    const c=Number.isFinite(r.c)?r.c:r.n;
-   const count=Number.isFinite(c)?'<span class="befn-bc-n" title="'+c+' '+(c===1?'fight':'fights')+' counted">('+c+')</span>':'';
-   return '<li'+(r.rank<=3?' class="is-top"':'')+'><span class="befn-bc-place">'+r.rank+'</span><span class="befn-bc-name">'+boardLink(slug,name)+count+tag+early+'</span>'+
+   // A career high's bracket is the year it was reached: "peak 2017", so it does not read like the "(r. 2017)" beside it.
+   // The bracket is the UFC record (owner, 1 Dec 2026); the fights counted on this board move to the tooltip.
+   const rec=boardRecord(BD().fighters[r.f][7]);
+   const counted=Number.isFinite(c)?c+' '+(c===1?'fight':'fights')+' counted on this board':'';
+   const count=r.basis==="high"&&Number.isFinite(c)?'<span class="befn-bc-n" title="Reached in '+c+'">peak '+c+'</span>':
+    rec?'<span class="befn-bc-n" title="UFC record'+(counted?' · '+counted:'')+'">'+rec+'</span>':
+    Number.isFinite(c)?'<span class="befn-bc-n" title="'+counted+'">('+c+')</span>':'';
+   return '<li'+(r.rank<=3?' class="is-top"':'')+'><span class="befn-bc-place">'+r.rank+'</span><span class="befn-bc-name">'+boardLink(slug,name)+exChampMark(BD().fighters[r.f])+count+retiredMark(BD().fighters[r.f])+tag+early+'</span>'+
     '<b class="befn-bc-value">'+escapeHTML(boardValue(r.v,view.unit))+'</b></li>';
   }).join("")+'</ol>':'<p class="befn-bc-empty">'+(view.formLoading?'Loading Form…':'No fighters qualify yet.')+'</p>';
   const more=view.total>n?(opts.link?'<a class="befn-bc-more" href="#analysis" data-board-division="'+escapeHTML(s.division)+'" data-board-metric="'+escapeHTML(metric)+'">All '+view.total+' ›</a>':
@@ -1195,9 +1343,11 @@
   // Phones (panel, 28 Nov 2026: 35 of 50 missed boards off to the side): the first two boards of a group stack in full
   // view and only the rest scroll sideways, under a line saying how many more there are. On wider screens the two
   // wrappers are display:contents, so every card sits in the one grid as before.
+  // Phones show one group at a time, picked from a row of chips (owner, 1 Dec 2026); wider screens show every group.
+  // The definitions that sat under each group heading are in "How the numbers work" below the boards.
   const sec=(title,sub,cards,extra)=>{
    const lead=cards.slice(0,2),rest=cards.slice(2);
-   return '<section class="befn-bgroup"><div class="befn-bgroup-head"><h3>'+escapeHTML(title)+'</h3><span>'+escapeHTML(sub)+'</span></div>'+(extra&&extra.key||'')+
+   return '<section class="befn-bgroup" data-group="'+escapeHTML(title)+'"><div class="befn-bgroup-head"><h3>'+escapeHTML(title)+'</h3><span>'+escapeHTML(sub)+'</span></div>'+
     '<div class="befn-bgrid" style="--cols:'+(cards.length>5?(cards.length%4===0||cards.length===7?4:3):cards.length)+'">'+
     '<div class="befn-blead">'+lead.join("")+'</div>'+
     (rest.length?'<p class="befn-brail-hint" aria-hidden="true">'+rest.length+' more '+(rest.length===1?'board':'boards')+' · swipe ›</p><div class="befn-brail">'+rest.join("")+'</div>':'')+
@@ -1212,36 +1362,44 @@
   const ratingCards=BOARD_RATING_ORDER.map(id=>boardCardHTML(id,career,10));
   const cmp=compareHTML(s);
   if(cmp)ratingCards.splice(1,0,cmp);
-  const moved=rw!=="career"?'<section class="befn-bgroup befn-bgroup-moved"><div class="befn-bgroup-head"><h3>Who moved</h3><span>'+
+  const moved=rw!=="career"?'<section class="befn-bgroup befn-bgroup-moved" data-group="Ratings"><div class="befn-bgroup-head"><h3>Who moved</h3><span>'+
    escapeHTML(boardData.windows[rw]+" · "+scopeLabel(s.division))+'</span></div><p class="befn-bgroup-key">How much each BEFN rating rose or fell since '+
    escapeHTML(boardData.ratingChange[rw].from)+', in points of win chance, for fighters who fought since. The ratings below always use the whole UFC career.</p>'+
    '<div class="befn-bgrid" style="--cols:1">'+boardCardHTML("overall",{...s,ratingWindow:rw},10)+'</div></section>':'';
-  // No example numbers in the key (panel round 4: "84%" and "87" were read as a real fighter's figures).
-  const key='<ul class="befn-bgroup-key befn-bgroup-legend"><li><b>BEFN score</b> out of 100; 50 is an average UFC fighter of the same sex</li>'+
-   '<li><b>Other plain numbers, 1 to 99</b> better than that many in 100 rated UFC fighters</li><li><em class="befn-early">Early</em> rated on 3 or 4 UFC fights</li>'+
-   '<li><i>UFC #</i> the official UFC ranking, a media vote. BEFN rates from results and statistics, so the order can differ</li></ul>';
   // With a window pressed, the head says plainly that the ratings did not change (panel round 4: 41 of 50 asked).
-  const totals=totalsReady()?sec("Totals",win+" · "+scopeLabel(s.division),TD().stats.map(t=>boardCardHTML(t.id,s,10)),
-   {key:'<p class="befn-bgroup-key">Wins and finishes count every UFC fight. Strikes, knockdowns, takedowns and control times count fights with full round-by-round statistics; the number in brackets is how many fights were counted.</p>'}):'';
-  if(allOn())return recordsHTML(s)+totals+
-   Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,{...s,window:"career"},10)))).join("");
-  return recordsHTML(s)+moved+sec("Ratings",scopeLabel(s.division)+" · UFC career"+(rw!=="career"?" · the time buttons change Who moved and the statistics, never the ratings":""),ratingCards,{key})+totals+
-   Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,s,10)))).join("");
+  // Career highs (owner, 1 Dec 2026): All-time only, their own group; the Totals group keeps the counts.
+  const highs=totalsReady()?TD().stats.filter(t=>t.group==="Career highs"):[];
+  const highsSec=highs.length?sec("Career highs","Best while rated, after any UFC fight since 2000 · "+scopeLabel(s.division),highs.map(t=>boardCardHTML(t.id,{...s,window:"career"},10))):'';
+  const totals=totalsReady()?sec("Totals",win+" · "+scopeLabel(s.division),TD().stats.filter(t=>t.group!=="Career highs").map(t=>boardCardHTML(t.id,s,10))):'';
+  const stats=Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,allOn()?{...s,window:"career"}:s,10)))).join("");
+  const body=allOn()?highsSec+totals+stats:
+   moved+sec("Ratings",scopeLabel(s.division)+" · UFC career"+(rw!=="career"?" · the Period menu changes Who moved and the statistics, never the ratings":""),ratingCards)+totals+stats;
+  return recordsHTML(s)+groupChips(body);
+ }
+ // The chip row over the groups: one chip per group in page order; the chosen one (or the first) is shown on phones.
+ function groupChips(body){
+  const names=[...new Set([...body.matchAll(/<section class="befn-bgroup[^"]*" data-group="([^"]+)"/g)].map(m=>m[1]))];
+  if(!names.length)return body;
+  const on=names.map(n=>n.replace(/&amp;/g,"&")).includes(boardState.group)?boardState.group:names[0].replace(/&amp;/g,"&");
+  const chips='<div class="befn-bchips" role="group" aria-label="Board groups">'+names.map(n=>'<button type="button" data-board-group="'+n+'" aria-pressed="'+(n.replace(/&amp;/g,"&")===on)+'">'+n+'</button>').join("")+'</div>';
+  return chips+body.replace(/<section class="befn-bgroup([^"]*)" data-group="([^"]+)"/g,(m,c,g)=>'<section class="befn-bgroup'+c+(g.replace(/&amp;/g,"&")===on?' is-on':'')+'" data-group="'+g+'"');
  }
  // Record book: facts from the stats build (totals.json), about the whole roster, so only with "All divisions". Phones
  // show the first four and a button for the rest; wider screens show them all.
- const RECORDS_PHONE=4;
- const recordsMoreLabel=n=>boardState.recordsOpen?"Fewer records":(n-RECORDS_PHONE)+" more "+(n-RECORDS_PHONE===1?"record":"records");
+ // Phones show two facts, wider screens one row of four (owner, 1 Dec 2026, desktop option 3); the rest open with the button.
+ const RECORDS_PHONE=2,RECORDS_WIDE=4;
+ const moreWord=k=>k+" more "+(k===1?"record":"records");
+ const recordsMoreLabel=n=>boardState.recordsOpen?"Fewer records":'<span class="is-phone">'+moreWord(n-RECORDS_PHONE)+'</span>'+
+  (n>RECORDS_WIDE?'<span class="is-wide">'+moreWord(n-RECORDS_WIDE)+'</span>':'');
  function recordsHTML(s){
   if(!totalsReady()||s.division!=="all"||!Array.isArray(TD().facts)||!TD().facts.length)return "";
   const facts=TD().facts.filter(f=>Array.isArray(f.fighters)&&f.fighters.every(i=>BD().fighters[i]));
   if(!facts.length)return "";
-  const line=f=>escapeHTML(f.text).replace(/\{(\d)\}/g,(m,i)=>{const x=BD().fighters[f.fighters[+i]];return x?boardLink(x[0],x[1]):m;});
+  const line=f=>escapeHTML(f.text).replace(/\{(\d)\}/g,(m,i)=>{const x=BD().fighters[f.fighters[+i]];return x?boardLink(x[0],x[1])+exChampMark(x)+retiredMark(x):m;});
   return '<section class="befn-records'+(boardState.recordsOpen?' is-open':'')+'" aria-labelledby="befn-records-h"><div class="befn-records-head">'+
-   '<h3 id="befn-records-h">Record book</h3><span>'+(allOn()?'Every UFC fighter since November 2000 ('+BD().fighters.length+')':
-   'UFC careers of the '+BD().fighters.length+' fighters active in the last three years')+'</span></div>'+
+   '<h3 id="befn-records-h">Record book</h3></div>'+
    '<ol class="befn-records-list">'+facts.map(f=>'<li class="befn-record"><strong>'+escapeHTML(f.big)+'</strong><span>'+escapeHTML(f.label)+'</span><p>'+line(f)+'</p></li>').join("")+'</ol>'+
-   (facts.length>RECORDS_PHONE?'<button type="button" class="befn-records-more" data-records-more aria-expanded="'+boardState.recordsOpen+'">'+recordsMoreLabel(facts.length)+'</button>':'')+
+   (facts.length>RECORDS_PHONE?'<button type="button" class="befn-records-more'+(facts.length>RECORDS_WIDE?' has-wide':'')+'" data-records-more aria-expanded="'+boardState.recordsOpen+'">'+recordsMoreLabel(facts.length)+'</button>':'')+
    '</section>';
  }
  // Who wins: the head-to-head chance from two career ratings (panel, 28 Nov 2026: the one task nobody could do from the
@@ -1284,20 +1442,40 @@
   const lo=p=>Math.log(p/(100-p)),pa=100/(1+Math.exp(-(lo(ra[col])-lo(rb[col])))),A=Math.round(pa),B=100-A;
   const na=boardData.fighters[a][1],nb=boardData.fighters[b][1];
   return '<div class="befn-compare-bar"><b>'+escapeHTML(na)+'</b><strong>'+A+'%</strong><i style="--w:'+pa.toFixed(1)+'%"></i><strong>'+B+'%</strong><b>'+escapeHTML(nb)+'</b></div>'+
-   '<p class="befn-compare-note">Chance to win if they fought, from the two BEFN scores ('+ra[col].toFixed(1)+' and '+rb[col].toFixed(1)+'). 50% is a coin flip.</p>';
+   '<p class="befn-compare-note">Chance to win if they fought, from the two BEFN scores ('+ra[col].toFixed(1)+' and '+rb[col].toFixed(1)+').</p>';
+ }
+ // "How the numbers work" (owner, 1 Dec 2026): every definition in one closed dropdown under the boards, instead of a
+ // key under each group heading and a paragraph at the foot. A full table adds its own rule first.
+ function howHTML(board){
+  const item=(t,d)=>'<dt>'+t+'</dt><dd>'+d+'</dd>';
+  return '<details class="befn-board-how"'+(boardState.howOpen?' open':'')+'><summary>How the numbers work</summary><dl>'+
+   (board?item("This board",board):'')+
+   item("BEFN score","Out of 100; 50 is an average UFC fighter of the same sex.")+
+   item("Other ratings, 1 to 99","Better than that many in 100 rated UFC fighters of the same sex. Form uses active fighters’ recent fights.")+
+   item("Who is rated","After 3 UFC fights with full round-by-round statistics; <em class=\"befn-early\">Early</em> marks a rating built on 3 or 4.")+
+   item("Beside each name","The fighter’s UFC record, with draws and no contests only when there are any. A belt marks a current or former UFC champion; (r. 2017) a fighter whose last UFC fight was in 2017.")+
+   item("Statistics boards","Need "+BD().minFights+" UFC fights with full statistics and "+Math.round(BD().minCageSeconds/60)+" minutes in the cage in the period. An equal value goes to the fighter with more fights.")+
+   item("Totals","Wins and finishes count every UFC fight; strikes, knockdowns, takedowns and control times count fights with full statistics.")+
+   (allOn()?item("Career highs","The best each fighter reached while rated, after any UFC fight since November 2000, worked out today’s way. “Fights as” boards count the UFC fights after which a fighter was the top rated man or woman, overall or in one skill."):
+    item("Period","Changes the statistics and totals, and adds Who moved to the Ratings; the ratings themselves always use the whole UFC career."))+
+   item("UFC #","The official UFC ranking, a media vote. BEFN rates from results and statistics, so the order can differ.")+
+   '</dl><p>Updated '+escapeHTML(BD().asOf)+'.</p></details>';
  }
  function showBoard(root){
   const results=root.querySelector(".befn-v3-board-results");
-  const windows=root.querySelector(".befn-board-windows");
+  const windows=root.querySelector(".befn-board-windows"),metricField=root.querySelector(".befn-board-metric-field");
   const grid=boardState.view==="grid";
   const view=boardRows();
   const found=searchRows(boardState.query);
   root.classList.toggle("is-grid",grid&&!found);
   const wantAll=boardState.scope==="alltime";
   if(windows)windows.hidden=!!found||wantAll||(!grid&&view.isRating&&boardState.metric==="form");
+  if(metricField)metricField.hidden=grid||!!found;
+  const periodSel=root.querySelector("#befn-board-window");if(periodSel)periodSel.value=boardState.window;
   root.querySelectorAll("[data-board-scope]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.boardScope===boardState.scope)));
   const ratingGroup=root.querySelector('#befn-board-metric optgroup[label="Ratings"]');
   if(ratingGroup)ratingGroup.disabled=wantAll;
+  addHighsOptions(root,wantAll);
   root.querySelectorAll("[data-board-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.boardView===boardState.view)));
   if(found){results.innerHTML=searchHTML(found);return;}
   if(wantAll&&!allData){
@@ -1306,21 +1484,22 @@
   }
   root.querySelectorAll("[data-board-window]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.boardWindow===boardState.window)));
   if(grid){
-   results.innerHTML=boardGridHTML(boardState)+'<p class="befn-board-rule">'+RATING_RULE()+' Updated '+escapeHTML(BD().asOf)+'.</p>';
+   results.innerHTML=boardGridHTML(boardState)+howHTML("");
    return;
   }
   const scope=scopeLabel(boardState.division);
   const when=view.isRating?(view.isChange?"Change since "+view.from+", fighters who fought since":view.ratingWindow==="career"?"Whole UFC career, recent fights count most":"UFC career"):allOn()?BD().windows.career:boardData.windows[boardState.window];
   const display=view.rows.slice(0,30);
-  results.innerHTML='<div class="befn-board-result-head"><h3>'+escapeHTML(view.label)+'</h3><p>'+
+  results.innerHTML='<button type="button" class="befn-board-back" data-board-view="grid">‹ Back to top 10s</button>'+
+   '<div class="befn-board-result-head"><h3>'+escapeHTML(view.label)+'</h3><p>'+
    escapeHTML(scope)+' · '+escapeHTML(when)+' · '+view.total+' qualifying fighters'+(view.lower?' · Lower is better':'')+'</p>'+
    (boardState.metric==="overall"?'<p>'+(view.isChange?'Biggest movers: points of win chance gained or lost. For the best rated, press UFC career.':RATING_HINT)+'</p>':'')+'</div>'+
    (boardState.metric==="overall"&&!view.isChange?compareHTML(boardState):'')+
    (display.length?'<ol class="befn-board-list">'+display.map(r=>boardRowHTML(r,view.unit)).join("")+'</ol>':
     (view.formLoading?'<p class="befn-board-placeholder">Loading Form…</p>':'<p class="befn-board-placeholder">No fighters qualify for this board yet.</p>'))+
-   '<p class="befn-board-rule">'+(view.isRating?RATING_RULE():view.isTotal?(view.basis==="fights"?'Counts every UFC fight in this window.':
+   howHTML((view.isRating?'':view.isTotal?(view.basis==="high"?'The best BEFN score each fighter reached while rated, after any UFC fight since UFC 28, worked out today’s way from every UFC fight since 2000 against the fighters active at the time.':view.basis==="top"?'Counts the UFC fights after which the fighter was '+TOP_WHAT(boardState.metric)+' among all established UFC fighters of their sex, since UFC 28, worked out today’s way.':view.basis==="fights"?'Counts every UFC fight in this window.':
     'Counts UFC fights with full round-by-round statistics in this window; a fighter\'s earliest fights may not have them.'):'A fighter needs '+view.minimum+' UFC fights with full round-by-round statistics and '+
-    Math.round(BD().minCageSeconds/60)+' minutes in the cage in this window.')+' Updated '+escapeHTML(BD().asOf)+'.</p>';
+    Math.round(BD().minCageSeconds/60)+' minutes in the cage in this window.'));
  }
  // Shared with the Fighters hub: the rating cards for one division, from the same data and rules as the Analysis page.
  if(typeof window!=="undefined")window.BEFNBoards={
@@ -1347,7 +1526,10 @@
   const el=article.querySelectorAll(".result-contender-info > strong")[side];
   if(!el)return "";
   const nodes=[...el.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join(" ").trim();
-  return nodes||el.textContent.replace(/\s+#\d+\s*$/,"").trim();
+  if(nodes)return nodes;
+  // Name already linked: read the name, not the AUS / NZ marker or the rank and tier tags beside it.
+  const copy=el.cloneNode(true);copy.querySelectorAll(".befn-local,.result-fighter-rank,.result-fighter-tier").forEach(x=>x.remove());
+  return copy.textContent.replace(/\s+#\d+\s*$/,"").trim();
  }
  function sportFor(article,a,b){
   if(a?.sport)return a.sport;
@@ -1393,7 +1575,8 @@
   const mark=result==="W"||result==="WIN"?"W":result==="L"||result==="LOSS"?"L":result==="NC"||result==="NO CONTEST"?"NC":"D";
   const className=mark==="W"?"is-win":mark==="L"?"is-loss":mark==="NC"?"is-no-contest":"is-draw";
   const meth=String(item.method||"").toUpperCase();
-  const tag=/KO|TKO/.test(meth)?"TKO":/SUB|CHOKE|ARMBAR/.test(meth)?"SUB":/DEC|UD|SD|MD/.test(meth)?"DEC":mark==="NC"?"NC":"";
+  // KO and TKO stay apart where the source says which (owner, 1 Dec 2026); "KO/TKO" where it does not.
+  const tag=/KO\/TKO/.test(meth)?"KO/TKO":/\bTKO\b/.test(meth)?"TKO":/\bKO\b/.test(meth)?"KO":/SUB|CHOKE|ARMBAR/.test(meth)?"SUB":/DEC|UD|SD|MD/.test(meth)?"DEC":mark==="NC"?"NC":"";
   return '<span class="befn-history-outcome '+className+'"><b>'+mark+'</b>'+(tag?'<small>'+tag+'</small>':'')+'</span>';
  }
  // Read exact elapsed bout time from BEFN's UFC statistical archive when older
@@ -1543,7 +1726,6 @@
   // Rank, champion and tier tags from the card row travel with the name, since the open snapshot hides that row.
   const rowTags=i=>{const c=article.querySelectorAll(".result-contender-info")[i];return c?[...c.querySelectorAll(".result-fighter-rank,.result-fighter-tier")].map(x=>x.textContent.trim()).filter(Boolean):[]};
   const sides=names.map((n,i)=>({name:n,record:f[i]?.record?shortRecord(f[i]):rowRecord(i)||"—",form:formLetters(f[i]),fig:figureFor(pair[i],n),tags:rowTags(i),gym:fighterGyms?.[T.fold(n)]||null}));
-  upgradeRowPhotos(article,sides);
   const shared=pair[0]?.division&&pair[0].division===pair[1]?.division?pair[0].division:"";
   const tabs=bTabs(article,names),stored=selectedTabs.get(key);
   const active=tabs.some(t=>t[0]===stored)?stored:"stats";
@@ -1556,7 +1738,7 @@
   const buttons=profileLinks(f,names,article);
   return '<details class="befn-fight-snapshot" data-snapshot-key="'+escapeHTML(key)+'" data-b="1" data-tiles="1"'+
    (fighterTape?' data-tape="1"':'')+(cutoutRegister?' data-cuts="1"':'')+(fighterCountries?' data-flags="1"':'')+(fighterGyms?' data-gyms="1"':'')+(cardScores?' data-scores="1"':'')+(boardData?' data-ratings="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
-   '<summary><span>Fight snapshot</span></summary><div class="befn-snapshot-body">'+
+   '<summary>'+SNAP_SUMMARY+'</summary><div class="befn-snapshot-body">'+
    B.tapeHTML(sides,side(0),side(1),h)+
    B.analysisHTML(B.analysisLines(side(0),side(1),names,h.today),h)+
    B.tabsHTML(tabs,active,h)+
@@ -1574,6 +1756,8 @@
  // five up to this fight. Everything after the hero is built from data/ufc-stats/fighters/<slug>.json; a part with no data
  // is left out and the older recent-fight tables take the last-five place.
  let clipsReady=false;
+ // Every fight snapshot opens with the same toggle (owner, 1 Dec 2026): the label and the shared chevron (assets/chevron.js).
+ const SNAP_SUMMARY='<span>Fight snapshot</span>'+(window.BEFNChevron||'');
  function renderResultB(article,names,f){
   const R=window.BEFNSnapshotResult,B=window.BEFNSnapshotB;
   const key=matchupKey(article,names);
@@ -1594,7 +1778,12 @@
   const short=R.shortNames(names);
   const methodWord=model?({ko:"KO",tko:"TKO",ko_tko:"KO/TKO",sub:"submission",dec:"decision"}[model.fight.method]||""):/^ko/i.test(methodDetail)?"KO/TKO":/^sub/i.test(methodDetail)?"submission":methodDetail.replace(/\s*\(.*$/,"").toLowerCase();
   const paren=/\(([^)]+)\)/.exec(methodDetail)?.[1]||"";
-  const hero=R.heroHTML(sides,{winner:winner>=0?winner:null,
+  // Inside a result row (owner, 1 Dec 2026) the row above already shows both photos, names, records, the result, the
+  // division and the rounds, so the open snapshot adds only what is new: the BEFN pick review, the tale of the tape,
+  // the finish video, the analysis, the statistics and the last five. The poster hero is kept only for a bout drawn
+  // without that row.
+  const inRow=!!article.querySelector(":scope > .result-matchup .result-contender");
+  const hero=inRow?"":R.heroHTML(sides,{winner:winner>=0?winner:null,
    kicker:model?"Final · Round "+model.fight.endRound+(model.fight.endTime?" · "+model.fight.endTime:""):rd?"Final · Round "+rd[1]+(rd[2]?" · "+rd[2]:""):"Final",
    headline:winner>=0?short[winner]+(methodWord?" wins by "+methodWord:" wins"):(methodDetail.replace(/\s*\(.*$/,"")||"Draw"),
    sub:paren?paren.charAt(0).toUpperCase()+paren.slice(1):"",
@@ -1611,28 +1800,21 @@
   // tale of the tape: age on fight night, then today's listed height, reach and stance (data/ufc-fighter-tape.json)
   const T=window.BEFNSnapshotTiles;
   const tapeOf=n=>({tape:(T&&fighterTape?.fighters?.[T.fold(n)])||{}});
-  const tape=dateISO?R.tapeHTML(B.tapeRows(tapeOf(names[0]),tapeOf(names[1]),new Date(dateISO+"T12:00:00Z")),B.barWidths):"";
+  const tape=dateISO?R.tapeHTML(B.tapeRows(tapeOf(names[0]),tapeOf(names[1]),new Date(dateISO+"T12:00:00Z")),B):"";
+  // BEFN pick review: only a pick logged before the fight (data/ufc-prediction-log.json, assets/fight-predictions.js).
+  const eventId=article.closest("[data-result-event]")?.dataset?.resultEvent||"";
+  const P=window.BEFNPredictions;
+  const pick=P&&P.reviewFor&&/^ufc-/i.test(eventId)&&openSnapshots.has(key)?P.reviewFor(eventId,names,{winner:winner>=0?winner:null,status:article.dataset.resultStatus||"",kind:article.dataset.resultKind||""},()=>update()):"";
   const left=tape+video+(model?R.analysisHTML(model):"");
   const right=(model?R.statsHTML(model):"")+(lastFive||historyHTML(f,names,key));
   return '<details class="befn-fight-snapshot sb-result-snap sr-snap" data-snapshot-key="'+escapeHTML(key)+'" data-b="1" data-sr="'+(model?"1":"0")+'"'+
    (fighterTape?' data-tape="1"':'')+(cutoutRegister?' data-cuts="1"':'')+(fighterCountries?' data-flags="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
-   '<summary><span>Fight snapshot</span></summary><div class="befn-snapshot-body sr-body">'+hero+
+   '<summary>'+SNAP_SUMMARY+'</summary><div class="befn-snapshot-body sr-body'+(inRow?' is-in-row':'')+'">'+hero+pick+
    '<div class="sr-layout"><div class="sr-col">'+left+'</div><div class="sr-col">'+right+profileLinks(f,names,article)+'</div></div>'+
    '<p class="befn-snapshot-disclaimer">— indicates unavailable data.</p></div></details>';
  }
- // Closed card row (layout B): a fighter with a cutout is shown as that cutout on their flag disc, the same picture
- // the open snapshot shows, instead of the square-cropped photo. Others keep the photo.
- function upgradeRowPhotos(article,sides){
-  article.querySelectorAll(".result-contender .upcoming-photo").forEach((slot,i)=>{
-   const fig=sides[i]?.fig;
-   if(!fig?.cutout||slot.dataset.sbCut===fig.cutout)return;
-   slot.dataset.sbCut=fig.cutout;
-   slot.classList.add("sb-row-cut");
-   slot.querySelector(":scope > .sb-row-fig")?.remove();
-   slot.insertAdjacentHTML("afterbegin",'<span class="sb-row-fig" aria-hidden="true">'+(fig.flag?'<img class="sb-row-flag" src="'+escapeHTML(fig.flag)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+
-    '<img class="sb-row-cutimg" src="'+escapeHTML(fig.cutout)+'" alt="" loading="lazy" decoding="async" onerror="this.closest(\'.upcoming-photo\')?.classList.remove(\'sb-row-cut\');this.parentNode.remove()"></span>');
-  });
- }
+ // Closed card row: the standard cut-out is drawn by the row itself (assets/upcoming-cards.js, owner decision 7 of
+ // 1 Dec 2026), so the row no longer swaps in a cut-out on a flag disc here.
  // Ratings bars (Power, Defence, ...) for the older snapshot and the boxing face-off.
  function metricRows(f,sport){
   const rows=f.map(x=>ratingsFor(x,sport)),labels=rows[0].map(x=>x.label);
@@ -1688,7 +1870,6 @@
    return {name:n,record:r.record,note:r.note,form:finished?[]:formLetters(f[i]),
     fig:B.boxingFigure(slugOf(n),boxingCutouts,rowSrc(i)),tags:finished?(i===winner?["Won"]:[]):rowTags(i)};
   });
-  if(!finished)upgradeRowPhotos(article,sides);
   const side=i=>({tape:{stance:B.stanceOf(f[i]?.meta)}});
   const label=article.querySelector(".result-featured-bout-label")?.textContent.trim()||"";
   const result=[article.querySelector(".result-matchup-result strong")?.textContent.trim(),
@@ -1708,7 +1889,7 @@
   const buttons=profileLinks(f,names,article);
   return '<details class="befn-fight-snapshot sb-boxing'+(finished?' sb-result-snap':'')+'" data-snapshot-key="'+escapeHTML(key)+'" data-b="1" data-sport="boxing"'+
    (boxingCutouts?' data-bcuts="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
-   '<summary><span>Fight snapshot</span></summary><div class="befn-snapshot-body">'+
+   '<summary>'+SNAP_SUMMARY+'</summary><div class="befn-snapshot-body">'+
    B.tapeHTML(sides,side(0),side(1),h)+bars+creds+fights+
    buttons+
    '<p class="befn-snapshot-disclaimer">— indicates unavailable data.</p></div></details>';
@@ -1791,7 +1972,7 @@
  let linkTimer=0;
  function scheduleLinkNames(){
   if(linkTimer||typeof requestAnimationFrame!=="function")return;
-  linkTimer=requestAnimationFrame(()=>{linkTimer=0;try{linkNames(document)}catch(e){}});
+  linkTimer=requestAnimationFrame(()=>{linkTimer=0;try{linkNames(document)}catch(e){}try{fillOppRecords()}catch(e){}});
  }
  if(typeof MutationObserver==="function"&&document.body){
   new MutationObserver(scheduleLinkNames).observe(document.body,{childList:true,subtree:true});
@@ -1820,7 +2001,7 @@
   const historyTab=historyHTML(f,names,key);
   const tiles=tilesFor(article,names),scores=scoresFor(article,names);
   return '<details class="befn-fight-snapshot" data-snapshot-key="'+escapeHTML(key)+'"'+(tiles?' data-tiles="1"':'')+(scores?' data-scores="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
-   '<summary><span>Fight snapshot</span></summary>'+
+   '<summary>'+SNAP_SUMMARY+'</summary>'+
    '<div class="befn-snapshot-body">'+
    '<div class="befn-snapshot-head"><div><strong>'+escapeHTML(names[0])+'</strong>'+
    '</div><div><strong>'+escapeHTML(names[1])+'</strong></div></div>'+
@@ -1896,7 +2077,9 @@
   const frame=hero?.querySelector('.befn-pro-photo [data-fighter-portrait]');
   if(!hero||!name||!frame)return;
   const slug=/^UFC\b/.test(hero.querySelector('.befn-pro-eyebrow')?.textContent||"")?slugOf(name):"";
-  if(!slug||cutoutRegister?.[slug]?.ok!==true){hero.classList.remove('has-cut');hero.querySelector(':scope > .befn-hero-cut')?.remove();return;}
+  // Only the standard cut-out is published (the old assets/img/ufc-cutouts folder is a pipeline source, 1 Dec 2026).
+  const src=slug&&cutoutRegister?.[slug]?.ok===true?window.BEFNCutoutStd?.url('ufc',slug,'l')||'':'';
+  if(!src){hero.classList.remove('has-cut');hero.querySelector(':scope > .befn-hero-cut')?.remove();return;}
   if(hero.dataset.cut===slug&&!force)return;
   hero.dataset.cut=slug;
   const cc=fighterCountries?.[window.BEFNSnapshotTiles?.fold(name)||""];
@@ -1906,7 +2089,6 @@
    (/^[a-z]{2}(-[a-z]{3})?$/.test(cc||"")?'<img class="befn-hero-flag" src="assets/img/flags/'+cc+'.svg" alt="" onerror="this.remove()">':'')+'</div>');
   let img=frame.querySelector('img');
   if(!img){img=document.createElement('img');img.alt='Photograph of '+name;frame.appendChild(img);}
-  const src='assets/img/ufc-cutouts/'+slug+'.webp';
   if(img.getAttribute('src')!==src){frame.classList.remove('is-loaded');img.classList.remove('is-error');img.removeAttribute('referrerpolicy');img.src=src;}
  }
  // Profile design A "One profile" (owner, 2026-11-25): the hero, the Overview and the tabs are drawn by
@@ -1930,12 +2112,18 @@
   const recent=rows.slice(0,5).map(b=>({outcome:letter(b.outcome||b.result),opponent:b.opponent,method:b.method||"",date:b.date||"",
    event:eventOf(b),band:opponentBand(strength.get(norm(b.opponent)))}));
   const c=stats?.windows?.career,l5=stats?.windows?.last5;
+  const ROUNDS_WON_MIN=27;
   const keyNumbers=[];
-  if(c?.fights)keyNumbers.push({value:c.W+"–"+c.L+(c.D?"–"+c.D:""),label:stats?.departed?"UFC record since 2000":"UFC record"});
+  if(c?.fights)keyNumbers.push({value:recordText(c),label:stats?.departed?"UFC record since 2000":"UFC record"});
   if(c?.W&&Number.isFinite(c.finishRate))keyNumbers.push({value:Math.round(c.finishRate*100)+"%",label:"Finish rate"});
   const l5ko=["ko","tko","ko_tko"].map(k=>l5?.winsBy?.[k]).filter(Number.isInteger);
   if(l5?.fights>=3&&Number.isInteger(l5.winsBy?.ko))keyNumbers.push({value:String(l5ko.reduce((a,b)=>a+b,0)),label:"KO/TKO wins in last "+l5.fights});
-  if(c?.judging&&Number.isFinite(c.judging.roundWinRate))keyNumbers.push({value:Math.round(c.judging.roundWinRate*100)+"%",label:"Rounds won on the cards"});
+  // Retired fighters (owner, 30 Nov 2026): the judges' scorecards cover only the archived fights, a few of a long career,
+  // so their tiles show the strike difference instead of a share of rounds won that would misread as the career's.
+  // Owner, 1 Dec 2026 (Gray Maynard showed "100%" from one judged fight): the share needs 27 scored judge-rounds,
+  // three judged three-round fights (owner's pick), the same floor as the Rounds won board; below that the tile says so instead.
+  if(c?.judging&&Number.isFinite(c.judging.roundWinRate)&&!stats?.departed)keyNumbers.push(c.judging.roundsScored>=ROUNDS_WON_MIN?
+   {value:Math.round(c.judging.roundWinRate*100)+"%",label:"Rounds won on the cards"}:{value:"—",label:"Rounds won: not enough judged fights"});
   else if(Number.isFinite(c?.rates?.diffPm))keyNumbers.push({value:(c.rates.diffPm>0?"+":"")+c.rates.diffPm.toFixed(2),label:"Strike difference per min"});
   const skills=[];
   if(v2){
@@ -1964,11 +2152,19 @@
    return m?(+m[3])+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]+" "+m[1]:"";};
   if(stats?.departed)pills.push({text:"Left the UFC"+(stats.lastFight?" · last fight "+dateLong(stats.lastFight):""),stage:"departed"});
   const about=[];
+  if(stats?.departed&&v2)about.push("BEFN rating: the one after their last UFC fight ("+dateLong(v2.asOfFight||stats.lastFight)+"), worked out today’s way from every UFC fight since November 2000. Percentiles, ranks and career highs are against the UFC fighters active at the time.");
+  if(stats?.departed)about.push("Record, fights and statistics: UFC fights since November 2000 (UFC 28) only.");
   if(stats)about.push("UFC fight statistics are from UFCStats round data, as of "+stats.asOf+".");
   if(pills.some(x=>/^UFC #\d/.test(x.text)))about.push("Rank: the official UFC rankings (ufc.com) as the stats build of "+stats.asOf+" holds them.");
   if(pills.some(x=>/^Age /.test(x.text)))about.push("Age: from the birth date UFCStats lists.");
   if(e?.stage)about.push("Stage (for example “Title contender”) and Form are BEFN’s own, from UFC results only; they are not predictions.");
-  return {ufc:true,division:stats?.division||f.division||"",
+  // UFC titles for the Honours list (owner, 1 Dec 2026: "former champion and the belt and weight class(es)"): the fighter's
+  // undisputed reigns from data/ufc-former-champions.json and the fights that date them. Drawn by fighter-profile-a.js.
+  loadExChamps();
+  const titleEntry=stats?.slug&&exChamps?.get(stats.slug)||null;
+  if(titleEntry)about.push("UFC titles: the list of UFC champions on English Wikipedia (facts only), as of "+(exChampsAsOf||"its last check")+"; events from the fights BEFN holds.");
+  return {ufc:true,division:stats?.division||f.division||"",divisionSlug:stats?.divisionSlug||"",
+   titles:titleEntry?{entry:titleEntry,fights:(stats.fights||[]).map(b=>({date:b.date,event:b.event||"",outcome:b.outcome}))}:null,
    rating:v2&&Number.isFinite(v2.overall)?{value:v2.overall,rank:Number.isInteger(v2.overallRank)?v2.overallRank:null,
     of:Number.isInteger(v2.rankOf)?v2.rankOf:null,pool:v2.pool||null,provisional:!!v2.provisional,
     // Scoring rule book: the build-up in points of win chance, the 12-month move, and the measured fights behind it.
@@ -1977,10 +2173,13 @@
     // Place in their own division (owner, 29 Nov 2026): rank, size and chance to beat that division's average.
     divRank:Number.isInteger(v2.divisionRank)?v2.divisionRank:null,divOf:Number.isInteger(v2.divisionOf)?v2.divisionOf:null,
     divWin:Number.isFinite(v2.divisionWin)?v2.divisionWin:null,
+    // A fighter who has left the UFC (owner, 30 Nov 2026): the rating as it stood after their last UFC fight.
+    retired:!!v2.retired,asOfFight:v2.asOfFight||null,
     // Score after each UFC fight and the peak (the stats build adds it from the rating timeline).
     history:stats?.ratingHistory||null}:null,
    form:recent.map(x=>x.outcome),formLabel:recent.length===1?"Last UFC fight":"Last "+recent.length+" UFC fights",
    keyNumbers,recent,skills,pills,about,credentials:credentialsHTML(f),
+   careerHighs:stats?.careerHighs||null,
    statsReady:!!stats||!ratedByBuild(f)};
  }
  function layoutProDialog(){

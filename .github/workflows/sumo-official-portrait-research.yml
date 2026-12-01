@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check roster and source register
         run: node --test tests/test-sumo-official-portrait-register.mjs
       - name: Discover source images without publishing
@@ -24,7 +24,7 @@ jobs:
         run: python3 scripts/download-sumo-portrait-candidates.py
       - name: Upload source candidates for identity QA
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sumo-official-portrait-source-candidates
           path: |

@@ -347,8 +347,7 @@
         (r.note ? '<p class="sr-rownote">Total strikes include light strikes the stats do not count as significant, so they can run far above the significant figure, most often in fights with a lot of grappling control.</p>' : '');
     }).join('')).join('');
     const chipHTML = m.chips.length ? '<div class="sr-chips">' + m.chips.map(c => '<div class="sr-chip"><b>' + esc(c.big) + '</b><span>' + esc(c.small) + '</span></div>').join('') + '</div>' : '';
-    return '<section class="sr-stats" aria-label="Fight statistics"><h3 class="sr-h3">Fight statistics</h3>' + chipHTML + rows +
-      '<p class="sr-note">Totals for this fight from the saved round-by-round numbers. Highlighted rows are where one fighter clearly led; the lead is bold.</p></section>';
+    return '<section class="sr-stats" aria-label="Fight statistics"><h3 class="sr-h3">Fight statistics</h3>' + chipHTML + rows + '</section>';
   }
   function lastFiveHTML(rows, names) {
     if (!rows || !rows[0] || !rows[1]) return '';
@@ -358,30 +357,22 @@
   }
 
   // Tale of the tape for a finished bout. rows: BEFNSnapshotB.tapeRows (age is age on the fight day). Listed weight is left
-  // out (the chip above already names the weight class and the listed figure is not fight-day weight). A row nobody has
-  // is left out and a missing side shows a dash; bars only for height and reach, drawn from zero.
-  function tapeHTML(rows, barWidths) {
+  // out (the row above already names the weight class and the listed figure is not fight-day weight). The rows are drawn
+  // by BEFNSnapshotB.tapeRowsHTML, the same renderer as the upcoming face-off (owner, 1 Dec 2026: one look in both).
+  // B: the BEFNSnapshotB api. '' when no row is held.
+  function tapeHTML(rows, B) {
     const list = (rows || []).filter(r => r && r.key !== 'weight');
-    if (!list.length) return '';
-    const bar = (w, i, lead) => '<span class="sr-tb sr-' + (i ? 'b' : 'a') + (lead ? ' is-lead' : '') + '" aria-hidden="true">' + (w ? '<i style="width:' + w[i] + '%"></i>' : '') + '</span>';
-    const body = list.map(r => {
-      const w = barWidths ? barWidths(r) : null;
-      const label = r.key === 'age' ? 'Age on fight night' : r.label;
-      return '<div class="sr-trow' + (w ? ' has-bars' : '') + '" role="group" aria-label="' + esc(label) + '">' +
-        '<span class="sr-tv' + (r.lead === 0 ? ' is-lead' : '') + '">' + esc(r.v[0]) + '</span>' + (w ? bar(w, 0, r.lead === 0) : '<span></span>') +
-        '<span class="sr-tl">' + esc(label) + '</span>' + (w ? bar(w, 1, r.lead === 1) : '<span></span>') +
-        '<span class="sr-tv' + (r.lead === 1 ? ' is-lead' : '') + '">' + esc(r.v[1]) + '</span></div>';
-    }).join('');
-    return '<section class="sr-tape" aria-label="Tale of the tape"><h3 class="sr-h3">Tale of the tape</h3>' + body +
-      '<p class="sr-note">Age is on fight night. Height, reach and stance are today’s figures listed by UFCStats. — means not listed.</p></section>';
+    const body = list.length && B && B.tapeRowsHTML ? B.tapeRowsHTML(list, esc, { age: 'Age on fight night' }) : '';
+    if (!body) return '';
+    return '<section class="sr-tape sb-tape-rows" aria-label="Tale of the tape"><h3 class="sr-h3">Tale of the tape</h3>' + body +
+      '<p class="sb-note">Age is on fight night. Height, reach and stance are today’s figures listed by UFCStats. — means not listed.</p></section>';
   }
 
-  // Hero: borderless cutouts on a dark stage. sides: [{ name, record, note, fig: {cutout|photo}, initials }].
-  function figHTML(side, i, lost) {
+  // Hero: the standard cut-outs (owner decision 7, 1 Dec 2026) on a dark stage at 192x240, the loser shown exactly like the
+  // winner (the Won / Lost tags say who won). sides: [{ name, record, note, fig: {cutout}, initials }]. None: empty space.
+  function figHTML(side, i) {
     const fig = side.fig || {};
-    if (fig.cutout) return '<img class="sr-cut sr-' + (i ? 'b' : 'a') + (lost ? ' is-lost' : '') + '" src="' + esc(fig.cutout) + '" alt="' + esc(side.name) + '" decoding="async" onerror="this.remove()">';
-    return '<span class="sr-ph sr-' + (i ? 'b' : 'a') + '" aria-hidden="true"><b>' + esc(side.initials || '') + '</b>' +
-      (fig.photo ? '<img src="' + esc(fig.photo) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</span>';
+    return fig.cutout ? '<img class="befn-std befn-std-m sr-cut sr-' + (i ? 'b' : 'a') + '" src="' + esc(fig.cutout) + '" alt="' + esc(side.name) + '" width="192" height="240" decoding="async" onerror="this.remove()">' : '';
   }
   // h: { winner, chip: [billing, division, rounds], kicker, headline, sub }
   function heroHTML(sides, h) {
@@ -391,7 +382,7 @@
       '<b class="sr-name">' + esc(s.name) + '</b><span class="sr-rec">' + esc(s.record || '—') + (s.note ? '<small>' + esc(s.note) + '</small>' : '') + '</span></div>';
     return '<div class="sr-hero' + (won === null ? ' is-even' : '') + '"><div class="sr-top">' + (h.kicker ? '<span class="sr-k">' + esc(h.kicker) + '</span>' : '') +
       '<span class="sr-w">' + esc(h.headline || '') + '</span>' + (h.sub ? '<span class="sr-m">' + esc(h.sub) + '</span>' : '') + '</div>' +
-      '<div class="sr-stage"><span class="sr-glow sr-a"></span><span class="sr-glow sr-b"></span>' + figHTML(sides[0], 0, won === 1) + figHTML(sides[1], 1, won === 0) + '<span class="sr-fade"></span>' +
+      '<div class="sr-stage"><span class="sr-glow sr-a"></span><span class="sr-glow sr-b"></span>' + figHTML(sides[0], 0) + figHTML(sides[1], 1) + '<span class="sr-fade"></span>' +
       '<div class="sr-names">' + info(sides[0], 0) + '<span class="sr-vs" aria-hidden="true">VS</span>' + info(sides[1], 1) + '</div></div>' +
       ((h.chip || []).filter(Boolean).length ? '<div class="sr-chipline">' + h.chip.filter(Boolean).map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') + '</div>';
   }
@@ -400,13 +391,12 @@
   function videoHTML(clip, sides, labels, winner) {
     if (!clip || !/^[\w-]{11}$/.test(clip.id || '')) return '';
     const label = (labels && labels[clip.kind]) || 'Watch the highlights';
-    const img = (s, i) => s.fig && s.fig.cutout ? '<img class="sr-vimg sr-' + (i ? 'b' : 'a') + (winner === 0 || winner === 1 ? (winner === i ? '' : ' is-lost') : '') + '" src="' + esc(s.fig.cutout) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '';
+    const img = (s, i) => s.fig && s.fig.cutout ? '<img class="befn-std sr-vimg sr-' + (i ? 'b' : 'a') + '" src="' + esc(s.fig.cutout) + '" alt="" width="192" height="240" loading="lazy" decoding="async" onerror="this.remove()">' : '';
     const title = clip.title || (sides[0].name + ' vs ' + sides[1].name);
     return '<section class="sr-video" aria-label="Fight video"><div class="sr-vlab"><h3 class="sr-h3">' + esc(label) + '</h3><span>' + esc(clip.publisher || 'UFC') + '</span></div>' +
       '<div class="sr-vwrap"><button type="button" class="befn-finish-play sr-vid" data-finish-id="' + esc(clip.id) + '" data-finish-title="' + esc(title) + '" aria-label="' + esc(label + ': ' + title) + '">' +
       '<span class="sr-vbg"></span>' + img(sides[0], 0) + img(sides[1], 1) + '<span class="sr-play" aria-hidden="true"></span>' +
-      '<span class="sr-vcap"><span>' + esc(sides[0].name + ' vs ' + sides[1].name) + '</span><span>Tap to play here</span></span></button></div>' +
-      '<p class="sr-note">Official upload. The player loads only when you tap, and this block shows only for a clip confirmed playable in your country.</p></section>';
+      '<span class="sr-vcap"><span>' + esc(sides[0].name + ' vs ' + sides[1].name) + '</span><span>Tap to play here</span></span></button></div></section>';
   }
 
   const api = { FORM_GAP, MIN_PRIOR, PRIOR_N, SHIFT_POINTS, HELD_RATIO, NOTABLE, fold, surname, shortNames, sumSide, profileOf, fightOf, priorOf, lastFive, isNotable,

@@ -14,3 +14,19 @@ GitHub is responsible for routine automated refresh and source monitoring. Open-
 Deploy only commits with material data changes. The audit artifacts in GitHub Actions identify unreachable source pages and discrepancies; they are **not** published as verified data. All new discoveries require official source, event date, stable ID, consistent identity, no duplicates and no fabricated pairings. The public site's source-linked existing entries are preserved if no update can be verified.
 
 Do not commit newsletter content, private reports or subscriber data to this repository.
+
+## Reasons for fights taken off a card (editorial, 1 Dec 2026)
+
+An opened UFC or PFL card lists pairings UFCalendar marks as cancelled under "Off this card". A reason shows under a pairing only from a record in `data/removed-bout-reasons.json`, added by hand from a linked, dated news report (owner, 1 Dec 2026). No workflow writes this file.
+
+To add one:
+
+1. Find a report from a named outlet (the promoter, ESPN, MMA Fighting, MMA Junkie, Sherdog or similar) that says why the bout is off. If no report gives a reason, add nothing.
+2. Under `events`, use the card's `id` from `data/upcoming-cards.json` (for example `ufc-335-2026-12-12`) and add to its `removedBouts`:
+   `{"fighters": ["Maycee Barber", "Carli Judice"], "reason": "…", "sourceName": "Heavy", "sourceUrl": "https://…", "reportedAt": "2026-11-07", "addedBy": "…", "addedAt": "2026-12-01"}`
+   - `fighters`: the two names as the box shows them; order does not matter.
+   - `reason`: a short, factual paraphrase in your own words, at most 160 characters, no quotation marks. If the report says no reason was given, say that.
+   - `sourceUrl` must be the https link to the report; `reportedAt` is the report's date.
+3. Run `node scripts/validate-removed-bout-reasons.mjs` (it rejects a record without a source URL, a real date or a source name) and `node tests/test-removed-bout-reasons.cjs`, then open a PR.
+
+The page applies the same checks, so a record that fails them never shows. A record shows only while its pairing is in that card's "Off this card" box. `node scripts/suggest-removed-bout-reasons.mjs` lists the pairings in those boxes with any news-feed headlines naming their fighters, in `qa/removed-bout-reason-suggestions.json` (not published, not committed). It never writes a reason: open the report and add the record by hand.

@@ -18,13 +18,29 @@ window.FightTime = (()=>{
   const d=instant(value);
   return d?d.toLocaleDateString(locale,{weekday:'short',day:'numeric',month:'short',year:'numeric'}):venueDay(value);
  };
+ /* A visitor in Australia or New Zealand whose browser language is, say, en-US gets "GMT+11" from Intl.
+    Name their zone the local way (AEDT, AWST, NZDT) instead; every other zone keeps its own label. */
+ const offsetName = /\b(?:GMT|UTC)[+-]\d{1,2}(?::\d{2})?\b/;
+ const localZoneName = d => {
+  const home=/^Australia\//.test(zone)?'en-AU':/^Pacific\/(?:Auckland|Chatham)$/.test(zone)?'en-NZ':'';
+  if(!home)return '';
+  try{
+   const name=new Intl.DateTimeFormat(home,{timeZoneName:'short'}).formatToParts(d).find(p=>p.type==='timeZoneName')?.value||'';
+   return offsetName.test(name)?'':name;
+  }catch{return ''}
+ };
+ const withZone = (text,d) => {
+  if(!offsetName.test(text))return text;
+  const name=localZoneName(d);
+  return name?text.replace(offsetName,name):text;
+ };
  const localClock = value => {
   const d=instant(value);
-  return d?d.toLocaleTimeString(locale,{hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'';
+  return d?withZone(d.toLocaleTimeString(locale,{hour:'numeric',minute:'2-digit',timeZoneName:'short'}),d):'';
  };
  const localDateTime = value => {
   const d=instant(value);
-  return d?d.toLocaleString(locale,{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):venueDay(value);
+  return d?withZone(d.toLocaleString(locale,{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}),d):venueDay(value);
  };
  const dayKey = date => {
   const d=date instanceof Date?date:new Date(date);

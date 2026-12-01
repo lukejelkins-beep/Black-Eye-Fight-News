@@ -1,7 +1,7 @@
 /* Sourced future boxing/MMA cards; never assign unverified fights to prelims. */
 window.UpcomingCards=(()=>{
  'use strict';
- let feed=null,error='',loading=null,lastCheck=0,newsStories=null,cutouts={},featured=null;
+ let feed=null,error='',loading=null,lastCheck=0,newsStories=null,cutouts={},featured=null,reasons=null;
  const opened=new Set(),active=new Map();
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const href=x=>{if(/^assets\/img\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(String(x)))return esc(x);try{const u=new URL(x);return u.protocol==='https:'?esc(u.href):'#'}catch{return '#'}};
@@ -34,11 +34,15 @@ window.UpcomingCards=(()=>{
  function initials(name){
   return String(name||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0].toUpperCase()).join('')||'?';
  }
- function photo(name){
-  const src=sourcePhoto(name);
-  return '<span class="result-photo upcoming-photo" data-upcoming-photo-name="'+esc(name)+'" role="img" aria-label="Portrait of '+esc(name)+'">'+
-   (src?'<img src="'+href(src)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+
-   '<span class="result-photo-missing" '+(src?'hidden':'')+' aria-hidden="true">'+esc(initials(name))+'</span></span>';
+ /* Bout rows: the fighter's standard cut-out (owner decision 7, 1 Dec 2026; assets/cutout-std.js), 96x120 with no disc,
+    frame or flag behind it. A fighter without one leaves the 96x120 space empty: no photo, no initials. UFC cards read
+    the UFC set, other MMA cards the other promotions' set first, boxing cards the boxing set. */
+ function stdSlot(name,e){
+  const S=window.BEFNCutoutStd,k=String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[øØ]/g,'o').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const text=[e&&e.sport,e&&e.promotion,e&&e.title,e&&e.name].filter(Boolean).join(' ');
+  const sets=/box/i.test(String(e&&e.sport||''))?['boxing']:/\bufc\b/i.test(text)?['ufc']:['mma','ufc'];
+  const set=S?sets.find(x=>S.has(x,k)):'';
+  return '<span class="upcoming-std befn-std-slot befn-std-slot-s" data-portrait-ignore>'+(set?S.img(set,k,'s',''):'')+'</span>';
  }
  function fighterRecord(b,index){
   const record=Array.isArray(b.records)?b.records[index]:null;
@@ -59,13 +63,15 @@ window.UpcomingCards=(()=>{
   const champion=supplied.champion===true&&supplied.championSource;
   const rankLabel=champion?'<span class="result-fighter-rank is-champion">CHAMPION</span>':
    Number.isInteger(rank)&&rank>=1&&rank<=15&&rankSource?'<span class="result-fighter-rank" title="Source-verified divisional ranking">#'+rank+'</span>':'';
-  return {rankLabel,tier};
+  /* AUS / NZ marker (owner, 1 Dec 2026: the Australians filter is gone; local fighters stay findable on their bouts). */
+  const local=String(event.sport||'').toLowerCase()==='mma'&&window.BEFNMMAFilter?.localTag?window.BEFNMMAFilter.localTag(name):'';
+  return {rankLabel,tier,local};
  }
- function contender(name,right,record,labels){
+ function contender(name,right,record,labels,e){
   const detail=record?'<span class="upcoming-fighter-record" aria-label="Professional record '+esc(record)+'">'+esc(record)+'</span>':
    '<span class="upcoming-fighter-record is-unverified">Record not verified</span>';
-  return '<div class="result-contender result-contender-'+(right?'right':'left')+'">'+(!right?photo(name):'')+
-   '<div class="result-contender-info"><strong>'+esc(name)+(labels.rankLabel?' '+labels.rankLabel:'')+'</strong>'+detail+labels.tier+photoAttribution(name)+'</div>'+(right?photo(name):'')+'</div>';
+  return '<div class="result-contender result-contender-'+(right?'right':'left')+'">'+(!right?stdSlot(name,e):'')+
+   '<div class="result-contender-info"><strong>'+esc(name)+(labels.local?' '+labels.local:'')+(labels.rankLabel?' '+labels.rankLabel:'')+'</strong>'+detail+labels.tier+photoAttribution(name)+'</div>'+(right?stdSlot(name,e):'')+'</div>';
  }
  function flag(code,side){
   const c=String(code||'').toLowerCase();
@@ -93,8 +99,8 @@ window.UpcomingCards=(()=>{
    '<div class="result-matchup">'+(label?'<span class="result-featured-bout-label">'+label+'</span>':'')+
    flag(countries[0],'left')+flag(countries[1],'right')+'<span class="result-matchup-vs-watermark" aria-hidden="true">VS</span>'+
    '<span class="upcoming-matchup-status">'+esc(provisional?'REPORTED':'SCHEDULED')+'</span>'+
-   contender(first,false,fighterRecord(b,0),fighterLabels(b,0,first,event))+
-   contender(second,true,fighterRecord(b,1),fighterLabels(b,1,second,event))+'</div>'+
+   contender(first,false,fighterRecord(b,0),fighterLabels(b,0,first,event),event)+
+   contender(second,true,fighterRecord(b,1),fighterLabels(b,1,second,event),event)+'</div>'+
    '<div class="result-bout-detail"><span class="result-bout-division">'+esc(b.division||'Weight class not confirmed')+'</span>'+roundText+'</div>'+
    (/^ufc/i.test(event.promotion||'')?'<span class="fp-ref" data-fp-ev="'+esc(event.id)+'" data-fp-bout="'+esc(b.id||'')+'" data-fp-names="'+esc(f.join('|'))+'"></span>':'')+'</article>';
  }
@@ -123,24 +129,15 @@ window.UpcomingCards=(()=>{
    (first.src?'<img class="upcoming-hero-fighter" src="'+href(first.src)+'" data-upcoming-fighter-options="'+esc(JSON.stringify(options))+'" data-upcoming-fighter-index="0" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+
    '<span class="upcoming-hero-fighter-name">'+esc(first.name)+'</span></span>';
  }
- /* No poster: a photo card with both main-event fighters (owner, 24 Nov 2026). Each side tries a
-    BEFN cut-out, then BEFN's own photo, then the sourced portrait, and shows initials if none load. */
- const slugName=n=>String(n||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- function sideOptions(name,e){
-  const out=[],k=slugName(name),c=cutouts[k];
-  if(c&&c.ok===true)out.push({name,src:c.dir+k+'.webp',cut:true});
-  const local=window.BEFNLocalImages?.url?.(name,'portrait');if(local)out.push({name,src:local});
-  const sourced=sourcePhoto(name);if(sourced)out.push({name,src:sourced});
-  const custom=e.fighterFallback;if(custom?.name===name&&/^https:\/\//i.test(custom.url||''))out.push({name,src:custom.url});
-  return out;
- }
+ /* No poster: both main-event fighters (owner, 24 Nov 2026) as their standard cut-outs at 192x240 (owner decision 7,
+    1 Dec 2026; assets/cutout-std.js). A fighter without one leaves the space empty: no photo, no initials. */
  function heroPair(e){
-  const main=e.bouts.find(b=>b.section==='main')||e.bouts[0];
+  const main=e.bouts.find(b=>b.section==='main')||e.bouts[0],S=window.BEFNCutoutStd;
   return (main?.fighters||[]).slice(0,2).map((name,i)=>{
-   const options=sideOptions(name,e),first=options[0];
-   return (i?'<span class="fxc-vs" aria-hidden="true">vs</span>':'')+'<span class="upcoming-hero-fighter-slot fxc-side'+(first?.cut?' is-cutout':'')+'">'+
-    '<span class="upcoming-hero-fighter-initials" aria-hidden="true">'+esc(initials(name))+'</span>'+
-    (first?'<img class="upcoming-hero-fighter" src="'+(first.cut||/^assets\//.test(first.src)?esc(first.src):href(first.src))+'" data-upcoming-fighter-options="'+esc(JSON.stringify(options))+'" data-upcoming-fighter-index="0" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+
+   const k=String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[øØ]/g,'o').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+   const c=cutouts[k],src=c&&c.ok===true&&S?S.url(S.setOf(c.dir),k,'l'):'';
+   return (i?'<span class="fxc-vs" aria-hidden="true">vs</span>':'')+'<span class="upcoming-hero-fighter-slot fxc-side is-std">'+
+    (src?'<img class="befn-std befn-std-m" src="'+esc(src)+'" alt="" width="192" height="240" loading="lazy" decoding="async" onerror="this.remove()">':'')+
     '<span class="upcoming-hero-fighter-name">'+esc(name)+'</span></span>';
   }).join('');
  }
@@ -190,7 +187,43 @@ window.UpcomingCards=(()=>{
    return new Date(current);
   }catch{return null}
  }
+ /* Official segment starts read from the UFC event page by scripts/refresh-upcoming-cards.py. */
+ function segmentInstant(e,part){
+  const s=Array.isArray(e.segments)?e.segments.find(x=>x&&x.section===part):null;
+  return s?window.FightTime.instant(s.startAt):null;
+ }
+ /* Where each part of a UFC card is shown in Australia, from UFC's own guide (checked 1 Dec 2026, page dated
+    15 Jan 2026): numbered main cards are PPV on Main Event (Foxtel, Kayo); numbered prelims are on Paramount+
+    and Network 10; Fight Night main cards and prelims are on Paramount+; every early prelims is on Paramount+
+    and UFC Fight Pass. Other promotions get no channel line until a source like this exists for them. */
+ const AU_WATCH_SOURCE='https://www.ufc.com/news/how-to-watch-ufc-in-australia-2026';
+ const AU_WATCH={
+  numbered:{main:'Main Event PPV (Foxtel, Kayo)',prelims:'Paramount+ · Network 10',early:'Paramount+ · UFC Fight Pass'},
+  fightNight:{main:'Paramount+',prelims:'Paramount+',early:'Paramount+ · UFC Fight Pass'}
+ };
+ function auChannels(e,part){
+  if(!/^ufc$/i.test(String(e.promotion||'').trim()))return '';
+  const numbered=/^UFC\s+\d+\b/i.test(String(e.title||'').trim());
+  return AU_WATCH[numbered?'numbered':'fightNight'][part]||'';
+ }
+ function watchStrip(e){
+  if(!/^ufc$/i.test(String(e.promotion||'').trim()))return '';
+  const parts=[['main','Main card'],['prelims','Prelims'],['early','Early prelims']].filter(([key])=>
+   segmentInstant(e,key)||e.bouts.some(b=>b.section===key));
+  if(!parts.length)return '';
+  const clock=d=>(window.FightTime.dayKey(d)!==e.date?d.toLocaleDateString(window.FightTime.locale,{weekday:'short',day:'numeric',month:'short'})+', ':'')+window.FightTime.localClock(d.toISOString());
+  const rows=parts.map(([key,label])=>{
+   const at=segmentInstant(e,key)||(key==='main'?publishedInstant(e):key==='prelims'?publishedInstant(e,'prelims'):null);
+   return '<li class="upcoming-watch-row'+(key==='main'?' is-main':'')+'"><span class="upcoming-watch-part">'+esc(label)+'</span>'+
+    (at?'<strong class="upcoming-watch-time">'+esc(clock(at))+'</strong>':'')+
+    '<span class="upcoming-watch-channel">'+esc(auChannels(e,key))+'</span></li>';
+  }).join('');
+  return '<div class="upcoming-watch" aria-label="Where to watch in Australia"><div class="upcoming-watch-head"><strong>Watch in Australia</strong>'+
+   '<a href="'+href(AU_WATCH_SOURCE)+'" target="_blank" rel="noopener">UFC guide</a></div><ul class="upcoming-watch-list">'+rows+'</ul></div>';
+ }
  function publishedInstant(e,part='main'){
+  const official=segmentInstant(e,part);
+  if(official)return official;
   const verified=window.FightTime.instant(e.startAt);
   if(verified&&part!=='prelims')return verified;
   const text=String(e.startLabel||'');
@@ -214,7 +247,7 @@ window.UpcomingCards=(()=>{
   if(!main)return '';
   // The header shows the venue's date; when a start falls on another local day, name that day beside the clock.
   const clock=d=>(window.FightTime.dayKey(d)!==e.date?d.toLocaleDateString(window.FightTime.locale,{weekday:'short',day:'numeric',month:'short'})+', ':'')+window.FightTime.localClock(d.toISOString());
-  const label=/main\s*card/i.test(e.startLabel||'')?'Main card':/broadcast/i.test(e.startLabel||'')?'Broadcast':'Event start';
+  const label=segmentInstant(e,'main')||/main\s*card/i.test(e.startLabel||'')?'Main card':/broadcast/i.test(e.startLabel||'')?'Broadcast':'Event start';
   return (prelims?'<span>Prelims <strong>'+esc(clock(prelims))+'</strong></span><span class="upcoming-dot">·</span>':'')+
    '<span>'+label+' <strong>'+esc(clock(main))+'</strong></span>'+
    '<span class="upcoming-time-countdown'+(window.FightTime.startReached(main.toISOString())?' is-reached':'')+'" data-upcoming-start="'+esc(main.toISOString())+'">'+esc(window.FightTime.relative(main.toISOString()))+'</span>';
@@ -225,13 +258,76 @@ window.UpcomingCards=(()=>{
   const names=e.bouts.flatMap(b=>Array.isArray(b.fighters)?b.fighters:[]);
   return rn.relatedHTML(rn.relatedNews(newsStories,names,3),{esc,safeURL:href},{showNames:true,when:iso=>new Date(iso).toLocaleDateString('en-AU',{day:'numeric',month:'short'})});
  }
+ /* Source and "last checked" stamp (owner decision 2, quick win 5, 1 Dec 2026). The time is the
+    refresher's last successful read of the event's source page (sourceLastCheckedAt), in the
+    reader's time zone; a card never read automatically shows its editorial verifiedAt date. */
+ const SOURCE_NAMES={'ufc.com':'UFC.com','onefc.com':'ONE Championship','kswmma.com':'KSW','boxxer.com':'BOXXER',
+  'matchroomboxing.com':'Matchroom','premierboxingchampions.com':'PBC','salitapromotions.com':'Salita Promotions',
+  'netflix.com':'Netflix','boxingscene.com':'BoxingScene','chasecenter.com':'Chase Center','espn.com':'ESPN',
+  'ufcalendar.com':'UFCalendar','en.wikipedia.org':'Wikipedia','pflmma.com':'PFL','danrafael.substack.com':'Dan Rafael'};
+ const sourceHost=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.hostname.replace(/^www\./,''):''}catch{return ''}};
+ function stampTime(iso){
+  const d=new Date(iso);if(!Number.isFinite(d.getTime()))return '';
+  return d.toLocaleDateString(window.FightTime.locale,{day:'numeric',month:'short'})+', '+window.FightTime.localClock(d.toISOString());
+ }
+ function sourceLine(e){
+  const own=sourceHost(e.source);if(!own)return '';
+  const others=new Set(e.bouts.map(b=>sourceHost(b.source)).filter(h=>h&&h!==own)).size;
+  const checked=e.sourceLastCheckedAt?stampTime(e.sourceLastCheckedAt):'';
+  const verified=!checked&&/^\d{4}-\d\d-\d\d$/.test(e.verifiedAt||'')?new Date(e.verifiedAt+'T12:00:00Z').toLocaleDateString(window.FightTime.locale,{day:'numeric',month:'short',timeZone:'UTC'}):'';
+  return '<p class="upcoming-source">Card from <a href="'+href(e.source)+'" target="_blank" rel="noopener">'+esc(SOURCE_NAMES[own]||own)+'</a>'+
+   (others?' + '+others+' more source'+(others>1?'s':''):'')+
+   (checked?' · checked '+esc(checked):verified?' · verified '+esc(verified):'')+'</p>';
+ }
+ /* Reasons for fights taken off a card (owner, 1 Dec 2026): an editorial list, data/removed-bout-reasons.json,
+    one record per pairing with a linked, dated news report. A reason shows only when the record matches a
+    pairing already in the box and passes the same checks as scripts/validate-removed-bout-reasons.mjs. */
+ const realDay=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
+ function validReason(r){
+  if(!r||!Array.isArray(r.fighters)||r.fighters.length!==2||!r.fighters.every(x=>typeof x==='string'&&x.trim()))return false;
+  if(typeof r.reason!=='string'||r.reason.trim().length<8||r.reason.length>160||/["“”«»<>\n]/.test(r.reason))return false;
+  if(typeof r.sourceName!=='string'||!r.sourceName.trim()||r.sourceName.length>40)return false;
+  try{if(new URL(r.sourceUrl).protocol!=='https:')return false}catch{return false}
+  return realDay(r.reportedAt)&&r.reportedAt<=new Date().toISOString().slice(0,10);
+ }
+ function reasonFor(id,key){
+  const list=reasons&&reasons.schema===1&&reasons.events&&reasons.events[id]&&reasons.events[id].removedBouts;
+  return Array.isArray(list)?list.find(r=>validReason(r)&&matchup(r)===key)||null:null;
+ }
+ function reportDay(s){
+  const d=new Date(s+'T12:00:00Z'),opts={day:'numeric',month:'short',timeZone:'UTC'};
+  if(String(d.getUTCFullYear())!==localDate().slice(0,4))opts.year='numeric';
+  return d.toLocaleDateString('en-AU',opts);
+ }
+ /* Cancelled fights (quick win 5): only pairings UFCalendar marks "cancelled" on a card that matches
+    a verified BEFN card (attachCancellations). The feed holds no reason; one shows only from the editorial list above. A pairing
+    now listed on another card says so; a fighter still on this card shows the new opponent. */
+ function cancelledHTML(e){
+  if(!Array.isArray(e.cancelled)||!e.cancelled.length)return '';
+  const nm=n=>'<span class="befn-nm">'+esc(n)+'</span>';
+  const rows=e.cancelled.map(c=>{
+   const key=matchup(c),notes=[];
+   const moved=(feed?.events||[]).find(x=>x.id!==e.id&&Array.isArray(x.bouts)&&x.bouts.some(b=>matchup(b)===key));
+   if(moved)notes.push('Now on '+esc((globalThis.BEFNEventTitle||(x=>x))(moved.title))+', '+esc(new Date(moved.date+'T12:00:00Z').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})));
+   else for(const f of c.fighters){
+    const n=normalizeFighter(f),b=e.bouts.find(b=>Array.isArray(b.fighters)&&b.fighters.some(x=>normalizeFighter(x)===n));
+    const opp=b&&b.fighters.find(x=>normalizeFighter(x)!==n);
+    if(opp)notes.push(nm(f)+' now faces '+nm(opp));
+   }
+   const why=reasonFor(e.id,key);
+   return '<li><s>'+nm(c.fighters[0])+' vs '+nm(c.fighters[1])+'</s>'+(notes.length?'<span>'+notes.join(' · ')+'</span>':'')+
+    (why?'<span class="upcoming-cancelled-why">'+esc(why.reason)+' — <a href="'+href(why.sourceUrl)+'" target="_blank" rel="noopener">'+esc(why.sourceName)+', '+esc(reportDay(why.reportedAt))+'</a></span>':'')+'</li>';
+  }).join('');
+  return '<div class="upcoming-cancelled"><strong class="upcoming-cancelled-head">Off this card</strong><ul>'+rows+'</ul>'+
+   '<p class="upcoming-source">Source: <a href="'+href(e.cancelledSource)+'" target="_blank" rel="noopener">UFCalendar</a></p></div>';
+ }
  function eventCard(e){
   const sections=groups.map(([key,label])=>({key,label,rows:e.bouts.filter(b=>b.section===key)})).filter(g=>g.rows.length);
   // Show the actual fight-card sections only; Main Card is first by default.
   const choices=sections;
   const selected=choices.find(g=>g.key===active.get(e.id))||choices[0];
-  const tabs=choices.length>1?'<div class="result-card-tabs upcoming-tabs" role="group" aria-label="'+esc((globalThis.BEFNEventTitle||(x=>x))(e.title))+' sections" style="grid-template-columns:repeat('+choices.length+',minmax(0,1fr))">'+choices.map(g=>
-   '<button type="button" class="result-card-tab'+(g.key===selected.key?' is-active':'')+'" data-upcoming-tab="'+esc(e.id)+'" data-upcoming-section="'+esc(g.key)+'" aria-controls="upcoming-'+esc(e.id)+'-'+g.key+'" aria-pressed="'+String(g.key===selected.key)+'"><span>'+esc(g.label)+'</span><small>'+g.rows.length+'</small></button>').join('')+'</div>':
+  const tabs=choices.length>1?'<div class="result-card-tabs upcoming-tabs befn-seg" role="group" aria-label="'+esc((globalThis.BEFNEventTitle||(x=>x))(e.title))+' sections">'+choices.map(g=>
+   '<button type="button" class="result-card-tab befn-seg-btn'+(g.key===selected.key?' is-active':'')+'" data-upcoming-tab="'+esc(e.id)+'" data-upcoming-section="'+esc(g.key)+'" aria-controls="upcoming-'+esc(e.id)+'-'+g.key+'" aria-pressed="'+String(g.key===selected.key)+'"><span class="befn-seg-label">'+esc(g.label)+'</span><small class="befn-seg-n">'+g.rows.length+'</small></button>').join('')+'</div>':
    '<div class="upcoming-single-section">'+esc(selected?.label||'Announced bouts')+'</div>';
   const panels=sections.map(g=>'<div id="upcoming-'+esc(e.id)+'-'+esc(g.key)+'" class="result-bouts upcoming-fights" data-upcoming-panel="'+esc(g.key)+'" role="list" aria-label="'+esc(g.label)+'" '+(g.key===selected.key?'':'hidden')+'>'+g.rows.map(b=>'<div role="listitem">'+bout(b,e)+'</div>').join('')+'</div>').join('');
   const artCandidates=posterCandidates(e),first=artCandidates[0],art=first?(/^assets\//.test(first.url)?esc(first.url):href(first.url)):'';
@@ -255,23 +351,26 @@ window.UpcomingCards=(()=>{
    '<span class="upcoming-hero-times">'+rowTimes(e)+'</span>'+
    '<span class="upcoming-hero-location">'+esc(e.location||'Venue TBC')+'</span>'+
    (e.sourceStatus==='reported'?'<span class="upcoming-row-provisional">Reported · UFC confirmation pending</span>':'')+
-   '<span class="fxc-more">Full card · '+e.bouts.length+(e.bouts.length===1?' bout':' bouts')+' <span class="upcoming-row-chevron" aria-hidden="true">⌄</span></span></span></summary>';
-  // Event time is already presented in the compact header. When expanded,
-  // go straight to the card itself, without duplicate times, source links
-  // or long editorial notes. Source URLs remain in the underlying JSON.
+   '<span class="fxc-more">Full card · '+e.bouts.length+(e.bouts.length===1?' bout':' bouts')+' <span class="upcoming-row-chevron" aria-hidden="true">'+(window.BEFNChevron||'⌄')+'</span></span></span></summary>';
+  // The compact header shows the main start. When expanded, a UFC card opens with
+  // "Watch in Australia" (each segment's start and Australian channel, owner decision
+  // 1 Dec 2026), then the card itself, without long editorial notes. Source URLs
+  // remain in the underlying JSON; only the UFC viewing guide is linked.
   return '<details class="result-event upcoming-event" data-upcoming-card="'+esc(e.id)+'" data-befn-sport="'+esc(e.sport)+'" '+(opened.has(e.id)?'open':'')+'>'+summary+
-   '<div class="upcoming-expanded"><div class="upcoming-card-bar"><strong>Fight card</strong><span>'+e.bouts.length+' total</span></div>'+tabs+panels+relatedNewsHTML(e)+'</div></details>';
+   '<div class="upcoming-expanded">'+watchStrip(e)+sourceLine(e)+'<div class="upcoming-card-bar"><strong>Fight card</strong><span>'+e.bouts.length+' total</span></div>'+tabs+panels+cancelledHTML(e)+relatedNewsHTML(e)+'</div></details>';
  }
  function listingRaw(sport){
   if(!feed)return '<div class="upcoming-loading" role="status">'+(error?'Upcoming card feed unavailable. Please reload to try again.':'Loading announced fight cards…')+'</div>';
   const today=localDate(),recent=window.FightTime.dayKey(new Date(Date.now()-2*86400000));
   const query=String(window.BEFNFightsUI?.query||'').trim().toLowerCase();
-  const promo=window.BEFNFightsUI?.promotion||'all';
+  const filter=window.BEFNMMAFilter;
+  const promo=window.BEFNFightsUI?.promotion||(filter?filter.DEFAULT:'all');
   const events=feed.events.filter(e=>{
    if((sport!=='all'&&e.sport!==sport)||!Array.isArray(e.bouts)||!e.bouts.length)return false;
    if(sport==='mma'){
     const name=String(e.promotion||'').toLowerCase();
-    if(promo!=='all'&&!PROMOTIONS[promo]?.test(name))return false;
+    /* UFC | Elsewhere (assets/mma-filter.js). */
+    if(filter?!filter.match(promo,name,e.bouts.flatMap(b=>b.fighters||[])):(promo!=='all'&&!PROMOTIONS[promo]?.test(name)))return false;
    }
    if(query&&!String([e.title,e.promotion,e.location,...e.bouts.flatMap(b=>b.fighters||[])].join(' ')).toLowerCase().includes(query))return false;
    const t=publishedInstant(e);
@@ -416,14 +515,40 @@ window.UpcomingCards=(()=>{
   }
   return merged;
  }
+ // UFCalendar lists pairings taken off a card as status "cancelled". Attach them to the one verified
+ // BEFN card they belong to (same promotion, date within a day, at least two live pairings in common),
+ // leaving out placeholder names, pairings still on BEFN's card and pairings rebooked on the same card.
+ const CANCEL_ORGS={ufc:/^ufc$/i,pfl:/^pfl$/i};
+ const placeholderName=n=>!String(n||'').trim()||/^(tba|tbd)\b/i.test(String(n).trim());
+ function attachCancellations(source,external){
+  if(!valid(source)||!external||external.schema!==1||!external.events||typeof external.events!=='object')return source;
+  const out={...source,events:source.events.map(e=>{const x={...e};delete x.cancelled;delete x.cancelledSource;return x})};
+  for(const remote of Object.values(external.events)){
+   const org=remote&&CANCEL_ORGS[remote.org];
+   if(!org||remote.status==='completed'||!Array.isArray(remote.bouts)||typeof remote.date!=='string'||typeof remote.slug!=='string')continue;
+   const gone=remote.bouts.filter(b=>b&&b.status==='cancelled'&&!placeholderName(b.a)&&!placeholderName(b.b));
+   if(!gone.length)continue;
+   const live=new Set(remote.bouts.filter(b=>b&&b.status!=='cancelled').map(b=>matchup({fighters:[b.a,b.b]})));
+   const day=Date.parse(remote.date+'T12:00:00Z');
+   const matches=out.events.filter(e=>e.sport==='mma'&&org.test(String(e.promotion||'').trim())&&
+    Math.abs(Date.parse(e.date+'T12:00:00Z')-day)<=86400000&&e.bouts.filter(b=>live.has(matchup(b))).length>=2);
+   if(matches.length!==1)continue;
+   const e=matches[0],onCard=new Set(e.bouts.map(matchup)),seen=new Set();
+   const list=gone.map(b=>({fighters:[b.a,b.b],division:b.division||''})).filter(c=>{
+    const k=matchup(c);if(onCard.has(k)||live.has(k)||seen.has(k))return false;seen.add(k);return true});
+   if(!list.length)continue;
+   e.cancelled=list;e.cancelledSource='https://www.ufcalendar.com/events/'+encodeURIComponent(remote.slug);
+  }
+  return out;
+ }
  async function load(){
   if(loading)return loading;
   loading=(async()=>{
    const json=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-   Promise.all([json('data/ufc-cutout-register.json'),json('data/boxing-cutout-register.json'),json('data/sport-overview-featured.json'),json('data/mma-cutout-register.json')]).then(([u,b,f,m])=>{
+   Promise.all([json('data/ufc-cutout-register.json'),json('data/boxing-cutout-register.json'),json('data/sport-overview-featured.json'),json('data/mma-cutout-register.json'),window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([u,b,f,m])=>{
     const next={};
     /* PFL, ONE, KSW, RIZIN and Cage Warriors cut-outs (photo runner, 24 Nov 2026) sit in their own folder. */
-    for(const [dir,reg] of [['assets/img/ufc-cutouts/',u],['assets/img/boxing-cutouts/',b],['assets/img/mma-cutouts/',m]])for(const [k,v] of Object.entries(reg?.cutouts||{}))if(v)next[k]=next[k]&&next[k].dir!==dir?{ok:false}:{...v,dir};
+    for(const [dir,reg] of [['ufc',u],['boxing',b],['mma',m]])for(const [k,v] of Object.entries(reg?.cutouts||{}))if(v)next[k]=next[k]&&next[k].dir!==dir?{ok:false}:{...v,dir};
     cutouts=next;featured=f;
     if(feed&&location.hash.startsWith('#fights')&&window.BEFNFightsUI?.view!=='results'){const root=document.getElementById('upcoming-cards-root');if(root)root.innerHTML=listing(root.dataset.upcomingSport||'all');}
    });
@@ -434,14 +559,19 @@ window.UpcomingCards=(()=>{
     let enriched=next;
     try{
       const bonus=await (window.BEFNFeed?window.BEFNFeed.local:p=>fetch(p,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null))('data/ufcalendar-card-enhancements.json',{timeoutMs:9000});
-      if(bonus)enriched=mergeUfcResearch(next,bonus);
+      if(bonus)enriched=attachCancellations(mergeUfcResearch(next,bonus),bonus);
+    }catch{}
+    let reasonsChanged=false;
+    try{
+     const why=await (window.BEFNFeed?window.BEFNFeed.local:p=>fetch(p,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null))('data/removed-bout-reasons.json',{timeoutMs:9000});
+     if(why&&why.schema===1&&JSON.stringify(why)!==JSON.stringify(reasons)){reasons=why;reasonsChanged=true}
     }catch{}
     let newsChanged=false;
     try{
      const fresh=await (window.BEFNFeed?window.BEFNFeed.newest:(p,ok)=>fetch(p+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>d&&(!ok||ok(d))?d:null).catch(()=>null))('data/news-live.json',d=>Array.isArray(d.articles),{timeoutMs:9000,stamp:d=>Date.parse(d.lastSuccessfulAt)||0});
      if(fresh&&JSON.stringify(fresh.articles)!==JSON.stringify(newsStories)){newsStories=fresh.articles;newsChanged=true}
     }catch{}
-    if(!feed||JSON.stringify(feed)!==JSON.stringify(enriched)||newsChanged){feed=enriched;update()}
+    if(!feed||JSON.stringify(feed)!==JSON.stringify(enriched)||newsChanged||reasonsChanged){feed=enriched;update()}
     error='';
    }catch{error='unavailable';if(!feed)update()}
    finally{lastCheck=Date.now();loading=null}
