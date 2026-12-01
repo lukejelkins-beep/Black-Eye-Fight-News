@@ -4,11 +4,11 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 # Resolve both direct-script execution and unittest's file-location import.
 try:
-    from news_dedupe import deduplicate, pick_leads
+    from news_dedupe import deduplicate, pick_leads, audit
 except ModuleNotFoundError as error:
     if error.name != "news_dedupe":
         raise
-    from scripts.news_dedupe import deduplicate, pick_leads
+    from scripts.news_dedupe import deduplicate, pick_leads, audit
 from html.parser import HTMLParser
 from concurrent.futures import ThreadPoolExecutor
 import time
@@ -100,12 +100,29 @@ def valid_image(url):
         return mime.startswith('image/') and (b.startswith(b'\xff\xd8\xff') or b.startswith(b'\x89PNG') or b.startswith(b'GIF8') or (b[:4]==b'RIFF' and b[8:12]==b'WEBP') or b[4:8]==b'ftyp')
     except Exception:return False
 
+DISPLAY_WIDTH=640
+def display_size(url):
+    """A publisher photo at the size the page shows it (owner, 2 Dec 2026: "photos taking a long time to load").
+    Hosts on the Photon image service (WordPress VIP: MMA Fighting and the other Vox sites, recognisable by its
+    quality=/strip= parameters) resize on request: w=640 turns a 450 KB original into about 47 KB. Other hosts
+    are left alone; guessing their file names for smaller copies is unreliable."""
+    try:
+        p=urllib.parse.urlsplit(url)
+        q=urllib.parse.parse_qsl(p.query,keep_blank_values=True)
+        keys={k for k,_ in q}
+        if p.scheme!='https' or not {'quality','strip'}<=keys:return url
+        q=[(k,v) for k,v in q if k not in ('w','h','resize','fit')]+[('w',str(DISPLAY_WIDTH))]
+        return urllib.parse.urlunsplit((p.scheme,p.netloc,p.path,urllib.parse.urlencode(q,safe=',:'),p.fragment))
+    except (ValueError,TypeError):return url
+def sized(image):
+    if image and image.get('url'):image={**image,'url':display_size(image['url'])}
+    return image
 def enrich_image(a,previous,now):
     candidates=a.pop('_imageCandidates',[])
     old=(previous or {}).get('image') or {}
     checked=stamp(old.get('checkedAt'))
-    if old.get('url') and checked and now-checked<dt.timedelta(days=1) and (not candidates or old['url']==candidates[0]['url']):
-        a['image']=old;return a
+    if old.get('url') and checked and now-checked<dt.timedelta(days=1) and (not candidates or old['url'] in (candidates[0]['url'],display_size(candidates[0]['url']))):
+        a['image']=sized(old);return a
     if not candidates:
         try:
             host=urllib.parse.urlsplit(a['url']).hostname or ''
@@ -116,7 +133,7 @@ def enrich_image(a,previous,now):
         except Exception:pass
     for candidate in candidates:
         if valid_image(candidate['url']):
-            a['image']={**candidate,'alt':candidate['alt'] or 'Article image: '+a['title'],'sourceUrl':a['url'],'kind':'publisher','checkedAt':now.isoformat()};return a
+            a['image']=sized({**candidate,'alt':candidate['alt'] or 'Article image: '+a['title'],'sourceUrl':a['url'],'kind':'publisher','checkedAt':now.isoformat()});return a
     a['image']=None
     return a
 
@@ -588,7 +605,13 @@ def main():
              'leads':pick_leads(clean_articles,now),
              'deduplication':{'checkedAt':now.isoformat(),'removedArticles':len(removed_articles),
                               'removedResultReports':len(removed_reports),
-                              'examples':(removed_articles+removed_reports)[:15]}}
+                              # Every removed copy, so the page can list the other outlets ("+N outlets").
+                              'examples':(removed_articles+removed_reports)[:200]}}
+    published_articles=payload['articles']
+    payload['deduplication']['audit']=audit(published_articles)
     path.write_text(json.dumps(payload,indent=2,ensure_ascii=False)+'\n')
+    a=payload['deduplication']['audit']
+    print(f"Duplicate audit: {len(removed_articles)} copies folded into the story they repeat; "
+          f"{a['possibleDuplicateCount']} pairs left that look alike (listed in data/news-live.json deduplication.audit)")
     print(f'News: {success}/{len(SOURCES)} sources, {len(payload["articles"])} articles, {len(payload["resultReports"])} official result reports')
 if __name__=='__main__':main()

@@ -45,6 +45,9 @@ S._take({ version: 1, dir: 'assets/img/cutouts-std/', ufc: ['a-b'], boxing: [], 
 assert.strictEqual(S.first(['ufc', 'champion'], 'islam-makhachev', 'l'), 'assets/img/cutouts-std/champion/islam-makhachev.webp');
 assert.strictEqual(S.first(['ufc', 'champion'], 'a-b', 's'), 'assets/img/cutouts-std/ufc/a-b-sm.webp');
 assert.strictEqual(S.first(['ufc', 'champion'], 'nobody', 'l'), '');
+// remap gives a champion with no head-and-shoulders cut-out their belt portrait (Volkanovski on the Overview, 2 Dec 2026).
+assert.deepStrictEqual(S.remap({ 'islam-makhachev': { ok: false }, 'a-b': { ok: true, dir: 'ufc' } }),
+  { 'a-b': { ok: true, dir: 'assets/img/cutouts-std/ufc/', set: 'ufc' }, 'islam-makhachev': { ok: true, dir: 'assets/img/cutouts-std/champion/', set: 'champion' } });
 // A malformed index leaves every set empty rather than throwing.
 S._take(null);
 assert.strictEqual(S.has('ufc', 'ilia-topuria'), false);

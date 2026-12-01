@@ -58,6 +58,9 @@
       const set = setOf(v.dir);
       if (has(set, k)) out[k] = { ok: true, dir: dir + set + '/', set };
     }
+    /* A current champion with no head-and-shoulders cut-out keeps their standard belt portrait (owner, 1 Dec 2026: a
+       champion is never shown blank), as first(['ufc', 'champion']) does: Volkanovski on the Overview's results. */
+    for (const k of held.champion || []) if (!out[k]) out[k] = { ok: true, dir: dir + 'champion/', set: 'champion' };
     return out;
   }
   /* The standard file for a fighter in any of the given sets, in order: '' when none holds one. A UFC fighter reads

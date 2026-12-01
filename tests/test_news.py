@@ -147,6 +147,16 @@ class ImageTests(unittest.TestCase):
   self.assertEqual(p.images[0]['credit'],'Getty Images');self.assertIn('&quality',p.images[0]['url'])
 
 
+class DisplaySizeTests(unittest.TestCase):
+ # Photos at the size shown (owner, 2 Dec 2026: photos slow to load). Only the Photon service is asked to resize.
+ def test_photon_hosts_get_a_640_copy(self):
+  u='https://platform.mmafighting.com/wp-content/uploads/sites/109/2026/12/x.jpg?quality=90&strip=all&crop=0,0,100,100'
+  self.assertEqual(m.display_size(u),u+'&w=640')
+  self.assertEqual(m.display_size(u+'&w=2000'),u+'&w=640')
+ def test_other_hosts_unchanged(self):
+  for u in ['https://cagesidepress.com/wp-content/uploads/a.jpg','https://ichef.bbci.co.uk/ace/standard/240/x.png','http://x.example/a.jpg?quality=90&strip=all']:
+   self.assertEqual(m.display_size(u),u)
+
 class ExpandedDisciplineCoverageTests(unittest.TestCase):
  def test_sources_cover_mma_and_grappling(self):
   names={name for name,_,_ in m.SOURCES}

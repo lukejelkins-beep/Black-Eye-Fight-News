@@ -211,8 +211,9 @@
   function hit(a, h) {
     return '<a class="nwa-hit" href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + h.esc(a.title) + ' (' + h.esc(a.source || 'publisher') + ')"></a>';
   }
+  /* The lead story's photo is fetched first (2 Dec 2026: photos slow to load); timeline thumbnails wait until near view. */
   function img(url, h, cls) {
-    return '<span class="' + cls + (/^assets\//.test(url) ? ' is-file' : '') + '"><img src="' + h.safeURL(url) + '" alt="" loading="' + (cls === 'nwa-thumb' ? 'lazy' : 'eager') + '" decoding="async" referrerpolicy="no-referrer" data-nwa-img data-src="' + h.esc(url) + '"></span>';
+    return '<span class="' + cls + (/^assets\//.test(url) ? ' is-file' : '') + '"><img src="' + h.safeURL(url) + '" alt="" loading="' + (cls === 'nwa-thumb' ? 'lazy' : 'eager') + '"' + (cls === 'nwa-lead-img' ? ' fetchpriority="high"' : '') + ' decoding="async" referrerpolicy="no-referrer" data-nwa-img data-src="' + h.esc(url) + '"></span>';
   }
 
   function leadHTML(c, o, h) {
