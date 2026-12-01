@@ -19,7 +19,7 @@ const order = (html, marks) => marks.map(m => html.indexOf(m)).every((i, k, a) =
 let html = O.build(Object.assign({ area: 'mma', now: Date.parse('2026-11-30T06:00:00Z') }, base), h);
 assert.doesNotMatch(html, /Next fight night/);
 assert.ok(order(html, ['Latest result', '<h1>Adesanya vs Magomedov']), 'Latest result, then the next UFC event');
-assert.match(html, /<a class="sov-next sov-last" href="#results"><span class="sov-k">Latest result<\/span><b>Navajo Stirling beat Jiri Prochazka<\/b><span class="sov-next-when">KO\/TKO R2 · Heavyweight · UFC Fight Night · Sat 21 Nov<\/span><\/a>/);
+assert.match(html, /<a class="sov-next sov-last" href="#fights\/results\/E1"><span class="sov-k">Latest result<\/span><b>Navajo Stirling beat Jiri Prochazka<\/b><span class="sov-next-when">KO\/TKO R2 · Heavyweight · UFC Fight Night · Sat 21 Nov<\/span><\/a>/);
 assert.equal(html.split('sov-last').length - 1, 1, 'Shown once');
 // A result one day old is still the strip, not the hero.
 html = O.build(Object.assign({ area: 'mma', now: Date.parse('2026-11-22T06:00:00Z') }, base), h);
