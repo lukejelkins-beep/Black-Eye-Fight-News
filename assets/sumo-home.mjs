@@ -27,7 +27,7 @@ function hero(h, d) {
     text = h.e(plainRank(c.rank)) + ' ' + h.e(c.name) + (lost.length ? ' lost only to ' + andList(lost) + '.' : ' did not lose a bout.') +
       (kin ? ' ' + count(kin) + ' gold star' + (kin > 1 ? 's were' : ' was') + ' won' + (new Set(d.kinboshi.map(k => k.yokozunaId)).size === 1 ? ' against ' + h.e(d.kinboshi[0].yokozuna) : '') + '.' : '') +
       ozeki.map(r => ' Ozeki ' + h.e(r.name) + ' finished ' + r.wins + '–' + r.losses + (r.flag === 'demoted' ? ' as kadoban and drops to Sekiwake.' : ', so he is kadoban in ' + h.e(d.watch.next.month) + '.')).join('');
-    stats = [[c.wins + '–' + c.losses, 'Champion’s record'], [String(kin), 'Kinboshi (gold stars)'], [d.watch.next.month.slice(0, 3), 'Next basho · ' + d.watch.next.venue]];
+    stats = [[c.wins + '–' + c.losses, 'Record'], [String(kin), 'Kinboshi'], [d.watch.next.month.slice(0, 3), 'Next basho']];
   } else {
     title = h.e(H.name) + ' basho: in progress';
     text = 'Results, standings and today’s bouts are on the tournament desk.';

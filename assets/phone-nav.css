@@ -1,5 +1,5 @@
 /* Phone navigation, option B (owner, 24 Nov 2026). Loaded last on index.html and the Sumo pages.
-   Top: one slim bar (BEFN, Boxing / MMA / Sumo, menu icon) that hides while scrolling down.
+   Top: one slim bar (BEFN, Boxing / MMA / Sumo) that hides while scrolling down.
    Bottom: the sections, with the active tab in the sport's colour. Desktop (over 760 px) is unchanged. */
 :root{--area-on-dark:#c5ccd3}
 html[data-befn-area="boxing"]{--area-on-dark:#ff4d68}
@@ -20,9 +20,7 @@ html[data-befn-area="sumo"]{--area-on-dark:#8ea6ff}
  .befn-phonebar-sports{display:flex;flex:1;min-width:0}
  .befn-phonebar-sports a{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;padding:0 4px;color:#bcc0c4!important;text-decoration:none;font:800 14px/1 'Inter',system-ui,sans-serif;border-bottom:3px solid transparent;margin-bottom:-3px}
  .befn-phonebar-sports a[aria-current]{color:#fff!important;border-bottom-color:var(--area-on-dark)}
- .befn-phonebar-sports a:focus-visible,.befn-phonebar-brand:focus-visible,.befn-phonebar-menu:focus-visible{outline:3px solid #c5ccd3;outline-offset:-3px}
- .befn-phonebar-menu{flex:0 0 48px;display:grid;place-items:center;border:0;background:none;color:#fff;cursor:pointer;padding:0}
- .befn-phonebar-menu svg{width:24px;height:24px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+ .befn-phonebar-sports a:focus-visible,.befn-phonebar-brand:focus-visible{outline:3px solid #c5ccd3;outline-offset:-3px}
  /* the big sport buttons are now in the bar */
  .sh-sports{display:none!important}
 
@@ -36,20 +34,10 @@ html[data-befn-area="sumo"]{--area-on-dark:#8ea6ff}
  .befn-mobile-tabs a:hover:not([aria-current="page"]){background:transparent!important;color:#fff!important}
  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 
- /* menu sheet, in the site's own colours */
- .befn-mobile-overlay{position:fixed;inset:0;z-index:5000;display:flex;align-items:flex-end;justify-content:center}
- .befn-mobile-sheet{width:min(580px,100%);max-height:85dvh;overflow:auto;border-radius:18px 18px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -15px 40px #0003}
- .befn-mobile-sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
- .befn-mobile-sheet h2{margin:0}
- .befn-mobile-sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
- .befn-mobile-sheet-grid a,.befn-mobile-sheet-grid button{display:flex;align-items:center;text-align:left;padding:12px 14px;border-radius:8px;text-decoration:none;cursor:pointer}
- .befn-mobile-sheet .befn-mobile-sheet-sub{margin:18px 0 8px;font:800 12px/1 'Inter',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5b565d}
- .befn-mobile-overlay{background:rgba(17,16,19,.66)}
- .befn-mobile-sheet{background:#eef0f2;color:#14181c}
- .befn-mobile-sheet h2{font:900 18px/1.2 Oswald,sans-serif}
- .befn-mobile-sheet-head button{background:#14181c;color:#fff;min-height:44px;padding:0 16px;border-radius:22px;font:800 13px 'Inter',system-ui,sans-serif}
- .befn-mobile-sheet-grid a,.befn-mobile-sheet-grid button{background:#fff;color:#14181c;border:1px solid #d0d8e1;min-height:48px;font:800 14px 'Inter',system-ui,sans-serif}
- .befn-mobile-sheet-grid a[aria-current]{background:#14181c;color:#fff;border-color:#14181c}
+ /* footer actions: Alerts and Install (owner, 1 Dec 2026, replacing the hamburger menu) */
+ .befn-footer-actions{display:flex;gap:8px;grid-column:1/-1;padding-top:4px}
+ .befn-footer-actions button{flex:1;min-height:44px;padding:0 14px;border:1px solid #55606c;border-radius:8px;background:transparent;color:#eef0f2;font:700 14px 'Inter',system-ui,sans-serif;cursor:pointer}
+ .befn-footer-actions button:focus-visible{outline:3px solid #c5ccd3;outline-offset:2px}
 }
 @media(max-width:350px){
  .befn-phonebar-brand{padding:0 6px 0 10px;font-size:14px}
