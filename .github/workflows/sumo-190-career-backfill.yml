@@ -80,7 +80,7 @@ jobs:
           echo 'run=true' >> "$GITHUB_OUTPUT"
       - name: Check out research branch, never main or the Render test branch
         if: steps.preflight.outputs.run == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: research/sumo-190-career-cache-20261114
           # Fetch recent branch history only; the full repo clone wastes most

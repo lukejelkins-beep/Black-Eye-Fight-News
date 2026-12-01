@@ -1,0 +1,64 @@
+/* Automated live view of a UFC card (owner, 1 Dec 2026; assets/live-event.js). DIRECTION.md tokens only, through the
+   site variables: gunmetal band for the event head, white rows on the grey page, blood red only for the live state
+   ("Live now", the current segment, the Live now tab), win green only on the winner. No animation of any kind: the
+   "Live now" label is static text. */
+
+/* Fights page: the third tab and its accent. */
+#main .fights-unified .fights-view-tabs:has([data-fights-view="live"]) .fights-view-tab{white-space:nowrap;padding:0 4px;font-size:13px}
+#main .fights-unified .fights-view-tab.lv-tab{background:var(--t-red);color:#fff!important}
+#main .fights-unified .fights-view-tab.lv-tab.is-active{background:var(--t-red);color:#fff!important;box-shadow:inset 0 0 0 2px var(--t-gold)}
+@media (min-width:720px){#main .fights-unified .fights-view-tabs:has([data-fights-view="live"]) .fights-view-tab{font-size:14px;padding:0 10px}}
+
+/* MMA Overview: the "Live now" entry, the same shape as the "Next fight night" strip. */
+#main .sov-live{margin:20px 0 0}
+#main .lv-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 16px 14px 20px;
+ background:linear-gradient(var(--t-red),var(--t-red)) left/5px 100% no-repeat border-box,var(--t-card);border:1px solid var(--t-line);border-radius:12px;
+ color:var(--t-ink);text-decoration:none;min-height:44px}
+#main .lv-entry + .lv-entry{margin-top:8px}
+#main .lv-entry-k{grid-column:1;font:800 12px/1.2 'Inter',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--t-red)}
+#main .lv-entry-t{grid-column:1;font:700 clamp(18px,2.4vw,24px)/1.15 var(--display);letter-spacing:-.01em}
+#main .lv-entry-s{grid-column:1;font:500 14px/1.35 'Inter',system-ui,sans-serif;color:var(--t-mute)}
+#main .lv-entry-go{grid-column:2;grid-row:1/4;font:800 14px/1 'Inter',system-ui,sans-serif;color:var(--t-red);white-space:nowrap}
+#main .lv-entry:focus-visible{outline:3px solid var(--t-red);outline-offset:2px}
+
+/* The live view. */
+#main .lv{max-width:880px;margin:14px 0 0;color:var(--t-ink)}
+#main .lv-empty{padding:24px 0;font:500 15px/1.4 'Inter',system-ui,sans-serif;color:var(--t-mute)}
+#main .lv-head{background:var(--t-ink);color:#fff;border-radius:12px;padding:18px 20px 16px;margin:0 0 16px}
+#main .lv-k{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 8px;font:700 13px/1.2 'Inter',system-ui,sans-serif;color:var(--t-gold)}
+#main .lv-flag{background:var(--t-red);color:#fff;border-radius:8px;padding:5px 8px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+#main .lv .lv-title{all:unset;display:block;font:700 clamp(26px,4.4vw,40px)/1.05 var(--display)!important;letter-spacing:-.01em!important;color:#fff!important;overflow-wrap:anywhere}
+#main .lv-sub{margin:8px 0 0;font:500 14px/1.4 'Inter',system-ui,sans-serif;color:var(--t-gold)}
+#main .lv-stamp{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--panel2,#303437);font:600 13px/1.4 'Inter',system-ui,sans-serif;color:#fff}
+
+#main .lv-seg{margin:0 0 20px}
+#main .lv .lv-seg-h{all:unset;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 8px;font:700 22px/1.2 var(--display)!important;letter-spacing:-.01em!important;color:var(--t-ink)}
+#main .lv-seg-t{font:600 14px/1.2 'Inter',system-ui,sans-serif;color:var(--t-mute)}
+#main .lv-on{align-self:center;background:var(--t-red);color:#fff;border-radius:8px;padding:4px 8px;font:800 12px/1.2 'Inter',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#main .lv-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#main .lv-bout{background:var(--t-card);border:1px solid var(--t-line);border-radius:12px;overflow:hidden}
+#main .lv-seg.is-current .lv-bout{border-left:4px solid var(--t-red)}
+#main .lv-row{display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:end;gap:0 8px;min-height:120px}
+#main .lv-pic{display:block;width:96px;height:120px;align-self:end}
+#main .lv-mid{align-self:center;display:grid;justify-items:center;text-align:center;gap:6px;padding:12px 0}
+#main .lv-ctx{font:700 12px/1.2 'Inter',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--t-mute)}
+#main .lv-names{display:grid;gap:2px;justify-items:center}
+#main .lv-name{display:inline-flex;align-items:center;gap:6px;font:500 15px/1.25 'Inter',system-ui,sans-serif;color:var(--t-ink)}
+#main .lv-name b{font-weight:700}
+#main .lv-bout.is-result .lv-name:not(.is-winner){color:var(--t-mute)}
+#main .lv-bout.is-result .lv-name:not(.is-winner) b{font-weight:500}
+#main .lv-w{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:8px;background:var(--t-win,#2e7d32);color:#fff;font:800 12px/1 'Inter',system-ui,sans-serif}
+#main .lv-vs{font:600 12px/1 'Inter',system-ui,sans-serif;font-style:normal;color:var(--t-mute)}
+#main .lv-state{display:inline-flex;align-items:center;gap:8px;font:700 13px/1.2 'Inter',system-ui,sans-serif;color:var(--t-mute)}
+#main .lv-state.is-upcoming,#main .lv-state.is-awaiting{border:1px solid var(--t-line);border-radius:8px;padding:5px 8px}
+#main .lv-chip{white-space:nowrap;background:var(--t-ink);color:#fff;border-radius:8px;padding:5px 8px;font-weight:800;font-size:12px;letter-spacing:.04em}
+#main .lv-chip.is-draw,#main .lv-chip.is-nc{background:#8a8490}
+#main .lv-when{white-space:nowrap;color:var(--t-ink);font-weight:700}
+#main .lv-bout>.fp-review{margin:0 12px 12px}
+#main .lv-note{margin:4px 0 0;font:500 13px/1.45 'Inter',system-ui,sans-serif;color:var(--t-mute)}
+
+@media (min-width:720px){
+ #main .lv-head{padding:24px 28px 20px}
+ #main .lv-name{font-size:17px}
+ #main .lv-bout>.fp-review{margin:0 112px 12px}
+}
