@@ -22,7 +22,8 @@ spec.loader.exec_module(alerts)
 UPCOMING = json.loads((FIX / "upcoming.json").read_text(encoding="utf-8"))
 RESULTS = json.loads((FIX / "results.json").read_text(encoding="utf-8"))
 COUNTRIES = json.loads((FIX / "countries.json").read_text(encoding="utf-8"))
-AU = alerts.australians(COUNTRIES)
+AU = alerts.local_fighters(COUNTRIES)
+SYDNEY_RESULTS = json.loads((FIX / "results-sydney.json").read_text(encoding="utf-8"))
 UFC335_MAIN = datetime(2026, 12, 13, 2, 0, tzinfo=timezone.utc)
 
 
@@ -93,7 +94,7 @@ class Timing(unittest.TestCase):
         alert = mains(UFC335_MAIN)["ufc-335-2026-12-12"]
         self.assertEqual(alert["title"], "UFC 335: Oliveira vs Lopes — main card starting")
         self.assertIn("1:00 pm AEDT, Sunday 13 Dec", alert["body"])
-        self.assertIn("Junior Tafa", alert["body"])
+        self.assertIn("On the card: Michelle Montague (NZ), Junior Tafa (AUS).", alert["body"])
         riyadh = mains(at("2026-12-05T18:00:00Z"))["ufc-riyadh-2026-12-05"]
         self.assertIn("5:00 am AEDT, Sunday 6 Dec", riyadh["body"])
 
@@ -107,11 +108,20 @@ class Scope(unittest.TestCase):
 
     def test_fight_night_with_australian_is_in(self):
         alert = mains(at("2027-02-07T03:00:00Z"))["ufc-sydney-2027-02-06"]
-        self.assertEqual((alert["decision"], alert["scope"]), ("due", "Australian on the card"))
-        self.assertIn("Quillan Salkilld, Robert Whittaker, Jonathan Micallef", alert["body"])
+        self.assertEqual((alert["decision"], alert["scope"]), ("due", "local fighter on the card"))
+        self.assertIn("On the card: Quillan Salkilld (AUS), Robert Whittaker (AUS), Jonathan Micallef (AUS) and 3 more.",
+                      alert["body"])
 
-    def test_new_zealander_alone_does_not_count(self):
-        self.assertEqual(mains(at("2027-01-10T01:00:00Z"))["ufc-nz-only-2027-01-09"]["decision"], "out of scope")
+    def test_new_zealander_counts_as_local(self):
+        # Owner, 1 Dec 2026: local = Australians and New Zealanders (the fight-card AUS / NZ markers).
+        alert = mains(at("2027-01-10T01:00:00Z"))["ufc-nz-only-2027-01-09"]
+        self.assertEqual((alert["decision"], alert["scope"]), ("due", "local fighter on the card"))
+        self.assertIn("Dan Hooker (NZ)", alert["body"])
+
+    def test_local_codes_follow_the_country_file(self):
+        self.assertEqual(AU["juniortafa"], "AUS")
+        self.assertEqual(AU["danhooker"], "NZ")
+        self.assertNotIn("charlesoliveira", AU)
 
     def test_boxing_is_out_of_scope(self):
         self.assertNotIn("lara-tszyu-2026-12-13", mains(at("2026-12-14T01:00:00Z")))
@@ -128,9 +138,11 @@ class Results(unittest.TestCase):
         state, _, _ = run(now, state=seeded())
         return {k: v for k, v in state["sent"].items() if v["status"] == "sent" and k.startswith("result:")}
 
-    def test_main_event_and_australian_results_only(self):
+    def test_main_event_and_local_results_only(self):
         titles = sorted(v["title"] for v in self.due_results().values())
-        self.assertEqual(titles, ["Result: Oliveira def. Lopes (KO/TKO R2)", "Result: Tafa def. Pasley (Unanimous decision)"])
+        self.assertEqual(titles, ["Result: Montague def. Cavalcanti (Split decision)",
+                                  "Result: Oliveira def. Lopes (KO/TKO R2)",
+                                  "Result: Tafa def. Pasley (Unanimous decision)"])
 
     def test_fight_night_without_australian_sends_no_result(self):
         sent = self.due_results(at("2026-12-06T00:00:00Z"))
@@ -177,6 +189,54 @@ class Results(unittest.TestCase):
         self.assertEqual(found["result:2026-12-12:charlesoliveira|diegolopes"]["decision"], "no published outcome yet")
 
 
+class LocalCap(unittest.TestCase):
+    """Owner, 1 Dec 2026: per card, the main event plus at most three local results, by card order
+    with the headliner first; a local main event does not use one of the three."""
+    NOW = at("2027-02-07T09:00:00Z")
+
+    def sent_titles(self, results, state=None, fake=None):
+        state = state if state is not None else run(at("2027-02-06T00:00:00Z"), results={"events": [], "results": []})[0]
+        state, _, _ = run(self.NOW, state=state, results=results, opener=fake or FakeOneSignal())
+        return state, [v["title"] for k, v in state["sent"].items() if k.startswith("result:2027") and v["status"] == "sent"]
+
+    def test_six_locals_give_main_plus_three(self):
+        _, titles = self.sent_titles(SYDNEY_RESULTS)
+        self.assertEqual(sorted(titles), sorted([
+            "Result: Salkilld def. Saint Denis (Submission R2)",
+            "Result: Whittaker def. Guskov (Unanimous decision)",
+            "Result: Micallef def. Patterson (Split decision)",
+            "Result: Tafa def. Heavyweight (KO/TKO R1)"]))
+        found = {a["key"]: a for a in alerts.result_alerts(SYDNEY_RESULTS, {}, AU, self.NOW)}
+        site_only = [a["title"] for a in found.values() if a["decision"].startswith("site only")]
+        self.assertEqual(sorted(site_only), ["Result: Hooker def. Lightweight (Unanimous decision)",
+                                             "Result: Montague def. Bantamweight (Submission R1)"])
+
+    def test_prelims_posted_first_do_not_take_the_places(self):
+        # Results arrive prelims first; the three places still go to the highest-billed locals.
+        rows = SYDNEY_RESULTS["results"]
+        early = {"events": SYDNEY_RESULTS["events"], "results": [r for r in rows if r["section"] == "Prelims"]}
+        state, titles = self.sent_titles(early)
+        self.assertEqual(titles, ["Result: Tafa def. Heavyweight (KO/TKO R1)"])
+        state, titles = self.sent_titles(SYDNEY_RESULTS, state=state)
+        self.assertEqual(len(titles), 4)
+        self.assertNotIn("Result: Hooker def. Lightweight (Unanimous decision)", titles)
+
+    def test_cap_holds_without_the_upcoming_card(self):
+        # The card already left Upcoming and was never tracked: order comes from the results rows.
+        found = alerts.result_alerts(SYDNEY_RESULTS, {}, AU, self.NOW)
+        chosen = [a for a in found if a["role"] == "local" and not a["decision"].startswith("site only")]
+        self.assertEqual(len(chosen), 3)
+        self.assertEqual([a["role"] for a in found if "Salkilld" in a["title"]], ["main"])
+
+    def test_sent_log_caps_a_card_at_three(self):
+        state = {"initialisedAt": "2027-01-01T00:00:00Z", "sent": {
+            f"result:2027-02-07:x{i}": {"at": "2027-02-07T05:00:00Z", "status": "sent", "card": "ufc-sydney-2027-02-06",
+                                         "role": "local"} for i in range(3)}}
+        fake = FakeOneSignal()
+        run(self.NOW, state=state, results=SYDNEY_RESULTS, opener=fake)
+        self.assertEqual([b["headings"]["en"] for b in fake.bodies()], ["Result: Salkilld def. Saint Denis (Submission R2)"])
+
+
 class Idempotency(unittest.TestCase):
     def test_each_alert_sends_once(self):
         fake = FakeOneSignal()
@@ -187,8 +247,8 @@ class Idempotency(unittest.TestCase):
         self.assertEqual(len([b for b in fake.bodies() if b["headings"]["en"].endswith("main card starting")]), 1)
         for hour in (4, 5, 30):
             state, _, _ = run(UFC335_MAIN + timedelta(hours=hour), state=state, opener=fake)
-        self.assertEqual(len(fake.requests), 3)  # main card + two results, never again
-        self.assertEqual(len({b["idempotency_key"] for b in fake.bodies()}), 3)
+        self.assertEqual(len(fake.requests), 4)  # main card + three results, never again
+        self.assertEqual(len({b["idempotency_key"] for b in fake.bodies()}), 4)
 
     def test_failed_send_is_not_recorded_and_retried(self):
         state = seeded()
@@ -208,7 +268,7 @@ class Backfill(unittest.TestCase):
         self.assertEqual(fake.requests, [])
         self.assertTrue(state["initialisedAt"])
         self.assertTrue(all(v["status"] == "backfill" for v in state["sent"].values()))
-        self.assertIn("First run: 2 existing result(s) recorded as backfill and not sent.", logs)
+        self.assertIn("First run: 3 existing result(s) recorded as backfill and not sent.", logs)
 
     def test_result_from_an_old_card_is_never_sent(self):
         fake = FakeOneSignal()

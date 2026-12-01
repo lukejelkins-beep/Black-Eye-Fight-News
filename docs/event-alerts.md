@@ -1,15 +1,17 @@
 # Event push alerts (ops note)
 
-Owner decision, 1 Dec 2026: "Event alerts: yes, 'main card starting' and 'result posted', for numbered UFC events and any card with an Australian fighter, through the existing OneSignal Alerts."
+Owner decision, 1 Dec 2026: "Event alerts: yes, 'main card starting' and 'result posted', for numbered UFC events and any card with an Australian fighter, through the existing OneSignal Alerts." Owner answers the same day (#697): "local" means Australians **and** New Zealanders; per card, the main event plus at most three local results; boxing later, in a separate PR.
 
 ## What sends what
 
 | Alert | When | Who gets it (OneSignal tag) | Link |
 |---|---|---|---|
 | `UFC 335: Oliveira vs Lopes — main card starting` | From 10 min before to 45 min after the UFC.com main-card time (`segments[].section == "main"` in `data/upcoming-cards.json`). No official time, no alert. | `befn_main_card = 1` | `/?sport=mma#fights` |
-| `Result: Oliveira def. Lopes (KO/TKO R2)` | When `data/results.json` has an outcome for the main event, or for any bout with an Australian in it, on an in-scope card. | `befn_event_result = 1` | `/?sport=mma#fights/results` |
+| `Result: Oliveira def. Lopes (KO/TKO R2)` | When `data/results.json` has an outcome for the main event, or for one of the card's (at most) three chosen local bouts, on an in-scope card. | `befn_event_result = 1` | `/?sport=mma#fights/results` |
 
-- **Scope:** numbered UFC events (`UFC 335: …`) and any MMA card with an Australian on it (`data/ufc-fighter-countries.json`, code `au`). New Zealanders do not count, and boxing is not covered (there is no boxing country list): both are open questions for the owner.
+- **Scope:** numbered UFC events (`UFC 335: …`) and any MMA card with a local fighter on it: an Australian or New Zealander in `data/ufc-fighter-countries.json` (codes `au`, `nz`), the same data as the AUS / NZ markers on the fight cards (`assets/mma-filter.js`). Local fighters are named with their marker, e.g. "Junior Tafa (AUS)".
+- **Result cap per card:** the main event, plus at most **three** local results. The three are the first local bouts in card order, headliner first, taken from the card as Upcoming listed it, so results that arrive prelims-first do not take the places. A local main event is the main alert and does not use a place. The other local results are site-only. The sent-log also caps each card at three local alerts.
+- **Boxing is not covered yet.** Boxing cards with Australians (e.g. Lara vs Tszyu) come later, in a separate PR (owner, 1 Dec 2026); there is no boxing country list today.
 - **Times** in the body are Sydney time (AEDT/AEST), e.g. "Starts 1:00 pm AEDT, Sunday 13 Dec."
 - **Readers opt in** in Alerts (page footer): the "Event alerts" group, "Main card starting" and "Result posted", both off by default. The group shows only once push is connected (a OneSignal app ID in `assets/push-config.js`).
 

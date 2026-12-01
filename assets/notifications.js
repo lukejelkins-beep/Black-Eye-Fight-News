@@ -7,7 +7,7 @@
   const KEY='befn-alerts-v1', NOW=()=>Date.now();
   const TOPICS={news:'Breaking fight news',results:'Confirmed fight results',upcoming:'New upcoming cards'};
   /* Event alerts (owner, 1 Dec 2026): push only, sent by scripts/send-event-alerts.py to readers tagged '1'.
-     Numbered UFC events and any card with an Australian fighter. Shown only once push is connected. */
+     Numbered UFC events and any card with an Australian or New Zealand fighter (owner, 1 Dec 2026). Shown only once push is connected. */
   const EVENT_TOPICS={mainCard:'Main card starting',eventResult:'Result posted'};
   const TAG={news:'befn_news',results:'befn_results',upcoming:'befn_upcoming',mainCard:'befn_main_card',eventResult:'befn_event_result'};
   const DEFAULT={news:false,results:false,upcoming:false,mainCard:false,eventResult:false};
@@ -132,7 +132,7 @@
     for(const [key,title] of Object.entries(TOPICS))row(key,title);
     if(appId){
       add('h3','Event alerts',box);
-      add('p','Numbered UFC events and any card with an Australian fighter. Sent as push to this device.',box);
+      add('p','Numbered UFC events and any card with an Australian or New Zealand fighter. Sent as push to this device.',box);
       for(const [key,title] of Object.entries(EVENT_TOPICS))row(key,title);
     }
     if(appId){
