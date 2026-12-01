@@ -1015,3 +1015,25 @@ class RetiredRatings(unittest.TestCase):
         self.assertIsNone(parts["ratings"])
         self.assertIsNone(parts["careerHighs"])
         self.assertIsNone(parts["ratingHistory"]["peak"])
+
+
+class CareerHighFacts(unittest.TestCase):
+    """Record-book facts from data/ufc-career-highs.json (owner, 1 Dec 2026)."""
+
+    def test_peak_number_one_and_fall(self):
+        fighters = [["a", "Alpha", "welterweight", False, 2017], ["b", "Bravo", "lightweight", True, 2026],
+                    ["c", "Charlie", "middleweight", False, 2020], ["d", "Delta", "flyweight", False, 2019]]
+        highs = {"a": {"score": [95.3, "2017-11-04"], "rankOne": [12, "2006-11-18", "2017-11-04"], "final": [95.3, "2017-11-04"], "pool": "men"},
+                 "b": {"score": [93.0, "2025-01-01"], "rankOne": [5, "2024-01-01", "2025-01-01"], "final": [90.0, "2026-01-01"], "pool": "men"},
+                 "c": {"score": [92.9, "2012-10-13"], "final": [37.3, "2020-10-31"], "pool": "men"},
+                 "d": {"score": [60.0, "2010-01-01"], "final": [5.0, "2019-01-01"], "pool": "men"}}
+        facts = {f["id"]: f for f in m.highs_facts(fighters, highs)}
+        self.assertEqual((facts["highestPeak"]["big"], facts["highestPeak"]["fighters"]), ("95.3", [0, 1]))
+        self.assertIn("Nov 2017", facts["highestPeak"]["text"])
+        self.assertEqual((facts["mostAtNumberOne"]["big"], facts["mostAtNumberOne"]["fighters"]), ("12", [0]))
+        self.assertIn("from Nov 2006 to Nov 2017", facts["mostAtNumberOne"]["text"])
+        self.assertEqual(facts["biggestFall"]["fighters"], [2], "only from a peak of 70 or more, and only retired")
+        self.assertEqual(facts["biggestFall"]["big"], "55.6")
+
+    def test_nothing_without_the_file(self):
+        self.assertEqual(m.highs_facts([["a", "Alpha", "welterweight", False, 2017]], {}), [])

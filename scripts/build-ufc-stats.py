@@ -1718,11 +1718,65 @@ def departed_histories(per_fighter: dict, computed: dict) -> dict:
     return out
 
 
+CAREER_HIGHS_FILE = DATA / "ufc-career-highs.json"
+# Career-high boards in the All-time view (owner, 1 Dec 2026): the best value each fighter reached while rated, after any
+# UFC fight since UFC 28 (scripts/build-ufc-retired-ratings.py writes data/ufc-career-highs.json). id, label, unit, key.
+HIGH_STATS = (
+    ("scoreHigh", "Peak BEFN score", "chance", "score"),
+    ("strikingHigh", "Peak striking", "pctile", "striking"),
+    ("grapplingHigh", "Peak grappling", "pctile", "grappling"),
+    ("wrestlingHigh", "Peak wrestling", "pctile", "wrestling"),
+    ("resultsHigh", "Peak results", "pctile", "results"),
+)
+FACT_FALL_MIN_PEAK = 70   # "biggest fall": only careers that peaked at 70 or more, so a fall means a fall from the top
+
+
+def month_year(day: str) -> str:
+    d = parse_date(day)
+    return d.strftime("%b %Y") if d else ""
+
+
+def highs_facts(fighters: list, highs: dict) -> list:
+    """Record-book facts from the career highs (owner, 1 Dec 2026): the highest peak BEFN score since 2000, the most UFC
+    fights after which a fighter was ranked #1 of all rated fighters of their pool, and the biggest fall from a peak of
+    70 or more to the score after a retired fighter's last fight. Left out when the data does not hold them."""
+    by = {f[0]: (i, f) for i, f in enumerate(fighters)}
+    have = [(by[s][0], by[s][1], h) for s, h in highs.items() if s in by]
+    facts = []
+    peaks = sorted((x for x in have if x[2].get("score")), key=lambda x: (-x[2]["score"][0], x[1][1]))
+    if len(peaks) >= 2:
+        (ia, fa, ha), (ib, fb, hb) = peaks[0], peaks[1]
+        facts.append({"id": "highestPeak", "big": f"{ha['score'][0]:.1f}", "label": "peak BEFN score",
+                      "text": "{0} reached the highest BEFN score of any UFC fighter since 2000 (" + month_year(ha["score"][1]) +
+                              "). Next: {1}, " + f"{hb['score'][0]:.1f}" + ".", "fighters": [ia, ib]})
+    tops = sorted((x for x in have if x[2].get("rankOne")), key=lambda x: (-x[2]["rankOne"][0], x[1][1]))
+    if tops and (len(tops) < 2 or tops[0][2]["rankOne"][0] > tops[1][2]["rankOne"][0]):
+        i, f, h = tops[0]
+        n, first, last = h["rankOne"]
+        who = "women" if h.get("pool") == "women" else "men"
+        facts.append({"id": "mostAtNumberOne", "big": str(n), "label": "UFC fights as the #1 rated " + ("woman" if who == "women" else "man"),
+                      "text": "{0} was BEFN's #1 rated UFC " + ("woman" if who == "women" else "man") + " after " + str(n) +
+                              " UFC fights, from " + month_year(first) + " to " + month_year(last) + ".", "fighters": [i]})
+    falls = [(x, x[2]["score"][0] - x[2]["final"][0]) for x in have
+             if not x[1][3] and x[2].get("score") and x[2].get("final") and x[2]["score"][0] >= FACT_FALL_MIN_PEAK]
+    if falls:
+        (i, f, h), drop = max(falls, key=lambda t: (t[1], t[0][1][1]))
+        facts.append({"id": "biggestFall", "big": f"{drop:.1f}", "label": "points from peak to last fight",
+                      "text": "{0} fell from a peak of " + f"{h['score'][0]:.1f}" + " (" + month_year(h["score"][1]) + ") to " +
+                              f"{h['final'][0]:.1f}" + " after their last UFC fight (" + month_year(h["final"][1]) + ").",
+                      "fighters": [i]})
+    return facts
+
+
 def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels: dict, as_of: dt.date) -> dict:
     """data/ufc-stats/alltime.json: the statistics boards, totals and record book over every UFC fighter's career
     since UFC 28 (owner, 30 Nov 2026), active or not. Career only; ratings stay with the active roster. Every fighter
     here has a profile file: active ones in fighters/, departed ones in departed/ (field "active" says which)."""
     latest = latest_labelled_divisions(fights, weight_labels)
+    try:
+        highs = (json.loads(CAREER_HIGHS_FILE.read_text(encoding="utf-8")).get("fighters") or {})
+    except (OSError, ValueError):
+        highs = {}
     fighters, rows, totals = [], [], []
     for slug in sorted(per_fighter):
         history = [f for f in per_fighter[slug]["history"] if str(f.get("date") or "") >= HISTORY_START]
@@ -1735,8 +1789,11 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
         fighters.append([slug, per_fighter[slug]["name"], division[0], bool(c), int(str(history[0]["date"])[:4])])
         w = aggregate(history)
         fights_n = w["W"] + w["L"] + w["D"] + w["NC"]
-        totals.append([i, fights_n, w["statFights"], *window_totals(w), w["winsBy"]["dec"], w["finishedLosses"],
-                       sum(w["lossesBy"][m] for m in STRIKE_FINISHES)])
+        h = highs.get(slug) or {}
+        high_vals = [(h.get(key) or [None])[0] for _id, _l, _u, key in HIGH_STATS]
+        high_years = [int(str((h.get(key) or [None, "0"])[1])[:4]) if h.get(key) else None for _id, _l, _u, key in HIGH_STATS]
+        totals.append([i, fights_n, w["statFights"], *window_totals(w), *high_vals, *high_years, w["winsBy"]["dec"],
+                       w["finishedLosses"], sum(w["lossesBy"][m] for m in STRIKE_FINISHES)])
         if (w.get("statFights") or 0) >= BOARD_MIN_FIGHTS and (w.get("cageSeconds") or 0) >= BOARD_MIN_SECONDS:
             values = [board_value(w, source, stat) for stat, *_rest, source in BOARD_STATS]
             if any(v is not None for v in values):
@@ -1753,10 +1810,16 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
         "fighterFields": ["slug", "name", "divisionSlug", "active", "lastYear"], "fighters": fighters,
         "divisions": dict(sorted(labels.items())),
         "rowFields": ["fighter", "statFights", *[b[0] for b in BOARD_STATS]], "rows": rows,
-        "totalStats": [{"id": i, "label": l, "group": g, "unit": u, "basis": b} for i, l, g, u, b in TOTAL_STATS],
-        "totalFields": ["fighter", "fights", "statFights", *[t[0] for t in TOTAL_STATS]],
-        "totals": [r[:3 + len(TOTAL_STATS)] for r in totals],
-        "facts": build_facts(fighters, {"career": totals}, {"career": rows}, as_of, pool="alltime"),
+        # Career highs ride on the totals rows: value columns, then the year of each high (shown where a total shows
+        # its fight count). basis "high": the board's bracket is that year.
+        "totalStats": [{"id": i, "label": l, "group": g, "unit": u, "basis": b} for i, l, g, u, b in TOTAL_STATS] +
+                      ([{"id": i, "label": l, "group": "Career highs", "unit": u, "basis": "high"} for i, l, u, _k in HIGH_STATS]
+                       if highs else []),
+        "totalFields": ["fighter", "fights", "statFights", *[t[0] for t in TOTAL_STATS],
+                        *[x[0] for x in HIGH_STATS], *[x[0] + "Year" for x in HIGH_STATS]],
+        "totals": [r[:3 + len(TOTAL_STATS) + 2 * len(HIGH_STATS)] for r in totals],
+        "facts": build_facts(fighters, {"career": [r[:3 + len(TOTAL_STATS)] + r[-3:] for r in totals]}, {"career": rows},
+                             as_of, pool="alltime") + highs_facts(fighters, highs),
     }
 
 
