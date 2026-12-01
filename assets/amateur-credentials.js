@@ -27,9 +27,11 @@
  // The place as a number with the medal in words: one credentials design.
  // Medals 1 to 3 are the medal pictures (owner, 30 Nov 2026, "Honours board": assets/img/honours/) and carry the light
  // sweep; any other place stays a flat number.
+ // A mask url() resolves inside assets/*.css, so it must be absolute (else assets/assets/img/... 404s).
+ const absUrl=p=>typeof document!=='undefined'&&document.baseURI?new URL(p,document.baseURI).href:'/'+p;
  function placeHTML(medal,place){
   const label=medal?MEDALS[medal]+' medal':(place?'Placed '+place:'Competed');
-  if(MEDALS[medal])return '<span class="befn-cred-place is-medal is-'+medal+'" role="img" aria-label="'+esc(label)+'" style="--hon-mask:url(assets/img/honours/medal-'+medal+'.webp)">'+
+  if(MEDALS[medal])return '<span class="befn-cred-place is-medal is-'+medal+'" role="img" aria-label="'+esc(label)+'" style="--hon-mask:url('+esc(absUrl('assets/img/honours/medal-'+medal+'.webp'))+')">'+
    '<img src="assets/img/honours/medal-'+medal+'.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span>';
   return '<span class="befn-cred-place" role="img" aria-label="'+esc(label)+'">'+esc(place?String(place):'·')+'</span>';
  }
