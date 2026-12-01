@@ -1,15 +1,27 @@
 {
   "schemaVersion": 1,
   "month": "2026-12",
-  "reservedMicroUsd": 6800,
+  "reservedMicroUsd": 10200,
   "verifiedEstimateMicroUsd": 1350,
-  "attempts": 2,
+  "attempts": 3,
   "completed": 2,
-  "lastReservedAt": "2026-12-01T03:41:39.414Z",
+  "lastReservedAt": "2026-12-01T05:18:27.596Z",
   "lastCompletedAt": "2026-12-01T03:41:40.661Z",
   "nextGroupIndex": 8,
   "paused": false,
-  "pending": null,
+  "pending": {
+    "id": "2026-12-0003",
+    "groupIndex": 0,
+    "priority": true,
+    "handles": [
+      "benavidez300",
+      "iangarryMMA",
+      "mosquitinhomma",
+      "VergilOrtiz"
+    ],
+    "reservedAt": "2026-12-01T05:18:27.596Z",
+    "maxReservedMicroUsd": 3400
+  },
   "error": null,
   "nextPriorityIndex": 0
 }
