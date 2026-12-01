@@ -8,7 +8,7 @@ this file only says where each thing is. Last updated 2026-12-01 (late evening).
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
-| NEW | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
+| #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
 
 Merged 1 Dec 2026: #691 same navigation icons and header shape on every sport (Sumo Overview house icon, Sumo phone News tab, top-bar grain, 8 px header controls; owner: "Merge 691").
