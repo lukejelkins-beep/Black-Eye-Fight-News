@@ -5,7 +5,7 @@ Format: date — decision — who — where it shows up.
 ## 2026-12-01 — Former UFC champions keep the belt in Honours, with their weight classes
 - **Owner:** shown the profile Overview mock-up with "Former UFC champion" as a ticked line, said "It should have former champion and the belt and weight class(es)".
 - **Changes the 30 Nov Honours rule** (option C, below), where the belt picture marked a current champion only. A former UFC champion now gets the same belt picture, "Former UFC champion", and one line per division won with when it was won (Ilia Topuria: Featherweight, won Feb 2024, UFC 298; Lightweight, won Jun 2025, UFC 317). It sits first in Honours, above a current ranking ("#1 Lightweight contender").
-- **Proposed, not yet confirmed by the owner:** the light sweep stays on a current champion's belt only, so "current" and "former" still read differently at a glance; a fighter who is a current champion in one division and a former champion in another shows the current title first.
+- **Confirmed by the owner ("yes both of those are fine"):** the light sweep stays on a current champion's belt only, so "current" and "former" still read differently at a glance; a fighter who is a current champion in one division and a former champion in another shows the current title first.
 - **Where:** mock-up "5a · Fighter profile: Overview tab" on the BEFN MMA mockups canvas (research PR #663). Not built on the site yet: the profile code (`fighter-credentials.js`, `fighter-insights.js`) and the title history data it needs come with the build. — Claude, owner request 2026-12-01.
 
 ## 2026-11-30 — Every fighter name opens that fighter's profile
