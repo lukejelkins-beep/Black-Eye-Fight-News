@@ -8,7 +8,7 @@ this file only says where each thing is. Last updated 2026-12-01 (evening).
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
-| NEW | Career highs on the All-time boards and Record book facts with retired fighters; two 31 Oct 2026 fights' round stats from UFCStats | Owner chose "PR, wait for Merge". |
+| #667 | Career highs on the All-time boards and Record book facts with retired fighters; two 31 Oct 2026 fights' round stats from UFCStats | Owner chose "PR, wait for Merge". |
 | #628 | Skill top 10s beside the BEFN score; time windows rebuild the skill and Results boards; 12-month window takes 2 fights | Draft. Needs a board-data rebuild after #662. |
 | #654 | Weekly UFC bonuses refresh | Bot PR, draft. |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
