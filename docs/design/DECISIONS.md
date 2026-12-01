@@ -2,6 +2,15 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-01 — Owner's choices on the eight build PRs, and merge all
+- **Source:** the owner's picks in the "BEFN decisions" selector, read 2026-12-01 08:33 UTC. All match the recommendations.
+- **#679:** the source line may be a link inside a card ("Allow it"; replaces the 24 Nov no-links rule for this one line). Heading for removed pairings: **"Off this card"**, not "Cancelled fights".
+- **Reasons for removed fights:** build an **editorial list**: a reason is shown only from a linked news report, with its date and source (a `removedBouts` record per event). Not yet built; next after these merges.
+- **#680:** keep as built: two newest years open, "UFC 13–2 going in", and "earlier reign" on current champions.
+- **#676:** "Big names elsewhere" counts **known names only** (fighters on the UFC roster list); title billing no longer counts.
+- **#682:** the event summary is **collapsible** (fastest finish and bonuses one tap away) and shows **BEFN's own average fight time**.
+- **Merge:** all eight, in the order #675, #681, #676, #677, #678, #682, #679, #680. — Claude, owner decisions 2026-12-01.
+
 ## 2026-12-01 — MMA platform review: the owner's seven decisions
 - **Source:** the owner's picks in the decision selector of the MMA site review (research PR #663, `reports/MMA platform UX review.md`), read from the page's saved choices at 2026-12-01 07:06 UTC.
 1. **MMA opens on the UFC, in layers.** Changes the 24 Nov "All first" decision below. UFC is the MMA default; Australian and New Zealand fighters show whatever promotion they fight in; a "Big names elsewhere" box holds at most three stories; PFL, ONE, RIZIN, KSW and Cage Warriors stay one tap away; routine non-UFC undercards leave the main feed. Boxing and sumo are not affected. **Filter look: B, the three-way switch** (UFC · Australians · Elsewhere, the selected part in blood red on a dark bar; "All" and the single promotions sit under Elsewhere; mock-up screen 9). Chosen by the owner in the selector, read 2026-12-01 07:11 UTC.
