@@ -67,7 +67,7 @@ SPEC = (f"v1 {W}x{H} top{TOP} head{HEAD_W} fade{FADE}^{FADE_POWER} edge{EDGE_PX}
 # exists"): these are written even when soft, small or on the by-eye list, flagged "kept", and listed for better photos.
 KEEP = {
     "ufc/natalia-silva": "current UFC women's flyweight champion; face-only crop, enlarged 1.54x and soft",
-    "boxing/devin-haney": "current WBO super lightweight champion; the face fills the source, so its edges are softened inside the frame",
+    "boxing/devin-haney": "current WBO champion; the face fills the source, so its edges are softened inside the frame",
 }
 BY_EYE = {
     "ufc/godofredo-pepey": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
