@@ -17,6 +17,8 @@ assert.strictEqual(S.url('ufc', 'nobody', 'l'), '');
 assert.strictEqual(S.setOf('assets/img/boxing-cutouts/'), 'boxing');
 assert.strictEqual(S.setOf('assets/img/mma-cutouts/'), 'mma');
 assert.strictEqual(S.setOf('assets/img/ufc-cutouts/'), 'ufc');
+// Pages tag each register with its set (1 Dec 2026: the old per-sport folders are pipeline sources, not published).
+for (const set of ['ufc', 'boxing', 'mma', 'champion']) assert.strictEqual(S.setOf(set), set);
 
 // Three sizes, no frame: the image carries its size and nothing else.
 const small = S.img('ufc', 'ilia-topuria', 's', 'Ilia <Topuria>');
@@ -31,8 +33,8 @@ assert.ok(empty.includes('befn-std-slot-s') && !empty.includes('<img'));
 
 // remap: a merged register map narrowed to fighters with a standard cut-out, pointing at the standard folder.
 S._take({ version: 1, dir: 'assets/img/cutouts-std/', ufc: ['ilia-topuria'], boxing: ['tyson-fury'], mma: [], champion: [] });
-assert.deepStrictEqual(S.remap({ 'ilia-topuria': { ok: true, dir: 'assets/img/ufc-cutouts/' }, 'tyson-fury': { ok: true, dir: 'assets/img/boxing-cutouts/' },
-  'no-std': { ok: true, dir: 'assets/img/ufc-cutouts/' }, 'dropped': { ok: false } }),
+assert.deepStrictEqual(S.remap({ 'ilia-topuria': { ok: true, dir: 'ufc' }, 'tyson-fury': { ok: true, dir: 'boxing' },
+  'no-std': { ok: true, dir: 'ufc' }, 'dropped': { ok: false } }),
   { 'ilia-topuria': { ok: true, dir: 'assets/img/cutouts-std/ufc/', set: 'ufc' }, 'tyson-fury': { ok: true, dir: 'assets/img/cutouts-std/boxing/', set: 'boxing' } });
 assert.strictEqual(S.first(['mma', 'ufc'], 'ilia-topuria', 's'), 'assets/img/cutouts-std/ufc/ilia-topuria-sm.webp');
 assert.strictEqual(S.slugOf('Jan Błachowicz'), 'jan-blachowicz');
@@ -67,3 +69,14 @@ assert.ok(!/:is\(\.result-contender-info,\.result-photo\)\{opacity/.test(rows));
 assert.ok(!fs.readFileSync(path.join(ROOT, 'assets/snapshot-b.css'), 'utf8').includes('sb-row-fig'));
 assert.ok(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').includes('assets/cutout-std.js?v='));
 console.log('cutout-std ok');
+
+// The old per-sport cut-out folders are kept in the repository as the standardiser's input but are not published
+// (scripts/build-site.mjs SOURCE_ONLY, 1 Dec 2026), so no page script, page or service worker may name a file in them.
+{
+  const OLD = /['"`]\/?assets\/img\/(?:ufc|boxing|mma)-cutouts\//;
+  const files = fs.readdirSync(path.join(ROOT, 'assets')).filter(f => /\.(m?js|css|html)$/.test(f)).map(f => path.join(ROOT, 'assets', f))
+    .concat(fs.readdirSync(ROOT).filter(f => /\.html$|^sw\.js$/.test(f)).map(f => path.join(ROOT, f)));
+  for (const f of files) assert.ok(!OLD.test(fs.readFileSync(f, 'utf8')), path.relative(ROOT, f) + ' names an unpublished old cut-out folder');
+  const build = fs.readFileSync(path.join(ROOT, 'scripts', 'build-site.mjs'), 'utf8');
+  for (const d of ['ufc', 'boxing', 'mma']) assert.ok(build.includes("'assets/img/" + d + "-cutouts'"), d + '-cutouts is listed as source-only in the build');
+}

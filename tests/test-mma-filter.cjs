@@ -51,7 +51,7 @@ const f=sandbox.window.BEFNMMAFilter;
  // The Fights page builds the switch and opens on UFC.
  const app=fs.readFileSync('assets/app-inline-2.js','utf8');
  assert.match(app,/promotion:window\.BEFNMMAFilter\?\.DEFAULT\|\|'ufc'/);
- assert.match(app,/\[\['ufc','UFC'\],\['else','Elsewhere'\]\]\.map\(seg\)/);
+ assert.match(app,/\[\['ufc','UFC'\],\['else','Other'\]\]\.map\(seg\)/); // owner, 1 Dec 2026: "perhaps it should be 'other'"
  assert.doesNotMatch(app,/Australians'\]/,'No Australians option on the switch');
  assert.match(app,/fightDesk\.promotion=mf\.mode\(fightDesk\.promotion\)/,'An old "au" falls back when the switch is drawn');
  assert.match(app,/\[\['else','All'\],\['pfl','PFL'\],\['one','ONE'\],\['ksw','KSW'\],\['rizin','RIZIN'\],\['cw','Cage Warriors'\]\]/);

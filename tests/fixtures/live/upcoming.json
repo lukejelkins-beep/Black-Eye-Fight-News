@@ -1,0 +1,45 @@
+{
+  "lastSuccessfulAt": "2026-12-05T14:00:00+00:00",
+  "events": [
+    {
+      "id": "ufc-livetest-2026-12-05",
+      "date": "2026-12-05",
+      "sport": "mma",
+      "promotion": "UFC",
+      "title": "UFC Fight Night: Adesanya vs Magomedov",
+      "location": "Riyadh, Saudi Arabia",
+      "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
+      "segments": [
+        {"section": "main", "startAt": "2026-12-05T18:00:00Z"},
+        {"section": "prelims", "startAt": "2026-12-05T15:00:00Z"},
+        {"section": "early", "startAt": "2026-12-05T14:00:00Z"}
+      ],
+      "bouts": [
+        {"id": "m1", "section": "main", "fighters": ["Israel Adesanya", "Shara Magomedov"], "division": "Middleweight"},
+        {"id": "m2", "section": "main", "fighters": ["Ian Machado Garry", "Yaroslav Amosov"], "division": "Welterweight"},
+        {"id": "m3", "section": "main", "fighters": ["Serghei Spivac", "Mario Pinto"], "division": "Heavyweight"},
+        {"id": "p1", "section": "prelims", "fighters": ["Luke Riley", "Gabriel Santos"], "division": "Featherweight"},
+        {"id": "p2", "section": "prelims", "fighters": ["Jafel Filho", "Bruno Silva"], "division": "Flyweight"},
+        {"id": "e1", "section": "early", "fighters": ["Hecher Sosa", "Abdul Hussein"], "division": "Bantamweight"},
+        {"id": "e2", "section": "early", "fighters": ["Mateusz Rębecki", "Elves Brener"], "division": "Lightweight"}
+      ]
+    },
+    {
+      "id": "boxing-night-2026-12-05",
+      "date": "2026-12-05",
+      "sport": "boxing",
+      "promotion": "Matchroom",
+      "title": "Walker vs Rocha",
+      "segments": [{"section": "main", "startAt": "2026-12-05T18:00:00Z"}],
+      "bouts": [{"id": "x", "fighters": ["A B", "C D"]}]
+    },
+    {
+      "id": "ufc-notimes-2026-12-12",
+      "date": "2026-12-12",
+      "sport": "mma",
+      "promotion": "UFC",
+      "title": "UFC 335: Oliveira vs Lopes",
+      "bouts": [{"id": "b1", "section": "main", "fighters": ["Charles Oliveira", "Diego Lopes"]}]
+    }
+  ]
+}
