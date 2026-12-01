@@ -2,6 +2,16 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-01 — Owner's choices on the standardised cut-outs (#683)
+- **Source:** the owner's picks in the "BEFN cut-out decisions" selector, read 2026-12-01 08:59 UTC.
+- **Fighters without a clean standard cut-out:** allow enlarging up to **1.6×** (was 1.3×), so more fighters keep a picture; any still too soft leave an empty space.
+- **Champion spotlight:** use the champions' **standard head-and-shoulders cut-outs** instead of the soft belt cut-outs; the belt shows in Honours.
+- **Boxing press-kit shots** (press-conference style): **keep them and list them** for better photos.
+- **Size:** accept the extra ~76 MB for now; the old cut-out folders go once every page is switched.
+- **Remaining pages:** switch **all of them** in a follow-up PR (front page, Overview, snapshots, face-offs, hubs, Analysis carousel, bonus lists).
+- **Credit line on upcoming rows:** leave as is.
+- **Merge #683** once these changes are built. — Claude, owner decisions 2026-12-01.
+
 ## 2026-12-01 — Owner's choices on the eight build PRs, and merge all
 - **Source:** the owner's picks in the "BEFN decisions" selector, read 2026-12-01 08:33 UTC. All match the recommendations.
 - **#679:** the source line may be a link inside a card ("Allow it"; replaces the 24 Nov no-links rule for this one line). Heading for removed pairings: **"Off this card"**, not "Cancelled fights".
