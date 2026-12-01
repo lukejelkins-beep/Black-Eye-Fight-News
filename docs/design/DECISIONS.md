@@ -2,6 +2,17 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-01 — MMA platform review: the owner's seven decisions
+- **Source:** the owner's picks in the decision selector of the MMA site review (research PR #663, `reports/MMA platform UX review.md`), read from the page's saved choices at 2026-12-01 07:06 UTC.
+1. **MMA opens on the UFC, in layers.** Changes the 24 Nov "All first" decision below. UFC is the MMA default; Australian and New Zealand fighters show whatever promotion they fight in; a "Big names elsewhere" box holds at most three stories; PFL, ONE, RIZIN, KSW and Cage Warriors stay one tap away; routine non-UFC undercards leave the main feed. Boxing and sumo are not affected. **Still open:** the filter's look (A chip row, B three-way switch, C one control; mock-up screen 9). The owner did not pick one.
+2. **All eight quick wins, one PR at a time, Australian times first:** (1) richer result rows: method and hold, round and time, judges' scores from official cards, bonus, missed-weight and title tags; (2) each card segment with its Australian start time and Australian broadcaster; (3) latest result and next fight on the first phone screen; (4) event results summary; (5) cancelled fights with the reason, and a source and "last checked" stamp on every card; (6) names-first headlines with a date and promotion on every story; (7) fight history grouped by year; (8) the new MMA defaults from decision 1.
+3. **Spoiler-safe mode: not now.**
+4. **Live event page: automated only.** Results appear as the feed delivers them, with no BEFN round scoring and no staffed desk.
+5. **Event alerts: yes,** "main card starting" and "result posted", for numbered UFC events and any card with an Australian fighter, through the existing OneSignal Alerts.
+6. **Picks, round scoring and fan ratings: plan it now.** Needs reader accounts (or anonymous voting with abuse controls), a server and moderation, which the static Render site does not have; the next step is a written plan with options and costs for the owner, before any build. AGENTS.md budget rules apply.
+7. **Photo-led look everywhere:** official posters edge to edge into the dark bands; every fighter cut-out standardised to one crop, head size and chest fade, in three sizes (96×120, 192×240, 224×280), no circles, frames, mirroring or faded losers; fighters without a cleared cut-out leave the space empty. Needs a standardising step in the cut-out pipeline (prototype: the mock-ups' normaliser).
+- **Where:** nothing on the site yet. Each item is built on its own branch and PR, checked at 390 and 1280 px, and waits for the owner's "Merge N". — Claude, owner decisions 2026-12-01.
+
 ## 2026-12-01 — Former UFC champions keep the belt in Honours, with their weight classes
 - **Owner:** shown the profile Overview mock-up with "Former UFC champion" as a ticked line, said "It should have former champion and the belt and weight class(es)".
 - **Changes the 30 Nov Honours rule** (option C, below), where the belt picture marked a current champion only. A former UFC champion now gets the same belt picture, "Former UFC champion", and one line per division won with when it was won (Ilia Topuria: Featherweight, won Feb 2024, UFC 298; Lightweight, won Jun 2025, UFC 317). It sits first in Honours, above a current ranking ("#1 Lightweight contender").
