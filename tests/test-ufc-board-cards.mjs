@@ -11,7 +11,7 @@ function boards(){
   escapeHTML:v=>String(v).replace(/</g,"&lt;").replace(/>/g,"&gt;"),norm:v=>String(v).toLowerCase(),
   opponentPhoto:()=>"",ordinal:n=>n+"th",dec2:v=>v.toFixed(2),formShown:()=>false,formData:null,RATING_HINT:"",
   encodeURIComponent,Math,Number,String,Object,Array,Set};
- return vm.runInNewContext(block+"\n({boardRows,boardCardHTML,boardGridHTML,state:boardState,set:d=>{boardData=d}})",ctx);
+ return vm.runInNewContext(block+"\n({boardRows,boardCardHTML,boardRowHTML,boardGridHTML,state:boardState,set:d=>{boardData=d}})",ctx);
 }
 const data={schema:1,asOf:"2026-11-21",minFights:3,minCageSeconds:900,windows:{l36:"Last 36 months"},
  stats:[{id:"slpm",label:"Strikes landed",group:"Striking",unit:"rate"},{id:"fin",label:"Finishes",group:"Finishing",unit:"pct"},
@@ -98,15 +98,23 @@ test("skill and Results boards order by the fine score and print a plain whole n
  assert.match(html,/befn-bc-value">99</);assert.doesNotMatch(html,/99th|99\.92|99%/);
  assert.match(html,/Career · better than this many in 100/,"labelled as a percentile in plain words");
 });
-test("each card row shows (n), the fights behind it in the chosen window (owner, 30 Nov 2026)",()=>{
+test("each card row shows the UFC record; without one, (n), the fights behind it in the chosen window",()=>{
  const b=boards();
  const win=JSON.parse(JSON.stringify(data));
  win.windows={l12:"Last 12 months",career:"UFC career"};
  win.rows={l12:[[0,3,6,.5,1],[2,4,5,.3,1]],career:[[0,9,6,.5,1],[2,12,5,.3,1]]};
  b.set(win);
  const card=w=>b.boardCardHTML("slpm",{metric:"slpm",window:w,division:"all"},5);
- assert.match(card("l12"),/Alpha One<\/a><span class="befn-bc-n" title="3 fights counted">\(3\)<\/span>/);
- assert.match(card("career"),/Alpha One<\/a><span class="befn-bc-n" title="9 fights counted">\(9\)<\/span>/,"the count follows the window");
+ assert.match(card("l12"),/Alpha One<\/a><span class="befn-bc-n" title="3 fights counted on this board">\(3\)<\/span>/);
+ assert.match(card("career"),/Alpha One<\/a><span class="befn-bc-n" title="9 fights counted on this board">\(9\)<\/span>/,"the count follows the window");
  assert.match(card("career"),/Charlie Three<\/a><span class="befn-bc-n"[^>]*>\(12\)</);
  assert.match(card("l12"),/Rate · \(n\) UFC fights with full stats/,"the card says what the number is");
+ // Owner, 1 Dec 2026: the UFC record replaces the count; draws and no contests only when there are any.
+ win.fighters=win.fighters.map((f,i)=>[...f.slice(0,5),true,null,[[22,1,0,1],[3,0,0,0],[14,5,1,0],[1,1,0,0]][i]||[0,0,0,0]]);
+ b.set(win);
+ assert.match(card("career"),/Alpha One<\/a><span class="befn-bc-n" title="UFC record · 9 fights counted on this board">22–1 \(1 NC\)<\/span>/);
+ assert.match(card("career"),/Charlie Three<\/a><span class="befn-bc-n"[^>]*>14–5–1<\/span>/);
+ assert.match(card("career"),/UFC record beside the name/);
+ // The full table has room for both: the record, then the fights counted.
+ assert.match(b.boardRowHTML({f:0,v:6,n:9,rank:1},"rate"),/<small>22–1 \(1 NC\) · 9 UFC fights with full stats/);
 });
