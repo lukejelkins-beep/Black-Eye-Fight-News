@@ -2,6 +2,12 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-01 — Fights page: start times readable on the dark headline card
+- **Source:** bug reported in the 1 Dec build session for the MMA review's quick wins (owner decision 2): on UFC 335 the clock values in "Main card Sun, 13 Dec, 1:00 pm AEDT" were gunmetal on the gunmetal headline card (contrast 1:1). Already broken on `main`.
+- **Cause:** the dark summary is the "Headline fight" feature (`.fxc-feature … summary.fxc-head{background:var(--fx-dark)}` in `assets/fights-cards.css`), not the portrait-poster class or `.is-lead`; any sport's first card gets it. That file paints the times line white but not its `<strong>` values, which keep `fights-page.css`'s ink colour meant for light cards.
+- **How:** one rule in `assets/fights-cards.css` paints the feature card's `<strong>` clock values (and the dot between prelims and main card) white. Location (#c1c5c9) and the countdown chip were already readable. Light cards unchanged. No new colours.
+- **Checked:** Chromium at 390 and 1280 px, Melbourne time zone: UFC 335 (MMA) and Fury vs Joshua (boxing) feature cards: times, clock values 17.8:1, location 10.3:1, countdown 9.3:1; the next (light) cards keep ink clock values (17.8:1); no page errors, no sideways scroll. New `tests/test-fxc-feature-dark-times.cjs`. Not checked: Safari, a real phone. — Claude, owner decision 2026-12-01 — awaiting owner "Merge N".
+
 ## 2026-12-01 — Fights page: MMA opens on the UFC, with a UFC · Australians · Elsewhere switch
 - **Owner:** decision 1 of the MMA site review ("UFC first, in layers") with filter style B ("three-way switch"), recorded on the research branch (PR #663). Replaces the 24 Nov "MMA covers every promotion we hold … All first" chip row on the Fights page; every promotion stays one tap away.
 - **How:** new `assets/mma-filter.js` (loaded before Results and Upcoming) holds the modes and the match rule; `assets/app-inline-2.js` opens MMA on `ufc` and draws the switch; `assets/upcoming-cards.js` and `assets/results.js` filter through it.

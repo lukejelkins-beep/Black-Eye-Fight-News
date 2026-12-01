@@ -82,6 +82,8 @@ html[data-befn-area="mma"] #main .fights-unified{--fx-red:#e0a400}
 #main #upcoming-cards-root #fxc-schedule .fxc-feature .upcoming-hero-title{font:800 28px/1.15 var(--display,'Oswald',sans-serif)!important;color:#fff!important}
 #main #upcoming-cards-root #fxc-schedule .fxc-feature .fxc-line,#main #upcoming-cards-root #fxc-schedule .fxc-feature .upcoming-hero-times{color:#fff!important}
 #main #upcoming-cards-root #fxc-schedule .fxc-feature .fxc-records,#main #upcoming-cards-root #fxc-schedule .fxc-feature .upcoming-hero-location{color:#c1c5c9!important}
+/* The start times' clock values: fights-page.css paints them ink for light cards, unreadable on this dark feature (fix 1 Dec 2026). */
+#main #upcoming-cards-root #fxc-schedule .fxc-feature .upcoming-hero-times :is(strong,.upcoming-dot){color:#fff!important}
 #main #upcoming-cards-root #fxc-schedule .fxc-feature .fxc-more{color:var(--fx-gold)}
 #main #upcoming-cards-root #fxc-schedule .fxc-feature .upcoming-hero-title,#main #upcoming-cards-root #fxc-schedule .fxc-feature .upcoming-hero-title *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 #main #upcoming-cards-root #fxc-schedule .fxc-feature details[open]>.upcoming-expanded{background:#fff}
