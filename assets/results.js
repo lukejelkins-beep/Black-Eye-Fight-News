@@ -130,6 +130,34 @@ window.ResultsDesk=(()=>{
   const tier=verifiedTier?`<span class="result-fighter-tier is-${verifiedTier}">${verifiedTier.toUpperCase()}</span>`:'';
   return {rankLabel,tier};
  }
+ /* Richer result rows (owner decision 2026-12-01, quick win 1). Under the row, beside the division: the hold or strike
+    that ended it, the judges' scores where the result's source printed them, a title tag where the source names the bout
+    a title fight, and a UFC bonus where data/ufc-bonuses.json holds one. Each part is left out when the data lacks it. */
+ function finishDetail(method){
+  const m=String(method||'').trim(),inner=m.match(/\(([^()]+)\)\s*$/);
+  if(inner){const t=inner[1].trim();return t.charAt(0).toUpperCase()+t.slice(1)}
+  if(/^technical (?:(?:unanimous|split|majority) )?decision$/i.test(m))return 'Technical decision';
+  if(/^(dq|disqualification)\b/i.test(m))return 'Disqualification';
+  return '';
+ }
+ function judgesScores(r){
+  if(!/decision|draw|points/i.test(String(r.method||''))&&String(r.status||'').toLowerCase()!=='draw')return [];
+  const cards=String(r.scores||'').split(/\s*[,;]\s*/).map(x=>x.trim()).filter(Boolean);
+  return cards.length&&cards.length<=3&&cards.every(x=>/^\d{1,3}\s*[-–]\s*\d{1,3}$/.test(x))?cards.map(x=>x.replace(/\s*[-–]\s*/,'–')):[];
+ }
+ function titleTag(r){const d=String(r.division||'');return /\binterim\b/i.test(d)&&/\b(title|championship)\b/i.test(d)?'Interim title':/\btitle\b|\bworld championship\b/i.test(d)?'Title':''}
+ const bonusesFor=r=>window.BEFNBonusLookup?window.BEFNBonusLookup.get(r):[];
+ function richDetail(r,finished){
+  if(!finished)return {lead:'',tail:'',division:''};
+  const how=finishDetail(r.method),cards=judgesScores(r),title=titleTag(r),bonus=bonusesFor(r);
+  const lead=title?`<span class="rr-extra rr-tag is-title">${esc(title)}</span>`:'';
+  const tail=(how?`<span class="rr-extra rr-how">${esc(how)}</span>`:'')+
+   (cards.length?`<span class="rr-extra rr-cards" aria-label="Judges' scores ${esc(cards.join(', '))}">${cards.map(esc).join(' · ')}</span>`:'')+
+   bonus.map(b=>`<span class="rr-extra rr-tag is-bonus">${esc(b.label)}</span>`).join('');
+  return {lead,tail,division:title?divisionWithoutTitle(r.division):''};
+ }
+ // With a title tag, the division line drops the words the tag already says ("Flyweight title" -> "Flyweight").
+ function divisionWithoutTitle(d){const t=String(d||'').replace(/\binterim\b\s*/i,'').replace(/\s*\b(world\s+)?(title|championship)\b/i,'').trim();return t||String(d||'')}
  function row(r,position={}){
   const finished=isFinalStatus(r.status),winner=finished&&(r.winner===0||r.winner===1);
   const first=(r.fighters||[])[0]||{name:'Fighter TBC'},second=(r.fighters||[])[1]||{name:'Fighter TBC'};
@@ -137,6 +165,7 @@ window.ResultsDesk=(()=>{
   const side=(f,i)=>`<div class="result-contender result-contender-${i===0?'left':'right'}${winner&&r.winner===i?' is-winner':''}">${i===0?pic(f,winner&&r.winner===i):''}<div class="result-contender-info"><strong>${esc(f.name)} ${fighterLabels(f).rankLabel}</strong>${boutRecord(f,finished)}${fighterLabels(f).tier}</div>${i===1?pic(f,winner&&r.winner===i):''}</div>`;
   const roundText=Number.isInteger(r.scheduledRounds)&&r.scheduledRounds>0?`<span class="result-bout-rounds">${r.scheduledRounds} rounds</span>`:'';
   const extra=r.divisionNote?'<span class="result-division-caution">Weigh-in note</span>':'';
+  const rich=richDetail(r,finished);
   return `<article class="result-bout result-bout-compact${finished?' is-completed':''}${position.main?' is-main-event':''}${position.coMain?' is-co-main-event':''}" aria-label="${esc(first.name)} versus ${esc(second.name)}${winner?'; '+esc(r.fighters[r.winner].name)+' winner':''}">
    <div class="result-matchup ${finished?'has-result':''}${winner?' has-winner':''}">\n    ${position.main?'<span class="result-featured-bout-label">MAIN EVENT</span>':position.coMain?'<span class="result-featured-bout-label">CO-MAIN EVENT</span>':''}
     ${countryFlag(first,'left')}${countryFlag(second,'right')}
@@ -144,9 +173,9 @@ window.ResultsDesk=(()=>{
     ${matchResult(r)}
     ${side(first,0)}${side(second,1)}
    </div>
-   <div class="result-bout-detail">
-    <span class="result-bout-division">${esc(r.division||'Weight class not confirmed')}${extra}</span>
-    ${roundText}
+   <div class="result-bout-detail${rich.lead||rich.tail?' has-rich':''}">
+    ${rich.lead}${rich.division?`<span class="rr-division" aria-hidden="true">${esc(rich.division)}${extra}</span>`:''}<span class="result-bout-division${rich.division?' rr-sr':''}">${esc(r.division||'Weight class not confirmed')}${extra}</span>
+    ${roundText}${rich.tail}
    </div>
    <div class="result-bout-secondary">${r.highlights?clip(r):''}</div>
   </article>`;
@@ -164,6 +193,76 @@ window.ResultsDesk=(()=>{
  const section=String(r.section||'').toLowerCase();
  return /prelim|undercard|the inner circle/.test(section)?'prelims':'main';
 }
+ /* Event results summary (owner decision 2026-12-01, quick win 4): on a completed card, worked out from BEFN's own
+    results. How the fights ended, the finish rate, the average fight time, the fastest finish and the UFC bonuses.
+    A line whose inputs are missing is left out; with nothing to say there is no summary. */
+ function methodKind(r){
+  const m=String(r.method||'').toLowerCase(),st=String(r.status||'').toLowerCase();
+  if(st==='draw'||/\bdraw\b/.test(m))return 'draw';
+  if(st==='no_contest'||/no contest/.test(m))return 'nc';
+  if(/not published/.test(m))return '';
+  if(/sub/.test(m))return 'sub';
+  if(/\b(t?ko|knockout|stoppage|rtd|retire)/.test(m))return 'ko';
+  if(/decision|points/.test(m))return 'dec';
+  if(/^dq\b|disqualif/.test(m))return 'dq';
+  return '';
+ }
+ const clockSecs=t=>{const m=/^(\d{1,2}):([0-5]\d)$/.exec(String(t||'').trim());return m?Number(m[1])*60+Number(m[2]):null};
+ const clock=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+ // UFC rounds are five minutes under the unified rules. Elsewhere round length is not in the data (two to five minutes
+ // across boxing, Muay Thai, kickboxing and MMA), so elapsed time is only bounded, never stated.
+ const isUFCCard=(e,all)=>all.length>0&&all.every(r=>r.sport==='MMA'&&/^\s*ufc\b/i.test(String(r.event||e.name||'')));
+ function eventSummary(all,e={},bonusOf=()=>[]){
+  const n=all.length;
+  if(n<2||String(e.status||'').toLowerCase()!=='completed'||e.partialCoverage===true||!all.every(r=>isFinalStatus(r.status)))return null;
+  const kinds=all.map(methodKind),known=kinds.every(Boolean),ufc=isUFCCard(e,all);
+  const count=k=>kinds.filter(x=>x===k).length;
+  const split=known?{ko:count('ko'),sub:count('sub'),dec:count('dec'),draw:count('draw'),nc:count('nc'),dq:count('dq')}:null;
+  const finishRate=split?Math.round(100*(split.ko+split.sub)/n):null;
+  // elapsed seconds as [low, high]; exact for UFC with a round and a time
+  const span=r=>{const rd=Number(r.round),t=clockSecs(r.time);if(!Number.isInteger(rd)||rd<1)return null;const lo=ufc?300:120,hi=300;
+   return [(rd-1)*lo+(t??0),(rd-1)*hi+(t??hi)]};
+  const exact=ufc&&all.every(r=>Number.isInteger(Number(r.round))&&clockSecs(r.time)!==null);
+  const averageSecs=exact?all.reduce((a,r)=>a+span(r)[0],0)/n:null;
+  let fastest=null;
+  if(known){
+   const fin=all.filter((r,i)=>kinds[i]==='ko'||kinds[i]==='sub').map(r=>({r,s:span(r)}));
+   if(fin.length&&fin.every(x=>x.s)){
+    const pick=fin.filter(x=>fin.every(y=>y===x||x.s[1]<y.s[0]));
+    if(pick.length===1&&clockSecs(pick[0].r.time)!==null)fastest=pick[0].r;
+   }
+  }
+  const bonuses=[];
+  for(const r of all)for(const b of bonusOf(r)||[])bonuses.push({label:b.label,kind:b.kind,who:b.kind==='fotn'||!b.fighter?r.fighters.map(f=>f.name):[b.fighter]});
+  if(!split&&averageSecs===null&&!fastest&&!bonuses.length)return null;
+  return {n,split,finishRate,averageSecs,fastest,bonuses};
+ }
+ function summaryHTML(all,e,title){
+  const S=eventSummary(all,e,r=>window.BEFNBonusLookup?window.BEFNBonusLookup.get(r):[]);
+  if(!S)return '';
+  const boxing=all.every(r=>r.sport==='Boxing'); // no submissions in boxing: a 0 there says nothing
+  const big=[];
+  if(S.finishRate!==null)big.push(`<div class="rx-sum-big"><b>${S.finishRate}%</b><span>Finish rate</span></div>`);
+  if(S.averageSecs!==null)big.push(`<div class="rx-sum-big"><b>${clock(S.averageSecs)}</b><span>Average fight time</span></div>`);
+  let split='';
+  if(S.split){
+   const parts=[['ko','KO / TKO','KO or TKO'],['sub','Submission','submission'],['dec','Decision','decision'],['draw','Draw','draw'],['nc','No contest','no contest'],['dq','DQ','disqualification']]
+    .filter(([k])=>S.split[k]>0||['ko','dec'].includes(k)||(k==='sub'&&!boxing));
+   const said='How the fights ended: '+parts.filter(([k])=>S.split[k]>0).map(([k,,w])=>w+' '+S.split[k]).join(', ');
+   split=`<div class="rx-sum-split"><h3>How the fights ended</h3><div class="rx-sum-bar" role="img" aria-label="${esc(said)}">${parts.filter(([k])=>S.split[k]>0).map(([k])=>`<span class="is-${k}" style="flex:${S.split[k]}"></span>`).join('')}</div><div class="rx-sum-counts">${parts.map(([k,label])=>`<div class="is-${k}"><b>${S.split[k]}</b><span>${esc(label)}</span></div>`).join('')}</div></div>`;
+  }
+  const facts=[];
+  if(S.fastest){const r=S.fastest,w=[0,1].includes(r.winner)?r.winner:0;
+   facts.push(`<div class="rx-sum-fact"><span>Fastest finish</span><strong><span class="befn-nm">${esc(r.fighters[w].name)}</span> def. <span class="befn-nm">${esc(r.fighters[1-w].name)}</span></strong><em><b>R${esc(r.round)} · ${esc(r.time)}</b> ${esc(String(r.method).charAt(0).toUpperCase()+String(r.method).slice(1))}</em></div>`)}
+  if(S.bonuses.length){
+   const byLabel=new Map();for(const b of S.bonuses){if(!byLabel.has(b.label))byLabel.set(b.label,[]);byLabel.get(b.label).push(b.who.map(x=>`<span class="befn-nm">${esc(x)}</span>`).join(' vs '))}
+   facts.push(`<div class="rx-sum-fact is-bonus"><span>Bonuses</span>${[...byLabel].map(([label,who])=>`<p><b>${esc(label)}</b> · ${who.join(label==='Fight of the Night'?'; ':', ')}</p>`).join('')}</div>`);
+  }
+  /* Owner, 1 Dec 2026 ("Collapsible"): the big numbers and how the fights ended stay in view; the fastest
+     finish and bonuses sit one tap away, so the first result row is not pushed a screen down on a phone. */
+  const more=facts.length?`<details class="rx-sum-more"><summary>${esc([S.fastest?'Fastest finish':'',S.bonuses.length?'bonuses':''].filter(Boolean).join(' and ').replace(/^b/,'B'))}</summary><div class="rx-sum-facts">${facts.join('')}</div></details>`:'';
+  return `<section class="rx-sum" aria-label="${esc(title)} in numbers">${big.length?`<div class="rx-sum-band"><span class="rx-sum-k">In numbers · ${S.n} fights</span><div class="rx-sum-bigs">${big.join('')}</div></div>`:`<div class="rx-sum-band is-slim"><span class="rx-sum-k">In numbers · ${S.n} fights</span></div>`}${split||more?`<div class="rx-sum-body">${split}${more}</div>`:''}</section>`;
+ }
  function eventSection(rows,opts={}){
  const r=rows[0],e=(data.events||[]).find(e=>e.id===r.eventId)||{},all=data.results.filter(x=>x.eventId===r.eventId),done=all.filter(x=>isFinalStatus(x.status)).length;
  const featured=all.find(x=>x.id===e.featuredId&&x.status==='completed'&&[0,1].includes(x.winner))||all.find(x=>x.status==='completed'&&[0,1].includes(x.winner));
@@ -244,7 +343,7 @@ window.ResultsDesk=(()=>{
  const m=opts.match;
  const matchLine=m&&[0,1].includes(m.winner)&&isFinalStatus(m.status)?'<span class="rxp-match">'+esc(m.fighters[m.winner].name)+' beat '+esc(m.fighters[1-m.winner].name)+' · '+esc(String(boutMethod(m.method)).replace(/\s*\(.*\)\s*$/,''))+'</span>':m?'<span class="rxp-match">'+esc(m.fighters.map(f=>f.name).join(' v '))+'</span>':'';
  const meta=[rxcMeta,all.length+' '+(all.length===1?'bout':'bouts')].filter(Boolean).join(' · ');
- return `<details class="result-event befn-result-list-event rxp-card is-${size}${art?'':' no-art'}" data-result-event="${esc(eventId)}" data-befn-sport="${esc(String(r.sport||'').toLowerCase())}" aria-label="${esc(title)}"><summary class="befn-result-summary rxp-head">${rxpArt}<span class="rxp-text"><small class="rxp-kicker">${esc(title)} · ${esc(shortDay(r.date))}</small><strong class="rxp-line">${rxcLine}</strong>${matchLine}<span class="rxp-meta">${esc(meta)}</span>${leadClip}</span><span class="rxp-open" aria-hidden="true"><span class="rxp-open-closed">Card <span class="befn-result-caret">⌄</span></span><span class="rxp-open-opened">Close ⌃</span></span></summary><div class="befn-result-expanded"><div class="result-event-bouts" data-card="${esc(eventId)}">${tabs}<div class="result-bouts" id="results-bouts-${esc(eventId)}" role="list" aria-label="${esc(title)} — ${esc(active?.label||'Main Card')}">${shown.map(x=>`<div role="listitem">${row(x,{main:x.id===headlinerId,coMain:main.length>1&&x.id===main[1].id})}</div>`).join('')}</div></div>${eventFoot}</div></details>`;
+ return `<details class="result-event befn-result-list-event rxp-card is-${size}${art?'':' no-art'}" data-result-event="${esc(eventId)}" data-befn-sport="${esc(String(r.sport||'').toLowerCase())}" aria-label="${esc(title)}"><summary class="befn-result-summary rxp-head">${rxpArt}<span class="rxp-text"><small class="rxp-kicker">${esc(title)} · ${esc(shortDay(r.date))}</small><strong class="rxp-line">${rxcLine}</strong>${matchLine}<span class="rxp-meta">${esc(meta)}</span>${leadClip}</span><span class="rxp-open" aria-hidden="true"><span class="rxp-open-closed">Card <span class="befn-result-caret">⌄</span></span><span class="rxp-open-opened">Close ⌃</span></span></summary><div class="befn-result-expanded">${summaryHTML(all,e,title)}<div class="result-event-bouts" data-card="${esc(eventId)}">${tabs}<div class="result-bouts" id="results-bouts-${esc(eventId)}" role="list" aria-label="${esc(title)} — ${esc(active?.label||'Main Card')}">${shown.map(x=>`<div role="listitem">${row(x,{main:x.id===headlinerId,coMain:main.length>1&&x.id===main[1].id})}</div>`).join('')}</div></div>${eventFoot}</div></details>`;
 }
 
  /* Results page layout (owner, 25 Nov 2026): phone design G, desktop H. Search on top (Fights controls),
@@ -321,7 +420,7 @@ window.ResultsDesk=(()=>{
   });
   return '<section class="rxp-group"><div class="rxp-wkh"><h2>Cards matching “'+esc(query)+'”</h2><span>'+cards.length+' '+(cards.length===1?'card':'cards')+'</span></div><div class="rxp-grid is-big">'+cards.join('')+'</div></section>';
  }
-  function content(){if(!data)return `<div class="empty" role="status">${error?'Results could not be loaded. <button id="results-retry">Try again</button>':'Loading sourced results…'}</div>`;
+  function content(){window.BEFNBonusLookup?.load();if(!data)return `<div class="empty" role="status">${error?'Results could not be loaded. <button id="results-retry">Try again</button>':'Loading sourced results…'}</div>`;
 
  const rows=selected(),events=groups(rows);
  const sport=window.BEFNSport?.get()||'all',promo=window.BEFNFightsUI?.promotion||filters.promotion;
@@ -355,6 +454,7 @@ function hydrateResultPhotos(){
  pump();
 }
  if(window.BEFNCutoutFit)window.BEFNCutoutFit.load().then(()=>{if(data&&document.getElementById('results-content'))update();});
+ if(window.BEFNBonusLookup){window.BEFNBonusLookup.onLoad(()=>{if(data&&document.getElementById('results-content'))update();});} // loaded on the first Results render (content())
  function update(){
  const el=document.getElementById('results-content');
  if(el){
@@ -464,5 +564,5 @@ function hydrateResultPhotos(){
 },true);
  const css=document.createElement('style');css.textContent=`.befn-promotion-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:420px;min-width:0;box-sizing:border-box;margin:0 0 18px;padding:4px 2px}.befn-promotion-strip[hidden]{display:none!important}.befn-promotion-tab{width:100%;min-width:0;min-height:64px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #aeb3b9;border-radius:12px;box-shadow:0 2px 3px #0002;padding:9px;color:#191d21;font-weight:900;font-size:13px;cursor:pointer;overflow:hidden}.befn-promotion-tab img{display:block;width:90px;height:42px;max-width:100%;object-fit:contain}.befn-promotion-tab.selected{background:#b70c26;border:3px solid #ef334f;color:#fff;box-shadow:0 0 0 2px #b70c26}.befn-promotion-tab:focus-visible{outline:3px solid #111;outline-offset:2px}@media(max-width:600px){.befn-promotion-strip{max-width:100%;gap:6px}.befn-promotion-tab{min-height:60px;padding:6px}.befn-promotion-tab img{width:82px;height:40px}.results-page{min-width:0;max-width:100%;overflow-x:clip}.befn-promotion-tab span:not([hidden]){font-size:12px;line-height:1.1;text-align:center}}`;document.head.appendChild(css);
  // Pure helpers, exposed for tests/test-results-layout.cjs.
- return {render,layout:{weekStart,weekLabel,weekRange,shortDay,posterArt}};
+ return {render,layout:{weekStart,weekLabel,weekRange,shortDay,posterArt},summary:{eventSummary,methodKind,summaryHTML},rows:{finishDetail,judgesScores,titleTag,divisionWithoutTitle}};
 })();

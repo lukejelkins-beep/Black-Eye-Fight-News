@@ -82,3 +82,65 @@
  #main #results-content .befn-result-expanded .result-contender-info>strong{font-size:13px!important}
  #main #results-content .befn-result-expanded .result-matchup-result{min-width:50px}
 }
+/* Event results summary (owner decision 2026-12-01, quick win 4): at the top of an opened, completed card, worked out
+   from BEFN's own results. DIRECTION "Stats: bars and big numbers": a gunmetal band with the finish rate and average
+   fight time in big Oswald figures, then the method split as one bar and counts, then the fastest finish and bonuses.
+   Result grey marks draws and no contests only. */
+#main #results-content .befn-result-expanded .rx-sum{container-type:inline-size;margin:0 0 12px;background:var(--t-card,#fff);border:1px solid var(--t-line,#d8dee5);border-radius:12px;overflow:hidden;color:var(--t-ink,#14181c)}
+#main #results-content .befn-result-expanded .rx-sum-band{background:var(--t-ink,#14181c);color:#fff;padding:12px 16px 16px}
+#main #results-content .befn-result-expanded .rx-sum-band.is-slim{padding:10px 16px}
+#main #results-content .befn-result-expanded .rx-sum-k{display:block;font:700 12px/1.3 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--t-gold,#c5ccd3)}
+#main #results-content .befn-result-expanded .rx-sum-bigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+#main #results-content .befn-result-expanded .rx-sum-big{display:flex;flex-direction:column;gap:4px;min-width:0}
+#main #results-content .befn-result-expanded .rx-sum-big b{font:700 44px/1 'Oswald',sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+#main #results-content .befn-result-expanded .rx-sum-big span{font:500 13px/1.3 'Inter',sans-serif;color:var(--t-gold,#c5ccd3)}
+#main #results-content .befn-result-expanded .rx-sum-body{display:grid;gap:12px;padding:14px 16px}
+#main #results-content .befn-result-expanded .rx-sum-split h3{margin:0 0 10px;font:600 17px/1.2 'Oswald',sans-serif;color:var(--t-ink,#14181c);text-transform:none;letter-spacing:0}
+#main #results-content .befn-result-expanded .rx-sum-bar{display:flex;gap:2px;height:12px;border-radius:3px;overflow:hidden}
+#main #results-content .befn-result-expanded .rx-sum-bar>span{min-width:4px}
+#main #results-content .befn-result-expanded .rx-sum-bar>.is-ko{background:var(--t-red,#b3001b)}
+#main #results-content .befn-result-expanded .rx-sum-bar>.is-sub{background:var(--t-ink,#14181c)}
+#main #results-content .befn-result-expanded .rx-sum-bar>.is-dec{background:var(--t-gold,#c5ccd3)}
+#main #results-content .befn-result-expanded .rx-sum-bar>:is(.is-draw,.is-nc,.is-dq){background:#8a8490}
+#main #results-content .befn-result-expanded .rx-sum-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;margin-top:10px}
+#main #results-content .befn-result-expanded .rx-sum-counts>div{display:flex;flex-direction:column;min-width:0}
+#main #results-content .befn-result-expanded .rx-sum-counts b{font:700 30px/1 'Oswald',sans-serif;color:var(--t-ink,#14181c)}
+#main #results-content .befn-result-expanded .rx-sum-counts .is-ko b{color:var(--t-red,#b3001b)}
+#main #results-content .befn-result-expanded .rx-sum-counts :is(.is-draw,.is-nc,.is-dq) b{color:#8a8490}
+#main #results-content .befn-result-expanded .rx-sum-counts span{font:500 12px/1.3 'Inter',sans-serif;color:var(--t-mute,#5b565d)}
+#main #results-content .befn-result-expanded .rx-sum-facts{display:grid;gap:10px}
+#main #results-content .befn-result-expanded .rx-sum-more{border-top:1px solid var(--t-line,#d8dee5)}
+#main #results-content .befn-result-expanded .rx-sum-more>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;list-style:none;font:600 14px/1.2 'Inter',sans-serif;color:var(--t-ink,#14181c)}
+#main #results-content .befn-result-expanded .rx-sum-more>summary::-webkit-details-marker{display:none}
+#main #results-content .befn-result-expanded .rx-sum-more>summary::after{content:"⌄";font-size:16px;color:var(--t-mute,#5b565d)}
+#main #results-content .befn-result-expanded .rx-sum-more[open]>summary::after{content:"⌃"}
+#main #results-content .befn-result-expanded .rx-sum-more>summary:focus-visible{outline:2px solid var(--t-red,#b3001b);outline-offset:2px}
+#main #results-content .befn-result-expanded .rx-sum-more .rx-sum-fact:first-child{border-top:0;padding-top:0}
+#main #results-content .befn-result-expanded .rx-sum-fact{display:flex;flex-direction:column;gap:3px;padding-top:10px;border-top:1px solid var(--t-line,#d8dee5);min-width:0}
+#main #results-content .befn-result-expanded .rx-sum-fact>span{font:500 12px/1.3 'Inter',sans-serif;color:var(--t-mute,#5b565d)}
+#main #results-content .befn-result-expanded .rx-sum-fact>strong{font:600 14px/1.35 'Inter',sans-serif;color:var(--t-ink,#14181c)}
+#main #results-content .befn-result-expanded .rx-sum-fact>em{font:400 13px/1.35 'Inter',sans-serif;font-style:normal;color:var(--t-mute,#5b565d)}
+#main #results-content .befn-result-expanded .rx-sum-fact>em b{font:600 15px/1 'Oswald',sans-serif;color:var(--t-ink,#14181c);margin-right:4px}
+#main #results-content .befn-result-expanded .rx-sum-fact>p{margin:0;font:400 14px/1.4 'Inter',sans-serif;color:var(--t-ink,#14181c)}
+#main #results-content .befn-result-expanded .rx-sum-fact>p b{font-weight:700}
+@container (min-width:640px){
+ #main #results-content .befn-result-expanded .rx-sum-bigs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #main #results-content .befn-result-expanded .rx-sum-body{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+ #main #results-content .befn-result-expanded .rx-sum-facts>.rx-sum-fact:first-child{border-top:0;padding-top:0}
+}
+
+/* Richer result rows (owner decision 2026-12-01, quick win 1): the detail line under a finished row carries the hold or
+   strike, the judges' scores, a title tag and a UFC bonus tag. One wrapping line, so rows stay compact. Tags are plain
+   labels in the DIRECTION tokens (gunmetal for a title, steel for a bonus); result colours stay on the W/L marks only. */
+#main #results-content .befn-result-expanded .result-bout-detail.has-rich{flex-wrap:wrap!important;align-items:center!important;row-gap:4px!important;column-gap:4px!important;text-align:center}
+#main #results-content .befn-result-expanded .result-bout-detail>:is(.rr-how,.rr-cards)::before{content:"· "}
+#main #results-content .befn-result-expanded .result-bout-detail>.rr-how{color:var(--t-ink,#14181c)!important;font-weight:600!important}
+#main #results-content .befn-result-expanded .result-bout-detail>.rr-cards{font-variant-numeric:tabular-nums;white-space:nowrap}
+#main #results-content .befn-result-expanded .result-bout-detail>.rr-tag{display:inline-block;font:700 12px/1.4 'Inter',sans-serif!important;padding:0 6px!important;border-radius:4px;white-space:nowrap}
+#main #results-content .befn-result-expanded .result-bout-detail>.rr-tag.is-title{background:var(--t-ink,#14181c)!important;color:#fff!important}
+#main #results-content .befn-result-expanded .result-bout-detail>.rr-tag.is-bonus{background:var(--t-gold,#c5ccd3)!important;color:var(--t-ink,#14181c)!important}
+/* The fight snapshot still reads the full division and scheduled rounds from the row; with richer detail they are kept
+   in the row but the rounds are not shown (the round reached sits in the middle), and a title bout shows its division
+   without the words the Title tag already says. */
+#main #results-content .befn-result-expanded .result-bout-detail.has-rich>.result-bout-rounds{display:none!important}
+#main #results-content .befn-result-expanded .result-bout-detail>.result-bout-division.rr-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
