@@ -21,7 +21,8 @@
 
 /* Sub-links inside a section (Fighters: scout, champions, UFC stats; Fights: fight film). */
 .sh-sub{display:flex;flex-wrap:wrap;gap:8px;max-width:1540px;margin:0 auto;padding:16px max(16px,4.2vw) 0}
-.sh-sub a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:#14181c;color:#fff;font:700 13px/1 'Inter',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.sh-sub a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:#14181c;color:#fff;font:700 14px/1 'Inter',system-ui,sans-serif;text-decoration:none}
+/* Sentence case like the section row and the Fighters hub chips (owner, 1 Dec 2026: "Bring them in line"). */
 .sh-sub a[aria-current="page"]{background:#b3001b}
 
 @media(max-width:760px){

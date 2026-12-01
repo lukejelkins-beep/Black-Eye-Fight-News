@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check roster and source register
         run: node --test tests/test-sumo-official-portrait-register.mjs
       - name: Discover source images without publishing

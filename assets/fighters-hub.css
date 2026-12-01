@@ -348,3 +348,15 @@
 /* One line (owner, 1 Dec 2026): codes in Oswald, the condensed headline face, at the 12 px floor. */
 .fh-l5{flex-wrap:nowrap;gap:2px}
 .fh-l5 b{width:auto;min-width:0;height:20px;padding:0 2px;font:600 12px/1 Oswald,'Inter',sans-serif;letter-spacing:.02em}
+
+/* One shape, as on Sumo (owner, 1 Dec 2026: "Bring them in line"; DIRECTION.md radius 8-12 px):
+   controls (weight chips, sort chips, Men/Women switch, search) 8 px, cards and panels 12 px, never
+   full pills. The inner Men/Women buttons sit 2 px tighter than their frame. Round rings, dots and
+   photo shapes are left as they are. */
+.fh-pills button,.fh-sortrow .fh-sort,.fh-sex,.fh-search input{border-radius:8px}
+.fh-sex button{border-radius:6px}
+.fh-panel,.fh-card,.fh-row,.fh-tile,.fh-champ,.fh-lrow,.fh-nextcard,.fh-hits{border-radius:12px}
+@media(min-width:900px){
+ .fh-grid-a .fh-podium,.fh-grid-a .fh-rvf,.fh-rise,.fh-champ,.fh-ladder{border-radius:12px}
+ .fh-lrow{border-radius:0}
+}
