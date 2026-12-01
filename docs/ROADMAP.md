@@ -8,12 +8,12 @@ this file only says where each thing is. Last updated 2026-12-01 (late evening).
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
-| #674 | Boards: belt for current champions, ties go to more fights, UFC record beside names | Owner chose "PR, wait for Merge". |
+| #684 | Stats boards on phones: Current roster / All-time switch, Division and Period menus, group chips, full table from "All N", "How the numbers work" dropdown | Owner chose option A (mock-ups) and "Go". |
 | #628 | Skill top 10s beside the BEFN score; time windows rebuild the skill and Results boards; 12-month window takes 2 fights | Draft. Needs a board-data rebuild after #662. |
 | #654 | Weekly UFC bonuses refresh | Bot PR, draft. |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
 
-Merged 1 Dec 2026: #670 Fights as the #1 in each skill; listing test fix (owner: "Merge 670 when green"). #668 268 fallback photos for retired UFC fighters and `ufc-photo-credits.html` (owner: "Merge 668"; live at 7f8b1647). #667 career highs and Record book facts with retired fighters.
+Merged 1 Dec 2026: #674 belt for current champions, ties go to more fights, UFC record beside names (owner: "Merge 674"). #670 Fights as the #1 in each skill; listing test fix (owner: "Merge 670 when green"). #668 268 fallback photos for retired UFC fighters and `ufc-photo-credits.html` (owner: "Merge 668"; live at 7f8b1647). #667 career highs and Record book facts with retired fighters.
 
 Merged 1 Dec 2026: #666 photos for 1,118 retired fighters (ESPN headshots, owner: "Merge 666 now").
 

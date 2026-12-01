@@ -11,7 +11,7 @@ function sandbox(){
   norm:v=>String(v).toLowerCase().replace(/[^a-z0-9]/g,""),opponentPhoto:()=>"",ordinal:n=>n+"th",
   encodeURIComponent,Math,Number,String,Object,Array,formData:null,window:{},CustomEvent:class{}};
  return vm.runInNewContext(block+"\n({boardRows,boardValue,boardRowHTML,boardCardHTML,recordsHTML,totalsReady,state:boardState,"+
-  "set:(d,t)=>{boardData=d;totalsData=t},setAll:d=>{allData=shapeAll(d)},setEx:d=>{exChamps=new Map(Object.entries(d))},boardGridHTML,hub:()=>window.BEFNBoards})",ctx);
+  "set:(d,t)=>{boardData=d;totalsData=t},how:howHTML,setAll:d=>{allData=shapeAll(d)},setEx:d=>{exChamps=new Map(Object.entries(d))},boardGridHTML,hub:()=>window.BEFNBoards})",ctx);
 }
 const data={schema:1,asOf:"2026-11-21",minFights:3,minCageSeconds:900,windows:{career:"UFC career",l12:"Last 12 months"},
  stats:[{id:"slpm",label:"Strikes landed/min",group:"Striking",unit:"rate",lowerIsBetter:false}],divisions:{lightweight:"Lightweight",welterweight:"Welterweight"},
@@ -64,12 +64,12 @@ test("a totals file from another build is ignored rather than shown against the 
  api.set(data,{...totals,fighterCount:4});
  assert.equal(api.totalsReady(),false);
 });
-test("the record book links fighters, escapes names, shows only for all divisions and folds after four on phones",()=>{
+test("the record book links fighters, escapes names, shows only for all divisions and folds after two on phones",()=>{
  const api=sandbox();api.set(data,totals);
  api.state.recordsOpen=false;
  const html=api.recordsHTML({division:"all"});
  assert.match(html,/<strong>2h 27m<\/strong><span>in control of opponents<\/span><p><a href="#fighter\/ufc--b-two">B &lt;Two&gt;<\/a> leads\. Next: <a href="#fighter\/ufc--a-one">A One<\/a>, 1h 00m\.<\/p>/);
- assert.match(html,/data-records-more aria-expanded="false">1 more record</);
+ assert.match(html,/data-records-more aria-expanded="false">3 more records</,"5 facts: two shown on a phone");
  assert.match(html,/of the 3 fighters active/);
  assert.equal(api.recordsHTML({division:"lightweight"}),"","division pages have no roster-wide facts");
  api.set(data,{...totals,facts:[{id:"bad",big:"1",label:"x",text:"{0}",fighters:[9]}]});
@@ -80,7 +80,8 @@ test("the page loads totals only for the Analysis boards, and the phone fold is 
  assert.match(block,/loadTotals\(\);\s*if\(!boardData\)/);
  assert.doesNotMatch(block.slice(block.indexOf("window.BEFNBoards={")),/loadTotals/,"the hub never asks for totals");
  const css=fs.readFileSync("assets/ufc-stat-leaderboards.css","utf8");
- assert.match(css,/\.befn-records:not\(\.is-open\) \.befn-record:nth-child\(n\+5\)\{display:none\}/);
+ // Owner, 1 Dec 2026: two facts on a phone, then "N more records".
+ assert.match(css,/\.befn-records:not\(\.is-open\) \.befn-record:nth-child\(n\+3\)\{display:none\}/);
 });
 
 // All-time (owner, 30 Nov 2026: every UFC fighter since UFC 28): data/ufc-stats/alltime.json.
@@ -164,4 +165,25 @@ test("All-time career highs: their own group, the year of the high beside the na
  assert.doesNotMatch(totalsGroup.slice(0,totalsGroup.indexOf("</section></div></section>")+1),/Peak BEFN score/,"highs are not in Totals");
  api.state.scope="active";
  assert.doesNotMatch(api.boardGridHTML(api.state),/Career highs/);
+});
+
+// Owner, 1 Dec 2026: group chips (phones show one group), no definitions under the groups, one "How the numbers work"
+// dropdown, a Current roster / All-time switch, Division and Period menus, and the full table opened from "All N".
+test("boards: group chips, one group on, definitions only in How the numbers work",()=>{
+ const api=sandbox();api.set(data,totals);
+ Object.assign(api.state,{scope:"active",window:"career",division:"all",group:""});
+ let grid=api.boardGridHTML(api.state);
+ assert.match(grid,/<div class="befn-bchips" role="group" aria-label="Board groups"><button type="button" data-board-group="Ratings" aria-pressed="true">Ratings<\/button><button type="button" data-board-group="Totals" aria-pressed="false">/);
+ assert.match(grid,/<section class="befn-bgroup is-on" data-group="Ratings">/,"the first group is on by default");
+ assert.doesNotMatch(grid,/befn-bgroup-key|befn-board-rule/,"no definitions under the groups");
+ api.state.group="Totals";grid=api.boardGridHTML(api.state);
+ assert.match(grid,/<section class="befn-bgroup is-on" data-group="Totals">/);
+ assert.doesNotMatch(grid,/<section class="befn-bgroup is-on" data-group="Ratings">/);
+ const how=api.how("This board's rule.");
+ assert.match(how,/^<details class="befn-board-how"><summary>How the numbers work<\/summary><dl><dt>This board<\/dt><dd>This board's rule\.<\/dd><dt>BEFN score<\/dt>/);
+ assert.match(how,/<dt>Beside each name<\/dt>/);
+ assert.match(block,/\["active","Current roster"\],\["alltime","All-time"\]/);
+ assert.match(block,/id="befn-board-window"/,"the Period menu");
+ assert.doesNotMatch(block,/\[\["grid","Top 10s"\],\["table","Full table"\]\]/,"no Top 10s / Full table switch");
+ assert.match(block,/data-board-view="grid">‹ Back to top 10s/);
 });
