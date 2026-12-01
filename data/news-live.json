@@ -1,6 +1,6 @@
 {
-  "attemptedAt": "2026-12-01T09:44:10.877150+00:00",
-  "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00",
+  "attemptedAt": "2026-12-01T10:13:13.602160+00:00",
+  "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00",
   "sources": [
     {
       "name": "World Boxing News",
@@ -8,7 +8,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.worldboxingnews.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "MMA Fighting",
@@ -16,14 +16,15 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmafighting.com/rss/index.xml",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "MMA Junkie",
       "sport": "mma",
-      "ok": false,
-      "lastSuccessfulAt": "2026-12-01T07:47:34.733342+00:00",
-      "error": "mmajunkie.usatoday.com: HTTP Error 402: Payment Required | mmajunkie.com: HTTP Error 402: Payment Required | api.gdeltproject.org: HTTP Error 429: Too Many Requ"
+      "ok": true,
+      "items": 10,
+      "feedUrl": "https://www.bing.com/news/search?q=site%3Ammajunkie.usatoday.com&format=rss&setmkt=en-US",
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "Sherdog",
@@ -31,7 +32,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.sherdog.com/rss/news.xml",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "UFC",
@@ -39,7 +40,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.ufc.com/rss/news",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "ONE MMA",
@@ -47,7 +48,7 @@
       "ok": true,
       "items": 9,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "ONE Submission Grappling",
@@ -59,23 +60,26 @@
     {
       "name": "Cage Warriors",
       "sport": "mma",
-      "ok": false,
-      "lastSuccessfulAt": "2026-12-01T07:47:34.733342+00:00",
-      "error": "cagewarriors.com: HTTP Error 403: Forbidden | www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "ok": true,
+      "items": 8,
+      "feedUrl": "https://www.bing.com/news/search?q=site%3Acagewarriors.com&format=rss&setmkt=en-US",
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "RIZIN",
       "sport": "mma",
-      "ok": false,
-      "lastSuccessfulAt": "2026-12-01T07:47:34.733342+00:00",
-      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "ok": true,
+      "items": 5,
+      "feedUrl": "https://www.bing.com/news/search?q=site%3Ajp.rizinff.com&format=rss&setmkt=en-US",
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "KSW",
       "sport": "mma",
-      "ok": false,
-      "lastSuccessfulAt": "2026-12-01T07:47:34.733342+00:00",
-      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "ok": true,
+      "items": 10,
+      "feedUrl": "https://www.bing.com/news/search?q=site%3Akswmma.com%2Fen&format=rss&setmkt=en-US",
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "ADCC",
@@ -90,14 +94,14 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.ncaa.com/news/wrestling-men/d1/rss.xml",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "NCAA Division II Wrestling",
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.ncaa.com: No recent, source-verified articles | www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "error": "www.ncaa.com: No recent, source-verified articles | www.bing.com: No recent, source-verified articles"
     },
     {
       "name": "NCAA Division III Wrestling",
@@ -111,22 +115,22 @@
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "error": "www.bing.com: No recent, source-verified articles"
     },
     {
       "name": "IBJJF",
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "error": "www.bing.com: No recent, source-verified articles"
     },
     {
       "name": "FloGrappling",
       "sport": "grappling",
       "ok": true,
-      "items": 6,
+      "items": 5,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Aflograppling.com%2Farticles&format=rss",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "Real American Freestyle",
@@ -140,7 +144,7 @@
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "error": "www.bing.com: No recent, source-verified articles"
     },
     {
       "name": "ONE Live Results",
@@ -148,7 +152,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.onefc.com/category/live-results/feed/",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "Bloody Elbow",
@@ -156,7 +160,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bloodyelbow.com/feed",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "MMA Weekly",
@@ -164,7 +168,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmaweekly.com/feed",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "GracieMag",
@@ -172,7 +176,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.graciemag.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "D3 Wrestle",
@@ -180,7 +184,7 @@
       "ok": true,
       "items": 8,
       "feedUrl": "https://d3wrestle.com/feed",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "BoxingScene",
@@ -188,7 +192,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingscene.com/feed",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "BBC Sport Boxing",
@@ -196,7 +200,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://feeds.bbci.co.uk/sport/boxing/rss.xml",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "Boxing News 24",
@@ -204,22 +208,23 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingnews24.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "Boxing Insider",
       "sport": "boxing",
-      "ok": false,
-      "lastSuccessfulAt": "2026-12-01T04:36:57.647213+00:00",
-      "error": "www.boxinginsider.com: No recent, source-verified articles"
+      "ok": true,
+      "items": 10,
+      "feedUrl": "https://www.boxinginsider.com/feed/",
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "The Guardian Boxing",
       "sport": "boxing",
       "ok": true,
-      "items": 7,
+      "items": 6,
       "feedUrl": "https://www.theguardian.com/sport/boxing/rss",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "BBC Sport MMA",
@@ -227,7 +232,7 @@
       "ok": true,
       "items": 4,
       "feedUrl": "https://www.bbc.co.uk/sport/mixed-martial-arts/rss.xml",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "MMA News",
@@ -235,7 +240,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmanews.com/feed",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     },
     {
       "name": "Cageside Press",
@@ -243,10 +248,29 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.cagesidepress.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T09:44:10.877150+00:00"
+      "lastSuccessfulAt": "2026-12-01T10:13:13.602160+00:00"
     }
   ],
   "articles": [
+    {
+      "id": "71cc6609c3fa8616233c",
+      "title": "RIZIN announce the passing of MMA fighter Sho Sekihara after he was hospitalized following recent loss",
+      "url": "https://bloodyelbow.com/2026/12/01/rizin-announce-the-passing-of-mma-fighter-sho-sekihara-after-he-was-hospitalized-following-recent-loss/",
+      "source": "Bloody Elbow",
+      "sport": "mma",
+      "publishedAt": "2026-12-01T10:08:13+00:00",
+      "score": 4,
+      "image": null,
+      "summaryCheckedAt": "2026-12-01T10:13:13.602160+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "35-year-old MMA fighter Sho Sekihara passed away on November 29, as confirmed by RIZIN.",
+        "The promotion recently released a statement to announce the news following the veteran’s recent fight at RIZIN.55 on November 8.",
+        "Sekihara underwent multiple surgeries in recent weeks after he was stretchered out of the arena following a knockout loss in his second appearance under the RIZIN banner."
+      ],
+      "firstSeenAt": "2026-12-01T10:13:13.602160+00:00",
+      "coverage": 1
+    },
     {
       "id": "4b2465c9c265c1b44384",
       "title": "DAZN continue Japanese expansion through Junto Nakatani and Teiken Promotions",
@@ -256,11 +280,11 @@
       "publishedAt": "2026-12-01T08:28:55+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "DAZN have announced a major expansion into the Japanese boxing market through agreements with Junto Nakatani and Teiken Promotions."
       ],
+      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T09:44:10.877150+00:00",
       "coverage": 1
     },
@@ -754,6 +778,23 @@
       "coverage": 1
     },
     {
+      "id": "a9d16b1551e786b461ef",
+      "title": "How good is Kabayel?",
+      "url": "https://www.bbc.co.uk/sounds/play/p0pqq79m?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Sport Boxing",
+      "sport": "boxing",
+      "publishedAt": "2026-11-30T23:05:00+00:00",
+      "score": 0,
+      "image": null,
+      "summaryCheckedAt": "2026-12-01T10:13:13.602160+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Buncey and Barry Jones on Agit Kabayel’s quick win and a big weekend for British boxing."
+      ],
+      "firstSeenAt": "2026-12-01T10:13:13.602160+00:00",
+      "coverage": 1
+    },
+    {
       "id": "edb8c88dfdd5828602f3",
       "title": "Sorteio ao vivo define kimono ou sem kimono no Desafio DCOUTH",
       "url": "https://www.graciemag.com/sorteio-ao-vivo-define-kimono-ou-sem-kimono-no-desafio-dcouth/",
@@ -882,11 +923,11 @@
         "kind": "publisher",
         "checkedAt": "2026-11-30T22:00:25.758693+00:00"
       },
+      "summaryCheckedAt": "2026-12-01T10:13:13.602160+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Boris Mbarga Atangana says Bryan Battle was quieter than he expected during their face-off ahead of PFL Lyon ."
       ],
-      "summaryCheckedAt": "2026-11-30T22:00:25.758693+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T22:00:25.758693+00:00",
       "coverage": 1
     },
@@ -924,11 +965,11 @@
       "publishedAt": "2026-11-30T20:55:32+00:00",
       "score": 1,
       "image": null,
+      "summaryCheckedAt": "2026-12-01T10:13:13.602160+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Manny Pacquiao joins CSI Sports in a multiyear pact, with exhibitions and pro bouts against ring legends ahead as the icon nears his 48th birthday."
       ],
-      "summaryCheckedAt": "2026-11-30T22:00:25.758693+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T22:00:25.758693+00:00",
       "coverage": 1
     },
@@ -941,11 +982,11 @@
       "publishedAt": "2026-11-30T20:45:17+00:00",
       "score": 1,
       "image": null,
-      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Unbeaten Raymond Muratalla agrees to terms for a WBO 140lbs title shot against Shakur Stevenson, with a March showdown in Las Vegas on the radar."
       ],
+      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T20:52:36.393107+00:00",
       "coverage": 1
     },
@@ -1079,11 +1120,11 @@
         "kind": "publisher",
         "checkedAt": "2026-11-30T19:53:43.536315+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Justin Gaethje says Arman Tsarukyan deserves the next shot at his UFC lightweight title, though he considers Alexander Volkanovski a more appealing stylistic matchup."
       ],
+      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T19:53:43.536315+00:00",
       "coverage": 1
     },
@@ -1169,11 +1210,11 @@
       "publishedAt": "2026-11-30T19:08:09+00:00",
       "score": 1,
       "image": null,
-      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Aaron McKenna Will Make The Inaugural Defense Of His Crown Against Latvia’s Unbeaten, World-Ranked Contender Jevgenijs “The Hurricane” Aleksejevs Dec 04, 2026 Read the Full Article Here"
       ],
+      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T19:53:43.536315+00:00",
       "coverage": 1
     },
@@ -1849,10 +1890,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryPoints": [
-        "Monday's edition of MMA Junkie Radio with \"Gorgeous\" George and \"Goze\" is here."
-      ],
-      "summaryCheckedAt": "2026-11-30T22:00:25.758693+00:00",
+      "summaryCheckedAt": "2026-12-01T10:13:13.602160+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T22:00:25.758693+00:00",
       "coverage": 1,
@@ -1861,7 +1899,10 @@
         "name": "Kevin Holland",
         "kind": "cached-fighter",
         "credit": "File photo of Kevin Holland (owner-cleared)"
-      }
+      },
+      "summaryPoints": [
+        "Monday's edition of MMA Junkie Radio with \"Gorgeous\" George and \"Goze\" is here."
+      ]
     },
     {
       "id": "b414210b987bb51dd333",
@@ -2042,7 +2083,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-11-30T22:00:25.758693+00:00",
+      "summaryCheckedAt": "2026-12-01T10:13:13.602160+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T22:00:25.758693+00:00",
       "coverage": 1,
@@ -2142,6 +2183,9 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
+      "summaryPoints": [
+        "With a change in gyms as he tries to avoid a fifth loss in a row, former UFC champ Israel Adesanya isn't about to make excuses."
+      ],
       "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T20:52:36.393107+00:00",
@@ -2151,10 +2195,7 @@
         "name": "Israel Adesanya",
         "kind": "cached-fighter",
         "credit": "File photo of Israel Adesanya (owner-cleared)"
-      },
-      "summaryPoints": [
-        "With a change in gyms as he tries to avoid a fifth loss in a row, former UFC champ Israel Adesanya isn't about to make excuses."
-      ]
+      }
     },
     {
       "id": "f099317ba5a2e65a5e12",
@@ -2167,6 +2208,9 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
+      "summaryPoints": [
+        "Damian Pinas remains on UFC 335 against a fighter who was briefly signed to the promotion, then released, in 2025."
+      ],
       "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T19:53:43.536315+00:00",
@@ -2176,10 +2220,7 @@
         "name": "Damian Pinas",
         "kind": "cached-fighter",
         "credit": "File photo of Damian Pinas (owner-cleared)"
-      },
-      "summaryPoints": [
-        "Damian Pinas remains on UFC 335 against a fighter who was briefly signed to the promotion, then released, in 2025."
-      ]
+      }
     },
     {
       "id": "4b723d09299108a80620",
@@ -3293,12 +3334,12 @@
       "publishedAt": "2026-11-29T19:11:41+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Jesse Rodriguez wants Naoya Inoue in Japan, but if the offer doesn't improve, a bantamweight unification with Christian Medina could be next.",
         "Rodriguez prefers an early 2027 superfight against Inoue in Japan, but if it’s not the appropriate deal, his team already has ideas for a Plan B"
       ],
+      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T19:26:04.048790+00:00",
       "coverage": 1
     },
@@ -3356,12 +3397,12 @@
       "publishedAt": "2026-11-29T18:56:28+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Top Rank reports major progress on Shakur Stevenson's WBO title defense against unbeaten Raymond Muratalla as talks extend to December 7.",
         "Shakur Stevenson’s anticipated return – against recent lightweight titleholder Raymond Muratalla – should be settled within the week"
       ],
+      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T19:26:04.048790+00:00",
       "coverage": 1
     },
@@ -3445,12 +3486,12 @@
       "publishedAt": "2026-11-29T17:48:49+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Spencer Brown questions Nelson Hysa's holding and mystery injury in Kabayel's WBC win, then names the unification fights he wants next.",
         "Agit Kabayel’s manager, Spencer Brown, was left disappointed by Nelson Hysa’s performance in his fighter’s second-round victory in Düsseldorf on Saturday."
       ],
+      "summaryCheckedAt": "2026-12-01T09:44:10.877150+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T18:21:09.083092+00:00",
       "updatedAt": "2026-11-29T19:26:04.048790+00:00",
       "coverage": 1
@@ -6525,43 +6566,6 @@
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-27T21:32:14.313382+00:00",
       "coverage": 1
-    },
-    {
-      "id": "b8a0052735d71876a92d",
-      "title": "Fury cleared to fight Joshua after wife retracts schizophrenia claim",
-      "url": "https://www.bbc.co.uk/sport/boxing/articles/c539gd2x2ye1o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport Boxing",
-      "sport": "boxing",
-      "publishedAt": "2026-11-27T12:13:15+00:00",
-      "score": 1,
-      "image": null,
-      "summaryPoints": [
-        "Tyson Fury is medically cleared to fight Anthony Joshua in December after the bout was put in jeopardy by claims of a schizophrenia diagnosis."
-      ],
-      "summaryCheckedAt": "2026-12-01T06:54:12.635300+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-11-27T12:36:00.706464+00:00",
-      "updatedAt": "2026-11-27T14:59:15.223915+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "d16df9bf18bcc1293c92",
-      "title": "Divine Child vs GR Kenowa Hills live updates in MHSAA football final",
-      "url": "https://mmajunkie.usatoday.com/story/sports/high-school/2026/11/27/divine-child-kenowa-hills-score-updates-mhsaa-football-finals--live/92959877007/",
-      "source": "MMA Junkie",
-      "sport": "mma",
-      "publishedAt": "2026-11-27T12:04:00+00:00",
-      "score": 0,
-      "sourceMethod": "Bing News indexed MMA Junkie original",
-      "timeBasis": "Bing News feed timestamp",
-      "image": null,
-      "summaryCheckedAt": "2026-12-01T00:11:14.305582+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-11-27T19:23:10.257964+00:00",
-      "coverage": 1,
-      "summaryPoints": [
-        "Dearborn Divine Child faces Grand Rapids Kenowa Hills in the 2026 MHSAA football Division 4 state final Friday at Ford Field."
-      ]
     }
   ],
   "resultReports": [
@@ -7317,11 +7321,11 @@
     }
   ],
   "leads": {
-    "newest": "https://www.boxingscene.com/articles/dazn-continue-japanese-expansion-through-junto-nakatani-and-teiken-promotions",
+    "newest": "https://bloodyelbow.com/2026/12/01/rizin-announce-the-passing-of-mma-fighter-sho-sekihara-after-he-was-hospitalized-following-recent-loss/",
     "mostCovered": "https://www.mmafighting.com/ufc/523921/justin-gaethje-ilia-topuria-has-no-chance-of-getting-ufc-championship-rematch-next"
   },
   "deduplication": {
-    "checkedAt": "2026-12-01T09:44:10.877150+00:00",
+    "checkedAt": "2026-12-01T10:13:13.602160+00:00",
     "removedArticles": 2,
     "removedResultReports": 0,
     "examples": [

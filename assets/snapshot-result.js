@@ -369,12 +369,11 @@
       '<p class="sb-note">Age is on fight night. Height, reach and stance are today’s figures listed by UFCStats. — means not listed.</p></section>';
   }
 
-  // Hero: borderless cutouts on a dark stage. sides: [{ name, record, note, fig: {cutout|photo}, initials }].
-  function figHTML(side, i, lost) {
+  // Hero: the standard cut-outs (owner decision 7, 1 Dec 2026) on a dark stage at 192x240, the loser shown exactly like the
+  // winner (the Won / Lost tags say who won). sides: [{ name, record, note, fig: {cutout}, initials }]. None: empty space.
+  function figHTML(side, i) {
     const fig = side.fig || {};
-    if (fig.cutout) return '<img class="sr-cut sr-' + (i ? 'b' : 'a') + (lost ? ' is-lost' : '') + '" src="' + esc(fig.cutout) + '" alt="' + esc(side.name) + '" decoding="async" onerror="this.remove()">';
-    return '<span class="sr-ph sr-' + (i ? 'b' : 'a') + '" aria-hidden="true"><b>' + esc(side.initials || '') + '</b>' +
-      (fig.photo ? '<img src="' + esc(fig.photo) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</span>';
+    return fig.cutout ? '<img class="befn-std befn-std-m sr-cut sr-' + (i ? 'b' : 'a') + '" src="' + esc(fig.cutout) + '" alt="' + esc(side.name) + '" width="192" height="240" decoding="async" onerror="this.remove()">' : '';
   }
   // h: { winner, chip: [billing, division, rounds], kicker, headline, sub }
   function heroHTML(sides, h) {
@@ -384,7 +383,7 @@
       '<b class="sr-name">' + esc(s.name) + '</b><span class="sr-rec">' + esc(s.record || '—') + (s.note ? '<small>' + esc(s.note) + '</small>' : '') + '</span></div>';
     return '<div class="sr-hero' + (won === null ? ' is-even' : '') + '"><div class="sr-top">' + (h.kicker ? '<span class="sr-k">' + esc(h.kicker) + '</span>' : '') +
       '<span class="sr-w">' + esc(h.headline || '') + '</span>' + (h.sub ? '<span class="sr-m">' + esc(h.sub) + '</span>' : '') + '</div>' +
-      '<div class="sr-stage"><span class="sr-glow sr-a"></span><span class="sr-glow sr-b"></span>' + figHTML(sides[0], 0, won === 1) + figHTML(sides[1], 1, won === 0) + '<span class="sr-fade"></span>' +
+      '<div class="sr-stage"><span class="sr-glow sr-a"></span><span class="sr-glow sr-b"></span>' + figHTML(sides[0], 0) + figHTML(sides[1], 1) + '<span class="sr-fade"></span>' +
       '<div class="sr-names">' + info(sides[0], 0) + '<span class="sr-vs" aria-hidden="true">VS</span>' + info(sides[1], 1) + '</div></div>' +
       ((h.chip || []).filter(Boolean).length ? '<div class="sr-chipline">' + h.chip.filter(Boolean).map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') + '</div>';
   }
@@ -393,7 +392,7 @@
   function videoHTML(clip, sides, labels, winner) {
     if (!clip || !/^[\w-]{11}$/.test(clip.id || '')) return '';
     const label = (labels && labels[clip.kind]) || 'Watch the highlights';
-    const img = (s, i) => s.fig && s.fig.cutout ? '<img class="sr-vimg sr-' + (i ? 'b' : 'a') + (winner === 0 || winner === 1 ? (winner === i ? '' : ' is-lost') : '') + '" src="' + esc(s.fig.cutout) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '';
+    const img = (s, i) => s.fig && s.fig.cutout ? '<img class="befn-std sr-vimg sr-' + (i ? 'b' : 'a') + '" src="' + esc(s.fig.cutout) + '" alt="" width="192" height="240" loading="lazy" decoding="async" onerror="this.remove()">' : '';
     const title = clip.title || (sides[0].name + ' vs ' + sides[1].name);
     return '<section class="sr-video" aria-label="Fight video"><div class="sr-vlab"><h3 class="sr-h3">' + esc(label) + '</h3><span>' + esc(clip.publisher || 'UFC') + '</span></div>' +
       '<div class="sr-vwrap"><button type="button" class="befn-finish-play sr-vid" data-finish-id="' + esc(clip.id) + '" data-finish-title="' + esc(title) + '" aria-label="' + esc(label + ': ' + title) + '">' +

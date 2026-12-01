@@ -106,21 +106,27 @@ assert.deepStrictEqual(A.nextTitleFight(evs, 'mma', 'Joshua Van', now), { date: 
 assert.strictEqual(A.nextTitleFight(evs, 'mma', 'Ciryl Gane', now), null);
 const vanHTML = A.carouselHTML(A.mmaSlides({ champions: [mmaChamps[1]], now, events: evs, regs: {} }), { title: 'UFC champions' });
 assert(vanHTML.includes('Next title fight') && vanHTML.includes('vs Manel Kape') && vanHTML.includes('Sat 30 Jan 2027') && vanHTML.includes('Reported'));
-// Figure fallback order: full-body cut-out (right sport, attested), then the sport's cut-out, then the portrait, then initials.
+// Figure order (owner decision 7, 1 Dec 2026): full-body cut-out (right sport, attested), then the sport's standard
+// cut-out (assets/cutout-std.js), else an empty space: no portrait photo, no initials.
+const Std = require('../assets/cutout-std.js');
+Std._take({ version: 1, dir: 'assets/img/cutouts-std/', ufc: ['wrong-sport', 'no-attest', 'not-kept'], boxing: ['michal-cieslak'], mma: [], champion: [] });
+globalThis.window = globalThis.window || {}; globalThis.BEFNCutoutStd = Std; window.BEFNCutoutStd = Std;
 const portrait = n => n === 'Has Photo' ? 'assets/img/ufc/has-photo-portrait.webp' : '';
 const regs = { fullbody: { 'full-body': { ok: true, sport: 'ufc', attestation: 'owner, 2026-11-25: mine' }, 'wrong-sport': { ok: true, sport: 'boxing', attestation: 'owner, 2026-11-25: mine' },
   'no-attest': { ok: true, sport: 'ufc' }, 'not-kept': { ok: false, sport: 'ufc', attestation: 'x' } },
-  cutouts: { 'full-body': { ok: true }, 'wrong-sport': { ok: true }, 'no-attest': { ok: true }, 'not-kept': { ok: true }, 'bad-cut': { ok: false } } };
+  cutouts: { 'full-body': { ok: true }, 'wrong-sport': { ok: true }, 'no-attest': { ok: true }, 'not-kept': { ok: true }, 'bad-cut': { ok: false }, 'has-photo': { ok: true } } };
 assert.deepStrictEqual(A.figureFor('Full Body', 'ufc', regs, portrait), { kind: 'full', url: 'assets/img/fullbody-cutouts/full-body.webp' });
 for (const n of ['Wrong Sport', 'No Attest', 'Not Kept']) assert.strictEqual(A.figureFor(n, 'ufc', regs, portrait).kind, 'cut', n);
-assert.strictEqual(A.figureFor('Wrong Sport', 'ufc', regs, portrait).url, 'assets/img/ufc-cutouts/wrong-sport.webp');
+assert.strictEqual(A.figureFor('Wrong Sport', 'ufc', regs, portrait).url, 'assets/img/cutouts-std/ufc/wrong-sport.webp');
 assert.strictEqual(A.figureFor('Wrong Sport', 'boxing', regs, portrait).url, 'assets/img/fullbody-cutouts/wrong-sport.webp');
 assert.strictEqual(A.figureFor('Bad Cut', 'boxing', { cutouts: regs.cutouts }, portrait).kind, 'none');
-assert.deepStrictEqual(A.figureFor('Has Photo', 'ufc', regs, portrait), { kind: 'photo', url: 'assets/img/ufc/has-photo-portrait.webp' });
+assert.strictEqual(A.figureFor('Has Photo', 'ufc', regs, portrait).kind, 'none', 'no standard cut-out: no portrait photo');
 assert.deepStrictEqual(A.figureFor('Nobody Atall', 'ufc', {}, null), { kind: 'none', url: '', initials: 'NA' });
-assert.strictEqual(A.figureFor('Michał Cieślak', 'boxing', { cutouts: { 'michal-cieslak': { ok: true } } }).url, 'assets/img/boxing-cutouts/michal-cieslak.webp', 'register keys spell out ł');
+assert.strictEqual(A.figureFor('Michał Cieślak', 'boxing', { cutouts: { 'michal-cieslak': { ok: true } } }).url, 'assets/img/cutouts-std/boxing/michal-cieslak.webp', 'register keys spell out ł');
 const figHTML = A.carouselHTML([{ division: 'D', name: 'A B', eyebrow: 'D champion', href: '', figure: { kind: 'none', initials: 'AB' }, stats: [], next: null, form: null, holders: null }], { title: 'T' });
-assert(figHTML.includes('fa-cs-fig is-none') && figHTML.includes('>AB<') && !figHTML.includes('<img'));
+assert(figHTML.includes('fa-cs-fig is-none') && !figHTML.includes('>AB<') && !figHTML.includes('<img'), 'an empty space, no initials');
+const cutHTML = A.carouselHTML([{ division: 'D', name: 'A B', eyebrow: 'D champion', href: '', figure: { kind: 'cut', url: 'assets/img/cutouts-std/ufc/a-b.webp' }, stats: [], next: null, form: null, holders: null }], { title: 'T' });
+assert(cutHTML.includes('class="befn-std befn-std-l" width="224" height="280"'), 'the large standard size');
 // Boxing: the figure holds the most belts; a tie goes to the longest reign; regular titles count only when no one holds a full belt.
 const box = A.boxingSlides({ now, events: [], regs: {}, portrait: () => '', champions: [
   { division: 'Cruiserweight', belts: { WBA: [{ name: 'Two Belts', days: '189 days', status: '· Super', defences: 0 }, { name: 'Reg Holder', days: '956 days', status: '· Regular' }],

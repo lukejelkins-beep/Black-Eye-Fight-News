@@ -13,6 +13,7 @@ Start here. These files are the shared memory for how Black Eye Fight News is de
 | [PHONE-CHECKLIST-2026-11-28-sumo.md](PHONE-CHECKLIST-2026-11-28-sumo.md) | Real-phone and Safari checks for the 28 Nov Sumo work (Chromium-only testing until then) | The owner runs it, or a new Sumo change needs a phone check |
 | [DECISIONS.md](DECISIONS.md) | Dated log of decisions, newest first | Any decision is made, however small |
 | [BOXING-PHOTOS-WANTED.md](BOXING-PHOTOS-WANTED.md) | Checklist of the 66 boxers on the site with no photo, champions first, for the owner to supply | A photo is added (tick it) or the roster changes |
+| [UFC-PHOTOS-WANTED.md](UFC-PHOTOS-WANTED.md) | UFC fighters whose standard cut-out is soft or dropped by eye, for the owner to supply better photos | A photo is added (tick it) |
 | [BOXING-IMAGE-CACHE-SCOPE.md](BOXING-IMAGE-CACHE-SCOPE.md) | Proposal for a boxing photo library, with the priority list in `boxing-photo-priority.csv` | The owner answers its rights questions, or the library starts |
 
 Rules for these files: short, specific, dated. If a rule here conflicts with `AGENTS.md` on data, certification or release safety, `AGENTS.md` wins.

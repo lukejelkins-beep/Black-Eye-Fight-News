@@ -284,6 +284,12 @@
 #main .fa-ch-pic:not(.is-belt){border-radius:12px}
 #main .fa-ch-body{padding:2px 2px 10px}
 @media (min-width:900px){#main .fa-ch-pic.is-belt{height:160px}}
+/* Standard cut-outs (owner decision 7, 1 Dec 2026): carousel 224x280, champion tiles 96x120, no initials disc. */
+#main .fa-cs-fig.is-cut{height:280px}
+#main .fa-cs-fig.is-none{height:280px}
+#main .fa-ch-pic.is-std{height:120px;background:none;border-radius:0}
+#main .fa-ch-pic.is-std img.befn-std{width:96px!important;height:120px!important}
+@media (min-width:900px){#main .fa-cs-fig.is-cut,#main .fa-cs-fig.is-none{height:280px}}
 /* Result chips say how the fight ended (owner, 1 Dec 2026): KO, TKO, SUB, DEC, so they size to their word and wrap. */
 /* One line (owner, 1 Dec 2026): the codes are set in Oswald, the condensed headline face, at the 12 px floor. */
 #main .fa-cs-l5{flex-wrap:nowrap;gap:3px}

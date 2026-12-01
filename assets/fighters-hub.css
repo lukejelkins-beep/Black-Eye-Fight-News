@@ -324,6 +324,26 @@
 .fh-fit{-webkit-mask-image:linear-gradient(#000 64%,transparent 98%);mask-image:linear-gradient(#000 64%,transparent 98%)}
 @media (min-width:900px){.fh-champ-pic.is-fit{width:220px;height:auto;min-height:220px}}
 .fh-fit.is-photo{border-radius:50% 50% 0 0;-webkit-mask-image:radial-gradient(ellipse 46% 60% at 50% 38%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 46% 60% at 50% 38%,#000 70%,transparent 100%)}
+
+/* Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.js): 96x120 on cards and tiles, 192x240 for the
+   champion and the hottest fighter on phones, 224x280 for them on wider screens. No photo, silhouette, grey or mask;
+   an empty space when a fighter has no standard cut-out. Compact list rows carry no picture. */
+.fh-face.befn-std,.fh-face.fh-std-empty{display:block;flex:none;width:96px!important;height:120px!important;max-width:none!important;margin:0!important;filter:none!important}
+.fh-card .fh-pic,.fh-card.is-slip .fh-pic,.fh-nextcard .fh-pic,.fh-next .fh-nextcard .fh-pic,.fh-fire .fh-card .fh-pic{height:120px!important}
+.fh-row-pic{width:96px;flex:0 0 96px;background:none}
+.fh-row-pic:has(>img.fh-fit){min-height:0}
+.fh-tile-pic,.fh-tile.is-top .fh-tile-pic,.fh-pulse .fh-tile-pic,.fh-pulse .fh-tile.is-top .fh-tile-pic{display:flex;justify-content:center;align-items:flex-end;height:120px!important;min-height:0!important}
+.fh-tile.is-top .fh-tile-pic{width:50%}
+.fh-pod.is-top .fh-face.befn-std,.fh-pod.is-top .fh-face.fh-std-empty,.fh-champ-pic .fh-face.befn-std,.fh-champ-pic .fh-face.fh-std-empty{width:192px!important;height:240px!important}
+.fh-champ-pic,.fh-champ-pic.is-fit{width:auto!important;height:auto!important;min-height:0!important}
+.fh-lrow{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"rank name stage" "rank bar bar"}
+.fh-hits a{grid-template-columns:minmax(0,1fr) auto auto}
+@media (max-width:680px){.fh-pod.is-top .fh-face.befn-std,.fh-pod.is-top .fh-face.fh-std-empty{width:96px!important;height:120px!important}}
+@media (min-width:900px){
+ .fh-lrow{grid-template-columns:52px minmax(0,1fr) 140px 200px 90px 80px;grid-template-areas:"rank name stage bar ovr fr"}
+ .fh-pod.is-top .fh-face.befn-std,.fh-pod.is-top .fh-face.fh-std-empty,.fh-champ-pic .fh-face.befn-std,.fh-champ-pic .fh-face.fh-std-empty{width:224px!important;height:280px!important}
+ .fh-pod .fh-face.befn-std,.fh-pod .fh-face.fh-std-empty{width:192px!important;height:240px!important}
+}
 /* Result chips say how the fight ended (owner, 1 Dec 2026): sized to the word, wrapping when needed. */
 /* One line (owner, 1 Dec 2026): codes in Oswald, the condensed headline face, at the 12 px floor. */
 .fh-l5{flex-wrap:nowrap;gap:2px}
