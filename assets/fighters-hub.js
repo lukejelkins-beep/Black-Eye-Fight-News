@@ -26,7 +26,7 @@
   const hits=Object.values(st.data.fighters).filter(f=>fold(f.name).includes(q))
    .sort((a,b)=>(fold(a.name).startsWith(q)?0:1)-(fold(b.name).startsWith(q)?0:1)||(a.rank??99)-(b.rank??99)||a.name.localeCompare(b.name));
   if(!hits.length)return '<p class="fh-note">No UFC fighter matches “'+esc(st.q)+'”.</p>';
-  return '<ul class="fh-hits">'+hits.slice(0,12).map(f=>'<li><a href="'+url(f)+'"><span class="fh-hit-pic">'+img(f)+'</span><span class="fh-hit-body"><b>'+esc(f.name)+'</b>'+
+  return '<ul class="fh-hits">'+hits.slice(0,12).map(f=>'<li><a href="'+url(f)+'"><span class="fh-hit-body"><b>'+esc(f.name)+'</b>'+
    '<span class="fh-meta">'+esc(SHORT(f.division)||"")+(f.champion?" · Champion":f.rank?" · #"+f.rank:"")+(rec(f)?" · "+rec(f):"")+'</span></span>'+
    '<span class="fh-hit-num"><b class="fh-red">'+form(f)+'</b><small>form</small></span><span class="fh-hit-num"><b>'+ovr(f)+'</b><small>rating</small></span></a></li>').join("")+"</ul>"+
    (hits.length>12?'<p class="fh-note">'+hits.length+' matches; showing 12. Type more of the name.</p>':"");
@@ -62,27 +62,16 @@
  const rec=f=>{const r=f.record;if(!r)return "";return r[0]+"–"+r[1]+(r[2]?"–"+r[2]:"")+(r[3]?" ("+r[3]+" NC)":"")+" UFC";};
  const dateText=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}):"";
 
+ // Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.js): every tile shows the fighter's standard
+ // cut-out at one of the three sizes (set in fighters-hub.css), with no photo, silhouette or greyed "slipping" fighter.
+ // A fighter without one leaves the space empty. Compact list rows carry no picture (the rankings mock-up).
  function img(f,cls){
-  const alt=esc(f.name);
-  const c=cls?" "+cls:"";
-  if(st.cuts?.[f.slug]?.ok===true)
-   return '<img class="fh-face'+c+'" src="assets/img/ufc-cutouts/'+esc(f.slug)+'.webp" alt="'+alt+'" loading="lazy">';
-  return '<img class="fh-face is-photo'+c+'" src="assets/img/ufc/'+esc(f.slug)+'-portrait.webp" alt="'+alt+
-   '" loading="lazy" onerror="this.replaceWith(BEFNFightersHub.silhouette(\''+(cls||"")+'\'))">';
+  const S=window.BEFNCutoutStd,u=S?S.first(["ufc","champion"],f.slug,"l"):"";
+  return u?'<img class="befn-std fh-face'+(cls?" "+cls:"")+'" src="'+esc(u)+'" alt="'+esc(f.name)+'" loading="lazy" decoding="async">':'<span class="fh-face fh-std-empty'+(cls?" "+cls:"")+'" aria-hidden="true"></span>';
  }
- // Consistent cut-outs (owner, 28 Nov 2026): the champion card uses the official belt portrait and the division pulse
- // tiles the fighter's cut-out, each scaled so the head is the same size and height (assets/cutout-fit.js). Falls back
- // to the usual image when a cut-out or its measurement is missing.
- function fitImg(f,set,o,cls){
-  const Fit=window.BEFNCutoutFit,file=set==="champion"?st.belts?.[f.slug]:(st.cuts?.[f.slug]?.ok===true?"assets/img/ufc-cutouts/"+f.slug+".webp":"");
-  const style=file&&Fit?Fit.style(set,f.slug,o):"";
-  // No usable cut-out: the portrait it would have been cut from has the same framing, so place it with the typical
-  // fighter measurements (median of the measured cut-outs) and the head still comes out the same size.
-  if(!style&&set==="fighter"&&Fit?.fit&&st.cuts&&st.cuts[f.slug]?.ok!==true)
-   return '<img class="fh-fit is-photo'+(cls?" "+cls:"")+'" src="assets/img/ufc/'+esc(f.slug)+'-portrait.webp" alt="'+esc(f.name)+'" style="'+Fit.fit([400,500,16,159,200],o)+'" loading="lazy" onerror="this.replaceWith(BEFNFightersHub.silhouette(\'\'))">';
-  if(!style)return img(f,cls);
-  return '<img class="fh-fit'+(cls?" "+cls:"")+'" src="'+esc(file)+'" alt="'+esc(f.name)+'" style="'+style+'" loading="lazy">';
- }
+ // The champion card and the division tiles: the champion's standard head-and-shoulders cut-out too (owner, 1 Dec 2026:
+ // "Use their standard head-and-shoulders cut-outs"; the belt shows in Honours).
+ const fitImg=(f,set,o,cls)=>img(f,cls);
  function silhouette(cls){
   const s=document.createElement("span");
   s.className="fh-face fh-none"+(cls?" "+cls:"");s.setAttribute("aria-hidden","true");
@@ -145,7 +134,7 @@
  function dumb(f,up){
   const pos=r=>((r-1)/14*100).toFixed(2)+"%";
   const lo=Math.min(f.rank,f.formRank),gap=Math.abs(f.rank-f.formRank);
-  return '<a class="fh-rv '+(up?"is-up":"is-down")+'" href="'+url(f)+'">'+img(f,up?"":"is-dim")+'<span class="fh-rv-body">'+
+  return '<a class="fh-rv '+(up?"is-up":"is-down")+'" href="'+url(f)+'">'+'<span class="fh-rv-body">'+
    '<span class="fh-rv-top"><b>'+esc(f.name)+'</b><span>'+(up?"▲ ":"▼ ")+gap+" places</span></span>"+
    '<span class="fh-track" aria-hidden="true"><i class="fh-line"></i><i class="fh-span" style="left:'+pos(lo)+";width:"+(gap/14*100).toFixed(2)+'%"></i>'+
    '<i class="fh-ring" style="left:'+pos(f.rank)+'"></i><i class="fh-dot" style="left:'+pos(f.formRank)+'"></i></span>'+
@@ -179,7 +168,7 @@
  function slippingHTML(list){
   if(!list.length)return "";
   return '<section class="fh-sec">'+head("Slipping")+'<div class="fh-rail fh-slip">'+
-   list.map(f=>'<a class="fh-card is-slip" href="'+url(f)+'"><span class="fh-pic">'+img(f,"is-dim")+'</span><span class="fh-body">'+
+   list.map(f=>'<a class="fh-card is-slip" href="'+url(f)+'"><span class="fh-pic">'+img(f)+'</span><span class="fh-body">'+
     '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta is-blue">'+esc(SHORT(f.division))+" · UFC #"+f.rank+"</span>"+
     '<span class="fh-meta">'+esc(f.why?.[0]||"")+'</span><span class="fh-meta">Form '+form(f)+" · Rating "+ovr(f)+"</span></span></a>").join("")+
    "</div></section>";
@@ -259,10 +248,9 @@
   const moved=f.formRank&&f.rank&&!f.champion?'<span class="fh-mv fh-mvtext'+mvClass+'">'+glyph+"UFC #"+f.rank+" → Form #"+f.formRank+"</span>":"";
   const bar=fire?"is-fire":f.stage==="Slipping"?"is-slip":"";
   if(!f.certified)
-   return '<a class="fh-lrow" href="'+url(f)+'"><span class="fh-lrank">'+rk+"</span>"+'<span class="fh-lpic">'+img(f)+"</span>"+
+   return '<a class="fh-lrow" href="'+url(f)+'"><span class="fh-lrank">'+rk+"</span>"+
     '<span class="fh-lname"><b>'+esc(f.name)+'</b><span class="fh-meta">Form not shown until this record is certified</span></span></a>';
   return '<a class="fh-lrow'+(f.stage==="Slipping"?" is-slip":"")+(f.champion?" is-champ":"")+'" href="'+url(f)+'"><span class="fh-lrank">'+rk+"</span>"+
-   '<span class="fh-lpic">'+img(f,f.stage==="Slipping"?"is-dim":"")+"</span>"+
    '<span class="fh-lname"><b>'+esc(f.name)+"</b>"+last5(f)+moved+"</span>"+
    '<span class="fh-lstage">'+chip(f)+"</span>"+
    '<span class="fh-lbar"><i><i class="'+bar+'" style="width:'+(f.form||0)+'%"></i></i><span class="'+(fire?"fh-red":cool?"is-blue":"")+'">'+
@@ -322,7 +310,7 @@
   Promise.all([fetch("data/ufc-fighter-form.json").then(r=>r.ok?r.json():null).catch(()=>null),
    fetch("data/ufc-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null),
    fetch("data/ufc-champion-photo-register.json").then(r=>r.ok?r.json():null).catch(()=>null),
-   window.BEFNCutoutFit?window.BEFNCutoutFit.load():null]).then(([f,c,b])=>{
+   window.BEFNCutoutFit?window.BEFNCutoutFit.load():null,window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([f,c,b])=>{
    st.loading=false;st.data=f&&f.fighters?f:null;st.cuts=c?.cutouts||{};
    st.belts={};for(const p of b?.photos||[]){const file=p?.cutout?.file;if(p?.slug&&/^assets\/img\/ufc-champions\/cutout\/[a-z0-9-]+\.webp$/.test(file||""))st.belts[p.slug]=file;}
    document.querySelectorAll("[data-befn-fighters-hub]").forEach(render);

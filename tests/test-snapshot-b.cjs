@@ -75,20 +75,19 @@ lines = B.analysisLines(null, null, names, today);
 assert.strictEqual(lines.length, 2);
 assert.ok(/no measured fight data/.test(lines[0].text));
 
-// html: escapes names, cutout first then photo then initials, tape rows, hidden when empty
-const sides = [{ name: 'A <b>', record: '11-5', form: ['W', 'L', 'W'], fig: { cutout: 'assets/img/ufc-cutouts/a.webp' } },
+// html: escapes names, the standard cut-out or an empty space (owner decision 7, 1 Dec 2026), tape rows, hidden when empty
+const sides = [{ name: 'A <b>', record: '11-5', form: ['W', 'L', 'W'], fig: { cutout: 'assets/img/cutouts-std/ufc/a.webp' } },
   { name: 'Bo Lee', record: '5-0', form: [], fig: { photo: 'assets/img/ufc/bo-lee-thumb.webp' } }];
 const out = B.tapeHTML(sides, fighter({}, { heightIn: 75 }), fighter({}, { heightIn: 72 }), { esc, today, division: 'Light Heavyweight' });
 assert.ok(out.includes('A &lt;b&gt;') && !out.includes('A <b>'));
-assert.ok(out.includes('class="sb-cut" src="assets/img/ufc-cutouts/a.webp"'));
-assert.ok(out.includes('sb-fig-photo') && out.includes('bo-lee-thumb.webp'));
+assert.ok(out.includes('class="befn-std sb-cut" src="assets/img/cutouts-std/ufc/a.webp"'));
+assert.ok(!out.includes('bo-lee-thumb.webp') && !out.includes('sb-disc'), 'no photo in a disc');
 assert.ok(out.includes('Light\u00a0Heavyweight') && out.includes('6′3″') && out.includes('is-lead'));
 assert.ok(!out.includes('Listed weight is as shown'), 'weight note only when a weight row exists');
 assert.ok(B.tapeHTML(sides, fighter({}, { weightLb: 205 }), fighter({}), { esc, today }).includes('Listed weight is as shown'));
-assert.ok(B.figureHTML(null, 'Jo Smith', esc).includes('<b>JS</b>'));
-// A cutout with a country shows the flag in the disc; without one the disc stays plain red.
-assert.ok(B.figureHTML({ cutout: 'c.webp', flag: 'assets/img/flags/au.svg' }, 'A B', esc).includes('class="sb-flag" src="assets/img/flags/au.svg"'));
-assert.ok(!B.figureHTML({ cutout: 'c.webp', flag: '' }, 'A B', esc).includes('sb-flag'));
+assert.strictEqual(B.figureHTML(null, 'Jo Smith', esc), '<span class="sb-fig befn-std-face" aria-hidden="true"></span>', 'no cut-out: an empty space, no initials');
+assert.ok(!B.figureHTML({ cutout: 'assets/img/cutouts-std/ufc/c.webp', flag: 'assets/img/flags/au.svg' }, 'A B', esc).includes('sb-flag'), 'no flag disc');
+assert.ok(!B.figureHTML({ cutout: 'assets/img/ufc-cutouts/c.webp' }, 'A B', esc).includes('<img'), 'only standard files');
 const noRows = B.tapeHTML(sides, fighter(), fighter(), { esc, today });
 assert.ok(!noRows.includes('sb-rows'), 'no empty table');
 assert.ok(B.analysisHTML([], { esc }).includes('No large gaps'));
@@ -108,9 +107,7 @@ console.log('snapshot-b: ok');
   assert.ok(html.includes('<p class="sb-chip">Main event · Flyweight · 5 rounds · Reported</p>'), 'billing said once, each part kept whole');
   assert.ok(html.includes('class="sb-vs"') && html.includes('<em>#3</em>'));
   assert.ok(html.includes('sb-row has-bars') && html.includes('style="width:100%"'));
-  // a photo that fails to load leaves the initials showing, not an empty disc
-  const photo = B.figureHTML({ photo: 'x.webp' }, 'Mairon Santos', esc);
-  assert.ok(photo.indexOf('<b>MS</b>') < photo.indexOf('<img') && photo.indexOf('<b>MS</b>') > photo.indexOf('sb-disc'));
+  assert.ok(!B.figureHTML({ photo: 'x.webp' }, 'Mairon Santos', esc).includes('<img'), 'a photo is not shown in a disc');
 }
 console.log('snapshot-b face-off: ok');
 
@@ -132,15 +129,15 @@ console.log('snapshot-b result: ok');
 // Boxing face-off (24 Nov 2026): figure choice, stance, KO split, initials prefix, and a stance-only tape.
 {
   const reg = { 'tyson-fury': { ok: true }, 'adam-azim': { ok: false } };
-  assert.deepStrictEqual(B.boxingFigure('tyson-fury', reg, ''), { cutout: 'assets/img/boxing-cutouts/tyson-fury.webp', flag: '' });
-  assert.deepStrictEqual(B.boxingFigure('saul-alvarez', reg, 'assets/img/boxing/tyson-fury-thumb.webp').cutout, 'assets/img/boxing-cutouts/tyson-fury.webp', 'held row photo gives the register id');
-  assert.deepStrictEqual(B.boxingFigure('adam-azim', reg, 'assets/img/boxing/adam-azim-thumb.webp'), { photo: 'assets/img/boxing/adam-azim-thumb.webp' }, 'a dropped cutout falls back to the row photo');
-  assert.deepStrictEqual(B.boxingFigure('x', null, 'https://example.com/a.jpg'), { photo: 'https://example.com/a.jpg' });
-  assert.strictEqual(B.boxingFigure('x', reg, ''), null, 'no photo: initials');
-  assert.strictEqual(B.boxingFigure('x', reg, 'javascript:alert(1)'), null);
-  assert.strictEqual(B.boxingFigure('x', reg, 'http://example.com/a.jpg'), null, 'https only');
+  const Std = require('../assets/cutout-std.js');
+  Std._take({ version: 1, dir: 'assets/img/cutouts-std/', ufc: [], boxing: ['tyson-fury'], mma: [], champion: [] });
+  globalThis.window = globalThis.window || {}; window.BEFNCutoutStd = Std;
+  assert.deepStrictEqual(B.boxingFigure('tyson-fury', reg, ''), { cutout: 'assets/img/cutouts-std/boxing/tyson-fury.webp', flag: '' });
+  assert.deepStrictEqual(B.boxingFigure('saul-alvarez', reg, 'assets/img/boxing/tyson-fury-thumb.webp').cutout, 'assets/img/cutouts-std/boxing/tyson-fury.webp', 'held row photo gives the register id');
+  assert.strictEqual(B.boxingFigure('adam-azim', reg, 'assets/img/boxing/adam-azim-thumb.webp'), null, 'a dropped cut-out leaves the space empty, no row photo');
+  assert.strictEqual(B.boxingFigure('x', null, 'https://example.com/a.jpg'), null);
+  assert.strictEqual(B.boxingFigure('x', reg, ''), null, 'no cut-out: empty');
   assert.strictEqual(B.boxingFigure('x', reg, 'assets/img/../../secret.webp'), null);
-  assert.ok(B.figureHTML({ photo: 'https://example.com/a.jpg' }, 'A B', esc).includes('referrerpolicy="no-referrer"'));
   assert.strictEqual(B.stanceOf('Stance: Orthodox Promotion: Matchroom'), 'Orthodox');
   assert.strictEqual(B.stanceOf('Stance: SOUTHPAW'), 'Southpaw');
   assert.strictEqual(B.stanceOf('Promotion: PBC'), '');

@@ -173,3 +173,27 @@
 #main .sov-chp.is-fit{position:relative;overflow:hidden;display:block;width:78px;height:90px;flex:none}
 #main .sov-fit.is-photo{-webkit-mask-image:radial-gradient(ellipse 50% 62% at 50% 40%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 62% at 50% 40%,#000 72%,transparent 100%)}
 #main .sov-chp.is-none{width:78px;height:90px;border-radius:50% 50% 0 0;font-size:20px;letter-spacing:.02em}
+
+/* Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.css): one crop, head size and chest fade in three
+   sizes, no disc, frame or greyed loser; a fighter without one leaves the space empty. */
+#main .sov-res.is-std{display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:end;gap:0 10px;padding:0}
+#main .sov-res.is-std>div{align-self:center;padding:10px 0}
+#main .sov-up-art:not(.is-poster){position:relative;height:240px;display:block}
+#main .sov-up-art .sov-pc{position:absolute;bottom:0;height:240px}
+#main .sov-up-art .sov-pc.is-a{left:8px}#main .sov-up-art .sov-pc.is-b{right:8px}
+#main .sov-cast{height:280px}
+#main .sov-cast .befn-std-slot{margin:0 -24px}
+#main .sov-ch .sov-chp.befn-std-slot{width:96px;height:120px;align-self:flex-end}
+#main .sov-spot-stage{height:300px}
+#main .sov-spot-f,#main .sov-spot-f img.befn-std{height:280px}
+#main .sov-spot-f.is-l{transform:translateX(calc(-50% - 240px)) scale(.4286)}#main .sov-spot-f.is-r{transform:translateX(calc(-50% + 240px)) scale(.4286)}
+#main .sov-spot-f.is-ll{transform:translateX(calc(-50% - 360px)) scale(.4286)}#main .sov-spot-f.is-rr{transform:translateX(calc(-50% + 360px)) scale(.4286)}
+#main .sov-spot-nav{top:120px}
+#main .fp-sc img.befn-std{width:192px!important;height:240px!important;max-width:none}
+@media (max-width:760px){
+ #main .sov-spot-stage{height:300px}#main .sov-spot-f{height:280px}
+ #main .sov-spot-f.is-l{transform:translateX(calc(-50% - 132px)) scale(.4286)}#main .sov-spot-f.is-r{transform:translateX(calc(-50% + 132px)) scale(.4286)}
+ #main .sov-spot-f.is-ll{transform:translateX(calc(-50% - 220px)) scale(.4286)}#main .sov-spot-f.is-rr{transform:translateX(calc(-50% + 220px)) scale(.4286)}
+ #main .sov-spot-nav{top:120px}
+ #main .fp-sc{min-height:240px}
+}

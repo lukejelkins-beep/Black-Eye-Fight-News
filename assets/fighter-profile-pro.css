@@ -442,3 +442,7 @@
 .bsp-bonus-est{min-width:64px;text-align:right;font-weight:800;color:var(--pro-text)}
 .bsp-bonus-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:720px){.bsp-bonus-tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+/* Standard cut-outs on the bonus list (owner decision 7, 1 Dec 2026): 96x120, no initials disc, empty when none. */
+.bsp-bonus-list li{padding-right:110px;min-height:128px}
+.bsp-cut,.bsp-cut.is-none,.bsp-cut.befn-std{position:absolute;right:6px;bottom:0;width:96px!important;height:120px!important;background:none!important;border-radius:0!important}
+@media(max-width:560px){.bsp-bonus-list li{padding-right:106px}.bsp-cut,.bsp-cut.is-none{width:96px}.bsp-cut{height:120px}}

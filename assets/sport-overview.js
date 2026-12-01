@@ -38,10 +38,17 @@
   const ownLink = (h, u) => /^(#[a-z0-9/_-]*|sumo(-[a-z]+)?\.html(#[a-z0-9/_-]*)?)$/i.test(String(u)) ? String(u) : h.safeURL(u);
   const ownSrc = (h, u) => /\.\./.test(String(u)) ? '#' : /^assets\/(img|sumo-photos)\/[a-z0-9_/-]+\.webp$/i.test(String(u)) ? String(u) : h.safeURL(u);
   const img = (h, url, cls, alt) => '<img class="' + cls + '" src="' + ownSrc(h, url) + '" alt="' + h.esc(alt || '') + '" loading="lazy" decoding="async">';
-  function face(h, name, cutouts, cls) {
-    const url = thumbURL(name, h) || cutoutURL(name, cutouts);
-    return url ? img(h, url, 'sov-f ' + (cls || ''), '') : '<span class="sov-f is-none ' + (cls || '') + '" aria-hidden="true">' + h.esc(initials(name)) + '</span>';
+  /* Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.js). ctx.cutouts holds only fighters with a
+     standard cut-out (BEFNCutoutStd.remap), so cutoutURL is the 400x500 file; stdPic draws one of the three sizes
+     (s 96x120, m 192x240, l 224x280) with no disc, frame or greyed loser. With none the slot stays, empty. */
+  const STD = { s: [96, 120], m: [192, 240], l: [224, 280] };
+  function stdPic(h, name, cutouts, size, cls, alt) {
+    const k = slug(name), c = cutouts && cutouts[k], wh = STD[size] || STD.s;
+    const u = c && c.ok === true && c.set ? c.dir + k + (size === 's' ? '-sm' : '') + '.webp' : '';
+    return '<span class="befn-std-slot befn-std-slot-' + (STD[size] ? size : 's') + (cls ? ' ' + cls : '') + '">' + (u ? '<img class="befn-std befn-std-' + (STD[size] ? size : 's') +
+      '" src="' + ownSrc(h, u) + '" alt="' + h.esc(alt || '') + '" width="' + wh[0] + '" height="' + wh[1] + '" loading="lazy" decoding="async">' : '') + '</span>';
   }
+  const face = (h, name, cutouts, cls) => stdPic(h, name, cutouts, 's', 'sov-rf' + (cls ? ' ' + cls : ''));
 
   /* ---------- data ---------- */
   function upcoming(events, area, now) {
@@ -187,7 +194,7 @@
         h.esc(poster.alt) + '" loading="eager" decoding="async"' +
         (poster.width && poster.height ? ' width="' + Number(poster.width) + '" height="' + Number(poster.height) + '"' : '') + '>' +
         (poster.credit ? '<figcaption>' + h.esc(poster.credit) + '</figcaption>' : '') + '</figure>'
-      : (pics.length ? '<div class="sov-cast">' + pics.map(u => img(h, u, '', '')).join('') + '</div>' : '');
+      : (pics.length ? '<div class="sov-cast">' + names.filter(n => cutoutURL(n, ctx.cutouts)).map(n => stdPic(h, n, ctx.cutouts, 'l')).join('') + '</div>' : '');
     // With a poster: poster on top, edge to edge, details below (owner, 25 Nov 2026). Otherwise as before.
     const isPoster = art.startsWith('<figure');
     return '<section class="sov-hero' + (isPoster ? ' has-poster' : art ? '' : ' is-flat') + '">' + (isPoster ? art : '') + '<div class="sov-hero-copy"><div class="sov-k">' + h.esc(kicker.filter(Boolean).join(' · ')) + '</div>' +
@@ -202,8 +209,8 @@
       const first = o.winner || a, second = o.winner ? o.loser : c;
       const line = o.winner ? '<b class="befn-nm">' + h.esc(o.winner) + '</b> beat <span class="befn-nm">' + h.esc(o.loser) + '</span>' : '<b>' + h.esc(a) + '</b> and <b>' + h.esc(c) + '</b>';
       const how = methodShort(b.method) + (o.winner && b.round ? ' R' + b.round : '');
-      return '<article class="sov-res"><span class="sov-pair">' + face(h, first, ctx.cutouts) + face(h, second, ctx.cutouts, 'is-l') + '</span><div><span class="sov-ev">' + h.esc(fmt(e.date) + ' · ' + (e.name || b.event || '')) + '</span>' +
-        '<strong>' + line + '</strong><span class="sov-m">' + h.esc(how + (b.division ? ' · ' + b.division : '')) + '</span></div></article>';
+      return '<article class="sov-res is-std">' + face(h, first, ctx.cutouts) + '<div><span class="sov-ev">' + h.esc(fmt(e.date) + ' · ' + (e.name || b.event || '')) + '</span>' +
+        '<strong>' + line + '</strong><span class="sov-m">' + h.esc(how + (b.division ? ' · ' + b.division : '')) + '</span></div>' + face(h, second, ctx.cutouts) + '</article>';
     });
     return rows.length ? '<section class="sov-blk">' + head(h, 'Latest results', ['#results', 'All results']) + '<div class="sov-grid2">' + rows.join('') + '</div></section>' : '';
   }
@@ -212,7 +219,7 @@
     const cards = upcoming(ctx.events, area, ctx.now).slice(0, 6).map(e => {
       const b = e.bouts[0], n = daysUntil(e.date, ctx.now);
       const note = String(b.note || '').split('·')[0].trim();
-      const sides = b.fighters.map(name => { const c = cutoutURL(name, ctx.cutouts); return '<span class="sov-pc">' + (c ? img(h, c, '', name) : face(h, name, null, 'is-big')) + '</span>'; }).join('');
+      const sides = b.fighters.map((name, i) => stdPic(h, name, ctx.cutouts, 'm', 'sov-pc is-' + (i ? 'b' : 'a'), name)).join('');
       const poster = heldPoster(h, e);
       const art = poster
         ? '<span class="sov-up-art is-poster"><img class="sov-poster-bg" src="' + poster.src + '" alt="" aria-hidden="true"><img class="sov-up-poster" src="' + poster.src + '" alt="' + h.esc(poster.alt) + '" loading="lazy" decoding="async"></span>'
@@ -268,10 +275,10 @@
   function championSpotlight(h, ctx, list) {
     const n = list.length, still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const figs = list.map((c, j) => {
-      const o = spotOffset(j, 0, n), cut = championCutoutURL(c.name, ctx.championPhotos), photo = cut ? '' : championPhotoURL(c.name, ctx.championPhotos);
-      const pic = cut || photo ? '<img src="' + ownSrc(h, cut || photo) + '" alt="' + h.esc(c.name + ', UFC ' + c.division + ' champion') + '"' + (Math.abs(o) > 1 ? ' loading="lazy"' : '') + ' decoding="async" draggable="false">'
-        : '<span class="sov-spot-none">' + h.esc(initials(c.name)) + '</span>';
-      return '<a class="sov-spot-f ' + spotClass(o) + (cut ? '' : ' is-photo') + '" data-spot-i="' + j + '" href="' + ownLink(h, '#fighter/ufc--' + slug(c.name)) + '"' +
+      // Owner, 1 Dec 2026: "Use their standard head-and-shoulders cut-outs" (the belt shows in Honours); none: empty.
+      const o = spotOffset(j, 0, n), cut = cutoutURL(c.name, ctx.cutouts) || (root.BEFNCutoutStd ? root.BEFNCutoutStd.url('champion', slug(c.name), 'l') : '');
+      const pic = cut ? '<img class="befn-std befn-std-l" src="' + ownSrc(h, cut) + '" alt="' + h.esc(c.name + ', UFC ' + c.division + ' champion') + '" width="224" height="280"' + (Math.abs(o) > 1 ? ' loading="lazy"' : '') + ' decoding="async" draggable="false">' : '';
+      return '<a class="sov-spot-f ' + spotClass(o) + '" data-spot-i="' + j + '" href="' + ownLink(h, '#fighter/ufc--' + slug(c.name)) + '"' +
         (o ? ' tabindex="-1" aria-hidden="true"' : '') + ' draggable="false">' + pic + '</a>';
     }).join('');
     const infos = list.map((c, j) => '<div class="sov-spot-info" data-spot-info="' + j + '"' + (j ? ' hidden' : '') + '><span class="sov-spot-div">' + h.esc(c.division) + ' champion</span>' +
@@ -344,36 +351,16 @@
     }, 5000);
   }
 
-  /* Consistent champion pictures (owner, 28 Nov 2026): the head is the same size and height in every tile. A cut-out
-     is placed by its measured head; a photograph with no usable cut-out by the face found in it, covering the slot
-     (assets/cutout-fit.js, data/ufc-cutout-head-metrics.json). '' when nothing is measured: the tile keeps its picture. */
-  const SLOT = { head: 30, crown: 10, box: [78, 90] };
-  function fittedChampion(h, name, cutouts) {
-    const Fit = root.BEFNCutoutFit;
-    if (!Fit || !Fit.ready || !Fit.ready()) return '';
-    const k = slug(name), c = cutouts && cutouts[k];
-    const wrap = (src, style, cls) => '<span class="sov-chp is-fit"><img class="' + cls + '" src="' + ownSrc(h, src) + '" alt="" style="' + style + '" loading="lazy" decoding="async"></span>';
-    if (c && c.ok === true) {
-      const set = /boxing-cutouts/.test(c.dir || '') ? 'boxer' : 'fighter', st = Fit.style(set, k, { head: SLOT.head, crown: SLOT.crown });
-      return st ? wrap((c.dir || 'assets/img/ufc-cutouts/') + k + '.webp', st, 'sov-fit') : '';
-    }
-    const u = thumbURL(name, h, 'portrait'), m = /^assets\/img\/boxing\/([a-z0-9-]+)-portrait\.webp$/.exec(u);
-    const st = m ? Fit.style('boxerPhoto', m[1], SLOT) : '';
-    return st ? wrap(u, st, 'sov-fit is-photo') : '';
-  }
-
   function championsBlock(h, ctx, area) {
     if (area === 'mma') {
       const list = ((ctx.champions && ctx.champions.mma) || []).filter(c => c && c.name && !/vacant/i.test(c.name));
-      if (list.length && ctx.championPhotos && (ctx.championPhotos.photos || []).length) return championSpotlight(h, ctx, list);
+      if (list.length) return championSpotlight(h, ctx, list);
     }
     const rows = area === 'boxing' ? boxingChampions(ctx.champions && ctx.champions.boxing)
       : ((ctx.champions && ctx.champions.mma) || []).filter(c => c && c.name && !/vacant/i.test(c.name)).map(c => ({ division: c.division, name: c.name, belts: [], others: [] }));
     if (!rows.length) return '';
     const card = c => {
-      const url = cutoutURL(c.name, ctx.cutouts) || thumbURL(c.name, h, 'card') || thumbURL(c.name, h);
-      const fitted = fittedChampion(h, c.name, ctx.cutouts);
-      return '<article class="sov-ch' + (c.undisputed ? ' is-und' : '') + '">' + (fitted || (url ? img(h, url, 'sov-chp', '') : '<span class="sov-chp is-none" aria-hidden="true">' + h.esc(initials(c.name)) + '</span>')) +
+      return '<article class="sov-ch' + (c.undisputed ? ' is-und' : '') + '">' + stdPic(h, c.name, ctx.cutouts, 's', 'sov-chp') +
         '<div><span class="sov-ev">' + h.esc(c.division) + '</span><strong>' + h.esc(c.name) + '</strong>' +
         (c.belts.length ? '<span class="sov-belts">' + c.belts.map(o => '<i>' + h.esc(o) + '</i>').join('') + '</span>' : '') +
         (c.others.length ? '<small>Also: ' + h.esc(c.others.join(', ')) + '</small>' : '') + '</div></article>';
@@ -552,7 +539,7 @@
       const poster = event ? heldPoster(h, event) : null;
       return '<a class="fp-sc fp-' + s + (poster ? ' has-poster' : '') + '" href="' + overviewHref(s) + '"' + areaAttr(s) + '><span class="fp-sc-copy">' + tag(h, s) +
         '<span class="sov-ev">' + h.esc(kicker) + '</span><strong>' + h.esc(title) + '</strong><span>' + h.esc(sub) + '</span><em>' + SPORT[s] + ' overview ›</em></span>' +
-        (poster ? '<img class="fp-sc-poster is-' + poster.orient + '" src="' + poster.src + '" alt="' + h.esc(poster.alt) + '" loading="lazy" decoding="async">' : pic ? img(h, pic, '', '') : '') + '</a>';
+        (poster ? '<img class="fp-sc-poster is-' + poster.orient + '" src="' + poster.src + '" alt="' + h.esc(poster.alt) + '" loading="lazy" decoding="async">' : pic ? img(h, pic, /cutouts-std\//.test(pic) ? 'befn-std befn-std-m' : '', '') : '') + '</a>';
     };
     const out = [];
     for (const s of ['boxing', 'mma']) {
