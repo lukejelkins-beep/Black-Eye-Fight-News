@@ -6,7 +6,7 @@
 .befn-std-slot-s{width:96px;height:120px}
 .befn-std-slot-m{width:192px;height:240px}
 .befn-std-slot-l{width:224px;height:280px}
-img.befn-std{display:block!important;max-width:none!important;object-fit:contain!important;object-position:50% 100%!important;
+img.befn-std{display:block!important;flex:none!important;max-width:none!important;object-fit:contain!important;object-position:50% 100%!important;
  background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;transform:none!important;
  opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important;mix-blend-mode:normal!important}
 img.befn-std-s{width:96px!important;height:120px!important}
@@ -27,3 +27,12 @@ img.befn-std-l{width:224px!important;height:280px!important}
  #main #upcoming-cards-root .upcoming-bout.result-bout-compact .result-contender-right .result-contender-info{grid-column:2;grid-row:2;align-self:start;padding-bottom:14px}
  #main #upcoming-cards-root .upcoming-bout.result-bout-compact .result-contender-info>strong{font-size:13px!important;overflow-wrap:normal!important}
 }
+/* Headline face-off on Fights when a card has no poster (assets/upcoming-cards.js heroPair): two 192x240 cut-outs. */
+#main #upcoming-cards-root #fxc-schedule .fxc-head:not(.has-poster) .fxc-media,#main #upcoming-cards-root #fxc-schedule .fxc-head.is-artwork-missing .fxc-media,
+#main #upcoming-cards-root #fxc-schedule .fxc-pair{height:240px!important}
+#main #upcoming-cards-root #fxc-schedule .fxc-side.is-std{align-items:flex-end;background:none}
+
+#main #upcoming-cards-root #fxc-schedule .fxc-side.is-std{overflow:visible}
+#main #upcoming-cards-root #fxc-schedule .fxc-side.is-std img.befn-std{position:static!important;width:192px!important;height:240px!important;max-width:none!important;transform:none!important}
+#main #upcoming-cards-root #fxc-schedule .fxc-pair:has(.fxc-side.is-std)::after{display:none}
+#main #upcoming-cards-root #fxc-schedule .fxc-pair:has(.fxc-side.is-std) .fxc-vs{position:relative;z-index:2;padding:0 2px}

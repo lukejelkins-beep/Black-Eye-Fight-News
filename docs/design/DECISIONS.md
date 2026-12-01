@@ -2,6 +2,34 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-01 — Standard cut-outs on every remaining page (follow-up to the standard cut-outs PR #683)
+- **Owner:** "Yes, all of them in a follow-up PR" (asked which pages to switch after #683), and for the champion spotlight "Use their standard head-and-shoulders cut-outs" (the belt shows in Honours).
+- **How:** the pages read the standard set through `assets/cutout-std.js`. `BEFNCutoutStd.remap` narrows the merged cut-out registers to fighters with a standard cut-out, so the Overview and front page pick up the standard files without their own lookups. Each place draws one of the three sizes (96×120, 192×240, 224×280); a fighter without one leaves the space empty.
+- **Switched:**
+  - **MMA and boxing Overview and front page:** latest-result rows (winner and loser at 96×120, nothing greyed), the "Coming up" cards with no poster (two 192×240), the hero with no poster (224×280), the boxing champion tiles (96×120) and the "Pick a sport" cards (192×240).
+  - **UFC champion spotlight:** the standard head-and-shoulders cut-out at 224×280 in the centre; the sides are the same picture scaled to 96×120. It no longer needs the belt-portrait register.
+  - **Fight snapshots:**
+    - face-off at 96×120, or 192×240 on wider screens, with no red or flag disc;
+    - result hero at 192×240 with no greyed loser (the Won and Lost tags say who won);
+    - finish-video poster at 96×120, or 192×240 on wider screens.
+  - **Boxing face-off:** standard cut-out or empty, with no row photo in a disc.
+  - **Fights page headline face-off without a poster:** two 192×240 cut-outs; the doubled "VS" is removed.
+  - **Fighters hub:**
+    - cards and tiles at 96×120;
+    - the hottest fighter and the champion card at 192×240, or 224×280 on desktop;
+    - no photo, silhouette or greyed "slipping" fighter.
+    - Compact list rows (rank vs form, the division list, search hits) carry no picture, as in the rankings mock-up. **Owner, 1 Dec 2026: "keep no faces"** in those rows.
+  - **Boxing hub:** 96×120.
+  - **Analysis:** the champions carousel at 224×280 and the champion strip at 96×120, with no portrait photo or initials disc.
+  - **Profile bonus lists:** the opponent at 96×120, empty when there is none.
+- **Current champions are never blank** (owner, 1 Dec 2026, recorded in the entry below): Natália Silva's soft standard cut-out shows in the spotlight, the Fighters hub champion card and the Analysis champions.
+- **Not changed:**
+  - sumo (its own JSA cut-outs, outside decision 7);
+  - the small photo thumbnails in tables (Analysis leaderboards, "How fights ended", 30 px);
+  - the full-body cut-outs in the champions carousel (the owner's drop-folder decision of 25 Nov 2026; none are registered today);
+  - the older "pro" profile hero (not shown since design A; it now reads the standard file too).
+- **Checked:** Chromium at 390 and 1280 px: MMA and boxing Overview, front page, Fighters hub (MMA and boxing), Analysis (MMA and boxing), an upcoming UFC snapshot, a Results snapshot, a boxing snapshot, Fights "Elsewhere" with a no-poster headline, and Charles Oliveira's bonus list. No page errors, no sideways scroll, every switched picture at one of the three sizes. Screenshots in `docs/design/screenshots/standard-cutouts-everywhere-20261201/`. Not checked: Safari, a real phone, the sumo pages (unchanged). Depends on PR #683. — Claude, owner decision 2026-12-01 — awaiting owner "Merge N".
+
 ## 2026-12-01 — Standard cut-outs: one crop, head size and chest fade, in three sizes (results rows, bout rows, profile hero)
 - **Owner:** decision 7 of the MMA site review ("photo-led look everywhere"): every fighter cut-out standardised to one crop, head size and chest fade, in three sizes (96×120, 192×240, 224×280), no circles, frames, mirroring or faded losers; fighters without a cleared cut-out leave the space empty.
 - **How:** new `scripts/standardise-cutouts.py` (the mock-ups' normaliser, built into the pipeline) makes a standard copy of every kept UFC, boxing and MMA cut-out in `assets/img/cutouts-std/` (400×500 and a 192×240 small file), recorded in `data/cutout-standard-register.json` with source, SHA-256, scale, flags, and the source's own credit and rights (IMAGE-GUIDE.md, "Standard cut-outs"). A cut-out that would be enlarged more than 1.6× is flagged `soft` and not used (first built at 1.3×; see the owner's choices below); one whose face fills the frame is flagged `small`; ones dropped by eye are listed in the script's `BY_EYE`. `photo-runner.py approve` and `reject-cutout` run it. Pages read the slim `data/cutout-standard-index.json` through `assets/cutout-std.js`.

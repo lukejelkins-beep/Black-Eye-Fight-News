@@ -100,11 +100,11 @@
   const FORM_CLASS = { W: 'is-win', L: 'is-loss', D: 'is-draw', NC: 'is-nc' };
   function initialsOf(name) { return String(name || '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase(); }
 
-  // One fighter's figure: a cutout over a red disc, else the photo in the disc, else initials.
+  // One fighter's figure (owner decision 7, 1 Dec 2026): the standard cut-out (fig.cutout, assets/img/cutouts-std/),
+  // 96x120 on phones and 192x240 wider, with no disc, flag disc or greyed loser. No standard cut-out: the space is empty.
   function figureHTML(fig, name, esc) {
-    if (fig && fig.cutout) return '<span class="sb-fig" aria-hidden="true"><span class="sb-disc' + (fig.flag ? ' has-flag' : '') + '">' + (fig.flag ? '<img class="sb-flag" src="' + esc(fig.flag) + '" alt="" width="132" height="132" loading="lazy" decoding="async" onerror="this.remove()">' : '') + '</span><img class="sb-cut" src="' + esc(fig.cutout) + '" alt="" width="120" height="150" loading="lazy" decoding="async" onerror="this.remove()"></span>';
-    if (fig && fig.photo) return '<span class="sb-fig sb-fig-photo" aria-hidden="true"><span class="sb-disc"><b>' + esc(initialsOf(name)) + '</b><img src="' + esc(fig.photo) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span></span>';
-    return '<span class="sb-fig sb-fig-initials" aria-hidden="true"><span class="sb-disc"><b>' + esc(initialsOf(name)) + '</b></span></span>';
+    const ok = fig && /^assets\/img\/cutouts-std\/[a-z]+\/[a-z0-9-]+\.webp$/.test(String(fig.cutout || ''));
+    return '<span class="sb-fig befn-std-face" aria-hidden="true">' + (ok ? '<img class="befn-std sb-cut" src="' + esc(fig.cutout) + '" alt="" width="192" height="240" loading="lazy" decoding="async" onerror="this.remove()">' : '') + '</span>';
   }
 
   // Bar widths for a row where a bigger number is simply more (height, reach): each value as a share of the larger,
@@ -180,17 +180,18 @@
       '<button type="button" role="tab" data-befn-history-tab="' + esc(id) + '" aria-selected="' + String(active === id) + '" class="' + (active === id ? 'is-active' : '') + '">' + esc(label) + '</button>').join('') + '</div>';
   }
 
-  // Boxing face-off helpers (24 Nov 2026). The boxer's figure: their cutout when data/boxing-cutout-register.json keeps
-  // it, else the photo the card row already shows, else null (initials). The register id is read from the row's
+  // Boxing face-off helpers (24 Nov 2026). The boxer's figure: their standard cut-out when data/boxing-cutout-register.json
+  // keeps one, else null (an empty space). The register id is read from the row's
   // BEFN-held photo (assets/img/boxing/<id>-thumb.webp) when there is one, so a name written differently on the card
   // still finds its cutout; otherwise the name's slug is used.
   function boxingFigure(slug, register, rowSrc) {
     const src = String(rowSrc || '');
     const held = /^assets\/img\/boxing\/([a-z0-9-]+)-(?:thumb|card|portrait)\.webp$/.exec(src);
     const id = held ? held[1] : String(slug || '');
-    if (id && register && register[id] && register[id].ok === true) return { cutout: 'assets/img/boxing-cutouts/' + id + '.webp', flag: '' };
-    if (/^(https:\/\/|assets\/img\/)/.test(src) && !/\.\./.test(src)) return { photo: src };
-    return null;
+    // Standard cut-outs only (owner decision 7, 1 Dec 2026): no photo in a disc; null leaves the space empty.
+    const Std = (typeof window !== 'undefined' && window.BEFNCutoutStd) || null;
+    const url = id && register && register[id] && register[id].ok === true && Std ? Std.url('boxing', id, 'l') : '';
+    return url ? { cutout: url, flag: '' } : null;
   }
   // Stance as a BEFN profile's meta line states it ("Stance: Orthodox Promotion: ..."); '' when not stated.
   function stanceOf(meta) {
