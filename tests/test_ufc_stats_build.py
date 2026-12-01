@@ -1037,3 +1037,34 @@ class CareerHighFacts(unittest.TestCase):
 
     def test_nothing_without_the_file(self):
         self.assertEqual(m.highs_facts([["a", "Alpha", "welterweight", False, 2017]], {}), [])
+
+
+class RoundOverrides(unittest.TestCase):
+    """data/ufc-round-overrides.json: UFCStats' rounds for archived fights known to be wrong (owner, 1 Dec 2026)."""
+
+    def test_replaces_only_the_matched_fight_in_corner_order(self):
+        fields = UfcHistory.FIELDS
+        side = lambda n: [n if f in ("sigLanded", "sigAttempted", "totalLanded", "totalAttempted", "headLanded",
+                                     "headAttempted", "distanceLanded", "distanceAttempted") else 0 for f in fields]
+        doc = {"fields": fields, "fights": {"k": {"date": "2026-10-31", "fighterA": "Lucia Szabova", "fighterB": "Tainara Lisboa",
+                                                  "round": 1, "time": "5:00", "format": "3 Rnd (5-5-5)",
+                                                  "rounds": [[1, side(25), side(7)]]}}}
+        fight = UfcHistory.fight(UfcHistory(), a="Tainara Lisboa", b="Lucia Szabová", day="2026-10-31", stats=True,
+                                 end_round=1, end_time="5:00")
+        fight["rounds"] = [{"round": 1, "seconds": 300, "a": {"sigLanded": 3}, "b": {"sigLanded": 17}}]
+        other = UfcHistory.fight(UfcHistory(), day="2026-10-31", stats=True, end_round=1, end_time="5:00")
+        other["rounds"] = ["kept"]
+        skipped = {}
+        self.assertEqual(m.apply_round_overrides([fight, other], skipped, doc), 1)
+        self.assertEqual((fight["rounds"][0]["a"]["sigLanded"], fight["rounds"][0]["b"]["sigLanded"]), (7, 25),
+                         "Lisboa is our corner a: the export's corner b")
+        self.assertEqual(fight["roundsOverride"], "ufcstats")
+        self.assertEqual(other["rounds"], ["kept"])
+        self.assertTrue(m.unmeasured(m.side_view(fight, "a"))["statsComplete"],
+                        "corrected rounds stay in the rating inputs, unlike rounds filled from the history")
+
+    def test_the_committed_file_names_its_source_and_reason(self):
+        doc = json.loads((ROOT / "data/ufc-round-overrides.json").read_text())
+        self.assertIn("UFCStats", doc["source"])
+        self.assertIn("Prefer UFCStats", doc["reason"])
+        self.assertEqual(len(doc["fights"]), 2)

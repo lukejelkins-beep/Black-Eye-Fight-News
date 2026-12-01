@@ -1017,6 +1017,41 @@ def apply_history(fights: list, skipped: dict, history: dict | None = None) -> l
     return added
 
 
+ROUND_OVERRIDES = DATA / "ufc-round-overrides.json"
+
+
+def apply_round_overrides(fights: list, skipped: dict, doc: dict | None = None) -> int:
+    """Use UFCStats' rounds for the few fights whose archived rounds are known to be wrong (data/ufc-round-overrides.json,
+    each entry reviewed with its reason; owner, 1 Dec 2026: "Prefer UFCStats"). The archive file is the collector's and
+    is never edited. A fight is matched by date and both fighters' names; its rounds are replaced only when the override
+    measures every round fought, in five-minute rounds. Unlike history-filled rounds these feed the ratings: they
+    correct numbers the ratings already read."""
+    if doc is None:
+        try:
+            doc = json.loads(ROUND_OVERRIDES.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return 0
+    fields, done = doc.get("fields") or [], 0
+    for o in (doc.get("fights") or {}).values():
+        for f in fights:
+            if str(f["date"])[:10] != o["date"]:
+                continue
+            names = (name_keys(f["a"]["name"]), name_keys(f["b"]["name"]))
+            ka, kb = name_keys(o["fighterA"]), name_keys(o["fighterB"])
+            if names[0] & ka and names[1] & kb:
+                swap = False
+            elif names[0] & kb and names[1] & ka:
+                swap = True
+            else:
+                continue
+            rounds = history_rounds(o, fields, swap, f.get("endRound") or o.get("round"), f.get("endTime") or o.get("time"))
+            if rounds:
+                f["rounds"], f["statsComplete"], f["roundsOverride"] = rounds, True, "ufcstats"
+                done += 1
+    skipped["roundOverrides"] = done
+    return done
+
+
 def is_rated(fight: dict) -> bool:
     """False for a certified result-only win, loss or draw (certified_result_only_bouts) and for a fight added from the
     UFC history (apply_history): neither ever feeds a rating."""
@@ -1124,6 +1159,7 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
     fights += results_only_fights(results_rows(), bouts, archive, collected_to, skipped, showcases)
     fights += certified_no_contests(fights, skipped)
     fights += certified_result_only_bouts(fights, skipped)
+    apply_round_overrides(fights, skipped)
     if history:
         fights += apply_history(fights, skipped)
     skipped["breakdownRoundsRepaired"] = apply_breakdown_repairs(fights, load_repairs()) if repairs else 0
