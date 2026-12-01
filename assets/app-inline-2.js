@@ -21,7 +21,8 @@ const D=window.COMBAT_DATA;
 const main=document.querySelector('#main');
 const dialog=document.querySelector('#fighterDialog');
 if(!D||!main){if(main) main.textContent='Fight data unavailable. Please refresh the page.';return;}
-const fightDesk=window.BEFNFightsUI={view:'upcoming',promotion:'all',query:''};
+/* MMA opens on the UFC (owner, 1 Dec 2026; was "All" from 24 Nov). */
+const fightDesk=window.BEFNFightsUI={view:'upcoming',promotion:window.BEFNMMAFilter?.DEFAULT||'ufc',query:''};
 const state={news:'boxing',champions:'boxing',fightersSport:'Boxing',fightersCategory:'All',fightersDivision:'All',fightersQuery:'',social:'all',talkPromotion:'all',talkFighter:'',socialMode:'latest',socialPlatform:'all',socialPage:1,talkRole:'all',talkSort:'balanced',calendar:'boxing',highlights:'boxing'};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeURL=x=>{if(/^assets\/img\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(String(x)))return esc(x);if(x==='sumo.html')return 'sumo.html';try{const u=new URL(x);return u.protocol==='https:'?esc(u.href):'#'}catch(_){return '#'}};
@@ -245,9 +246,13 @@ function renderFightsControls(film){
  const on=id=>film?id==='film':fightDesk.view===id;
  const views=[['upcoming','Upcoming'],['results','Results']].map(([id,label])=>'<button type="button" role="tab" data-fights-view="'+id+'" class="fights-view-tab'+(on(id)?' is-active':'')+'" aria-selected="'+String(on(id))+'" tabindex="'+(on(id)||(film&&id==='upcoming')?'0':'-1')+'" aria-controls="fights-active-content">'+label+'</button>').join('');
  const film_link='<a href="#highlights" class="fights-view-tab'+(film?' is-active':'')+'"'+(film?' aria-current="page"':'')+'>Fight film</a>';
- /* MMA covers every promotion we hold (owner: "All" first), the same as the MMA Overview. */
- const chips=[['all','All'],['ufc','UFC'],['pfl','PFL'],['one','ONE'],['ksw','KSW'],['rizin','RIZIN'],['cw','Cage Warriors']];
- const promotions=activeSport()==='mma'&&!film?'<div class="fights-promotion-chips" role="group" aria-label="MMA promotion">'+chips.map(([id,label])=>'<button type="button" data-fights-promotion="'+id+'" class="fights-promotion-chip'+(fightDesk.promotion===id?' is-active':'')+'" aria-pressed="'+String(fightDesk.promotion===id)+'">'+label+'</button>').join('')+'</div>':'';
+ /* MMA: UFC first (owner, 1 Dec 2026, filter B). A three-way switch UFC · Australians · Elsewhere;
+    Elsewhere opens a chip row of All and the single promotions. Every promotion we hold stays reachable. */
+ const mode=fightDesk.promotion,elsewhere=window.BEFNMMAFilter?window.BEFNMMAFilter.inElsewhere(mode):!['ufc','au'].includes(mode);
+ const seg=([id,label])=>{const on=id==='else'?elsewhere:mode===id;return '<button type="button" data-fights-promotion="'+id+'" class="fights-promo-seg'+(on?' is-active':'')+'" aria-pressed="'+String(on)+'">'+label+'</button>';};
+ const chip=([id,label])=>'<button type="button" data-fights-promotion="'+id+'" class="fights-promotion-chip'+(mode===id?' is-active':'')+'" aria-pressed="'+String(mode===id)+'">'+label+'</button>';
+ const promotions=activeSport()==='mma'&&!film?'<div class="fights-promo-switch" role="group" aria-label="MMA promotion">'+[['ufc','UFC'],['au','Australians'],['else','Elsewhere']].map(seg).join('')+'</div>'+
+  (elsewhere?'<div class="fights-promotion-chips" role="group" aria-label="Other promotions">'+[['else','All'],['pfl','PFL'],['one','ONE'],['ksw','KSW'],['rizin','RIZIN'],['cw','Cage Warriors']].map(chip).join('')+'</div>':''):'';
  const search=film?'':'<label class="fights-search"><span class="fights-search-icon" aria-hidden="true">⌕</span><input type="search" id="fights-event-search" placeholder="Search events or fighters" aria-label="Search events or fighters" value="'+esc(fightDesk.query)+'"></label>';
  /* Upcoming and Results are ARIA tabs (#fights, #fights/results); Fight film is its own page, so it is a link beside them. */
  return '<div class="fights-controls"><div class="fights-view-tabs"><div class="fights-view-tablist" role="tablist" aria-label="Fight schedule or results">'+views+'</div>'+film_link+'</div>'+promotions+search+'</div>';
@@ -1330,6 +1335,12 @@ document.addEventListener('click',e=>{
   main.innerHTML=renderFights();
   if(fightButton.dataset.fightsView)main.querySelector('[data-fights-view="'+fightDesk.view+'"]')?.focus({preventScroll:true});
   else main.querySelector('[data-fights-promotion="'+fightDesk.promotion+'"]')?.focus({preventScroll:true});
+  /* Australians needs the country list; if it is still loading, draw the cards again once it is in. */
+  const mf=window.BEFNMMAFilter;
+  if(fightButton.dataset.fightsPromotion==='au'&&mf&&!mf.isReady())mf.ready.then(()=>{
+   if(fightDesk.promotion!=='au'||!document.getElementById('fights-active-content'))return;
+   main.innerHTML=renderFights();main.querySelector('[data-fights-promotion="au"]')?.focus({preventScroll:true});
+  });
   return;
  }
  const segment=e.target.closest('button[data-segment]');

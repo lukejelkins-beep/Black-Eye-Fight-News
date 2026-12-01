@@ -303,12 +303,14 @@ window.UpcomingCards=(()=>{
   if(!feed)return '<div class="upcoming-loading" role="status">'+(error?'Upcoming card feed unavailable. Please reload to try again.':'Loading announced fight cards…')+'</div>';
   const today=localDate(),recent=window.FightTime.dayKey(new Date(Date.now()-2*86400000));
   const query=String(window.BEFNFightsUI?.query||'').trim().toLowerCase();
-  const promo=window.BEFNFightsUI?.promotion||'all';
+  const filter=window.BEFNMMAFilter;
+  const promo=window.BEFNFightsUI?.promotion||(filter?filter.DEFAULT:'all');
   const events=feed.events.filter(e=>{
    if((sport!=='all'&&e.sport!==sport)||!Array.isArray(e.bouts)||!e.bouts.length)return false;
    if(sport==='mma'){
     const name=String(e.promotion||'').toLowerCase();
-    if(promo!=='all'&&!PROMOTIONS[promo]?.test(name))return false;
+    /* UFC · Australians · Elsewhere (assets/mma-filter.js). An Australians card shows in full. */
+    if(filter?!filter.match(promo,name,e.bouts.flatMap(b=>b.fighters||[])):(promo!=='all'&&!PROMOTIONS[promo]?.test(name)))return false;
    }
    if(query&&!String([e.title,e.promotion,e.location,...e.bouts.flatMap(b=>b.fighters||[])].join(' ')).toLowerCase().includes(query))return false;
    const t=publishedInstant(e);

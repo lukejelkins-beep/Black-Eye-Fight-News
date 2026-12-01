@@ -30,7 +30,9 @@ window.ResultsDesk=(()=>{
   return posterPending;
  }
  const selectedPromotion=()=>window.BEFNFightsUI?.promotion||filters.promotion;
- const belongsToPromotion=r=>{const e=(data?.events||[]).find(x=>x.id===r.eventId)||{};const name=String([r.event,r.promotion,r.organization,e.name,e.promotion,e.organization].filter(Boolean).join(' ')).toLowerCase();const p=selectedPromotion();if(p==='all')return true;return (window.BEFNPromotions||{ufc:/\bufc\b|ultimate fighting championship/,pfl:/\bpfl\b|professional fighters league/,one:/\bone\b|one championship/})[p]?.test(name)??false};
+ /* UFC · Australians · Elsewhere (assets/mma-filter.js). Australians keeps only the bouts with an
+    Australian or New Zealand fighter, so a results card shows their fights. */
+ const belongsToPromotion=r=>{const e=(data?.events||[]).find(x=>x.id===r.eventId)||{};const name=String([r.event,r.promotion,r.organization,e.name,e.promotion,e.organization].filter(Boolean).join(' ')).toLowerCase();const p=selectedPromotion();const f=window.BEFNMMAFilter;if(f)return f.match(p,name,(r.fighters||[]).map(x=>x&&x.name));if(p==='all')return true;return (window.BEFNPromotions||{ufc:/\bufc\b|ultimate fighting championship/,pfl:/\bpfl\b|professional fighters league/,one:/\bone\b|one championship/})[p]?.test(name)??false};
  const promotionMatch=r=>window.BEFNSport?.get()!=='mma'||belongsToPromotion(r);
  const isFinalStatus=s=>['completed','no_contest','draw'].includes(String(s||'').toLowerCase());
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -323,7 +325,7 @@ window.ResultsDesk=(()=>{
 
  const rows=selected(),events=groups(rows);
  const sport=window.BEFNSport?.get()||'all',promo=window.BEFNFightsUI?.promotion||filters.promotion;
- const promotionLabel={ufc:'UFC',one:'ONE Championship',pfl:'PFL',ksw:'KSW',rizin:'RIZIN',cw:'Cage Warriors'}[promo]||'MMA';
+ const promotionLabel=(window.BEFNMMAFilter?.LABELS||{ufc:'UFC',one:'ONE Championship',pfl:'PFL',ksw:'KSW',rizin:'RIZIN',cw:'Cage Warriors'})[promo]||'MMA';
  const query=String(window.BEFNFightsUI?.query??filters.query).trim();
  const empty=query?'<div class="empty">No results match your search. Try another event or fighter.</div>':
   '<div class="empty">'+(sport==='mma'?'No verified '+promotionLabel+' results are currently available in this feed.':'No completed fight results are currently available in this category.')+'</div>';

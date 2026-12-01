@@ -2,6 +2,16 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-01 — Fights page: MMA opens on the UFC, with a UFC · Australians · Elsewhere switch
+- **Owner:** decision 1 of the MMA site review ("UFC first, in layers") with filter style B ("three-way switch"), recorded on the research branch (PR #663). Replaces the 24 Nov "MMA covers every promotion we hold … All first" chip row on the Fights page; every promotion stays one tap away.
+- **How:** new `assets/mma-filter.js` (loaded before Results and Upcoming) holds the modes and the match rule; `assets/app-inline-2.js` opens MMA on `ufc` and draws the switch; `assets/upcoming-cards.js` and `assets/results.js` filter through it.
+  - **UFC** (default): UFC cards and results only.
+  - **Australians:** any promotion, any card with a fighter `data/ufc-fighter-countries.json` lists as `au` or `nz` (29 fighters today). An upcoming card shows in full; Results keeps only those fighters' bouts. The list covers the UFC roster, so a former UFC fighter on a PFL card counts and an Australian who never fought in the UFC is not listed yet.
+  - **Elsewhere:** everything outside the UFC, with a chip row: All, PFL, ONE, KSW, RIZIN, Cage Warriors.
+- **Looks:** the switch is a dark bar like the Upcoming / Results switch beside it, at most 480 px wide; the selected part is MMA amber (the sport colour in the MMA area, per DIRECTION.md), not the mock-up's red. Elsewhere's chips are the existing chip style.
+- **Not in this change:** the MMA Overview (still every promotion) and the news river. They follow as their own PRs.
+- **Checked:** Chromium at 390 and 1280 px with the real card and results data: opens on UFC (UFC 335, UFC Riyadh …); Australians shows UFC 335 and Salkilld vs Saint Denis upcoming, and Stirling and Nolan results; Elsewhere shows KSW, ONE and PFL cards; PFL narrows to PFL Lyon and PFL results. No page errors, no sideways scroll. New `tests/test-mma-filter.cjs` passes; all other `tests/*.cjs` give the same result as `main` (two fail there too). Not checked: Safari, a real phone. — Claude, owner decision 2026-12-01 — awaiting owner "Merge N".
+
 ## 2026-12-01 — Watch in Australia: each UFC card segment's start and Australian channel
 - **Owner:** decision 2 of the MMA site review ("Yes, all eight, Australian times first"; recorded on the research branch, PR #663), then "Start".
 - **Times:** `scripts/refresh-upcoming-cards.py` already downloads each event's source page every three hours. For a UFC.com page it now also reads each section's official start (`main-card`, `prelims-card`, `early-prelims`, the `data-timestamp` epoch; the visible `<time>` beside it is US Eastern labelled as UTC and is never read) and stores `segments` with `segmentsSource` and `segmentsCheckedAt` on the event. A start more than two days from the venue date, or sections out of order, stores nothing. A later check that finds no times keeps the last official ones. A section the page gives no time for gets no time: never guessed, never "TBC".
