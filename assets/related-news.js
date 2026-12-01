@@ -99,6 +99,8 @@
       .slice(0, limit == null ? 3 : limit);
   }
 
+  /* The promotion the story names, else its sport (assets/news-labels.js; owner, 1 Dec 2026, quick win 6). */
+  const promoOf = story => { const L = root.BEFNNewsLabels; if (!L) return ''; const l = L.label(story); return l.promotion || l.sport; };
   /* Markup. `h` carries the page's own esc and safeURL; `when` formats a date. Empty string when nothing matched. */
   function relatedHTML(items, h, options) {
     if (!items || !items.length) return '';
@@ -107,7 +109,7 @@
     const heading = opts.heading || 'Related news';
     const rows = items.map(({ story, matched }) =>
       '<li class="rn-item"><a class="rn-link" href="' + h.safeURL(story.url) + '" target="_blank" rel="noopener noreferrer">' + h.esc(story.title) + '</a>' +
-      '<span class="rn-meta"><span class="rn-source">' + h.esc(story.source) + '</span> · <time datetime="' + h.esc(story.publishedAt) + '">' + h.esc(when(story.publishedAt)) + '</time>' +
+      '<span class="rn-meta">' + (promoOf(story) ? '<span class="rn-promo">' + h.esc(promoOf(story)) + '</span> · ' : '') + '<span class="rn-source">' + h.esc(story.source) + '</span> · <time datetime="' + h.esc(story.publishedAt) + '">' + h.esc(when(story.publishedAt)) + '</time>' +
       (opts.showNames ? ' · <span class="rn-names">' + h.esc(matched.join(', ')) + '</span>' : '') + '</span></li>').join('');
     return '<section class="rn-block" aria-label="' + h.esc(heading) + '"><div class="rn-head"><strong>' + h.esc(heading) + '</strong><span>Latest ' + items.length + '</span></div><ul class="rn-list">' + rows + '</ul></section>';
   }
