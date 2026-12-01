@@ -34,11 +34,15 @@ window.UpcomingCards=(()=>{
  function initials(name){
   return String(name||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0].toUpperCase()).join('')||'?';
  }
- function photo(name){
-  const src=sourcePhoto(name);
-  return '<span class="result-photo upcoming-photo" data-upcoming-photo-name="'+esc(name)+'" role="img" aria-label="Portrait of '+esc(name)+'">'+
-   (src?'<img src="'+href(src)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+
-   '<span class="result-photo-missing" '+(src?'hidden':'')+' aria-hidden="true">'+esc(initials(name))+'</span></span>';
+ /* Bout rows: the fighter's standard cut-out (owner decision 7, 1 Dec 2026; assets/cutout-std.js), 96x120 with no disc,
+    frame or flag behind it. A fighter without one leaves the 96x120 space empty: no photo, no initials. UFC cards read
+    the UFC set, other MMA cards the other promotions' set first, boxing cards the boxing set. */
+ function stdSlot(name,e){
+  const S=window.BEFNCutoutStd,k=String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[øØ]/g,'o').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const text=[e&&e.sport,e&&e.promotion,e&&e.title,e&&e.name].filter(Boolean).join(' ');
+  const sets=/box/i.test(String(e&&e.sport||''))?['boxing']:/\bufc\b/i.test(text)?['ufc']:['mma','ufc'];
+  const set=S?sets.find(x=>S.has(x,k)):'';
+  return '<span class="upcoming-std befn-std-slot befn-std-slot-s" data-portrait-ignore>'+(set?S.img(set,k,'s',''):'')+'</span>';
  }
  function fighterRecord(b,index){
   const record=Array.isArray(b.records)?b.records[index]:null;
@@ -59,13 +63,15 @@ window.UpcomingCards=(()=>{
   const champion=supplied.champion===true&&supplied.championSource;
   const rankLabel=champion?'<span class="result-fighter-rank is-champion">CHAMPION</span>':
    Number.isInteger(rank)&&rank>=1&&rank<=15&&rankSource?'<span class="result-fighter-rank" title="Source-verified divisional ranking">#'+rank+'</span>':'';
-  return {rankLabel,tier};
+  /* AUS / NZ marker (owner, 1 Dec 2026: the Australians filter is gone; local fighters stay findable on their bouts). */
+  const local=String(event.sport||'').toLowerCase()==='mma'&&window.BEFNMMAFilter?.localTag?window.BEFNMMAFilter.localTag(name):'';
+  return {rankLabel,tier,local};
  }
- function contender(name,right,record,labels){
+ function contender(name,right,record,labels,e){
   const detail=record?'<span class="upcoming-fighter-record" aria-label="Professional record '+esc(record)+'">'+esc(record)+'</span>':
    '<span class="upcoming-fighter-record is-unverified">Record not verified</span>';
-  return '<div class="result-contender result-contender-'+(right?'right':'left')+'">'+(!right?photo(name):'')+
-   '<div class="result-contender-info"><strong>'+esc(name)+(labels.rankLabel?' '+labels.rankLabel:'')+'</strong>'+detail+labels.tier+photoAttribution(name)+'</div>'+(right?photo(name):'')+'</div>';
+  return '<div class="result-contender result-contender-'+(right?'right':'left')+'">'+(!right?stdSlot(name,e):'')+
+   '<div class="result-contender-info"><strong>'+esc(name)+(labels.local?' '+labels.local:'')+(labels.rankLabel?' '+labels.rankLabel:'')+'</strong>'+detail+labels.tier+photoAttribution(name)+'</div>'+(right?stdSlot(name,e):'')+'</div>';
  }
  function flag(code,side){
   const c=String(code||'').toLowerCase();
@@ -93,8 +99,8 @@ window.UpcomingCards=(()=>{
    '<div class="result-matchup">'+(label?'<span class="result-featured-bout-label">'+label+'</span>':'')+
    flag(countries[0],'left')+flag(countries[1],'right')+'<span class="result-matchup-vs-watermark" aria-hidden="true">VS</span>'+
    '<span class="upcoming-matchup-status">'+esc(provisional?'REPORTED':'SCHEDULED')+'</span>'+
-   contender(first,false,fighterRecord(b,0),fighterLabels(b,0,first,event))+
-   contender(second,true,fighterRecord(b,1),fighterLabels(b,1,second,event))+'</div>'+
+   contender(first,false,fighterRecord(b,0),fighterLabels(b,0,first,event),event)+
+   contender(second,true,fighterRecord(b,1),fighterLabels(b,1,second,event),event)+'</div>'+
    '<div class="result-bout-detail"><span class="result-bout-division">'+esc(b.division||'Weight class not confirmed')+'</span>'+roundText+'</div>'+
    (/^ufc/i.test(event.promotion||'')?'<span class="fp-ref" data-fp-ev="'+esc(event.id)+'" data-fp-bout="'+esc(b.id||'')+'" data-fp-names="'+esc(f.join('|'))+'"></span>':'')+'</article>';
  }
@@ -307,8 +313,8 @@ window.UpcomingCards=(()=>{
   // Show the actual fight-card sections only; Main Card is first by default.
   const choices=sections;
   const selected=choices.find(g=>g.key===active.get(e.id))||choices[0];
-  const tabs=choices.length>1?'<div class="result-card-tabs upcoming-tabs" role="group" aria-label="'+esc((globalThis.BEFNEventTitle||(x=>x))(e.title))+' sections" style="grid-template-columns:repeat('+choices.length+',minmax(0,1fr))">'+choices.map(g=>
-   '<button type="button" class="result-card-tab'+(g.key===selected.key?' is-active':'')+'" data-upcoming-tab="'+esc(e.id)+'" data-upcoming-section="'+esc(g.key)+'" aria-controls="upcoming-'+esc(e.id)+'-'+g.key+'" aria-pressed="'+String(g.key===selected.key)+'"><span>'+esc(g.label)+'</span><small>'+g.rows.length+'</small></button>').join('')+'</div>':
+  const tabs=choices.length>1?'<div class="result-card-tabs upcoming-tabs befn-seg" role="group" aria-label="'+esc((globalThis.BEFNEventTitle||(x=>x))(e.title))+' sections">'+choices.map(g=>
+   '<button type="button" class="result-card-tab befn-seg-btn'+(g.key===selected.key?' is-active':'')+'" data-upcoming-tab="'+esc(e.id)+'" data-upcoming-section="'+esc(g.key)+'" aria-controls="upcoming-'+esc(e.id)+'-'+g.key+'" aria-pressed="'+String(g.key===selected.key)+'"><span class="befn-seg-label">'+esc(g.label)+'</span><small class="befn-seg-n">'+g.rows.length+'</small></button>').join('')+'</div>':
    '<div class="upcoming-single-section">'+esc(selected?.label||'Announced bouts')+'</div>';
   const panels=sections.map(g=>'<div id="upcoming-'+esc(e.id)+'-'+esc(g.key)+'" class="result-bouts upcoming-fights" data-upcoming-panel="'+esc(g.key)+'" role="list" aria-label="'+esc(g.label)+'" '+(g.key===selected.key?'':'hidden')+'>'+g.rows.map(b=>'<div role="listitem">'+bout(b,e)+'</div>').join('')+'</div>').join('');
   const artCandidates=posterCandidates(e),first=artCandidates[0],art=first?(/^assets\//.test(first.url)?esc(first.url):href(first.url)):'';
@@ -332,7 +338,7 @@ window.UpcomingCards=(()=>{
    '<span class="upcoming-hero-times">'+rowTimes(e)+'</span>'+
    '<span class="upcoming-hero-location">'+esc(e.location||'Venue TBC')+'</span>'+
    (e.sourceStatus==='reported'?'<span class="upcoming-row-provisional">Reported · UFC confirmation pending</span>':'')+
-   '<span class="fxc-more">Full card · '+e.bouts.length+(e.bouts.length===1?' bout':' bouts')+' <span class="upcoming-row-chevron" aria-hidden="true">⌄</span></span></span></summary>';
+   '<span class="fxc-more">Full card · '+e.bouts.length+(e.bouts.length===1?' bout':' bouts')+' <span class="upcoming-row-chevron" aria-hidden="true">'+(window.BEFNChevron||'⌄')+'</span></span></span></summary>';
   // The compact header shows the main start. When expanded, a UFC card opens with
   // "Watch in Australia" (each segment's start and Australian channel, owner decision
   // 1 Dec 2026), then the card itself, without long editorial notes. Source URLs
@@ -350,7 +356,7 @@ window.UpcomingCards=(()=>{
    if((sport!=='all'&&e.sport!==sport)||!Array.isArray(e.bouts)||!e.bouts.length)return false;
    if(sport==='mma'){
     const name=String(e.promotion||'').toLowerCase();
-    /* UFC · Australians · Elsewhere (assets/mma-filter.js). An Australians card shows in full. */
+    /* UFC | Elsewhere (assets/mma-filter.js). */
     if(filter?!filter.match(promo,name,e.bouts.flatMap(b=>b.fighters||[])):(promo!=='all'&&!PROMOTIONS[promo]?.test(name)))return false;
    }
    if(query&&!String([e.title,e.promotion,e.location,...e.bouts.flatMap(b=>b.fighters||[])].join(' ')).toLowerCase().includes(query))return false;
@@ -526,7 +532,7 @@ window.UpcomingCards=(()=>{
   if(loading)return loading;
   loading=(async()=>{
    const json=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-   Promise.all([json('data/ufc-cutout-register.json'),json('data/boxing-cutout-register.json'),json('data/sport-overview-featured.json'),json('data/mma-cutout-register.json')]).then(([u,b,f,m])=>{
+   Promise.all([json('data/ufc-cutout-register.json'),json('data/boxing-cutout-register.json'),json('data/sport-overview-featured.json'),json('data/mma-cutout-register.json'),window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([u,b,f,m])=>{
     const next={};
     /* PFL, ONE, KSW, RIZIN and Cage Warriors cut-outs (photo runner, 24 Nov 2026) sit in their own folder. */
     for(const [dir,reg] of [['assets/img/ufc-cutouts/',u],['assets/img/boxing-cutouts/',b],['assets/img/mma-cutouts/',m]])for(const [k,v] of Object.entries(reg?.cutouts||{}))if(v)next[k]=next[k]&&next[k].dir!==dir?{ok:false}:{...v,dir};

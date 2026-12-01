@@ -1,0 +1,56 @@
+/* Standard cut-outs (owner decision 7, 1 Dec 2026: "photo-led look everywhere").
+ * Every fighter cut-out is one crop, one head size and one soft chest fade, made ahead of time by
+ * scripts/standardise-cutouts.py into assets/img/cutouts-std/<set>/<slug>.webp (400x500) and <slug>-sm.webp (192x240).
+ * Shown at three sizes only: small 96x120, medium 192x240, large 224x280 CSS px. No circle, frame, mirroring or fading
+ * of a loser. A fighter without a standard cut-out leaves the space empty (never initials or a placeholder).
+ *
+ * BEFNCutoutStd.load()                      -> Promise; resolves when data/cutout-standard-index.json is in (or missing)
+ * BEFNCutoutStd.ready()                     -> true once loaded
+ * BEFNCutoutStd.has(set, slug)              -> set: 'ufc' | 'boxing' | 'mma' | 'champion'
+ * BEFNCutoutStd.url(set, slug, size)        -> file URL or '' (size 's' reads the 192x240 file)
+ * BEFNCutoutStd.setOf(dir)                  -> the set for an old cut-out folder ('assets/img/boxing-cutouts/' -> 'boxing')
+ * BEFNCutoutStd.img(set, slug, size, alt)   -> '<img class="befn-std befn-std-<size>" ...>' or ''
+ * BEFNCutoutStd.slot(set, slug, size, alt)  -> the image inside a fixed-size empty-able box (the box stays when there is none)
+ */
+(function (root) {
+  'use strict';
+  const SETS = ['ufc', 'boxing', 'mma', 'champion'];
+  const SIZES = { s: [96, 120], m: [192, 240], l: [224, 280] };
+  let index = null, pending = null, dir = 'assets/img/cutouts-std/';
+  const held = {};
+  const SLUG = /^[a-z0-9][a-z0-9-]*$/;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function take(d) {
+    index = d && d.version === 1 ? d : {};
+    if (typeof index.dir === 'string' && /^assets\/img\/[a-z0-9-]+\/$/.test(index.dir)) dir = index.dir;
+    for (const k of SETS) held[k] = new Set(Array.isArray(index[k]) ? index[k] : []);
+    return index;
+  }
+  function load() {
+    if (index) return Promise.resolve(index);
+    if (!pending) {
+      pending = (typeof fetch === 'function' ? fetch('data/cutout-standard-index.json') : Promise.reject(new Error('no fetch')))
+        .then(r => (r.ok ? r.json() : null)).then(take).catch(() => take(null));
+    }
+    return pending;
+  }
+  const has = (set, slug) => !!(held[set] && SLUG.test(String(slug || '')) && held[set].has(slug));
+  const url = (set, slug, size) => (has(set, slug) ? dir + set + '/' + slug + (size === 's' ? '-sm' : '') + '.webp' : '');
+  const setOf = d => (/boxing-cutouts/.test(String(d || '')) ? 'boxing' : /mma-cutouts/.test(String(d || '')) ? 'mma' : /ufc-champions/.test(String(d || '')) ? 'champion' : 'ufc');
+  function img(set, slug, size, alt, extra) {
+    const u = url(set, slug, size), wh = SIZES[size] || SIZES.s;
+    if (!u) return '';
+    return '<img class="befn-std befn-std-' + (SIZES[size] ? size : 's') + (extra ? ' ' + esc(extra) : '') + '" src="' + esc(u) + '" alt="' + esc(alt || '') +
+      '" width="' + wh[0] + '" height="' + wh[1] + '" loading="lazy" decoding="async" onerror="this.remove()">';
+  }
+  function slot(set, slug, size, alt, extra) {
+    return '<span class="befn-std-slot befn-std-slot-' + (SIZES[size] ? size : 's') + (extra ? ' ' + esc(extra) : '') + '" data-portrait-ignore>' + img(set, slug, size, alt) + '</span>';
+  }
+  /* The standard file for a fighter in any of the given sets, in order: '' when none holds one. A UFC fighter reads
+     ['ufc', 'champion']: a current champion with no head-and-shoulders cut-out has their standard belt portrait
+     (owner, 1 Dec 2026: a current champion is never shown blank). */
+  function first(sets, slug, size) { for (const s of sets) { const u = url(s, slug, size); if (u) return u; } return ''; }
+  const api = { load, ready: () => !!index, has, url, setOf, img, slot, first, SIZES, _take: take };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.BEFNCutoutStd = api;
+})(typeof window !== 'undefined' ? window : globalThis);

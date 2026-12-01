@@ -547,7 +547,7 @@
   if(data.loading||typeof fetch!=="function")return data.loading||Promise.resolve();
   const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
   data.loading=Promise.all([get("data/results.json"),get("data/upcoming-cards.json"),get("data/ufc-cutout-register.json"),
-   get("data/boxing-cutout-register.json"),get("data/mma-cutout-register.json"),get("data/ufc-fighter-countries.json"),get("data/ufc-fighter-gyms.json")]).then(([r,u,c1,c2,c3,cc,gg])=>{
+   get("data/boxing-cutout-register.json"),get("data/mma-cutout-register.json"),get("data/ufc-fighter-countries.json"),get("data/ufc-fighter-gyms.json"),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null]).then(([r,u,c1,c2,c3,cc,gg])=>{
    data.countries=cc&&cc.schema===1&&cc.fighters||null;
    data.gyms=gg&&gg.schema===1&&gg.fighters||null;
    data.results=r&&Array.isArray(r.results)?r:null;data.upcoming=u&&Array.isArray(u.events)?u:null;
@@ -571,16 +571,14 @@
   if(f)basics.set(id,f);
   return f;
  }
- // Hero picture: a cut-out where the register approves one, else BEFN's local photo, else the roster photo.
+ // Hero picture (owner decision 7, 1 Dec 2026): the fighter's standard cut-out at 224x280 (assets/cutout-std.js), from the
+ // sport's own set. A fighter without one leaves the space empty: no photograph, no initials, no "Photo unavailable".
  function pictureFor(f,m){
-  const slug=m.slug,cut=m.kind==="boxing"?data.cuts.boxing:m.ufc?data.cuts.ufc:data.cuts.mma;
-  if(cut&&cut[slug]&&cut[slug].ok===true)return {src:"assets/img/"+(m.kind==="boxing"?"boxing":m.ufc?"ufc":"mma")+"-cutouts/"+slug+".webp",cut:true};
-  const local=root.BEFNLocalImages&&root.BEFNLocalImages.url(f.name,"portrait");
-  if(local)return {src:local,cut:false};
-  if(!f.basic&&!f.noPortrait&&typeof f.photo==="string"&&/^https:\/\//.test(f.photo))return {src:f.photo,cut:false};
-  return null;
+  const S=root.BEFNCutoutStd,sets=m.kind==="boxing"?["boxing"]:m.ufc?["ufc","champion"]:["mma"],src=S&&m.slug?S.first(sets,m.slug,"l"):"";
+  return src?{src,cut:true}:null;
  }
  function portraitHTML(name,pic){
+  if(!pic)return '<div class="befn-pa-portrait is-empty" aria-hidden="true"></div>';
   return '<div class="befn-portrait-slot befn-pa-portrait" data-fighter-portrait="'+esc(name)+'" data-portrait-state="fallback">'+
    '<div class="befn-portrait-fallback" role="img" aria-label="Photograph unavailable for '+esc(name)+'"><strong aria-hidden="true">'+esc(initials(name))+'</strong><span aria-hidden="true">Photo unavailable</span></div>'+
    (pic?'<img loading="eager" src="'+esc(pic.src)+'" alt="Photograph of '+esc(name)+'"'+(pic.cut?'':' referrerpolicy="no-referrer"')+'>':'')+'</div>';
@@ -613,6 +611,7 @@
   dialog.querySelector("#fighter-dialog-content").innerHTML=shellHTML(f,m,h);
   const hero=dialog.querySelector(".befn-pa-hero");
   hero.classList.toggle("has-cutout",!!(pic&&pic.cut));
+  hero.classList.toggle("no-pic",!pic);
   hero.dataset.paPicSrc=pic?pic.src:"";
   heroFlag(hero,f,m,pic);
   dialog.dataset.paTab="overview";
@@ -640,7 +639,7 @@
   if(nextSlot&&nextSlot.dataset.paHtml!==nextNew){nextSlot.innerHTML=nextNew;nextSlot.dataset.paHtml=nextNew;}
   const pic=pictureFor(f,m),hero=pa.querySelector(".befn-pa-hero");
   if(pic&&hero.dataset.paPicSrc!==pic.src){
-   hero.dataset.paPicSrc=pic.src;hero.classList.toggle("has-cutout",pic.cut);
+   hero.dataset.paPicSrc=pic.src;hero.classList.toggle("has-cutout",pic.cut);hero.classList.remove("no-pic");
    pa.querySelector("[data-pa-pic]").innerHTML=portraitHTML(f.name,pic);
   }
   heroFlag(hero,f,m,pic);

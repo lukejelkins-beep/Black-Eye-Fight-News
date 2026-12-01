@@ -1525,7 +1525,10 @@
   const el=article.querySelectorAll(".result-contender-info > strong")[side];
   if(!el)return "";
   const nodes=[...el.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join(" ").trim();
-  return nodes||el.textContent.replace(/\s+#\d+\s*$/,"").trim();
+  if(nodes)return nodes;
+  // Name already linked: read the name, not the AUS / NZ marker or the rank and tier tags beside it.
+  const copy=el.cloneNode(true);copy.querySelectorAll(".befn-local,.result-fighter-rank,.result-fighter-tier").forEach(x=>x.remove());
+  return copy.textContent.replace(/\s+#\d+\s*$/,"").trim();
  }
  function sportFor(article,a,b){
   if(a?.sport)return a.sport;
@@ -1721,7 +1724,6 @@
   // Rank, champion and tier tags from the card row travel with the name, since the open snapshot hides that row.
   const rowTags=i=>{const c=article.querySelectorAll(".result-contender-info")[i];return c?[...c.querySelectorAll(".result-fighter-rank,.result-fighter-tier")].map(x=>x.textContent.trim()).filter(Boolean):[]};
   const sides=names.map((n,i)=>({name:n,record:f[i]?.record?shortRecord(f[i]):rowRecord(i)||"—",form:formLetters(f[i]),fig:figureFor(pair[i],n),tags:rowTags(i),gym:fighterGyms?.[T.fold(n)]||null}));
-  upgradeRowPhotos(article,sides);
   const shared=pair[0]?.division&&pair[0].division===pair[1]?.division?pair[0].division:"";
   const tabs=bTabs(article,names),stored=selectedTabs.get(key);
   const active=tabs.some(t=>t[0]===stored)?stored:"stats";
@@ -1734,7 +1736,7 @@
   const buttons=profileLinks(f,names,article);
   return '<details class="befn-fight-snapshot" data-snapshot-key="'+escapeHTML(key)+'" data-b="1" data-tiles="1"'+
    (fighterTape?' data-tape="1"':'')+(cutoutRegister?' data-cuts="1"':'')+(fighterCountries?' data-flags="1"':'')+(fighterGyms?' data-gyms="1"':'')+(cardScores?' data-scores="1"':'')+(boardData?' data-ratings="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
-   '<summary><span>Fight snapshot</span></summary><div class="befn-snapshot-body">'+
+   '<summary>'+SNAP_SUMMARY+'</summary><div class="befn-snapshot-body">'+
    B.tapeHTML(sides,side(0),side(1),h)+
    B.analysisHTML(B.analysisLines(side(0),side(1),names,h.today),h)+
    B.tabsHTML(tabs,active,h)+
@@ -1752,6 +1754,8 @@
  // five up to this fight. Everything after the hero is built from data/ufc-stats/fighters/<slug>.json; a part with no data
  // is left out and the older recent-fight tables take the last-five place.
  let clipsReady=false;
+ // Every fight snapshot opens with the same toggle (owner, 1 Dec 2026): the label and the shared chevron (assets/chevron.js).
+ const SNAP_SUMMARY='<span>Fight snapshot</span>'+(window.BEFNChevron||'');
  function renderResultB(article,names,f){
   const R=window.BEFNSnapshotResult,B=window.BEFNSnapshotB;
   const key=matchupKey(article,names);
@@ -1772,7 +1776,12 @@
   const short=R.shortNames(names);
   const methodWord=model?({ko:"KO",tko:"TKO",ko_tko:"KO/TKO",sub:"submission",dec:"decision"}[model.fight.method]||""):/^ko/i.test(methodDetail)?"KO/TKO":/^sub/i.test(methodDetail)?"submission":methodDetail.replace(/\s*\(.*$/,"").toLowerCase();
   const paren=/\(([^)]+)\)/.exec(methodDetail)?.[1]||"";
-  const hero=R.heroHTML(sides,{winner:winner>=0?winner:null,
+  // Inside a result row (owner, 1 Dec 2026) the row above already shows both photos, names, records, the result, the
+  // division and the rounds, so the open snapshot adds only what is new: the BEFN pick review, the tale of the tape,
+  // the finish video, the analysis, the statistics and the last five. The poster hero is kept only for a bout drawn
+  // without that row.
+  const inRow=!!article.querySelector(":scope > .result-matchup .result-contender");
+  const hero=inRow?"":R.heroHTML(sides,{winner:winner>=0?winner:null,
    kicker:model?"Final · Round "+model.fight.endRound+(model.fight.endTime?" · "+model.fight.endTime:""):rd?"Final · Round "+rd[1]+(rd[2]?" · "+rd[2]:""):"Final",
    headline:winner>=0?short[winner]+(methodWord?" wins by "+methodWord:" wins"):(methodDetail.replace(/\s*\(.*$/,"")||"Draw"),
    sub:paren?paren.charAt(0).toUpperCase()+paren.slice(1):"",
@@ -1789,28 +1798,21 @@
   // tale of the tape: age on fight night, then today's listed height, reach and stance (data/ufc-fighter-tape.json)
   const T=window.BEFNSnapshotTiles;
   const tapeOf=n=>({tape:(T&&fighterTape?.fighters?.[T.fold(n)])||{}});
-  const tape=dateISO?R.tapeHTML(B.tapeRows(tapeOf(names[0]),tapeOf(names[1]),new Date(dateISO+"T12:00:00Z")),B.barWidths):"";
+  const tape=dateISO?R.tapeHTML(B.tapeRows(tapeOf(names[0]),tapeOf(names[1]),new Date(dateISO+"T12:00:00Z")),B):"";
+  // BEFN pick review: only a pick logged before the fight (data/ufc-prediction-log.json, assets/fight-predictions.js).
+  const eventId=article.closest("[data-result-event]")?.dataset?.resultEvent||"";
+  const P=window.BEFNPredictions;
+  const pick=P&&P.reviewFor&&/^ufc-/i.test(eventId)&&openSnapshots.has(key)?P.reviewFor(eventId,names,{winner:winner>=0?winner:null,status:article.dataset.resultStatus||"",kind:article.dataset.resultKind||""},()=>update()):"";
   const left=tape+video+(model?R.analysisHTML(model):"");
   const right=(model?R.statsHTML(model):"")+(lastFive||historyHTML(f,names,key));
   return '<details class="befn-fight-snapshot sb-result-snap sr-snap" data-snapshot-key="'+escapeHTML(key)+'" data-b="1" data-sr="'+(model?"1":"0")+'"'+
    (fighterTape?' data-tape="1"':'')+(cutoutRegister?' data-cuts="1"':'')+(fighterCountries?' data-flags="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
-   '<summary><span>Fight snapshot</span></summary><div class="befn-snapshot-body sr-body">'+hero+
+   '<summary>'+SNAP_SUMMARY+'</summary><div class="befn-snapshot-body sr-body'+(inRow?' is-in-row':'')+'">'+hero+pick+
    '<div class="sr-layout"><div class="sr-col">'+left+'</div><div class="sr-col">'+right+profileLinks(f,names,article)+'</div></div>'+
    '<p class="befn-snapshot-disclaimer">— indicates unavailable data.</p></div></details>';
  }
- // Closed card row (layout B): a fighter with a cutout is shown as that cutout on their flag disc, the same picture
- // the open snapshot shows, instead of the square-cropped photo. Others keep the photo.
- function upgradeRowPhotos(article,sides){
-  article.querySelectorAll(".result-contender .upcoming-photo").forEach((slot,i)=>{
-   const fig=sides[i]?.fig;
-   if(!fig?.cutout||slot.dataset.sbCut===fig.cutout)return;
-   slot.dataset.sbCut=fig.cutout;
-   slot.classList.add("sb-row-cut");
-   slot.querySelector(":scope > .sb-row-fig")?.remove();
-   slot.insertAdjacentHTML("afterbegin",'<span class="sb-row-fig" aria-hidden="true">'+(fig.flag?'<img class="sb-row-flag" src="'+escapeHTML(fig.flag)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+
-    '<img class="sb-row-cutimg" src="'+escapeHTML(fig.cutout)+'" alt="" loading="lazy" decoding="async" onerror="this.closest(\'.upcoming-photo\')?.classList.remove(\'sb-row-cut\');this.parentNode.remove()"></span>');
-  });
- }
+ // Closed card row: the standard cut-out is drawn by the row itself (assets/upcoming-cards.js, owner decision 7 of
+ // 1 Dec 2026), so the row no longer swaps in a cut-out on a flag disc here.
  // Ratings bars (Power, Defence, ...) for the older snapshot and the boxing face-off.
  function metricRows(f,sport){
   const rows=f.map(x=>ratingsFor(x,sport)),labels=rows[0].map(x=>x.label);
@@ -1866,7 +1868,6 @@
    return {name:n,record:r.record,note:r.note,form:finished?[]:formLetters(f[i]),
     fig:B.boxingFigure(slugOf(n),boxingCutouts,rowSrc(i)),tags:finished?(i===winner?["Won"]:[]):rowTags(i)};
   });
-  if(!finished)upgradeRowPhotos(article,sides);
   const side=i=>({tape:{stance:B.stanceOf(f[i]?.meta)}});
   const label=article.querySelector(".result-featured-bout-label")?.textContent.trim()||"";
   const result=[article.querySelector(".result-matchup-result strong")?.textContent.trim(),
@@ -1886,7 +1887,7 @@
   const buttons=profileLinks(f,names,article);
   return '<details class="befn-fight-snapshot sb-boxing'+(finished?' sb-result-snap':'')+'" data-snapshot-key="'+escapeHTML(key)+'" data-b="1" data-sport="boxing"'+
    (boxingCutouts?' data-bcuts="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
-   '<summary><span>Fight snapshot</span></summary><div class="befn-snapshot-body">'+
+   '<summary>'+SNAP_SUMMARY+'</summary><div class="befn-snapshot-body">'+
    B.tapeHTML(sides,side(0),side(1),h)+bars+creds+fights+
    buttons+
    '<p class="befn-snapshot-disclaimer">— indicates unavailable data.</p></div></details>';
@@ -1998,7 +1999,7 @@
   const historyTab=historyHTML(f,names,key);
   const tiles=tilesFor(article,names),scores=scoresFor(article,names);
   return '<details class="befn-fight-snapshot" data-snapshot-key="'+escapeHTML(key)+'"'+(tiles?' data-tiles="1"':'')+(scores?' data-scores="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
-   '<summary><span>Fight snapshot</span></summary>'+
+   '<summary>'+SNAP_SUMMARY+'</summary>'+
    '<div class="befn-snapshot-body">'+
    '<div class="befn-snapshot-head"><div><strong>'+escapeHTML(names[0])+'</strong>'+
    '</div><div><strong>'+escapeHTML(names[1])+'</strong></div></div>'+

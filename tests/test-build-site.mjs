@@ -67,7 +67,10 @@ test('internal files and research data stay off the public site', () => {
   // 44 -> 45 on 28 Nov 2026: data/ufc-fighter-gyms.json (UFC profile "Trains at" line) is a referenced file.
   // 45 -> 46 on 28 Nov 2026: data/ufc-cutout-head-metrics.json (head measurements for consistent cut-outs).
   // 46 -> 47 on 1 Dec 2026: data/ufc-former-champions.json (belt picture beside former champions on the boards).
-  assert.ok(published.filter(name => name.endsWith('.json')).length <= 47, 'only referenced data files are published');
+  // 47 -> 48 on 1 Dec 2026: data/cutout-standard-index.json (which fighters have a standard cut-out, assets/cutout-std.js);
+  // its full register, data/cutout-standard-register.json, is not referenced and stays off the site.
+  assert.ok(published.filter(name => name.endsWith('.json')).length <= 48, 'only referenced data files are published');
+  assert.ok(!existsSync(join(out, 'data', 'cutout-standard-register.json')), 'the standard cut-out register stays off the site');
   // Widening allowedDirs must not let a research file ride along inside a published folder:
   // only the files a page actually asks for are copied.
   for (const ref of ['data/sumo/official-portrait-research.json', 'data/sumo/portrait-intake-status.json']) {

@@ -90,3 +90,33 @@ Promoter is what the roster records; blank means it is not recorded. Tick a box 
 | ☐ | Jordy Adames | Bantamweight | Record: consult linked ledger |  |
 
 Generated 28 Nov 2026 from the site's own data (`window.COMBAT_DATA` champions and boxing roster) against `assets/local-images.js`.
+
+## Better photos wanted: boxers shown with a non-studio cut-out (23)
+
+Owner, 1 Dec 2026, on the standard cut-outs (decision 7): "Keep them, list them for better photos". These boxers have a cut-out and the site keeps showing it, standardised like every other one, but it comes from a press-conference, video, ceremony, action or outdoor photograph, so it does not match the studio look of the UFC set. A clean studio head-and-shoulders photograph (bare shoulders or plain top, facing the camera, plain background) would replace it. Chosen by eye from the 69 boxing standard cut-outs on 1 Dec 2026.
+
+| | Boxer | What is wrong with the current picture | Current source |
+|---|---|---|---|
+| ☐ | Ashleyann Lozada | in the ring, head scarf and gloves | Commons (Martin Casullo, CC0) |
+| ☐ | Canelo Álvarez | press event in a suit | Commons (Box Azteca) |
+| ☐ | Devin Haney | current WBO champion: a close-up whose face fills the frame, so the standard cut-out is a floating head (kept: a current champion is never shown blank, owner 1 Dec 2026) | Commons (Million Dollaz Worth of Game) |
+| ☐ | Chris Billam-Smith | video still, football shirt | Commons (AFC Bournemouth) |
+| ☐ | Christopher Diaz | head only, no shoulders | Matchroom Boxing |
+| ☐ | Elif Nur Turhan | dramatic green-lit promo pose, fist raised | Matchroom Boxing |
+| ☐ | Ezra Taylor | event photo, cut low across the chest | Commons (BoxingUp1) |
+| ☐ | Filip Hrgović | medal ceremony, head bowed | Commons (Cristiana Giustino) |
+| ☐ | Gervonta Davis | podcast video still, laughing | Commons (Million Dollaz Worth of Game) |
+| ☐ | Gleb Bakshi | hand gesture beside the face | Commons (rk.gov.ru) |
+| ☐ | Jaime Munguía | black-and-white, looking up | Commons (International Boxing Entertainment) |
+| ☐ | Jermell Charlo | podcast video still, scarf | Commons (Million Dollaz Worth of Game) |
+| ☐ | Martin Bakole | mid-shout celebration | BOXXER |
+| ☐ | Mirco Cuello | outdoor, jacket, turned away | Commons (Marcus Cyron) |
+| ☐ | Oleksandr Usyk | conference stage, headset microphone | Commons (Web Summit) |
+| ☐ | Shakur Stevenson | podcast video still, chain | Commons (Million Dollaz Worth of Game) |
+| ☐ | Skye Nicolson | punching pose, fist beside the face | Matchroom Boxing |
+| ☐ | Stephanie Piñeiro | outdoor, smiling, clothed | Salita Promotions |
+| ☐ | Tenshin Nasukawa | press conference in a suit | Commons (MMAnytt) |
+| ☐ | Tony Yoka | Olympic medal ceremony | Commons (Cristiana Giustino) |
+| ☐ | Tyson Fury | press event in a suit | Commons (Mike DiDomizio) |
+| ☐ | Vadim Tukov | indoor snapshot, T-shirt | Commons (FilBox101) |
+| ☐ | Yuberjen Martinez | amateur bout, in the ring in a vest | Commons (Jonas de Carvalho) |
