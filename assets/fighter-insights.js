@@ -2007,7 +2007,7 @@
   const c=stats?.windows?.career,l5=stats?.windows?.last5;
   const ROUNDS_WON_MIN=27;
   const keyNumbers=[];
-  if(c?.fights)keyNumbers.push({value:c.W+"–"+c.L+(c.D?"–"+c.D:""),label:stats?.departed?"UFC record since 2000":"UFC record"});
+  if(c?.fights)keyNumbers.push({value:recordText(c),label:stats?.departed?"UFC record since 2000":"UFC record"});
   if(c?.W&&Number.isFinite(c.finishRate))keyNumbers.push({value:Math.round(c.finishRate*100)+"%",label:"Finish rate"});
   const l5ko=["ko","tko","ko_tko"].map(k=>l5?.winsBy?.[k]).filter(Number.isInteger);
   if(l5?.fights>=3&&Number.isInteger(l5.winsBy?.ko))keyNumbers.push({value:String(l5ko.reduce((a,b)=>a+b,0)),label:"KO/TKO wins in last "+l5.fights});
