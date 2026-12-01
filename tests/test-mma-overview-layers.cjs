@@ -80,9 +80,9 @@ const h={esc,safeURL:x=>/^https:|^assets\/|^#/.test(x)?esc(x):'#',localImage:()=
  assert.doesNotMatch(top.slice(at('<h1>Adesanya'),at('<h2 class="sov-hero-t">')),/Also coming up: [^<]*Oliveira/,'The first hero does not list the fight shown right below it');
  // When the next UFC event is also the biggest, there is one hero.
  assert.equal((O.build(Object.assign({},ctx,{featured:{mma:['ufc1']}}),h).match(/<section class="sov-hero/g)||[]).length,1);
- // No UFC event on the schedule: the strip and the single hero as before.
+ // No UFC event on the schedule: the next card in the main layer takes the hero.
  const noUfc=O.build(Object.assign({},ctx,{events:events.filter(e=>e.promotion!=='UFC')}),h);
- assert.match(noUfc,/Next fight night/);
+ assert.match(noUfc,/<h1>Whittaker vs Else/);
  // Boxing is untouched.
  const box=O.build(Object.assign({},ctx,{area:'boxing'}),h);
  assert.doesNotMatch(box,/sov-else/);

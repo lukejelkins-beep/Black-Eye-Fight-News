@@ -143,11 +143,9 @@
       alt: pairName(event) + ' official event poster' };
   }
 
-  /* MMA first phone screen (owner, 1 Dec 2026, quick win 3, "Just happened / Up next"): the latest result sits
-     right under the next fight night strip, so a 390 px phone shows both before the hero. Only on a sport's
-     own Overview (ctx.area), and not when the hero is already that result. */
-  function latestStrip(h, ctx, area, hero) {
-    if (area !== 'mma' || ctx.area !== area || (hero && hero.type === 'result')) return '';
+  /* The latest main-event result as a strip at the top of a sport's Overview (owner, 1 Dec 2026, MMA first,
+     then boxing: "same user experience and design feel"). */
+  function latestStrip(h, ctx, area) {
     const last = mainEvents(ctx.results, area)[0];
     if (!last) return '';
     const e = last.event, b = last.bout, o = outcome(b);
@@ -160,8 +158,6 @@
 
   function heroBlock(h, hero, ctx, area, second) {
     if (!hero) return '';
-    const pre = latestStrip(h, ctx, area, hero);
-    if (pre) return pre + heroBlock(h, hero, Object.assign({}, ctx, { area: null }), area);
     let kicker, title, para, names, btn;
     if (hero.type === 'result') {
       const e = hero.event, b = hero.bout, o = outcome(b);
@@ -177,7 +173,7 @@
       title = h.esc(pairName(e)) + ' <span class="sov-nw">' + (n <= 0 ? 'tonight' : n === 1 ? 'tomorrow' : 'in ' + n + ' days') + '</span>';
       const others = upcoming(ctx.events, area, ctx.now).filter(x => x !== e && !(ctx.shown || []).includes(x) && titleScore(x.bouts[0]) >= 2 && daysUntil(x.date, ctx.now) <= 30).slice(0, 4).map(x => x.bouts[0].fighters.map(surname).join('–'));
       const note = b.note && !/^main event$/i.test(b.note) ? b.note.split('·')[0].trim() : '';
-      para = (note ? note + '. ' : '') + (others.length ? 'Also coming up: ' + list(others) + '.' : '');
+      para = (note ? note + '. ' : '') + (others.length && !second ? 'Also coming up: ' + list(others) + '.' : ''); // once, on the first hero
       names = b.fighters;
       btn = ['#calendar', 'Fight card'];
     }
@@ -460,21 +456,22 @@
       (cards.length ? '<div class="sov-news">' + cards.join('') + '</div>' : '') + '</section>';
   }
 
-  /* MMA top (owner, 1 Dec 2026: "the poster should be for the next main UFC event whether it's Fight Night or
-     PPV … the headline about Navajo at the top, then Adesanya poster and card same style as Oliveira, then below
-     that Oliveira"). The latest result strip (or the result hero for 3 days after a main event), then the next UFC
-     event as a poster hero, then the biggest coming fight as a second hero when it is a different event. The
-     "Next fight night" strip is dropped here because the next UFC event now has its own hero. Without a UFC
-     event on the schedule it falls back to the strip and the single hero. */
-  function mmaTop(h, ctx) {
-    const hero = pickHero(ctx, 'mma');
-    const ufc = upcoming(ctx.events, 'mma', ctx.now).find(e => /^UFC\b/i.test(e.promotion || ''));
-    if (!ufc) return nextStrip(h, upcoming(ctx.events, 'mma', ctx.now)[0], ctx.now) + heroBlock(h, hero, ctx, 'mma');
-    const big = bigUpcoming(ctx.events, 'mma', ctx.featured, ctx.now);
-    const first = hero && hero.type === 'result' ? heroBlock(h, hero, ctx, 'mma') : latestStrip(h, ctx, 'mma', null);
-    const plain = Object.assign({}, ctx, { area: null, shown: [ufc, big] }); // "Also coming up" skips the fights that have their own hero
-    return first + heroBlock(h, { type: 'upcoming', event: ufc }, plain, 'mma', hero && hero.type === 'result') +
-      (big && big !== ufc ? heroBlock(h, { type: 'upcoming', event: big }, plain, 'mma', true) : '');
+  /* Top of a sport's Overview, the same for boxing and MMA (owner, 1 Dec 2026: MMA "the poster should be for the
+     next main UFC event whether it's Fight Night or PPV … the headline about Navajo at the top, then Adesanya poster
+     and card same style as Oliveira, then below that Oliveira"; boxing "same user experience and design feel").
+     1. The latest result strip. 2. The next fight night as a poster hero: on MMA the next UFC event, on boxing (or
+     when no UFC event is scheduled) the next card. 3. The biggest coming fight (bigUpcoming: the owner's featured list, else the strongest title fight)
+     as a second hero in the same style, when it is a different event. A fresh result no longer takes the hero:
+     it is the strip. The "Next fight night" strip is dropped because the next card has its own hero; with nothing
+     scheduled the result hero (pickHero) stands alone. */
+  function topBlock(h, ctx, area) {
+    const list = upcoming(ctx.events, area, ctx.now);
+    const next = (area === 'mma' && list.find(e => /^UFC\b/i.test(e.promotion || ''))) || list[0];
+    if (!next) return heroBlock(h, pickHero(ctx, area), ctx, area);
+    const big = bigUpcoming(ctx.events, area, ctx.featured, ctx.now);
+    const plain = Object.assign({}, ctx, { shown: [next, big] }); // "Also coming up" skips the fights that have their own hero
+    return latestStrip(h, ctx, area) + heroBlock(h, { type: 'upcoming', event: next }, plain, area) +
+      (big && big !== next ? heroBlock(h, { type: 'upcoming', event: big }, plain, area, true) : '');
   }
 
   /* ctx: { area, now, events, results, cutouts, champions:{boxing,mma}, championPhotos, featured, stories, mmaFilter? } */
@@ -483,8 +480,7 @@
     if (!(ctx.events || []).length && !ctx.results) return '<div class="sov sov-' + area + '"><p class="front-loading" role="status">Loading the latest ' + AREA[area] + ' fights…</p></div>';
     const F = area === 'mma' ? (ctx.mmaFilter || root.BEFNMMAFilter) : null;
     if (F) ctx = mmaLayers(ctx, F);
-    const next = upcoming(ctx.events, area, ctx.now)[0];
-    return '<div class="sov sov-' + area + '">' + (F ? mmaTop(h, ctx) : nextStrip(h, next, ctx.now) + heroBlock(h, pickHero(ctx, area), ctx, area)) +
+    return '<div class="sov sov-' + area + '">' + topBlock(h, ctx, area) +
       resultsBlock(h, ctx, area) + upcomingBlock(h, ctx, area) + (F ? elsewhereBlock(h, ctx) : '') + championsBlock(h, ctx, area) + newsBlock(h, ctx) + exploreBlock(h, area) + '</div>';
   }
 

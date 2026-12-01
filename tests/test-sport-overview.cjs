@@ -57,7 +57,8 @@ assert(box.includes('Fury vs Joshua') && box.includes('in 17 days')); assert(!bo
 assert(box.includes('&lt;b&gt;x&lt;/b&gt;') && !box.includes('<b>x</b> news'));
 assert(box.includes('Price')); assert(!box.includes('Stirling'));
 const mma = O.build({ area: 'mma', now, events, results, featured, stories: [], champions: { mma: [{ division: 'Heavyweight', name: 'Ciryl Gane' }] } }, h);
-assert(mma.includes('Stirling stops Prochazka') && mma.includes('UFC champions') && mma.includes('Ciryl Gane') && mma.includes('No contest'));
+// A fresh result is the Latest result strip, not the hero (owner, 1 Dec 2026: posters lead on both sports).
+assert(mma.includes('Navajo Stirling beat Jiri Prochazka') && !mma.includes('Stirling stops Prochazka') && mma.includes('UFC champions') && mma.includes('Ciryl Gane') && mma.includes('No contest'));
 assert(!mma.includes('Latest news'), 'no news block without stories');
 assert(O.build({ area: 'mma', now, events: [], results: null }, h).includes('Loading'));
 console.log('sport overview tests passed');
