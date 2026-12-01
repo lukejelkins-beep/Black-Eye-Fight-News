@@ -246,18 +246,28 @@ function renderFightsControls(film){
  const on=id=>film?id==='film':fightDesk.view===id;
  const views=[['upcoming','Upcoming'],['results','Results']].map(([id,label])=>'<button type="button" role="tab" data-fights-view="'+id+'" class="fights-view-tab'+(on(id)?' is-active':'')+'" aria-selected="'+String(on(id))+'" tabindex="'+(on(id)||(film&&id==='upcoming')?'0':'-1')+'" aria-controls="fights-active-content">'+label+'</button>').join('');
  const film_link='<a href="#highlights" class="fights-view-tab'+(film?' is-active':'')+'"'+(film?' aria-current="page"':'')+'>Fight film</a>';
- /* MMA: UFC first (owner, 1 Dec 2026, filter B). A three-way switch UFC · Australians · Elsewhere;
+ /* MMA: UFC first (owner, 1 Dec 2026, filter B). A two-way switch UFC | Elsewhere (owner, 1 Dec 2026: the
+    "Australians" option is removed; local fighters carry an AUS / NZ marker on their bouts instead).
     Elsewhere opens a chip row of All and the single promotions. Every promotion we hold stays reachable. */
- const mode=fightDesk.promotion,elsewhere=window.BEFNMMAFilter?window.BEFNMMAFilter.inElsewhere(mode):!['ufc','au'].includes(mode);
+ const mf=window.BEFNMMAFilter;
+ if(mf)fightDesk.promotion=mf.mode(fightDesk.promotion); // an old saved or linked "au" falls back to UFC
+ const mode=fightDesk.promotion,elsewhere=mf?mf.inElsewhere(mode):mode!=='ufc';
  const seg=([id,label])=>{const on=id==='else'?elsewhere:mode===id;return '<button type="button" data-fights-promotion="'+id+'" class="fights-promo-seg'+(on?' is-active':'')+'" aria-pressed="'+String(on)+'">'+label+'</button>';};
  const chip=([id,label])=>'<button type="button" data-fights-promotion="'+id+'" class="fights-promotion-chip'+(mode===id?' is-active':'')+'" aria-pressed="'+String(mode===id)+'">'+label+'</button>';
- const promotions=activeSport()==='mma'&&!film?'<div class="fights-promo-switch" role="group" aria-label="MMA promotion">'+[['ufc','UFC'],['au','Australians'],['else','Elsewhere']].map(seg).join('')+'</div>'+
+ const promotions=activeSport()==='mma'&&!film?'<div class="fights-promo-switch" role="group" aria-label="MMA promotion">'+[['ufc','UFC'],['else','Elsewhere']].map(seg).join('')+'</div>'+
   (elsewhere?'<div class="fights-promotion-chips" role="group" aria-label="Other promotions">'+[['else','All'],['pfl','PFL'],['one','ONE'],['ksw','KSW'],['rizin','RIZIN'],['cw','Cage Warriors']].map(chip).join('')+'</div>':''):'';
  const search=film?'':'<label class="fights-search"><span class="fights-search-icon" aria-hidden="true">⌕</span><input type="search" id="fights-event-search" placeholder="Search events or fighters" aria-label="Search events or fighters" value="'+esc(fightDesk.query)+'"></label>';
  /* Upcoming and Results are ARIA tabs (#fights, #fights/results); Fight film is its own page, so it is a link beside them. */
  return '<div class="fights-controls"><div class="fights-view-tabs"><div class="fights-view-tablist" role="tablist" aria-label="Fight schedule or results">'+views+'</div>'+film_link+'</div>'+promotions+search+'</div>';
 }
-function renderFights(){return renderFrame('<section class="fights-unified">'+fightsHeading()+renderFightsControls()+'<div id="fights-active-content" role="tabpanel">'+renderFightsContent()+'</div></section>');}
+/* The AUS / NZ markers on bouts need the country list (assets/mma-filter.js). It is fetched at start-up, so it is
+   nearly always in; if not, draw the Fights page once more when it arrives, unless the reader has a card open. */
+var fightsMarkerWait=false;
+function whenFightsMarkersReady(){
+ const mf=window.BEFNMMAFilter;if(!mf||mf.isReady()||fightsMarkerWait)return;fightsMarkerWait=true;
+ mf.ready.then(()=>{const t=document.getElementById('fights-active-content');if(!t||t.querySelector('details[open]'))return;main.innerHTML=renderFights();});
+}
+function renderFights(){whenFightsMarkersReady();return renderFrame('<section class="fights-unified">'+fightsHeading()+renderFightsControls()+'<div id="fights-active-content" role="tabpanel">'+renderFightsContent()+'</div></section>');}
 function renderCalendar(){return renderFights();}
 function renderGrapplingEvents(underOtherSports){
  const horizon=window.FightTime.dayKey(new Date(Date.now()+42*86400000));
@@ -878,6 +888,8 @@ function talkCard(p,hot){
 function talkExpand(idx){
  const p=talkShown[Number(idx)],body=document.querySelector('[data-talk-body="'+idx+'"]');if(!p||!body)return false;
  body.innerHTML='<div class="talk-native-card">'+originalTalkPost(p)+'</div>';
+ /* Once the platform's own post loads it carries the author, time and likes, so BEFN's header and footer
+    step aside (fight-talk-cards.css, .tk-card:has(iframe)) and the post is not shown inside a second card. */
  document.querySelector('button[data-talk-show="'+idx+'"]')?.remove();return true;
 }
 let talkObserver=null;
@@ -1035,6 +1047,7 @@ function recentTalkPosts(windowDays=7){
   // Generic publisher-linked embeds lack readable on-page text and can render as empty frames.
   // Native embeds may contain the original caption even when the feed lacks text.
   const time=Date.parse(p?.postedAt||(p?.nativeEmbed?p?.sourceLinkedAt:''));
+  if(window.BEFNTalkFilters?.isJapanese(p?.quote||p?.summary))continue;
   if(p?.type!=='post'||!Object.hasOwn(talkPlatforms,p.platform)||!Object.hasOwn(talkSports,p.sport)||p.sport==='all'||typeof p.name!=='string'||!p.name.trim()||typeof (p.quote||p.summary)!=='string'||(!(p.quote||'').trim()&&!p.nativeEmbed)||!Number.isFinite(time)||time<now-windowDays*24*60*60*1000||time>now+30*60*1000)continue;
   try{
    const url=new URL(p.url);
@@ -1347,16 +1360,10 @@ document.addEventListener('click',e=>{
    /* From the Fight film page, a tab opens the Fights page at that view. */
    if(!window.BEFNFightsRoute?.parse(location.hash)){location.hash=h;return;}
    if(location.hash!==h)history.replaceState(null,'',h);}
-  if(fightButton.dataset.fightsPromotion)fightDesk.promotion=fightButton.dataset.fightsPromotion;
+  if(fightButton.dataset.fightsPromotion)fightDesk.promotion=window.BEFNMMAFilter?window.BEFNMMAFilter.mode(fightButton.dataset.fightsPromotion):fightButton.dataset.fightsPromotion;
   main.innerHTML=renderFights();
   if(fightButton.dataset.fightsView)main.querySelector('[data-fights-view="'+fightDesk.view+'"]')?.focus({preventScroll:true});
   else main.querySelector('[data-fights-promotion="'+fightDesk.promotion+'"]')?.focus({preventScroll:true});
-  /* Australians needs the country list; if it is still loading, draw the cards again once it is in. */
-  const mf=window.BEFNMMAFilter;
-  if(fightButton.dataset.fightsPromotion==='au'&&mf&&!mf.isReady())mf.ready.then(()=>{
-   if(fightDesk.promotion!=='au'||!document.getElementById('fights-active-content'))return;
-   main.innerHTML=renderFights();main.querySelector('[data-fights-promotion="au"]')?.focus({preventScroll:true});
-  });
   return;
  }
  const segment=e.target.closest('button[data-segment]');

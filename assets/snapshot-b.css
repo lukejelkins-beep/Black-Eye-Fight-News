@@ -37,14 +37,13 @@
 #main :is(#upcoming-cards-root,#results-content) .sb-row>:nth-child(4){grid-column:3;grid-row:2}
 #main :is(#upcoming-cards-root,#results-content) .sb-row>:nth-child(5){grid-column:4;grid-row:2;justify-self:end}
 #main :is(#upcoming-cards-root,#results-content) .sb-val{color:#14181c!important;-webkit-text-fill-color:#14181c!important;font-size:16px;font-weight:700;padding:2px 6px;border-radius:6px;margin:0 -6px;white-space:nowrap}
-#main :is(#upcoming-cards-root,#results-content) .sb-val.is-lead{background:#d1dae2;font-weight:800}
+#main :is(#upcoming-cards-root,#results-content) .sb-val.is-lead{background:var(--t-cream,#eef0f2);font-weight:800}
 #main :is(#upcoming-cards-root,#results-content) .sb-lab{color:#64686b;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-align:center;line-height:1.2}
 #main :is(#upcoming-cards-root,#results-content) .sb-bar{display:flex;height:10px}
 #main :is(#upcoming-cards-root,#results-content) .sb-bar-a{justify-content:flex-end}
-#main :is(#upcoming-cards-root,#results-content) .sb-bar i{display:block;height:10px;border-radius:5px;background:#e7a3ad}
-#main :is(#upcoming-cards-root,#results-content) .sb-bar-b i{background:#b8c0c8}
-#main :is(#upcoming-cards-root,#results-content) .sb-bar-a.is-lead i{background:#b3001b}
-#main :is(#upcoming-cards-root,#results-content) .sb-bar-b.is-lead i{background:#c5ccd3}
+/* Tale of the tape bars (owner, 1 Dec 2026: the same on Upcoming and Results): steel, the leading side in blood red. */
+#main :is(#upcoming-cards-root,#results-content) .sb-bar i{display:block;height:10px;border-radius:5px;background:var(--t-gold,#c5ccd3)}
+#main :is(#upcoming-cards-root,#results-content) .sb-bar.is-lead i{background:var(--t-red,#b3001b)}
 /* Closed card row: the fighter's cutout on their flag disc, inside the existing photo slot. */
 #main #upcoming-cards-root .upcoming-photo.sb-row-cut>img{display:none}
 #main :is(#upcoming-cards-root,#results-content) .sb-row-fig{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#b3001b}

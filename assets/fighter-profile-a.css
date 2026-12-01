@@ -294,3 +294,24 @@
 #fighterDialog.befn-pa-dialog .befn-pa-hkey i{position:static;display:inline-block;margin:0}
 /* Fight rows: the chip says how the fight ended (owner, 1 Dec 2026), so it sizes to the word. */
 #fighterDialog.befn-pa-dialog .befn-pa-fight>.befn-pa-chip{width:auto;min-width:40px;padding:0 6px;font-size:12px}
+
+/* Fights by year (owner, 1 Dec 2026, quick win 7; mock-up "Fight history grouped by year"): a white card per year on the
+   light page, the year in Oswald and its W-L(-D) beside it; result colours only on the result. No animation. */
+#fighterDialog.befn-pa-dialog .bsp-years{display:grid;gap:12px}
+#fighterDialog.befn-pa-dialog .bsp-yr{background:var(--pa-card);border-radius:10px;overflow:hidden}
+#fighterDialog.befn-pa-dialog .bsp-yr>summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;cursor:pointer;list-style:none}
+#fighterDialog.befn-pa-dialog .bsp-yr>summary::-webkit-details-marker{display:none}
+#fighterDialog.befn-pa-dialog .bsp-yr>summary::after{content:"";width:8px;height:8px;margin:0 2px 4px 0;border:solid var(--pa-muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#fighterDialog.befn-pa-dialog .bsp-yr[open]>summary{border-bottom:1px solid var(--pa-line)}
+#fighterDialog.befn-pa-dialog .bsp-yr[open]>summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
+#fighterDialog.befn-pa-dialog .bsp-yr>summary:focus-visible{outline:2px solid var(--pa-ink);outline-offset:-2px}
+#fighterDialog.befn-pa-dialog .bsp-yr-y{font:600 20px/1 'Oswald','Inter',sans-serif;color:var(--pa-text)}
+#fighterDialog.befn-pa-dialog .bsp-yr-sum{margin-left:auto;font-size:13px;color:var(--pa-muted)}
+#fighterDialog.befn-pa-dialog .bsp-yr-sum b{color:var(--pa-text)}
+#fighterDialog.befn-pa-dialog .bsp-yr-sum b.is-w{color:#2e7d32}
+#fighterDialog.befn-pa-dialog .bsp-yr-sum b.is-l{color:#b3001b}
+#fighterDialog.befn-pa-dialog .bsp-yr .befn-pro-fight-list>li:last-child{border-bottom:0}
+#fighterDialog.befn-pa-dialog .bsp-yr-who{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0}
+#fighterDialog.befn-pa-dialog .bsp-yr-opp{font-size:12px;font-weight:500;color:var(--pa-muted);white-space:nowrap}
+#fighterDialog.befn-pa-dialog .bsp-yr-ev{font-size:12px;color:var(--pa-muted);overflow-wrap:anywhere}
+#fighterDialog.befn-pa-dialog .bsp-yr-ev .befn-v3-date{font-size:inherit;color:inherit;white-space:nowrap}
