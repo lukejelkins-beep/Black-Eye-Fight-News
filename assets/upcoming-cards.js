@@ -190,7 +190,43 @@ window.UpcomingCards=(()=>{
    return new Date(current);
   }catch{return null}
  }
+ /* Official segment starts read from the UFC event page by scripts/refresh-upcoming-cards.py. */
+ function segmentInstant(e,part){
+  const s=Array.isArray(e.segments)?e.segments.find(x=>x&&x.section===part):null;
+  return s?window.FightTime.instant(s.startAt):null;
+ }
+ /* Where each part of a UFC card is shown in Australia, from UFC's own guide (checked 1 Dec 2026, page dated
+    15 Jan 2026): numbered main cards are PPV on Main Event (Foxtel, Kayo); numbered prelims are on Paramount+
+    and Network 10; Fight Night main cards and prelims are on Paramount+; every early prelims is on Paramount+
+    and UFC Fight Pass. Other promotions get no channel line until a source like this exists for them. */
+ const AU_WATCH_SOURCE='https://www.ufc.com/news/how-to-watch-ufc-in-australia-2026';
+ const AU_WATCH={
+  numbered:{main:'Main Event PPV (Foxtel, Kayo)',prelims:'Paramount+ · Network 10',early:'Paramount+ · UFC Fight Pass'},
+  fightNight:{main:'Paramount+',prelims:'Paramount+',early:'Paramount+ · UFC Fight Pass'}
+ };
+ function auChannels(e,part){
+  if(!/^ufc$/i.test(String(e.promotion||'').trim()))return '';
+  const numbered=/^UFC\s+\d+\b/i.test(String(e.title||'').trim());
+  return AU_WATCH[numbered?'numbered':'fightNight'][part]||'';
+ }
+ function watchStrip(e){
+  if(!/^ufc$/i.test(String(e.promotion||'').trim()))return '';
+  const parts=[['main','Main card'],['prelims','Prelims'],['early','Early prelims']].filter(([key])=>
+   segmentInstant(e,key)||e.bouts.some(b=>b.section===key));
+  if(!parts.length)return '';
+  const clock=d=>(window.FightTime.dayKey(d)!==e.date?d.toLocaleDateString(window.FightTime.locale,{weekday:'short',day:'numeric',month:'short'})+', ':'')+window.FightTime.localClock(d.toISOString());
+  const rows=parts.map(([key,label])=>{
+   const at=segmentInstant(e,key)||(key==='main'?publishedInstant(e):key==='prelims'?publishedInstant(e,'prelims'):null);
+   return '<li class="upcoming-watch-row'+(key==='main'?' is-main':'')+'"><span class="upcoming-watch-part">'+esc(label)+'</span>'+
+    (at?'<strong class="upcoming-watch-time">'+esc(clock(at))+'</strong>':'')+
+    '<span class="upcoming-watch-channel">'+esc(auChannels(e,key))+'</span></li>';
+  }).join('');
+  return '<div class="upcoming-watch" aria-label="Where to watch in Australia"><div class="upcoming-watch-head"><strong>Watch in Australia</strong>'+
+   '<a href="'+href(AU_WATCH_SOURCE)+'" target="_blank" rel="noopener">UFC guide</a></div><ul class="upcoming-watch-list">'+rows+'</ul></div>';
+ }
  function publishedInstant(e,part='main'){
+  const official=segmentInstant(e,part);
+  if(official)return official;
   const verified=window.FightTime.instant(e.startAt);
   if(verified&&part!=='prelims')return verified;
   const text=String(e.startLabel||'');
@@ -214,7 +250,7 @@ window.UpcomingCards=(()=>{
   if(!main)return '';
   // The header shows the venue's date; when a start falls on another local day, name that day beside the clock.
   const clock=d=>(window.FightTime.dayKey(d)!==e.date?d.toLocaleDateString(window.FightTime.locale,{weekday:'short',day:'numeric',month:'short'})+', ':'')+window.FightTime.localClock(d.toISOString());
-  const label=/main\s*card/i.test(e.startLabel||'')?'Main card':/broadcast/i.test(e.startLabel||'')?'Broadcast':'Event start';
+  const label=segmentInstant(e,'main')||/main\s*card/i.test(e.startLabel||'')?'Main card':/broadcast/i.test(e.startLabel||'')?'Broadcast':'Event start';
   return (prelims?'<span>Prelims <strong>'+esc(clock(prelims))+'</strong></span><span class="upcoming-dot">·</span>':'')+
    '<span>'+label+' <strong>'+esc(clock(main))+'</strong></span>'+
    '<span class="upcoming-time-countdown'+(window.FightTime.startReached(main.toISOString())?' is-reached':'')+'" data-upcoming-start="'+esc(main.toISOString())+'">'+esc(window.FightTime.relative(main.toISOString()))+'</span>';
@@ -256,11 +292,12 @@ window.UpcomingCards=(()=>{
    '<span class="upcoming-hero-location">'+esc(e.location||'Venue TBC')+'</span>'+
    (e.sourceStatus==='reported'?'<span class="upcoming-row-provisional">Reported · UFC confirmation pending</span>':'')+
    '<span class="fxc-more">Full card · '+e.bouts.length+(e.bouts.length===1?' bout':' bouts')+' <span class="upcoming-row-chevron" aria-hidden="true">⌄</span></span></span></summary>';
-  // Event time is already presented in the compact header. When expanded,
-  // go straight to the card itself, without duplicate times, source links
-  // or long editorial notes. Source URLs remain in the underlying JSON.
+  // The compact header shows the main start. When expanded, a UFC card opens with
+  // "Watch in Australia" (each segment's start and Australian channel, owner decision
+  // 1 Dec 2026), then the card itself, without long editorial notes. Source URLs
+  // remain in the underlying JSON; only the UFC viewing guide is linked.
   return '<details class="result-event upcoming-event" data-upcoming-card="'+esc(e.id)+'" data-befn-sport="'+esc(e.sport)+'" '+(opened.has(e.id)?'open':'')+'>'+summary+
-   '<div class="upcoming-expanded"><div class="upcoming-card-bar"><strong>Fight card</strong><span>'+e.bouts.length+' total</span></div>'+tabs+panels+relatedNewsHTML(e)+'</div></details>';
+   '<div class="upcoming-expanded">'+watchStrip(e)+'<div class="upcoming-card-bar"><strong>Fight card</strong><span>'+e.bouts.length+' total</span></div>'+tabs+panels+relatedNewsHTML(e)+'</div></details>';
  }
  function listingRaw(sport){
   if(!feed)return '<div class="upcoming-loading" role="status">'+(error?'Upcoming card feed unavailable. Please reload to try again.':'Loading announced fight cards…')+'</div>';
