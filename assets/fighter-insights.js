@@ -973,7 +973,7 @@
  // The All-time view's career-high boards in the full-table menu, usable only there (as Ratings are only on the roster).
  // "Fights as #1" boards: what being #1 meant on each (overall BEFN rating, or one skill's score).
  const TOP_SKILL={strikingOneFights:"striking",grapplingOneFights:"grappling",wrestlingOneFights:"wrestling",resultsOneFights:"results"};
- const TOP_WHAT=id=>TOP_SKILL[id]?"the best in "+TOP_SKILL[id]:"BEFN’s top rated man or woman";
+ const TOP_WHAT=id=>TOP_SKILL[id]?"the best in "+TOP_SKILL[id]:"BEFN’s #1 overall";
  const TOP_NOTE=id=>TOP_SKILL[id]?"Best "+TOP_SKILL[id]+" after a UFC fight":"Top rated man or woman after a UFC fight";
  const HIGH_IDS=()=>allData?allData.totals.stats.filter(t=>t.group==="Career highs").map(t=>t.id):[];
  function addHighsOptions(root,on){
@@ -1374,7 +1374,7 @@
    (boardState.metric==="overall"&&!view.isChange?compareHTML(boardState):'')+
    (display.length?'<ol class="befn-board-list">'+display.map(r=>boardRowHTML(r,view.unit)).join("")+'</ol>':
     (view.formLoading?'<p class="befn-board-placeholder">Loading Form…</p>':'<p class="befn-board-placeholder">No fighters qualify for this board yet.</p>'))+
-   '<p class="befn-board-rule">'+(view.isRating?RATING_RULE():view.isTotal?(view.basis==="high"?'The best BEFN score each fighter reached while rated, after any UFC fight since UFC 28, worked out today’s way from every UFC fight since 2000 against the fighters active at the time.':view.basis==="top"?'Counts the UFC fights after which the fighter was '+TOP_WHAT(boardState.metric)+' of all established UFC fighters of their sex, since UFC 28, worked out today’s way.':view.basis==="fights"?'Counts every UFC fight in this window.':
+   '<p class="befn-board-rule">'+(view.isRating?RATING_RULE():view.isTotal?(view.basis==="high"?'The best BEFN score each fighter reached while rated, after any UFC fight since UFC 28, worked out today’s way from every UFC fight since 2000 against the fighters active at the time.':view.basis==="top"?'Counts the UFC fights after which the fighter was '+TOP_WHAT(boardState.metric)+' among all established UFC fighters of their sex, since UFC 28, worked out today’s way.':view.basis==="fights"?'Counts every UFC fight in this window.':
     'Counts UFC fights with full round-by-round statistics in this window; a fighter\'s earliest fights may not have them.'):'A fighter needs '+view.minimum+' UFC fights with full round-by-round statistics and '+
     Math.round(BD().minCageSeconds/60)+' minutes in the cage in this window.')+' Updated '+escapeHTML(BD().asOf)+'.</p>';
  }
