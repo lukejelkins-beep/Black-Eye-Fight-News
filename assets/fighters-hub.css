@@ -344,3 +344,7 @@
  .fh-pod.is-top .fh-face.befn-std,.fh-pod.is-top .fh-face.fh-std-empty,.fh-champ-pic .fh-face.befn-std,.fh-champ-pic .fh-face.fh-std-empty{width:224px!important;height:280px!important}
  .fh-pod .fh-face.befn-std,.fh-pod .fh-face.fh-std-empty{width:192px!important;height:240px!important}
 }
+/* Result chips say how the fight ended (owner, 1 Dec 2026): sized to the word, wrapping when needed. */
+/* One line (owner, 1 Dec 2026): codes in Oswald, the condensed headline face, at the 12 px floor. */
+.fh-l5{flex-wrap:nowrap;gap:2px}
+.fh-l5 b{width:auto;min-width:0;height:20px;padding:0 2px;font:600 12px/1 Oswald,'Inter',sans-serif;letter-spacing:.02em}

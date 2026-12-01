@@ -1573,7 +1573,8 @@
   const mark=result==="W"||result==="WIN"?"W":result==="L"||result==="LOSS"?"L":result==="NC"||result==="NO CONTEST"?"NC":"D";
   const className=mark==="W"?"is-win":mark==="L"?"is-loss":mark==="NC"?"is-no-contest":"is-draw";
   const meth=String(item.method||"").toUpperCase();
-  const tag=/KO|TKO/.test(meth)?"TKO":/SUB|CHOKE|ARMBAR/.test(meth)?"SUB":/DEC|UD|SD|MD/.test(meth)?"DEC":mark==="NC"?"NC":"";
+  // KO and TKO stay apart where the source says which (owner, 1 Dec 2026); "KO/TKO" where it does not.
+  const tag=/KO\/TKO/.test(meth)?"KO/TKO":/\bTKO\b/.test(meth)?"TKO":/\bKO\b/.test(meth)?"KO":/SUB|CHOKE|ARMBAR/.test(meth)?"SUB":/DEC|UD|SD|MD/.test(meth)?"DEC":mark==="NC"?"NC":"";
   return '<span class="befn-history-outcome '+className+'"><b>'+mark+'</b>'+(tag?'<small>'+tag+'</small>':'')+'</span>';
  }
  // Read exact elapsed bout time from BEFN's UFC statistical archive when older
