@@ -501,8 +501,10 @@ try{
    const totals=await page.locator("#befn-board-metric optgroup[data-totals] option").count();
    assert.ok(totals===0||totals===9,"UFC Totals choices incomplete: "+totals);
    // Default view is "Top 10s" (owner, 28 Nov 2026): one card per board, each with 1-10 qualified rows.
-   // A deployment from before that change has no view switch and goes straight to the table checks.
-   if(await page.locator('[data-board-view="table"]').count()){
+   // Owner, 1 Dec 2026: no view switch; a card's "All N ›" opens that board's full table. A deployment from before then
+   // has the switch, and one from before 28 Nov has neither and goes straight to the table checks.
+   const openAll=page.locator('.befn-bc-more[data-board-open]:visible').first(),oldSwitch=page.locator('[data-board-view="table"]');
+   if(await page.locator('.befn-bc-more[data-board-open]').count()||await oldSwitch.count()){
     assert.equal(await page.locator(".befn-bcard:not(.is-total)").count(),22,"Top 10s view should show a card for every board");
     // Totals cards (one per Totals board) appear once totals.json has loaded; none on an older deployment.
     const totalCards=await page.locator(".befn-bcard.is-total").count();
@@ -512,7 +514,8 @@ try{
     assert(!await board.evaluate(el=>el.scrollWidth>el.clientWidth+3),"UFC Top 10s view horizontally overflows "+screen);
     await page.screenshot({path:path.join(screenshots,"ufc-leaderboards-top10s-"+screen+".png"),animations:"disabled",timeout:12000});
     // The full single-board table is one tap away and keeps every earlier check.
-    await page.locator('[data-board-view="table"]').click();
+    if(await page.locator('.befn-board-back').count()===0&&await oldSwitch.count()&&!await page.locator('.befn-bc-more[data-board-open]').count())await oldSwitch.click();
+    else await openAll.click();
     await page.locator(".befn-board-list > li").first().waitFor({state:"visible",timeout:12000});
    }
    const rows=await page.locator(".befn-board-list > li").count();
