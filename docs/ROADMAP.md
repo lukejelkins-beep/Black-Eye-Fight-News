@@ -23,7 +23,7 @@ Merged 1 Dec 2026 (owner: "Merge 656", then "Merge all five"): #656 retired figh
 
 ## 2. Agreed, being built
 - **Photos for the 49 active UFC fighters without one**: the owner looks up ESPN ids on the Mac (`~/Desktop/BEFN-espn-ids-active.csv`), then `photo-runner.py espn-ids`, contact sheet, owner OK.
-- **Retired-fighter photos** (owner, 1 Dec): the ESPN set and 268 fallback photos (UFC.com, Wikipedia) are on the site. Still open: 278 fighters with no photo found anywhere; 3 held for the owner (Henrique da Silva / Luis Henrique share one UFC image; Bruno Gustavo da Silva may duplicate the active Bruno Silva). Retried 1 Dec (late): UFC.com answers 403 to the cloud container, so Billy Miles, Brandon Melendez and Lance Gibson wait for a run from the Mac. Owner approved the 4 small or non-free Wikipedia photos in principle, then from the contact sheet kept Kalib Starnes only (Goulet head bowed, Whitehead blurry, van Arsdale face cut off).
+- **Fighter photos** (owner, 1 Dec): Sherdog added (owner holds Sherdog and Tapology rights); #703 adds 306 Sherdog photos. Still without a photo: 266 boxers (not on Sherdog; need more promoter press kits or the Wikipedia approval extended to boxing), 92 retired UFC, 52 other MMA, 26 active UFC (ESPN ids from the Mac or Tapology by hand). Tapology is never fetched automatically: its robots.txt blocks Claude and Anthropic crawlers.
 
 ## 3. Open questions for the owner
 - Not going ahead (owner, 1 Dec): picks, round scoring and fan ratings. The plan stays on the branch of research PR #663 (closed); nothing is built until the owner reopens it.
