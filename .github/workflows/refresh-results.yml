@@ -3,14 +3,18 @@ on:
   schedule:
     # GitHub's minimum schedule frequency is five minutes. Once a live event
     # is detected, the runner polls official sources every 30 seconds for
-    # up to four minutes; the next scheduled run resumes the checks.
+    # up to four minutes; the next scheduled run resumes the checks. While a
+    # UFC card is inside its automated live window (scripts/refresh-live-results.py,
+    # owner 1 Dec 2026) the slice runs for 25 minutes instead, so the :23 and :53
+    # runs together cover the night with no new schedule.
     - cron: '23 * * * *'
-    - cron: '53 * * * *' # Extra check only when an enrolled card is in its reporting window
+    - cron: '53 * * * *' # Extra check only when an enrolled card or a UFC live window is on
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - 'scripts/refresh-results.py'
+      - 'scripts/refresh-live-results.py'
       - 'scripts/enrich-espn-headshots.py'
       - 'scripts/enrich-fighter-records.py'
       - '.github/workflows/refresh-results.yml'
@@ -23,7 +27,7 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 32
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,7 +41,7 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
-          if [[ "$SCHEDULE" == '53 * * * *' ]] && ! python scripts/refresh-results.py --has-reporting-window; then
+          if [[ "$SCHEDULE" == '53 * * * *' ]] && ! python scripts/refresh-results.py --has-reporting-window && ! python scripts/refresh-live-results.py --in-window; then
             echo 'No enrolled live coverage window for the extra refresh.' >> "$GITHUB_STEP_SUMMARY"
           else
             echo 'run=true' >> "$GITHUB_OUTPUT"
@@ -46,6 +50,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_results.py'
       - if: steps.due.outputs.run == 'true'
         run: python -m unittest discover -s tests -p 'test_fighter_records.py'
+      - if: steps.due.outputs.run == 'true'
+        run: python -m unittest discover -s tests -p 'test_live_results.py'
       - name: Check sourced results every 30 seconds during live cards
         if: steps.due.outputs.run == 'true'
         shell: bash
@@ -55,6 +61,8 @@ jobs:
           git config user.email 'results-bot@users.noreply.github.com'
           started=$SECONDS
           tick=0
+          slice=240
+          if python scripts/refresh-live-results.py --in-window; then slice=1500; fi
           while true; do
             for attempt in 1 2 3; do
               git fetch -q origin main
@@ -63,10 +71,12 @@ jobs:
                 python scripts/enrich-espn-headshots.py
                 python scripts/enrich-fighter-records.py
                 python scripts/refresh-results.py
+                python scripts/refresh-live-results.py
               else
                 python scripts/refresh-results.py --live-only --no-heartbeat
+                python scripts/refresh-live-results.py --no-heartbeat
               fi
-              git add data/results.json
+              git add data/results.json data/live-results.json
               if git diff --cached --quiet; then
                 echo "No newly verified results or portraits at tick $tick"
                 break
@@ -82,11 +92,11 @@ jobs:
               fi
               echo 'Retrying after another writer updated main'
             done
-            if ! python scripts/refresh-results.py --is-live; then
+            if ! python scripts/refresh-results.py --is-live && ! python scripts/refresh-live-results.py --in-window; then
               echo 'No active live event; waiting for next scheduled job'
               break
             fi
-            if [ "$SECONDS" -ge "$((started + 240))" ]; then
+            if [ "$SECONDS" -ge "$((started + slice))" ]; then
               echo 'Live polling slice complete; next scheduled job will resume'
               break
             fi
