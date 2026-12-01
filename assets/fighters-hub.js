@@ -89,8 +89,13 @@
   s.innerHTML='<svg viewBox="0 0 90 120"><circle cx="45" cy="38" r="22"/><path d="M4 120c0-30 18-50 41-50s41 20 41 50z"/></svg>';
   return s;
  }
- const last5=f=>'<span class="fh-l5" title="Last five fights, newest on the left" aria-label="Last five, newest first: '+esc((f.last5||[]).join(" "))+'">'+
-  (f.last5||[]).map(o=>'<b class="is-'+(o==="W"?"w":o==="L"?"l":"d")+'">'+esc(o==="NC"?"N":o)+"</b>").join("")+"</span>";
+ // Result chips (owner, 1 Dec 2026): colour gives the result, the chip says how it ended (KO, TKO, SUB, DEC...).
+ const L5M={ko:"KO",tko:"TKO",ko_tko:"KO/TKO",sub:"SUB",dec:"DEC",dq:"DQ",draw:"DRAW",nc:"NC"};
+ const L5W={KO:"KO",TKO:"TKO","KO/TKO":"KO or TKO",SUB:"submission",DEC:"decision",DQ:"disqualification"};
+ const l5text=(o,m)=>o==="NC"?"NC":L5M[m]||(o==="D"?"D":o);
+ const l5word=(o,m)=>(o==="W"?"Win":o==="L"?"Loss":o==="NC"?"No contest":"Draw")+((o==="W"||o==="L")&&L5W[L5M[m]]?" by "+L5W[L5M[m]]:"");
+ const last5=f=>{const ms=f.last5Methods||[];return '<span class="fh-l5" title="Last five fights, newest on the left" aria-label="Last five, newest first: '+esc((f.last5||[]).map((o,i)=>l5word(o,ms[i])).join(", "))+'">'+
+  (f.last5||[]).map((o,i)=>'<b class="is-'+(o==="W"?"w":o==="L"?"l":"d")+'">'+esc(l5text(o,ms[i]))+"</b>").join("")+"</span>";};
  const nums=f=>'<span class="fh-nums">Form <b class="fh-red">'+form(f)+"</b> · Score <b>"+ovr(f)+"</b></span>";
  const chip=f=>'<span class="fh-chip '+(STAGE[f.stage]||"")+'">'+esc(f.stage)+"</span>";
 

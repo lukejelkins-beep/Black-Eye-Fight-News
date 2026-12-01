@@ -267,7 +267,9 @@
  }
  function fightRow(r,h,full){
   const meta=[r.method,dateText(r.date),r.event].filter(Boolean).join(" · ");
-  return '<li class="befn-pa-fight">'+chip(r.outcome)+oppFace(r.opponent,h)+
+  // The row's chip says how it ended (owner, 1 Dec 2026), like the last-five tiles; its colour gives the result.
+  const how=r.outcome==="NC"?"NC":(r.outcome==="W"||r.outcome==="L")&&methodShort(r.method)||r.outcome;
+  return '<li class="befn-pa-fight"><b class="befn-pa-chip is-'+(r.outcome==="W"?"w":r.outcome==="L"?"l":r.outcome==="NC"?"nc":"d")+'" aria-label="'+esc(tileWords(r.outcome,r.method))+'">'+esc(how)+'</b>'+oppFace(r.opponent,h)+
    '<span class="befn-pa-fight-main"><strong>vs '+esc(r.opponent)+'</strong>'+(meta?'<small>'+esc(meta)+'</small>':'')+
    (full&&r.record?'<small>Record after: '+esc(r.record)+'</small>':'')+'</span>'+
    (r.band?'<em class="befn-pa-band is-'+esc(r.band.toLowerCase())+'">'+esc(r.band)+' opponent</em>':'')+'</li>';
