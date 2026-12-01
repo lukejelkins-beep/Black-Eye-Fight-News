@@ -49,10 +49,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 22
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Record job start for the five-minute interval
         run: echo "BEFN_RELAY_STARTED_AT=$(date -u +%s)" >> "$GITHUB_ENV"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - uses: actions/setup-python@v5
@@ -70,7 +70,7 @@ jobs:
       # Closing-line history is kept only in this private Actions cache, never committed (UFCalendar terms; public repo).
       # A cache entry cannot be overwritten, so each run saves a new key and restores the newest by prefix.
       - name: Restore UFC odds history (private cache)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .cache/ufc-odds-history.json
           key: ufc-odds-history-${{ github.run_id }}
@@ -82,7 +82,7 @@ jobs:
         run: python scripts/ufcalendar-rich-backfill.py
       - name: Save UFC odds history (private cache)
         if: always() && hashFiles('.cache/ufc-odds-history.json') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .cache/ufc-odds-history.json
           key: ufc-odds-history-${{ github.run_id }}

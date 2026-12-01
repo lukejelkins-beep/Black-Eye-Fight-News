@@ -12,7 +12,7 @@ jobs:
   check-cito:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Test secret and authenticated endpoints
         env:
           UFC_STATS_API_CITO: ${{ secrets.UFC_STATS_API_CITO }}

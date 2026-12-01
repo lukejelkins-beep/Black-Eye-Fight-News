@@ -96,7 +96,7 @@ test("Honours: current title first, former belt without the light sweep, then th
  assert.match(PA.statusHTML({status:{type:"none",titles:{current:null,former:t.former}}}),/^<div class="befn-hon-row befn-hon-status is-former">/);
  // Unchanged without title data.
  assert.equal(PA.statusHTML({status:{type:"champion",division:"Featherweight"}}),
-  '<div class="befn-hon-row befn-hon-status is-champion"><span class="befn-hon-pic is-belt is-shine" style="--hon-mask:url(assets/img/honours/ufc-belt.webp)"><img src="assets/img/honours/ufc-belt.webp" alt="UFC championship belt" width="84" height="54" decoding="async"></span><div class="befn-hon-text"><b>UFC champion</b><small>Featherweight · <i>current</i></small></div></div>');
+  '<div class="befn-hon-row befn-hon-status is-champion"><span class="befn-hon-pic is-belt is-shine" style="--hon-mask:url(/assets/img/honours/ufc-belt.webp)"><img src="assets/img/honours/ufc-belt.webp" alt="UFC championship belt" width="84" height="54" decoding="async"></span><div class="befn-hon-text"><b>UFC champion</b><small>Featherweight · <i>current</i></small></div></div>');
 });
 
 test("shipped data: Topuria former in two divisions; Volkanovski and Makhachev as featherweight and welterweight holders",()=>{
