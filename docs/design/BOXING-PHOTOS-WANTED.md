@@ -91,7 +91,7 @@ Promoter is what the roster records; blank means it is not recorded. Tick a box 
 
 Generated 28 Nov 2026 from the site's own data (`window.COMBAT_DATA` champions and boxing roster) against `assets/local-images.js`.
 
-## Better photos wanted: boxers shown with a non-studio cut-out (22)
+## Better photos wanted: boxers shown with a non-studio cut-out (23)
 
 Owner, 1 Dec 2026, on the standard cut-outs (decision 7): "Keep them, list them for better photos". These boxers have a cut-out and the site keeps showing it, standardised like every other one, but it comes from a press-conference, video, ceremony, action or outdoor photograph, so it does not match the studio look of the UFC set. A clean studio head-and-shoulders photograph (bare shoulders or plain top, facing the camera, plain background) would replace it. Chosen by eye from the 69 boxing standard cut-outs on 1 Dec 2026.
 
@@ -99,6 +99,7 @@ Owner, 1 Dec 2026, on the standard cut-outs (decision 7): "Keep them, list them 
 |---|---|---|---|
 | ☐ | Ashleyann Lozada | in the ring, head scarf and gloves | Commons (Martin Casullo, CC0) |
 | ☐ | Canelo Álvarez | press event in a suit | Commons (Box Azteca) |
+| ☐ | Devin Haney | current WBO champion: a close-up whose face fills the frame, so the standard cut-out is a floating head (kept: a current champion is never shown blank, owner 1 Dec 2026) | Commons (Million Dollaz Worth of Game) |
 | ☐ | Chris Billam-Smith | video still, football shirt | Commons (AFC Bournemouth) |
 | ☐ | Christopher Diaz | head only, no shoulders | Matchroom Boxing |
 | ☐ | Elif Nur Turhan | dramatic green-lit promo pose, fist raised | Matchroom Boxing |

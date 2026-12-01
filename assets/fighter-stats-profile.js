@@ -317,7 +317,49 @@
    'and special-event amounts and the $25,000 finish bonus are not included.</small>';
  }
 
- const api={bonuses,periodMode,careerState,breakdownsSound,glance,fightDetail,history,statsPanel,compare,findFight,methodText};
+ // ---- Fights grouped by year (owner, 1 Dec 2026: quick win 7, "fight history grouped by year") ----
+ // Pure helpers; fighter-insights.js draws the rows. Every number comes from the fighter files of the stats build.
+ const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ // "2025-06-29" -> "29 Jun 2025"; anything else is shown as written.
+ const longDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||""));return m?(+m[3])+" "+MONTHS[+m[2]-1]+" "+m[1]:String(d||"");};
+ // Newest year first, each with its fights (newest first) and its W, L, D and NC counts. Fights without a date are left out.
+ function yearGroups(stats){
+  const by=new Map();
+  for(const f of [...(stats?.fights||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)))){
+   const y=/^(\d{4})-\d{2}-\d{2}$/.exec(String(f?.date||""))?.[1];
+   if(!y)continue;
+   if(!by.has(y))by.set(y,{year:y,fights:[],W:0,L:0,D:0,NC:0});
+   const g=by.get(y);g.fights.push(f);
+   if(["W","L","D","NC"].includes(f.outcome))g[f.outcome]++;
+  }
+  return [...by.values()];
+ }
+ // "1–0", "2–1–1", "1–0 · 1 NC".
+ const tally=g=>g.W+"–"+g.L+(g.D?"–"+g.D:"")+(g.NC?" · "+g.NC+" NC":"");
+ // How the bout ended: "KO · R1 2:27", "Decision (unanimous) · 3 rounds".
+ function boutText(f){
+  const base=methodText(f);
+  return (f.method==="dec"||f.method==="draw")&&Number.isInteger(f.endRound)&&f.endRound>0?base+" · "+f.endRound+(f.endRound===1?" round":" rounds"):base;
+ }
+ // The opponent's UFC record going into this fight, counted from the opponent's own file (never copied from elsewhere).
+ // null when it cannot be counted honestly: no file, the bout is not in it (the two files disagree), or the file starts
+ // before 2002, so the opponent may have UFC fights before November 2000 that BEFN does not hold.
+ const DAY=864e5,day=d=>Date.parse(String(d||"")+"T12:00:00Z");
+ function recordThen(opp,fight,selfSlug){
+  const all=Array.isArray(opp?.fights)?opp.fights:null;
+  if(!all||!all.length||!fight||!/^\d{4}-\d{2}-\d{2}$/.test(String(fight.date||"")))return null;
+  if(all.some(x=>!/^\d{4}-\d{2}-\d{2}$/.test(String(x?.date||""))||String(x.date)<"2002-01-01"))return null;
+  // The same bout: its ID, or this fighter within two days (some cards are dated a day apart in different sources).
+  const same=x=>String(x.boutId)===String(fight.boutId)||(!!selfSlug&&x.opponentSlug===selfSlug&&Math.abs(day(x.date)-day(fight.date))<=2*DAY);
+  if(!all.some(same))return null;
+  const r={W:0,L:0,D:0,NC:0,n:0};
+  for(const x of all)if(String(x.date)<String(fight.date)&&!same(x)&&["W","L","D","NC"].includes(x.outcome)){r[x.outcome]++;r.n++;}
+  return r;
+ }
+ const recordThenText=r=>!r?"":r.n===0?"UFC debut":"UFC "+r.W+"–"+r.L+(r.D?"–"+r.D:"")+(r.NC?" ("+r.NC+" NC)":"")+" going in";
+
+ const api={bonuses,periodMode,careerState,breakdownsSound,glance,fightDetail,history,statsPanel,compare,findFight,methodText,
+  yearGroups,tally,boutText,recordThen,recordThenText,longDate};
  scope.BEFNStatsProfile=api;
  if(typeof module==="object"&&module?.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);

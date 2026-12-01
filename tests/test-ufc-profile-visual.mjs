@@ -195,8 +195,10 @@ async function checkProfile(page,profile,screen){
   // five, so a read in between is not reported as a mismatch (live runs on 2026-11-25 failed on a different fighter
   // each time). If the page never settles the wait times out and the assertion below reports the real difference.
   if(statsFileFor(profile.name))await page.waitForFunction(expected=>{
-   const rows=[...document.querySelectorAll("#fighterDialog .befn-v3-fights li")].map(r=>[
-    r.querySelector("time")?.textContent?.trim()||"",r.querySelector(".befn-v3-opponent")?.textContent?.trim()||""]);
+   // Fights by year (owner, 1 Dec 2026): every fight is listed, newest first, dated "7 Nov 2026" with the ISO date in
+   // datetime; the five newest rows are what this check compares.
+   const rows=[...document.querySelectorAll("#fighterDialog .befn-v3-fights li")].slice(0,5).map(r=>{const t=r.querySelector("time");return [
+    t?.getAttribute("datetime")||t?.textContent?.trim()||"",r.querySelector(".befn-v3-opponent")?.textContent?.trim()||""];});
    return rows.length===expected.length&&rows.every((r,i)=>r[0]===expected[i][0]&&r[1]===expected[i][1]);
   },statsFileFor(profile.name).fights.slice(0,5).map(f=>[f.date,f.opponent]),{timeout:12000}).catch(()=>{});
   // Wait briefly for portrait requests to settle. A cached or slow image
@@ -210,9 +212,9 @@ async function checkProfile(page,profile,screen){
    const d=document.querySelector("#fighterDialog"),f=window.COMBAT_DATA?.fighters?.find(x=>x.id===id);
    const ins=d?.querySelector(".befn-profile-insights");
    const title=d?.querySelector(".befn-pro-hero h2")?.textContent?.trim();
-   const recentRows=[...(d?.querySelectorAll(".befn-v3-fights li")||[])]
+   const recentRows=[...(d?.querySelectorAll(".befn-v3-fights li")||[])].slice(0,5)
     .map(row=>[
-     row.querySelector("time")?.textContent?.trim()||"",
+     row.querySelector("time")?.getAttribute("datetime")||row.querySelector("time")?.textContent?.trim()||"",
      row.querySelector(".befn-v3-opponent")?.textContent?.trim()||"",
      row.querySelector(".befn-power-result")?.textContent?.trim()||"",
      row.querySelector(".befn-v3-method")?.textContent?.trim()||""
@@ -231,7 +233,7 @@ async function checkProfile(page,profile,screen){
    return {
     identity:!!f,title,record:f?.record,division:f?.division,category:f?.category,
     metrics,recentRows,credentialsVisible:!!credential,performanceTiles:tiles.length,statRows,
-    recentFiveCount:historyRows.length,historyV3:!!ins?.classList.contains("befn-pro-insights"),
+    recentFiveCount:Math.min(historyRows.length,5),historyCount:historyRows.length,historyV3:!!ins?.classList.contains("befn-pro-insights"),
     noProvisionalRanks:!d?.querySelector(".befn-performance-highlights,.befn-v3-top-ten"),
     noLegacyTable:!d?.querySelector("table[data-befn-recent-results]"),
     // Related news (assets/related-news.js, .rn-block) links out to the stories by design (owner, 2026-11-24); every
@@ -325,6 +327,9 @@ async function checkProfile(page,profile,screen){
    const shown=statsFile.fights.slice(0,5);
    assert.equal(details.recentFiveCount,shown.length,
     "V3 recent fights must contain up to five UFC results from the stats file");
+   // Fights by year lists the whole UFC history from the stats file, so nothing may be dropped or added.
+   assert.equal(details.historyCount,statsFile.fights.length,
+    "Fights by year must list every UFC fight in the stats file");
    assert.deepEqual(details.recentRows.map(r=>r.slice(0,3)),shown.map(f=>[f.date,f.opponent,f.outcome]),
     "V3 fight rows differ from the fighter's stats file");
    details.recentRows.forEach((r,i)=>assert(
@@ -501,8 +506,10 @@ try{
    const totals=await page.locator("#befn-board-metric optgroup[data-totals] option").count();
    assert.ok(totals===0||totals===9,"UFC Totals choices incomplete: "+totals);
    // Default view is "Top 10s" (owner, 28 Nov 2026): one card per board, each with 1-10 qualified rows.
-   // A deployment from before that change has no view switch and goes straight to the table checks.
-   if(await page.locator('[data-board-view="table"]').count()){
+   // Owner, 1 Dec 2026: no view switch; a card's "All N ›" opens that board's full table. A deployment from before then
+   // has the switch, and one from before 28 Nov has neither and goes straight to the table checks.
+   const openAll=page.locator('.befn-bc-more[data-board-open]:visible').first(),oldSwitch=page.locator('[data-board-view="table"]');
+   if(await page.locator('.befn-bc-more[data-board-open]').count()||await oldSwitch.count()){
     assert.equal(await page.locator(".befn-bcard:not(.is-total)").count(),22,"Top 10s view should show a card for every board");
     // Totals cards (one per Totals board) appear once totals.json has loaded; none on an older deployment.
     const totalCards=await page.locator(".befn-bcard.is-total").count();
@@ -512,7 +519,8 @@ try{
     assert(!await board.evaluate(el=>el.scrollWidth>el.clientWidth+3),"UFC Top 10s view horizontally overflows "+screen);
     await page.screenshot({path:path.join(screenshots,"ufc-leaderboards-top10s-"+screen+".png"),animations:"disabled",timeout:12000});
     // The full single-board table is one tap away and keeps every earlier check.
-    await page.locator('[data-board-view="table"]').click();
+    if(await page.locator('.befn-board-back').count()===0&&await oldSwitch.count()&&!await page.locator('.befn-bc-more[data-board-open]').count())await oldSwitch.click();
+    else await openAll.click();
     await page.locator(".befn-board-list > li").first().waitFor({state:"visible",timeout:12000});
    }
    const rows=await page.locator(".befn-board-list > li").count();

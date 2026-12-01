@@ -19,6 +19,10 @@
 .nwa-chip:hover{border-color:var(--nwa-ink)}
 .nwa-chip[aria-pressed="true"]{background:var(--nwa-ink);border-color:var(--nwa-ink);color:#fff}
 .nwa-sort .nwa-chip[aria-pressed="true"]{background:var(--nwa-red);border-color:var(--nwa-red)}
+/* MMA: UFC first · Elsewhere (owner, 1 Dec 2026); the active one in the MMA amber, like the Fights page switch. */
+.nwa-promo{margin-left:10px;padding-left:10px;border-left:1px solid #c9ced4}
+.nwa-promo .nwa-chip[aria-pressed="true"]{background:var(--sport-mma,#e0a400);border-color:var(--sport-mma,#e0a400);color:var(--nwa-ink)}
+.nwa-sumo.nwa-else{border-left-color:var(--sport-mma,#e0a400)}
 
 /* Meta line: sport · source · time · +N outlets. */
 .nwa-meta{display:flex;flex-wrap:wrap;align-items:center;margin:0;font-size:12px;line-height:1.5;font-weight:700;color:var(--nwa-mute)}
@@ -26,6 +30,9 @@
 .nwa-sp-boxing{color:var(--sport-boxing,#b3001b)}
 .nwa-sp-mma{color:#a37500}
 .nwa-sp-sumo{color:var(--sport-sumo,#2a4a8f)}
+/* Promotion the story names, after the sport (owner, 1 Dec 2026, quick win 6). */
+.nwa-promo-tag{font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--nwa-ink)}
+.nwa-lead .nwa-promo-tag{color:#fff}.nwa-lead.no-img .nwa-promo-tag{color:var(--nwa-ink)}
 .nwa-outlets-btn{position:relative;z-index:2;display:inline-flex;align-items:center;min-height:44px;margin:-14px 0;padding:0 6px;border:0;background:none;color:var(--nwa-red);font:800 12px/1 'Inter',system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .nwa-outlets-btn[aria-expanded="true"]{color:var(--nwa-ink)}
 .nwa-outlets{position:relative;z-index:2;list-style:none;margin:8px 0 0;padding:4px 0 0;border-top:1px dashed var(--nwa-line)}
@@ -101,5 +108,5 @@
 }
 @media (max-width:520px){
   .nwa-chips{gap:8px}
-  .nwa-sort{margin-left:0;padding-left:0;border-left:0;flex-basis:100%}
+  .nwa-sort,.nwa-promo{margin-left:0;padding-left:0;border-left:0;flex-basis:100%}
 }
