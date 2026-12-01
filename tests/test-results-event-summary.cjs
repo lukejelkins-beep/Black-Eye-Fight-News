@@ -85,6 +85,9 @@ assert.ok(html.includes('<b>38%</b><span>Finish rate</span>') && html.includes('
 assert.ok(html.includes('aria-label="How the fights ended: KO or TKO 3, submission 2, decision 7, draw 1"'));
 assert.ok(/Performance of the Night<\/b> · <span class="befn-nm">(Kayla Harrison|Stephen Thompson)<\/span>, /.test(html), 'performance bonuses grouped');
 assert.ok(!/weigh|missed|cancel/i.test(html), 'no weigh-in or cancelled line: not in the results data');
+// Owner, 1 Dec 2026 ("Collapsible"): numbers and split in view; fastest finish and bonuses one tap away, closed.
+assert.ok(/<details class="rx-sum-more"><summary>Fastest finish and bonuses<\/summary>/.test(html), 'fastest finish and bonuses sit in a closed details');
+assert.ok(html.indexOf('rx-sum-split') < html.indexOf('rx-sum-more') && html.indexOf('Fastest finish') > html.indexOf('rx-sum-more'), 'split stays in view, facts inside the collapsible part');
 const box = results.events.find(e => /Kabayel/.test(e.name));
 const boxHTML = S.summaryHTML(results.results.filter(r => r.eventId === box.id), box, box.name);
 assert.ok(!/Submission/.test(boxHTML), 'no submission count on a boxing card');

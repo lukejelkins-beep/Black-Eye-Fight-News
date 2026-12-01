@@ -229,7 +229,10 @@ window.ResultsDesk=(()=>{
    const byLabel=new Map();for(const b of S.bonuses){if(!byLabel.has(b.label))byLabel.set(b.label,[]);byLabel.get(b.label).push(b.who.map(x=>`<span class="befn-nm">${esc(x)}</span>`).join(' vs '))}
    facts.push(`<div class="rx-sum-fact is-bonus"><span>Bonuses</span>${[...byLabel].map(([label,who])=>`<p><b>${esc(label)}</b> · ${who.join(label==='Fight of the Night'?'; ':', ')}</p>`).join('')}</div>`);
   }
-  return `<section class="rx-sum" aria-label="${esc(title)} in numbers">${big.length?`<div class="rx-sum-band"><span class="rx-sum-k">In numbers · ${S.n} fights</span><div class="rx-sum-bigs">${big.join('')}</div></div>`:`<div class="rx-sum-band is-slim"><span class="rx-sum-k">In numbers · ${S.n} fights</span></div>`}${split||facts.length?`<div class="rx-sum-body">${split}${facts.length?`<div class="rx-sum-facts">${facts.join('')}</div>`:''}</div>`:''}</section>`;
+  /* Owner, 1 Dec 2026 ("Collapsible"): the big numbers and how the fights ended stay in view; the fastest
+     finish and bonuses sit one tap away, so the first result row is not pushed a screen down on a phone. */
+  const more=facts.length?`<details class="rx-sum-more"><summary>${esc([S.fastest?'Fastest finish':'',S.bonuses.length?'bonuses':''].filter(Boolean).join(' and ').replace(/^b/,'B'))}</summary><div class="rx-sum-facts">${facts.join('')}</div></details>`:'';
+  return `<section class="rx-sum" aria-label="${esc(title)} in numbers">${big.length?`<div class="rx-sum-band"><span class="rx-sum-k">In numbers · ${S.n} fights</span><div class="rx-sum-bigs">${big.join('')}</div></div>`:`<div class="rx-sum-band is-slim"><span class="rx-sum-k">In numbers · ${S.n} fights</span></div>`}${split||more?`<div class="rx-sum-body">${split}${more}</div>`:''}</section>`;
  }
  function eventSection(rows,opts={}){
  const r=rows[0],e=(data.events||[]).find(e=>e.id===r.eventId)||{},all=data.results.filter(x=>x.eventId===r.eventId),done=all.filter(x=>isFinalStatus(x.status)).length;
