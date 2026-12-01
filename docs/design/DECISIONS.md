@@ -2,6 +2,11 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-01 — Fighters hub controls and the page-pill row match Sumo
+- **Owner** (1 Dec 2026, after #691): "Bring them in line", answering whether the Fighters hub weight chips (still full pills) and the uppercase page-pill row should match.
+- **Done:** `assets/fighters-hub.css` ends with a one-shape block like `assets/sumo-ui.css`: weight chips, sort chips, the Men/Women switch and search 8 px (inner switch buttons 6 px); panels, cards, tiles and rows 12 px (was 14–24 px). Desktop ladder rows stay square. `assets/site-header.css` page-pill row (Sumo's Rikishi / Rankings / Changes / Stables and the main site's sub-links) is sentence case at 14 px, like the section row; `assets/sumo-area-nav.css` phone size 12 → 14 px.
+- **Checked:** Chromium 390 and 1280 px (MMA Fighters hub, Sumo Rikishi) and 320 px (Sumo Results, Rikishi, Stories pill rows: every pill fits, 44 px tall, no sideways scroll). Not checked: Safari, a real phone; other main-site pages' chips. — Claude, owner request 2026-12-01 — awaiting owner "Merge N".
+
 ## 2026-12-01 — One set of navigation icons and one header shape on every sport
 - **Owner** (1 Dec 2026, iPhone screenshots of the MMA Fighters hub and the Sumo Rikishi page): "ensure there is consistency in icons across the site on mobile and desktop - sumo looks very different and I think the mma areas are more refined".
 - **Found:** the Sumo phone tab bar kept its own copy of the icons and drew Overview with the News page icon (the main site uses a house); Sumo's phone tabs had no News although its desktop row does; the Sumo top bar had no grain while the main site's did; the desktop section row and sport buttons were full pills on Boxing and MMA but 8 px on Sumo since this morning.

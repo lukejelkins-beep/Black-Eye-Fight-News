@@ -31,4 +31,9 @@ for (const f of ['sumo.html', 'sumo-stables.html', 'sumo-stories.html']) {
 const index = read('index.html');
 assert(index.indexOf('assets/nav-icons.js') > -1 && index.indexOf('assets/nav-icons.js') < index.indexOf('assets/mobile-app.js'), 'index.html loads the shared icons before the tab bar');
 assert(!read('assets/site-header.css').includes('border-radius:22px'), 'header controls use 8 px corners on every sport, no full pills');
+const header = read('assets/site-header.css');
+assert(!/\.sh-sub a\{[^}]*text-transform:uppercase/.test(header), 'page-pill row is sentence case on every sport');
+const hub = read('assets/fighters-hub.css');
+const tail = hub.slice(hub.lastIndexOf('One shape, as on Sumo'));
+assert(/\.fh-pills button[^{]*\{border-radius:8px\}/.test(tail), 'Fighters hub chips use 8 px corners, as on Sumo');
 console.log('nav icons: ok');
