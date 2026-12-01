@@ -8,6 +8,7 @@ this file only says where each thing is. Last updated 2026-12-01 (late evening).
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
+| (this PR) | Same navigation icons and header shape on every sport: Sumo Overview gets the house icon, Sumo phone tabs gain News, Sumo top bar grain, 8 px header controls everywhere | Owner asked 1 Dec for icon consistency across sports. |
 | #684 | Stats boards on phones: Current roster / All-time switch, Division and Period menus, group chips, full table from "All N", "How the numbers work" dropdown | Owner chose option A (mock-ups) and "Go". |
 | #628 | Skill top 10s beside the BEFN score; time windows rebuild the skill and Results boards; 12-month window takes 2 fights | Draft. Needs a board-data rebuild after #662. |
 | #654 | Weekly UFC bonuses refresh | Bot PR, draft. |

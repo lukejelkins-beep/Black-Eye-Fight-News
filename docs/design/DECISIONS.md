@@ -2,6 +2,13 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-01 — One set of navigation icons and one header shape on every sport
+- **Owner** (1 Dec 2026, iPhone screenshots of the MMA Fighters hub and the Sumo Rikishi page): "ensure there is consistency in icons across the site on mobile and desktop - sumo looks very different and I think the mma areas are more refined".
+- **Found:** the Sumo phone tab bar kept its own copy of the icons and drew Overview with the News page icon (the main site uses a house); Sumo's phone tabs had no News although its desktop row does; the Sumo top bar had no grain while the main site's did; the desktop section row and sport buttons were full pills on Boxing and MMA but 8 px on Sumo since this morning.
+- **Done:** one icon set, `assets/nav-icons.js`, read by both tab bars (`assets/mobile-app.js`, `assets/sumo-site-nav.js`): Overview house, News page, Fights calendar, Fighters person, Analysis chart, Fight Talk bubble. Sumo phone tabs are now Overview, News, Fights, Fighters, Analysis, the same as its desktop row (News opens `index.html#news/sumo`, as on desktop). Sumo pages load `assets/motion-depth.css`, so the top bar has the same grain. `assets/site-header.css` header controls (section row, sport buttons, page-pill row) go from 22 px pills to 8 px on every sport, following the 8–12 px rule in DIRECTION.md. Labels stay under every icon. Sport colours on the active tab are unchanged.
+- **Not changed:** page bodies (the Fighters hub weight chips are still pills; they follow when the Sumo control shape is ported), the uppercase page-pill row, the Sumo blue.
+- **Checked:** Chromium at 390 and 1280 px: MMA Fighters and Overview, Sumo Overview, Rikishi, Stories and Stables; no page errors. Not checked: Safari, a real phone. — Claude, owner request 2026-12-01 — awaiting owner "Merge N".
+
 ## 2026-12-01 — Sumo UI consistency: no hamburger menu, one control shape, no "All" chip, less explanatory text
 - **Owner** (1 Dec 2026, looking at the Sumo Overview, Rikishi and Stables pages on an iPhone): the hamburger menu is not useful; some Sumo controls were square and some pill-shaped; the text did not fit its chips ("All 3 divisions" wrapped, the Stables filters were clipped); cut fluff and definitions that are not needed.
 - **Hamburger menu removed on phones** (`assets/phone-nav.js`, `assets/phone-nav.css`, `assets/mobile-app.js`). Everything in it was already in the top bar, the bottom tabs or the page-pill row. Alerts and Install app moved to a button row in the page footer, drawn only where the page offers them (the main site today; Sumo never had either). Owner chose "Page footer".
