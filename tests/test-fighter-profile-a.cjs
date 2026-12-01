@@ -193,3 +193,58 @@ test("last-five tiles keep KO and TKO apart; an unclassified stoppage stays KO/T
  assert.deepEqual(tiles,["KO","TKO","KO/TKO","KO/TKO"],"only the stats build's own KO or TKO wording is split");
  assert.match(html,/Win by KO, Loss by TKO, Win by KO or TKO, Win by KO or TKO/);
 });
+
+test("UFC Honours: the belt picture for a champion, a rank square otherwise, and no pills in the hero",()=>{
+ // Owner, 30 Nov 2026: option C "Honours board" with the belt and medal pictures ("Yep i like it").
+ const ins={ufc:true,division:"Women's Bantamweight",recent:[],keyNumbers:[],skills:[],about:[],rating:null,formLabel:"",
+  pills:[{text:"Champion",gold:true},{text:"Age 36"}]};
+ const f={id:"ufc--kh",name:"Kayla Harrison",sport:"MMA",record:"20-1",latest:[]};
+ const champ=PA.model(f,ins,{...data,today:"2026-11-30"});
+ assert.deepEqual(champ.pills,[]);
+ assert.equal(champ.status.type,"champion");
+ assert.deepEqual(champ.meta,["Age 36"]);
+ const html=PA.shellHTML(f,champ,{...h,belts:'<div class="befn-title-belts"></div>'});
+ assert.match(html,/data-pa-honours/);
+ assert.match(html,/<img src="assets\/img\/honours\/ufc-belt.webp" alt="UFC championship belt"/);
+ assert.match(html,/<b>UFC champion<\/b><small>Women’s bantamweight · <i>current<\/i>/);
+ assert.doesNotMatch(html,/befn-pa-pill|befn-title-belts/,"the title is not repeated as a pill");
+ assert.match(html,/<p class="befn-pa-meta">Age 36<\/p>/);
+ const ranked=PA.model(f,{...ins,pills:[{text:"UFC #1 Women's Flyweight",gold:true},{text:"Title contender",stage:"title"},{text:"Age 38"}]},{...data,today:"2026-11-30"});
+ assert.equal(ranked.status.rank,1);
+ const rh=PA.shellHTML(f,ranked,h);
+ assert.match(rh,/befn-hon-mark is-rank" aria-hidden="true">#1</);
+ assert.match(rh,/<b>Title contender<\/b>/);
+ assert.doesNotMatch(rh,/ufc-belt\.webp/);
+ assert.deepEqual(ranked.meta,["Age 38"],"the contender stage is said once, in the rank row");
+ const unranked=PA.model(f,{...ins,pills:[{text:"Prospect",stage:"prospect"},{text:"Age 24"}]},{...data,today:"2026-11-30"});
+ assert.equal(unranked.status,null);
+ assert.deepEqual(unranked.meta,["Prospect","Age 24"]);
+ // Boxing keeps its title pills: the belt picture is the UFC belt.
+ const boxer=PA.model({id:"b",name:"A B",sport:"Boxing",record:"1-0",latest:[]},null,{...data,today:"2026-11-30"});
+ assert.equal(boxer.status,null);
+});
+
+test("a retired fighter's profile shows the score after the last UFC fight and the career highs, never today's place",()=>{
+ // Owner, 30 Nov 2026: "create befn, striking, grappling etc ratings for all retired fighters and give them the career highs".
+ const history={points:[["2006-01-01",80,1,"W",0,"A"],["2007-06-01",88,1,"W",1,"B"],["2009-03-01",75,1,"L",1,"C"]],peak:["2007-06-01",88]};
+ const rating={value:75,pool:"men",provisional:false,retired:true,asOfFight:"2009-03-01",divRank:1,divOf:40,history,
+  parts:{base:70,age:0,height:0,total:75},fights:6};
+ const ins={ufc:true,division:"Welterweight",recent:[],keyNumbers:[],about:[],formLabel:"",pills:[],rating,
+  skills:[{label:"Striking",score:80,percentile:false}],
+  careerHighs:{score:[88,"2007-06-01"],striking:[95.25,"2007-06-01"],grappling:[60,"2009-03-01"],rank:[2,320,"2007-06-01"]}};
+ const f={id:"ufc--old-champ",name:"Old Champ",sport:"MMA",record:"12-3",latest:[]};
+ const m=PA.model(f,ins,{...data,today:"2026-11-30"});
+ const html=PA.shellHTML(f,m,h);
+ assert.match(html,/BEFN score at last UFC fight/);
+ assert.match(html,/After Mar 2009/);
+ assert.match(html,/Career high 88\.0 · Jun 2007/);
+ assert.doesNotMatch(html,/#1 of 40/,"no place in today's division");
+ assert.doesNotMatch(html,/How the rating is built|moves without a fight/,"nothing about weekly re-measuring");
+ assert.match(html,/<h3>Career highs/);
+ assert.match(html,/<span>Best rank<\/span><b>#2 of 320<\/b>/);
+ assert.match(html,/<span>Striking<\/span><b>95<\/b><small>Jun 2007<\/small>/);
+ assert.match(html,/at their last UFC fight, better than this many in 100 rated UFC men then/);
+ assert.match(html,/Final 75\.0/);
+ const active=PA.shellHTML(f,PA.model(f,{...ins,rating:{...rating,retired:false},careerHighs:null},{...data,today:"2026-11-30"}),h);
+ assert.doesNotMatch(active,/Career highs|at last UFC fight/,"active fighters are unchanged");
+});

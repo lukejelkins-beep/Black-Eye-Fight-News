@@ -151,28 +151,6 @@
 .befn-profile-body>.befn-power-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 15px}
 .befn-profile-insights .befn-power-metric-label{font-size:12px}
 .befn-profile-insights .befn-power-track{height:21px}
-.befn-credential-list{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.befn-credential{
-  display:inline-grid;place-items:center;position:relative;
-  width:40px;height:38px;border:1px solid #525d68;border-radius:9px;
-  background:linear-gradient(145deg,#33333c,#12151a);
-  color:#b8c0c7;vertical-align:middle;flex:0 0 40px;
-  font-size:24px;line-height:1;text-decoration:none;
-}
-.befn-credential[data-kind="bjj"]{width:auto;flex:0 0 auto;grid-auto-flow:column;gap:8px;padding:0 10px}
-.befn-credential .befn-credential-text{font:700 12px 'Inter',sans-serif;color:#d1d9e1;white-space:nowrap}
-.befn-credential[data-kind="bjj"] .befn-belt{
- display:block;width:30px;height:11px;border:1px solid rgba(255,255,255,.55);
- border-radius:3px;background:var(--belt,#7e42bf);
- box-shadow:0 2px 0 #050609, inset -8px 0 0 rgba(0,0,0,.65);
- transform:rotate(-8deg)
-}
-.befn-credential[data-kind="ncaa"]{font-size:11px;font-weight:900}
-.befn-credential .befn-credential-ncaa{display:grid;gap:1px;justify-items:center}
-.befn-credential .befn-credential-ncaa small{color:white;font-size:10px;letter-spacing:.05em}
-.befn-credential .befn-credential-ncaa b{font-size:16px;line-height:1}
-.befn-credential[data-kind="golden-gloves"]{color:#a5aeb8}
-.befn-credential[title]:focus-visible{outline:3px solid #98a3ae;outline-offset:3px}
 .befn-credential-empty{font-size:11px;color:#aeb4bd}
 .befn-credential-note,.befn-score-note{margin:10px 0 0;color:#adb7c0;font-size:10px;line-height:1.5}
 .befn-profile-form{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
@@ -214,11 +192,6 @@
 .befn-snapshot-extra h4{margin:0 0 8px!important;color:#b1bac2!important;font-size:10px!important;line-height:1.35}
 .befn-snapshot-extra .befn-profile-form{gap:4px}
 .befn-snapshot-extra .befn-power-result{min-width:22px;height:22px;font-size:11px}
-.befn-snapshot-extra .befn-credential-list{gap:4px}
-.befn-snapshot-extra .befn-credential{width:32px;height:31px;flex-basis:32px;font-size:19px;border-radius:7px}
-.befn-snapshot-extra .befn-belt{width:23px!important;height:9px!important}
-.befn-snapshot-extra .befn-credential-ncaa small{font-size:8px}
-.befn-snapshot-extra .befn-credential-ncaa b{font-size:12px}
 .befn-snapshot-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}
 .befn-snapshot-links button,.befn-snapshot-links .befn-link-unavailable{
  display:flex;justify-content:center;align-items:center;padding:9px 5px;
@@ -402,29 +375,6 @@
 
 
 /* Nov 12 evidence-driven UFC 334 comparison and Olympic judo credential. */
-.befn-credential{isolation:isolate;position:relative}
-.befn-credential[data-kind="olympic-judo"]{
- background:linear-gradient(135deg,#353040,#0d1a26);
- border:1px solid #6e7d8c;
-}
-.befn-credential-judo{
- display:flex;flex-direction:column;gap:1px;
- align-items:center;justify-content:center;line-height:1;
-}
-.befn-credential-judo small{font-size:7px!important;letter-spacing:.06em;font-weight:900;color:#d0d8e1}
-.befn-credential-judo b{font-size:17px;line-height:1.05}
-.befn-credential-medal{
- display:flex;align-items:center;gap:0;
- position:absolute;bottom:-7px;right:-8px;
- font-style:normal;font-size:13px;line-height:1;
- border:1px solid #535e6a;border-radius:50px;
- padding:2px 1px;background:#171a1f;white-space:nowrap;
- z-index:2;box-shadow:0 1px 5px #0008;
-}
-.befn-credential-medal small{color:#c8ced4;font-size:8px;line-height:1;font-weight:900}
-.befn-credential-list{gap:12px 11px;padding:6px 6px 8px 2px}
-.befn-snapshot-extra .befn-credential-list{gap:10px 9px}
-.befn-credential[data-kind="ncaa"] .befn-credential-medal{font-size:13px}
 .befn-rating-source-row{margin:9px 0 0}
 .befn-rating-source-note{display:block;color:#aeb7c4;font-size:10px;line-height:1.35}
 .befn-rating-source-note a{color:#bbc2c9;text-decoration:underline;text-underline-offset:2px}
@@ -432,7 +382,6 @@
 .befn-snapshot-head>div:last-child .befn-rating-source-note{text-align:right}
 .befn-fight-snapshot .befn-snapshot-disclaimer{line-height:1.6}
 @media(max-width:580px){
- .befn-snapshot-extra .befn-credential-list{gap:12px 10px}
  .befn-snapshot-head strong{font-size:11px}
  .befn-snapshot-head .befn-rating-source-note{font-size:8px;overflow-wrap:anywhere}
 }
@@ -441,28 +390,9 @@
 .befn-college-prior-note{display:block;margin:7px 0 0;color:#c9d1da;font-size:10px;line-height:1.5}
 .befn-college-prior-note a{color:#bcc3cb;text-decoration:underline}
 .befn-college-bonus{display:block;margin-top:3px;color:#919da9;font-size:8px;line-height:1.2;font-weight:700}
-.befn-credential[data-credential-verification="reported"]::after{
- content:"?";position:absolute;top:-5px;right:-5px;width:13px;height:13px;
- background:#404952;color:#eaeef1;border-radius:50%;display:grid;place-items:center;
- border:1px solid #828f9c;font-size:10px;font-weight:900;
-}
 
 
 /* 12 Nov v3: evidence-backed statistic base + fixed sourced credential points */
-.befn-credential-score-note{
- display:grid;gap:4px;min-width:0;margin:7px 0;
- padding:8px 10px;border:1px solid #47505a;
- border-radius:8px;background:rgba(134,147,160,.075);
- font-size:10px;line-height:1.45;color:#c5ccd2;
-}
-.befn-credential-score-note strong{font-size:11px;font-variant-numeric:tabular-nums;color:#cbd0d6}
-.befn-credential-score-note span{color:#c8ced6;overflow-wrap:anywhere}
-.befn-credential-score-note a{
- color:#bdc4cb;text-decoration:underline;
- text-underline-offset:2px;overflow-wrap:anywhere;
-}
-.befn-credential-score-note a:focus-visible{outline:2px solid #bbc2c9;outline-offset:2px}
-.befn-snapshot-extra .befn-credential-score-note{margin:8px 0}
 .befn-snapshot-metric .befn-college-bonus{
  display:block;margin-top:3px;color:#acb5be;
  font-size:9px;font-weight:800;white-space:normal;line-height:1.2;
@@ -470,7 +400,6 @@
 .befn-rating-method li{overflow-wrap:anywhere}
 @media(max-width:430px){
  .befn-snapshot-metric .befn-college-bonus{font-size:8px}
- .befn-snapshot-extra .befn-credential-score-note{padding:7px}
 }
 
 
@@ -689,7 +618,6 @@
 
 .befn-top-credentials { margin-top: 14px; }
 .befn-top-credentials:empty { display: none; }
-.befn-top-credentials .befn-credential-help { color: #2d3640; font-size: 12px; line-height: 1.4; margin: 8px 0 0; }
 
 /* BEFN V3 Option 1: efficient desktop fight/rank panel, mobile-first stacking.
    Only the V3 profile is targeted; legacy profiles are unchanged. */
@@ -788,180 +716,10 @@
 
 /* NCAA credential sizing: contain label, wrestling symbol and medal in the
    existing badge at both full-profile and compact fight-card sizes. */
-.befn-credential[data-kind="ncaa"] {
- box-sizing:border-box;
- padding:2px 3px;
- line-height:1;
- overflow:hidden;
-}
-.befn-credential[data-kind="ncaa"] .befn-credential-ncaa {
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:1px;
- width:100%;
- min-width:0;
- max-height:100%;
- line-height:1;
-}
-.befn-credential[data-kind="ncaa"] .befn-credential-ncaa small {
- display:block;
- max-width:100%;
- color:#fff;
- font-size:8px;
- line-height:10px;
- letter-spacing:0;
- white-space:nowrap;
- font-weight:800;
-}
-.befn-credential[data-kind="ncaa"] .befn-credential-ncaa b {
- display:block;
- font-size:14px;
- line-height:16px;
- font-weight:600;
-}
-.befn-credential[data-kind="ncaa"] .befn-credential-medal {
- bottom:1px;
- right:1px;
- padding:0;
- border:0;
- background:#171a1fd9;
- font-size:9px;
- line-height:1;
- box-shadow:none;
-}
-.befn-snapshot-extra .befn-credential[data-kind="ncaa"] {
- padding:1px 2px;
-}
-.befn-snapshot-extra .befn-credential[data-kind="ncaa"] .befn-credential-ncaa small {
- font-size:7px;
- line-height:8px;
-}
-.befn-snapshot-extra .befn-credential[data-kind="ncaa"] .befn-credential-ncaa b {
- font-size:11px;
- line-height:13px;
-}
 
 /* NCAA credential redesign: text-first badge, no emoji crowding. */
-.befn-credential[data-kind="ncaa"] {
- display:inline-flex;
- align-items:center;
- justify-content:center;
- box-sizing:border-box;
- width:40px;
- height:38px;
- min-width:40px;
- padding:3px 2px;
- flex:0 0 40px;
- border:1px solid #6d7c8b;
- border-radius:9px;
- background:linear-gradient(145deg,#27292f,#101216);
- overflow:hidden;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
-}
-.befn-credential[data-kind="ncaa"] .befn-credential-ncaa {
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- width:100%;
- max-height:100%;
- min-width:0;
- gap:2px;
- text-align:center;
-}
-.befn-credential[data-kind="ncaa"] .befn-credential-ncaa small {
- display:block;
- width:auto;
- margin:0;
- padding:0;
- color:#cfd8e0;
- font:800 9px/10px system-ui,sans-serif;
- letter-spacing:0;
- white-space:nowrap;
-}
-.befn-credential[data-kind="ncaa"] .befn-credential-ncaa b {
- display:block;
- margin:0;
- padding:0;
- color:#fff;
- font:800 10px/11px system-ui,sans-serif;
- letter-spacing:0;
- white-space:nowrap;
-}
-.befn-credential[data-kind="ncaa"] .befn-credential-medal {
- position:absolute;
- right:1px;
- bottom:0;
- font-size:9px;
- line-height:1;
- padding:0;
- border:0;
- border-radius:2px;
- background:#181a20;
- box-shadow:none;
-}
-.befn-snapshot-extra .befn-credential[data-kind="ncaa"] {
- width:32px;
- height:31px;
- min-width:32px;
- flex-basis:32px;
- padding:2px 1px;
- border-radius:7px;
-}
-.befn-snapshot-extra .befn-credential[data-kind="ncaa"] .befn-credential-ncaa {
- gap:1px;
-}
-.befn-snapshot-extra .befn-credential[data-kind="ncaa"] .befn-credential-ncaa small {
- font-size:8px;
- line-height:9px;
-}
-.befn-snapshot-extra .befn-credential[data-kind="ncaa"] .befn-credential-ncaa b {
- font-size:8px;
- line-height:9px;
-}
 
 /* NCAA verified medal colours (gold/silver/bronze); stay inside badge. */
-.befn-credential[data-kind="ncaa"] .befn-credential-medal {
- display:grid;
- place-items:center;
- position:absolute;
- top:auto;
- left:auto;
- right:1px;
- bottom:1px;
- width:11px;
- height:11px;
- padding:0;
- border:1px solid rgba(255,255,255,.3);
- border-radius:50%;
- font:900 8px/1 system-ui,sans-serif;
- font-style:normal;
- box-shadow:0 1px 2px rgba(0,0,0,.5);
-}
-.befn-credential[data-kind="ncaa"] .befn-credential-medal.is-gold {
- color:#191c20;
- background:linear-gradient(145deg,#cad0d6,#718090);
- border-color:#bbc2ca;
-}
-.befn-credential[data-kind="ncaa"] .befn-credential-medal.is-silver {
- color:#273039;
- background:linear-gradient(145deg,#f4f7fc,#a3abb6);
- border-color:#ebedf0;
-}
-.befn-credential[data-kind="ncaa"] .befn-credential-medal.is-bronze {
- color:#2c170d;
- background:linear-gradient(145deg,#efba85,#a86030);
- border-color:#e5a875;
-}
-.befn-snapshot-extra .befn-credential[data-kind="ncaa"] .befn-credential-medal {
- width:9px;
- height:9px;
- font-size:7px;
- right:0;
- bottom:0;
-}
 
 /* V3 compact unified profile header and two-column fight analytics */
 #fighterDialog.befn-v3-dialog{width:min(1080px,96vw);background:#1c1c20;color:#ecf0f3}

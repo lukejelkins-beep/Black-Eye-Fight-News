@@ -145,10 +145,11 @@
   function figureFor(name, sport, regs, portrait) {
     const k = slug(name), fb = regs && regs.fullbody && regs.fullbody[k];
     if (fb && fb.ok === true && fb.sport === sport && fb.attestation) return { kind: 'full', url: 'assets/img/fullbody-cutouts/' + k + '.webp' };
-    const c = regs && regs.cutouts && regs.cutouts[k];
-    if (c && c.ok === true) return { kind: 'cut', url: (sport === 'boxing' ? 'assets/img/boxing-cutouts/' : 'assets/img/ufc-cutouts/') + k + '.webp' };
-    const p = portrait ? portrait(name) : '';
-    if (p) return { kind: 'photo', url: p };
+    // Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.js): no portrait photo, no initials.
+    const c = regs && regs.cutouts && regs.cutouts[k], Std = root.BEFNCutoutStd;
+    // A current UFC champion with no head-and-shoulders cut-out has their standard belt portrait (owner, 1 Dec 2026).
+    const url = Std ? ((c && c.ok === true ? Std.url(sport === 'boxing' ? 'boxing' : 'ufc', k, 'l') : '') || (sport === 'boxing' ? '' : Std.url('champion', k, 'l'))) : '';
+    if (url) return { kind: 'cut', url };
     return { kind: 'none', url: '', initials: initials(name) };
   }
   /* The champion's next title bout on the schedule (eliminators, interim and BMF titles are not theirs to defend). */
@@ -181,7 +182,9 @@
       if (Number.isInteger(c.defences)) stats.push({ label: 'Title defences', value: String(c.defences) });
       const rec = f ? ufcRecord(f.record) : '';
       if (rec) stats.push({ label: 'UFC record', value: rec });
-      const form = f && Array.isArray(f.last5) ? f.last5.filter(o => ['W', 'L', 'D', 'NC'].includes(o)).slice(0, 5) : [];
+      // Each result carries how it ended (owner, 1 Dec 2026): the chip reads KO, TKO, SUB or DEC, its colour the result.
+      const ms = f && Array.isArray(f.last5Methods) ? f.last5Methods : [];
+      const form = f && Array.isArray(f.last5) ? f.last5.map((o, i) => ({ o, m: ms[i] })).filter(x => ['W', 'L', 'D', 'NC'].includes(x.o)).slice(0, 5) : [];
       return { division: c.division, name: c.name, eyebrow: c.division + ' champion', href: f ? '#fighter/ufc--' + encodeURIComponent(k) : '',
         figure: figureFor(c.name, 'ufc', ctx.regs, ctx.portrait), stats, next: nextTitleFight(ctx.events, 'mma', c.name, ctx.now), form: form.length ? form : null, holders: null };
     });
@@ -235,6 +238,20 @@
     }
     return out;
   }
+  /* Result chips (owner, 1 Dec 2026): the colour gives the result and the chip says how it ended, KO, TKO, SUB, DEC,
+     DQ, DRAW or NC, as on profiles. A plain letter only where the source has no method (boxing). */
+  const METHOD_SHORT = { ko: 'KO', tko: 'TKO', ko_tko: 'KO/TKO', sub: 'SUB', dec: 'DEC', dq: 'DQ', draw: 'DRAW', nc: 'NC' };
+  const METHOD_WORDS = { KO: 'KO', TKO: 'TKO', 'KO/TKO': 'KO or TKO', SUB: 'submission', DEC: 'decision', DQ: 'disqualification' };
+  function resultChip(x) {
+    const o = typeof x === 'string' ? x : x.o, m = typeof x === 'string' ? '' : METHOD_SHORT[x.m] || '';
+    const text = o === 'NC' ? 'NC' : m || o;
+    return '<b class="is-' + (o === 'W' ? 'w' : o === 'L' ? 'l' : 'd') + '">' + esc(text) + '</b>';
+  }
+  function resultWords(x) {
+    const o = typeof x === 'string' ? x : x.o, m = typeof x === 'string' ? '' : METHOD_SHORT[x.m] || '';
+    const r = o === 'W' ? 'Win' : o === 'L' ? 'Loss' : o === 'NC' ? 'No contest' : 'Draw';
+    return (o === 'W' || o === 'L') && METHOD_WORDS[m] ? r + ' by ' + METHOD_WORDS[m] : r;
+  }
   function carouselHTML(slides, o) {
     if (!slides.length) return '';
     const N = slides.length, word = o.word || 'champion';
@@ -242,16 +259,16 @@
       return '<button type="button" class="fa-cs-arrow ' + cls + '" data-cs-' + dir + ' aria-label="' + esc((dir === 'prev' ? 'Previous ' : 'Next ') + word + ': ' + s.division + ', ' + s.name) + '">' +
         '<span class="fa-cs-ico" aria-hidden="true">' + (dir === 'prev' ? '‹' : '›') + '</span><span class="fa-cs-peek" aria-hidden="true"><small>' + esc(s.division) + '</small><b>' + esc(s.name) + '</b></span></button>'; };
     const figure = (s, i) => { const f = s.figure;
-      if (f.kind === 'none') return '<div class="fa-cs-fig is-none"><span class="fa-cs-ini" aria-hidden="true">' + esc(f.initials) + '</span></div>';
-      return '<div class="fa-cs-fig is-' + f.kind + '"><img src="' + esc(f.url) + '" alt="' + esc(s.name) + '" data-ini="' + esc(initials(s.name)) + '"' + (i < 2 ? '' : ' loading="lazy"') + ' decoding="async"></div>'; };
-    const chip = x => '<b class="is-' + (x === 'W' ? 'w' : x === 'L' ? 'l' : 'd') + '">' + esc(x === 'NC' ? 'NC' : x) + '</b>';
+      if (f.kind === 'none') return '<div class="fa-cs-fig is-none"></div>';
+      return '<div class="fa-cs-fig is-' + f.kind + '"><img' + (f.kind === 'cut' ? ' class="befn-std befn-std-l" width="224" height="280"' : '') + ' src="' + esc(f.url) + '" alt="' + esc(s.name) + '" data-ini="' + esc(initials(s.name)) + '"' + (i < 2 ? '' : ' loading="lazy"') + ' decoding="async"></div>'; };
+    const chip = resultChip;
     const slide = (s, i) => '<article class="fa-cs-slide" role="group" aria-roledescription="slide" aria-label="' + esc((i + 1) + ' of ' + N + ': ' + s.name + ', ' + s.division) + '" data-cs-div="' + esc(s.division) + '" data-cs-name="' + esc(s.name) + '">' +
       figure(s, i) + '<div class="fa-cs-info"><p class="fa-cs-div">' + esc(s.eyebrow) + '</p>' +
       '<h3 class="fa-cs-name">' + (s.href ? '<a href="' + esc(s.href) + '">' + esc(s.name) + '</a>' : esc(s.name)) + '</h3>' +
       (s.stats.length ? '<dl class="fa-cs-stats is-n' + s.stats.length + '">' + s.stats.map(x => '<div><dt>' + esc(x.label) + '</dt><dd>' + esc(x.value) + '</dd></div>').join('') + '</dl>' : '') +
       (s.next || s.form ? '<div class="fa-cs-more">' +
         (s.next ? '<div class="fa-cs-next"><span class="fa-cs-k">Next title fight</span><b>vs ' + esc(s.next.opponent) + '</b><span>' + esc(fmtYear(s.next.date)) + '</span>' + (s.next.reported ? '<em>Reported</em>' : '') + '</div>' : '') +
-        (s.form ? '<div class="fa-cs-form"><span class="fa-cs-k">Last ' + s.form.length + ', newest first</span><span class="fa-cs-l5" role="img" aria-label="' + esc('Last ' + s.form.length + ' fights, newest first: ' + s.form.join(' ')) + '">' + s.form.map(chip).join('') + '</span></div>' : '') +
+        (s.form ? '<div class="fa-cs-form"><span class="fa-cs-k">Last ' + s.form.length + ', newest first</span><span class="fa-cs-l5" role="img" aria-label="' + esc('Last ' + s.form.length + ' fights, newest first: ' + s.form.map(resultWords).join(', ')) + '">' + s.form.map(chip).join('') + '</span></div>' : '') +
         '</div>' : '') +
       (s.holders ? '<div class="fa-cs-holders"><span class="fa-cs-k">Belt holders</span><ul>' + s.holders.map(h => '<li><span class="fa-cs-hn">' + esc(h.name) + '</span><span class="fa-belts">' +
         h.belts.map(b => b.regular || b.interim ? '<i class="is-reg">' + b.org + ' (' + (b.regular ? 'regular' : 'interim') + ')</i>' : '<i>' + b.org + '</i>').join('') + '</span></li>').join('') + '</ul>' +
@@ -273,24 +290,19 @@
      profile; the division name opens that division in the Fighters hub. */
   function champStripHTML(slides, o) {
     if (!slides.length) return '';
-    const chip = x => '<b class="is-' + (x === 'W' ? 'w' : x === 'L' ? 'l' : 'd') + '">' + esc(x === 'NC' ? 'NC' : x) + '</b>';
+    const chip = resultChip;
     const stat = (s, label) => (s.stats.find(x => x.label === label) || {}).value || '';
     const hubDiv = d => String(d || '').toLowerCase().replace(/[\u2019']/g, '').replace(/^women?s\s+/, 'womens-').replace(/\s+/g, '-');
-    /* Owner, 28 Nov 2026: the same official belt cut-out for every champion, scaled so each head is the same size and
-       height (assets/cutout-fit.js), borderless: the photo fades into the page above the details. */
-    const belts = o.belts || {}, Fit = root.BEFNCutoutFit;
+    /* Owner, 1 Dec 2026: every champion's standard head-and-shoulders cut-out at 96x120 (the belt shows in Honours); a
+       champion without one leaves the space empty. */
     const tile = (s, i) => {
-      const k = slug(s.name), belt = belts[k];
-      const fitted = belt && Fit ? Fit.style('champion', k, { head: 44, crown: 4 }) : '';
-      const f = s.figure, pic = belt && fitted ? '<img class="is-fit" src="' + esc(belt) + '" alt="" style="' + fitted + '" ' + (i < 4 ? '' : 'loading="lazy" ') + 'decoding="async" onerror="this.remove()">' :
-        f.kind === 'none' ? '<span class="fa-ch-ini" aria-hidden="true">' + esc(f.initials) + '</span>' :
-        '<img src="' + esc(f.url) + '" alt="" ' + (i < 4 ? '' : 'loading="lazy" ') + 'decoding="async" onerror="this.remove()">';
+      const f = s.figure, pic = f.kind === 'none' ? '' : '<img class="befn-std befn-std-s" src="' + esc(f.kind === 'cut' ? f.url.replace(/\.webp$/, '-sm.webp') : f.url) + '" alt="" width="96" height="120" ' + (i < 4 ? '' : 'loading="lazy" ') + 'decoding="async" onerror="this.remove()">';
       const days = stat(s, 'Days as champion'), def = stat(s, 'Title defences'), rec = stat(s, 'UFC record') || stat(s, 'Pro record');
       const name = s.href ? '<a class="fa-ch-name" href="' + esc(s.href) + '">' + esc(s.name) + '</a>' : '<span class="fa-ch-name">' + esc(s.name) + '</span>';
-      return '<li class="fa-ch"><span class="fa-ch-pic is-' + (belt && fitted ? 'belt' : esc(f.kind)) + '">' + pic + '</span><span class="fa-ch-body">' +
+      return '<li class="fa-ch"><span class="fa-ch-pic is-std">' + pic + '</span><span class="fa-ch-body">' +
         '<a class="fa-ch-div" href="#fighters" data-hub-division="' + esc(hubDiv(s.division)) + '">' + esc(shortDiv(s.division)) + '</a>' + name +
         '<span class="fa-ch-meta">' + esc([rec, days ? 'champion ' + days + ' days' : '', def ? (def === '0' ? 'no defences yet' : def + (def === '1' ? ' defence' : ' defences')) : ''].filter(Boolean).join(' · ')) + '</span>' +
-        (s.form ? '<span class="fa-cs-l5" role="img" aria-label="' + esc('Last ' + s.form.length + ', newest first: ' + s.form.join(' ')) + '">' + s.form.map(chip).join('') + '</span>' : '') +
+        (s.form ? '<span class="fa-cs-l5" role="img" aria-label="' + esc('Last ' + s.form.length + ', newest first: ' + s.form.map(resultWords).join(', ')) + '">' + s.form.map(chip).join('') + '</span>' : '') +
         (s.next ? '<span class="fa-ch-next">Next: vs ' + esc(s.next.opponent) + ' · ' + esc(fmt(s.next.date)) + '</span>' : '') + '</span></li>';
     };
     return '<section class="sov-blk fa-champs-strip" data-portrait-ignore><div class="sov-hd fa-cs-hd"><h2>' + esc(o.title) + '</h2></div>' +
@@ -318,8 +330,8 @@
 
   function gridHTML(H, grid) {
     const n = k => grid.filter(g => g.kind === k).length;
-    return '<section class="sov-blk">' + head('The title picture', 'Who holds the four major belts in each division. Gold row: undisputed. Tinted cells: one boxer holding more than one belt. Regular titles in grey.') +
-      '<div class="fa-stats"><div><b>' + n('undisputed') + '</b><span>undisputed</span></div><div><b>' + n('unified') + '</b><span>unified (2 or 3 belts)</span></div><div><b>' + n('split') + '</b><span>split: no one holds two</span></div></div>' +
+    return '<section class="sov-blk">' + head('The title picture') +
+      '<div class="fa-stats"><div><b>' + n('undisputed') + '</b><span>undisputed</span></div><div><b>' + n('unified') + '</b><span>unified</span></div><div><b>' + n('split') + '</b><span>split</span></div></div>' +
       '<div class="fa-scroll"><table class="fa-grid"><thead><tr><th scope="col">Division</th>' + ORGS.map(o => '<th scope="col">' + o + '</th>').join('') + '</tr></thead><tbody>' +
       grid.map(g => '<tr class="is-' + g.kind + '"><th scope="row">' + esc(g.division) + '</th>' + ORGS.map(o => { const c = g.cells[o];
         if (!c) return '<td><span class="fa-vac">Vacant</span></td>';
@@ -354,7 +366,7 @@
       (e.stoppages.length ? '<div class="fa-stops"><span class="sov-ev">Latest stoppages</span><div class="fa-stop-grid">' + e.stoppages.map(s => stopHTML(H, s)).join('') + '</div></div>' : '') + '</section>';
   }
   function stopHTML(H, s) {
-    const line = '<b>' + esc(s.winner) + '</b> stopped ' + esc(s.loser) + (s.round ? ' in round ' + s.round : '');
+    const line = '<b class="befn-nm">' + esc(s.winner) + '</b> stopped <span class="befn-nm">' + esc(s.loser) + '</span>' + (s.round ? ' in round ' + s.round : '');
     const v = s.clip;
     if (!v) return '<div class="fa-stop">' + H.face(s.winner, 'is-xs') + '<span>' + line + '</span></div>';
     const id = root.FightFilm && root.FightFilm.youtubeId ? root.FightFilm.youtubeId(v.url) : '';
@@ -366,7 +378,7 @@
   }
   function defencesHTML(H, list) {
     if (!list.length) return '';
-    return '<section class="sov-blk">' + head('Most title defences', 'Current champions, from BEFN’s title tracker') + '<ol class="fa-def">' + list.map((r, i) =>
+    return '<section class="sov-blk">' + head('Most title defences') + '<ol class="fa-def">' + list.map((r, i) =>
       '<li><span class="fa-rank">' + (i + 1) + '</span>' + H.face(r.name) + '<span class="fa-def-n"><b>' + esc(r.name) + '</b><small>' + esc(r.division + ' · ' + r.belts.join(', ')) + '</small></span><em>' + r.defences + '</em></li>').join('') + '</ol></section>';
   }
   function zerosHTML(H, list) {
@@ -377,7 +389,7 @@
   }
   function unbeatenHTML(H, list) {
     if (!list.length) return '';
-    return '<section class="sov-blk">' + head('Unbeaten watch', 'Contenders and prospects without a loss, most wins first') + '<div class="fa-ub">' + list.map(f =>
+    return '<section class="sov-blk">' + head('Unbeaten watch') + '<div class="fa-ub">' + list.map(f =>
       '<a href="#fighter/' + encodeURIComponent(f.id) + '">' + H.face(f.name) + '<span><b>' + esc(f.name) + '</b><small>' + esc(f.division + ' · ' + String(f.record).split(' (')[0]) + '</small></span></a>').join('') + '</div></section>';
   }
   /* Where the local portrait for a name lives ('' when BEFN holds none). */
@@ -394,12 +406,12 @@
     const unbeaten = root.BEFNBoxingHub ? root.BEFNBoxingHub.unbeaten(roster).slice(0, 8) : [];
     const slides = boxingSlides({ champions: D.champions && D.champions.boxing, roster, now, events: ctx.events, regs: regsOf(ctx, 'boxing'), portrait: portraitOf(ctx) });
     return '<div class="sov fa"><h1 class="fa-h1">Boxing analysis</h1>' +
-      carouselHTML(slides, { title: 'World champions', sub: 'WBA, WBC, IBF and WBO, from BEFN’s title tracker. One division at a time, heaviest first.' }) +
+      carouselHTML(slides, { title: 'World champions' }) +
       gridHTML(H, titleGrid(D.champions && D.champions.boxing)) +
       fightsHTML(H, titleFights(ctx.events, 'boxing', now), 'Title fights coming up') +
       '<div class="fa-two">' + endedHTML(H, withClips(ended(rows), ctx, 'boxing'), 'boxing') + defencesHTML(H, defences(D.champions && D.champions.boxing, 6)) + '</div>' +
       zerosHTML(H, zerosEnded(rows)) + unbeatenHTML(H, unbeaten) +
-      '<p class="sov-sub fa-foot">From BEFN’s title tracker, the schedule and the verified results feed. Results cover the last two weeks BEFN holds.</p></div>';
+      '</div>';
   }
   function mmaTop(ctx) {
     const H = helpers(), D = ctx.data || {}, now = ctx.now;
@@ -452,19 +464,20 @@
       if (to === null || e.altKey || e.ctrlKey || e.metaKey) return;
       e.preventDefault(); go(to);
     });
-    /* A picture that fails to load gives way to the initials. */
+    /* A picture that fails to load leaves the space empty (owner decision 7, 1 Dec 2026). */
     sec.querySelectorAll('.fa-cs-fig img').forEach(img => img.addEventListener('error', () => {
-      const f = img.parentNode; f.className = 'fa-cs-fig is-none'; f.innerHTML = '<span class="fa-cs-ini" aria-hidden="true">' + esc(img.dataset.ini || '') + '</span>';
+      const f = img.parentNode; f.className = 'fa-cs-fig is-none'; f.innerHTML = '';
     }, { once: true }));
     if (root.addEventListener) root.addEventListener('resize', () => { if (sec.isConnected) track.scrollLeft = slides[cur].offsetLeft; });
   }
   const URLS = { events: 'data/upcoming-cards.json', results: 'data/results.json', form: 'data/ufc-fighter-form.json',
     ufcCutouts: 'data/ufc-cutout-register.json', belts: 'data/ufc-champion-photo-register.json', boxingCutouts: 'data/boxing-cutout-register.json', fullbody: 'data/fullbody-cutout-register.json', film: 'data/fight-film.json' };
-  const NEEDS = { mma: ['events', 'results', 'form', 'ufcCutouts', 'fullbody', 'film', 'belts', 'heads'], boxing: ['events', 'results', 'boxingCutouts', 'fullbody', 'film'] };
+  const NEEDS = { mma: ['events', 'results', 'form', 'ufcCutouts', 'fullbody', 'film', 'belts', 'heads', 'std'], boxing: ['events', 'results', 'boxingCutouts', 'fullbody', 'film', 'std'] };
   const st = {}, pending = {};
   function get(key) {
     // Head measurements come through the shared helper, so the page fetches them once.
     if (key === 'heads') return pending.heads || (pending.heads = (root.BEFNCutoutFit ? root.BEFNCutoutFit.load() : Promise.resolve(null)).then(v => (st.heads = v)));
+    if (key === 'std') return pending.std || (pending.std = (root.BEFNCutoutStd ? root.BEFNCutoutStd.load() : Promise.resolve(null)).then(v => (st.std = v)));
     if (!pending[key]) pending[key] = fetch(URLS[key]).then(r => r.ok ? r.json() : null).catch(() => null).then(v => {
       st[key] = key === 'events' ? (v && Array.isArray(v.events) ? v.events : []) : key === 'results' ? (v || { results: [] }) : v;
       return st[key];
@@ -497,7 +510,7 @@
   }
   if (typeof document !== 'undefined') document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-fa-play]'); if (t && t.closest('.fa')) { e.preventDefault(); play(t); } });
   const api = { technique, stoppageClips, titleGrid, titleFights, recent, ended, zerosEnded, defences, boxingPage, mmaTop, methodKind,
-    divisionRank, figureFor, nextTitleFight, mmaSlides, boxingSlides, carouselHTML, champStripHTML };
+    divisionRank, figureFor, nextTitleFight, mmaSlides, boxingSlides, carouselHTML, champStripHTML, resultChip, resultWords };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.BEFNFightAnalysis = api;
   if (typeof document !== 'undefined') {

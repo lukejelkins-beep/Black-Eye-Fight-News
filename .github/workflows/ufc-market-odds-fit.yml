@@ -30,7 +30,7 @@ jobs:
       BRANCH: auto/ufc-market-odds-fit
     steps:
       # The ref the run was started on: main for a fit, a branch for a report-only run of new code.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Fits open PRs only from main
@@ -45,7 +45,7 @@ jobs:
         run: python -m pip install numpy
       - name: Restore UFC odds history (private cache)
         id: history
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .cache/ufc-odds-history.json
           key: ufc-odds-history-none

@@ -1,0 +1,187 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "steve-garcia",
+ "name": "Steve Garcia",
+ "identity": {
+  "status": "confirmed",
+  "note": "Steve Garcia, UFC featherweight; full name Estevan M. Garcia Jr. Identity matches UFC athlete page and Wikipedia."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/steve-garcia"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Steve_Garcia"
+    }
+   ],
+   "note": "No wrestling credential found. One secondary source says wrestling training formed part of his base, with no rank, title or result."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/steve-garcia"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Steve_Garcia"
+    }
+   ],
+   "note": "No grappling competition credential found; only reports of jiu-jitsu training as part of MMA preparation."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/steve-garcia"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Steve_Garcia"
+    }
+   ],
+   "note": "No judo credential found in UFC or Wikipedia material."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Garcia lists an IKF kickboxing championship at super lightweight, 145 lb, among his amateur combat-sport accomplishments.",
+     "source_url": "https://www.ufc.com/athlete/steve-garcia",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "IKF amateur kickboxing title, super lightweight 145 lb; scope (national or international) not stated in source.",
+     "display": "sourced"
+    },
+    {
+     "text": "Garcia trained in kickboxing at Luttrell's MMA before moving to Jackson-Wink MMA Academy.",
+     "source_url": "https://en.wikipedia.org/wiki/Steve_Garcia",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Training only; supports kickboxing background, not the title itself.",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/steve-garcia"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Steve_Garcia"
+    }
+   ],
+   "note": "Single Tier B source for the IKF title; no second source or IKF record found. Year and geographic scope of the title are unstated. UFC wording from a search snippet; page not opened directly."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/steve-garcia"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Steve_Garcia"
+    }
+   ],
+   "note": "No boxing credential found. One secondary source mentions boxing training as part of his base, with no rank, title or result."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/steve-garcia"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Steve_Garcia"
+    }
+   ],
+   "note": "No BJJ belt or competition result found. Wikipedia reports only that he trained jiu-jitsu at Luttrell's MMA; no belt is stated."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/steve-garcia"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Steve_Garcia"
+    }
+   ],
+   "note": "No sambo credential found in UFC or Wikipedia material."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T05:33:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

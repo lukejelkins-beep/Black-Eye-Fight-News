@@ -1,0 +1,176 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "anthony-romero-3",
+ "name": "Anthony Romero",
+ "identity": {
+  "status": "confirmed",
+  "note": "Roster slug anthony-romero-3; UFC page is anthony-romero-0, opened directly at ingest. Wikipedia Anthony Romero is the ACLU director, not the fighter."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-romero-0"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Romero"
+    }
+   ],
+   "note": "UFC Q&A says he has wrestled for more than 10 years, with no competition, rank or result stated. Training duration only; no competitive credential."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-romero-0"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Romero"
+    }
+   ],
+   "note": "No competitive grappling record or result found. No ADCC or grappling tournament evidence identified."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-romero-0"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Romero"
+    }
+   ],
+   "note": "No judo record, rank or result found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-romero-0"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Romero"
+    }
+   ],
+   "note": "No competitive kickboxing record or result found. Descriptive praise of his boxing in previews is not a boxing or kickboxing credential."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-romero-0"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Romero"
+    }
+   ],
+   "note": "No competitive boxing bout, record or title found. Preview praise of his southpaw boxing combinations is descriptive only; no BoxRec profile surfaced."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_blue"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile lists Romero as a blue belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/anthony-romero-0",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-romero-0"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Romero"
+    }
+   ],
+   "note": "Single Tier B source (UFC Q&A, opened directly at ingest): blue belt in BJJ. No IBJJF record found; needs a second source to verify."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/anthony-romero-0"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Anthony_Romero"
+    }
+   ],
+   "note": "No sambo record, rank or result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:55:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

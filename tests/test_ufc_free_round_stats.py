@@ -42,6 +42,14 @@ def build(stats, archive_fights=None, archive_date="2026-10-31"):
 
 
 class FreeRoundStats(unittest.TestCase):
+    def test_counts_written_with_a_decimal_point_are_read(self):
+        """The export writes KD and SUB.ATT as "1.0" (30 Nov 2026); read as 1, never dropped as missing."""
+        self.assertEqual((m.whole("1.0"), m.whole("0.0"), m.whole("3"), m.whole(" 2.00 ")), (1, 0, 3, 2))
+        self.assertIsNone(m.whole("1.5"))
+        self.assertIsNone(m.whole("--"))
+        side = m.side_from({"KD": "1.0", "SUB.ATT": "2.0", "REV.": "0", "SIG.STR.": "3 of 4"})
+        self.assertEqual((side["knockdowns"], side["subAttempts"], side["reversals"]), (1, 2, 0))
+
     def test_reads_the_counts_exactly(self):
         built = build(both())
         self.assertEqual(built["after"], "2026-10-31")

@@ -12,6 +12,12 @@ html[data-befn-area="mma"] #main .fights-unified{--fx-red:#e0a400}
 #main .fights-unified .fights-view-tab{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border:0!important;border-radius:9px;background:transparent;color:#fff!important;font:800 14px/1 'Inter',system-ui,sans-serif;text-decoration:none;letter-spacing:0;text-transform:none;cursor:pointer}
 #main .fights-unified .fights-view-tab.is-active{background:var(--fx-gold);color:var(--fx-ink)!important}
 #main .fights-unified .fights-view-tab:focus-visible{outline:3px solid var(--fx-gold);outline-offset:2px}
+/* MMA promotion switch (owner, 1 Dec 2026, filter B): UFC · Australians · Elsewhere on a dark bar,
+   the selected part in the sport colour (MMA amber, via --fx-red in the MMA area). */
+#main .fights-unified .fights-promo-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--fx-ink);border-radius:12px;padding:4px;flex:1 1 100%;max-width:480px;order:3}
+#main .fights-unified .fights-promo-seg{min-height:44px;padding:0 8px;border:0;border-radius:9px;background:transparent;color:#fff;font:800 14px/1 'Inter',system-ui,sans-serif;cursor:pointer}
+#main .fights-unified .fights-promo-seg.is-active{background:var(--fx-red);color:var(--fx-ink)}
+#main .fights-unified .fights-promo-seg:focus-visible{outline:3px solid var(--fx-gold);outline-offset:2px}
 #main .fights-unified .fights-promotion-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;order:3}
 #main .fights-unified .fights-promotion-chips::-webkit-scrollbar{display:none}
 #main .fights-unified .fights-promotion-chip{flex:0 0 auto;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid #c9ced4;background:#fff;color:var(--fx-ink);font:700 13px 'Inter',system-ui,sans-serif;cursor:pointer}
@@ -76,6 +82,8 @@ html[data-befn-area="mma"] #main .fights-unified{--fx-red:#e0a400}
 #main #upcoming-cards-root #fxc-schedule .fxc-feature .upcoming-hero-title{font:800 28px/1.15 var(--display,'Oswald',sans-serif)!important;color:#fff!important}
 #main #upcoming-cards-root #fxc-schedule .fxc-feature .fxc-line,#main #upcoming-cards-root #fxc-schedule .fxc-feature .upcoming-hero-times{color:#fff!important}
 #main #upcoming-cards-root #fxc-schedule .fxc-feature .fxc-records,#main #upcoming-cards-root #fxc-schedule .fxc-feature .upcoming-hero-location{color:#c1c5c9!important}
+/* The start times' clock values: fights-page.css paints them ink for light cards, unreadable on this dark feature (fix 1 Dec 2026). */
+#main #upcoming-cards-root #fxc-schedule .fxc-feature .upcoming-hero-times :is(strong,.upcoming-dot){color:#fff!important}
 #main #upcoming-cards-root #fxc-schedule .fxc-feature .fxc-more{color:var(--fx-gold)}
 #main #upcoming-cards-root #fxc-schedule .fxc-feature .upcoming-hero-title,#main #upcoming-cards-root #fxc-schedule .fxc-feature .upcoming-hero-title *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 #main #upcoming-cards-root #fxc-schedule .fxc-feature details[open]>.upcoming-expanded{background:#fff}

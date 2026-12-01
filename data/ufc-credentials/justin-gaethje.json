@@ -1,0 +1,159 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "justin-gaethje",
+ "name": "Justin Gaethje",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: lightweight, Tucson AZ, United States, age 37, 28-5-0, University of Northern Colorado wrestler."
+ },
+ "researched": {
+  "date": "2026-11-22",
+  "pass": 1
+ },
+ "flags": [],
+ "disciplines": {
+  "wrestling": {
+   "status": "verified",
+   "levels": [
+    "high_school",
+    "ncaa_d1"
+   ],
+   "claims": [
+    {
+     "text": "He placed seventh at 157 lb at the 2010 NCAA Division I Championships for Northern Colorado, earning All-American status after an at-large entry, with a 5-2 tournament record.",
+     "source_url": "https://intermatwrestle.com/articles.html/college/at-large-berth-to-all-american-status-for-gaethje-r71930",
+     "source_name": "Intermat",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": 2010,
+     "level": "ncaa_d1",
+     "display": "sourced"
+    },
+    {
+     "text": "A bracket record shows him winning the 12-7 placement match over Steven Brown of Central Michigan at the 2010 NCAA 157 lb championships, labeled fifth place there.",
+     "source_url": "https://pennstatewrestlingclub.org/bracket?id=50",
+     "source_name": "Penn State Wrestling Club",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": 2010,
+     "level": "ncaa_d1",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia says he was a two-time Arizona state champion at Safford High School with a 191-9 record.",
+     "source_url": "https://en.wikipedia.org/wiki/Justin_Gaethje",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2007,
+     "level": "high_school",
+     "display": "claimed"
+    },
+    {
+     "text": "The UFC athlete page lists him as a 2010 Division I All-American who finished seventh in the NCAA tournament at 157 lb.",
+     "source_url": "https://www.ufc.com/athlete/justin-gaethje",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2010,
+     "level": "ncaa_d1",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "Intermat",
+     "checked": "2026-11-22",
+     "url": "https://intermatwrestle.com/articles.html/college/at-large-berth-to-all-american-status-for-gaethje-r71930"
+    },
+    {
+     "name": "Penn State Wrestling Club 2010 NCAA 157 bracket",
+     "checked": "2026-11-22",
+     "url": "https://pennstatewrestlingclub.org/bracket?id=50"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Justin_Gaethje"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/justin-gaethje"
+    },
+    {
+     "name": "UFC athlete page (audit re-check)",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/justin-gaethje"
+    }
+   ],
+   "note": "Intermat says seventh at 157 lb in 2010; a Penn State Wrestling Club bracket page labels the same 12-7 win over Steven Brown under a 5th place heading, probably a labeling quirk. Audit 2026-11-29: UFC.com confirms seventh, so the 5th-place label is erroneous; conflict resolved."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "ADCC not checked."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "No judo authority opened."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "No kickboxing authority opened."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "BoxRec not opened."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/justin-gaethje"
+    }
+   ],
+   "note": "No BJJ belt found on the UFC page or Wikipedia; IBJJF not checked."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "FIAS not checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.687Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

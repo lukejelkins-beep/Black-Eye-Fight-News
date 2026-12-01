@@ -1,0 +1,175 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "ricardo-ramos",
+ "name": "Ricardo Ramos",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC and Wikipedia agree on Ricardo Lucas Ramos, born 1 August 1995, Campinas, Sao Paulo, nickname Carcacinha."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricardo-ramos"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricardo_Ramos_(fighter)"
+    }
+   ],
+   "note": "No wrestling credential found; the UFC athlete page shows fight history only, with no Q&A ranks section."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricardo-ramos"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricardo_Ramos_(fighter)"
+    }
+   ],
+   "note": "No standalone grappling title found; the BJJ belt is filed under bjj only."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricardo-ramos"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricardo_Ramos_(fighter)"
+    }
+   ],
+   "note": "No judo credential found in the UFC profile, Wikipedia or searches checked."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricardo-ramos"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricardo_Ramos_(fighter)"
+    }
+   ],
+   "note": "No kickboxing credential found in the UFC profile, Wikipedia or searches checked."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricardo-ramos"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricardo_Ramos_(fighter)"
+    }
+   ],
+   "note": "No boxing credential found in the UFC profile, Wikipedia or searches checked."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in Brazilian jiu-jitsu.",
+     "source_url": "https://en.wikipedia.org/wiki/Ricardo_Ramos_(fighter)",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricardo-ramos"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricardo_Ramos_(fighter)"
+    }
+   ],
+   "note": "Single Tier C claim, so claimed with thin_sources. Wikipedia cites Ramos's own Instagram post for the rank."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ricardo-ramos"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Ricardo_Ramos_(fighter)"
+    }
+   ],
+   "note": "No sambo credential found in the UFC profile, Wikipedia or searches checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T11:30:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

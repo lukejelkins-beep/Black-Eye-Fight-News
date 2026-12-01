@@ -1,0 +1,195 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "elves-brener",
+ "name": "Elves Brener",
+ "identity": {
+  "status": "confirmed",
+  "note": "Elves Brener Oliveira dos Santos, Brazilian UFC lightweight from Maues, Amazonas; trains at Chute Boxe Diego Lima in Sao Paulo; UFC debut February 2023."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/elves-brener"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    },
+    {
+     "name": "ClutchPoints",
+     "checked": "2026-11-29",
+     "url": "https://clutchpoints.com/ufc/ufc-brazil-elves-brener-kicks-off-the-main-card-with-a-walk-off-first-round-knockout"
+    }
+   ],
+   "note": "No formal wrestling background or result found; ClutchPoints calls his wrestling strong, which is an assessment, not a credential."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/elves-brener"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No professional grappling bout found; his jiu-jitsu competition titles are filed under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/elves-brener"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No judo rank, bout or result found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/elves-brener"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    },
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/news/brazilian-breakdown-ufc-sao-paulo-almeida-bonfim-santos-brener"
+    }
+   ],
+   "note": "No kickboxing bout, record or title found. UFC coverage describes Muay Thai skill, but Muay Thai is not mapped into kickboxing."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/elves-brener"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No boxing bout, record or title found; Sherdog notes he trains boxing, which is training only."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "belt_black",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Brener says he was champion in numerous jiu jitsu competitions in the Amazon.",
+     "source_url": "https://www.ufc.com/athlete/elves-brener",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Champion in numerous jiu-jitsu competitions in the Amazon; level and years not stated",
+     "display": "sourced"
+    },
+    {
+     "text": "ClutchPoints describes Brener as a Brazilian jiu-jitsu black belt training at Chute Boxe.",
+     "source_url": "https://clutchpoints.com/ufc/ufc-brazil-elves-brener-kicks-off-the-main-card-with-a-walk-off-first-round-knockout",
+     "source_name": "ClutchPoints",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2023,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/elves-brener"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    },
+    {
+     "name": "ClutchPoints",
+     "checked": "2026-11-29",
+     "url": "https://clutchpoints.com/ufc/ufc-brazil-elves-brener-kicks-off-the-main-card-with-a-walk-off-first-round-knockout"
+    }
+   ],
+   "note": "Verified on UFC (Amazon jiu-jitsu titles) plus ClutchPoints (black belt), two Tier B hosts. ClutchPoints re-opened at ingest: it states the black belt in its own voice with added context, and the UFC Q&A never states the belt, so it counts as independent."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/elves-brener"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No sambo rank, bout or result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T08:08:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

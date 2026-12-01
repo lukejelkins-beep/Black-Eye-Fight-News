@@ -60,7 +60,7 @@
         '<span class="st-num">' + esc(show(vb, r.pct)) + '</span></div>';
     }).join('');
     if (!rows) return '';
-    const side = x => '<div><strong>' + esc(x ? x.name : '') + '</strong><span>' + esc(status(x)) + '</span><em>' + esc(usable(x) ? recordText(x.record) : '—') + '</em></div>';
+    const side = x => '<div><strong class="befn-nm">' + esc(x ? x.name : '') + '</strong><span>' + esc(status(x)) + '</span><em>' + esc(usable(x) ? recordText(x.record) : '—') + '</em></div>';
     return '<section class="st-tiles" aria-label="Last five fights">' +
       '<h3 class="st-title">Last 5 fights</h3><div class="st-head">' + side(a) + side(b) + '</div>' +
       '<div class="st-rows">' + rows + '</div>' +
@@ -160,8 +160,7 @@
     const main = RATING_ROWS.map(([k, label]) => line(label, num(entry.sides[0] && entry.sides[0][k]), num(entry.sides[1] && entry.sides[1][k]), v => String(Math.max(1, Math.min(99, Math.round(v)))))).join('');
     const hp = Number.isFinite(entry.h2h) ? Math.round(entry.h2h) : null;
     const who = hp === null ? '' : '<div class="st-h2h"><b>' + esc((names && names[0]) || '') + ' ' + hp + '%</b>' +
-      '<span class="st-h2h-bar" aria-hidden="true"><span style="width:' + hp + '%"></span></span><b>' + (100 - hp) + '% ' + esc((names && names[1]) || '') + '</b></div>' +
-      '<p class="st-note">Chance to win from the two BEFN ratings, the same formula as the Predictions page.</p>';
+      '<span class="st-h2h-bar" aria-hidden="true"><span style="width:' + hp + '%"></span></span><b>' + (100 - hp) + '% ' + esc((names && names[1]) || '') + '</b></div>';
     if (!main) return '';
     const p = entry.power, pv = i => p && p.sides[i] && p.sides[i].power && Number.isInteger(p.sides[i].power.score) ? p.sides[i].power : null;
     const power = p ? line('Power', pv(0) ? pv(0).score : null, pv(1) ? pv(1).score : null, String, [pv(0) && pv(0).band, pv(1) && pv(1).band]) : '';
@@ -175,8 +174,7 @@
       '<h3 class="st-title">Percentiles</h3>' +
       '<div class="st-rows">' + main + '</div>' +
       (power ? '<details class="st-more"><summary>More scores</summary><div class="st-rows">' + power + '</div>' +
-        '<p class="st-note">Power: knockdowns and KO/TKO wins in the last five UFC fights, 1 to 99 against ' + esc(pool) + '.</p></details>' : '') +
-      '<p class="st-note">The same percentiles as each fighter\'s profile: 87 means better than 87 in 100 rated UFC fighters of the same sex.</p></section>';
+        '<p class="st-note">Power: knockdowns and KO/TKO wins in the last five UFC fights, 1 to 99 against ' + esc(pool) + '.</p></details>' : '') + '</section>';
   }
 
   const api = { fold, ROWS, show, recordText, status, widths, lookup, html, scoresEnabled, lookupScores, scoresHTML, ratingsHTML, RATING_ROWS, SCORE_MAIN, SCORE_MORE };

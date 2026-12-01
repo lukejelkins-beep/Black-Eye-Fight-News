@@ -1,0 +1,149 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "zhu-kangjie",
+ "name": "Zhu Kangjie",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page confirms Zhu Kangjie, Chinese featherweight; also listed as Kangjie Zhu on some databases, same person."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhu-kangjie"
+    }
+   ],
+   "note": "No wrestling credential found; UFC page lists Sanda, kickboxing and Muay Thai background only."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhu-kangjie"
+    }
+   ],
+   "note": "No grappling credential found; UFC page says his favourite grappling technique is none and he hates grappling."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhu-kangjie"
+    }
+   ],
+   "note": "No judo credential found; UFC athlete page lists no judo rank, title or placing."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "national_champion",
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "National Kickboxing Champion.",
+     "source_url": "https://www.ufc.com/athlete/zhu-kangjie",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Champion and belt holder of the National Professional Kickboxing League.",
+     "source_url": "https://www.ufc.com/athlete/zhu-kangjie",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "pro",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhu-kangjie"
+    }
+   ],
+   "note": "Two UFC Tier B claims on one host; Muay Thai and Sanda titles are no-slot and were not mapped into kickboxing."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhu-kangjie"
+    }
+   ],
+   "note": "No boxing credential found; UFC athlete page lists no boxing rank, title or placing."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhu-kangjie"
+    }
+   ],
+   "note": "No BJJ credential found; UFC athlete page lists no BJJ rank, title or placing."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/zhu-kangjie"
+    }
+   ],
+   "note": "No sambo credential found; UFC athlete page lists no sambo rank, title or placing."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T21:30:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

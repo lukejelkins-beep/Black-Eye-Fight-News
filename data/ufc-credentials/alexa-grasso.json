@@ -1,0 +1,196 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "alexa-grasso",
+ "name": "Alexa Grasso",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: women's flyweight, Mexico (Guadalajara), age 33, record 18-5-1."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 2
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/alexa-grasso"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexa_Grasso"
+    },
+    {
+     "name": "UWW athletes (did not load usable results)",
+     "checked": "2026-11-22",
+     "url": "https://uww.org/athletes?search=Grasso"
+    }
+   ],
+   "note": "UFC page says she focuses on wrestling in training but gives no rank or competition. UWW athlete search did not return usable results."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexa_Grasso"
+    }
+   ],
+   "note": "ADCC not opened; no submission-grappling credentials seen on pages read."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "JudoInside search (failed to load)",
+     "checked": "2026-11-22",
+     "url": "https://www.judoinside.com/search?q=Grasso"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/alexa-grasso"
+    }
+   ],
+   "note": "JudoInside search failed (redirect loop); IJF not opened."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexa_Grasso"
+    }
+   ],
+   "note": "No kickboxing record on pages read; WAKO, K-1 and GLORY not opened."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "BoxRec search (403)",
+     "checked": "2026-11-22",
+     "url": "https://boxrec.com/en/search?p%5Bfirst_name%5D=Alexa&p%5Blast_name%5D=Grasso"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexa_Grasso"
+    }
+   ],
+   "note": "BoxRec returned 403; no amateur boxing credentials found on pages read."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "national_champion",
+    "belt_brown"
+   ],
+   "claims": [
+    {
+     "text": "Reported as promoted to BJJ brown belt in May 2023.",
+     "source_url": "https://en.wikipedia.org/wiki/Alexa_Grasso",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2023,
+     "level": "belt_brown",
+     "display": "claimed"
+    },
+    {
+     "text": "Reported as a three-time Mexican national BJJ champion (twice no-gi, once gi) at white and blue belt level.",
+     "source_url": "https://en.wikipedia.org/wiki/Alexa_Grasso",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": null,
+     "level": "national_champion",
+     "display": "claimed"
+    },
+    {
+     "text": "Promoted to BJJ brown belt in May 2023 by Diego Lopes and Alessandro Costa at Delta Martial Arts Academy.",
+     "source_url": "https://jitsmagazine.com/ufc-champion-alexa-grasso-promoted-to-bjj-brown-belt/",
+     "source_name": "Jits Magazine",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2023,
+     "level": "belt_brown",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/alexa-grasso"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexa_Grasso"
+    },
+    {
+     "name": "IBJJF athlete results (404)",
+     "checked": "2026-11-22",
+     "url": "https://ibjjf.com/athletes-results?search=Alexa%20Grasso"
+    },
+    {
+     "name": "Jits Magazine",
+     "checked": "2026-11-29",
+     "url": "https://jitsmagazine.com/ufc-champion-alexa-grasso-promoted-to-bjj-brown-belt/"
+    }
+   ],
+   "note": "Brown belt and national titles rest on the UFC page and Wikipedia; no IBJJF or federation record found (IBJJF lookup returned 404). Audit 2026-11-29: brown belt now confirmed by Jits Magazine (Tier B); national titles still Wikipedia-only; no IBJJF record found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Alexa_Grasso"
+    }
+   ],
+   "note": "FIAS not opened; nothing on pages read."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.691Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

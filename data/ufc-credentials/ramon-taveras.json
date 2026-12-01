@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "ramon-taveras",
+ "name": "Ramon Taveras",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page name matches Sherdog and other sources; born 9 Jan 1994, Jacksonville, Florida. No conflicting identity found."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ramon-taveras"
+    }
+   ],
+   "note": "No wrestling rank or placement found; UFC takedown stats are MMA data, not a credential."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ramon-taveras"
+    }
+   ],
+   "note": "No grappling title found."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ramon-taveras"
+    }
+   ],
+   "note": "No judo rank, grade or result found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ramon-taveras"
+    },
+    {
+     "name": "Dynes Pressbox",
+     "checked": "2026-11-29",
+     "url": "https://dynespressbox.com/2025/09/ufc-fight-night-ulberg-vs-reyes-full-card-analysis"
+    }
+   ],
+   "note": "Dynes calls his striking great kickboxing; style label only, no kickboxing bout or title found."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Taveras won a USA Boxing PAL amateur tournament.",
+     "source_url": "https://www.ufc.com/athlete/ramon-taveras",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "USA Boxing PAL tournament win; year, weight and national vs local scope not stated in source",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ramon-taveras"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-11-29",
+     "url": "https://www.sherdog.com/news/news/Ramon-Taveras-Four-Others-Join-UFC-on-Week-10-of-Dana-Whites-Contender-Series-191347"
+    },
+    {
+     "name": "Waged War",
+     "checked": "2026-11-29",
+     "url": "https://wagedwar.com/ufc-athlete/ramon-taveras/"
+    }
+   ],
+   "note": "Single UFC source; PAL scope, year and weight not stated, so level other and needs_escalation."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ramon-taveras"
+    }
+   ],
+   "note": "Loves jiu-jitsu as favourite grappling technique; no belt, rank or BJJ result found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/ramon-taveras"
+    }
+   ],
+   "note": "No sambo result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T11:30:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

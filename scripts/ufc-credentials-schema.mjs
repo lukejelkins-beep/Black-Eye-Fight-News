@@ -3,13 +3,16 @@
  * Schema and validator for per-fighter external combat-sport credentials.
  * Research only: nothing here is read by a site page, a rating or a certificate.
  * Offline: no network, no API calls. `node scripts/ufc-credentials-schema.mjs [dir]` validates saved files
- * (default: every research folder, research/ufc-credentials-pilot and research/ufc-ncaa-credentials).
+ * (default: every research folder, research/ufc-credentials-pilot, research/ufc-ncaa-credentials and data/ufc-credentials).
  *
  * Rules (owner handover 22 Nov 2026, AGENTS.md wins on conflict):
  *  - A claim without an http(s) URL, a tier A/B/C or a valid retrieved date is dropped.
  *  - Unknown beats a guess: a status the claims cannot support is lowered, never raised.
  *  - Tier C (self-reported, Wikipedia-only, forums, social media) is always "claimed", never fact.
  *  - Claim text is in our own words: a long quoted span is dropped.
+ *  - other_titles (30 Nov 2026, Ruling 1B): titles with no discipline slot (amateur MMA,
+ *    pankration, karate, kung fu, Tang Soo Do, hand-to-hand combat, Kudo). Each entry needs
+ *    a title and an http(s) source; they earn no discipline status.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -116,6 +119,29 @@ export function validateClaim(raw, {today, notes = [], schoolHosts = []} = {}) {
   return {claim};
 }
 
+/** Validate one other_titles entry. Returns {entry} or {drop: reason}; `notes` collects non-fatal adjustments. */
+export function validateOtherTitle(raw, {today, notes = []} = {}) {
+  if (!isPlain(raw)) return {drop: 'not_an_object'};
+  const title = str(raw.title);
+  if (!title) return {drop: 'missing_title'};
+  if (title.length > 300) return {drop: 'title_too_long'};
+  if (hasLongQuote(title)) return {drop: 'copied_quote'};
+  const url = str(raw.source_url);
+  const host = hostOf(url);
+  if (!host) return {drop: 'missing_or_invalid_url'};
+  if (SEARCH_URL.test(host) || /\/search[/?]/.test(url)) return {drop: 'search_result_url'};
+  const name = str(raw.source_name);
+  if (!name) return {drop: 'missing_source_name'};
+  if (!validDate(raw.retrieved)) return {drop: 'missing_or_invalid_retrieved_date'};
+  if (today && raw.retrieved > today) return {drop: 'retrieved_date_in_future'};
+  const thisYear = Number((today || new Date().toISOString().slice(0, 10)).slice(0, 4));
+  let year = raw.year ?? null;
+  if (year !== null && !(Number.isInteger(year) && year >= 1950 && year <= thisYear)) { notes.push('invalid_year_cleared'); year = null; }
+  const body = str(raw.body);
+  const entry = {title, ...(body ? {body: body.slice(0, 300).trim()} : {}), source_url: url, source_name: name, retrieved: raw.retrieved, year};
+  return {entry};
+}
+
 /** The highest status the surviving claims can support. */
 export function supportedStatus(claims, identityUnclear = false) {
   const counted = claims.filter(c => c.audit !== 'unreachable');
@@ -210,6 +236,18 @@ export function validateRecord(raw, {today = new Date().toISOString().slice(0, 1
     for (const n of notes) adjustments.push(`${d}:${n}`);
   }
 
+  const otherTitles = [];
+  if (Array.isArray(raw.other_titles)) {
+    const seen = new Set();
+    for (const t of raw.other_titles) {
+      const r = validateOtherTitle(t, {today, notes: adjustments});
+      if (r.drop) { dropped.push({section: 'other_titles', reason: r.drop, source_url: str(t?.source_url) || null}); continue; }
+      const key = r.entry.source_url + '|' + r.entry.title.toLowerCase();
+      if (seen.has(key)) { dropped.push({section: 'other_titles', reason: 'duplicate_title', source_url: r.entry.source_url}); continue; }
+      seen.add(key); otherTitles.push(r.entry);
+    }
+  }
+
   const out = {
     schema: SCHEMA_VERSION, scope: SCOPE, nonproduction: true,
     slug, name: str(raw.name) || null,
@@ -218,6 +256,7 @@ export function validateRecord(raw, {today = new Date().toISOString().slice(0, 1
     flags: FLAGS.filter(f => flags.has(f)),
     disciplines,
   };
+  if (otherTitles.length) out.other_titles = otherTitles;
   if (raw.identity?.note) out.identity.note = str(raw.identity.note).slice(0, 300).trim();
   if (Array.isArray(raw.history)) out.history = raw.history;
   if (isPlain(raw.audit)) out.audit = raw.audit;
@@ -258,11 +297,11 @@ export function validateDirectory(dir, opts = {}) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  import('./ufc-credentials-run.mjs').then(({loadRoster, loadSchoolHosts, RESEARCH_DIRS}) => {
+  import('./ufc-credentials-run.mjs').then(({loadRoster, loadSchoolHosts, validationSlugs, RESEARCH_DIRS}) => {
     const dirs = process.argv[2] ? [path.resolve(process.argv[2])] : RESEARCH_DIRS.map(d => path.join(root, d));
     let failing = 0;
     for (const dir of dirs) {
-      const res = validateDirectory(dir, {rosterSlugs: loadRoster(root).set, schoolHosts: loadSchoolHosts(root)});
+      const res = validateDirectory(dir, {rosterSlugs: validationSlugs(loadRoster(root)), schoolHosts: loadSchoolHosts(root)});
       for (const f of res.failures) console.error(path.relative(root, dir) + '/' + f.file + ': ' + f.errors.join(', '));
       console.log(`${path.relative(root, dir)}: ${res.files} fighter files, ${res.failures.length} failing`);
       failing += res.failures.length;

@@ -1,0 +1,187 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "morgan-charriere",
+ "name": "Morgan Charriere",
+ "identity": {
+  "status": "confirmed",
+  "note": "French featherweight 'The Last Pirate', b. 26 Oct 1995, Poissy; UFC, Tapology and Sherdog agree. Facts.net's 25 Jul 1995/Paris DOB rejected as unreliable."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/morgan-charriere"
+    }
+   ],
+   "note": "No wrestling rank, title or placement found; UFC Q&A mentions only judo from age seven."
+  },
+  "grappling": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in Luta Livre.",
+     "source_url": "https://www.ufc.com/athlete/morgan-charriere",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Luta Livre black belt; non-BJJ belt rank filed at other",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/morgan-charriere"
+    }
+   ],
+   "note": "Single Tier B claim; Luta Livre goes under grappling per standing rule."
+  },
+  "judo": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in judo.",
+     "source_url": "https://www.ufc.com/athlete/morgan-charriere",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/morgan-charriere"
+    },
+    {
+     "name": "GoBet UFC predictions",
+     "checked": "2026-11-29",
+     "url": "https://www.gobet.com.au/mma-tips/royval-vs-kape/"
+    }
+   ],
+   "note": "Single Tier B claim. Started judo at seven is participation, not filed. JudoInside search returned no profile. GoBet judo mention is snippet-only, not filed."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/morgan-charriere"
+    },
+    {
+     "name": "BJJ Fanatics profile",
+     "checked": "2026-11-29",
+     "url": "https://bjjfanatics.com/blogs/fighters/morgan-charriere"
+    }
+   ],
+   "note": "No kickboxing rank or title found; previews call his style kickboxing-based only, which is not a credential."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/morgan-charriere"
+    },
+    {
+     "name": "BJJ Fanatics profile",
+     "checked": "2026-11-29",
+     "url": "https://bjjfanatics.com/blogs/fighters/morgan-charriere"
+    }
+   ],
+   "note": "No boxing rank or title found. BJJ Fanatics 'French boxing' (savate) is a no-slot item, not boxing."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "Holds a purple belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/morgan-charriere",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/morgan-charriere"
+    },
+    {
+     "name": "UFC",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/index%2Ephp/news/matchup-watch-wood-vs-charriere-ufc-london"
+    }
+   ],
+   "note": "Single Tier B claim. UFC Wood vs Charriere preview also states purple belt, directly opened at ingest, but same host, so not a second claim."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/morgan-charriere"
+    }
+   ],
+   "note": "No sambo rank, title or result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T10:50:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

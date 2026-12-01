@@ -5,7 +5,7 @@
  * provider caches, workflows and internal docs downloadable from the live site.
  * This script copies an allowlist instead:
  *   - root pages and app files (HTML, manifest, service worker, robots.txt)
- *   - assets/ and push/
+ *   - assets/ and push/, except the source-only folders in SOURCE_ONLY
  *   - only the data/*.json files that the pages or scripts actually request
  *   - whole derived-data folders in DATA_DIRS, whose files are requested by a
  *     computed path (e.g. data/ufc-stats/fighters/<slug>.json), JSON only
@@ -20,7 +20,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildReleaseManifest, MANIFEST_PATH } from './release-manifest.mjs';
 
@@ -30,12 +30,21 @@ const OUT = resolve(ROOT, outArg > -1 ? process.argv[outArg + 1] : 'dist');
 
 const ROOT_FILE = /^(.+\.html|manifest\.webmanifest|sw\.js|robots\.txt)$/;
 const COPY_DIRS = ['assets', 'push'];
+// Folders under assets/ that stay in the repository as pipeline input but are never published.
+// The old per-sport cut-outs (assets/img/ufc-cutouts, boxing-cutouts, mma-cutouts) are the source
+// scripts/standardise-cutouts.py makes the standard set from (assets/img/cutouts-std/), and the photo
+// runner and cut-out builders write them there. Every page reads the standard set since #683/#686, so
+// the originals are kept out of the site (owner, 1 Dec 2026: "old cut-out folders are removed once
+// every page is switched"; docs/design/DECISIONS.md).
+export const SOURCE_ONLY = ['assets/img/ufc-cutouts', 'assets/img/boxing-cutouts', 'assets/img/mma-cutouts'];
 // Public, derived statistics loaded per fighter at runtime. Never add raw
 // research or provider caches here.
 // data/sumo/basho-archive and data/sumo/banzuke-release hold one saved tournament or banzuke per
 // file, loaded by the Sumo Basho review and Banzuke changes pages; published with the provider's
 // permission (owner, 24 Nov 2026; docs/design/DECISIONS.md).
-export const DATA_DIRS = ['data/ufc-stats', 'data/sumo/basho-archive', 'data/sumo/banzuke-release'];
+// data/ufc-credentials-display holds reader copies of the credentials programme, one small file per profile, built
+// by scripts/build-ufc-credentials-display.mjs (the research files in data/ufc-credentials are never published).
+export const DATA_DIRS = ['data/ufc-stats', 'data/ufc-credentials-display', 'data/sumo/basho-archive', 'data/sumo/banzuke-release'];
 // Referenced data files that may legitimately be absent. Each needs a reason.
 export const OPTIONAL_DATA = new Map([
   // Placeholders in code comments, not real requests.
@@ -123,7 +132,7 @@ export function build(root = ROOT, out = OUT, revision = null) {
     if (!existsSync(join(root, dir))) continue;
     cpSync(join(root, dir), join(out, dir), {
       recursive: true,
-      filter: src => !/(^|\/)(__pycache__|\.DS_Store)(\/|$)/.test(src),
+      filter: src => !/(^|\/)(__pycache__|\.DS_Store)(\/|$)/.test(src) && !SOURCE_ONLY.includes(relative(root, src).split(sep).join('/')),
     });
     copied.push(dir + '/');
   }

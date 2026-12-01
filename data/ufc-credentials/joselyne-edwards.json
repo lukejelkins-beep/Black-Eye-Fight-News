@@ -1,0 +1,139 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "joselyne-edwards",
+ "name": "Joselyne Edwards",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: Joselyne Edwards, women's bantamweight, Panama, age 31."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 2
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "UWW not opened; UFC and Wikipedia mention none."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "ADCC not opened."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "JudoInside judoka search",
+     "checked": "2026-11-22",
+     "url": "https://www.judoinside.com/judoka/search?q=Edwards"
+    }
+   ],
+   "note": "JudoInside search page returned no real search results, so not conclusive."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "No kickboxing authority opened."
+  },
+  "boxing": {
+   "status": "claimed",
+   "levels": [
+    "youth"
+   ],
+   "claims": [
+    {
+     "text": "Wikipedia, citing a 2018 interview, says she began boxing at 13 and boxed for about four years before starting MMA at 17; no competition level or titles given.",
+     "source_url": "https://en.wikipedia.org/wiki/Joselyne_Edwards",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2011,
+     "level": "youth",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Joselyne_Edwards"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/joselyne-edwards"
+    }
+   ],
+   "note": "Amateur boxing rests on one interview cited by Wikipedia; BoxRec not opened. Audit 2026-11-29: UFC Q&A says she started training in 2011, which conflicts with the interview account of boxing from age 13 (2008/09); discrepancy unresolved."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile says she holds a purple belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/joselyne-edwards",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2026,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/joselyne-edwards"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Joselyne_Edwards"
+    }
+   ],
+   "note": "Purple belt stated by UFC profile only (Wikipedia repeats it); no IBJJF or lineage record opened."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "FIAS not opened."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.691Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

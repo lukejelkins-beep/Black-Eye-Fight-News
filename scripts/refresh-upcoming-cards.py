@@ -333,13 +333,53 @@ def refresh_fightmag_record_sources(event, now):
     return changed
 
 
+# UFC.com event pages mark each card section with an anchor id and give its
+# official start as a UTC epoch in data-timestamp. The visible <time> beside it
+# carries US Eastern time labelled as Z, so it is never read.
+UFC_SEGMENT_ANCHORS = (("main-card", "main"), ("prelims-card", "prelims"), ("early-prelims", "early"))
+UFC_SEGMENT_TIME = re.compile(r'c-event-fight-card-broadcaster__time[^>]*?data-timestamp="(\d{9,11})"')
+
+
+def ufc_segment_times(body, event_date):
+    """Official start of each card segment on a UFC.com event page, or [] when unsure.
+
+    Returns [{"section": "main"|"prelims"|"early", "startAt": "...Z"}] in card order.
+    Every start must fall within two days of the venue date, and early prelims,
+    prelims and main card must start in that order; otherwise nothing is returned.
+    """
+    starts = [(body.find(f'id="{anchor}"'), section) for anchor, section in UFC_SEGMENT_ANCHORS]
+    starts = sorted((pos, section) for pos, section in starts if pos >= 0)
+    found = {}
+    for index, (pos, section) in enumerate(starts):
+        end = starts[index + 1][0] if index + 1 < len(starts) else len(body)
+        match = UFC_SEGMENT_TIME.search(body, pos, end)
+        if match:
+            found[section] = datetime.fromtimestamp(int(match.group(1)), timezone.utc)
+    if not found:
+        return []
+    try:
+        venue = datetime.strptime(event_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return []
+    if any(abs((when - venue).total_seconds()) > 2 * 86400 for when in found.values()):
+        return []
+    ordered = [found[s] for s in ("early", "prelims", "main") if s in found]
+    if ordered != sorted(ordered) or len(set(ordered)) != len(ordered):
+        return []
+    return [{"section": s, "startAt": found[s].strftime("%Y-%m-%dT%H:%M:%SZ")}
+            for s in ("main", "prelims", "early") if s in found]
+
+
 def check_event(event):
     source = event.get("source", "")
     try:
         body = webpage(source, cap=400_000, timeout=12)
-        return event["id"], hashlib.sha256(body.encode()).hexdigest()[:24], True
+        segments = []
+        if urlsplit(source).hostname in ("www.ufc.com", "ufc.com"):
+            segments = ufc_segment_times(body, event.get("date"))
+        return event["id"], hashlib.sha256(body.encode()).hexdigest()[:24], True, segments
     except Exception:
-        return event["id"], None, False
+        return event["id"], None, False, []
 
 
 def refresh_fightmag(event, now):
@@ -533,7 +573,7 @@ def main():
     data["lastAttemptAt"] = now
     valid = 0
     with ThreadPoolExecutor(max_workers=6) as pool:
-        for event_id, digest, ok in pool.map(check_event, events):
+        for event_id, digest, ok, segments in pool.map(check_event, events):
             event = next(e for e in events if e["id"] == event_id)
             event["sourceAccessible"] = ok
             if ok:
@@ -542,6 +582,11 @@ def main():
                 if event.get("sourceDigest") != digest:
                     event["sourceDigest"] = digest
                     event["sourceChangedAt"] = now
+            # Keep the last official segment times when a check finds none (page down or times removed).
+            if segments:
+                event["segments"] = segments
+                event["segmentsSource"] = event.get("source", "")
+                event["segmentsCheckedAt"] = now
     try:
         schedule = latest_schedule()
         blocks = parse_bout_lines(webpage(schedule, cap=2_000_000))

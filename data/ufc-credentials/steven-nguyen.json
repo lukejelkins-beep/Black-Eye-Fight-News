@@ -1,0 +1,158 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "steven-nguyen",
+ "name": "Steven Nguyen",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page matches Wichita featherweight Steven Nguyen; Goldsea profile matches same fighter and record."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "claimed",
+   "levels": [
+    "high_school"
+   ],
+   "claims": [
+    {
+     "text": "Won a Kansas high-school state wrestling title at Wichita Heights High School after wrestling there for four years",
+     "source_url": "https://goldsea.com/article_details/steven-nguyens-dominant-arrival-breaks-ufc-record",
+     "source_name": "Goldsea",
+     "tier": "C",
+     "retrieved": "2026-11-30",
+     "year": 2011,
+     "level": "high_school",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "http://www.ufc.com/athlete/Steven-Nguyen"
+    },
+    {
+     "name": "Goldsea",
+     "checked": "2026-11-30",
+     "url": "https://goldsea.com/article_details/steven-nguyens-dominant-arrival-breaks-ufc-record"
+    }
+   ],
+   "note": "State title is a single Tier C claim (Goldsea, unlisted host). UFC page only says he wrestled in high school."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "http://www.ufc.com/athlete/Steven-Nguyen"
+    }
+   ],
+   "note": "No grappling competition, title or rank found; favourite grappling technique is a preference, not filed."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "http://www.ufc.com/athlete/Steven-Nguyen"
+    }
+   ],
+   "note": "No judo claim found on the UFC page or in search."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "http://www.ufc.com/athlete/Steven-Nguyen"
+    }
+   ],
+   "note": "UFC Q&A lists a 1-0 amateur kickboxing record; a single bout with no title is participation, not filed."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "http://www.ufc.com/athlete/Steven-Nguyen"
+    }
+   ],
+   "note": "UFC Q&A lists a 1-0 amateur boxing record; a single bout with no title is participation, not filed."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_blue"
+   ],
+   "claims": [
+    {
+     "text": "Holds a blue belt in Brazilian jiu-jitsu",
+     "source_url": "http://www.ufc.com/athlete/Steven-Nguyen",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "http://www.ufc.com/athlete/Steven-Nguyen"
+    }
+   ],
+   "note": "Single Tier B claim from the UFC Q&A ranks line; no second host found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "http://www.ufc.com/athlete/Steven-Nguyen"
+    }
+   ],
+   "note": "No sambo claim found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T20:30:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

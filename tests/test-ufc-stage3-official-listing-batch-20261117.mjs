@@ -14,9 +14,15 @@ const proofs=load('ufc-independent-full-career-verification.json').fighters;
 const feederEvidence=load('ufc-feeder-bout-evidence.json').bouts;
 const BATCH=["zach-reese", "alex-perez", "mike-davis", "esteban-ribovics", "mateusz-rebecki", "mike-malott", "tracy-cortez", "luana-carolina", "brunno-ferreira", "chidi-njokuani", "dusko-todorovic", "steve-garcia", "jasmine-jasudavicius", "maycee-barber", "roman-kopylov", "andre-petroski", "chase-hooper", "drakkar-klose", "geoff-neal", "gregory-rodrigues", "mateusz-gamrot", "modestas-bukauskas", "chris-gutierrez", "daniel-rodriguez", "jalin-turner", "macy-chiasson", "mario-bautista", "muslim-salikhov", "terrance-mckinney", "alexa-grasso", "dominick-reyes", "grant-dawson", "kennedy-nzechukwu", "loopy-godinez", "raoni-barcelos", "serghei-spivac", "cory-sandhagen", "josh-emmett", "petr-yan", "ryan-spann", "cody-durden", "cody-garbrandt", "dustin-jacoby", "joaquin-buckley", "merab-dvalishvili", "ricky-simon", "ricky-simon", "alexander-hernandez", "alexandre-pantoja", "alonzo-menifield", "jack-hermansson", "julian-erosa", "max-griffin", "rose-namajunas", "tecia-pennington", "valentina-shevchenko", "brendan-allen", "kamaru-usman", "brandon-moreno", "jared-cannonier", "renato-moicano", "michael-chiesa", "randy-brown", "stephen-thompson", "tim-elliott", "jake-matthews", "beneil-dariush", "ode-osbourne", "ciryl-gane"];
 const feeder=/contender series|road to ufc|\bdwcs\b/i;
-const history=slug=>profiles[slug].recentHistory.filter(r=>r.source==='native'&&r.promotion==='ufc'&&r.boutId&&!feeder.test(native.bouts[r.boutId]?.event||'')&&!feederEvidence.some(e=>e.boutId===r.boutId&&e.fighterSlug===slug));
+// Saved history keeps growing after the frozen cohort's roster date (Cannonier and Matthews fought on 21 Nov 2026);
+// the proofs stop at that date, so only fights up to it are compared.
+const history=slug=>profiles[slug].recentHistory.filter(r=>r.date<=approval.rosterAsOf&&r.source==='native'&&r.promotion==='ufc'&&r.boutId&&!feeder.test(native.bouts[r.boutId]?.event||'')&&!feederEvidence.some(e=>e.boutId===r.boutId&&e.fighterSlug===slug));
+// The census is refreshed after each event, so its last UFC fight can be later than the frozen roster date; the
+// roster's latest fight as of that date is the newest saved UFC fight up to it.
+const rosterLatest=slug=>{const last=census.fighters.find(f=>f.slug===slug).lastUfcFight;
+ return last<=approval.rosterAsOf?last:history(slug).map(r=>r.date).sort().pop();};
 const check=(slug,x)=>evaluateCareerEvidence(profiles[slug],history(slug),
- census.fighters.find(f=>f.slug===slug).lastUfcFight,approval.rosterAsOf,x,native.bouts).independentlyVerified;
+ rosterLatest(slug),approval.rosterAsOf,x,native.bouts).independentlyVerified;
 test('official-listing batch: every proof is well formed and certifies',()=>{
  assert.ok(BATCH.length>0);
  for(const slug of BATCH){

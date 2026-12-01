@@ -1,0 +1,150 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "tresean-gore",
+ "name": "Tresean Gore",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page + Sherdog (DOB 1994-06-21) match."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tresean-gore"
+    }
+   ],
+   "note": "Favourite grappling technique lists wrestling — preference only, below filing threshold."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tresean-gore"
+    }
+   ],
+   "note": "Submitting a black belt as a three-stripe white belt is a nickname anecdote, not a credential; no tournament title found."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tresean-gore"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tresean-gore"
+    }
+   ],
+   "note": "Favourite striking technique lists Muay Thai — no-slot, preference only."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tresean-gore"
+    },
+    {
+     "name": "BoxRec search",
+     "checked": "2026-11-30",
+     "url": "https://boxrec.com"
+    }
+   ],
+   "note": "UFC lists fighting style as Boxing — style label only, no bout record or title; no BoxRec profile found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "Holds a high-level purple belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/tresean-gore",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tresean-gore"
+    },
+    {
+     "name": "MMABetz bio (derivative of UFC Q&A)",
+     "checked": "2026-11-30",
+     "url": "https://mmabetz.com/news/ufc/tresean-gore/"
+    }
+   ],
+   "note": "UFC Q&A adds 'soon to be brown' — no promotion evidence found; single Tier B claim."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/tresean-gore"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T21:00:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

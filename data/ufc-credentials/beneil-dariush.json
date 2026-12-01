@@ -1,0 +1,216 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "beneil-dariush",
+ "name": "Beneil Dariush",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC and Wikipedia agree on Beneil Dariush, Iranian-American lightweight at Kings MMA, BJJ black belt under Romulo Barral."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/beneil-dariush"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Beneil_Dariush"
+    }
+   ],
+   "note": "No wrestling credential found. Described as a counter-wrestler in style only, which is not a credential."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/beneil-dariush"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Beneil_Dariush"
+    }
+   ],
+   "note": "No separate grappling credential found. His IBJJF no-gi titles are recorded under bjj, not duplicated here."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/beneil-dariush"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Beneil_Dariush"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in Muay Thai under Rafael Cordeiro.",
+     "source_url": "https://en.wikipedia.org/wiki/Beneil_Dariush",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai black belt",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/beneil-dariush"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Beneil_Dariush"
+    }
+   ],
+   "note": "Muay Thai black belt mapped to kickboxing per Ruling 2; single Tier C source."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/beneil-dariush"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Beneil_Dariush"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "continental_medal",
+    "world_medal",
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Won IBJJF World No-Gi titles at blue belt in 2008, purple belt absolute in 2009 and brown belt in 2010.",
+     "source_url": "https://www.bjjheroes.com/bjj-fighters/beneil-dariush",
+     "source_name": "BJJ Heroes",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2010,
+     "level": "world_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the 2009 Pan American Championship at blue belt and took World Championship silver at blue, purple and brown belt.",
+     "source_url": "https://en.wikipedia.org/wiki/Beneil_Dariush",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": 2009,
+     "level": "continental_medal",
+     "display": "claimed"
+    },
+    {
+     "text": "Holds a BJJ black belt under Romulo Barral, earned within five years of starting jiu-jitsu in 2007.",
+     "source_url": "https://www.ufc.com/athlete/beneil-dariush",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/beneil-dariush"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Beneil_Dariush"
+    },
+    {
+     "name": "BJJ Heroes",
+     "checked": "2026-11-29",
+     "url": "https://www.bjjheroes.com/bjj-fighters/beneil-dariush"
+    }
+   ],
+   "note": "Verified: UFC (Tier B) and BJJ Heroes (Tier B) agree on the IBJJF no-gi titles and the black belt; BJJ Heroes re-opened directly at ingest. BJJ Heroes says the belt came from Bruno Paulista with Barral's approval."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/beneil-dariush"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Beneil_Dariush"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

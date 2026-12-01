@@ -7,15 +7,19 @@
 #main .sov-ev{display:block;color:var(--mute);margin-bottom:4px}
 #main .sov-nw{white-space:nowrap}
 /* next fight night */
-#main .sov-next{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:20px 0 0;background:#fff;border:1px solid var(--line);border-left:5px solid var(--ac);border-radius:10px;padding:12px 16px}
+/* Owner, 1 Dec 2026 ("the edge is off"): the accent edge is a straight 5px bar painted inside the card, not a thick
+   left border, which curled round the rounded corners and sat out of line with the poster below. */
+#main .sov-next{--sov-edge:var(--ac);display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:20px 0 0;background:linear-gradient(var(--sov-edge),var(--sov-edge)) left/5px 100% no-repeat border-box,#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px 12px 20px}
 #main .sov-next .sov-k{color:var(--ac)}#main .sov-mma .sov-next .sov-k{color:#8a6500}
 #main .sov-next>b{font-size:17px}#main .sov-next-when{color:var(--mute)}
 #main .sov-cd{margin-left:auto;white-space:nowrap}#main .sov-cd b{font:800 24px var(--display,'Oswald',sans-serif)}
+/* latest result, under the next fight night (MMA, owner 1 Dec 2026): same strip, ink edge */
+#main .sov-last{margin-top:8px;--sov-edge:var(--ink)}#main .sov-last .sov-k{color:var(--ink)}
 /* hero */
 #main .sov-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:end;margin-top:20px;background:var(--dark);color:#fff;border-radius:12px;padding:0 32px;min-height:320px;border-bottom:4px solid var(--ac);overflow:hidden}
 #main .sov-hero.is-flat{grid-template-columns:1fr;min-height:0}
 #main .sov-hero-copy{padding:32px 0}#main .sov-hero .sov-k{color:var(--gold)}
-#main .sov-hero h1{font-size:clamp(26px,3.6vw,42px);line-height:1.1;margin:12px 0;color:#fff}
+#main .sov-hero h1,#main .sov-hero h2.sov-hero-t{font-size:clamp(26px,3.6vw,42px);line-height:1.1;margin:12px 0;color:#fff}
 #main .sov-hero p{color:#d5d9dd;max-width:560px;margin:0 0 20px}
 #main .sov-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--gold);color:#111!important;font-weight:800;font-size:14px;margin:0 8px 8px 0}
 #main .sov-btn.is-ghost{background:transparent;color:#fff!important;border:1px solid #61666a}
@@ -71,16 +75,20 @@
 /* news, explore */
 #main .sov-news{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 #main .sov-news a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}#main .sov-news strong{display:block;font-size:15px;line-height:1.3}
+/* MMA "Big names elsewhere" (owner, 1 Dec 2026): up to three cards in the news card pattern, MMA amber edge. */
+@media (min-width:761px){#main .sov-else .sov-news{grid-template-columns:repeat(3,1fr)}}
+#main .sov-else .sov-news a{border-left:4px solid var(--ac)}#main .sov-else .sov-m{display:block;margin-top:4px}
 #main .sov-exp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 #main .sov-exp a{background:#14181c;color:#fff;border-radius:10px;padding:18px;border-bottom:4px solid var(--ac)}
 #main .sov-exp b{display:block;font:800 17px var(--display,'Oswald',sans-serif)}#main .sov-exp span{color:#bcc0c4;font-size:14px}
 #main .sov a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 @media (max-width:760px){
  #main .sov-next{margin-top:12px}#main .sov-next>b{font-size:15px;width:100%}#main .sov-cd b{font-size:20px}
+ #main .sov-next{padding:10px 14px 10px 18px}#main .sov-last{margin-top:8px}#main .sov-hero{margin-top:12px}
  #main .sov-hero{grid-template-columns:1fr;padding:0 16px;min-height:0;gap:0}
  #main .sov-cast{height:200px;margin-top:4px}#main .sov-cast img{margin:0 -16px}
  #main .sov-hero.has-poster{padding:0}#main .sov-hero.has-poster .sov-hero-copy{padding:14px 16px 20px}#main .sov-poster-img{width:100%;max-height:none}#main .sov-poster figcaption{padding:4px 8px 6px}
- #main .sov-hero-copy{padding:16px 0 8px}#main .sov-hero h1{font-size:24px}
+ #main .sov-hero-copy{padding:16px 0 8px}#main .sov-hero h1,#main .sov-hero h2.sov-hero-t{font-size:24px}
  #main .sov-grid2,#main .sov-ups,#main .sov-news{grid-template-columns:1fr}
  #main .sov-chs,#main .sov-exp{grid-template-columns:1fr 1fr}
  #main .sov-up-art{height:130px}
@@ -124,8 +132,8 @@
 #main .sov-spot-play{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#c8ced4);background:#fff;color:#14181c;font:700 14px/1 system-ui,sans-serif;cursor:pointer}
 #main .sov-spot-stage{position:relative;height:470px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 #main .sov-spot-stage:active{cursor:grabbing}
-#main .sov-spot-f{position:absolute;left:50%;bottom:0;height:460px;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s,opacity .55s;will-change:transform;-webkit-user-drag:none}
-#main .sov-spot-f img{height:100%;width:auto;display:block;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+#main .sov-spot-f{position:absolute;left:50%;bottom:0;height:460px;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s,opacity .55s;will-change:transform;-webkit-user-drag:none;width:max-content}
+#main .sov-spot-f img{height:100%;width:auto;max-width:none;display:block;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 #main .sov-spot-f.is-photo img{height:80%;margin-top:20%;border-radius:12px}
 #main .sov-spot-none{display:flex;align-items:center;justify-content:center;width:240px;height:240px;margin-top:180px;border-radius:50%;background:#e0e6ec;color:var(--mute,#62666b);font:800 56px var(--display,'Oswald',sans-serif)}
 #main .sov-spot-f.is-c{transform:translateX(-50%) scale(1);opacity:1;filter:none;z-index:3}
@@ -165,3 +173,27 @@
 #main .sov-chp.is-fit{position:relative;overflow:hidden;display:block;width:78px;height:90px;flex:none}
 #main .sov-fit.is-photo{-webkit-mask-image:radial-gradient(ellipse 50% 62% at 50% 40%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 62% at 50% 40%,#000 72%,transparent 100%)}
 #main .sov-chp.is-none{width:78px;height:90px;border-radius:50% 50% 0 0;font-size:20px;letter-spacing:.02em}
+
+/* Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.css): one crop, head size and chest fade in three
+   sizes, no disc, frame or greyed loser; a fighter without one leaves the space empty. */
+#main .sov-res.is-std{display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:end;gap:0 10px;padding:0}
+#main .sov-res.is-std>div{align-self:center;padding:10px 0}
+#main .sov-up-art:not(.is-poster){position:relative;height:240px;display:block}
+#main .sov-up-art .sov-pc{position:absolute;bottom:0;height:240px}
+#main .sov-up-art .sov-pc.is-a{left:8px}#main .sov-up-art .sov-pc.is-b{right:8px}
+#main .sov-cast{height:280px}
+#main .sov-cast .befn-std-slot{margin:0 -24px}
+#main .sov-ch .sov-chp.befn-std-slot{width:96px;height:120px;align-self:flex-end}
+#main .sov-spot-stage{height:300px}
+#main .sov-spot-f,#main .sov-spot-f img.befn-std{height:280px}
+#main .sov-spot-f.is-l{transform:translateX(calc(-50% - 240px)) scale(.4286)}#main .sov-spot-f.is-r{transform:translateX(calc(-50% + 240px)) scale(.4286)}
+#main .sov-spot-f.is-ll{transform:translateX(calc(-50% - 360px)) scale(.4286)}#main .sov-spot-f.is-rr{transform:translateX(calc(-50% + 360px)) scale(.4286)}
+#main .sov-spot-nav{top:120px}
+#main .fp-sc img.befn-std{width:192px!important;height:240px!important;max-width:none}
+@media (max-width:760px){
+ #main .sov-spot-stage{height:300px}#main .sov-spot-f{height:280px}
+ #main .sov-spot-f.is-l{transform:translateX(calc(-50% - 132px)) scale(.4286)}#main .sov-spot-f.is-r{transform:translateX(calc(-50% + 132px)) scale(.4286)}
+ #main .sov-spot-f.is-ll{transform:translateX(calc(-50% - 220px)) scale(.4286)}#main .sov-spot-f.is-rr{transform:translateX(calc(-50% + 220px)) scale(.4286)}
+ #main .sov-spot-nav{top:120px}
+ #main .fp-sc{min-height:240px}
+}

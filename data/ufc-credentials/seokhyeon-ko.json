@@ -1,0 +1,181 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "seokhyeon-ko",
+ "name": "Seokhyeon Ko",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page matches: South Korean welterweight, nickname The Korean Tyson, trains at HAVAS MMA. FIAS renders the name Seo Hyeon Ko, a transliteration variant; the 82 kg combat sambo gold and first-Korean-gold details match."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/seokhyeon-ko"
+    }
+   ],
+   "note": "No wrestling credential found; previews call his takedown game wrestling-based, but no wrestling rank, title or result exists."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/seokhyeon-ko"
+    }
+   ],
+   "note": "No grappling credential found beyond the sambo gold filed under sambo and the BJJ belt filed under bjj."
+  },
+  "judo": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Black belt in judo.",
+     "source_url": "https://www.ufc.com/athlete/seokhyeon-ko",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/seokhyeon-ko"
+    },
+    {
+     "name": "Action Network",
+     "checked": "2026-11-30",
+     "url": "https://www.actionnetwork.com/mma/ufc-baku-picks-luck-ratings-early-predictions-for-saturday-june-21"
+    }
+   ],
+   "note": "UFC Q&A lists judo black belt under belts/ranks in striking disciplines; single Tier B claim, so claimed with thin_sources."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/seokhyeon-ko"
+    },
+    {
+     "name": "MMASucka",
+     "checked": "2026-11-30",
+     "url": "https://mmasucka.com/news/ufc-vegas-124-pre-event-facts-several-previous-lfa-champions-take-to-the-octagon-this-weekend/"
+    }
+   ],
+   "note": "No kickboxing rank or title found for Ko; the kickboxing black belt line in the MMASucka pre-facts piece belongs to Davey Grant, not Ko."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/seokhyeon-ko"
+    }
+   ],
+   "note": "No boxing credential found; the Korean Tyson nickname and KO wins are not boxing credentials."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "Purple belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/seokhyeon-ko",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/seokhyeon-ko"
+    }
+   ],
+   "note": "UFC Q&A lists purple belt in BJJ; single Tier B claim, so claimed with thin_sources."
+  },
+  "sambo": {
+   "status": "verified",
+   "levels": [
+    "world_medal"
+   ],
+   "claims": [
+    {
+     "text": "Won gold in the under-82 kg combat sambo division at the World Sambo Championships in Sochi, the first gold for Korea at the event.",
+     "source_url": "https://sambo.sport/en/news/o-chem-govorili-pobediteli-i-prizery-2-dnya-chempionata-mira-po-sambo-2017/",
+     "source_name": "FIAS",
+     "tier": "A",
+     "retrieved": "2026-11-30",
+     "year": 2017,
+     "level": "world_medal",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/seokhyeon-ko"
+    },
+    {
+     "name": "FIAS",
+     "checked": "2026-11-30",
+     "url": "https://sambo.sport/en/news/o-chem-govorili-pobediteli-i-prizery-2-dnya-chempionata-mira-po-sambo-2017/"
+    }
+   ],
+   "note": "FIAS (Tier A) confirms the 2017 World Championships combat sambo gold at under 82 kg; UFC Q&A independently calls him the first sambo world champion from Korea."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T19:00:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

@@ -51,3 +51,9 @@
 .tk-card.is-hot .tk-open{color:#d0d4d8}
 .tk-open:not(.tk-show){margin-left:2px}
 .tk-quiet{color:#5b565d;font-style:italic}.tk-card.is-hot .tk-quiet{color:#c1c5c9}
+/* Owner, 1 Dec 2026 ("why are the posts double embedded again?"): once the platform's own post has loaded
+   (an iframe), it already shows the author, time and likes, so BEFN's card, header and footer give way and
+   the post sits on the page by itself. Until then, or if the embed fails, BEFN's card stays as it was. */
+#talk-results .tk-card:has(.talk-original iframe){background:transparent;border:0;padding:0;gap:0}
+#talk-results .tk-card:has(.talk-original iframe)>.tk-head,
+#talk-results .tk-card:has(.talk-original iframe)>.tk-foot{display:none}

@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "alice-pereira",
+ "name": "Alice Pereira",
+ "identity": {
+  "status": "confirmed",
+  "note": "Brazilian bantamweight; UFC's youngest female fighter. Not related to Alex Pereira. Started training in 2022; no Wikipedia page found."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "conflict",
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-pereira"
+    }
+   ],
+   "note": "No wrestling credential found. UFC Q&A lists no wrestling background; she began training in 2022."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-pereira"
+    }
+   ],
+   "note": "No competitive grappling record found beyond BJJ below. UFC Q&A lists no grappling event or result."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-pereira"
+    }
+   ],
+   "note": "No judo credential found. UFC Q&A lists no judo rank or result."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in kickboxing.",
+     "source_url": "https://www.ufc.com/athlete/alice-pereira",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-pereira"
+    }
+   ],
+   "note": "Live UFC page lists a kickboxing black belt; older UFC mirror and profiles listed purple. Promotion date not found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-pereira"
+    }
+   ],
+   "note": "No boxing credential found. UFC Q&A lists no boxing rank, bout or result."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "belt_blue",
+    "belt_purple",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a blue belt in jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/alice-pereira",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_blue",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the Copa Brasil Northeast jiu-jitsu championship in her weight class and in the absolute division.",
+     "source_url": "https://www.ufc.com/athlete/alice-pereira",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Regional (Northeast Brazil) title; weight class and absolute",
+     "display": "sourced"
+    },
+    {
+     "text": "Promoted to purple belt in jiu-jitsu by coach Edilson Teixeira in October 2026, just over a week after her win at UFC Vegas 122.",
+     "source_url": "https://openscoringsports.com/mma/news/2026-10-21-ufc-prospect-alice-pereira-earns-jiu-jitsu-purple-belt-after-ufc/",
+     "source_name": "Open Scoring MMA",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": 2026,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-pereira"
+    },
+    {
+     "name": "Open Scoring MMA",
+     "checked": "2026-11-29",
+     "url": "https://openscoringsports.com/mma/news/2026-10-21-ufc-prospect-alice-pereira-earns-jiu-jitsu-purple-belt-after-ufc/"
+    }
+   ],
+   "note": "UFC Q&A lists blue belt and a Copa Brasil Northeast title; Oct 2026 report says coach Teixeira promoted her to purple belt after UFC Vegas 122."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/alice-pereira"
+    }
+   ],
+   "note": "No sambo credential found. UFC Q&A lists no sambo rank or result."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T06:20:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

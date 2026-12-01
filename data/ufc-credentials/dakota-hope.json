@@ -1,0 +1,183 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "dakota-hope",
+ "name": "Dakota Hope",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page matches name and division; Fightomic profile corroborates identity and background."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "claimed",
+   "levels": [
+    "ncaa_other"
+   ],
+   "claims": [
+    {
+     "text": "Hope spent a season wrestling at New Mexico Highlands, an NCAA Division II programme.",
+     "source_url": "https://fightomic.com/dakota-hope-profile/",
+     "source_name": "Fightomic",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "ncaa_other",
+     "display": "claimed"
+    },
+    {
+     "text": "WrestleStat lists Hope on the New Mexico Highlands roster at 141 lb across the 2018-2020 seasons.",
+     "source_url": "https://www.wrestlestat.com/wrestler/47022/hope-dakota/profile",
+     "source_name": "WrestleStat",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "ncaa_other",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "Fightomic",
+     "checked": "2026-11-29",
+     "url": "https://fightomic.com/dakota-hope-profile/"
+    },
+    {
+     "name": "WrestleStat",
+     "checked": "2026-11-29",
+     "url": "https://www.wrestlestat.com/wrestler/47022/hope-dakota/profile"
+    }
+   ],
+   "note": "Fightomic says one season at New Mexico Highlands (NCAA DII); WrestleStat lists him at 141 lb in 2018-2020 but shows no recorded matches."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/dakota-hope"
+    }
+   ],
+   "note": "No separate grappling tournament or title found; amateur MMA 3-0 (2018) and Peak Fighting MMA title are not filed here."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/dakota-hope"
+    }
+   ],
+   "note": "No judo training, rank, bout or title found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/dakota-hope"
+    }
+   ],
+   "note": "Described as a Muay Thai-based pressure striker, but Muay Thai is not mapped to kickboxing and no kickboxing bout was found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/dakota-hope"
+    }
+   ],
+   "note": "No pro or amateur boxing bout, record or rank found; heavy hands in MMA are not a boxing credential."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "Hope lists a purple belt in Brazilian jiu-jitsu as his current martial-arts rank.",
+     "source_url": "https://www.ufc.com/athlete/dakota-hope",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    },
+    {
+     "text": "Hope was awarded his BJJ purple belt by Daniel Pineda at 4oz Fight Club.",
+     "source_url": "https://fightomic.com/dakota-hope-profile/",
+     "source_name": "Fightomic",
+     "tier": "C",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/dakota-hope"
+    },
+    {
+     "name": "Fightomic",
+     "checked": "2026-11-29",
+     "url": "https://fightomic.com/dakota-hope-profile/"
+    }
+   ],
+   "note": "UFC lists a BJJ purple belt; Fightomic adds it was awarded by Daniel Pineda. Fightomic is Tier C, so claimed not verified."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/dakota-hope"
+    }
+   ],
+   "note": "No sambo training, bout, rank or title found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:57:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

@@ -1,0 +1,67 @@
+/* Fights page polish (owner, 1 Dec 2026, from a phone): one card-section switch, one chevron, one fight-snapshot
+ * toggle, the AUS / NZ marker and the BEFN pick review on finished bouts. Loaded after the older Fights styles, so
+ * these win. Tokens only (docs/design/DIRECTION.md, assets/site-theme.css); no animation. */
+:root{--t-win:#2e7d32} /* DIRECTION result colour: win green on light surfaces */
+
+/* ---- Chevron (assets/chevron.js): one stroke, currentColor, turned when its details is open; no transition ---- */
+.befn-chev{display:inline-block;flex:none;width:16px;height:16px;vertical-align:middle;transition:none}
+details[open]>summary .befn-chev{transform:rotate(180deg)}
+/* the older carets turned their wrapper; the chevron turns itself */
+#main .fights-unified :is(.upcoming-row-chevron){transform:none!important;transition:none!important;font-size:0!important;line-height:0!important;display:inline-flex!important;vertical-align:middle}
+#main .fights-unified .upcoming-row-chevron{color:inherit!important}
+#main .fights-unified .upcoming-row-chevron .befn-chev{width:16px;height:16px}
+
+/* ---- Card section switch: Main Card | Prelims (| Early Prelims), the same on Upcoming and Results ---- */
+#main :is(#results-content,#upcoming-cards-root) .befn-seg.befn-seg{display:flex!important;gap:6px!important;grid-template-columns:none!important;
+ background:none!important;border:0!important;padding:0!important;margin:0 0 10px!important;box-shadow:none!important;overflow:visible!important}
+#main :is(#results-content,#upcoming-cards-root) .befn-seg>.befn-seg-btn.befn-seg-btn{flex:1 1 0!important;min-width:0!important;min-height:44px!important;
+ display:flex!important;flex-wrap:wrap;align-items:center!important;justify-content:center!important;gap:2px 6px!important;padding:6px 8px!important;
+ background:var(--t-card)!important;color:var(--t-ink)!important;border:1px solid var(--t-line)!important;border-radius:10px!important;box-shadow:none!important;
+ font:700 14px/1.2 'Inter',system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;text-align:center;cursor:pointer}
+#main :is(#results-content,#upcoming-cards-root) .befn-seg>.befn-seg-btn.befn-seg-btn::after{display:none!important}
+#main :is(#results-content,#upcoming-cards-root) .befn-seg>.befn-seg-btn>.befn-seg-label{color:inherit!important;font:inherit!important;white-space:nowrap}
+#main :is(#results-content,#upcoming-cards-root) .befn-seg>.befn-seg-btn>.befn-seg-n{color:var(--t-mute)!important;opacity:1!important;
+ font:700 14px/1.2 'Inter',system-ui,sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:0!important}
+#main :is(#results-content,#upcoming-cards-root) .befn-seg>.befn-seg-btn.befn-seg-btn.is-active{background:var(--t-red)!important;border-color:var(--t-red)!important;color:var(--t-card)!important}
+#main :is(#results-content,#upcoming-cards-root) .befn-seg>.befn-seg-btn.is-active>.befn-seg-n{color:var(--t-card)!important}
+#main :is(#results-content,#upcoming-cards-root) .befn-seg>.befn-seg-btn:focus-visible{outline:2px solid var(--t-ink)!important;outline-offset:2px!important}
+
+/* ---- Fight snapshot toggle: the same on Upcoming and Results, open or closed ---- */
+#main :is(#results-content,#upcoming-cards-root) .result-bout-compact>details.befn-fight-snapshot.befn-fight-snapshot>summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;list-style:none;
+ min-height:44px!important;padding:10px 14px!important;margin:0!important;cursor:pointer;
+ background:var(--t-card)!important;border:0!important;border-top:1px solid var(--t-line)!important;border-radius:0!important;box-shadow:none!important;
+ color:var(--t-ink)!important;font:700 13px/1.2 'Inter',system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+#main :is(#results-content,#upcoming-cards-root) .result-bout-compact>details.befn-fight-snapshot>summary>span{color:inherit!important;font:inherit!important;text-transform:none!important;letter-spacing:0!important}
+#main :is(#results-content,#upcoming-cards-root) .result-bout-compact>details.befn-fight-snapshot>summary::after{content:none!important;display:none!important}
+#main :is(#results-content,#upcoming-cards-root) .result-bout-compact>details.befn-fight-snapshot>summary::-webkit-details-marker{display:none}
+#main :is(#results-content,#upcoming-cards-root) .result-bout-compact>details.befn-fight-snapshot>summary:focus-visible{outline:2px solid var(--t-red)!important;outline-offset:-2px!important}
+
+/* ---- Other toggles in the card: "In numbers" extras and round statistics ---- */
+#main #results-content .befn-result-expanded .rx-sum-more>summary::after{content:none!important;display:none!important}
+#main #results-content .befn-result-expanded .rx-sum-more>summary .befn-chev{color:var(--t-mute)}
+#main :is(#results-content,#upcoming-cards-root) details.befn-cal-stats>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;min-height:44px;box-sizing:border-box;font:700 13px/1.2 'Inter',system-ui,sans-serif;color:var(--t-ink);padding:10px 12px}
+#main :is(#results-content,#upcoming-cards-root) details.befn-cal-stats>summary::-webkit-details-marker{display:none}
+/* Results card: "Card" / "Close" with the chevron */
+#main #fights-active-content .rxp-open{gap:6px}
+#main #fights-active-content .rxp-open .befn-chev{width:16px;height:16px}
+
+/* ---- AUS / NZ marker beside a fighter's name (replaces the Australians filter) ---- */
+.befn-local{display:inline-block;margin:0 2px;padding:1px 5px;border-radius:8px;background:var(--t-gold);color:var(--t-ink);
+ font:700 12px/1.3 'Inter',system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;vertical-align:1px;white-space:nowrap;cursor:help}
+#main .fights-unified .result-contender-info .befn-local{color:var(--t-ink)!important;-webkit-text-fill-color:var(--t-ink)!important;text-shadow:none!important}
+
+/* ---- Finished bout: the open snapshot adds only what the row does not show ---- */
+#main #results-content .sr-snap .sr-body.is-in-row{border-top:0}
+#main #results-content .sr-snap .sr-body>.fp-review{margin:14px 14px 0;max-width:560px}
+.fp-review{display:grid;gap:6px;padding:12px 14px;background:var(--t-cream);border-left:4px solid var(--t-ink);border-radius:8px}
+#main #results-content .sr-snap .fp-review-k,.fp-review-k{color:var(--t-mute)!important;-webkit-text-fill-color:var(--t-mute)!important;font:700 12px/1.2 'Inter',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#main #results-content .sr-snap .fp-review-row,.fp-review-row{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--t-ink);font:500 14px/1.35 'Inter',system-ui,sans-serif}
+.fp-review-row b{font-weight:800}
+.fp-verdict{flex:none;padding:3px 8px;border-radius:8px;color:var(--t-card);font:700 12px/1.2 'Inter',system-ui,sans-serif;font-style:normal}
+#main #results-content .sr-snap .fp-verdict{color:var(--t-card)!important;-webkit-text-fill-color:var(--t-card)!important}
+.fp-verdict.is-right{background:var(--t-win)}
+.fp-verdict.is-wrong{background:var(--t-red)}
+
+/* ---- Tale of the tape on a finished bout: the shared rows (assets/snapshot-b.css), in the result's section ---- */
+#main #results-content .sr-snap .sr-tape .sb-rows .sb-row:first-child{border-top:1px solid var(--t-line)}

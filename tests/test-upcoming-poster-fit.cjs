@@ -21,11 +21,13 @@ assert(!JSON.stringify(schedule).includes('s.yimg.com/lo/mysterio/api/'),
  'Rate-limited image transformation URLs must not be preferred poster sources');
 
 const photoNames={'Fighter One':{photo:'https://example.com/one.jpg'},'Fighter Two':{photo:'https://example.com/two.jpg'}};
+// Sample cards are dated from today: fixed dates fell into the past and the page rightly dropped them (1 Dec 2026).
+const inDays=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
 const input={reviewedAt:'2026-11-08',events:[
- {id:'wp',sport:'boxing',date:'2026-11-28',title:'Wide poster',promotion:'Test',location:'Test',source:'https://example.com',
+ {id:'wp',sport:'boxing',date:inDays(2),title:'Wide poster',promotion:'Test',location:'Test',source:'https://example.com',
   poster:{url:'https://schedule.fightmag.com/wp-content/uploads/2026/08/show-696x392.jpg',source:'https://example.com'},
   posterList:{url:'https://example.com/square-poster.jpg',source:'https://example.com/source'},bouts:[{section:'main',fighters:['Fighter One','Fighter Two']}]},
- {id:'missing',sport:'boxing',date:'2026-11-29',title:'No poster',promotion:'Test',location:'Test',source:'https://example.com',bouts:[{section:'main',fighters:['Fighter One','Fighter Two']}]}
+ {id:'missing',sport:'boxing',date:inDays(3),title:'No poster',promotion:'Test',location:'Test',source:'https://example.com',bouts:[{section:'main',fighters:['Fighter One','Fighter Two']}]}
 ]};
 const handlers={};
 const doc={addEventListener(name,fn){handlers[name]=fn},getElementById(id){
@@ -42,10 +44,12 @@ vm.runInNewContext(source,sandbox);
  assert(!html.includes('show.jpg'),'Landscape banner should not override the headliner portrait');
  // Owner, 24 Nov 2026: with no poster, a photo card shows both main-event fighters.
  assert(/data-upcoming-card="missing"[\s\S]*?fxc-pair[\s\S]*?upcoming-hero-fighter-slot fxc-side[\s\S]*?fxc-vs[\s\S]*?upcoming-hero-fighter-slot fxc-side/.test(html),'A missing poster shows both main-event fighters');
- assert(html.includes('data-upcoming-fighter-options'),'Can try the other main-event fighter if first image fails');
+ // Owner decision 7 (1 Dec 2026, standard cut-outs, #683): with no poster each side shows the fighter's standard cut-out,
+ // and a fighter without one leaves the space empty: no sourced photo, no fallback chain, no initials.
+ const missing=html.slice(html.indexOf('data-upcoming-card="missing"'),html.indexOf('</details>',html.indexOf('data-upcoming-card="missing"')));
+ assert(!missing.includes('one.jpg')&&!missing.includes('data-upcoming-fighter-options'),'No standard cut-out: the side stays empty');
  assert(html.includes('data-upcoming-poster-candidates='),'Original and backup image candidates retained');
  assert(html.includes('upcoming-hero-fighter-slot'),'Portrait fallback available');
- assert(html.includes('src="https://example.com/one.jpg"'),'Sourced main-event fighter displayed without poster');
  assert(html.indexOf('upcoming-hero-poster')<html.indexOf('upcoming-hero-content'),'Artwork above event copy');
  assert(html.includes('upcoming-schedule-row')&&html.includes('data-upcoming-panel='),'Expandable event details retained');
  assert(styles.includes('object-fit:contain!important'),'Poster thumbnail must not crop');

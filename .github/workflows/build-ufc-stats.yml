@@ -10,6 +10,7 @@ on:
     paths:
       - 'data/ufc-research-archive.json'
       - 'data/ufc-free-round-stats.json'
+      - 'data/ufc-history-fights.json'
       - 'data/ufcalendar-rich-progress.json'
       - 'data/ufcalendar-judging-research.json'
       - 'data/ufc-fighter-v3.json'
@@ -78,11 +79,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Test calculations (cage time, corners, validation, rates, scorecards)

@@ -1,0 +1,198 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "christian-rodriguez",
+ "name": "Christian Rodriguez",
+ "identity": {
+  "status": "confirmed",
+  "note": "American UFC featherweight from Milwaukee, Wisconsin, fighting out of Roufusport; born 17 Dec 1997; began MMA training at 14."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/christian-rodriguez"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No wrestling credential found; coverage describes MMA training from age 14 and Roufusport striking/grappling, with no school or college wrestling record."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/christian-rodriguez"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No standalone grappling credential found; his grappling credential is the BJJ purple belt recorded under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/christian-rodriguez"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No judo rank, bout or result found."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "UFC lists a Duke Roufus black belt under Rodriguez's striking-discipline ranks.",
+     "source_url": "https://www.ufc.com/athlete/christian-rodriguez",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "level_note": "UFC does not name the art; Duke Roufus's system is Roufusport Kickboxing, so this is recorded as a kickboxing black belt.",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/christian-rodriguez"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "UFC lists a Duke Roufus black belt under his striking ranks; read as a Roufusport Kickboxing black belt, but the UFC does not name the art - see judgement calls."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/christian-rodriguez"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No pro or amateur boxing bout, record or ranking found."
+  },
+  "bjj": {
+   "status": "verified",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "UFC lists Rodriguez as a BJJ purple belt.",
+     "source_url": "https://www.ufc.com/athlete/christian-rodriguez",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    },
+    {
+     "text": "Combat Edge bio describes Rodriguez as a skilled grappler with a purple belt in BJJ.",
+     "source_url": "https://combat-edge.com/fighter/christian-rodriguez-44/",
+     "source_name": "Combat Edge",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/christian-rodriguez"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    },
+    {
+     "name": "Combat Edge",
+     "checked": "2026-11-29",
+     "url": "https://combat-edge.com/fighter/christian-rodriguez-44/"
+    }
+   ],
+   "note": "BJJ purple belt, confirmed by the UFC athlete page and Combat Edge."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/christian-rodriguez"
+    },
+    {
+     "name": "Wikipedia - no article found",
+     "checked": "2026-11-29"
+    }
+   ],
+   "note": "No sambo rank, bout or result found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:44:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

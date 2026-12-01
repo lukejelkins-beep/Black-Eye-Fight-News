@@ -59,12 +59,13 @@ test("leaderboard says so when the statistics file is unavailable",async()=>{
  assert.match(root.innerHTML,/not published yet/);
  assert.notEqual(root.dataset.ready,"true");
 });
-test("rows need the minimum fights, lower-is-better sorts ascending, ties share a rank",()=>{
+test("rows need the minimum fights, lower-is-better sorts ascending, equal values go to the fighter with more fights",()=>{
  const {api}=sandbox();api.set(data);
  api.state.metric="slpm";api.state.window="l36";api.state.division="all";
  let view=api.boardRows();
  assert.deepEqual(view.rows.map(r=>r.f),[0,2,3],"two-fight athlete excluded");
- assert.deepEqual(view.rows.map(r=>r.rank),[1,2,2],"equal values share a rank");
+ // Owner, 1 Dec 2026: an equal value over more fights ranks higher (5.0 in 6 fights before 5.0 in 3).
+ assert.deepEqual(view.rows.map(r=>r.rank),[1,2,3],"equal values: more fights first");
  api.state.metric="sapm";view=api.boardRows();
  assert.equal(view.lower,true);
  assert.deepEqual(view.rows.map(r=>r.f),[2,3,0],"fewest absorbed first");
@@ -105,7 +106,7 @@ test("a chosen window shows how far the rating moved (ratingChange); percentiles
 });
 test("the window buttons set the Ratings window and the hub keeps asking for career",()=>{
  assert.match(block,/boardState\.ratingWindow=w\.dataset\.boardWindow/);
- assert.match(block,/window:"l36",ratingWindow:"career"\};\s*return \(metrics/);
+ assert.match(block,/window:"l36",ratingWindow:"career"\};\s*forceActive=true;\s*try\{return \(metrics/,"the hub asks for career, always on the active roster");
  assert.match(block,/ratingWindow:"career",division:"all"/,"the page opens on the career rating");
 });
 test("rows link to profiles internally and show sample and tags",()=>{

@@ -1,0 +1,125 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "jiri-prochazka",
+ "name": "Jiri Prochazka",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page: Jiri Prochazka, light heavyweight, Czechia, age 34. Note the UFC page contradicts itself on the most recent bout result. Audit 2026-11-29: also described as a Kyokushin black belt; karate has no discipline slot."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 2
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "UWW and national federation records not opened; Wikipedia and UFC mention none."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "ADCC not opened."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "JudoInside judoka search",
+     "checked": "2026-11-22",
+     "url": "https://www.judoinside.com/judoka/search?q=Prochazka"
+    }
+   ],
+   "note": "JudoInside search page returned no real search results, so not conclusive."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "national_champion"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile calls him a former amateur Muay Thai Czech national champion.",
+     "source_url": "https://www.ufc.com/athlete/jiri-prochazka",
+     "source_name": "UFC.com",
+     "tier": "B",
+     "retrieved": "2026-11-22",
+     "year": 2011,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Wikipedia lists a gold medal at the 2011 Czech National Championships in Muay Thai, men's 86 kg class, citing Czech sports outlets.",
+     "source_url": "https://en.wikipedia.org/wiki/Ji%C5%99%C3%AD_Proch%C3%A1zka",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-11-22",
+     "year": 2011,
+     "level": "national_champion",
+     "display": "claimed"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-22",
+     "url": "https://www.ufc.com/athlete/jiri-prochazka"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-11-22",
+     "url": "https://en.wikipedia.org/wiki/Ji%C5%99%C3%AD_Proch%C3%A1zka"
+    }
+   ],
+   "note": "Credential is amateur Muay Thai, not kickboxing proper; no Czech federation record opened. Audit 2026-11-29: 2011 Czech Muay Thai -86 kg title (Prague) confirmed by Wikipedia medal record and Bojove Sporty 2011/07/28; no IFMA or Czech federation record found, so the claim stays Tier C."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "BoxRec and national federation not opened."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "IBJJF not opened; no BJJ credential appeared in UFC or Wikipedia pages."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [],
+   "note": "FIAS not opened."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "at": "2026-11-22T10:31:56.690Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

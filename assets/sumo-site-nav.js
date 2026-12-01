@@ -3,23 +3,22 @@
    - saves the sport when Boxing, MMA or the logo is chosen, so the main site opens in that area;
    - marks the current section (Overview, Fights, Fighters, Analysis) and shows only that
      section's sumo pages in the row below it;
-   - builds the phone bottom tab bar, matching the main site (the top bar is assets/phone-nav.js).
+   - builds the phone bottom tab bar, matching the main site and the desktop section row: Overview, News,
+     Fights, Fighters, Analysis (the top bar is assets/phone-nav.js).
    Sumo has no Fight Talk posts yet, so that section is left out here. */
 (() => {
   'use strict';
   const KEY = 'befn-selected-sport-v1.0.3';
   const SECTIONS = [
-    ['overview', 'Overview', 'sumo.html#home', 'news'],
+    ['overview', 'Overview', 'sumo.html#home', 'home'],
+    ['news', 'News', 'index.html#news/sumo', 'news'],
     ['fights', 'Fights', 'sumo.html#basho', 'fights'],
     ['fighters', 'Fighters', 'sumo.html#rikishi', 'fighters'],
     ['analysis', 'Analysis', 'sumo-stories.html', 'analysis']
   ];
-  const icon = {
-    news: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
-    fights: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4"/>',
-    fighters: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-    analysis: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
-  };
+  /* The same icons as the main site's tab bar (assets/nav-icons.js, owner 1 Dec 2026): Overview is the house
+     everywhere, not the News page icon it used to borrow. */
+  const glyph = key => (window.BEFNNavIcons ? window.BEFNNavIcons.svg(key) : '');
 
   /* Which section and sumo page the reader is on. */
   function where() {
@@ -40,6 +39,11 @@
     return { section: 'overview', page: 'home' };
   }
 
+  /* The section is known from the address alone, before any markup exists: put it on <html> at once so
+     assets/sumo-area-nav.css shows only this section's pages from the first paint (30 Nov 2026: the whole row
+     of twelve pages used to show, then vanish, while the main Sumo script loaded). */
+  document.documentElement.dataset.sumoAt = where().section;
+
   function mark(el, on) {
     el.classList.toggle('active', on);
     if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
@@ -47,6 +51,7 @@
 
   function sync() {
     const here = where();
+    document.documentElement.dataset.sumoAt = here.section;
     document.querySelectorAll('[data-sumo-section]').forEach(a => mark(a, a.dataset.sumoSection === here.section));
     const sub = document.querySelector('[data-sumo-sub]');
     if (sub) {
@@ -70,19 +75,31 @@
   });
 
   function phone() {
-    /* The phone top bar (logo, sport tabs, menu icon) comes from assets/phone-nav.js, as on the main site. */
+    /* The phone top bar (logo, sport tabs) comes from assets/phone-nav.js, as on the main site. */
     if (!document.querySelector('.befn-mobile-tabs')) {
       const dock = document.createElement('nav');
-      dock.className = 'befn-mobile-tabs befn-mobile-tabs-four';
+      dock.className = 'befn-mobile-tabs';
       dock.setAttribute('aria-label', 'Sumo sections');
       dock.innerHTML = SECTIONS.map(([key, label, href, ic]) =>
-        '<a href="' + href + '" data-sumo-section="' + key + '"><svg aria-hidden="true" viewBox="0 0 24 24">' + icon[ic] + '</svg><span>' + label + '</span></a>').join('');
+        '<a href="' + href + '" data-sumo-section="' + key + '">' + glyph(ic) + '<span>' + label + '</span></a>').join('');
       document.body.append(dock);
     }
   }
 
-  function init() { phone(); sync(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
-  else init();
+  /* Run as soon as the page has been read ("interactive"), not at DOMContentLoaded: that waits for the main
+     Sumo module, which took 1.5 to 3 seconds, and the header showed its unfinished state until then. */
+  /* Loaded in <head>: start the moment the row of sumo pages has been parsed (the element after it exists), so the
+     bottom tabs and the current section are drawn at first paint. The tabs are moved to the end of <body> once the
+     page has been read, for the keyboard order (they are fixed to the screen, so nothing moves). */
+  let done = false;
+  function init() { if (done) return; done = true; phone(); sync(); }
+  const rowParsed = () => { const r = document.querySelector('[data-sumo-sub]'); return !!(r && r.nextElementSibling); };
+  const toEnd = () => { const dock = document.querySelector('.befn-mobile-tabs'); if (dock && dock !== document.body.lastElementChild) document.body.append(dock); };
+  if (document.readyState !== 'loading' || rowParsed()) init();
+  else {
+    const watch = new MutationObserver(() => { if (rowParsed()) { watch.disconnect(); init(); } });
+    watch.observe(document, { childList: true, subtree: true });
+    document.addEventListener('readystatechange', () => { if (document.readyState !== 'loading') { watch.disconnect(); init(); toEnd(); } });
+  }
   window.addEventListener('hashchange', sync);
 })();

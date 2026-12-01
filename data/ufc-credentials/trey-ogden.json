@@ -1,0 +1,170 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "trey-ogden",
+ "name": "Trey Ogden",
+ "identity": {
+  "status": "confirmed",
+  "note": "UFC athlete page + Tapology (given name Richard Lee Ogden, DOB 1989-11-14) match."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/trey-ogden"
+    },
+    {
+     "name": "Cageside Press — Welcome to the UFC: Trey Ogden",
+     "checked": "2026-11-30",
+     "url": "https://cagesidepress.com/2022/04/16/welcome-to-the-ufc-trey-ogden/"
+    }
+   ],
+   "note": "Described as a 'better wrestler' / 'strong wrestling base' — vague, no school, placing or title found."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/trey-ogden"
+    }
+   ],
+   "note": "EBI 26 loss to Kevin Beuhring (Nov 2025) is a single grappling bout, no title; IBJJF titles filed under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/trey-ogden"
+    }
+   ],
+   "note": "No judo credential found."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/trey-ogden"
+    }
+   ],
+   "note": "No kickboxing credential found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/trey-ogden"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in Brazilian jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/trey-ogden",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the adult black belt no-gi middleweight division at an IBJJF Dallas Open.",
+     "source_url": "https://www.ufc.com/athlete/trey-ogden",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "other",
+     "level_note": "IBJJF Dallas Open title (regional open event)",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/trey-ogden"
+    },
+    {
+     "name": "MMASucka interview (16 Mar 2023)",
+     "checked": "2026-11-30",
+     "url": "https://mmasucka.com/predictions/trey-ogden-thinks-hell-submit-pretty-basic-manuel-torres-at-ufc-san-antonio/"
+    },
+    {
+     "name": "IBJJF — Dallas International Open 2023 results",
+     "checked": "2026-11-30",
+     "url": "https://ibjjf.com/events/2096/results"
+    },
+    {
+     "name": "IBJJF — 2022 Dallas Open results recap",
+     "checked": "2026-11-30",
+     "url": "https://ibjjf.com/news/2022-dallas-open-results-and-standout-performances"
+    }
+   ],
+   "note": "Dallas Open title: year null (UFC page shows none). MMASucka repeats the Dallas gold but is Ogden's own statement — derivative, not filed. No IBJJF results page for the win surfaced at ingest; absent from the March 2023 Dallas results."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/trey-ogden"
+    }
+   ],
+   "note": "No sambo credential found."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T21:00:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

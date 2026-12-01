@@ -1,0 +1,166 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "charalampos-grigoriou",
+ "name": "Charalampos Grigoriou",
+ "identity": {
+  "status": "confirmed",
+  "note": "Cypriot bantamweight born in Paphos, training at Serra-Longo in Long Island, New York. UFC status: Not Fighting."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources",
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charalampos-grigoriou"
+    }
+   ],
+   "note": "No wrestling credential found. One low-quality profile says he began traditional Greek wrestling at 8; training only, no result."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charalampos-grigoriou"
+    }
+   ],
+   "note": "No competitive grappling credential found beyond the BJJ purple belt recorded under bjj."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charalampos-grigoriou"
+    }
+   ],
+   "note": "No judo credential found in the UFC profile or other sources checked."
+  },
+  "kickboxing": {
+   "status": "claimed",
+   "levels": [
+    "national_champion",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "WKN national kickboxing champion.",
+     "source_url": "https://www.ufc.com/athlete/charalampos-grigoriou",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Ranked No. 3 in Europe in kickboxing by WKN.",
+     "source_url": "https://www.ufc.com/athlete/charalampos-grigoriou",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "WKN European ranking, No. 3",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charalampos-grigoriou"
+    }
+   ],
+   "note": "WKN national kickboxing champion and WKN No. 3 in Europe, per the UFC athlete Q&A, a single Tier B source. No WKN record found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charalampos-grigoriou"
+    }
+   ],
+   "note": "No boxing credential found in the UFC profile or other sources checked."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_purple"
+   ],
+   "claims": [
+    {
+     "text": "Holds a purple belt in jiu-jitsu.",
+     "source_url": "https://www.ufc.com/athlete/charalampos-grigoriou",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_purple",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charalampos-grigoriou"
+    }
+   ],
+   "note": "Purple belt in jiu-jitsu per the UFC athlete Q&A, a single Tier B source. No IBJJF record surfaced in search."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/charalampos-grigoriou"
+    }
+   ],
+   "note": "No sambo credential found in the UFC profile or other sources checked."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:15:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

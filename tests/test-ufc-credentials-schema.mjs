@@ -171,10 +171,10 @@ test('directory validation rejects hand-edited, non-normalised or misnamed files
 
 test('every saved fighter file in every research folder validates against the certified profile roster', async () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const {loadRoster, loadSchoolHosts, RESEARCH_DIRS} = await import('../scripts/ufc-credentials-run.mjs');
-  assert.ok(!fs.existsSync(path.join(root, 'data/ufc-credentials')), 'research lives under research/, not data/');
+  const {loadRoster, loadSchoolHosts, validationSlugs, RESEARCH_DIRS, PROGRAMME_DIR} = await import('../scripts/ufc-credentials-run.mjs');
+  assert.ok(RESEARCH_DIRS.includes(PROGRAMME_DIR), 'the 783-fighter programme folder is validated too');
   for (const d of RESEARCH_DIRS) {
-    const res = validateDirectory(path.join(root, d), {rosterSlugs: loadRoster(root).set, schoolHosts: loadSchoolHosts(root)});
+    const res = validateDirectory(path.join(root, d), {rosterSlugs: validationSlugs(loadRoster(root)), schoolHosts: loadSchoolHosts(root)});
     assert.ok(res.files > 0, d);
     assert.deepEqual(res.failures, [], d);
   }

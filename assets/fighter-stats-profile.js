@@ -43,9 +43,11 @@
  function glance(stats){
   const c=stats.windows?.career||{};
   const big=[
-   [record(c),"UFC record",c.fights?c.fights+" UFC fights":""],
+   [record(c),stats.departed?"UFC record since 2000":"UFC record",c.fights?c.fights+" UFC fights":""],
    [Number.isFinite(c.finishRate)?Math.round(c.finishRate*100)+"%":"—","Finish rate",c.W?"of "+c.W+" UFC wins":"No UFC wins yet"],
-   c.judging?[Math.round(c.judging.roundWinRate*100)+"%","Rounds won on the cards",c.judging.roundsScored+" scored rounds"]:
+   // 27 scored judge-rounds (three judged three-round fights) before a share is shown (owner, 1 Dec 2026)
+   c.judging&&!stats.departed?(c.judging.roundsScored>=27?[Math.round(c.judging.roundWinRate*100)+"%","Rounds won on the cards",c.judging.roundsScored+" scored rounds"]:
+    ["—","Rounds won on the cards","Not enough judged fights ("+c.judging.roundsScored+" scored rounds)"]):
     [num(c.rates?.diffPm),"Strike difference per min","Landed minus absorbed"]
   ];
   return '<div class="bsp-big">'+big.map(([v,l,s])=>'<div><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span>'+
@@ -173,7 +175,8 @@
   return c.verified?{on:true,total:(stats.fights||[]).length}:{on:false,reason:c.reason};
  }
  function views(stats,period){
-  if(!period?.on)return WINDOWS;
+  // A fighter who has left the UFC has nothing in the last 12 or 36 months: only Last 5 and Career.
+  if(!period?.on)return stats.departed?WINDOWS.filter(([k])=>k!=="l12"&&k!=="l36"):WINDOWS;
   const n=(stats.fights||[]).length;
   return PERIOD_VIEWS.filter(([k])=>k==="career"||n>=(k==="last10"?10:5));
  }
@@ -287,7 +290,8 @@
  const KIND_LABEL={fotn:"Fight of the Night",potn:"Performance of the Night",kotn:"Knockout of the Night",sotn:"Submission of the Night"};
  const usd=n=>"$"+Math.round(n).toLocaleString("en-US");
  const rateText=doc=>(doc.rates||[]).map(x=>usd(x.amount)+" per award from "+(x.from>="2026"?"January 2026":x.from.slice(0,4))).join(", ");
- // cutoutFor(slug) -> url or "" (owner-cleared cutouts only; the caller knows the register). No cutout: muted initials, same spot.
+ // cutoutFor(slug) -> the opponent's standard 96x120 cut-out url or "" (owner decision 7, 1 Dec 2026; the caller knows
+ // the list). No cut-out: the same 96x120 space is left empty (no initials).
  function bonuses(slug,doc,cutoutFor){
   const r=doc?.schema===1?doc.fighters?.[slug]:null;
   if(!r||!r.total)return "";
@@ -297,7 +301,6 @@
   if(old)tiles.push([String(old),"Knockout / Submission of the Night","Awarded before 2014"]);
   if(priced>0)tiles.push([usd(r.estimate),"Estimated bonus earnings",r.unpriced?priced+" of "+r.total+" bonuses priced":"Estimate"]);
   const chip=k=>'<span class="bsp-chip is-'+k+'">'+esc(KIND_LABEL[k])+'</span>';
-  const initials=n=>String(n||"").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
   const rows=(r.bouts||[]).map(b=>{
    const url=b.opponentSlug&&cutoutFor?cutoutFor(b.opponentSlug):"";
    const klass=b.outcome==="W"?"is-win":b.outcome==="L"?"is-loss":"is-draw";
@@ -305,16 +308,57 @@
    '<div class="bsp-bonus-info"><strong>'+esc(b.opponent)+'</strong><small>'+esc(b.date)+' · '+esc(eventTitle(b.event))+'</small></div>'+
    '<div class="bsp-bonus-kinds">'+(b.kinds||[]).map(chip).join("")+
    '<span class="bsp-bonus-est">'+(b.est?esc(usd(b.est)):"—")+'</span></div>'+
-   (url?'<img class="bsp-cut" src="'+esc(url)+'" alt="" loading="lazy">':'<span class="bsp-cut is-none" aria-hidden="true">'+esc(initials(b.opponent))+'</span>')+'</li>';}).join("");
+   (url?'<img class="befn-std befn-std-s bsp-cut" src="'+esc(url)+'" alt="" width="96" height="120" loading="lazy">':'<span class="bsp-cut is-none" aria-hidden="true"></span>')+'</li>';}).join("");
   return '<div class="befn-pro-tiles bsp-bonus-tiles">'+tiles.map(([v,l,sm])=>'<div><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span>'+
    (sm?'<small>'+esc(sm)+'</small>':'')+'</div>').join("")+'</div>'+
    '<details class="bsp-history"><summary>Bonus history <small>'+r.bouts.length+(r.bouts.length===1?' fight':' fights')+'</small></summary><ul class="bsp-bonus-list">'+rows+'</ul></details>'+
-   '<small class="bsp-note">Fight of the Night counts for both fighters; Performance, Knockout and Submission of the Night for the winner. '+
-   'Earnings are an estimate: '+rateText(doc)+'. Earlier awards varied by event and are counted but not priced, '+
+   '<small class="bsp-note">Earnings are an estimate: '+rateText(doc)+'. Earlier awards varied by event and are counted but not priced, '+
    'and special-event amounts and the $25,000 finish bonus are not included.</small>';
  }
 
- const api={bonuses,periodMode,careerState,breakdownsSound,glance,fightDetail,history,statsPanel,compare,findFight,methodText};
+ // ---- Fights grouped by year (owner, 1 Dec 2026: quick win 7, "fight history grouped by year") ----
+ // Pure helpers; fighter-insights.js draws the rows. Every number comes from the fighter files of the stats build.
+ const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ // "2025-06-29" -> "29 Jun 2025"; anything else is shown as written.
+ const longDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||""));return m?(+m[3])+" "+MONTHS[+m[2]-1]+" "+m[1]:String(d||"");};
+ // Newest year first, each with its fights (newest first) and its W, L, D and NC counts. Fights without a date are left out.
+ function yearGroups(stats){
+  const by=new Map();
+  for(const f of [...(stats?.fights||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)))){
+   const y=/^(\d{4})-\d{2}-\d{2}$/.exec(String(f?.date||""))?.[1];
+   if(!y)continue;
+   if(!by.has(y))by.set(y,{year:y,fights:[],W:0,L:0,D:0,NC:0});
+   const g=by.get(y);g.fights.push(f);
+   if(["W","L","D","NC"].includes(f.outcome))g[f.outcome]++;
+  }
+  return [...by.values()];
+ }
+ // "1–0", "2–1–1", "1–0 · 1 NC".
+ const tally=g=>g.W+"–"+g.L+(g.D?"–"+g.D:"")+(g.NC?" · "+g.NC+" NC":"");
+ // How the bout ended: "KO · R1 2:27", "Decision (unanimous) · 3 rounds".
+ function boutText(f){
+  const base=methodText(f);
+  return (f.method==="dec"||f.method==="draw")&&Number.isInteger(f.endRound)&&f.endRound>0?base+" · "+f.endRound+(f.endRound===1?" round":" rounds"):base;
+ }
+ // The opponent's UFC record going into this fight, counted from the opponent's own file (never copied from elsewhere).
+ // null when it cannot be counted honestly: no file, the bout is not in it (the two files disagree), or the file starts
+ // before 2002, so the opponent may have UFC fights before November 2000 that BEFN does not hold.
+ const DAY=864e5,day=d=>Date.parse(String(d||"")+"T12:00:00Z");
+ function recordThen(opp,fight,selfSlug){
+  const all=Array.isArray(opp?.fights)?opp.fights:null;
+  if(!all||!all.length||!fight||!/^\d{4}-\d{2}-\d{2}$/.test(String(fight.date||"")))return null;
+  if(all.some(x=>!/^\d{4}-\d{2}-\d{2}$/.test(String(x?.date||""))||String(x.date)<"2002-01-01"))return null;
+  // The same bout: its ID, or this fighter within two days (some cards are dated a day apart in different sources).
+  const same=x=>String(x.boutId)===String(fight.boutId)||(!!selfSlug&&x.opponentSlug===selfSlug&&Math.abs(day(x.date)-day(fight.date))<=2*DAY);
+  if(!all.some(same))return null;
+  const r={W:0,L:0,D:0,NC:0,n:0};
+  for(const x of all)if(String(x.date)<String(fight.date)&&!same(x)&&["W","L","D","NC"].includes(x.outcome)){r[x.outcome]++;r.n++;}
+  return r;
+ }
+ const recordThenText=r=>!r?"":r.n===0?"UFC debut":"UFC "+r.W+"–"+r.L+(r.D?"–"+r.D:"")+(r.NC?" ("+r.NC+" NC)":"")+" going in";
+
+ const api={bonuses,periodMode,careerState,breakdownsSound,glance,fightDetail,history,statsPanel,compare,findFight,methodText,
+  yearGroups,tally,boutText,recordThen,recordThenText,longDate};
  scope.BEFNStatsProfile=api;
  if(typeof module==="object"&&module?.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);

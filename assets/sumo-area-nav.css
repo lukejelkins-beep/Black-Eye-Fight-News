@@ -5,6 +5,12 @@
 html[data-befn-area="sumo"]{--area-colour:#2a4a8f}
 html[data-befn-area="sumo"] .sh-area-name{color:#8ea6dc}
 .sh-sub[hidden],.sh-sub a[hidden]{display:none}
+/* First paint (30 Nov 2026): assets/sumo-site-nav.js puts the section on <html> before the header is drawn, so
+   only that section's pages show from the start; the Overview has none, so no row. */
+html[data-sumo-at="overview"] .sh-sub{display:none}
+html[data-sumo-at="fights"] .sh-sub a:not([data-group="fights"]),
+html[data-sumo-at="fighters"] .sh-sub a:not([data-group="fighters"]),
+html[data-sumo-at="analysis"] .sh-sub a:not([data-group="analysis"]){display:none}
 .sh-sub{max-width:none}
 .befn-mobile-topbar,.befn-mobile-tabs{display:none}
 .sh a,.sh-sports a,.sh-sub a,.befn-mobile-tabs a{text-decoration:none}
@@ -23,5 +29,5 @@ html[data-befn-area="sumo"] .sh-area-name{color:#8ea6dc}
      name still starts about 540 px down at 320 x 740, inside the first screen (scripts/sumo-browser-qa.mjs).
      Pills keep the 44 px tap height and share each row evenly. */
   .sh-sub{flex-wrap:wrap;gap:6px;padding:10px 12px 0}
-  .sh-sub a{flex:1 0 auto;justify-content:center;padding:0 12px;font-size:12px;letter-spacing:.04em;white-space:nowrap}
+  .sh-sub a{flex:1 0 auto;justify-content:center;padding:0 12px;font-size:14px;white-space:nowrap}
 }

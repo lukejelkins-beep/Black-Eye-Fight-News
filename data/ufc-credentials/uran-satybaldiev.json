@@ -1,0 +1,189 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "uran-satybaldiev",
+ "name": "Uran Satybaldiev",
+ "identity": {
+  "status": "confirmed",
+  "note": "Uran 'Gorilla' Satybaldiev, b. 10 Aug 1994, Osh, Kyrgyzstan; UFC, LFA and Sherdog agree."
+ },
+ "researched": {
+  "date": "2026-11-30",
+  "pass": 1
+ },
+ "flags": [
+  "needs_escalation"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/uran-satybaldiev"
+    },
+    {
+     "name": "LFA",
+     "checked": "2026-11-30",
+     "url": "https://www.lfa.com/uran-satybaldiev-finishes-bruno-assis-to-capture-the-lfa-interim-light-heavyweight-title-at-lfa-178/"
+    }
+   ],
+   "note": "No wrestling credential found; judo/sambo base only."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/uran-satybaldiev"
+    }
+   ],
+   "note": "No grappling credential found."
+  },
+  "judo": {
+   "status": "claimed",
+   "levels": [
+    "national_champion",
+    "continental_medal"
+   ],
+   "claims": [
+    {
+     "text": "Kyrgyz champion in judo and sambo.",
+     "source_url": "https://www.ufc.com/athlete/uran-satybaldiev",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Asian judo champion.",
+     "source_url": "https://www.ufc.com/athlete/uran-satybaldiev",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "continental_medal",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/uran-satybaldiev"
+    }
+   ],
+   "note": "Both claims from the single UFC Q&A host. No JudoInside or IJF profile surfaced in search for Uran Satybaldiev (only an unrelated cadet, Inkar Satybaldy, appeared) — 'Asian judo champion' unverified, see needs_escalation."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/uran-satybaldiev"
+    }
+   ],
+   "note": "No kickboxing credential found."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/uran-satybaldiev"
+    }
+   ],
+   "note": "No boxing credential found."
+  },
+  "bjj": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/uran-satybaldiev"
+    }
+   ],
+   "note": "No BJJ credential found."
+  },
+  "sambo": {
+   "status": "verified",
+   "levels": [
+    "national_champion"
+   ],
+   "claims": [
+    {
+     "text": "Kyrgyz national sambo champion.",
+     "source_url": "https://www.lfa.com/uran-satybaldiev-finishes-bruno-assis-to-capture-the-lfa-interim-light-heavyweight-title-at-lfa-178/",
+     "source_name": "LFA",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Kyrgyz champion in judo and sambo.",
+     "source_url": "https://www.ufc.com/athlete/uran-satybaldiev",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-30",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC",
+     "checked": "2026-11-30",
+     "url": "https://www.ufc.com/athlete/uran-satybaldiev"
+    },
+    {
+     "name": "LFA",
+     "checked": "2026-11-30",
+     "url": "https://www.lfa.com/uran-satybaldiev-finishes-bruno-assis-to-capture-the-lfa-interim-light-heavyweight-title-at-lfa-178/"
+    },
+    {
+     "name": "LFA 178 weigh-in results",
+     "checked": "2026-11-30",
+     "url": "https://www.lfa.com/lfa-178-weigh-in-results/"
+    }
+   ],
+   "note": "LFA piece (Mar 2024) predates his UFC signing, so it is an independent second Tier B host, not a UFC Q&A paraphrase."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T21:00:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}

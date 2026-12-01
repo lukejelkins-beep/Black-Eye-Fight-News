@@ -83,48 +83,53 @@ const titleLabel = (pool, prefix) => {
   return golds > 1 ? `${prefix} titles ×${golds}` : golds ? `${prefix} champion` : `${prefix} medallist`;
 };
 
+// The sport a badge is about (its best medal row, else its first row), so a profile can name it ("Sambo · World
+// champion") and show one credential per sport (owner, 30 Nov 2026).
+const sportOf = pool => (pool.find(r => r.medal && r.medal === best(pool)) || pool[0])?.sport || null;
+
 export function badgesFor(rows) {
   const badges = [];
+  const add = (b, pool) => badges.push({ ...b, sport: sportOf(pool) });
   const rep = rows.filter(r => r.lane !== 'grappling');
   const grap = rows.filter(r => r.lane === 'grappling' && r.medal);
   const olympic = rep.filter(r => r.kind === 'games_participation' && r.lane === 'olympic');
   if (olympic.length) {
     const m = best(olympic);
-    badges.push({ label: m === 'gold' ? 'Olympic champion' : m ? 'Olympic medallist' : 'Olympian', medal: m, highlight: m === 'gold' });
+    add({ label: m === 'gold' ? 'Olympic champion' : m ? 'Olympic medallist' : 'Olympian', medal: m, highlight: m === 'gold' }, olympic);
   }
   const worlds = rep.filter(r => /\bWorld\b/i.test(r.edition) && !/World Cup|University|Universiade|Games/i.test(r.edition) && r.medal);
   if (worlds.length) {
     const senior = worlds.filter(r => r.category === 'senior' || r.category === 'open');
     const pool = senior.length ? senior : worlds;
-    badges.push({ label: titleLabel(pool, senior.length ? 'World' : 'Junior world'), medal: best(pool), highlight: false });
+    add({ label: titleLabel(pool, senior.length ? 'World' : 'Junior world'), medal: best(pool), highlight: false }, pool);
   }
   // Grappling: ADCC Worlds, then IBJJF black-belt titles (Worlds, then Pan or European).
   const adcc = grap.filter(r => r.org === 'ADCC' && r.kind !== 'grappling_trials');
-  if (adcc.length) badges.push({ label: titleLabel(adcc, 'ADCC world'), medal: best(adcc), highlight: best(adcc) === 'gold' && !badges.some(b => b.highlight) });
+  if (adcc.length) add({ label: titleLabel(adcc, 'ADCC world'), medal: best(adcc), highlight: best(adcc) === 'gold' && !badges.some(b => b.highlight) }, adcc);
   const black = grap.filter(r => r.org === 'IBJJF' && r.belt === 'black' && r.category === 'senior');
   const bjjWorlds = black.filter(r => /Worlds/.test(r.edition));
-  if (bjjWorlds.length) badges.push({ label: titleLabel(bjjWorlds, 'BJJ world'), medal: best(bjjWorlds), highlight: false });
+  if (bjjWorlds.length) add({ label: titleLabel(bjjWorlds, 'BJJ world'), medal: best(bjjWorlds), highlight: false }, bjjWorlds);
   else {
     const bjjCont = black.filter(r => /\bPan\b|European/.test(r.edition));
-    if (bjjCont.length) badges.push({ label: titleLabel(bjjCont, /European/.test(bjjCont[0].edition) ? 'BJJ European' : 'BJJ Pan'), medal: best(bjjCont), highlight: false });
+    if (bjjCont.length) add({ label: titleLabel(bjjCont, /European/.test(bjjCont[0].edition) ? 'BJJ European' : 'BJJ Pan'), medal: best(bjjCont), highlight: false }, bjjCont);
   }
   if (badges.length < 3) {
     for (const [re, name] of CONTINENTAL) {
       const cont = rep.filter(r => re.test(r.edition) && r.medal && (r.category === 'senior' || r.category === 'open'));
       if (!cont.length) continue;
       const m = best(cont);
-      badges.push({ label: m === 'gold' ? `${name} champion` : `${name} medallist`, medal: m, highlight: false });
+      add({ label: m === 'gold' ? `${name} champion` : `${name} medallist`, medal: m, highlight: false }, cont);
       break;
     }
   }
   if (badges.length < 3) {
     const team = rep.find(r => r.kind === 'team_appearance' && r.category === 'senior') || rep.find(r => r.kind === 'team_appearance');
-    if (team) badges.push({ label: `${team.country} ${TEAM_LEVEL[team.category] || 'national team'}`, medal: null, highlight: false });
+    if (team) add({ label: `${team.country} ${TEAM_LEVEL[team.category] || 'national team'}`, medal: null, highlight: false }, [team]);
   }
   if (!badges.some(b => b.label.startsWith('ADCC')) && badges.length < 3) {
     const trials = rows.filter(r => r.kind === 'grappling_trials' && r.medal === 'gold');
-    if (trials.length) badges.push({ label: 'ADCC Trials champion', medal: 'gold', highlight: false });
-    else if (rows.some(r => r.org === 'ADCC' && r.kind === 'grappling_entry')) badges.push({ label: 'ADCC Worlds competitor', medal: null, highlight: false });
+    if (trials.length) add({ label: 'ADCC Trials champion', medal: 'gold', highlight: false }, trials);
+    else if (rows.some(r => r.org === 'ADCC' && r.kind === 'grappling_entry')) add({ label: 'ADCC Worlds competitor', medal: null, highlight: false }, rows.filter(r => r.org === 'ADCC' && r.kind === 'grappling_entry'));
   }
   return badges.slice(0, 3);
 }

@@ -1,0 +1,175 @@
+{
+ "schema": 1,
+ "scope": "ufc-external-credentials",
+ "nonproduction": true,
+ "slug": "bruce-whitehead",
+ "name": "Bruce Whitehead",
+ "identity": {
+  "status": "confirmed",
+  "note": "American UFC welterweight Bruce Whitehead, Houston firefighter; UFC profile matches the Lyon College wrestler of the same name. The Wikipedia article under this name is a Colorado legislator, not the fighter."
+ },
+ "researched": {
+  "date": "2026-11-29",
+  "pass": 1
+ },
+ "flags": [
+  "thin_sources"
+ ],
+ "disciplines": {
+  "wrestling": {
+   "status": "verified",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Wrestled in college, per his UFC profile.",
+     "source_url": "https://www.ufc.com/athlete/bruce-whitehead",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "College wrestling; UFC profile does not name the school",
+     "display": "sourced"
+    },
+    {
+     "text": "Wrestled for Lyon College in the 2018-19 and 2019-20 seasons, winning 10 of 21 bouts as a senior.",
+     "source_url": "https://lyonscots.com/sports/wrestling/roster/bruce-whitehead/9402?path=jvvol",
+     "source_name": "Lyon College athletics",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "other",
+     "level_note": "Lyon College men's wrestling, 2018-19 junior and 2019-20 senior seasons",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bruce-whitehead"
+    },
+    {
+     "name": "Wikipedia - article is a Colorado legislator, not the fighter",
+     "checked": "2026-11-29",
+     "url": "https://en.wikipedia.org/wiki/Bruce_Whitehead"
+    },
+    {
+     "name": "Lyon College athletics roster",
+     "checked": "2026-11-29",
+     "url": "https://lyonscots.com/sports/wrestling/roster/bruce-whitehead/9402?path=jvvol"
+    }
+   ],
+   "note": "Two Tier B hosts agree on college wrestling, so verified. High-school wrestling at Conroe is only in a search snippet, not verified here."
+  },
+  "grappling": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bruce-whitehead"
+    }
+   ],
+   "note": "No submission-grappling competition credential found; only the BJJ belt below."
+  },
+  "judo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bruce-whitehead"
+    }
+   ],
+   "note": "No judo credential found in the UFC profile opened for this pass."
+  },
+  "kickboxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bruce-whitehead"
+    }
+   ],
+   "note": "No kickboxing credential found; UFC profile says only that he loves striking."
+  },
+  "boxing": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bruce-whitehead"
+    }
+   ],
+   "note": "No boxing credential found in the UFC profile opened for this pass."
+  },
+  "bjj": {
+   "status": "claimed",
+   "levels": [
+    "belt_black"
+   ],
+   "claims": [
+    {
+     "text": "Black belt in jiu-jitsu, per his UFC profile.",
+     "source_url": "https://www.ufc.com/athlete/bruce-whitehead",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-11-29",
+     "year": null,
+     "level": "belt_black",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bruce-whitehead"
+    }
+   ],
+   "note": "Single UFC self-report, so claimed with thin sources; no second source or IBJJF record found."
+  },
+  "sambo": {
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
+   "sources_checked": [
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-11-29",
+     "url": "https://www.ufc.com/athlete/bruce-whitehead"
+    }
+   ],
+   "note": "No sambo credential found in the UFC profile opened for this pass."
+  }
+ },
+ "history": [
+  {
+   "pass": 1,
+   "model": "muse-spark",
+   "effort": "medium",
+   "at": "2026-11-29T07:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  }
+ ],
+ "validation": {
+  "dropped": [],
+  "adjustments": []
+ }
+}
