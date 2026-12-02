@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-02T00:21:12.033Z",
-  "checkedAt": "2026-12-02T00:21:12.033Z",
+  "attemptedAt": "2026-12-02T02:50:27.674Z",
+  "checkedAt": "2026-12-02T02:50:27.674Z",
   "windowDays": 28,
-  "articlesChecked": 29,
+  "articlesChecked": 30,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
   "rssArticleCandidates": 43,
   "publisherSourcesConfigured": 33,
-  "linksFound": 9,
-  "newEmbedsVerified": 0,
+  "linksFound": 8,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -18,6 +18,27 @@
   "curatedRejected": 0,
   "curatedPublisherLinked": 2,
   "posts": [
+    {
+      "type": "post",
+      "platform": "X",
+      "sport": "grappling",
+      "name": "Real American Freestyle",
+      "role": "promoter",
+      "handle": "@RAFWrestlingUSA",
+      "nativeEmbed": true,
+      "originalDateUnverified": false,
+      "postedAt": "2026-12-01T17:51:49.673Z",
+      "sourceLinkedAt": "2026-12-02T01:00:00+00:00",
+      "discoveredAt": "2026-12-02T02:50:27.674Z",
+      "sourcePublisher": "MMA Fighting",
+      "evidenceUrl": "https://www.mmafighting.com/raf-wrestling/524138/aljamain-sterling-faces-former-bellator-rizin-champion-at-raf-16",
+      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 55,
+      "url": "https://x.com/RAFWrestlingUSA/status/2127822994869461218"
+    },
     {
       "type": "post",
       "platform": "Instagram",
@@ -2316,25 +2337,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/p/Df-6_aLPFDk/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-11-23T19:00:00+00:00",
-      "discoveredAt": "2026-11-24T15:32:12.098Z",
-      "sourcePublisher": "MMA Junkie",
-      "evidenceUrl": "https://mmajunkie.usatoday.com/story/sports/mma/blue-corner/2026/11/23/ufc-qatar-winner-loser-reactions-thrill-agony/92927544007/",
-      "summary": "Original social post linked in MMA Junkie coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Trusted publisher permalink (embed unconfirmed)",
-      "verification": "trusted-publisher-link",
-      "embedVerified": false,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/p/DgFSxzWDZwgembed/"
     }
   ],
   "seenOriginals": [
@@ -4045,6 +4047,10 @@
     {
       "url": "https://www.instagram.com/reel/Df8ulq4Elik/",
       "firstSeen": "2026-12-01T16:47:03.565Z"
+    },
+    {
+      "url": "https://x.com/RAFWrestlingUSA/status/2127822994869461218",
+      "firstSeen": "2026-12-02T02:50:27.674Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
