@@ -219,3 +219,7 @@
 #main .sov-res:hover{border-color:#c5ccd3}
 /* Controls are 8 px, never full pills (owner, 1 Dec 2026): the hero buttons, the day-count chip and the champion pills. */
 #main .sov-btn,#main .sov-dd,#main .sov-spot-pills button{border-radius:8px}
+/* A result row with no picture for a fighter (owner, 2 Dec 2026, boxing rows looked broken) closes the empty 96 px
+   slot to the card's normal edge and to no height, so a row with no pictures is as tall as its text. */
+#main .sov-res.is-std{grid-template-columns:auto minmax(0,1fr) auto}
+#main .sov-res.is-std .befn-std-slot:empty{width:4px;height:0}
