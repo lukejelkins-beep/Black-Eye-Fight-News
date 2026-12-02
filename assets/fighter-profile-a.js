@@ -324,6 +324,16 @@
    const score=Number.isFinite(r.value)?r.value.toFixed(1):r.value;
    // A fighter who has left the UFC (owner, 30 Nov 2026): the score after their last UFC fight and their career high,
    // never a place in today's division.
+   // Owner, 2 Dec 2026: lead with the career peak ("the BEFN rating should be their peak career rating" for retired
+   // fighters), as in search and on the all-time board; the score after their last UFC fight sits under it.
+   if(r.retired&&m.careerHighs&&m.careerHighs.score&&Number.isFinite(+m.careerHighs.score[0])){
+    const hi=m.careerHighs.score,peak=(+hi[0]).toFixed(1);
+    return '<aside class="befn-pro-score befn-pa-score" aria-label="Career-peak BEFN score '+esc(peak)+' out of 100"><span class="befn-pa-label">BEFN career peak</span>'+
+     '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(peak)+'<small>/100</small></strong>'+
+     '<p class="befn-pa-standing">Reached '+esc(monthYear(hi[1]))+'</p>'+
+     '<p class="befn-pa-standing befn-pa-divrank"><b>At last UFC fight '+esc(score)+(r.asOfFight?' · '+esc(monthYear(r.asOfFight)):'')+'</b></p></div>'+
+     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
+   }
    if(r.retired){
     const hi=m.careerHighs&&m.careerHighs.score;
     return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN score '+esc(score)+' out of 100 at their last UFC fight"><span class="befn-pa-label">BEFN score at last UFC fight</span>'+
