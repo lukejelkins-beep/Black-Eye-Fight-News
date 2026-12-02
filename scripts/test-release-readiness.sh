@@ -27,6 +27,7 @@ node tests/test-fight-film.cjs
 node tests/test-fights-route.cjs
 node tests/test-results-layout.cjs
 node tests/test-service-worker.cjs
+node tests/test-also-soon.cjs
 node tests/test-form-rule.cjs
 node tests/test-talk-status.cjs
 node tests/test-sport-url.cjs
