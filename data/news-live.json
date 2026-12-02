@@ -1,6 +1,6 @@
 {
-  "attemptedAt": "2026-12-02T05:11:56.683067+00:00",
-  "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00",
+  "attemptedAt": "2026-12-02T06:58:31.746480+00:00",
+  "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00",
   "sources": [
     {
       "name": "World Boxing News",
@@ -8,7 +8,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.worldboxingnews.com/feed/",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "MMA Fighting",
@@ -16,7 +16,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmafighting.com/rss/index.xml",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "MMA Junkie",
@@ -24,7 +24,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Ammajunkie.usatoday.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "Sherdog",
@@ -32,7 +32,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.sherdog.com/rss/news.xml",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "UFC",
@@ -40,7 +40,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.ufc.com/rss/news",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "ONE MMA",
@@ -48,7 +48,7 @@
       "ok": true,
       "items": 7,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "ONE Submission Grappling",
@@ -63,7 +63,7 @@
       "ok": true,
       "items": 8,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Acagewarriors.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "RIZIN",
@@ -71,15 +71,14 @@
       "ok": true,
       "items": 5,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Ajp.rizinff.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "KSW",
       "sport": "mma",
-      "ok": true,
-      "items": 10,
-      "feedUrl": "https://www.bing.com/news/search?q=site%3Akswmma.com%2Fen&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "ok": false,
+      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00",
+      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "ADCC",
@@ -94,7 +93,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.ncaa.com/news/wrestling-men/d1/rss.xml",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "NCAA Division II Wrestling",
@@ -130,7 +129,7 @@
       "ok": true,
       "items": 6,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Aflograppling.com%2Farticles&format=rss",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "Real American Freestyle",
@@ -144,14 +143,15 @@
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.bing.com: No recent, source-verified articles"
+      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "ONE Live Results",
       "sport": "mma",
-      "ok": false,
-      "lastSuccessfulAt": "2026-12-02T04:50:13.891676+00:00",
-      "error": "No dated, source-verified articles in the current feed"
+      "ok": true,
+      "items": 1,
+      "feedUrl": "https://www.onefc.com/category/live-results/feed/",
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "Bloody Elbow",
@@ -159,7 +159,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bloodyelbow.com/feed",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "MMA Weekly",
@@ -167,7 +167,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmaweekly.com/feed",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "GracieMag",
@@ -175,7 +175,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.graciemag.com/feed/",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "D3 Wrestle",
@@ -183,7 +183,7 @@
       "ok": true,
       "items": 9,
       "feedUrl": "https://d3wrestle.com/feed",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "BoxingScene",
@@ -191,7 +191,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingscene.com/feed",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "BBC Sport Boxing",
@@ -199,7 +199,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://feeds.bbci.co.uk/sport/boxing/rss.xml",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "Boxing News 24",
@@ -207,7 +207,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingnews24.com/feed/",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "Boxing Insider",
@@ -222,7 +222,7 @@
       "ok": true,
       "items": 5,
       "feedUrl": "https://www.theguardian.com/sport/boxing/rss",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "BBC Sport MMA",
@@ -230,7 +230,7 @@
       "ok": true,
       "items": 4,
       "feedUrl": "https://www.bbc.co.uk/sport/mixed-martial-arts/rss.xml",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "MMA News",
@@ -238,7 +238,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmanews.com/feed",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     },
     {
       "name": "Cageside Press",
@@ -246,10 +246,27 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.cagesidepress.com/feed/",
-      "lastSuccessfulAt": "2026-12-02T05:11:56.683067+00:00"
+      "lastSuccessfulAt": "2026-12-02T06:58:31.746480+00:00"
     }
   ],
   "articles": [
+    {
+      "id": "b2150ec57f859906f25d",
+      "title": "Nothing left to wonder: Jermell Charlo is back",
+      "url": "https://www.boxingscene.com/articles/nothing-left-to-wonder-jermell-charlo-is-back",
+      "source": "BoxingScene",
+      "sport": "boxing",
+      "publishedAt": "2026-12-02T05:54:47+00:00",
+      "score": 0,
+      "image": null,
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Charlo has spent recent months insisting he is ready for a return at age 37 and eager to reveal his champion's edge remains as sharp as ever"
+      ],
+      "firstSeenAt": "2026-12-02T06:58:31.746480+00:00",
+      "coverage": 1
+    },
     {
       "id": "8e2d82996ce18a05ef50",
       "title": "A December To Remember: Your Ultimate Guide To ONE Championship’s Year-End Spectacle",
@@ -266,13 +283,13 @@
         "kind": "publisher",
         "checkedAt": "2026-12-02T05:11:56.683067+00:00"
       },
-      "summaryCheckedAt": "2026-12-02T05:11:56.683067+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "World Title clashes, fierce rematches, and year-end fireworks highlight ONE Championship’s stacked December.",
         "ONE Championship is set to bring 2026 to an unforgettable close with a month of high-stakes martial arts action in Japan and Thailand.",
         "From a star-studded showcase in Yokohama to multiple World Title doubleheaders in Bangkok, December delivers something for every combat sports fan."
       ],
+      "summaryCheckedAt": "2026-12-02T05:11:56.683067+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-02T05:11:56.683067+00:00",
       "coverage": 1
     },
@@ -298,7 +315,10 @@
       "summaryCheckedAt": "2026-12-02T04:50:13.891676+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-02T04:50:13.891676+00:00",
-      "coverage": 1
+      "coverage": 2,
+      "alsoCoveredBy": [
+        "Bloody Elbow"
+      ]
     },
     {
       "id": "cedbe6a3d0f64a17b80a",
@@ -397,6 +417,31 @@
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-02T04:50:13.891676+00:00",
       "coverage": 1
+    },
+    {
+      "id": "1c53f09f042a75666518",
+      "title": "Alex Pereira believes heavyweight success can tempt Jon Jones into one last UFC fight",
+      "url": "https://bloodyelbow.com/2026/12/01/alex-pereira-believes-heavyweight-success-can-tempt-jon-jones-into-one-last-ufc-fight/",
+      "source": "Bloody Elbow",
+      "sport": "mma",
+      "publishedAt": "2026-12-02T03:00:00+00:00",
+      "score": 1,
+      "image": null,
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Alex Pereira is confident that if he can establish himself at heavyweight, he has a shot at luring Jon Jones back to the octagon.",
+        "Unfortunately, neither ended up happening and he retired in the summer of last year.",
+        "Widely considered the greatest fighter of all time, Jones turned 39 this July and will be 40 next summer."
+      ],
+      "firstSeenAt": "2026-12-02T06:58:31.746480+00:00",
+      "coverage": 1,
+      "fighterImage": {
+        "url": "assets/img/ufc/alex-pereira-card.webp",
+        "name": "Alex Pereira",
+        "kind": "cached-fighter",
+        "credit": "File photo of Alex Pereira (owner-cleared)"
+      }
     },
     {
       "id": "74682231371a6bb92d19",
@@ -1054,7 +1099,7 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T18:31:00.378764+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T18:31:00.378764+00:00",
       "coverage": 1
@@ -1186,11 +1231,10 @@
       "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T18:31:00.378764+00:00",
-      "coverage": 6,
+      "coverage": 5,
       "alsoCoveredBy": [
         "BBC Sport MMA",
         "MMA Fighting",
-        "MMA Junkie",
         "MMA Weekly",
         "Sherdog"
       ]
@@ -1641,11 +1685,11 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "The penultimate UFC event of 2026 goes down Saturday with UFC Fight Night 295 from The Venue in Riyadh, Saudi Arabia (Paramount+)."
       ],
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T18:31:00.378764+00:00",
       "coverage": 1
     },
@@ -1773,7 +1817,7 @@
         "credit": "",
         "sourceUrl": "https://www.onefc.com/news/full-card-revealed-for-the-inner-circle-41-on-december-4/",
         "kind": "publisher",
-        "checkedAt": "2026-12-01T06:54:12.635300+00:00"
+        "checkedAt": "2026-12-02T06:58:31.746480+00:00"
       },
       "summaryPoints": [
         "Here's what fans can expect at this week's member-only event in Bangkok, Thailand, at Lumpinee Stadium.",
@@ -1845,13 +1889,13 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T04:36:57.647213+00:00"
       },
-      "summaryPoints": [
-        "Demetrious Johnson ’s stance on Ciryl Gane ’s fouls has shifted."
-      ],
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T04:36:57.647213+00:00",
-      "coverage": 1
+      "coverage": 1,
+      "summaryPoints": [
+        "Demetrious Johnson’s stance on Ciryl Gane’s fouls has shifted."
+      ]
     },
     {
       "id": "7412b01201f046c76454",
@@ -1869,13 +1913,13 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T04:36:57.647213+00:00"
       },
-      "summaryPoints": [
-        "Andrei Arlovski believes the Ultimate Fighting Championship is levels above all other fight promotions for a reason."
-      ],
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T04:36:57.647213+00:00",
-      "coverage": 1
+      "coverage": 1,
+      "summaryPoints": [
+        "Andrei Arlovski believes the Ultimate Fighting Championship is levels above all other fight promotions for a reason."
+      ]
     },
     {
       "id": "9cc91979b11a8d14ea84",
@@ -1919,11 +1963,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T10:31:07.272335+00:00"
       },
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Anthony Joshua Eddie Hearn Still Complaining About Joe Cordina Missing Main Card @ Boxing News 24"
       ],
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T04:36:57.647213+00:00",
       "coverage": 1
     },
@@ -1988,7 +2032,7 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T10:31:07.272335+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T04:36:57.647213+00:00",
       "coverage": 2,
@@ -2193,10 +2237,7 @@
       "summaryCheckedAt": "2026-12-01T00:11:14.305582+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T00:11:14.305582+00:00",
-      "coverage": 2,
-      "alsoCoveredBy": [
-        "Bloody Elbow"
-      ]
+      "coverage": 1
     },
     {
       "id": "1c3af292dcdb71157d9e",
@@ -2701,11 +2742,8 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
-      "summaryPoints": [
-        "With another action-packed month of MMA in the books, MMA Junkie looks at the best knockouts from November 2026."
-      ],
       "firstSeenAt": "2026-12-01T04:36:57.647213+00:00",
       "coverage": 1,
       "fighterImage": {
@@ -2713,7 +2751,10 @@
         "name": "Navajo Stirling",
         "kind": "cached-fighter",
         "credit": "File photo of Navajo Stirling (owner-cleared)"
-      }
+      },
+      "summaryPoints": [
+        "With another action-packed month of MMA in the books, MMA Junkie looks at the best knockouts from November 2026."
+      ]
     },
     {
       "id": "291d09359bf67af17d1f",
@@ -2975,7 +3016,7 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T10:31:07.272335+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T16:26:21.758135+00:00",
       "coverage": 1
@@ -3015,11 +3056,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T10:31:07.272335+00:00"
       },
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Ryan Garner's WBC interim title defence against James 'Jazza' Dickens will not take place after the unbeaten super-featherweight from Southampton suffers an injury."
       ],
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T16:26:21.758135+00:00",
       "coverage": 1
     },
@@ -3506,7 +3547,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T16:26:21.758135+00:00",
       "coverage": 1,
@@ -3659,7 +3700,7 @@
         "kind": "publisher",
         "checkedAt": "2026-11-30T04:20:21.490132+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T04:20:21.490132+00:00",
       "coverage": 1,
@@ -3710,7 +3751,7 @@
         "kind": "publisher",
         "checkedAt": "2026-11-30T04:20:21.490132+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T04:20:21.490132+00:00",
       "coverage": 1,
@@ -3781,7 +3822,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T16:26:21.758135+00:00",
       "coverage": 1,
@@ -3805,7 +3846,7 @@
         "kind": "publisher",
         "checkedAt": "2026-11-30T03:03:58.968485+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T03:03:58.968485+00:00",
       "coverage": 1,
@@ -3830,7 +3871,7 @@
         "kind": "publisher",
         "checkedAt": "2026-11-30T03:03:58.968485+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T03:03:58.968485+00:00",
       "coverage": 1,
@@ -3898,7 +3939,7 @@
         "kind": "publisher",
         "checkedAt": "2026-11-30T03:03:58.968485+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T03:03:58.968485+00:00",
       "coverage": 1
@@ -3944,14 +3985,14 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T10:31:07.272335+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
+      "firstSeenAt": "2026-11-30T01:59:51.947005+00:00",
+      "coverage": 1,
       "summaryPoints": [
         "Bob Arum knew what he was doing on Sunday when Top Rank postponed the WBO purse bid for Shakur Stevenson against Raymond Muratalla.",
         "Fans are Bob Arum Blocks Matchroom From Hijacking Shakur Stevenson On DAZN @ Boxing News 24"
-      ],
-      "firstSeenAt": "2026-11-30T01:59:51.947005+00:00",
-      "coverage": 1
+      ]
     },
     {
       "id": "d9ea3ea30a2980d36b90",
@@ -4398,7 +4439,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T01:59:51.947005+00:00",
       "coverage": 1,
@@ -4493,7 +4534,7 @@
       "publishedAt": "2026-11-29T15:11:32+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T15:52:09.970721+00:00",
       "coverage": 1
@@ -4690,11 +4731,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T10:31:07.272335+00:00"
       },
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Tysie Gallagher has her sights set on a world title after retaining her Commonwealth super-bantamweight belt against Cassidy Todd."
       ],
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T13:00:36.831381+00:00",
       "coverage": 1
     },
@@ -5469,7 +5510,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-01T18:31:00.378764+00:00",
+      "summaryCheckedAt": "2026-12-02T06:58:31.746480+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T02:24:56.865354+00:00",
       "coverage": 1,
@@ -6836,61 +6877,22 @@
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
       "coverage": 1
-    },
-    {
-      "id": "326231b90aa0e66ce559",
-      "title": "Joshua Van | Still Growing",
-      "url": "https://www.ufc.com/news/joshua-van-still-growing-ufc-336",
-      "source": "UFC",
-      "sport": "mma",
-      "publishedAt": "2026-11-24T21:22:16+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://ufc.com/images/styles/card/s3/2026-11/112426-hero-joshua-van-toronto.jpg?itok=6DyTWkNm",
-        "alt": "Article image: Joshua Van | Still Growing",
-        "credit": "",
-        "sourceUrl": "https://www.ufc.com/news/joshua-van-still-growing-ufc-336",
-        "kind": "publisher",
-        "checkedAt": "2026-12-01T20:37:55.784618+00:00"
-      },
-      "summaryPoints": [
-        "Flyweight Champion Joshua Van Discusses Shifts Since Becoming Champion, Talking Trash, And Facing Manel Kape At UFC 336 Read the Full Article Here",
-        "Van was stuck with conflicting emotions: excited about his rise and becoming the first athlete from Myanmar to win gold but upset it came in a less-than-definitive manner.",
-        "In May, he defended the belt for the first time with a fifth-round stoppage win over Tatsuro Taira, showing poise and championship mettle."
-      ],
-      "summaryCheckedAt": "2026-12-01T20:37:55.784618+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "756c79c9150d414be77a",
-      "title": "Carlos Prates | Right Where He Expected To Be",
-      "url": "https://www.ufc.com/news/carlos-prates-right-where-he-expected-to-be-ufc-336",
-      "source": "UFC",
-      "sport": "mma",
-      "publishedAt": "2026-11-24T19:54:05+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://ufc.com/images/styles/card/s3/2026-11/112426-hero-carlos-prates-toronto.jpg?itok=UIK-YhnN",
-        "alt": "Article image: Carlos Prates | Right Where He Expected To Be",
-        "credit": "",
-        "sourceUrl": "https://www.ufc.com/news/carlos-prates-right-where-he-expected-to-be-ufc-336",
-        "kind": "publisher",
-        "checkedAt": "2026-12-01T20:37:55.784618+00:00"
-      },
-      "summaryPoints": [
-        "Fighting Nerds Standout Carlos Prates Talks Ascent To Interim Championship Fight In Toronto Read the Full Article Here",
-        "Carlos Prates earned his UFC contract a touch over three years ago.",
-        "Three more stoppage wins and three more post-fight bonuses followed, landing Prates opposite Ian Machado Garry in his highest profile assignment."
-      ],
-      "summaryCheckedAt": "2026-12-01T20:37:55.784618+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
-      "coverage": 1
     }
   ],
   "resultReports": [
+    {
+      "id": "45747372c6bddaa68b19",
+      "title": "ONE SAMURAI 6 – Results And Video Highlights From Every Fight",
+      "url": "https://www.onefc.com/news/one-samurai-6-results-and-video-highlights-from-every-fight/",
+      "source": "ONE Live Results",
+      "sport": "mma",
+      "publishedAt": "2026-12-02T06:10:44+00:00",
+      "score": 5,
+      "_summaryText": "We’re reporting to you live from Yokohama Buntai. Follow along! <p class=\"wp-block-paragraph\">ONE Championship is capping off a thrilling first year of the ONE SAMURAI event series with a fiery installment that fans will not want to miss.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The world’s largest martial arts organization will broadcast <a href=\"https://www.onefc.com/events/one-samurai-6/\">ONE SAMURAI 6</a> live from Yokohama Buntai in Japan on Wednesday, December 2.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In the main event, former WBC Muay Thai World Champion Mohammad Siasarani will go head-to-head with former K-1 Champion Hiromi “The Purple Comet” Wajima in a pivotal featherweight kickboxing showdown.</p>\n\n\n\n<figure class=\"wp-block-embed is-type-rich is-provider-instagram wp-block-embed-instagram\"><div class=\"wp-block-embed__wrapper\">\n<blockquote class=\"instagram-media\" data-instgrm-captioned data-instgrm-permalink=\"https://www.instagram.com/p/DgaCfLyCr7-/?utm_source=ig_embed&amp;utm_campaign=loading\" data-instgrm-version=\"14\" style=\" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:640px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);\"><div style=\"padding:16px;\"> <a href=\"https://www.instagram.com/p/DgaCfLyCr7-/?utm_source=ig_embed&amp;utm_campaign=loading\" style=\" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;\" target=\"_blank\"> <div style=\" display: flex; flex-direction: row; align-items: center;\"> <div style=\"background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;\"></div> <div style=\"display: flex; flex-direction: column; flex-grow: 1; justify-content: center;\"> <div style=\" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;\"></div> <div style=\" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;\"></div></div></div><div style=\"padding: 19% 0;\"></div> <div style=\"display:block; height:50px; margin:0 auto 12px; width:50px;\"><svg width=\"50px\" height=\"50px\" viewbox=\"0 0 60 60\" version=\"1.1\" xmlns=\"https://www.w3.org/2000/svg\" xmlns:xlink=\"https://www.w3.org/1999/xlink\"><g stroke=\"none\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\"><g transform=\"translate(-511.000000, -20.000000)\" fill=\"#000000\"><g><path d=\"M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631\"></path></g></g></g></svg></div><div style=\"padding-top: 8px;\"> <div style=\" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;\">View this post on Instagram</div></div><div style=\"padding: 12.5% 0;\"></div> <div style=\"display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;\"><div> <div style=\"background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);\"></div> <div style=\"background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;\"></div> <div style=\"background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);\"></div></div><div style=\"margin-left: 8px;\"> <div style=\" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;\"></div> <div style=\" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)\"></div></div><div style=\"margin-left: auto;\"> <div style=\" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);\"></div> <div style=\" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);\"></div> <div style=\" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);\"></div></div></div> <div style=\"display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;\"> <div style=\" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;\"></div> <div style=\" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;\"></div></div></a></div></blockquote>\n</div></figure>\n\n\n\n<p class=\"wp-block-paragraph\">The co-main event will feature an all-Japan clash between bantamweight kickboxing stars, as ISKA World Champion Taiju “The Prince” Shiratori makes his promotional debut against SHOOT BOXING Champion Shota Tezuka.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Several athletes will also make their highly anticipated returns, including five-time Muay Thai World Champion Ryuya Okuwaki, former ISKA World Champion Misaki Morita, former Shooto Champion Hiroba Minowa, and Thai sensations Thongpoon PK Saenchai and Duangdawnoi “Little Star” Looksaikongdin.</p>\n\n\n\n<p class=\"wp-block-paragraph\">For up-to-the-minute results and video highlights from every fight at ONE SAMURAI 6, check below.</p>\n    <script defer src=\"https://www.instagram.com/embed.js\"></script>\n\n    <script>\n        window.fbAsyncInit = function() {\n            FB.init({\n                appId: '409843795081488',\n                xfbml: true,\n                version: 'v24.0'\n            });\n        };\n    </script>\n    <script defer src=\"https://connect.facebook.net/en_US/sdk.js\"></script>\n\n<p><a href=\"https://www.onefc.com/news/one-samurai-6-results-and-video-highlights-from-every-fight/\" rel=\"nofollow\">Source</a></p> \n                Bear Frazer\n                Hiromi Wajima Mohammad Siasarani\n                Photo Credit: ONE Championship\n            ",
+      "image": null,
+      "firstSeenAt": "2026-12-02T06:58:31.746480+00:00",
+      "coverage": 1
+    },
     {
       "id": "6c0908d65ce0f1d2d841",
       "title": "Thanksgiving Week Results",
@@ -7346,12 +7348,12 @@
     }
   ],
   "leads": {
-    "newest": "https://www.onefc.com/features/a-december-to-remember-your-ultimate-guide-to-one-championships-year-end-spectacle/",
+    "newest": "https://www.boxingscene.com/articles/nothing-left-to-wonder-jermell-charlo-is-back",
     "mostCovered": "https://cagesidepress.com/2026/12/01/rizins-sho-sekihara-passes-away-following-slam-knockout/"
   },
   "deduplication": {
-    "checkedAt": "2026-12-02T05:11:56.683067+00:00",
-    "removedArticles": 28,
+    "checkedAt": "2026-12-02T06:58:31.746480+00:00",
+    "removedArticles": 27,
     "removedResultReports": 1,
     "examples": [
       {
@@ -7491,11 +7493,11 @@
         "reason": "same story"
       },
       {
-        "url": "https://bloodyelbow.com/2026/12/01/khabib-nurmagomedov-praised-by-u-s-senator-elect-for-what-he-did-to-terrible-human-conor-mcgregor/",
-        "title": "Khabib Nurmagomedov praised by U.S. senator-elect for what he did to ‘terrible human’ Conor McGregor",
+        "url": "https://bloodyelbow.com/2026/12/01/israel-adesanya-was-told-to-retire-twice-by-former-coach-eugene-bareman-before-city-kickboxing-exit/",
+        "title": "Israel Adesanya was told to retire twice by former coach Eugene Bareman before City Kickboxing exit",
         "source": "Bloody Elbow",
-        "keptUrl": "https://www.mmafighting.com/ufc/524007/senator-elect-abdul-el-sayed-praises-khabib-nurmagomedov-for-beating-truly-terrible-human-being-conor-mcgregor",
-        "keptTitle": "Senator-elect Abdul El-Sayed praises Khabib Nurmagomedov for beating ‘truly terrible human being’ Conor McGregor",
+        "keptUrl": "https://www.sherdog.com/news/news/Israel-Adesanya-says-Eugene-Baremans-retirement-advice-hurt-him-203825",
+        "keptTitle": "Israel Adesanya says Eugene Bareman’s retirement advice ‘hurt’ him",
         "reason": "same story"
       },
       {
@@ -7555,14 +7557,6 @@
         "reason": "same story"
       },
       {
-        "url": "https://mmajunkie.usatoday.com/story/sports/mma/2026/12/01/sho-sekihara-dead-35-slam-head-rizin-55-japan-mma-death-brain-bleed/93030220007/",
-        "title": "Sho Sekihara dead at 33 after being slammed on head at Rizin 55",
-        "source": "MMA Junkie",
-        "keptUrl": "https://cagesidepress.com/2026/12/01/rizins-sho-sekihara-passes-away-following-slam-knockout/",
-        "keptTitle": "RIZIN’s Sho Sekihara Passes Away Following Slam Knockout",
-        "reason": "same story"
-      },
-      {
         "url": "https://www.theguardian.com/sport/2026/nov/27/tyson-fury-cleared-fight-anthony-joshua-mental-health-concerns-allayed-boxing",
         "title": "Tyson Fury cleared to fight Anthony Joshua after mental health concerns allayed",
         "source": "The Guardian Boxing",
@@ -7590,6 +7584,21 @@
     "audit": {
       "checked": 280,
       "possibleDuplicates": [
+        {
+          "sport": "boxing",
+          "a": "Anthony Joshua contacted Tyson Fury's manager over fight uncertainty",
+          "b": "Tyson Fury-Anthony Joshua ring walk to be decided by punch machine, claims Eddie Hearn"
+        },
+        {
+          "sport": "boxing",
+          "a": "Filip Hrgovic Wants $20 Million To Beat Anthony Joshua And Prove Eddie Hearn Wrong",
+          "b": "Tyson Fury-Anthony Joshua ring walk to be decided by punch machine, claims Eddie Hearn"
+        },
+        {
+          "sport": "boxing",
+          "a": "Fury vs Joshua Prelims Set With Eight Fights Added, Cordina Faces Lara in Cardiff",
+          "b": "Fury vs Joshua Cleared for 1:30 AM Cardiff Start as Council Approves Late Night License"
+        },
         {
           "sport": "mma",
           "a": "Israel Adesanya rejects 'over the hill' narrative before UFC Saudi Arabia",
@@ -7674,21 +7683,6 @@
           "sport": "mma",
           "a": "'Drama queens': Navajo Stirling is staying out of the Adesanya-Ulberg feud",
           "b": "Michael Bisping: Navajo Stirling should forget Carlos Ulberg, put UFC title dreams first"
-        },
-        {
-          "sport": "mma",
-          "a": "'Drama queens': Navajo Stirling is staying out of the Adesanya-Ulberg feud",
-          "b": "Matt Brown offers advice to Navajo Stirling amid calls for him to fight Carlos Ulberg next"
-        },
-        {
-          "sport": "mma",
-          "a": "Israel Adesanya doesn’t ‘feel any kind of pressure of needing to prove anything to anyone’ ahead of UFC Saudi Arabia",
-          "b": "‘I’ll consider it’: Israel Adesanya open to fight against top prospect after UFC Saudi Arabia"
-        },
-        {
-          "sport": "mma",
-          "a": "Israel Adesanya doesn’t ‘feel any kind of pressure of needing to prove anything to anyone’ ahead of UFC Saudi Arabia",
-          "b": "Israel Adesanya will only retire at UFC Saudi Arabia on one condition, according to commentator"
         }
       ],
       "possibleDuplicateCount": 51
