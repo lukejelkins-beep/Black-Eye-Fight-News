@@ -37,7 +37,8 @@ def page(reg, sport, who, press_wording, fullbody=None):
     images = sorted(reg["images"], key=lambda r: r["name"])
     commons = [r for r in images if r.get("rights") == "wikimedia-cc"]
     press = [r for r in images if r.get("rights") == "promoter-press-kit"]
-    owner = [r for r in images if r.get("rights") == "owner-supplied"]
+    # Getty boxer photos the owner approved on 2026-12-02 carry the owner's attestation like a drop does.
+    owner = [r for r in images if r.get("rights") in ("owner-supplied", "owner-approved Getty")]
 
     parts = ["<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">",
              "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
