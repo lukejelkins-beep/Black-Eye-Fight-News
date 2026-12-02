@@ -63,7 +63,7 @@ assert(!mma.includes('Latest news'), 'no news block without stories');
 assert(O.build({ area: 'mma', now, events: [], results: null }, h).includes('Loading'));
 console.log('sport overview tests passed');
 
-// ---- Own links and photos (the all-sports front page was retired, owner 2 Dec 2026; its sumo calendar is tested in test-also-this-week.cjs) ----
+// ---- Own links and photos (the all-sports front page was retired, owner 2 Dec 2026; its sumo calendar is tested in test-also-soon.cjs) ----
 {
   // Own links and photos: site routes and BEFN-held webp files only.
   assert.strictEqual(O.ownLink(h, '#results'), '#results'); assert.strictEqual(O.ownLink(h, 'sumo.html#review'), 'sumo.html#review');
@@ -71,7 +71,7 @@ console.log('sport overview tests passed');
   assert.strictEqual(O.ownSrc(h, 'assets/sumo-photos/cutout/jsa-8850.webp'), 'assets/sumo-photos/cutout/jsa-8850.webp');
   assert.strictEqual(O.ownSrc(h, 'assets/../secret.webp'), '#');
   assert.strictEqual(O.buildFront, undefined, 'no front page builder is left');
-  // The page's "Also this week" line goes in after the top of the Overview, before Latest results.
+  // The page's "Also soon" line goes in after the top of the Overview, before Latest results.
   const withAlso = O.build({ area: 'boxing', now, events, results, featured, also: '<a class="sov-next sov-also">ALSO</a>' }, h);
   assert(withAlso.includes('ALSO') && withAlso.indexOf('ALSO') > withAlso.indexOf('sov-hero') && withAlso.indexOf('ALSO') < withAlso.indexOf('Latest results'));
   console.log('own links and the also slot passed');

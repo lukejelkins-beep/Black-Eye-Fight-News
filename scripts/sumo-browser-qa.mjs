@@ -804,11 +804,12 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
   // Exercise the redesigned controls, including native keyboard disclosures.
   await open(page,'profile/28','.sumo-poster');
   if(isMobile){
-    // Other sports and the all-sports front page stay one tap away: the sport tabs and the BEFN link in the top bar.
+    // Other sports stay one tap away (the sport tabs), and the BEFN link in the top bar opens Sumo's Overview (owner, 2 Dec 2026:
+    // the all-sports front page is retired; the masthead opens the current sport's Overview).
     // Each sport tab carries its sport in the address (?sport=…, D02) so open-in-new-tab and shared links keep it.
     assert.equal(await page.locator('.befn-phonebar-sports a[href="index.html?sport=boxing#home"]:visible').count(),1,'Boxing is reachable with its sport in the link');
     assert.equal(await page.locator('.befn-phonebar-sports a[href="index.html?sport=mma#home"]:visible').count(),1,'MMA is reachable with its sport in the link');
-    assert.equal(await page.locator('.befn-phonebar-brand[href="index.html#home"]:visible').count(),1,'The masthead opens the front page');
+    assert.equal(await page.locator('.befn-phonebar-brand[href="sumo.html#home"]:visible').count(),1,'The masthead opens the Sumo Overview');
   }
   const currentRows=await page.locator('.sumo-ed-row').count();
   await page.locator('[data-results-mode="tournaments"]').click();

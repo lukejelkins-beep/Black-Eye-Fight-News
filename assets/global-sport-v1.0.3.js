@@ -64,7 +64,7 @@
   document.dispatchEvent(new CustomEvent('befn:sport-change',{detail:{sport:value}}));
  }
  /* Choosing a sport enters that area at its Overview, or at the route a link names (the Overview's
-    "Also this week" line opens the other sport's Fights page). */
+    "Also soon" line opens the other sport's Fights page). */
  function enter(area,hash){
   const to=hash||'#home';
   const sameRoute=location.hash===to||(to==='#home'&&location.hash==='');

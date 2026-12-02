@@ -1,0 +1,37 @@
+/* "Also soon" (assets/also-soon.js, owner 2 Dec 2026): one line on each sport's Overview naming a major event in another
+   sport. The same white strip as "Latest result" (.sov-next in sport-overview.css), with an ink label. With an official
+   poster, the poster sits flush on the left, cropped to the row, clipped only by the card's own 12 px corners: no frame,
+   no border, no gap (owner, 2 Dec 2026). Without one, the other sport's colour is a 5 px edge instead. Standalone too, for
+   the Sumo Overview, which does not load sport-overview.css. Tokens only (DIRECTION.md); the fallbacks are the same token
+   values for pages without site-theme.css. No animation. */
+.sov-also{--also-edge:var(--sport-boxing,#b3001b);--also-line:var(--t-line,#d8dee5);display:flex;align-items:stretch;margin:8px 0 0;padding:0;min-width:0;overflow:hidden;
+  background:linear-gradient(var(--also-edge),var(--also-edge)) left/5px 100% no-repeat border-box,#fff;border:1px solid var(--also-line);border-radius:12px;
+  color:var(--t-ink,#14181c);text-decoration:none;font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.3}
+.sov-also-mma{--also-edge:var(--sport-mma,#e0a400)}
+.sov-also-sumo{--also-edge:var(--sport-sumo,#2a4a8f)}
+.sov-also-copy{display:flex;align-items:baseline;align-content:center;flex-wrap:wrap;gap:4px 12px;flex:1 1 auto;min-width:0;padding:10px 16px 10px 20px}
+.sov-also .sov-k{font:800 12px/1.25 'Inter',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--t-ink,#14181c)}
+.sov-also b{font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.sov-also .sov-next-when{color:var(--t-mute,#5b565d)}
+.sov-also:hover b{text-decoration:underline}
+.sov-also:focus-visible{outline:2px solid var(--t-ink,#14181c);outline-offset:2px}
+/* With a poster: the card has no border of its own (the hairline runs round the text side only), so the poster meets the
+   card's edge on the left, top and bottom and is clipped by its rounded corners. */
+.sov-also.has-art{background:#fff;border:0}
+.sov-also-art{flex:none;width:96px;align-self:stretch;position:relative;background:var(--t-ink,#14181c)}
+.sov-also-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.sov-also.has-art .sov-also-copy{min-height:64px;padding:10px 16px 10px 14px;border:1px solid var(--also-line);border-left:0;border-radius:0 12px 12px 0}
+/* On the Boxing and MMA Overviews it follows the .sov-next rules; these undo the ones the line does not use. */
+#main .sov .sov-also{--sov-edge:var(--also-edge);display:flex;align-items:stretch;flex-wrap:nowrap;gap:0;margin-top:8px;padding:0}
+#main .sov .sov-also.has-art{background:#fff;border:0}
+#main .sov .sov-also .sov-k{color:var(--ink)}
+/* Sumo Overview: under the next-banzuke card (above the hero on phones). */
+.shome-next .sov-also-slot:not(:empty){padding:0 0 4px}
+@media (min-width:761px){
+  .sov-also-art{width:128px}
+  .sov-also.has-art .sov-also-copy{min-height:72px;padding-left:18px}
+}
+@media (max-width:760px){
+  .sov-also-copy{padding:9px 14px 9px 18px}
+  .sov-also.has-art .sov-also-copy{padding:9px 14px 9px 12px}
+}

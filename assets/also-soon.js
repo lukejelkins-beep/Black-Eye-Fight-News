@@ -1,6 +1,6 @@
-/* "Also this week" (owner, 2 Dec 2026, when the all-sports front page was retired): one compact line on each
+/* "Also soon" (owner, 2 Dec 2026, when the all-sports front page was retired): one compact line on each
  * sport's Overview naming a major event in ANOTHER sport within the next 10 days, at most one, nothing when there
- * is none. Example: "Also this week: Fury vs Joshua · Boxing · Fri 11 Dec".
+ * is none. Example: "Also soon: Fury vs Joshua · Boxing · Fri 11 Dec".
  *
  * "Major" is the rule the retired front page's hero used to pick each sport's headliner, applied to the next 10 days:
  *  - boxing and MMA: BEFNSportOverview.bigUpcoming (the owner's headline list, data/sport-overview-featured.json,
@@ -76,21 +76,35 @@
     return found[0] || null;
   }
 
-  /* The line, in the Overview's white strip style (.sov-next, as "Latest result"). A boxing or MMA link carries
+  /* The event's official poster, from the posters BEFN holds (assets/local-posters.js, the source the Overview heroes and the
+     Coming up cards use): portrait first, then landscape. BEFN's own poster files only; none for a basho. Owner, 2 Dec 2026. */
+  function posterOf(x, h) {
+    if (!x || !x.id) return null;
+    const look = h && h.poster ? h.poster : id => (root.BEFNLocalPosters && root.BEFNLocalPosters[id]) || null;
+    const held = look(x.id), p = held && (held.portrait || held.landscape);
+    return p && /^assets\/img\/posters\/[a-z0-9_-]+\.webp$/i.test(String(p.url || '')) ? { src: p.url, credit: String(p.credit || '') } : null;
+  }
+
+  /* The line, in the Overview's white strip style (.sov-next, as "Latest result"), with the event's poster flush on its left when
+     BEFN holds one (alt as on the Coming up cards; the poster's recorded credit as its title). A boxing or MMA link carries
      data-area so the main site switches sport in place (assets/global-sport-v1.0.3.js); Sumo pages follow the href. */
   function html(x, h) {
     if (!x) return '';
     const esc = h && h.esc ? h.esc : s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
     const when = x.day ? 'on now, day ' + x.day : fmt(x.date);
     const go = x.sport === 'sumo' ? '' : ' data-area="' + x.sport + '" data-area-hash="#fights"';
-    return '<a class="sov-next sov-also sov-also-' + x.sport + '" href="' + x.href + '"' + go + '><span class="sov-k">Also this week</span><b>' + esc(x.title) + '</b>' +
-      '<span class="sov-next-when">' + esc(SPORT[x.sport] + ' · ' + when) + '</span></a>';
+    const poster = posterOf(x, h);
+    const art = poster ? '<span class="sov-also-art"><img src="' + esc(poster.src) + '" alt="' + esc(x.title + ' official event poster') + '"' +
+      (poster.credit ? ' title="' + esc(poster.credit) + '"' : '') + '></span>' : '';
+    return '<a class="sov-next sov-also sov-also-' + x.sport + (art ? ' has-art' : '') + '" href="' + x.href + '"' + go + '>' + art +
+      '<span class="sov-also-copy"><span class="sov-k">Also soon</span><b>' + esc(x.title) + '</b>' +
+      '<span class="sov-next-when">' + esc(SPORT[x.sport] + ' · ' + when) + '</span></span></a>';
   }
 
   /* ---------- Sumo Overview (sumo.html): load what the line needs once, then fill the slot sumo.js leaves ---------- */
   let sumoLine = null, started = false;
   function cached() { return sumoLine || ''; }
-  function fill() { if (typeof document === 'undefined') return; document.querySelectorAll('[data-also-week]').forEach(el => { if (el.innerHTML !== cached()) el.innerHTML = cached(); }); }
+  function fill() { if (typeof document === 'undefined') return; document.querySelectorAll('[data-also-soon]').forEach(el => { if (el.innerHTML !== cached()) el.innerHTML = cached(); }); }
   function loadForSumo() {
     if (started || typeof fetch !== 'function') return; started = true;
     const get = u => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
@@ -101,7 +115,7 @@
   }
   if (typeof document !== 'undefined' && document.documentElement && document.documentElement.dataset.befnArea === 'sumo') loadForSumo();
 
-  const api = { DAYS, pick, html, majorFight, majorBasho, sumoSummary, bashoStart, cached, fill };
+  const api = { DAYS, pick, html, posterOf, majorFight, majorBasho, sumoSummary, bashoStart, cached, fill };
   if (typeof module === 'object' && module.exports) module.exports = api;
-  root.BEFNAlsoThisWeek = api;
+  root.BEFNAlsoSoon = api;
 })(typeof window !== 'undefined' ? window : globalThis);

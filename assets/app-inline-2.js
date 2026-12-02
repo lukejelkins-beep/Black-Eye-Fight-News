@@ -511,7 +511,7 @@ function newsFrontModel(){
  return {view,sort:state.newsSort==='covered'?'covered':'latest',page:state.newsPage,clusters,sumo,updatedAt,names:newsFighterNames(),now,loading:!desk.articles.length&&!desk.error,promo,elsewhere};
 }
 function renderNewsFeed(){return window.BEFNNewsFront.feedHTML(newsFrontModel(),{esc,safeURL,localImages:window.BEFNLocalImages});}
-/* Data for the Boxing and MMA Overviews. The sumo calendar is only for the "Also this week" line (owner, 2 Dec 2026). */
+/* Data for the Boxing and MMA Overviews. The sumo calendar is only for the "Also soon" line (owner, 2 Dec 2026). */
 const landing={results:null,cutouts:null,featured:null,sumoIndex:null,sumoReleases:null,events:[],started:false};
 function loadLandingExtras(){
  if(landing.started)return;landing.started=true;
@@ -540,8 +540,8 @@ function renderLanding(skipLoad){
  const leads=newsLeads();
  const stories=newsFeedItems().concat(leads.map(l=>l.story)).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  if(['boxing','mma'].includes(activeSport())&&window.BEFNSportOverview){
-  /* A sport's Overview (owner, 24 Nov 2026), with the "Also this week" line for another sport (owner, 2 Dec 2026). */
-  const now=Date.now(),also=window.BEFNAlsoThisWeek?window.BEFNAlsoThisWeek.html(window.BEFNAlsoThisWeek.pick({now,events:landing.events,featured:landing.featured,sumoIndex:landing.sumoIndex,sumoReleases:landing.sumoReleases},activeSport()),{esc}):'';
+  /* A sport's Overview (owner, 24 Nov 2026), with the "Also soon" line for another sport (owner, 2 Dec 2026). */
+  const now=Date.now(),also=window.BEFNAlsoSoon?window.BEFNAlsoSoon.html(window.BEFNAlsoSoon.pick({now,events:landing.events,featured:landing.featured,sumoIndex:landing.sumoIndex,sumoReleases:landing.sumoReleases},activeSport()),{esc}):'';
   return renderFrame(window.BEFNSportOverview.build({area:activeSport(),now,also,live:activeSport()==='mma'&&window.BEFNLiveEvent?window.BEFNLiveEvent.live().map(c=>window.BEFNLiveEvent.entryHTML(c,Date.now(),window.BEFNLiveEvent.helpers())).join(''):'',events:landing.events,results:landing.results,cutouts:landing.cutouts,featured:landing.featured,champions:window.COMBAT_DATA&&window.COMBAT_DATA.champions,championPhotos:landing.championPhotos,stories},{esc,safeURL,localImage:(n,k)=>window.BEFNLocalImages?window.BEFNLocalImages.url(n,k):'',poster:id=>(window.BEFNLocalPosters&&window.BEFNLocalPosters[id])||null})+updatedLine());
  }
  return renderFrame('<p class="front-loading" role="status">Loading the latest fights…</p>');

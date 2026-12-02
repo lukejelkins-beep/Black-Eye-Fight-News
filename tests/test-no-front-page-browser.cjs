@@ -2,7 +2,7 @@
 // The all-sports front page is retired (owner, 2 Dec 2026). In a real browser at 390 and 1280 px, with this checkout served at
 // https://befn.test and every other host blocked, on 2 Dec 2026: a first visit, "/", "#home" and the installed app's start address
 // open the last sport's Overview (MMA first) with no sign of the old front page at any moment; a Sumo reader lands on Sumo's
-// Overview; the logo opens the current sport's Overview; each Overview shows the "Also this week" line; no front-page-only data
+// Overview; the logo opens the current sport's Overview; each Overview shows the "Also soon" line; no front-page-only data
 // is requested; no page errors and no sideways scroll. Screenshots go to NOFRONT_SHOTS if set.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -55,6 +55,14 @@ async function settle(page, label, errors, requests) {
   assert.deepEqual(errors, [], label + ': no page errors');
   assert.deepEqual(requests.filter(p => FRONT_ONLY.includes(p)), [], label + ': no front-page-only data');
 }
+/* The poster is loaded and flush with the card's left, top and bottom edges (owner, 2 Dec 2026: seamless, no frame). */
+async function flushPoster(page, sel, label) {
+  await page.waitForFunction(s => { const i = document.querySelector(s + ' .sov-also-art img'); return i && i.complete && i.naturalWidth > 0; }, sel, { timeout: 20000 });
+  const g = await page.evaluate(s => { const a = document.querySelector(s), r = a.getBoundingClientRect(), i = a.querySelector('.sov-also-art img').getBoundingClientRect(), cs = getComputedStyle(a);
+    return { dl: i.left - r.left, dt: i.top - r.top, db: r.bottom - i.bottom, w: i.width, h: r.height, border: cs.borderLeftWidth, fit: getComputedStyle(a.querySelector('img')).objectFit }; }, sel);
+  assert.deepEqual([g.dl, g.dt, g.db, g.border, g.fit], [0, 0, 0, '0px', 'cover'], label + ': poster flush ' + JSON.stringify(g));
+  assert.ok(g.w >= 72 && g.w <= 136 && g.h <= 96, label + ': compact ' + JSON.stringify(g));
+}
 const shot = (page, name) => SHOTS ? page.screenshot({ path: path.join(SHOTS, name), fullPage: false }) : null;
 
 (async () => {
@@ -81,19 +89,19 @@ const shot = (page, name) => SHOTS ? page.screenshot({ path: path.join(SHOTS, na
         await settle(page, width + ' boxing reader ' + url, errors, requests);
         await ctx.close();
       }
-      // Each Overview with its "Also this week" line; the logo from Fights; the line opens the other sport.
+      // Each Overview with its "Also soon" line; the logo from Fights; the line opens the other sport.
       {
         const { ctx, page, errors, requests } = await open(browser, width, null);
         await page.goto('https://befn.test/?sport=mma#home');
         await overview(page, 'mma');
         const also = await page.waitForSelector('#main .sov-also', { timeout: 20000 });
-        assert.equal(await also.textContent(), 'Also this weekFury vs JoshuaBoxing · Fri 11 Dec');
-        await also.scrollIntoViewIfNeeded(); await shot(page, 'mma-overview-also-' + width + '.png');
+        assert.equal(await also.textContent(), 'Also soonFury vs JoshuaBoxing · Fri 11 Dec');
+        await also.scrollIntoViewIfNeeded(); await flushPoster(page, '#main .sov-also', width + ' mma'); await shot(page, 'mma-overview-also-' + width + '.png');
         await page.goto('https://befn.test/?sport=boxing#home');
         await overview(page, 'boxing');
         const box = await page.waitForSelector('#main .sov-also', { timeout: 20000 });
-        assert.equal(await box.textContent(), 'Also this weekOliveira vs LopesMMA · Sat 12 Dec');
-        await box.scrollIntoViewIfNeeded(); await shot(page, 'boxing-overview-also-' + width + '.png');
+        assert.equal(await box.textContent(), 'Also soonOliveira vs LopesMMA · Sat 12 Dec');
+        await box.scrollIntoViewIfNeeded(); await flushPoster(page, '#main .sov-also', width + ' boxing'); await shot(page, 'boxing-overview-also-' + width + '.png');
         // Logo from Fights: back to Boxing's Overview, not an all-sports page.
         await page.goto('https://befn.test/?sport=boxing#fights');
         await page.waitForSelector('#main .fights-unified, #main [data-fights-view]', { timeout: 20000 });
@@ -112,9 +120,10 @@ const shot = (page, name) => SHOTS ? page.screenshot({ path: path.join(SHOTS, na
         const { ctx, page, errors, requests } = await open(browser, width, { 'befn-last-sport-v1': 'sumo' });
         await page.goto('https://befn.test/');
         await page.waitForURL(/sumo\.html#home$/, { timeout: 20000 });
-        const also = await page.waitForSelector('#sumo-main [data-also-week] .sov-also', { timeout: 30000 });
-        assert.equal(await also.textContent(), 'Also this weekFury vs JoshuaBoxing · Fri 11 Dec');
+        const also = await page.waitForSelector('#sumo-main [data-also-soon] .sov-also', { timeout: 30000 });
+        assert.equal(await also.textContent(), 'Also soonFury vs JoshuaBoxing · Fri 11 Dec');
         assert.equal(await page.getAttribute('.sh .sh-brand', 'href'), 'sumo.html#home');
+        await also.scrollIntoViewIfNeeded(); await flushPoster(page, '#sumo-main .sov-also', width + ' sumo');
         await shot(page, 'sumo-overview-also-' + width + '.png');
         assert.ok(await noSideScroll(page), width + ' sumo: no sideways scroll');
         assert.deepEqual(errors, [], width + ' sumo: no page errors');

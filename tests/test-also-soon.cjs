@@ -1,9 +1,9 @@
-/* "Also this week" (owner, 2 Dec 2026): one line on each sport's Overview naming a major event in another sport in the
+/* "Also soon" (owner, 2 Dec 2026): one line on each sport's Overview naming a major event in another sport in the
    next 10 days, chosen by the retired front page's hero rule; nothing when there is none. */
 const assert = require('assert');
 const fs = require('fs'), path = require('path');
 const O = require('../assets/sport-overview.js');
-const A = require('../assets/also-this-week.js');
+const A = require('../assets/also-soon.js');
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const h = { esc };
 const now = Date.parse('2026-12-02T03:00:00Z');
@@ -31,7 +31,19 @@ const ctx = { now, events: [fury, ufc, fightNight], featured, sumoIndex: index, 
 let x = A.pick(ctx, 'mma', O);
 assert.strictEqual(x.sport, 'boxing'); assert.strictEqual(x.title, 'Fury vs Joshua');
 const line = A.html(x, h);
-assert.strictEqual(line, '<a class="sov-next sov-also sov-also-boxing" href="index.html?sport=boxing#fights" data-area="boxing" data-area-hash="#fights"><span class="sov-k">Also this week</span><b>Fury vs Joshua</b><span class="sov-next-when">Boxing · Fri 11 Dec</span></a>');
+// No poster held: the plain line, no image and no placeholder.
+assert.strictEqual(line, '<a class="sov-next sov-also sov-also-boxing" href="index.html?sport=boxing#fights" data-area="boxing" data-area-hash="#fights"><span class="sov-also-copy"><span class="sov-k">Also soon</span><b>Fury vs Joshua</b><span class="sov-next-when">Boxing · Fri 11 Dec</span></span></a>');
+// The official poster BEFN holds (assets/local-posters.js, as the Overview heroes use), flush on the left, portrait first,
+// with the alt the Coming up cards use and the poster's recorded credit as its title (owner, 2 Dec 2026).
+const posters = require('vm').runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'assets/local-posters.js'), 'utf8') + ';window.BEFNLocalPosters', { window: {} });
+const withPoster = { esc, poster: id => posters[id] || null };
+const fj = posters['fury-joshua-2026-12-11'].portrait;
+assert.strictEqual(A.html(x, withPoster), '<a class="sov-next sov-also sov-also-boxing has-art" href="index.html?sport=boxing#fights" data-area="boxing" data-area-hash="#fights">' +
+  '<span class="sov-also-art"><img src="' + fj.url + '" alt="Fury vs Joshua official event poster" title="' + esc(fj.credit) + '"></span>' +
+  '<span class="sov-also-copy"><span class="sov-k">Also soon</span><b>Fury vs Joshua</b><span class="sov-next-when">Boxing · Fri 11 Dec</span></span></a>');
+assert.strictEqual(A.posterOf({ id: 'x' }, { poster: () => ({ portrait: { url: 'https://evil.example/p.webp' } }) }), null, 'BEFN poster files only');
+assert.strictEqual(A.posterOf({ id: 'x' }, { poster: () => ({ landscape: { url: 'assets/img/posters/x-landscape.webp', credit: 'C' } }) }).src, 'assets/img/posters/x-landscape.webp');
+assert.ok(A.html(A.pick(ctx, 'boxing', O), withPoster).includes('assets/img/posters/ufc-335-2026-12-12-portrait.webp'), 'UFC 335 has its poster');
 // On the Boxing Overview: the MMA title fight (UFC 335, 10 days away), never a boxing fight.
 x = A.pick(ctx, 'boxing', O);
 assert.strictEqual(x.sport, 'mma'); assert.strictEqual(x.title, 'Oliveira vs Lopes'); assert.match(A.html(x, h), /MMA · Sat 12 Dec/);
@@ -53,7 +65,7 @@ assert.strictEqual(x.title, 'Three vs Four');
 // Sumo is a source on the Boxing and MMA Overviews, from day 1 (when within 10 days) to day 15.
 const jan = Date.parse('2027-01-03T03:00:00Z');
 x = A.pick({ now: jan, events: [], featured: {}, sumoIndex: index, sumoReleases: releases }, 'boxing', O);
-assert.strictEqual(x.sport, 'sumo'); assert.strictEqual(A.html(x, h), '<a class="sov-next sov-also sov-also-sumo" href="sumo.html#home"><span class="sov-k">Also this week</span><b>January basho, Tokyo</b><span class="sov-next-when">Sumo · Sun 10 Jan</span></a>');
+assert.strictEqual(x.sport, 'sumo'); assert.strictEqual(A.html(x, withPoster), '<a class="sov-next sov-also sov-also-sumo" href="sumo.html#home"><span class="sov-also-copy"><span class="sov-k">Also soon</span><b>January basho, Tokyo</b><span class="sov-next-when">Sumo · Sun 10 Jan</span></span></a>', 'a basho has no poster: no image');
 assert.match(A.html(A.pick({ now: Date.parse('2027-01-14T03:00:00Z'), events: [], featured: {}, sumoIndex: index, sumoReleases: releases }, 'mma', O), h), /Sumo · on now, day 5/);
 assert.strictEqual(A.pick({ now: Date.parse('2026-12-20T03:00:00Z'), events: [], featured: {}, sumoIndex: index, sumoReleases: releases }, 'mma', O), null, 'a basho 21 days away');
 assert.strictEqual(A.pick({ now: jan, events: [], featured: {}, sumoIndex: index, sumoReleases: releases }, 'sumo', O), null, 'never sumo on the Sumo Overview');
@@ -67,14 +79,14 @@ assert.match(A.html({ sport: 'boxing', title: '<b>x</b>', date: '2026-12-11', hr
 // The pages: the Overview draws the line from the data it already has; the Sumo Overview leaves a slot for it.
 const root = path.join(__dirname, '..');
 const app = fs.readFileSync(path.join(root, 'assets/app-inline-2.js'), 'utf8');
-assert.match(app, /window\.BEFNAlsoThisWeek\.pick\(\{now,events:landing\.events,featured:landing\.featured,sumoIndex:landing\.sumoIndex,sumoReleases:landing\.sumoReleases\},activeSport\(\)\)/);
+assert.match(app, /window\.BEFNAlsoSoon\.pick\(\{now,events:landing\.events,featured:landing\.featured,sumoIndex:landing\.sumoIndex,sumoReleases:landing\.sumoReleases\},activeSport\(\)\)/);
 const index_ = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-assert.ok(index_.indexOf('assets/also-this-week.js?v=') > index_.indexOf('assets/sport-overview.js?v=') && index_.indexOf('assets/also-this-week.js?v=') < index_.indexOf('assets/app-inline-2.js?v='));
+assert.ok(index_.indexOf('assets/also-soon.js?v=') > index_.indexOf('assets/sport-overview.js?v=') && index_.indexOf('assets/also-soon.js?v=') < index_.indexOf('assets/app-inline-2.js?v='));
 const sumoJs = fs.readFileSync(path.join(root, 'assets/sumo.js'), 'utf8');
-assert.match(sumoJs, /afterHero:nextBanzukeCard\(home\.headline\.next\)\+alsoThisWeek\(\)/);
+assert.match(sumoJs, /afterHero:nextBanzukeCard\(home\.headline\.next\)\+alsoSoon\(\)/);
 const sumoHtml = fs.readFileSync(path.join(root, 'sumo.html'), 'utf8');
-assert.ok(sumoHtml.includes('assets/sport-overview.js?v=') && sumoHtml.includes('assets/also-this-week.js?v=') && sumoHtml.includes('assets/also-this-week.css?v='));
+assert.ok(sumoHtml.includes('assets/sport-overview.js?v=') && sumoHtml.includes('assets/also-soon.js?v=') && sumoHtml.includes('assets/also-soon.css?v='));
 // Styles use the DIRECTION.md tokens only.
-const css = fs.readFileSync(path.join(root, 'assets/also-this-week.css'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'assets/also-soon.css'), 'utf8');
 for (const hex of css.match(/#[0-9a-f]{3,6}\b/gi) || []) assert.ok(['#b3001b', '#e0a400', '#2a4a8f', '#d8dee5', '#14181c', '#5b565d', '#fff'].includes(hex.toLowerCase()), hex);
-console.log('also this week: ok');
+console.log('also soon: ok');

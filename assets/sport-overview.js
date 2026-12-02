@@ -482,7 +482,7 @@
     if (F) ctx = mmaLayers(ctx, F);
     /* ctx.live: the "Live now" entry while a UFC card is on (assets/live-event.js entryHTML), first on the MMA Overview. */
     const live = area === 'mma' && ctx.live ? '<div class="sov-live">' + ctx.live + '</div>' : '';
-    /* ctx.also: the "Also this week" line, a major event in another sport (assets/also-this-week.js, owner 2 Dec 2026). */
+    /* ctx.also: the "Also soon" line, a major event in another sport (assets/also-soon.js, owner 2 Dec 2026). */
     return '<div class="sov sov-' + area + '">' + live + topBlock(h, ctx, area) + (ctx.also || '') +
       resultsBlock(h, ctx, area) + upcomingBlock(h, ctx, area) + (F ? elsewhereBlock(h, ctx) : '') + championsBlock(h, ctx, area) + newsBlock(h, ctx) + exploreBlock(h, area) + '</div>';
   }

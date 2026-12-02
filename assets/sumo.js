@@ -1598,17 +1598,17 @@ function renderSumoHome(){
     const two=fromDetails(STATE.details);
     extra=insightsTeaser(homeHelpers(),{runs:runs(two),rivalries:rivalries(STATE.h2hSummary,STATE.roster,{limit:1}),stables:stables(two[1],STATE.roster)});
   }catch(_){extra='';}
-  return renderOverview(home,{...homeHelpers(),afterHero:nextBanzukeCard(home.headline.next)+alsoThisWeek(),extra});
+  return renderOverview(home,{...homeHelpers(),afterHero:nextBanzukeCard(home.headline.next)+alsoSoon(),extra});
 }
-/* "Also this week": a major boxing or MMA fight in the next 10 days (assets/also-this-week.js fills it, owner 2 Dec 2026). */
-function alsoThisWeek(){return '<div class="sov-also-slot" data-also-week>'+(window.BEFNAlsoThisWeek?window.BEFNAlsoThisWeek.cached():'')+'</div>';}
+/* "Also soon": a major boxing or MMA fight in the next 10 days (assets/also-soon.js fills it, owner 2 Dec 2026). */
+function alsoSoon(){return '<div class="sov-also-slot" data-also-soon>'+(window.BEFNAlsoSoon?window.BEFNAlsoSoon.cached():'')+'</div>';}
 function renderSumoLive(details,preview){
   const day=completedDay(details);
   const home=buildHome({details,careerHistory:STATE.careerHistory,roster:STATE.roster,editorial:STATE.editorial});
   let extra='';
   try{const two=fromDetails(details);extra=insightsTeaser(homeHelpers(),{runs:runs(two),rivalries:rivalries(STATE.h2hSummary,STATE.roster,{limit:1}),stables:[]});}catch(_){extra='';}
   return renderLiveHome({bashoId:details.bashoId,preview,recap:day?liveRecap(details,day):null,sanyakuView:home},
-    {...homeHelpers(),extra,explore:exploreBlock(homeHelpers()),afterHero:(day?'':nextBanzukeCard(home.headline.next))+alsoThisWeek()});
+    {...homeHelpers(),extra,explore:exploreBlock(homeHelpers()),afterHero:(day?'':nextBanzukeCard(home.headline.next))+alsoSoon()});
 }
 /* Countdown to the next banzuke, or a link once it is out (data/sumo/banzuke-release/YYYYMM.json). */
 function nextBanzukeCard(next){
