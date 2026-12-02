@@ -1,6 +1,6 @@
 {
-  "attemptedAt": "2026-12-01T22:24:29.374809+00:00",
-  "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00",
+  "attemptedAt": "2026-12-02T00:13:00.765560+00:00",
+  "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00",
   "sources": [
     {
       "name": "World Boxing News",
@@ -8,7 +8,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.worldboxingnews.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "MMA Fighting",
@@ -16,14 +16,15 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmafighting.com/rss/index.xml",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "MMA Junkie",
       "sport": "mma",
-      "ok": false,
-      "lastSuccessfulAt": "2026-12-01T20:43:14.730581+00:00",
-      "error": "mmajunkie.usatoday.com: HTTP Error 402: Payment Required | mmajunkie.com: HTTP Error 402: Payment Required | api.gdeltproject.org: HTTP Error 429: Too Many Requ"
+      "ok": true,
+      "items": 10,
+      "feedUrl": "https://www.bing.com/news/search?q=site%3Ammajunkie.usatoday.com&format=rss&setmkt=en-US",
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "Sherdog",
@@ -31,7 +32,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.sherdog.com/rss/news.xml",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "UFC",
@@ -39,7 +40,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.ufc.com/rss/news",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "ONE MMA",
@@ -47,7 +48,7 @@
       "ok": true,
       "items": 7,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "ONE Submission Grappling",
@@ -59,24 +60,25 @@
     {
       "name": "Cage Warriors",
       "sport": "mma",
-      "ok": true,
-      "items": 8,
-      "feedUrl": "https://www.bing.com/news/search?q=site%3Acagewarriors.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "ok": false,
+      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00",
+      "error": "cagewarriors.com: HTTP Error 403: Forbidden | www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "RIZIN",
       "sport": "mma",
-      "ok": false,
-      "lastSuccessfulAt": "2026-12-01T20:43:14.730581+00:00",
-      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "ok": true,
+      "items": 5,
+      "feedUrl": "https://www.bing.com/news/search?q=site%3Ajp.rizinff.com&format=rss&setmkt=en-US",
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "KSW",
       "sport": "mma",
-      "ok": false,
-      "lastSuccessfulAt": "2026-12-01T20:43:14.730581+00:00",
-      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "ok": true,
+      "items": 10,
+      "feedUrl": "https://www.bing.com/news/search?q=site%3Akswmma.com%2Fen&format=rss&setmkt=en-US",
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "ADCC",
@@ -91,14 +93,14 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.ncaa.com/news/wrestling-men/d1/rss.xml",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "NCAA Division II Wrestling",
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.ncaa.com: No recent, source-verified articles | www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "error": "www.ncaa.com: No recent, source-verified articles | www.bing.com: No recent, source-verified articles"
     },
     {
       "name": "NCAA Division III Wrestling",
@@ -127,7 +129,7 @@
       "ok": true,
       "items": 6,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Aflograppling.com%2Farticles&format=rss",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "Real American Freestyle",
@@ -149,7 +151,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.onefc.com/category/live-results/feed/",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "Bloody Elbow",
@@ -157,7 +159,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bloodyelbow.com/feed",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "MMA Weekly",
@@ -165,7 +167,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmaweekly.com/feed",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "GracieMag",
@@ -173,7 +175,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.graciemag.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "D3 Wrestle",
@@ -181,7 +183,7 @@
       "ok": true,
       "items": 9,
       "feedUrl": "https://d3wrestle.com/feed",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "BoxingScene",
@@ -189,7 +191,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingscene.com/feed",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "BBC Sport Boxing",
@@ -197,7 +199,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://feeds.bbci.co.uk/sport/boxing/rss.xml",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "Boxing News 24",
@@ -205,7 +207,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingnews24.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "Boxing Insider",
@@ -218,9 +220,9 @@
       "name": "The Guardian Boxing",
       "sport": "boxing",
       "ok": true,
-      "items": 6,
+      "items": 5,
       "feedUrl": "https://www.theguardian.com/sport/boxing/rss",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "BBC Sport MMA",
@@ -228,7 +230,7 @@
       "ok": true,
       "items": 4,
       "feedUrl": "https://www.bbc.co.uk/sport/mixed-martial-arts/rss.xml",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "MMA News",
@@ -236,7 +238,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmanews.com/feed",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     },
     {
       "name": "Cageside Press",
@@ -244,10 +246,111 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.cagesidepress.com/feed/",
-      "lastSuccessfulAt": "2026-12-01T22:24:29.374809+00:00"
+      "lastSuccessfulAt": "2026-12-02T00:13:00.765560+00:00"
     }
   ],
   "articles": [
+    {
+      "id": "7c05fbee0c4e09469d11",
+      "title": "Levan Chokheli | Tailor-Made For The Big Stage",
+      "url": "https://www.ufc.com/news/levan-chokheli-tailor-made-for-the-big-stage-ufc-saudi-arabia",
+      "source": "UFC",
+      "sport": "mma",
+      "publishedAt": "2026-12-01T23:33:28+00:00",
+      "score": 0,
+      "image": {
+        "url": "https://ufc.com/images/styles/card/s3/2026-12/120126-hero-ufc-saudi-arabia-levan-chokheli-past-arm-raise_GettyImages-2282543491.jpg?itok=U4bqOPkK",
+        "alt": "Article image: Levan Chokheli | Tailor-Made For The Big Stage",
+        "credit": "",
+        "sourceUrl": "https://www.ufc.com/news/levan-chokheli-tailor-made-for-the-big-stage-ufc-saudi-arabia",
+        "kind": "publisher",
+        "checkedAt": "2026-12-02T00:13:00.765560+00:00"
+      },
+      "summaryCheckedAt": "2026-12-02T00:13:00.765560+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Promising Welterweight Levan Chokheli Talks Georgian Style, Country’s Passion For Fighting And His Plans For This Weekend And Beyond Ahead Of UFC Fight Night: Adesanya vs Magomedov",
+        "Fit checks have become commonplace across major North American sports, with teams and leagues showcasing their athletes’ pregame outfits on social media.",
+        "The trend hasn’t quite caught on in the UFC, though Joseph Benavidez used to do a great job with his Dapper Scrappers account."
+      ],
+      "firstSeenAt": "2026-12-02T00:13:00.765560+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "6048f42b6bec3a932de6",
+      "title": "Yaroslav Amosov Does Not Lack Motivation",
+      "url": "https://www.ufc.com/news/yaroslav-amosov-does-not-lack-motivation-ufc-saudi-arabia",
+      "source": "UFC",
+      "sport": "mma",
+      "publishedAt": "2026-12-01T23:15:49+00:00",
+      "score": 0,
+      "image": {
+        "url": "https://ufc.com/images/styles/card/s3/2026-12/120126-hero-yaroslav-amosov_GettyImages-2275370750.jpg?itok=e5SXHR1Q",
+        "alt": "Article image: Yaroslav Amosov Does Not Lack Motivation",
+        "credit": "",
+        "sourceUrl": "https://www.ufc.com/news/yaroslav-amosov-does-not-lack-motivation-ufc-saudi-arabia",
+        "kind": "publisher",
+        "checkedAt": "2026-12-02T00:13:00.765560+00:00"
+      },
+      "summaryCheckedAt": "2026-12-02T00:13:00.765560+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Ascending Welterweight Yaroslav Amosov Details All The Elements Driving Him Ahead Of Crucial Clash With Ian Machado Garry Read the Full Article Here",
+        "More than two years removed from his final appearance under the Bellator MMA banner, Amosov rolled into the Octagon and swiftly submitted Magny in the first round.",
+        "His sophomore appearance came at UFC 328, where he submitted Joel Alvarez in the second round and securing a Performance Bonus."
+      ],
+      "firstSeenAt": "2026-12-02T00:13:00.765560+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "97327b2643871bbedf6e",
+      "title": "Devin Haney Cornered as Commission Orders VADA Testing for Paro Fight",
+      "url": "https://www.boxingnews24.com/2026/12/devin-haney-cornered-as-commission-orders-vada-testing-for-paro-fight/",
+      "source": "Boxing News 24",
+      "sport": "boxing",
+      "publishedAt": "2026-12-01T23:09:51+00:00",
+      "score": 1,
+      "image": {
+        "url": "https://www.boxingnews24.com/wp-content/uploads/2026/11/Devin-Haney-Paro6.jpg",
+        "alt": "Article image: Devin Haney Cornered as Commission Orders VADA Testing for Paro Fight",
+        "credit": "",
+        "sourceUrl": "https://www.boxingnews24.com/2026/12/devin-haney-cornered-as-commission-orders-vada-testing-for-paro-fight/",
+        "kind": "publisher",
+        "checkedAt": "2026-12-02T00:13:00.765560+00:00"
+      },
+      "summaryCheckedAt": "2026-12-02T00:13:00.765560+00:00",
+      "summaryQualityVersion": 3,
+      "firstSeenAt": "2026-12-02T00:13:00.765560+00:00",
+      "coverage": 2,
+      "alsoCoveredBy": [
+        "BoxingScene"
+      ]
+    },
+    {
+      "id": "ceee7c261be24633415e",
+      "title": "Alex Pereira reveals automatic title shot should he make unexpected move after UFC 335",
+      "url": "https://bloodyelbow.com/2026/12/01/alex-pereira-reveals-automatic-title-shot-should-he-make-unexpected-move-after-ufc-335/",
+      "source": "Bloody Elbow",
+      "sport": "mma",
+      "publishedAt": "2026-12-01T23:00:00+00:00",
+      "score": 4,
+      "image": null,
+      "summaryCheckedAt": "2026-12-02T00:13:00.765560+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Alex Pereira has revealed that he has a contractual stipulation that will guarantee him a shot at the 205lb title should he move down at any time.",
+        "During a legendary run after switching from kickboxing to MMA, Pereira won UFC middleweight and light-heavyweight gold all within just 11 fights.",
+        "He defended the latter belt three times before losing it and regaining it last year, and is now in search of an unprecedented third title at heavyweight ."
+      ],
+      "firstSeenAt": "2026-12-02T00:13:00.765560+00:00",
+      "coverage": 1,
+      "fighterImage": {
+        "url": "assets/img/ufc/alex-pereira-card.webp",
+        "name": "Alex Pereira",
+        "kind": "cached-fighter",
+        "credit": "File photo of Alex Pereira (owner-cleared)"
+      }
+    },
     {
       "id": "3c20e9674519630325c2",
       "title": "Alex Pereira learned the hard way not to count out Israel Adesanya",
@@ -264,28 +367,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T22:24:29.374809+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Alex Pereira is backing longtime rival Israel Adesanya to turn his career around despite the former Ultimate Fighting Championship middleweight champion’s recent struggles."
       ],
-      "firstSeenAt": "2026-12-01T22:24:29.374809+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "f05886aeeb263544a86c",
-      "title": "Devin Haney-Liam Paro drug testing to be handled by VADA",
-      "url": "https://www.boxingscene.com/articles/devin-haney-liam-paro-drug-testing-to-be-handled-by-vada",
-      "source": "BoxingScene",
-      "sport": "boxing",
-      "publishedAt": "2026-12-01T22:09:42+00:00",
-      "score": 0,
-      "image": null,
       "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
       "summaryQualityVersion": 3,
-      "summaryPoints": [
-        "In the latest drug-testing twist ahead of Devin Haney-Liam Paro, the California State Athletic Commission announced it will enlist VADA to test the fighters"
-      ],
       "firstSeenAt": "2026-12-01T22:24:29.374809+00:00",
       "coverage": 1
     },
@@ -305,13 +391,13 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T22:24:29.374809+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "“I can respect someone and break their face,” Garry said on a video posted on Instagram stories.",
         "Do me a favor, go look at Islam’s face and tell me do you think I respected him too much, or was I trying to cause damage?",
         "You tell me.” During an appearance on The Ariel Helwani Show on Tuesday, Garry further explained why he feels White’s evaluation of his performance is incorrect."
       ],
+      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T22:24:29.374809+00:00",
       "coverage": 2,
       "alsoCoveredBy": [
@@ -334,11 +420,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T22:24:29.374809+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Alex Pereira believes his interim heavyweight title fight against Ciryl Gane would have ended differently had he been able to recover and continue."
       ],
+      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T22:24:29.374809+00:00",
       "coverage": 1
     },
@@ -358,13 +444,13 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T22:24:29.374809+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Khamzat Chimaev considers Jon Jones the greatest fighter in Ultimate Fighting Championship history and hopes to face him in a grappling match.",
         "He’s one of the best fighters ever been in the UFC.",
         "It would be fun if he accepts the fight, the grappling match, and maybe in the future he will accept, so we will grapple.” Via: alfleague"
       ],
+      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T22:24:29.374809+00:00",
       "coverage": 1
     },
@@ -490,13 +576,16 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T22:24:29.374809+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Alex Pereira has explained why he chose to put his differences with Josh Hokit aside following their tense exchanges earlier this year."
       ],
+      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T22:24:29.374809+00:00",
-      "coverage": 1
+      "coverage": 2,
+      "alsoCoveredBy": [
+        "MMA Junkie"
+      ]
     },
     {
       "id": "fbbdbf52a01dcc7c04b8",
@@ -760,8 +849,8 @@
       "coverage": 4,
       "alsoCoveredBy": [
         "BBC Sport MMA",
-        "Bloody Elbow",
-        "MMA Fighting"
+        "MMA Fighting",
+        "Sherdog"
       ]
     },
     {
@@ -780,18 +869,46 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T22:24:29.374809+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Mirko Cro Cop is heading back to MMA nearly eight years after his most recent fight.",
         "Fight Nation Championship announced on Tuesday that Cro Cop is set to face former promotional heavyweight champion Hatef Moeil at FNC 37.",
         "6 at the SAP Garden in Munich, Germany."
       ],
+      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T22:24:29.374809+00:00",
-      "coverage": 2,
+      "coverage": 4,
       "alsoCoveredBy": [
+        "Bloody Elbow",
+        "MMA Junkie",
         "Sherdog"
       ]
+    },
+    {
+      "id": "d8e67bb98f404ab49773",
+      "title": "Aljamain Sterling slated for homecoming match at RAF 16",
+      "url": "https://mmajunkie.usatoday.com/story/sports/mma/2026/12/01/aljamain-sterling-slated-for-homecoming-match-at-raf-16/93039819007/",
+      "source": "MMA Junkie",
+      "sport": "grappling",
+      "publishedAt": "2026-12-01T15:50:00+00:00",
+      "score": 0,
+      "sourceMethod": "Bing News indexed MMA Junkie original",
+      "timeBasis": "Bing News feed timestamp",
+      "image": null,
+      "summaryCheckedAt": "2026-12-02T00:13:00.765560+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Former UFC champion Aljamain Sterling will be wrestling at home.",
+        "19, Sterling will make his second appearance under the Real American Freestyle banner to take on Juan Archuleta."
+      ],
+      "firstSeenAt": "2026-12-02T00:13:00.765560+00:00",
+      "coverage": 1,
+      "fighterImage": {
+        "url": "assets/img/ufc/aljamain-sterling-card.webp",
+        "name": "Aljamain Sterling",
+        "kind": "cached-fighter",
+        "credit": "File photo of Aljamain Sterling (owner-cleared)"
+      }
     },
     {
       "id": "22ab4daefcac30eca2cd",
@@ -953,13 +1070,13 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T22:24:29.374809+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Daniel Cormier was once in exactly the same spot that Justin Gaethje is in.",
         "Since then, Gaethje has been out recovering from injuries and enjoying his time as champion, but that’s soon to come to an end.",
         "And Cormier knows exactly what Gaethje is dealing with right now."
       ],
+      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T22:24:29.374809+00:00",
       "coverage": 1
     },
@@ -1132,11 +1249,12 @@
       "publishedAt": "2026-12-01T11:10:17+00:00",
       "score": 1,
       "image": null,
+      "summaryCheckedAt": "2026-12-02T00:13:00.765560+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
+        "Spencer Brown reveals Anthony Joshua called to ask if the Tyson Fury fight was still on amid licence rumours.",
         "Tyson Fury's manager has revealed that Anthony Joshua personally contacted him to check whether their long-awaited fight was still going ahead."
       ],
-      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T11:56:15.929636+00:00",
       "coverage": 1
     },
@@ -1165,6 +1283,32 @@
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T11:56:15.929636+00:00",
       "coverage": 1
+    },
+    {
+      "id": "8ee172e6a956e71b37eb",
+      "title": "Luke Riley wants Tommy McMillen now, 'but he's going to stumble before then'",
+      "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/01/ufc-luke-riley-callout-tommy-mcmillen-fight-predicts-downfall-loss/93029454007/",
+      "source": "MMA Junkie",
+      "sport": "mma",
+      "publishedAt": "2026-12-01T10:50:00+00:00",
+      "score": 0,
+      "sourceMethod": "Bing News indexed MMA Junkie original",
+      "timeBasis": "Bing News feed timestamp",
+      "image": null,
+      "summaryCheckedAt": "2026-12-02T00:13:00.765560+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Luke Riley wants to fight Tommy McMillen sooner rather than later.",
+        "Riley (14-0 MMA, 3-0 UFC) and McMillen (12-0 MMA, 3-0 UFC) are two of the hottest undefeated UFC featherweight prospects."
+      ],
+      "firstSeenAt": "2026-12-02T00:13:00.765560+00:00",
+      "coverage": 1,
+      "fighterImage": {
+        "url": "assets/img/ufc/luke-riley-card.webp",
+        "name": "Luke Riley",
+        "kind": "cached-fighter",
+        "credit": "File photo of Luke Riley (owner-cleared)"
+      }
     },
     {
       "id": "f81ed0614ab0ca57c67e",
@@ -1242,13 +1386,32 @@
       "publishedAt": "2026-12-01T08:28:55+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "DAZN launches a Boxing Pass in Japan, teaming with Teiken Promotions and naming Junto Nakatani ambassador ahead of his February ring return.",
         "DAZN have announced a major expansion into the Japanese boxing market through agreements with Junto Nakatani and Teiken Promotions."
       ],
+      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T09:44:10.877150+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "c73d71b19adde6437625",
+      "title": "Lawsuit: Floyd Mayweather arranged vicious attack on former business manager",
+      "url": "https://mmajunkie.usatoday.com/story/sports/boxing/2026/12/01/floyd-mayweather-lawsuit-vicious-attack-business-manager/93036749007/",
+      "source": "MMA Junkie",
+      "sport": "mma",
+      "publishedAt": "2026-12-01T07:30:00+00:00",
+      "score": 0,
+      "sourceMethod": "Bing News indexed MMA Junkie original",
+      "timeBasis": "Bing News feed timestamp",
+      "image": null,
+      "summaryCheckedAt": "2026-12-02T00:13:00.765560+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Floyd Mayweather Jr.'s former business manager, Jona Rechnitz, filed a lawsuit accusing the boxer of arranging a brutal attack against him in July."
+      ],
+      "firstSeenAt": "2026-12-02T00:13:00.765560+00:00",
       "coverage": 1
     },
     {
@@ -1344,7 +1507,10 @@
       "summaryCheckedAt": "2026-12-01T06:54:12.635300+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T06:54:12.635300+00:00",
-      "coverage": 1
+      "coverage": 2,
+      "alsoCoveredBy": [
+        "MMA Junkie"
+      ]
     },
     {
       "id": "e1474f4c903fb1edd6bb",
@@ -1585,7 +1751,10 @@
       "summaryCheckedAt": "2026-12-01T04:36:57.647213+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T04:36:57.647213+00:00",
-      "coverage": 1
+      "coverage": 2,
+      "alsoCoveredBy": [
+        "MMA Junkie"
+      ]
     },
     {
       "id": "0aea85816fd570ddfe96",
@@ -1722,7 +1891,7 @@
         "credit": "Brandon Magnus/Zuffa LLC/Getty Images",
         "sourceUrl": "https://www.mmafighting.com/ufc/524007/senator-elect-abdul-el-sayed-praises-khabib-nurmagomedov-for-beating-truly-terrible-human-being-conor-mcgregor",
         "kind": "publisher",
-        "checkedAt": "2026-12-01T00:11:14.305582+00:00"
+        "checkedAt": "2026-12-02T00:13:00.765560+00:00"
       },
       "summaryPoints": [
         "“Khabib was like the O.G.,” El-Sayed told Vic Mensa on YouTube.",
@@ -1772,11 +1941,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T10:31:07.272335+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Buncey and Barry Jones on Agit Kabayel’s quick win and a big weekend for British boxing."
       ],
+      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T10:13:13.602160+00:00",
       "coverage": 1
     },
@@ -1815,12 +1984,12 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T10:31:07.272335+00:00"
       },
+      "summaryCheckedAt": "2026-12-02T00:13:00.765560+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "David Benavidez says he still plans on fighting Jai Opetaia in May before going after Oleksandr Usyk.",
         "Benavidez said there have been talks about a David Benavidez Puts Jai Opetaia Before Usyk @ Boxing News 24"
       ],
-      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T23:15:44.654952+00:00",
       "coverage": 1
     },
@@ -1889,7 +2058,7 @@
         "credit": "Jeff Bottari/Zuffa LLC",
         "sourceUrl": "https://www.mmafighting.com/ufc/523999/israel-adesanya-doesnt-feel-any-kind-of-pressure-of-needing-to-prove-anything-to-anyone-ahead-of-ufc-saudi-arabia",
         "kind": "publisher",
-        "checkedAt": "2026-12-01T00:11:14.305582+00:00"
+        "checkedAt": "2026-12-02T00:13:00.765560+00:00"
       },
       "summaryPoints": [
         "Israel Adesanya is in a strange position ahead of his return to action at UFC Saudi Arabia on Saturday.",
@@ -1942,13 +2111,16 @@
       "summaryCheckedAt": "2026-11-30T22:00:25.758693+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T22:00:25.758693+00:00",
-      "coverage": 1,
+      "coverage": 2,
       "fighterImage": {
         "url": "assets/img/ufc/israel-adesanya-card.webp",
         "name": "Israel Adesanya",
         "kind": "cached-fighter",
         "credit": "File photo of Israel Adesanya (owner-cleared)"
-      }
+      },
+      "alsoCoveredBy": [
+        "MMA Junkie"
+      ]
     },
     {
       "id": "3071af6fc39fdd7a2ec4",
@@ -1959,11 +2131,11 @@
       "publishedAt": "2026-11-30T20:55:32+00:00",
       "score": 1,
       "image": null,
-      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Manny Pacquiao joins CSI Sports in a multiyear pact, with exhibitions and pro bouts against ring legends ahead as the icon nears his 48th birthday."
       ],
+      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T22:00:25.758693+00:00",
       "coverage": 1
     },
@@ -2166,11 +2338,11 @@
       "publishedAt": "2026-11-30T19:08:09+00:00",
       "score": 1,
       "image": null,
-      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Aaron McKenna Will Make The Inaugural Defense Of His Crown Against Latvia’s Unbeaten, World-Ranked Contender Jevgenijs “The Hurricane” Aleksejevs Dec 04, 2026 Read the Full Article Here"
       ],
+      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T19:53:43.536315+00:00",
       "coverage": 1
     },
@@ -2622,13 +2794,13 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryPoints": [
-        "Anvarbek Daniyalbekov is a man of few words."
-      ],
-      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
+      "summaryCheckedAt": "2026-12-02T00:13:00.765560+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-30T23:15:44.654952+00:00",
-      "coverage": 1
+      "coverage": 1,
+      "summaryPoints": [
+        "Anvarbek Daniyalbekov is a man of few words."
+      ]
     },
     {
       "id": "25e471025d70ccaf77c8",
@@ -3713,13 +3885,13 @@
         "kind": "publisher",
         "checkedAt": "2026-12-01T10:31:07.272335+00:00"
       },
-      "summaryPoints": [
-        "Eddie Hearn thinks Devin Haney is pinching pennies over VADA drug testing because he does not want to pay the $30,000 bill himself."
-      ],
-      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
+      "summaryCheckedAt": "2026-12-02T00:13:00.765560+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T21:26:48.693088+00:00",
-      "coverage": 1
+      "coverage": 1,
+      "summaryPoints": [
+        "Eddie Hearn thinks Devin Haney is pinching pennies over VADA drug testing because he does not want to pay the $30,000 bill himself."
+      ]
     },
     {
       "id": "cb2032adba9cc5c07862",
@@ -3818,7 +3990,7 @@
         "kind": "publisher",
         "checkedAt": "2026-11-29T21:26:48.693088+00:00"
       },
-      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
+      "summaryCheckedAt": "2026-12-02T00:13:00.765560+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-29T21:26:48.693088+00:00",
       "coverage": 1,
@@ -5377,7 +5549,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-01T11:56:15.929636+00:00",
+      "summaryCheckedAt": "2026-12-02T00:13:00.765560+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-11-28T20:25:37.740260+00:00",
       "coverage": 1,
@@ -6704,139 +6876,6 @@
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
       "coverage": 1
-    },
-    {
-      "id": "3d5ca06382a4ce8ec959",
-      "title": "Wilder vs Bakole Is the New Fury vs Joshua Co-Main After Opetaia Withdraws",
-      "url": "https://www.boxinginsider.com/headlines/wilder-vs-bakole-is-the-new-fury-vs-joshua-co-main-after-opetaia-withdraws/",
-      "source": "Boxing Insider",
-      "sport": "boxing",
-      "publishedAt": "2026-11-23T18:43:22+00:00",
-      "score": 4,
-      "image": {
-        "url": "https://www.boxinginsider.com/wp-content/uploads/2026/09/3EB6E095-0E28-44C0-A7AB-AF19EE7452AA.jpeg",
-        "alt": "Article image: Wilder vs Bakole Is the New Fury vs Joshua Co-Main After Opetaia Withdraws",
-        "credit": "",
-        "sourceUrl": "https://www.boxinginsider.com/headlines/wilder-vs-bakole-is-the-new-fury-vs-joshua-co-main-after-opetaia-withdraws/",
-        "kind": "publisher",
-        "checkedAt": "2026-12-01T20:37:55.784618+00:00"
-      },
-      "summaryPoints": [
-        "Deontay Wilder has a new opponent for December 11 in Cardiff."
-      ],
-      "summaryCheckedAt": "2026-12-01T20:37:55.784618+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "911e8d5ef9061dac494c",
-      "title": "'A forced decision' - Gallagher retires from MMA",
-      "url": "https://www.bbc.co.uk/sport/mixed-martial-arts/articles/ckp80denz7qyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport MMA",
-      "sport": "mma",
-      "publishedAt": "2026-11-23T16:51:48+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4f16/live/addb6be0-e759-11f1-bf7a-57d2de7b0461.jpg",
-        "alt": "Article image: 'A forced decision' - Gallagher retires from MMA",
-        "credit": "",
-        "sourceUrl": "https://www.bbc.co.uk/sport/mixed-martial-arts/articles/ckp80denz7qyo?at_medium=RSS&at_campaign=rss",
-        "kind": "publisher",
-        "checkedAt": "2026-12-01T20:37:55.784618+00:00"
-      },
-      "summaryPoints": [
-        "Northern Ireland fighter James Gallagher says circumstances outside his control have \"forced\" him to retire from MMA aged 30."
-      ],
-      "summaryCheckedAt": "2026-12-01T20:37:55.784618+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "6a667b8338d76c2955aa",
-      "title": "CW 215: Manchester Final Card + Broadcast Times",
-      "url": "https://cagewarriors.com/cw-215-manchester-final-card-broadcast-times/",
-      "source": "Cage Warriors",
-      "sport": "mma",
-      "publishedAt": "2026-11-23T16:00:00+00:00",
-      "timeBasis": "Bing News index timestamp",
-      "sourceMethod": "Original official domain indexed by Bing News",
-      "score": 1,
-      "image": null,
-      "summaryPoints": [
-        "Fight week has arrived for CW 215: Manchester as Cage Warriors returns with their biggest fight night of 2026, including a highly anticipated main event!"
-      ],
-      "summaryCheckedAt": "2026-12-01T20:37:55.784618+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "3d6d475e2fc3db91fb6e",
-      "title": "Weekend Results 11/20-22",
-      "url": "https://www.d3wrestle.com/weekend-results-11-20-22/?utm_source=rss&utm_medium=rss&utm_campaign=weekend-results-11-20-22",
-      "source": "D3 Wrestle",
-      "sport": "grappling",
-      "publishedAt": "2026-11-23T14:40:04+00:00",
-      "score": 4,
-      "image": null,
-      "summaryPoints": [
-        "John Fisher 13 Roger Williams 28, WPI 21 St."
-      ],
-      "summaryCheckedAt": "2026-12-01T20:37:55.784618+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "03c08b2f38ca59dcc952",
-      "title": "Jiri Prochazka Reacts to UFC Qatar Knockout Loss",
-      "url": "https://www.mmanews.com/article/jiri-prochazka-reacts-ufc-qatar-knockout-loss",
-      "source": "MMA News",
-      "sport": "mma",
-      "publishedAt": "2026-11-23T11:00:16+00:00",
-      "score": 5,
-      "image": {
-        "url": "https://media.mmanews.com/uploads/2026/11/Navajo-Stirling-KOs-Jiri-Prochazka-UFC-Qatar.png",
-        "alt": "Article image: Jiri Prochazka Reacts to UFC Qatar Knockout Loss",
-        "credit": "",
-        "sourceUrl": "https://www.mmanews.com/article/jiri-prochazka-reacts-ufc-qatar-knockout-loss",
-        "kind": "publisher",
-        "checkedAt": "2026-12-01T20:37:55.784618+00:00"
-      },
-      "summaryPoints": [
-        "Jiri Prochazka congratulated Navajo Stirling on a “really nice catch” and vowed to do everything to bounce back after his UFC Qatar main event knockout loss."
-      ],
-      "summaryCheckedAt": "2026-12-01T20:37:55.784618+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "d328a1b5eb26f693331a",
-      "title": "Behind the Curtain: Seven Fights, an Upset, and What Really Happened in Atlantic City",
-      "url": "https://www.boxinginsider.com/headlines/behind-the-curtain-seven-fights-an-upset-and-what-really-happened-in-atlantic-city/",
-      "source": "Boxing Insider",
-      "sport": "boxing",
-      "publishedAt": "2026-11-23T00:35:47+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://www.boxinginsider.com/wp-content/uploads/2026/11/IMG_1013-rotated.jpeg",
-        "alt": "Article image: Behind the Curtain: Seven Fights, an Upset, and What Really Happened in Atlantic City",
-        "credit": "",
-        "sourceUrl": "https://www.boxinginsider.com/headlines/behind-the-curtain-seven-fights-an-upset-and-what-really-happened-in-atlantic-city/",
-        "kind": "publisher",
-        "checkedAt": "2026-12-01T20:37:55.784618+00:00"
-      },
-      "summaryPoints": [
-        "By Larry Goldberg Well, the dust has settled, so let’s talk about last weekend in Atlantic City, promoted by Boxing Insider, your favorite boxing website turned regional club promoter.",
-        "Promoting a show in 2026 is hard enough, and promoting one right after losing a parent is a whole nother thing."
-      ],
-      "summaryCheckedAt": "2026-12-01T20:37:55.784618+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
-      "coverage": 1
     }
   ],
   "resultReports": [
@@ -7335,13 +7374,13 @@
     }
   ],
   "leads": {
-    "newest": "https://www.sherdog.com/news/news/Alex-Pereira-learned-the-hard-way-not-to-count-out-Israel-Adesanya-203814",
+    "newest": "https://www.ufc.com/news/levan-chokheli-tailor-made-for-the-big-stage-ufc-saudi-arabia",
     "mostCovered": "https://cagesidepress.com/2026/12/01/rizins-sho-sekihara-passes-away-following-slam-knockout/"
   },
   "deduplication": {
-    "checkedAt": "2026-12-01T22:24:29.374809+00:00",
-    "removedArticles": 17,
-    "removedResultReports": 1,
+    "checkedAt": "2026-12-02T00:13:00.765560+00:00",
+    "removedArticles": 24,
+    "removedResultReports": 0,
     "examples": [
       {
         "url": "https://www.mmafighting.com/rizin/524057/sho-sekihara-dies-from-injuries-suffered-in-slam-knockout-loss-at-rizin-55",
@@ -7400,19 +7439,19 @@
         "reason": "same story"
       },
       {
+        "url": "https://www.sherdog.com/news/news/Sho-Sekihara-dies-from-injuries-sustained-in-bout-at-Rizin-55-203809",
+        "title": "Sho Sekihara dies from injuries sustained in bout at Rizin 55",
+        "source": "Sherdog",
+        "keptUrl": "https://cagesidepress.com/2026/12/01/rizins-sho-sekihara-passes-away-following-slam-knockout/",
+        "keptTitle": "RIZIN’s Sho Sekihara Passes Away Following Slam Knockout",
+        "reason": "same story"
+      },
+      {
         "url": "https://bloodyelbow.com/2026/12/01/ian-machado-garry-comments-on-fake-title-fight-between-carlos-prates-and-michael-morales/",
         "title": "Ian Machado Garry comments on ‘fake’ title fight between Carlos Prates and Michael Morales",
         "source": "Bloody Elbow",
         "keptUrl": "https://www.sherdog.com/news/news/Ian-Garry-claims-UFC-didnt-want-him-to-ruin-Michael-Morales-stardom-203811",
         "keptTitle": "Ian Garry claims UFC didn't want him to ruin Michael Morales' stardom",
-        "reason": "same story"
-      },
-      {
-        "url": "https://bloodyelbow.com/2026/12/01/rizin-announce-the-passing-of-mma-fighter-sho-sekihara-after-he-was-hospitalized-following-recent-loss/",
-        "title": "RIZIN announce the passing of MMA fighter Sho Sekihara after he was hospitalized following recent loss",
-        "source": "Bloody Elbow",
-        "keptUrl": "https://cagesidepress.com/2026/12/01/rizins-sho-sekihara-passes-away-following-slam-knockout/",
-        "keptTitle": "RIZIN’s Sho Sekihara Passes Away Following Slam Knockout",
         "reason": "same story"
       },
       {
@@ -7429,6 +7468,14 @@
         "source": "Bloody Elbow",
         "keptUrl": "https://www.mmafighting.com/ufc/524017/matt-brown-admits-its-definitely-a-possibility-ufc-is-punishing-ian-machado-garry-with-his-fight-at-ufc-saudi-arabia",
         "keptTitle": "Matt Brown admits ‘it’s definitely a possibility’ UFC is punishing Ian Machado Garry with his fight at UFC Saudi Arabia",
+        "reason": "same story"
+      },
+      {
+        "url": "https://bloodyelbow.com/2026/12/01/mirko-cro-cop-reveals-the-reason-he-is-making-return-at-52-years-old-eight-years-after-stroke/",
+        "title": "Mirko Cro Cop reveals the reason he is making return at 52 years old, eight years after stroke",
+        "source": "Bloody Elbow",
+        "keptUrl": "https://www.mmafighting.com/latest-news/524069/52-year-old-mirko-cro-cop-books-mma-return-after-suffering-stroke-in-2019",
+        "keptTitle": "52-year-old Mirko Cro Cop books MMA return after suffering stroke in 2019",
         "reason": "same story"
       },
       {
@@ -7456,6 +7503,14 @@
         "reason": "same story"
       },
       {
+        "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/01/ufc-saudi-arabia-broadcast-team-set-with-rare-two-man-booth/93024687007/",
+        "title": "UFC Fight Night 295 broadcast team set: Rare two-man booth in Riyadh",
+        "source": "MMA Junkie",
+        "keptUrl": "https://bloodyelbow.com/2026/12/01/new-heavyweight-champion-set-to-be-crowned-in-8-man-one-night-senshi-grand-prix/",
+        "keptTitle": "New heavyweight champion set to be crowned in 8-man one-night SENSHI Grand Prix",
+        "reason": "same story"
+      },
+      {
         "url": "https://www.boxingscene.com/articles/teofimo-lopez-ryan-garcia-will-not-fight-me-without-wba-title-at-stake",
         "title": "Teofimo Lopez: Ryan Garcia will not fight me without WBA title at stake",
         "source": "BoxingScene",
@@ -7472,19 +7527,51 @@
         "reason": "same story"
       },
       {
+        "url": "https://www.boxingscene.com/articles/devin-haney-liam-paro-drug-testing-to-be-handled-by-vada",
+        "title": "Devin Haney-Liam Paro drug testing to be handled by VADA",
+        "source": "BoxingScene",
+        "keptUrl": "https://www.boxingnews24.com/2026/12/devin-haney-cornered-as-commission-orders-vada-testing-for-paro-fight/",
+        "keptTitle": "Devin Haney Cornered as Commission Orders VADA Testing for Paro Fight",
+        "reason": "same story"
+      },
+      {
+        "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/01/ufc-alex-pereira-josh-hokit-cordial-exchange-peace/93033630007/",
+        "title": "Alex Pereira explains cordial post-UFC 334 chat with Josh Hokit: 'I just want peace'",
+        "source": "MMA Junkie",
+        "keptUrl": "https://www.sherdog.com/news/news/Why-Alex-Pereira-showed-Josh-Hokit-respect-despite-his-personal-insults-203813",
+        "keptTitle": "Why Alex Pereira showed Josh Hokit respect despite his personal insults",
+        "reason": "same story"
+      },
+      {
+        "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/01/ufc-saudi-arabia-israel-adesanya-would-consider-fight-vs-damian-pinas-middleweight-prospect/93031264007/",
+        "title": "Israel Adesanya not familiar with Damian Pinas, but would consider fighting him",
+        "source": "MMA Junkie",
+        "keptUrl": "https://bloodyelbow.com/2026/11/30/ill-consider-it-israel-adesanya-open-to-fight-against-top-prospect-after-ufc-saudi-arabia/",
+        "keptTitle": "‘I’ll consider it’: Israel Adesanya open to fight against top prospect after UFC Saudi Arabia",
+        "reason": "same story"
+      },
+      {
+        "url": "https://mmajunkie.usatoday.com/story/sports/mma/2026/12/01/mirko-cro-cop-explains-comeback-responds-criticism/93036961007/",
+        "title": "Mirko Cro Cop explains comeback, responds to criticism: 'It is my decision'",
+        "source": "MMA Junkie",
+        "keptUrl": "https://www.mmafighting.com/latest-news/524069/52-year-old-mirko-cro-cop-books-mma-return-after-suffering-stroke-in-2019",
+        "keptTitle": "52-year-old Mirko Cro Cop books MMA return after suffering stroke in 2019",
+        "reason": "same story"
+      },
+      {
+        "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/11/30/ufc-anthony-smith-arrest-details/93023567007/",
+        "title": "Anthony Smith details events on day of arrest, its aftermath, and what's next",
+        "source": "MMA Junkie",
+        "keptUrl": "https://www.sherdog.com/news/news/How-Jelly-Roll-supported-Anthony-Smith-after-his-July-arrest-203803",
+        "keptTitle": "How Jelly Roll supported Anthony Smith after his July arrest",
+        "reason": "same story"
+      },
+      {
         "url": "https://www.theguardian.com/sport/2026/nov/27/tyson-fury-cleared-fight-anthony-joshua-mental-health-concerns-allayed-boxing",
         "title": "Tyson Fury cleared to fight Anthony Joshua after mental health concerns allayed",
         "source": "The Guardian Boxing",
         "keptUrl": "https://www.bbc.co.uk/sport/boxing/articles/c539gd2x2ye1o?at_medium=RSS&at_campaign=rss",
         "keptTitle": "Fury cleared to fight Joshua after wife retracts schizophrenia claim",
-        "reason": "same story"
-      },
-      {
-        "url": "https://cagewarriors.com/cw-amateur-academy-2-fight-results/",
-        "title": "CW Amateur Academy 2 Fight Results",
-        "source": "Cage Warriors",
-        "keptUrl": "https://cagewarriors.com/cw-amateur-academy-weigh-in-results/",
-        "keptTitle": "CW Amateur Academy 2 Weigh-in Results",
         "reason": "same story"
       }
     ],
