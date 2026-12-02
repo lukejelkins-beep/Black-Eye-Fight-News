@@ -1,39 +1,39 @@
 {
   "schema": 1,
   "scope": "ufc",
-  "asOf": "2026-12-01",
-  "activityCutoff": "2025-06-01",
+  "asOf": "2026-12-02",
+  "activityCutoff": "2025-06-02",
   "activityMonths": 18,
   "eligibilityNote": "A qualifying fighter must have an official UFC bout as their latest known completed professional MMA appearance within the rolling period. Later professional MMA elsewhere, documented retirement, and confirmed UFC departure exclude; feeder fights do not qualify. Unknown rulesets or contract status require independent review.",
   "summary": {
-    "recentUfcActivityCandidates": 886,
+    "recentUfcActivityCandidates": 884,
     "excludedWithoutRecentOfficialUfc": 148,
     "excludedLaterNonUfcMma": 21,
     "excludedConfirmedRetired": 0,
     "excludedConfirmedUfcExit": 0,
     "excludedOfficialNotFighting": 0,
-    "latestPromotionReviewRequired": 33,
-    "noKnownLaterMmaOrUnknown": 684,
-    "activeFighters": 717,
-    "withFiveKnown": 439,
-    "withFiveLinkedIds": 439,
-    "withThreeMeasured": 545,
+    "latestPromotionReviewRequired": 32,
+    "noKnownLaterMmaOrUnknown": 683,
+    "activeFighters": 715,
+    "withFiveKnown": 438,
+    "withFiveLinkedIds": 438,
+    "withThreeMeasured": 543,
     "withShortUfcTimelineReconciled": 0,
-    "withUfcHistoryLinkedAndMeasured": 386,
+    "withUfcHistoryLinkedAndMeasured": 385,
     "evidenceStages": {
-      "fiveLinkedMeasured": 386,
+      "fiveLinkedMeasured": 385,
       "fiveLinkedStatsGap": 53,
       "fiveUnlinked": 0,
       "shortLinkedMeasuredDepthConfirmed": 0,
-      "shortLinkedMeasuredDepthUnconfirmed": 248,
+      "shortLinkedMeasuredDepthUnconfirmed": 247,
       "shortLinkedStatsGapDepthConfirmed": 0,
       "shortLinkedStatsGap": 30,
       "shortUnlinked": 0
     },
-    "needHistoryCheck": 278,
+    "needHistoryCheck": 277,
     "needStats": 83,
-    "shiftedDateAliasesJoined": 343,
-    "uniqueKnownBoutIds": 1727
+    "shiftedDateAliasesJoined": 341,
+    "uniqueKnownBoutIds": 1723
   },
   "eligibilityExcluded": [
     {
@@ -2250,17 +2250,6 @@
         "date": "2026-05-22",
         "promotion": null,
         "opponent": "Zebenzui Ruiz",
-        "source": "fighter-career-history"
-      }
-    },
-    {
-      "name": "Kurt Holobaugh",
-      "slug": "kurt-holobaugh",
-      "lastUfcFight": "2025-06-01",
-      "evidence": {
-        "date": "2026-05-01",
-        "promotion": null,
-        "opponent": "Lamar Brown",
         "source": "fighter-career-history"
       }
     },
@@ -15943,50 +15932,6 @@
           "boutId": "59659",
           "method": "ko_tko",
           "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Rayanne dos Santos",
-      "slug": "rayanne-dos-santos",
-      "lastUfcFight": "2025-06-01",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 3,
-      "measuredCount": 3,
-      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": true,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-06-01",
-          "opponent": "Alice Ardelean",
-          "boutId": "38405",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-06-08",
-          "opponent": "Puja Tomar",
-          "boutId": "61040",
-          "method": "decision_split",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-12-10",
-          "opponent": "Talita Alencar",
-          "boutId": "59947",
-          "method": "decision_split",
-          "outcome": "L",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
         }
@@ -40165,68 +40110,6 @@
           "date": "2021-01-24",
           "opponent": "Sara McMann",
           "boutId": "59264",
-          "method": "submission",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Kurt Holobaugh",
-      "slug": "kurt-holobaugh",
-      "lastUfcFight": "2025-06-01",
-      "eligibilityStatus": "review_required",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-06-01",
-          "opponent": "Jordan Leavitt",
-          "boutId": "38403",
-          "method": "submission",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-03-15",
-          "opponent": "Alexander Hernandez",
-          "boutId": "60357",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-07-20",
-          "opponent": "Kaynan Kruschewsky",
-          "boutId": "65925",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-03-23",
-          "opponent": "Trey Ogden",
-          "boutId": "38998",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-08-19",
-          "opponent": "Austin Hubbard",
-          "boutId": "61160",
           "method": "submission",
           "outcome": "W",
           "origin": "ufc-bout-index",
