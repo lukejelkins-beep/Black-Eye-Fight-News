@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-02T20:42:58.350Z",
-  "checkedAt": "2026-12-02T20:42:58.350Z",
+  "attemptedAt": "2026-12-02T22:28:47.875Z",
+  "checkedAt": "2026-12-02T22:28:47.875Z",
   "windowDays": 28,
-  "articlesChecked": 26,
+  "articlesChecked": 30,
   "publisherFeedsChecked": 3,
-  "publisherFeedsFailed": 1,
-  "rssArticleCandidates": 15,
-  "publisherSourcesConfigured": 32,
-  "linksFound": 15,
-  "newEmbedsVerified": 4,
+  "publisherFeedsFailed": 0,
+  "rssArticleCandidates": 43,
+  "publisherSourcesConfigured": 33,
+  "linksFound": 10,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -38,6 +38,25 @@
       "embedVerified": true,
       "linkPriority": 55,
       "url": "https://x.com/RAFWrestlingUSA/status/2127822994869461218"
+    },
+    {
+      "type": "post",
+      "platform": "Threads",
+      "sport": "mma",
+      "name": "Original Threads post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-12-02T22:28:47.875Z",
+      "discoveredAt": "2026-12-02T22:28:47.875Z",
+      "sourcePublisher": "UFC",
+      "evidenceUrl": "https://www.ufc.com/",
+      "summary": "Original social post linked in UFC coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 12,
+      "url": "https://www.threads.com/t/DgdePnIEnvr/"
     },
     {
       "type": "post",
@@ -2310,25 +2329,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/p/Df3YjbaiHsF/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-11-25T09:38:52+00:00",
-      "discoveredAt": "2026-11-25T11:33:22.071Z",
-      "sourcePublisher": "ONE Championship",
-      "evidenceUrl": "https://www.onefc.com/news/9-fights-added-to-one-174-shanghai-on-december-12/",
-      "summary": "Original social post linked in ONE Championship coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/reel/DfTz8iUuwtQ/"
     }
   ],
   "seenOriginals": [
@@ -4127,6 +4127,10 @@
     {
       "url": "https://www.instagram.com/p/DgYAJjwm7_U/",
       "firstSeen": "2026-12-02T20:42:58.350Z"
+    },
+    {
+      "url": "https://www.threads.com/t/DgdePnIEnvr/",
+      "firstSeen": "2026-12-02T22:28:47.875Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
