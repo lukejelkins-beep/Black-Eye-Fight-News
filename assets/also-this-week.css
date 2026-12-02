@@ -1,0 +1,24 @@
+/* "Also this week" (assets/also-this-week.js, owner 2 Dec 2026): one line on each sport's Overview naming a major event
+   in another sport. The same white strip as "Latest result" (.sov-next in sport-overview.css), with the edge in the
+   other sport's colour and an ink label. Standalone too, for the Sumo Overview, which does not load sport-overview.css.
+   Tokens only (DIRECTION.md); the fallbacks are the same token values for pages without site-theme.css. */
+.sov-also{--also-edge:var(--sport-boxing,#b3001b);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;padding:10px 16px 10px 20px;min-width:0;
+  background:linear-gradient(var(--also-edge),var(--also-edge)) left/5px 100% no-repeat border-box,#fff;border:1px solid var(--t-line,#d8dee5);border-radius:12px;
+  color:var(--t-ink,#14181c);text-decoration:none;font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.3}
+.sov-also-mma{--also-edge:var(--sport-mma,#e0a400)}
+.sov-also-sumo{--also-edge:var(--sport-sumo,#2a4a8f)}
+.sov-also .sov-k{font:800 12px/1.25 'Inter',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--t-ink,#14181c)}
+.sov-also>b{font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.sov-also .sov-next-when{color:var(--t-mute,#5b565d)}
+.sov-also:hover>b{text-decoration:underline}
+.sov-also:focus-visible{outline:2px solid var(--t-ink,#14181c);outline-offset:2px}
+/* On the Boxing and MMA Overviews it follows the .sov-next rules; only the edge, label and size change. */
+#main .sov .sov-also{--sov-edge:var(--also-edge);margin-top:8px;padding:10px 16px 10px 20px}
+#main .sov .sov-also .sov-k{color:var(--ink)}
+#main .sov .sov-also>b{font-size:15px;width:auto}
+/* Sumo Overview: under the next-banzuke card (above the hero on phones). */
+.shome-next .sov-also-slot:not(:empty){padding:0 0 4px}
+@media (max-width:760px){
+  .sov-also{padding:9px 14px 9px 18px}
+  #main .sov .sov-also{padding:9px 14px 9px 18px}
+}

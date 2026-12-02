@@ -109,7 +109,7 @@ const picture=(src,alt)=>`<div class="card-photo">${src?`<img loading="lazy" src
 const newsCard=x=>headlineCard({title:x.title,summary:x.summary,sport:x.eyebrow||'Archive feature',source:domain(x.source),url:x.source,image:x.image?{url:x.image,alt:x.imageAlt||x.title,credit:x.imageCredit||'',kind:'archive'}:null});
 /* The live public fight desk runs independently. */
 state.news='all';state.newsPage=1;state.newsMode='latest';state.newsSort='latest';state.talkRole='all';state.talkSort='balanced';state.talkPromotion='all';state.talkFighter='';state.social='all';state.matDiscipline='all';
-const activeSport=()=>window.BEFNSport?.get()||'all';
+const activeSport=()=>window.BEFNSport?.get()||'mma';
 const articleMatchesSport=a=>activeSport()==='all'||a.sport===activeSport()||(Array.isArray(a.sports)&&a.sports.includes(activeSport()));
 function syncGlobalSport(){
  const sport=activeSport();state.news=sport;state.calendar=sport;state.social=sport;state.champions=sport;
@@ -469,19 +469,6 @@ function topStoryCard(a){
 
 function newsPool(){return window.BEFNNewsUnique(desk.articles).filter(headlineEligible).filter(articleMatchesSport);}
 function newsLeads(){return window.BEFNNewsPage.pickLeads(newsPool().filter(a=>Date.parse(a.publishedAt)<=Date.now()+30*60*1000),desk.leads);}
-/* An owner-cleared photo of a fighter named in this text, from the local map
-   (assets/local-images.js, 750 fighters). Two or three capitalised words only, so a
-   headline's ordinary nouns cannot match, and the map itself decides who is known. */
-function localFighterPhoto(text,kind){
- const api=window.BEFNLocalImages;
- if(!api||!text)return null;
- const names=String(text).match(/\b[A-Z\u00C0-\u00DE][a-z\u00DF-\u00FF'\u2019-]+(?:\s+[A-Z\u00C0-\u00DE][a-z\u00DF-\u00FF'\u2019-]+){1,2}\b/g)||[];
- for(const name of names){
-  if(api.has(name)){const url=api.url(name,kind||'card');if(url)return {url,name};}
- }
- return null;
-}
-const newsPageHelpers=()=>({esc,safeURL,meta:newsDisplayMeta,photo:topStoryPhoto,localPhoto:localFighterPhoto});
 function newsFeedItems(){
  const promoted=new Set(newsLeads().map(l=>l.story.url));
  const seen=new Set(),now=Date.now();
@@ -524,23 +511,12 @@ function newsFrontModel(){
  return {view,sort:state.newsSort==='covered'?'covered':'latest',page:state.newsPage,clusters,sumo,updatedAt,names:newsFighterNames(),now,loading:!desk.articles.length&&!desk.error,promo,elsewhere};
 }
 function renderNewsFeed(){return window.BEFNNewsFront.feedHTML(newsFrontModel(),{esc,safeURL,localImages:window.BEFNLocalImages});}
-document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'){const w=i.closest('.lp-col-photo,.lp-lead-photo,.lp-fixture-art,.lp-latest-photo');if(w){const row=w.parentElement;w.remove();if(row&&row.classList)row.classList.remove('has-art');}}},true);
-const landing={results:null,cutouts:null,featured:null,sumoIndex:null,sumoReleases:null,sumoPhoto:'',events:[],videos:[],started:false};
-/* Front page hero rotates by sport, one step per visit (owner, 24 Nov 2026). */
-landing.heroOrder=(()=>{const all=['boxing','mma','sumo'];let i=0;try{const last=localStorage.getItem('befn-front-hero-v1');i=last===null?0:((Number(last)+1)%3||0);localStorage.setItem('befn-front-hero-v1',String(i))}catch(_){i=Math.floor(Date.now()/1000)%3}return all.slice(i).concat(all.slice(0,i));})();
-/* The latest sumo champion's cut-out, used only when it derives from an approved photo (the rule sumo.js uses). */
-function loadSumoPhoto(){
- const last=((landing.sumoIndex&&landing.sumoIndex.basho)||[]).filter(b=>b&&b.makuuchiChampionId&&b.endDate&&Date.parse(b.endDate)<=Date.now()).pop();
- if(!last)return;
- Promise.all([fetch('data/sumo/cutouts.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sumo/approved-photos.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([c,a])=>{
-  const id=String(last.makuuchiChampionId),d=c&&c.bySourceId&&c.bySourceId[id],ph=a&&a.bySourceId&&a.bySourceId[id];
-  if(d&&ph&&ph.approved===true&&d.sourceSha256===ph.sha256&&/^assets\/sumo-photos\/cutout\/[a-zA-Z0-9_-]+\.webp$/.test(String(d.path||''))){landing.sumoPhoto=d.path;const t=document.getElementById('main');if((!location.hash||location.hash==='#home')&&activeSport()==='all'&&t)t.innerHTML=renderLanding(true);}
- });
-}
+/* Data for the Boxing and MMA Overviews. The sumo calendar is only for the "Also this week" line (owner, 2 Dec 2026). */
+const landing={results:null,cutouts:null,featured:null,sumoIndex:null,sumoReleases:null,events:[],started:false};
 function loadLandingExtras(){
  if(landing.started)return;landing.started=true;
- Promise.all([deskJSON('data/upcoming-cards.json').catch(()=>null),deskJSON('data/results.json').catch(()=>null),fetch('data/ufc-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/fight-film.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/boxing-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sport-overview-featured.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sumo/basho-archive/index.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sumo/banzuke-release-dates.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/mma-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),window.BEFNCutoutFit?window.BEFNCutoutFit.load():null,window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([u,r,c,f,bx,ft,si,sr,mm])=>{landing.featured=ft;landing.sumoIndex=si;landing.sumoReleases=sr;loadSumoPhoto();
-  landing.events=u&&Array.isArray(u.events)?u.events:[];landing.results=r;landing.cutouts=window.BEFNCutoutStd?window.BEFNCutoutStd.remap(window.BEFNLanding.mergeCutouts([['ufc',c],['boxing',bx],['mma',mm]])):null;landing.videos=f&&Array.isArray(f.videos)?f.videos:[];
+ Promise.all([deskJSON('data/upcoming-cards.json').catch(()=>null),deskJSON('data/results.json').catch(()=>null),fetch('data/ufc-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/boxing-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sport-overview-featured.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sumo/basho-archive/index.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sumo/banzuke-release-dates.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/mma-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),window.BEFNCutoutFit?window.BEFNCutoutFit.load():null,window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([u,r,c,bx,ft,si,sr,mm])=>{landing.featured=ft;landing.sumoIndex=si;landing.sumoReleases=sr;
+  landing.events=u&&Array.isArray(u.events)?u.events:[];landing.results=r;landing.cutouts=window.BEFNCutoutStd?window.BEFNCutoutStd.remap(window.BEFNLanding.mergeCutouts([['ufc',c],['boxing',bx],['mma',mm]])):null;
   const target=document.getElementById('main');if((!location.hash||location.hash==='#home')&&target)target.innerHTML=renderLanding(true);
  });
 }
@@ -561,20 +537,14 @@ function whenMMAFilterReady(){
 function renderLanding(skipLoad){
  if(!skipLoad)loadLandingExtras();
  if(activeSport()==='mma'){loadChampionPhotos();whenMMAFilterReady();}
- const leads=newsLeads(),h=newsPageHelpers();
+ const leads=newsLeads();
  const stories=newsFeedItems().concat(leads.map(l=>l.story)).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  if(['boxing','mma'].includes(activeSport())&&window.BEFNSportOverview){
-  /* A sport's Overview (owner, 24 Nov 2026). News comes from the same verified desk as the front page. */
-  return renderFrame(window.BEFNSportOverview.build({area:activeSport(),now:Date.now(),live:activeSport()==='mma'&&window.BEFNLiveEvent?window.BEFNLiveEvent.live().map(c=>window.BEFNLiveEvent.entryHTML(c,Date.now(),window.BEFNLiveEvent.helpers())).join(''):'',events:landing.events,results:landing.results,cutouts:landing.cutouts,featured:landing.featured,champions:window.COMBAT_DATA&&window.COMBAT_DATA.champions,championPhotos:landing.championPhotos,stories},{esc,safeURL,localImage:(n,k)=>window.BEFNLocalImages?window.BEFNLocalImages.url(n,k):'',poster:id=>(window.BEFNLocalPosters&&window.BEFNLocalPosters[id])||null})+updatedLine());
+  /* A sport's Overview (owner, 24 Nov 2026), with the "Also this week" line for another sport (owner, 2 Dec 2026). */
+  const now=Date.now(),also=window.BEFNAlsoThisWeek?window.BEFNAlsoThisWeek.html(window.BEFNAlsoThisWeek.pick({now,events:landing.events,featured:landing.featured,sumoIndex:landing.sumoIndex,sumoReleases:landing.sumoReleases},activeSport()),{esc}):'';
+  return renderFrame(window.BEFNSportOverview.build({area:activeSport(),now,also,live:activeSport()==='mma'&&window.BEFNLiveEvent?window.BEFNLiveEvent.live().map(c=>window.BEFNLiveEvent.entryHTML(c,Date.now(),window.BEFNLiveEvent.helpers())).join(''):'',events:landing.events,results:landing.results,cutouts:landing.cutouts,featured:landing.featured,champions:window.COMBAT_DATA&&window.COMBAT_DATA.champions,championPhotos:landing.championPhotos,stories},{esc,safeURL,localImage:(n,k)=>window.BEFNLocalImages?window.BEFNLocalImages.url(n,k):'',poster:id=>(window.BEFNLocalPosters&&window.BEFNLocalPosters[id])||null})+updatedLine());
  }
- if(activeSport()==='all'&&window.BEFNSportOverview){
-  /* The all-sports front page in the Overview design (owner, 24 Nov 2026, design A). */
-  const sumoNews=window.BEFNNewsPage.usableLanguageStories(desk.language,'sumo').map(a=>Object.assign({},a,{sport:'sumo'}));
-  return renderFrame(window.BEFNSportOverview.buildFront({now:Date.now(),events:landing.events,results:landing.results,cutouts:landing.cutouts,featured:landing.featured,sumoIndex:landing.sumoIndex,sumoReleases:landing.sumoReleases,sumoPhoto:landing.sumoPhoto,heroOrder:landing.heroOrder,stories:stories.concat(sumoNews).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))},{esc,safeURL,localImage:(n,k)=>window.BEFNLocalImages?window.BEFNLocalImages.url(n,k):'',poster:id=>(window.BEFNLocalPosters&&window.BEFNLocalPosters[id])||null})+updatedLine());
- }
- if(!stories.length)return renderFrame('<div class="np"><header class="np-head"><h1>Home</h1></header><p role="status" class="front-loading">'+(desk.articles.length?'No verified stories available for this sport yet.':'Checking the latest fight news…')+'</p></div>');
- const sumo=['all','sumo'].includes(activeSport())?window.BEFNNewsPage.usableLanguageStories(desk.language,'sumo'):[];
- return renderFrame(window.BEFNLanding.build({lead:leads[0]&&leads[0].story,stories,sumo,sumoHref:'sumo.html',events:landing.events,results:landing.results,cutouts:landing.cutouts,posters:window.BEFNLocalPosters||null,videos:landing.videos,now:Date.now()},h)+updatedLine());
+ return renderFrame('<p class="front-loading" role="status">Loading the latest fights…</p>');
 }
 const agoText=iso=>{const t=Date.parse(iso);if(!Number.isFinite(t))return '';const m=Math.max(0,Math.floor((Date.now()-t)/60000));return m<1?'just now':m<60?m+' min ago':m<48*60?Math.floor(m/60)+' h ago':Math.floor(m/1440)+' days ago'};
 const updatedLine=()=>desk.lastSuccessfulAt&&agoText(desk.lastSuccessfulAt)?'<p class="np-updated" data-updated-at="'+esc(desk.lastSuccessfulAt)+'">Updated <span>'+esc(agoText(desk.lastSuccessfulAt))+'</span></p>':'';
@@ -1358,7 +1328,7 @@ if(location.hash.startsWith('#fighter/')){const fid=decodeURIComponent(location.
  if(pageShown&&main.children.length){openFighter(fid);return;}
  const sp=fighterSport(fid);
  if(sp&&activeSport()!==sp&&window.BEFNSport?.set){window.BEFNSport.set(sp);if(activeSport()===sp)return;}
- key='fighters';pageHash='#fighters';}else if(dialog?.open){/* Back, or a tab, leaves the profile: close it so it does not sit over the new page. */pendingFighter='';shownFighterId='';fighterOpener=null;dialog.close?.();if(dialog.open)dialog.removeAttribute('open');}const fr=window.BEFNFightsRoute&&window.BEFNFightsRoute.parse(location.hash);if(fr){fightDesk.view=fr.view;fightDesk.liveId=fr.view==='live'?fr.id||'':'';fightDesk.resultId=fr.view==='results'?fr.id||'':'';if(location.hash!==fr.canonical)history.replaceState(null,'',fr.canonical);key='fights';}const all=['home','news','champions','fighters','leaderboards','social','fights','highlights','analysis','predictions'];if(!all.includes(key))key='home';/* The front page is the only all-sports page (owner, 28 Nov 2026): a section opened with "all" moves to the last sport; the sport change re-runs navigate(). */if(key!=='home'&&activeSport()==='all'&&window.BEFNSport?.last){window.BEFNSport.set(window.BEFNSport.last());if(activeSport()!=='all')return;}const pages={home:renderLanding,news:renderHome,champions:renderChampions,fighters:renderFighters,leaderboards:renderLeaderboards,social:renderSocial,fights:renderFights,highlights:renderHighlights,analysis:renderAnalysis,predictions:renderPredictions};const sub=document.getElementById('sh-sub');if(sub)sub.innerHTML=subNavHTML(key);main.innerHTML=pages[key]();syncFighterPortraits(main);if(key==='highlights')window.FightFilm.load();hydrateTalkEmbeds();document.querySelectorAll('[data-nav]').forEach(x=>{const yes=x.dataset.nav===(navGroup[key]||key)&&!(key==='home'&&activeSport()==='all');x.classList.toggle('active',yes);if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(location.hash.startsWith('#fighter/')){openFighter(decodeURIComponent(location.hash.slice(9)))}else pageHash=location.hash||'#home';pageShown=true;window.scrollTo({top:0,behavior:'instant'});hydrateMissingPortraits().catch(()=>{});if(key==='social'&&!liveTalk.loading&&Date.now()-liveTalk.lastAttempt>10*60*1000)loadLiveTalk().catch(()=>{});}
+ key='fighters';pageHash='#fighters';}else if(dialog?.open){/* Back, or a tab, leaves the profile: close it so it does not sit over the new page. */pendingFighter='';shownFighterId='';fighterOpener=null;dialog.close?.();if(dialog.open)dialog.removeAttribute('open');}const fr=window.BEFNFightsRoute&&window.BEFNFightsRoute.parse(location.hash);if(fr){fightDesk.view=fr.view;fightDesk.liveId=fr.view==='live'?fr.id||'':'';fightDesk.resultId=fr.view==='results'?fr.id||'':'';if(location.hash!==fr.canonical)history.replaceState(null,'',fr.canonical);key='fights';}const all=['home','news','champions','fighters','leaderboards','social','fights','highlights','analysis','predictions'];if(!all.includes(key))key='home';const pages={home:renderLanding,news:renderHome,champions:renderChampions,fighters:renderFighters,leaderboards:renderLeaderboards,social:renderSocial,fights:renderFights,highlights:renderHighlights,analysis:renderAnalysis,predictions:renderPredictions};const sub=document.getElementById('sh-sub');if(sub)sub.innerHTML=subNavHTML(key);main.innerHTML=pages[key]();syncFighterPortraits(main);if(key==='highlights')window.FightFilm.load();hydrateTalkEmbeds();document.querySelectorAll('[data-nav]').forEach(x=>{const yes=x.dataset.nav===(navGroup[key]||key);x.classList.toggle('active',yes);if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(location.hash.startsWith('#fighter/')){openFighter(decodeURIComponent(location.hash.slice(9)))}else pageHash=location.hash||'#home';pageShown=true;window.scrollTo({top:0,behavior:'instant'});hydrateMissingPortraits().catch(()=>{});if(key==='social'&&!liveTalk.loading&&Date.now()-liveTalk.lastAttempt>10*60*1000)loadLiveTalk().catch(()=>{});}
 document.addEventListener('click',e=>{
  const fightButton=e.target.closest('button[data-fights-view],button[data-fights-promotion]');
  if(fightButton){

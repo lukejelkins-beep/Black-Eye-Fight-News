@@ -281,7 +281,7 @@
 <link rel="stylesheet" href="assets/notifications.css?v=20261108-alerts1">
 <script src="assets/push-config.js?v=20261108-alerts1" defer></script>
 <script src="assets/notifications.js?v=20261118-sponsor1-alerts1" defer></script>
-<script src="assets/nav-icons.js?v=20261201-ic1" defer></script><script src="assets/mobile-app.js?v=20261201-ic1" defer></script><script src="assets/phone-nav.js?v=20261201-nav2" defer></script>
+<script src="assets/nav-icons.js?v=20261202-nofront1" defer></script><script src="assets/mobile-app.js?v=20261202-nofront1" defer></script><script src="assets/phone-nav.js?v=20261202-nofront1" defer></script>
 <style id="black-eye-fight-news-identity-20261108">
 .masthead{background:#000;min-height:0;padding:4px 4.2vw;justify-content:flex-start}
 .masthead .brand{display:inline-flex;align-items:center;max-width:100%;text-decoration:none;line-height:1}
@@ -517,7 +517,7 @@ html,body{max-width:100%;overflow-x:clip}
 </style>
 <link rel="stylesheet" href="/assets/compact-discipline-logos.css?v=20261109-small-logos1">
 <link rel="stylesheet" href="/assets/global-sport-v1.0.3.css?v=103b">
-<script src="/assets/global-sport-v1.0.3.js?v=103b-url1-sf2"></script>
+<script src="/assets/global-sport-v1.0.3.js?v=103b-url1-sf2-nofront1"></script>
 <meta name="application-version" content="1.0.4">
 <link rel="stylesheet" href="/assets/promotion-coverage.css?v=20261109-scope1">
 <script src="/assets/promotion-coverage.js?v=20261110-syntaxfix2"></script>
@@ -526,11 +526,11 @@ html,body{max-width:100%;overflow-x:clip}
 <link rel="stylesheet" href="assets/ufc-stat-leaderboards.css?v=20261201-xc3-ret4-ui1-d3">
 <link rel="stylesheet" href="assets/fighter-profile-v3-layout-preview.css?v=20261113-release">
 <link rel="stylesheet" href="assets/fighter-profile-pro.css?v=20261124-heroband1-tidy1-pr1-std2">
-<link rel="stylesheet" href="assets/site-header.css?v=20261201-ic2">
+<link rel="stylesheet" href="assets/site-header.css?v=20261202-nofront1">
 <link rel="stylesheet" href="assets/fights-page.css?v=20261201-cardsrc-reasons2">
-<link rel="stylesheet" href="assets/landing-page.css?v=20261122-film1-std2">
-<link rel="stylesheet" href="assets/sport-overview.css?v=20261201-ovufc-ovfirst-std2-mt2-edge1">
-<link rel="stylesheet" href="assets/motion-depth.css?v=20261129-md1">
+<link rel="stylesheet" href="assets/sport-overview.css?v=20261202-nofront1">
+<link rel="stylesheet" href="assets/also-this-week.css?v=20261202-nofront1">
+<link rel="stylesheet" href="assets/motion-depth.css?v=20261202-nofront1">
 <script src="assets/motion-reveal.js?v=20261129-md1" defer></script>
 <link rel="stylesheet" href="assets/fighters-page.css?v=20261121-fi1">
 <link rel="stylesheet" href="assets/fighters-hub.css?v=20261125-hub4-lb2-lb4-cf1-std2-m8-sh1">
@@ -576,11 +576,11 @@ html,body{max-width:100%;overflow-x:clip}
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
-<!-- Sport first, then section (owner, 23 Nov 2026): the top bar chooses the area (the logo is the
-     all-sports front page), the row below holds that area's sections. On a phone the sports sit in
+<!-- Sport first, then section (owner, 23 Nov 2026): the top bar chooses the area (the logo opens the
+     current sport's Overview; there is no all-sports page since 2 Dec 2026), the row below holds that area's sections. On a phone the sports sit in
      the row under the masthead and the sections in the bottom tab bar (assets/mobile-app.js). -->
 <header class="sh">
-  <a href="#home" class="sh-brand" data-area="all" aria-label="Black Eye Fight News home, all sports">Black Eye<br>Fight News</a>
+  <a href="#home" class="sh-brand" data-home aria-label="Black Eye Fight News: this sport’s overview">Black Eye<br>Fight News</a>
   <div class="navrail">
     <nav class="mainnav sh-areas" aria-label="Sports">
       <a href="#home" data-area="boxing">Boxing</a><a href="#home" data-area="mma">MMA</a><a href="sumo.html" data-area-link="sumo">Sumo</a>
@@ -589,8 +589,8 @@ html,body{max-width:100%;overflow-x:clip}
 </header>
 <div class="sh-sports" data-area-row>
   <nav class="sh-sections" aria-label="Sections">
-    <span class="sh-area-name" data-area-name>All sports</span>
-    <a href="#home" data-nav="home" data-section-label>Front page</a><a href="#news" data-nav="news">News</a><a href="#fights" data-nav="fights">Fights</a><a href="#fighters" data-nav="fighters">Fighters</a><a href="#analysis" data-nav="analysis">Analysis</a><a href="#social" data-nav="social">Fight Talk</a>
+    <span class="sh-area-name" data-area-name></span>
+    <a href="#home" data-nav="home">Overview</a><a href="#news" data-nav="news">News</a><a href="#fights" data-nav="fights">Fights</a><a href="#fighters" data-nav="fighters">Fighters</a><a href="#analysis" data-nav="analysis">Analysis</a><a href="#social" data-nav="social">Fight Talk</a>
   </nav>
   <nav class="sh-sports-group sh-areas-phone" aria-label="Sports">
     <a href="#home" data-area="boxing">Boxing</a><a href="#home" data-area="mma">MMA</a><a class="sh-sport-link" href="sumo.html" data-area-link="sumo">Sumo</a>
@@ -605,7 +605,7 @@ html,body{max-width:100%;overflow-x:clip}
 </footer>
 <dialog id="fighterDialog" class="fighter-dialog" aria-label="Fighter profile"><div id="fighter-dialog-content"></div></dialog>
 <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
-<script src="assets/news-page.js?v=20261119-np1"></script><script src="assets/news-front.js?v=20261201-names-ovufc-ovfirst-qt1-nf1-ph1-np2"></script><script src="assets/landing.js?v=20261124-film1-mc1-oldcut1"></script><script src="assets/sport-overview.js?v=20261201-names-ovufc-ovfirst-polish1-std2-qt1-mt2-live1-oldcut1-po1-edge1"></script><script src="assets/fights-route.js?v=20261124-d02-live1-edge1"></script><script src="assets/app-inline-1.js?v=20261129-mma3"></script><script src="assets/talk-status.js?v=20261125-a05"></script><script src="assets/fighter-credentials.js?v=20261130-hon1-medal1"></script><script src="assets/amateur-credentials.js?v=20261130-hon1-medal1"></script><script src="assets/fighter-finish-clips.js?v=20261125-fc2-yr1"></script><script src="assets/fighter-profile-a.js?v=20261130-ret3-yr1-std1b-m8-qt1-medal1"></script><script src="assets/app-inline-2.js?v=20261201-ufc1-ovufc-ovfirst-tk2-polish1-std2-ph1-live1-oldcut1-po1-edge1"></script>
+<script src="assets/news-page.js?v=20261119-np1"></script><script src="assets/news-front.js?v=20261201-names-ovufc-ovfirst-qt1-nf1-ph1-np2"></script><script src="assets/landing.js?v=20261202-nofront1"></script><script src="assets/sport-overview.js?v=20261202-nofront1"></script><script src="assets/also-this-week.js?v=20261202-nofront1"></script><script src="assets/fights-route.js?v=20261124-d02-live1-edge1"></script><script src="assets/app-inline-1.js?v=20261129-mma3"></script><script src="assets/talk-status.js?v=20261125-a05"></script><script src="assets/fighter-credentials.js?v=20261130-hon1-medal1"></script><script src="assets/amateur-credentials.js?v=20261130-hon1-medal1"></script><script src="assets/fighter-finish-clips.js?v=20261125-fc2-yr1"></script><script src="assets/fighter-profile-a.js?v=20261130-ret3-yr1-std1b-m8-qt1-medal1"></script><script src="assets/app-inline-2.js?v=20261202-nofront1"></script>
 <script src="assets/scout-intelligence.js?v=20261118-editor1" defer></script>
 <script src="assets/ufcalendar-evidence.js?v=20261118-sponsor1" defer></script>
 <script src="assets/fighter-power-index.js?v=20261124-hub1" defer></script>

@@ -1,6 +1,6 @@
 /* Sumo area navigation (owner, 23 Nov 2026: sport first, then section; Sumo uses the same sections).
    The header markup is in each sumo page. This script:
-   - saves the sport when Boxing, MMA or the logo is chosen, so the main site opens in that area;
+   - records Sumo as the last sport, and saves the sport when Boxing or MMA is chosen, so the main site opens in that area;
    - marks the current section (Overview, Fights, Fighters, Analysis) and shows only that
      section's sumo pages in the row below it;
    - builds the phone bottom tab bar, matching the main site and the desktop section row: Overview, News,
@@ -9,6 +9,9 @@
 (() => {
   'use strict';
   const KEY = 'befn-selected-sport-v1.0.3';
+  /* Sumo is now the reader's last sport, so opening the site itself lands on Sumo's Overview
+     (owner, 2 Dec 2026: the all-sports front page is retired; assets/global-sport-v1.0.3.js). */
+  try { localStorage.setItem('befn-last-sport-v1', 'sumo'); } catch (_) { /* private mode */ }
   const SECTIONS = [
     ['overview', 'Overview', 'sumo.html#home', 'home'],
     ['news', 'News', 'index.html#news/sumo', 'news'],
@@ -67,7 +70,7 @@
     }
   }
 
-  /* Boxing, MMA and the logo belong to the main site: save the choice, then follow the link. */
+  /* Boxing and MMA belong to the main site: save the choice, then follow the link. */
   document.addEventListener('click', event => {
     const link = event.target.closest && event.target.closest('a[data-area]');
     if (!link) return;

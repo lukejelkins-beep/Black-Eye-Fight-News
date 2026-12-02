@@ -33,14 +33,11 @@ assert.match(page, /<span class="nwa-sport nwa-sp-boxing">Boxing<\/span><span cl
 assert.ok(page.includes('>' + title + '</h3>'), 'The headline is shown as published');
 assert.equal((page.match(/<time datetime="2026-11-30T10/g) || []).length, 2, 'Every story has its date');
 
-// Overview and front page cards: promotion or sport, publisher, date.
+// Overview cards: promotion or sport, publisher, date.
 const ctx = { area: 'mma', now: Date.parse('2026-11-30T12:00:00Z'), events: [], results: { results: [], events: [] }, stories: [st('mma', title), st('mma', 'Video: slam knockout')] };
 const ov = O.build(ctx, h);
 assert.match(ov, /<span class="sov-ev">UFC · Sherdog · [A-Z][a-z]{2} 30 Nov<\/span><strong>Unbeaten heavyweight’s fight disappears from UFC lineup<\/strong>/);
 assert.match(ov, /<span class="sov-ev">MMA · Sherdog · [A-Z][a-z]{2} 30 Nov<\/span>/, 'No promotion named: the sport');
-const fp = O.buildFront(Object.assign({}, ctx, { heroOrder: ['mma', 'boxing', 'sumo'] }), h);
-assert.match(fp, /fp-mma">MMA<\/span><span class="sov-ev">UFC · Sherdog · [A-Z][a-z]{2} 30 Nov<\/span>/);
-assert.match(fp, /fp-mma">MMA<\/span><span class="sov-ev">Sherdog · [A-Z][a-z]{2} 30 Nov<\/span>/, 'The front page tag already names the sport');
 
 // Related news on profiles and cards.
 const rn = RN.relatedHTML([{ story: st('mma', 'Navajo Stirling at UFC 335'), matched: ['Navajo Stirling'] }, { story: st('boxing', 'Fury talks'), matched: ['Tyson Fury'] }], h);

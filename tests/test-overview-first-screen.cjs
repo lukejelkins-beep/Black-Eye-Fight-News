@@ -32,6 +32,4 @@ assert.ok(order(html, ['Agit Kabayel beat Nelson Hysa', '<h1>Azim vs Valenzuela'
 assert.equal((html.match(/<section class="sov-hero/g) || []).length, 2);
 assert.ok((html.match(/Also coming up/g) || []).length <= 1, '"Also coming up" appears once at most, on the first hero');
 
-// The all-sports front page is unchanged.
-assert.doesNotMatch(O.buildFront(Object.assign({ now: Date.parse('2026-11-30T06:00:00Z'), heroOrder: ['mma', 'boxing', 'sumo'] }, base), h), /sov-last/);
 console.log('Overview top: latest result strip, next card hero, biggest fight hero, on boxing and MMA passed');
