@@ -1,6 +1,6 @@
 # Photo runner getty-boxers-20261202
 
-Added 151 photographs. Contact sheet: `contact.png`; their cut-outs: `cutouts.png`.
+Added 147 photographs. Contact sheet: `contact.png`; their cut-outs: `cutouts.png`.
 
 | Fighter | Sport | Credit | Source | Rights |
 | --- | --- | --- | --- | --- |
@@ -32,7 +32,6 @@ Added 151 photographs. Contact sheet: `contact.png`; their cut-outs: `cutouts.pn
 | Callum Walsh | boxing | Getty Images / Todd Lussier | https://www.gettyimages.com.au/detail/news-photo/callum-walsh-poses-for-a-portrait-backstage-during-the-news-photo/2235304788 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Can Xu | boxing | Getty Images / Leigh Dawney | https://www.gettyimages.com.au/detail/news-photo/can-xu-poses-at-the-matchroom-fight-camp-weigh-in-on-july-news-photo/1234319527 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Charles Conwell | boxing | Getty Images / Cris Esqueda/Golden Boy | https://www.gettyimages.com.au/detail/news-photo/charles-conwell-poses-for-a-photo-during-a-weigh-in-at-news-photo/2149311921 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
-| Charly Suarez | boxing | Getty Images / ROSLAN RAHMAN | https://www.gettyimages.com.au/detail/news-photo/philippines-charly-suarez-celebrates-defeating-uzbekistans-news-photo/456018078 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Cheavon Clarke | boxing | Getty Images / James Chance | https://www.gettyimages.com.au/detail/news-photo/cheavon-clarke-poses-for-a-portrait-during-the-team-gb-news-photo/1283447706 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Connal McDonald | boxing | Getty Images / Ed Mulholland/Zuffa Boxing | https://www.gettyimages.com.au/detail/news-photo/connal-mcdonald-poses-on-the-scale-at-the-zuffa-boxing-12-news-photo/2303354967 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Connor Goulding | boxing | Getty Images / Mark Robinson | https://www.gettyimages.com.au/detail/news-photo/chris-mulunda-celebrates-his-victory-against-connor-news-photo/2279542581 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
@@ -50,7 +49,6 @@ Added 151 photographs. Contact sheet: `contact.png`; their cut-outs: `cutouts.pn
 | Erislandy Lara | boxing | Getty Images / Steve Marcus | https://www.gettyimages.com.au/detail/news-photo/middleweight-champion-erislandy-lara-poses-with-his-belt-news-photo/2126834242 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Federico Pacheco | boxing | Getty Images / Cris Esqueda/Golden Boy | https://www.gettyimages.com.au/detail/news-photo/federico-pacheco-walks-back-to-his-corner-during-his-bout-news-photo/2305144039 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Floyd Schofield | boxing | Getty Images / Cris Esqueda/Golden Boy | https://www.gettyimages.com.au/detail/news-photo/floyd-schofield-looks-on-during-a-press-conference-prior-to-news-photo/2299264855 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
-| Francis Hogan | boxing | Getty Images / Boston Globe | https://www.gettyimages.com.au/detail/news-photo/boston-ma-boston-ma-4-4-24-dorchester-native-francis-hogan-news-photo/2133937536 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Freudis Rojas | boxing | Getty Images / Steve Marcus | https://www.gettyimages.com.au/detail/news-photo/freudis-rojas-jr-arrives-for-a-welterweight-bout-against-news-photo/2206455830 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Gabriel Gollaz Valenzuela | boxing | Getty Images / Hector Vivas | https://www.gettyimages.com.au/detail/news-photo/gabriel-gollaz-valenzuela-poses-during-a-ceremonial-weigh-news-photo/1487835703 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Gary Antuanne Russell | boxing | Getty Images / The Washington Post | https://www.gettyimages.com.au/detail/news-photo/olympic-boxer-gary-antuanne-russell-poses-for-a-portrait-news-photo/583504790 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
@@ -125,7 +123,6 @@ Added 151 photographs. Contact sheet: `contact.png`; their cut-outs: `cutouts.pn
 | Ramon Cardenas | boxing | Getty Images / Steve Marcus | https://www.gettyimages.com.au/detail/news-photo/ramon-cardenas-stands-onstage-during-an-official-weigh-in-news-photo/2213245900 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Rayan Awaji | boxing | Getty Images / Mark Robinson/Zuffa Boxing | https://www.gettyimages.com.au/detail/news-photo/rayan-awaji-poses-for-a-photo-during-the-zuffa-boxing-13-news-photo/2304588925 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Reese Lynch | boxing | Getty Images / Craig Williamson - SNS Group | https://www.gettyimages.com.au/detail/news-photo/reese-lynch-during-a-weigh-in-ahead-of-the-final-eliminator-news-photo/2271054500 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
-| Reito Tsutsumi | boxing | Getty Images / Mark Robinson | https://www.gettyimages.com.au/detail/news-photo/raymundo-rojas-and-reito-tsutsumi-weigh-in-ahead-of-their-news-photo/2302212545 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Robeisy Ramirez | boxing | Getty Images / Paul Devlin - SNS Group | https://www.gettyimages.com.au/detail/news-photo/robeisy-ramirez-during-the-josh-taylor-vs-jack-catterall-news-photo/1238752546 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Roberto Gomez | boxing | Getty Images / Cris Esqueda/Golden Boy | https://www.gettyimages.com.au/detail/news-photo/roberto-gomezfaces-the-media-on-september-15-2023-in-news-photo/1697459191 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Roberto Valenzuela Jr. | boxing | Getty Images / Omar Vega | https://www.gettyimages.com.au/detail/news-photo/roberto-valenzuela-jr-celebrates-after-winning-his-super-news-photo/2250425025 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
@@ -151,8 +148,14 @@ Added 151 photographs. Contact sheet: `contact.png`; their cut-outs: `cutouts.pn
 | Victor Adis-Iosifidis | boxing | Getty Images / Morgan Hancock | https://www.gettyimages.com.au/detail/news-photo/victor-adis-iosifidis-flexes-during-the-weigh-in-at-pullman-news-photo/2305486502 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Vinnie Kemp | boxing | Getty Images / Ed Mulholland/Zuffa Boxing | https://www.gettyimages.com.au/detail/news-photo/vinnie-kemp-poses-on-the-scale-at-the-zuffa-boxing-12-news-photo/2303357361 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Vito Mielnicki Jr. | boxing | Getty Images / Richard Pelham | https://www.gettyimages.com.au/detail/news-photo/vito-mielnicki-jr-poses-after-defeating-samuel-nmomah-by-news-photo/2247987171 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
-| Willy Gilheaney | boxing | Getty Images / Huw Fairclough | https://www.gettyimages.com.au/detail/news-photo/willy-gilheaney-is-interviewed-at-weigh-in-ahead-of-his-news-photo/2305921048 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Willy Hutchinson | boxing | Getty Images / Charlie Crowhurst | https://www.gettyimages.com.au/detail/news-photo/willy-hutchinson-poses-for-a-photo-on-a-balcony-overlooking-news-photo/918653008 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Zach Parker | boxing | Getty Images / Paul Devlin - SNS Group | https://www.gettyimages.com.au/detail/news-photo/vs-steven-crambert-sse-hydro-glasgow-zach-parker-celebrates-news-photo/1295214933 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
 | Zak Miller | boxing | Getty Images / Martin Rickett - PA Images | https://www.gettyimages.com.au/detail/news-photo/zak-miller-during-the-weigh-in-at-freight-island-manchester-news-photo/2303346559 | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted |
+
+Rejected by eye (recorded so they are not fetched again):
+
+- Charly Suarez (boxing): referee and two boxers in shot so the photo does not show which is him
+- Francis Hogan (boxing): face turned away from the camera
+- Reito Tsutsumi (boxing): small figure in a weigh-in group shot behind a banner
+- Willy Gilheaney (boxing): three people in shot so the photo does not show which is him
 
