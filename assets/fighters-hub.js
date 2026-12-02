@@ -25,15 +25,14 @@
  function loadFormer(){
   if(st.former||st.formerLoading)return;
   st.formerLoading=true;
-  // former-search.json (scripts/build-ufc-stats.py) adds each one's BEFN score and Form score after their last UFC
-  // fight, so their rows read like current fighters' (owner, 2 Dec 2026: "use the same format for these people").
+  // former-search.json (scripts/build-ufc-stats.py) adds each one's BEFN score after their last UFC fight.
   const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
   Promise.all([get("data/ufc-stats/alltime.json"),get("data/ufc-stats/former-search.json")]).then(([d,sc])=>{
    const scores=sc?.fighters||{};
    const active=new Set(Object.values(st.data?.fighters||{}).map(f=>f.slug));
    st.former=(d?.fighters||[]).filter(r=>Array.isArray(r)&&r[0]&&r[1]&&!r[3]&&!active.has(r[0]))
     .map(r=>({slug:r[0],name:r[1],division:r[2],lastYear:r[4],record:r[5],former:true,
-     overall:scores[r[0]]?.[0]??null,lastForm:scores[r[0]]?.[1]??null}));
+     overall:scores[r[0]]?.[0]??null}));
    st.formerLoading=false;
    document.querySelectorAll("[data-befn-fighters-hub] [data-fh-results]").forEach(b=>{b.innerHTML=resultsHTML();});
   });
@@ -51,10 +50,13 @@
    '<span class="fh-hit-num"><b class="fh-red">'+form(f)+'</b><small>form</small></span><span class="fh-hit-num"><b>'+ovr(f)+'</b><small>rating</small></span></a></li>').join("")+"</ul>"+
    (hits.length>12?'<p class="fh-note">'+hits.length+' matches; showing 12. Type more of the name.</p>':"");
  }
+ // Owner, 2 Dec 2026: a former fighter reads like the leaderboards: name, then "(r. 2015)" for the year of their last
+ // UFC fight, and the rating after that fight. No Form: it describes recent results, which a former fighter has none of.
  function formerHit(f){
-  return '<li><a href="'+url(f)+'"><span class="fh-hit-body"><b>'+esc(f.name)+'</b>'+
-   '<span class="fh-meta">'+esc(SHORT(f.division)||"")+(SHORT(f.division)?" · ":"")+"Former"+(f.lastYear?" · last UFC fight "+esc(f.lastYear):"")+(rec(f)?" · "+rec(f):"")+'</span></span>'+
-   '<span class="fh-hit-num"><b class="fh-red">'+(Number.isFinite(f.lastForm)?String(Math.max(1,Math.min(99,Math.round(f.lastForm)))):"–")+'</b><small>form</small></span>'+
+  const r=Number.isInteger(f.lastYear)?' <span class="befn-retired" title="Last UFC fight in '+f.lastYear+'">(r. '+f.lastYear+')</span>':"";
+  return '<li><a href="'+url(f)+'"><span class="fh-hit-body"><b>'+esc(f.name)+r+'</b>'+
+   '<span class="fh-meta">'+esc(SHORT(f.division)||"")+(SHORT(f.division)&&rec(f)?" · ":"")+rec(f)+'</span></span>'+
+   '<span class="fh-hit-num" aria-hidden="true"></span>'+
    '<span class="fh-hit-num"><b>'+(f.overall==null?"–":ovr(f))+'</b><small>rating</small></span></a></li>';
  }
  // Top 15 sort (owner, 28 Nov 2026: "when looking at champ and top 15 can we sort the columns?").

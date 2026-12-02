@@ -1310,17 +1310,16 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
 
 
 def write_former_search_index(out_dir: Path, as_of: dt.date) -> None:
-    """data/ufc-stats/former-search.json: the BEFN score and Form score after each departed fighter's last UFC fight,
-    read from their departed/<slug>.json, so the Fighters hub search (assets/fighters-hub.js) can show former fighters
-    in the same format as current ones without loading 1,600+ profile files (owner, 2 Dec 2026)."""
+    """data/ufc-stats/former-search.json: the BEFN score after each departed fighter's last UFC fight, read from their
+    departed/<slug>.json, so the Fighters hub search (assets/fighters-hub.js) can show it beside "(r. <year>)" without
+    loading 1,600+ profile files (owner, 2 Dec 2026)."""
     out = {}
     for p in sorted((out_dir / "departed").glob("*.json")):
-        r = (json.loads(p.read_text(encoding="utf-8")).get("ratings") or {})
-        overall, form = r.get("overall"), (r.get("form") or {}).get("score")
-        if overall is not None or form is not None:
-            out[p.stem] = [overall, form]
+        overall = (json.loads(p.read_text(encoding="utf-8")).get("ratings") or {}).get("overall")
+        if overall is not None:
+            out[p.stem] = [overall]
     (out_dir / "former-search.json").write_text(json.dumps(
-        {"schema": SCHEMA, "asOf": as_of.isoformat(), "fields": ["overall", "form"], "fighters": out},
+        {"schema": SCHEMA, "asOf": as_of.isoformat(), "fields": ["overall"], "fighters": out},
         separators=(",", ":"), sort_keys=True), encoding="utf-8")
 
 
