@@ -2,6 +2,11 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-02 — Fighters hub search finds every UFC fighter since 2000
+- **Owner** (2 Dec 2026): the MMA Fighters search should find every UFC fighter since UFC 28 (Nov 2000), not only the current roster (asked after "Quinton Jackson" found nothing). Chose to show former fighters marked "Former" in the same result list.
+- **How** (`assets/fighters-hub.js`): the first search loads `data/ufc-stats/alltime.json` once and adds the 1,674 fighters who are not on the current roster. A former fighter's row reads division · Former · last UFC fight year · UFC record since 2000, with "–" for Form and rating, and opens the existing `#fighter/ufc--<slug>` profile (built from `data/ufc-stats/departed/`). Current fighters still sort first among equal matches. Placeholder now reads "Find any UFC fighter since 2000". No new colours or styles.
+- **Checked**: headless Chrome at 390 and 1280 px: "jackson" lists the three current Jacksons, then Eugene, Jeremy, Mike and Quinton Jackson; tapping Quinton Jackson opens his profile (Former UFC champion, 8–5 UFC record since 2000). No page errors. Not checked: Safari or a real phone; searching by nickname (e.g. "Rampage") still finds nothing.
+
 ## 2026-12-02 — The all-sports front page is retired; every visit opens a sport's Overview
 - **Owner** (2 Dec 2026): retire the all-sports front page (the cross-sport hero, "Pick a sport", mixed Latest results and Latest news). **Replaces the 28 Nov rule "the front page is the only all-sports page"**: there is now no all-sports page at all.
 - **Routing** (`assets/global-sport-v1.0.3.js`, in `<head>`, so it is decided before anything is drawn): opening the site with no route, an old `#home` link, an old `?sport=all` link, or the installed app (manifest `start_url` is now `/`; its `id` stays `/`, so installed apps stay the same app) shows the reader's last sport's Overview, kept as `befn-last-sport-v1` (MMA on a first visit), and the address gains `?sport=`. A saved "all" counts as no choice. Sumo pages now record Sumo as the last sport (`assets/sumo-site-nav.js`), so a Sumo reader opening the site goes straight to `sumo.html#home`; reading Sumo news (`index.html#news/sumo`) keeps Sumo as the last sport. A section link or an explicit `?sport=` never redirects.

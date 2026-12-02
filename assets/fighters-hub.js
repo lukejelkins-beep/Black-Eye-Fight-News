@@ -17,19 +17,39 @@
  const STAGE={"Champion":"is-champion","Title contender":"is-title","Contender":"is-contender","Slipping":"is-slipping",
   "Rising star":"is-rising","Prospect":"is-prospect","Breakout":"is-breakout","Established":"is-established",
   "Inactive":"is-inactive"};
- const st={data:null,cuts:null,view:"overall",sex:"men",loading:false,sort:{key:"rank",dir:1},q:""};
+ const st={data:null,cuts:null,view:"overall",sex:"men",loading:false,sort:{key:"rank",dir:1},q:"",former:null,formerLoading:false};
  // Search inside the hub (owner, 28 Nov 2026): every fighter in the Form file, matched as you type; no page change.
+ // Owner, 2 Dec 2026: search also finds every former UFC fighter since UFC 28 (Nov 2000), e.g. Quinton Jackson. They come
+ // from data/ufc-stats/alltime.json (rows: slug, name, divisionSlug, active, lastYear, [W,L,D,NC]), loaded on the first
+ // search only, and every one has a profile file in data/ufc-stats/departed/.
+ function loadFormer(){
+  if(st.former||st.formerLoading)return;
+  st.formerLoading=true;
+  fetch("data/ufc-stats/alltime.json").then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+   const active=new Set(Object.values(st.data?.fighters||{}).map(f=>f.slug));
+   st.former=(d?.fighters||[]).filter(r=>Array.isArray(r)&&r[0]&&r[1]&&!r[3]&&!active.has(r[0]))
+    .map(r=>({slug:r[0],name:r[1],division:r[2],lastYear:r[4],record:r[5],former:true}));
+   st.formerLoading=false;
+   document.querySelectorAll("[data-befn-fighters-hub] [data-fh-results]").forEach(b=>{b.innerHTML=resultsHTML();});
+  });
+ }
  const fold=v=>String(v||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  function resultsHTML(){
   const q=fold(st.q);
   if(q.length<2||!st.data)return "";
-  const hits=Object.values(st.data.fighters).filter(f=>fold(f.name).includes(q))
-   .sort((a,b)=>(fold(a.name).startsWith(q)?0:1)-(fold(b.name).startsWith(q)?0:1)||(a.rank??99)-(b.rank??99)||a.name.localeCompare(b.name));
-  if(!hits.length)return '<p class="fh-note">No UFC fighter matches “'+esc(st.q)+'”.</p>';
-  return '<ul class="fh-hits">'+hits.slice(0,12).map(f=>'<li><a href="'+url(f)+'"><span class="fh-hit-body"><b>'+esc(f.name)+'</b>'+
+  loadFormer();
+  const hits=Object.values(st.data.fighters).concat(st.former||[]).filter(f=>fold(f.name).includes(q))
+   .sort((a,b)=>(fold(a.name).startsWith(q)?0:1)-(fold(b.name).startsWith(q)?0:1)||(a.rank??99)-(b.rank??99)||(a.former?1:0)-(b.former?1:0)||a.name.localeCompare(b.name));
+  if(!hits.length)return st.formerLoading?'<p class="fh-note">Searching every UFC fighter since 2000…</p>':'<p class="fh-note">No UFC fighter matches “'+esc(st.q)+'”.</p>';
+  return '<ul class="fh-hits">'+hits.slice(0,12).map(f=>f.former?formerHit(f):'<li><a href="'+url(f)+'"><span class="fh-hit-body"><b>'+esc(f.name)+'</b>'+
    '<span class="fh-meta">'+esc(SHORT(f.division)||"")+(f.champion?" · Champion":f.rank?" · #"+f.rank:"")+(rec(f)?" · "+rec(f):"")+'</span></span>'+
    '<span class="fh-hit-num"><b class="fh-red">'+form(f)+'</b><small>form</small></span><span class="fh-hit-num"><b>'+ovr(f)+'</b><small>rating</small></span></a></li>').join("")+"</ul>"+
    (hits.length>12?'<p class="fh-note">'+hits.length+' matches; showing 12. Type more of the name.</p>':"");
+ }
+ function formerHit(f){
+  return '<li><a href="'+url(f)+'"><span class="fh-hit-body"><b>'+esc(f.name)+'</b>'+
+   '<span class="fh-meta">'+esc(SHORT(f.division)||"")+(SHORT(f.division)?" · ":"")+"Former"+(f.lastYear?" · last UFC fight "+esc(f.lastYear):"")+(rec(f)?" · "+rec(f):"")+'</span></span>'+
+   '<span class="fh-hit-num"><b>–</b><small>form</small></span><span class="fh-hit-num"><b>–</b><small>rating</small></span></a></li>';
  }
  // Top 15 sort (owner, 28 Nov 2026: "when looking at champ and top 15 can we sort the columns?").
  // dir 1 is the natural order of each column: UFC rank and form rank low first, Form and Overall high first.
@@ -270,7 +290,7 @@
   const pills=[["overall","Score"],...DIVS.filter(([s])=>Object.values(d.fighters).some(f=>f.division===s&&(f.champion||f.rank)))];
   let h='<div class="fh-top"><h2>Fighters hub</h2><span class="fh-links"><a class="fh-find" href="#analysis" data-board-division="'+(st.view==="overall"?st.sex:esc(st.view))+'">Leaderboards&nbsp;›</a>'+
    '</span></div>'+
-   '<label class="fh-search"><span class="fh-sr">Find a UFC fighter</span><input type="search" data-fh-q autocomplete="off" placeholder="Find any of '+Object.keys(d.fighters).length+' UFC fighters" value="'+esc(st.q)+'"></label>'+
+   '<label class="fh-search"><span class="fh-sr">Find a UFC fighter</span><input type="search" data-fh-q autocomplete="off" placeholder="Find any UFC fighter since 2000" value="'+esc(st.q)+'"></label>'+
    '<div class="fh-results" data-fh-results aria-live="polite">'+resultsHTML()+'</div>'+
    '<nav class="fh-pills" aria-label="Divisions">'+pills.map(([s,n])=>'<button type="button" data-fh-div="'+s+'" aria-pressed="'+(st.view===s)+'">'+esc(n)+"</button>").join("")+"</nav>";
   if(st.view==="overall"){
