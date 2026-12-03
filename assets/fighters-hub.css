@@ -374,3 +374,10 @@
 
 /* The white division band runs the full width too, with its grey rule, so the top of the hub reads as two full bands. */
 .fh-pills{border-bottom:0;margin-bottom:1px;box-shadow:0 -100vmax 0 100vmax #fff,0 1px 0 100vmax #d4dce4;clip-path:inset(0 -100vmax -1px)}
+/* One control row (3 Dec 2026): Men / Women beside a division menu, replacing the division chips. */
+.fh-controls{justify-content:flex-start;flex-wrap:wrap}
+.fh-divsel{flex:1 1 160px;max-width:320px;position:relative}
+.fh-divsel select{width:100%;min-height:44px;padding:0 36px 0 14px;border:1px solid #c9ced4;border-radius:8px;background:#fff;color:var(--fh-ink);font:700 14px/1 Inter,system-ui,sans-serif;appearance:none;-webkit-appearance:none;cursor:pointer}
+.fh-divsel::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--fh-ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.fh-divsel select:focus-visible{outline:2px solid var(--fh-red);outline-offset:2px}
+.fh-champs .fa-ch-list{margin:0}

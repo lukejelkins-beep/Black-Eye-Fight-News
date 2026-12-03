@@ -2,6 +2,13 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-03 — UFC champions move to the Fighters hub; a division menu replaces the division chips
+- **Owner** (3 Dec 2026): "I also think the champion selector in analysis area should be in the fighters hub and I like the drop down box for divisions as its neater".
+- **Champions:** the "UFC champions" tile strip leaves MMA Analysis and opens the hub's overview, under the controls, showing the chosen sex's champions (8 men, 3 women today). Same tiles and code (`champStripHTML(..., {bare:true})` via `BEFNFightAnalysis.mmaChampTiles()`); each division name still opens that division in the hub.
+- **Division menu:** the row of division chips ("Score", Flyweight … Women's bantamweight) is replaced by one control row on every hub view: Men / Women, then a division menu ("All divisions" plus only that sex's divisions with a champion or ranked fighter). Choosing Men / Women returns to the overview; opening a division from a tile or a link sets Men / Women to match.
+- **Files:** `assets/fighters-hub.js`, `assets/fighters-hub.css`, `assets/fight-analysis.js`, `index.html` (versions), `tests/test-fight-analysis.cjs`. Tokens only (8 px radius, 44 px tap height); no new animation.
+- **Checked** in Chromium at 390 and 1280 px: overview (men and women), Women's flyweight via the menu, MMA Analysis without the strip; no page errors. `test-sport-first-nav.cjs` and `test-ufc-profile-visual.mjs` fail on the base branch too. Not checked: Safari, a real phone. — Claude
+
 ## 2026-12-03 — Fighters hub: less noise, a "How it's calculated" section, a full-width header band
 - **Owner** (3 Dec 2026, two phone screenshots): "Unnecessary info in places like the above - remove the noise and just have a calculations area where one can go and find out how its calculated"; "the top band with fighters hub and leaderboard should extend across the top of the app screen fully and above - also the search box is touching the white band below".
 - **Noise removed:** "Champions not included" beside Men / Women; the paragraph at the foot of the hub; the grey line under every leaderboard card title ("Recent fights · better than this many in 100 · UFC record beside the name" and the like), on the hub's division pages and the Analysis boards alike (one renderer). What the card's number is stays in the title's tooltip.
