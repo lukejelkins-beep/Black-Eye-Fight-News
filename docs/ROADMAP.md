@@ -10,6 +10,9 @@ this file only says where each thing is. Last updated 2026-12-03.
 | --- | --- | --- |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
+| (this PR) | 60 more UFC cut-outs (59 retired, Sean Clancy Jr.) from photos already held | Owner request 3 Dec. |
+
+Merged 3 Dec 2026: #731 Docs: #730 recorded as merged and the full-history rating decision (owner: "Merge 731").
 
 Merged 3 Dec 2026: #730 Certified UFC results reach the losing fighter's profile and retired rating (Ronda Rousey 6–2) (owner: "Ok leave as is merge 730").
 
