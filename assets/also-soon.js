@@ -48,12 +48,14 @@
 
   /* The major fight of one sport in the next DAYS days, or null. O is BEFNSportOverview. */
   function majorFight(O, ctx, sport) {
-    const now = ctx.now, events = (ctx.events || []).filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.date || '') && O.daysUntil(e.date, now) <= DAYS);
+    // The reader's day of the main card where it is known (owner, 3 Dec 2026), as on the Overview's own cards.
+    const day = e => (O.evDay ? O.evDay(e) : e.date);
+    const now = ctx.now, events = (ctx.events || []).filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.date || '') && O.daysUntil(day(e), now) <= DAYS);
     const e = O.bigUpcoming(events, sport, ctx.featured, now);
     if (!e) return null;
     const featured = ((ctx.featured && ctx.featured[sport]) || []).includes(e.id);
     if (!featured && O.titleScore(e.bouts[0]) < 2) return null;
-    return { sport, featured, days: O.daysUntil(e.date, now), date: e.date, id: e.id,
+    return { sport, featured, days: O.daysUntil(day(e), now), date: day(e), id: e.id,
       title: e.bouts[0].fighters.map(surname).join(' vs '), href: 'index.html?sport=' + sport + '#fights' };
   }
 
