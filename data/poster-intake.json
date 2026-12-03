@@ -87,13 +87,6 @@
        "credit": "ONE Championship event artwork",
        "orientation": "landscape", "width": 1800, "height": 1200,
        "check": "ONE's own event page (og:image), 25 Nov 2026. Key art of Chihiro Sawada and Anastasia Nikolakakos with the ONE world title belt, matching the card's main MMA bout (Atomweight MMA World Championship); no lettering."}
-    ],
-    "ufc-riyadh-2026-12-05": [
-      {"url": "https://ufc.com/images/styles/background_image_xl/s3/2026-11/120526-ufc-fight-night-adesanya-vs-magomedov-EVENT-ART.jpg",
-       "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
-       "credit": "UFC event artwork",
-       "orientation": "landscape", "width": 2000, "height": 1333,
-       "check": "UFC's own event page (\"UFC Fight Night: Adesanya vs Magomedov | UFC Saudi Arabia\"), 25 Nov 2026. ufc.com answered this time (403 on 24 Nov) and its robots.txt allows the page; crawl-delay 15 respected. Event art of Israel Adesanya and Shara Magomedov, the main event; no lettering."}
     ]
   },
   "rejected": [
@@ -110,6 +103,8 @@
     {"eventId": "one-friday-fights-180-2026-11-27", "url": "https://cdn.onefc.com/wp-content/uploads/2026/09/261127-BKK-OFF180_TIC40-1800x1200px.jpg",
      "reason": "Official ONE art, but it shows the four Muay Thai headliners; BEFN's card lists only the MMA bouts (Fitzharris vs Mutum leads), so it would picture fighters who are not on the card."},
     {"eventId": "pfl-lyon-2026-12-19", "url": "https://pflmma-prod.s3.amazonaws.com/events/background_banners/1965605019557f43a5df95bf11192d74-1.jpg",
-     "reason": "Official PFL page banner (Lapilus vs McKee, Bantamweight World Title, Lyon-Décines, Sat Dec 19) but 1920x318: a 6:1 background strip, not a poster."}
+     "reason": "Official PFL page banner (Lapilus vs McKee, Bantamweight World Title, Lyon-Décines, Sat Dec 19) but 1920x318: a 6:1 background strip, not a poster."},
+    {"eventId": "ufc-riyadh-2026-12-05", "url": "https://ufc.com/images/styles/background_image_xl/s3/2026-11/120526-ufc-fight-night-adesanya-vs-magomedov-EVENT-ART.jpg",
+     "reason": "Was kept on 25 Nov; shows Shara Magomedov, who withdrew on 3 Dec 2026 (illness). The main event is now Adesanya vs Kopylov."}
   ]
 }
