@@ -10,6 +10,7 @@ this file only says where each thing is. Last updated 2026-12-03.
 | --- | --- | --- |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
+| (this PR) | Retired fighters: percentiles and rank from their career peak, not their last fight | Owner request 3 Dec. |
 
 Merged 3 Dec 2026: #728 21 more current-UFC cut-outs from the owner's retake photos (owner: "Merge 728").
 

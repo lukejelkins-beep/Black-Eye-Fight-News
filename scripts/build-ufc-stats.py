@@ -1929,6 +1929,16 @@ def retired_rating_parts(slug: str, history: list, doc: dict) -> dict:
         if vals:
             best = max(vals, key=lambda v: (v[0], v[1]))
             highs[key] = [round(best[0], 2), best[1]]
+    # The percentiles as they stood at the career peak (owner, 3 Dec 2026: "rather than have their scores at retirement
+    # just have the scores represent their peak ... just have the percentiles represent that"): the point the peak score
+    # comes from, so the profile's Percentiles bars all describe that one night.
+    at_peak = None
+    if "score" in highs:
+        p = next((p for p in pts if p["eligible"] and p["date"] == highs["score"][1]), None)
+        if p:
+            at_peak = {"date": p["date"], **{k: round(p[k], 2) for k in ("results", "striking", "wrestling", "grappling")
+                                                     if isinstance(p.get(k), (int, float))},
+                               **({"rank": p["rank"], "rankOf": p["rankOf"]} if isinstance(p.get("rank"), int) else {})}
     ranks = [(p["rank"], p["rankOf"], p["date"]) for p in pts if p["eligible"] and isinstance(p.get("rank"), int)]
     if ranks:
         best = min(ranks, key=lambda r: (r[0], r[2]))
@@ -1938,7 +1948,7 @@ def retired_rating_parts(slug: str, history: list, doc: dict) -> dict:
     if last and (last.get("eligible") or last.get("provisional")):
         rating = {**last, "retired": True, "asOfFight": pts[-1]["date"]}
     return {"ratings": rating, "ratingHistory": {"points": series, "peak": [peak[0], peak[1]] if peak else None},
-            "careerHighs": highs or None}
+            "careerHighs": highs or None, "atPeak": at_peak}
 
 
 def write_departed_profiles(out_dir: Path, per_fighter: dict, computed: dict, fights: list, weight_labels: dict,
@@ -1964,7 +1974,7 @@ def write_departed_profiles(out_dir: Path, per_fighter: dict, computed: dict, fi
                    "division": label, "divisionSlug": division_slug(label), "divisionSource": "latest-bout" if label else None,
                    "officialRank": None, "champion": False, "departed": True, "since": HISTORY_START,
                    "lastFight": history[0]["date"], "roundFields": list(COUNTS), "ratings": None, "ratingHistory": None,
-                   "careerHighs": None,
+                   "careerHighs": None, "atPeak": None,
                    "windows": {k: public_window(v) for k, v in windows_for(history, as_of).items()},
                    "fights": [compact_fight(f) for f in history]}
         profile.update(retired_rating_parts(slug, history, retired_doc))

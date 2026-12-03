@@ -1003,6 +1003,10 @@ class RetiredRatings(unittest.TestCase):
         self.assertEqual(highs["grappling"], [60.0, "2009-03-01"], "each skill's own best, whenever it came")
         self.assertEqual(highs["rank"], [2, 320, "2007-06-01"])
         self.assertEqual(highs["score"][1], "2007-06-01")
+        # Owner, 3 Dec 2026: a retired fighter's percentiles are the ones from the night of the peak score.
+        self.assertEqual(parts["atPeak"]["date"], "2007-06-01")
+        self.assertEqual(parts["atPeak"]["striking"], 95.25)
+        self.assertEqual(parts["atPeak"]["rank"], 2)
         self.assertNotIn(1500, [h[0] for h in highs.values()], "points before they were rated are never a high")
 
     def test_nothing_when_the_file_has_no_points(self):
