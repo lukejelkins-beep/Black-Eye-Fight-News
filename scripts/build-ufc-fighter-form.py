@@ -49,7 +49,8 @@ WEIGHTS = {"results": 0.0, "dominance": .10, "opposition": .10, "momentum": .10,
 AGE_TOP, AGE_SPAN = 38, 16       # age part: 1 at 22 or younger, falling evenly to 0 at 38
 WINDOW_FIGHTS = 8                # v3: up to 8 fights (v2: 5)
 WINDOW_MONTHS = 60               # v3: within 5 years (v2: 3)
-ELIGIBLE_MONTHS = 36             # at least 2 fights in the last 36 months, or no Form ("limited data")
+ELIGIBLE_MONTHS = 36             # at least ELIGIBLE_FIGHTS fights in the last 36 months, or no Form ("limited data")
+ELIGIBLE_FIGHTS = 3              # owner, 3 Dec 2026 ("Raise to 3 fights"; was 2): the same minimum as the BEFN score
 STRENGTH_MONTHS = 36             # opponent strength: percentile among pre-bout ratings in the 36 months before a bout
 CHAMP_AGE_FLOOR = 0.5            # owner, 26 Nov 2026 ("Gane under 80 and Volk at 85 as defending champs?"): a title holder's age part is at least this (scripts/ufc-form-champion-age.py; accuracy unchanged)
 POSITION = (1.0,) * WINDOW_FIGHTS  # flat (owner, 25 Nov); only age (the half-life) weights recency
@@ -294,7 +295,7 @@ def points_for(fighter, history, as_of, ratings, strength, injured, after=None, 
     born: the fighter's birth date (ISO), or None when unknown (then the age part is left out)."""
     after = after or {}
     dec = decided(history)
-    if sum(1 for f in dec if months_between(f["date"], as_of) <= ELIGIBLE_MONTHS) < 2:
+    if sum(1 for f in dec if months_between(f["date"], as_of) <= ELIGIBLE_MONTHS) < ELIGIBLE_FIGHTS:
         return None, None, None, None, None
     window = [f for f in dec if months_between(f["date"], as_of) <= WINDOW_MONTHS][:WINDOW_FIGHTS]
     weights = [POSITION[i] * .5 ** (months_between(f["date"], as_of) / HALF_LIFE_MONTHS) for i, f in enumerate(window)]

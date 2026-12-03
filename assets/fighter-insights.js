@@ -366,7 +366,7 @@
   const e=formEntry(stats);
   if(!e)return FORM_LINE;
   if(e.certified!==true)return 'Form not shown until this record is certified';
-  if(!formShown(e))return 'Limited data: fewer than 2 UFC fights in 36 months';
+  if(!formShown(e))return 'Limited data: fewer than 3 UFC fights in 36 months';
   return 'Going better right now than '+pctileText(e.form)+' in 100 active UFC fighters. '+FORM_LINE;
  };
  const STAGE_CLASS={"Champion":"champ","Title contender":"title","Contender":"contender","Slipping":"slipping",
