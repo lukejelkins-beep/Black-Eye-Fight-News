@@ -49,7 +49,9 @@
  }
  writeURL();
  const shown=()=>sumoNews()?'sumo':value;
- try{document.documentElement.dataset.befnArea=shown()}catch(_){}
+ /* data-sumo-news marks Sumo News for site-header.css (hide the section row until it is Sumo's); never set on the Sumo pages. */
+ const markSumoNews=()=>{const r=document.documentElement;if(sumoNews())r.dataset.sumoNews='';else delete r.dataset.sumoNews;};
+ try{document.documentElement.dataset.befnArea=shown();markSumoNews()}catch(_){}
  let mainSections=null;
  function sections(area){
   const nav=document.querySelector('[data-area-row] .sh-sections');
@@ -68,6 +70,7 @@
   const area=shown();
   document.body.dataset.befnSport=value;
   document.documentElement.dataset.befnArea=area;
+  markSumoNews();
   sections(area);
   document.querySelectorAll('.sh [data-area],[data-area-row] [data-area]').forEach(link=>{
    if(link.dataset.area===area)link.setAttribute('aria-current','true');
