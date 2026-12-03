@@ -3,11 +3,12 @@
 The owner's running list of what is waiting, agreed, or still open, so nothing is forgotten.
 Every Claude or Codex session should read this before starting work, and update it in the same PR when
 an item ships, is agreed or is dropped. Decisions and their reasons still go in `docs/design/DECISIONS.md`;
-this file only says where each thing is. Last updated 2026-12-01 (late evening).
+this file only says where each thing is. Last updated 2026-12-03.
 
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
+| (this PR) | Sumo News photo-led: rikishi pictures from the Japanese headline, same lead, cards and timeline as Boxing and MMA | Owner asked 3 Dec. Follow-up to decide: Sumo News still shows the Boxing/MMA header on a first visit. |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
 
