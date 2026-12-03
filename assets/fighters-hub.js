@@ -17,7 +17,7 @@
  const STAGE={"Champion":"is-champion","Title contender":"is-title","Contender":"is-contender","Slipping":"is-slipping",
   "Rising star":"is-rising","Prospect":"is-prospect","Breakout":"is-breakout","Established":"is-established",
   "Inactive":"is-inactive"};
- const st={data:null,cuts:null,view:"overall",sex:"men",loading:false,sort:{key:"rank",dir:1},q:"",former:null,formerLoading:false};
+ const st={data:null,cuts:null,champs:null,view:"overall",sex:"men",loading:false,sort:{key:"rank",dir:1},q:"",former:null,formerLoading:false};
  // Search inside the hub (owner, 28 Nov 2026): every fighter in the Form file, matched as you type; no page change.
  // Owner, 2 Dec 2026: search also finds every former UFC fighter since UFC 28 (Nov 2000), e.g. Quinton Jackson. They come
  // from data/ufc-stats/alltime.json (rows: slug, name, divisionSlug, active, lastYear, [W,L,D,NC]), loaded on the first
@@ -293,33 +293,65 @@
    '<span class="fh-lfr">'+(f.formRank?(glyph?'<span class="fh-mv'+mvClass+'">'+glyph+"</span>":"")+"Form #"+f.formRank:f.champion?"champion":f.injured?"injured":"–")+"</span></a>";
  }
 
+ // "How it's calculated" (owner, 3 Dec 2026: "remove the noise and just have a calculations area where one can go and find
+ // out how its calculated"): every definition the hub used to print beside its numbers, in one closed dropdown at the foot.
+ let howOpen=false;
+ function howHTML(d){
+  const item=(t,x)=>"<dt>"+t+"</dt><dd>"+x+"</dd>";
+  return '<details class="befn-board-how fh-how"'+(howOpen?" open":"")+"><summary>How it’s calculated</summary><dl>"+
+   item("Form","How a fighter is going right now, from their recent UFC fights: 1 to 99, better than that many in 100 active UFC fighters of the same sex.")+
+   item("Score","The BEFN score out of 100 from the whole UFC career: 50 is an average UFC fighter of the same sex.")+
+   item("Who is listed","Champions are left out of Hottest right now, Rank vs form, On fire, Rising stars, Breakout and Slipping; each division page leads with its champion.")+
+   item("Rank vs form","Ranked #1 to #15 fighters whose form rank in their division is furthest above or below their official UFC rank. UFC rank is a media vote; BEFN rates from results and statistics.")+
+   item("On fire","Form 90 or more, won the last three UFC fights and fought in the last 12 months.")+
+   item("Rising stars","Unranked, 3 to 6 UFC fights, debut in the last three years, at most one loss, won their last fight, Form 74 or more.")+
+   item("Breakout","Unranked, Form 79 or more, won the last fight and three of the last four, 10 or fewer UFC fights.")+
+   item("Slipping","Ranked #1 to #15 but failing the form check, for example losing their last fight and four of the last five.")+
+   item("Division pulse","The average Form of each division’s ranked #1 to #5.")+
+   item("Last five","Results read newest on the left; the colour gives the result and the letters how it ended.")+
+   "</dl><p>BEFN data of "+esc(dateText(d.asOf))+(d.rankingDate?" · UFC ranks of "+esc(dateText(d.rankingDate)):"")+".</p></details>";
+ }
+
  function render(mount){
   const d=st.data;
   if(!d){mount.innerHTML='<p class="fh-note">'+(st.loading?"Loading Form…":"Form data is unavailable right now.")+"</p>";return;}
+  // A division opened from elsewhere (a tile, a link on Analysis) sets Men / Women to match, so the menu shows it.
+  if(st.view!=="overall")st.sex=st.view.startsWith("womens")?"women":"men";
   const pills=[["overall","Score"],...DIVS.filter(([s])=>Object.values(d.fighters).some(f=>f.division===s&&(f.champion||f.rank)))];
   let h='<div class="fh-top"><h2>Fighters hub</h2><span class="fh-links"><a class="fh-find" href="#analysis" data-board-division="'+(st.view==="overall"?st.sex:esc(st.view))+'">Leaderboards&nbsp;›</a>'+
    '</span></div>'+
    '<label class="fh-search"><span class="fh-sr">Find a UFC fighter</span><input type="search" data-fh-q autocomplete="off" placeholder="Find any UFC fighter since 2000" value="'+esc(st.q)+'"></label>'+
    '<div class="fh-results" data-fh-results aria-live="polite">'+resultsHTML()+'</div>'+
-   '<nav class="fh-pills" aria-label="Divisions">'+pills.map(([s,n])=>'<button type="button" data-fh-div="'+s+'" aria-pressed="'+(st.view===s)+'">'+esc(n)+"</button>").join("")+"</nav>";
+   // One control row (owner, 3 Dec 2026: "I like the drop down box for divisions as its neater"): Men / Women, then a
+   // division menu holding only that sex's divisions; "All divisions" is the overview (was the "Score" chip).
+   '<div class="fh-sexrow fh-controls"><div class="fh-sex" role="tablist" aria-label="Men or women">'+
+    [["men","Men"],["women","Women"]].map(([k,n])=>'<button type="button" role="tab" data-fh-sex="'+k+'" aria-selected="'+(st.sex===k)+'">'+n+"</button>").join("")+
+    '</div><label class="fh-divsel"><span class="fh-sr">Division</span><select data-fh-divsel>'+
+    pills.filter(([s])=>s==="overall"||s.startsWith("womens")===(st.sex==="women")).map(([s,n])=>
+     '<option value="'+s+'"'+(st.view===s?" selected":"")+">"+esc(s==="overall"?"All divisions":n.replace(/^Women's (.)/,(m,c)=>c.toUpperCase()))+"</option>").join("")+
+    "</select></label></div>";
   if(st.view==="overall"){
    const o=overall();
-   h+='<div class="fh-sexrow"><div class="fh-sex" role="tablist" aria-label="Men or women">'+
-    [["men","Men"],["women","Women"]].map(([k,n])=>'<button type="button" role="tab" data-fh-sex="'+k+'" aria-selected="'+(st.sex===k)+'">'+n+"</button>").join("")+
-    '</div><span class="fh-soft-dark">Champions not included</span></div>'+
-    '<div class="fh-grid-a">'+podiumHTML(o.podium)+rankVsFormHTML(o.ahead,o.behind)+"</div>"+
+   // The UFC champions (owner, 3 Dec 2026: moved here from Analysis), the same tiles, for the chosen sex.
+   const champs=st.champs&&st.champs[st.sex];
+   if(champs&&champs.indexOf("<li")>=0)h+='<section class="fh-sec fh-padded fh-champs">'+head("UFC champions")+champs+"</section>";
+   h+='<div class="fh-grid-a">'+podiumHTML(o.podium)+rankVsFormHTML(o.ahead,o.behind)+"</div>"+
     fireHTML(o.fire)+'<div class="fh-grid-b">'+risingHTML(o.rising)+breakoutHTML(o.breakout)+"</div>"+
     slippingHTML(o.slipping)+pulseHTML(o.pulse);
   }else h+=divisionHTML(st.view);
-  h+='<p class="fh-foot">BEFN data of '+esc(dateText(d.asOf))+(d.rankingDate?" · UFC ranks of "+esc(dateText(d.rankingDate)):"")+
-   ". Form is a percentile of how a fighter is going right now: 90 means going better than 90% of active UFC fighters. "+
-   "Score is the BEFN score out of 100: 50 is an average UFC fighter of the same sex. Last five results read newest on the left.</p>";
+  h+=howHTML(d);
   mount.innerHTML=h;
  }
 
  function bind(mount){
   if(mount.dataset.fhBound)return;
   mount.dataset.fhBound="1";
+  mount.addEventListener("change",e=>{
+   if(!e.target.matches("[data-fh-divsel]"))return;
+   st.q="";st.view=e.target.value;st.sort={key:"rank",dir:1};render(mount);
+   mount.querySelector("[data-fh-divsel]")?.focus({preventScroll:true});
+  });
+  mount.addEventListener("toggle",e=>{if(e.target.matches?.(".fh-how"))howOpen=e.target.open;},true);
   mount.addEventListener("input",e=>{
    if(!e.target.matches("[data-fh-q]"))return;
    st.q=e.target.value;
@@ -335,7 +367,7 @@
     return;
    }
    if(div){/* A division choice starts fresh: an old search would leave its results above the new page. */st.q="";st.view=div.dataset.fhDiv;st.sort={key:"rank",dir:1};render(mount);mount.scrollIntoView({block:"start"});}
-   else if(sex){st.sex=sex.dataset.fhSex;render(mount);}
+   else if(sex){if(st.sex!==sex.dataset.fhSex){st.sex=sex.dataset.fhSex;st.view="overall";st.q="";}render(mount);}
   });
  }
  function load(){
@@ -349,6 +381,12 @@
    st.belts={};for(const p of b?.photos||[]){const file=p?.cutout?.file;if(p?.slug&&/^assets\/img\/ufc-champions\/cutout\/[a-z0-9-]+\.webp$/.test(file||""))st.belts[p.slug]=file;}
    document.querySelectorAll("[data-befn-fighters-hub]").forEach(render);
   });
+  // fight-analysis.js is deferred after this file, so the champions are asked for once the page's scripts have run.
+  if(document.readyState==="complete")loadChamps();else window.addEventListener("load",loadChamps,{once:true});
+ }
+ function loadChamps(){
+  if(st.champs||!window.BEFNFightAnalysis?.mmaChampTiles)return;
+  window.BEFNFightAnalysis.mmaChampTiles().then(t=>{st.champs=t;if(st.data)document.querySelectorAll("[data-befn-fighters-hub]").forEach(render);}).catch(()=>{});
  }
  function scan(){
   document.querySelectorAll("[data-befn-fighters-hub]").forEach(m=>{

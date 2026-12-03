@@ -51,7 +51,7 @@ test("the Top 10s grid leads with ratings and folds Finishing and Pace into one 
  assert.deepEqual(heads,["Ratings","Striking","Finishing and pace"]);
  // Six rating cards plus "Who wins?" (second, after the BEFN rating) sit in rows of four and three.
  assert.match(html,/--cols:4/,"six rating cards and Who wins? sit in rows of four and three");
- assert.ok(html.indexOf('befn-compare')<html.indexOf('<h4>Form</h4>'),"Who wins? comes before the Form card");
+ assert.ok(html.indexOf('befn-compare')<html.indexOf('">Form</h4>'),"Who wins? comes before the Form card");
 });
 test("Top 15 rows write the move out: UFC #5 → Form #1, arrow only when it differs by 3 or more",()=>{
  const start=hub.indexOf(" function ladderRow(f){"),end=hub.indexOf(" function render(mount){");
@@ -96,7 +96,8 @@ test("skill and Results boards order by the fine score and print a plain whole n
  assert.equal(v.unit,"pctile","a percentile, printed as a plain whole number");
  const html=b.boardCardHTML("striking",{metric:"striking",window:"l36",division:"men"},3);
  assert.match(html,/befn-bc-value">99</);assert.doesNotMatch(html,/99th|99\.92|99%/);
- assert.match(html,/Career · better than this many in 100/,"labelled as a percentile in plain words");
+ assert.match(html,/<h4 title="Career · better than this many in 100[^"]*">/,"the percentile is explained in the title's tooltip");
+ assert.doesNotMatch(html,/<\/h4><small>/,"no line under the card title (owner, 3 Dec 2026)");
 });
 test("each card row shows the UFC record; without one, (n), the fights behind it in the chosen window",()=>{
  const b=boards();
@@ -108,13 +109,13 @@ test("each card row shows the UFC record; without one, (n), the fights behind it
  assert.match(card("l12"),/Alpha One<\/a><span class="befn-bc-n" title="3 fights counted on this board">\(3\)<\/span>/);
  assert.match(card("career"),/Alpha One<\/a><span class="befn-bc-n" title="9 fights counted on this board">\(9\)<\/span>/,"the count follows the window");
  assert.match(card("career"),/Charlie Three<\/a><span class="befn-bc-n"[^>]*>\(12\)</);
- assert.match(card("l12"),/Rate · \(n\) UFC fights with full stats/,"the card says what the number is");
+ assert.match(card("l12"),/title="Rate · \(n\) UFC fights with full stats"/,"the title's tooltip says what the number is");
  // Owner, 1 Dec 2026: the UFC record replaces the count; draws and no contests only when there are any.
  win.fighters=win.fighters.map((f,i)=>[...f.slice(0,5),true,null,[[22,1,0,1],[3,0,0,0],[14,5,1,0],[1,1,0,0]][i]||[0,0,0,0]]);
  b.set(win);
  assert.match(card("career"),/Alpha One<\/a><span class="befn-bc-n" title="UFC record · 9 fights counted on this board">22–1 \(1 NC\)<\/span>/);
  assert.match(card("career"),/Charlie Three<\/a><span class="befn-bc-n"[^>]*>14–5–1<\/span>/);
- assert.match(card("career"),/UFC record beside the name/);
+ assert.match(card("career"),/title="[^"]*UFC record beside the name"/);
  // The full table has room for both: the record, then the fights counted.
  assert.match(b.boardRowHTML({f:0,v:6,n:9,rank:1},"rate"),/<small>22–1 \(1 NC\) · 9 UFC fights with full stats/);
 });
