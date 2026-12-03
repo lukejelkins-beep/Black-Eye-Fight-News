@@ -13,7 +13,6 @@
 .fh-none{display:flex;align-items:flex-end;justify-content:center}
 .fh-none svg{width:78%;height:88%;fill:#c9d0dc}
 .fh-soft{font-size:12px;color:#bec5cc}
-.fh-soft-dark{font-size:12px;color:var(--fh-mute);text-align:right}
 .fh-meta{font-size:12px;color:var(--fh-mute)}
 .fh-meta.is-blue,.fh .is-blue{color:var(--fh-blue);font-weight:700}
 .fh-name{font-weight:700;font-size:13px;line-height:1.2}
@@ -182,7 +181,6 @@
 .fh-nextcard .fh-face{width:126px;height:136px}
 .fh-nextcard .fh-name{font-size:14px}
 .fh-stage-text{font-size:12px;font-weight:700;color:#3e464e}
-.fh-foot{margin:24px 16px 20px;font-size:12px;color:var(--fh-mute);line-height:1.5}
 /* Top 15 sort (owner, 28 Nov 2026). Column headings on desktop, a chip row on the phone. */
 .fh-links{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}
 .fh-sort{font:700 12px 'Inter',sans-serif;color:var(--fh-mute);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:32px}
@@ -261,7 +259,6 @@
  .fh-lfr{grid-area:fr;display:block;font-size:12px;font-weight:700;color:var(--fh-mute)}
  .fh-next{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
  .fh-padded{padding-left:24px;padding-right:24px}
- .fh-foot{margin:32px 24px 24px}
  .fh-next .fh-nextcard .fh-pic{height:112px}.fh-next .fh-nextcard .fh-face{width:104px;height:112px}
 }
 /* wide desktop: the podium and Rank vs form side by side instead of stacked */
@@ -360,3 +357,27 @@
  .fh-grid-a .fh-podium,.fh-grid-a .fh-rvf,.fh-rise,.fh-champ,.fh-ladder{border-radius:12px}
  .fh-lrow{border-radius:0}
 }
+/* Owner, 3 Dec 2026 ("the top band with fighters hub and leaderboard should extend across the top of the app screen fully"):
+   the band sits directly under the site header and its dark ground and red edge run the full width of the screen. The
+   content keeps the page's own width. The negative top margin cancels the page padding above the hub (.shell.page 13 px +
+   .fighters-unified 20 px on phones; 18 + 20 px from 900 px). The full-width ground is a clipped box shadow, so it adds
+   no sideways scroll. */
+.fh-top{position:relative;margin-top:-33px;border-bottom:0;margin-bottom:3px;
+ box-shadow:0 -100vmax 0 100vmax var(--fh-ink),0 3px 0 100vmax var(--fh-red);clip-path:inset(0 -100vmax -3px)}
+@media (min-width:900px){.fh-top{margin-top:-38px}}
+/* The search box no longer touches the white division band below it. */
+.fh-search{padding-bottom:12px}
+.fh-results:not(:empty){padding-bottom:12px}
+/* "How it's calculated" (owner, 3 Dec 2026) replaces the paragraph at the foot. */
+.fh .fh-how{margin:28px 16px 20px}
+@media (min-width:900px){.fh .fh-how{margin:32px 24px 24px}}
+
+/* The white division band runs the full width too, with its grey rule, so the top of the hub reads as two full bands. */
+.fh-pills{border-bottom:0;margin-bottom:1px;box-shadow:0 -100vmax 0 100vmax #fff,0 1px 0 100vmax #d4dce4;clip-path:inset(0 -100vmax -1px)}
+/* One control row (3 Dec 2026): Men / Women beside a division menu, replacing the division chips. */
+.fh-controls{justify-content:flex-start;flex-wrap:wrap}
+.fh-divsel{flex:1 1 160px;max-width:320px;position:relative}
+.fh-divsel select{width:100%;min-height:44px;padding:0 36px 0 14px;border:1px solid #c9ced4;border-radius:8px;background:#fff;color:var(--fh-ink);font:700 14px/1 Inter,system-ui,sans-serif;appearance:none;-webkit-appearance:none;cursor:pointer}
+.fh-divsel::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--fh-ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.fh-divsel select:focus-visible{outline:2px solid var(--fh-red);outline-offset:2px}
+.fh-champs .fa-ch-list{margin:0}

@@ -45,13 +45,15 @@ global.window = undefined;
 const page = A.boxingPage({ data: { champions: { boxing: [{ division: '<b>x</b>', belts: {} }] }, fighters: [] }, events: [], results, now });
 assert(page.includes('The title picture') && page.includes('&lt;b&gt;x&lt;/b&gt;') && !page.includes('<b>x</b>'));
 const top = A.mmaTop({ data: { champions: { mma: [{ division: 'Heavyweight', name: 'Ciryl Gane', start: '14 Sep 2026', defences: 0 }] } }, events: [], results, now });
-assert(top.includes('UFC champions') && top.includes('Ciryl Gane') && top.includes('Submission'));
-// The champions list became a carousel (25 Nov 2026). MMA Analysis then became a compact strip (owner, 28 Nov 2026:
-// "Compact strip") so the leaderboards start within two phone screens; boxing keeps its carousel.
-assert(top.includes('fa-ch-list') && !top.includes('aria-roledescription="carousel"'), 'MMA: compact champion strip, no carousel');
-assert(top.includes('data-hub-division="heavyweight"') && top.includes('fa-stack'), 'MMA: division links to the hub; fights-ended is one stacked bar');
-const wTop = A.mmaTop({ data: { champions: { mma: [{ division: "Women's Strawweight", name: 'Mackenzie Dern', start: '1 Jan 2026' }] } }, events: [], results, now });
-assert(wTop.includes('data-hub-division="womens-strawweight"'), 'women\'s division maps to the hub slug');
+// The UFC champions strip moved from MMA Analysis to the Fighters hub (owner, 3 Dec 2026); Analysis keeps the fights-ended bar.
+assert(!top.includes('UFC champions') && !top.includes('fa-ch-list') && top.includes('Submission') && top.includes('fa-stack'), 'MMA Analysis: no champions strip');
+// The hub gets the same compact tiles, bare (no heading of their own), with each division linking to its hub page.
+const strip = A.champStripHTML(A.mmaSlides({ champions: [{ division: 'Heavyweight', name: 'Ciryl Gane', start: '14 Sep 2026', defences: 0 }], now, events: [], regs: {} }), { bare: true });
+assert(strip.startsWith('<ul class="fa-ch-list"') && strip.includes('Ciryl Gane') && !strip.includes('<h2') && !strip.includes('aria-roledescription="carousel"'), 'bare strip is the tile list only');
+assert(strip.includes('data-hub-division="heavyweight"'), 'division links to the hub');
+const wStrip = A.champStripHTML(A.mmaSlides({ champions: [{ division: "Women's Strawweight", name: 'Mackenzie Dern', start: '1 Jan 2026' }], now, events: [], regs: {} }), { bare: true });
+assert(wStrip.includes('data-hub-division="womens-strawweight"'), 'women\'s division maps to the hub slug');
+assert(typeof A.mmaChampTiles === 'function', 'the hub asks fight-analysis.js for the tiles');
 const bxTop = A.boxingPage({ data: { champions: { boxing: [{ division: 'Heavyweight', belts: { WBO: [{ name: 'Daniel Dubois', days: '182 days', defences: 1 }] } }] }, fighters: [] }, events: [], results, now });
 assert(bxTop.includes('aria-roledescription="carousel"') && bxTop.includes('The title picture') && bxTop.indexOf('World champions') < bxTop.indexOf('The title picture'), 'boxing: carousel first, title picture kept');
 

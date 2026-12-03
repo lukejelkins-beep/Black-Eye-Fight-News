@@ -305,8 +305,9 @@
         (s.form ? '<span class="fa-cs-l5" role="img" aria-label="' + esc('Last ' + s.form.length + ', newest first: ' + s.form.map(resultWords).join(', ')) + '">' + s.form.map(chip).join('') + '</span>' : '') +
         (s.next ? '<span class="fa-ch-next">Next: vs ' + esc(s.next.opponent) + ' · ' + esc(fmt(s.next.date)) + '</span>' : '') + '</span></li>';
     };
-    return '<section class="sov-blk fa-champs-strip" data-portrait-ignore><div class="sov-hd fa-cs-hd"><h2>' + esc(o.title) + '</h2></div>' +
-      '<ul class="fa-ch-list">' + slides.map(tile).join('') + '</ul></section>';
+    const list = '<ul class="fa-ch-list">' + slides.map(tile).join('') + '</ul>';
+    if (o.bare) return list;
+    return '<section class="sov-blk fa-champs-strip" data-portrait-ignore><div class="sov-hd fa-cs-hd"><h2>' + esc(o.title) + '</h2></div>' + list + '</section>';
   }
 
   /* The owner-supplied official UFC belt cut-outs (data/ufc-champion-photo-register.json): slug -> file. */
@@ -415,9 +416,10 @@
   }
   function mmaTop(ctx) {
     const H = helpers(), D = ctx.data || {}, now = ctx.now;
-    const slides = mmaSlides({ champions: D.champions && D.champions.mma, now, events: ctx.events, form: ctx.form, regs: regsOf(ctx, 'ufc'), portrait: portraitOf(ctx) });
+    /* The UFC champions strip moved to the Fighters hub (owner, 3 Dec 2026: "the champion selector in analysis area should be
+       in the fighters hub"): see mmaChampTiles below. */
     return '<div class="sov fa fa-mma"><a class="fp-teaser" href="#predictions"><span><b>Fight predictions</b><small>Who wins, whether it ends in a finish and how, for the announced UFC cards</small></span><span class="fp-teaser-go">Open</span></a>' +
-      '<a class="fp-teaser" href="analysis-ufc-gyms.html"><span><b>Do UFC gyms decide fights?</b><small>UFC fights in 2025 and 2026: gym records against what was expected</small></span><span class="fp-teaser-go">Read</span></a>' + champStripHTML(slides, { title: 'UFC champions', belts: beltFiles(ctx.belts) }) +
+      '<a class="fp-teaser" href="analysis-ufc-gyms.html"><span><b>Do UFC gyms decide fights?</b><small>UFC fights in 2025 and 2026: gym records against what was expected</small></span><span class="fp-teaser-go">Read</span></a>' + 
       '<div class="fa-two">' + endedHTML(H, withClips(ended(recent(ctx.results, 'MMA', now)), ctx, 'mma'), 'mma') + fightsHTML(H, titleFights(ctx.events, 'mma', now), 'UFC title fights coming up') + '</div></div>';
   }
 
@@ -491,6 +493,17 @@
     m.innerHTML = kind === 'mma' ? mmaTop(ctx) : boxingPage(ctx);
     m.querySelectorAll('[data-fa-cs]').forEach(wire);
   }
+  /* The UFC champions tiles for the Fighters hub: resolves to {men, women} tile lists (HTML), from the same data and code
+     the Analysis page used. */
+  let champTiles = null;
+  function mmaChampTiles() {
+    return champTiles || (champTiles = Promise.all(NEEDS.mma.map(get)).then(() => {
+      const ctx = Object.assign({ data: root.COMBAT_DATA, now: Date.now() }, st), D = ctx.data || {};
+      const slides = mmaSlides({ champions: D.champions && D.champions.mma, now: ctx.now, events: ctx.events, form: ctx.form, regs: regsOf(ctx, 'ufc'), portrait: portraitOf(ctx) });
+      const women = s => /^women/i.test(String(s.division || ''));
+      return { men: champStripHTML(slides.filter(s => !women(s)), { bare: true }), women: champStripHTML(slides.filter(women), { bare: true }) };
+    }));
+  }
   function scan() {
     if (typeof document === 'undefined') return;
     document.querySelectorAll('[data-befn-analysis]').forEach(m => {
@@ -510,7 +523,7 @@
   }
   if (typeof document !== 'undefined') document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-fa-play]'); if (t && t.closest('.fa')) { e.preventDefault(); play(t); } });
   const api = { technique, stoppageClips, titleGrid, titleFights, recent, ended, zerosEnded, defences, boxingPage, mmaTop, methodKind,
-    divisionRank, figureFor, nextTitleFight, mmaSlides, boxingSlides, carouselHTML, champStripHTML, resultChip, resultWords };
+    divisionRank, figureFor, nextTitleFight, mmaSlides, boxingSlides, carouselHTML, champStripHTML, mmaChampTiles, resultChip, resultWords };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.BEFNFightAnalysis = api;
   if (typeof document !== 'undefined') {
