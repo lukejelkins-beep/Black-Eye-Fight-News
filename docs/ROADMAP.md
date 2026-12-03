@@ -29,8 +29,9 @@ Merged 1 Dec 2026 (owner: "Merge 656", then "Merge all five"): #656 retired figh
 - **Fighter photos** (owner, 1 Dec): Sherdog added (owner holds Sherdog and Tapology rights); #703 adds 306 Sherdog photos. Still without a photo: 266 boxers (not on Sherdog; need more promoter press kits or the Wikipedia approval extended to boxing), 92 retired UFC, 52 other MMA, 26 active UFC (ESPN ids from the Mac or Tapology by hand). Tapology is never fetched automatically: its robots.txt blocks Claude and Anthropic crawlers.
 
 ## 3. Open questions for the owner
+- **Sumo article photos** (3 Dec): Yahoo! News Japan, Nikkan Sports, Sports Hochi and Google News block Claude crawlers, so their photos are not used. Option: read the approved publishers that allow it (Sponichi, Sankei Sports, Tokyo Sports, SPORTS BULL, Number, Jiji, Nikkei, ENCOUNT) from their own feeds for photos. Changes the approved collection method; owner to decide.
 - Not going ahead (owner, 1 Dec): picks, round scoring and fan ratings. The plan stays on the branch of research PR #663 (closed); nothing is built until the owner reopens it.
-- None open. Answered 1 Dec: interim-only champions get no belt; the retired marker stays "(r. 2022)"; the rounds-won minimum is 27 judge-rounds (three judged fights).
+- Answered 1 Dec: interim-only champions get no belt; the retired marker stays "(r. 2022)"; the rounds-won minimum is 27 judge-rounds (three judged fights).
 
 ## 4. Old drafts to review or close
 None. Closed 1 Dec 2026 with the owner's OK: #95, #106, #109, #133, #196, #200, #207, #247, #410, #442, #495, #628, #654 (each with a note on why).
