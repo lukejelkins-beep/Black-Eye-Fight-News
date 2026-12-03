@@ -1354,7 +1354,9 @@
   }).join("")+'</ol>':'<p class="befn-bc-empty">'+(view.formLoading?'Loading Form…':'No fighters qualify yet.')+'</p>';
   const more=view.total>n?(opts.link?'<a class="befn-bc-more" href="#analysis" data-board-division="'+escapeHTML(s.division)+'" data-board-metric="'+escapeHTML(metric)+'">All '+view.total+' ›</a>':
    '<button type="button" class="befn-bc-more" data-board-open="'+escapeHTML(metric)+'">All '+view.total+' ›</button>'):'';
-  return '<section class="befn-bcard'+(view.isRating?' is-rating':view.isTotal?' is-total':'')+'"><header><h4>'+escapeHTML(view.label)+'</h4><small>'+escapeHTML(note+" · "+countNote)+'</small></header>'+body+more+'</section>';
+  // No line under the title (owner, 3 Dec 2026: "remove the noise and just have a calculations area"): what the number
+  // is stays in the title's tooltip, and every definition is in "How the numbers work".
+  return '<section class="befn-bcard'+(view.isRating?' is-rating':view.isTotal?' is-total':'')+'"><header><h4 title="'+escapeHTML(note+" · "+countNote)+'">'+escapeHTML(view.label)+'</h4></header>'+body+more+'</section>';
  }
  function boardGridHTML(s){
   const groups={};
@@ -1477,6 +1479,7 @@
    item("Beside each name","The fighter’s UFC record, with draws and no contests only when there are any. A belt marks a current or former UFC champion; (r. 2017) a fighter whose last UFC fight was in 2017.")+
    item("Statistics boards","Need "+BD().minFights+" UFC fights with full statistics and "+Math.round(BD().minCageSeconds/60)+" minutes in the cage in the period. An equal value goes to the fighter with more fights.")+
    item("Totals","Wins and finishes count every UFC fight; strikes, knockdowns, takedowns and control times count fights with full statistics.")+
+   item("Rates and shares","Rates are per minute in the cage; shares are a percentage of attempts. Where less is better (strikes absorbed, for example) the lowest leads.")+
    (allOn()?item("Career highs","The best each fighter reached while rated, after any UFC fight since November 2000, worked out today’s way. “Fights as” boards count the UFC fights after which a fighter was the top rated man or woman, overall or in one skill."):
     item("Period","Changes the statistics and totals, and adds Who moved to the Ratings; the ratings themselves always use the whole UFC career."))+
    item("UFC #","The official UFC ranking, a media vote. BEFN rates from results and statistics, so the order can differ.")+

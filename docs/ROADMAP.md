@@ -9,10 +9,10 @@ this file only says where each thing is. Last updated 2026-12-03.
 | PR | What | Notes |
 | --- | --- | --- |
 | #723 | Audit check: stop failing when only the audit date changes (certified-careers `--check` ignores `queueAsOf`) | Owner chose "Yes, own PR" (3 Dec). No certification data changed. |
-| #717 | Classic UFC belt for titles won before 19 Jan 2019, BMF belt in Honours | Owner request 3 Dec. Needs the owner to confirm the two pictures may be published. |
-| #718 | Sumo News wears the Sumo header: Sumo current in blue, Sumo's five sections and phone tabs with News current | Owner: "Yes" (3 Dec) to the follow-up from #716. |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
+
+Merged 3 Dec 2026: #717 Honours: classic UFC belt for titles won before 19 Jan 2019, and the BMF belt (owner: "Merge 717").
 
 Merged 3 Dec 2026: #716 Sumo News photo-led, rikishi pictures from the Japanese headline, same lead, cards and timeline as Boxing and MMA (owner: "Merge 716"; live at c798e736).
 
