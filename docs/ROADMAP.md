@@ -9,6 +9,7 @@ this file only says where each thing is. Last updated 2026-12-03.
 | PR | What | Notes |
 | --- | --- | --- |
 | #717 | Classic UFC belt for titles won before 19 Jan 2019, BMF belt in Honours | Owner request 3 Dec. Needs the owner to confirm the two pictures may be published. |
+| #716 | Sumo News photo-led: rikishi pictures from the Japanese headline, same lead, cards and timeline as Boxing and MMA | Owner asked 3 Dec. Follow-up to decide: Sumo News still shows the Boxing/MMA header on a first visit. |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
 

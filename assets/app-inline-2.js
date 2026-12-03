@@ -25,7 +25,7 @@ if(!D||!main){if(main) main.textContent='Fight data unavailable. Please refresh 
 const fightDesk=window.BEFNFightsUI={view:'upcoming',promotion:window.BEFNMMAFilter?.DEFAULT||'ufc',query:''};
 const state={news:'boxing',champions:'boxing',fightersSport:'Boxing',fightersCategory:'All',fightersDivision:'All',fightersQuery:'',social:'all',talkPromotion:'all',talkFighter:'',socialMode:'latest',socialPlatform:'all',socialPage:1,talkRole:'all',talkSort:'balanced',calendar:'boxing',highlights:'boxing'};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeURL=x=>{if(/^assets\/img\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(String(x)))return esc(x);if(x==='sumo.html')return 'sumo.html';try{const u=new URL(x);return u.protocol==='https:'?esc(u.href):'#'}catch(_){return '#'}};
+const safeURL=x=>{if(/^assets\/img\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(String(x))||/^assets\/sumo-photos\/(?:head|cutout)\/[a-zA-Z0-9_-]+\.webp$/.test(String(x)))return esc(x);if(x==='sumo.html')return 'sumo.html';try{const u=new URL(x);return u.protocol==='https:'?esc(u.href):'#'}catch(_){return '#'}};
 const domain=x=>{try{return new URL(x).hostname.replace(/^www\./,'')}catch{return 'Source'}};
 const short=x=>String(x||'').length>215?String(x).slice(0,212)+'…':String(x||'');
 const normalizePortraitName=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[‘’]/g,"'").trim();
@@ -499,13 +499,32 @@ function newsFighterNames(){
    any story naming an Australian or New Zealand fighter, and general MMA; other promotions' stories move to
    "Elsewhere" (one tap), and up to three that name a UFC-roster fighter sit in a "Big names elsewhere" box. */
 const mmaLayer=a=>a.sport!=='mma'||!window.BEFNMMAFilter?'main':window.BEFNMMAFilter.layer(a);
+/* Sumo news (owner, 3 Dec 2026: "more visual with photos, similar to the other areas"): the translated stories
+   from Japan get the same lead, cards and day timeline as Boxing and MMA, and a story naming a current rikishi
+   shows his approved JSA picture (assets/sumo-news-photos.js). The roster and photo registers are loaded only
+   here, on the Sumo News view; until they are in, the stories show without pictures. */
+const sumoNews={index:null,started:false};
+function loadSumoNewsPhotos(){
+ if(sumoNews.started||!window.BEFNSumoNewsPhotos)return;sumoNews.started=true;
+ const get=f=>fetch('data/sumo/'+f).then(r=>r.ok?r.json():null).catch(()=>null);
+ Promise.all([get('rikishi-index.json'),get('approved-photos.json'),get('cutouts.json'),get('heads.json')]).then(([roster,photos,cutouts,heads])=>{
+  sumoNews.index=window.BEFNSumoNewsPhotos.buildIndex({roster,photos:photos&&photos.bySourceId,cutouts:cutouts&&cutouts.bySourceId,heads:heads&&heads.bySourceId});
+  const t=document.getElementById('main');
+  if(sumoNews.index.length&&t&&location.hash==='#news/sumo'&&t.querySelector('.nwa')&&!t.querySelector('.nwa [aria-expanded="true"]')){const y=scrollY;t.innerHTML=renderHome();scrollTo(0,y);}
+ });
+}
+function sumoNewsStories(){
+ loadSumoNewsPhotos();
+ const list=window.BEFNNewsPage.usableLanguageStories(desk.language,'sumo');
+ return sumoNews.index&&sumoNews.index.length?window.BEFNSumoNewsPhotos.decorate(list,sumoNews.index):list;
+}
 function newsFrontModel(){
  const view=newsView(),now=Date.now(),promo=view==='mma'&&state.newsPromo==='else'?'else':'main';
  if(view==='mma')whenMMAFilterReady();
- const base=view==='sumo'?[]:(desk.articles||[]).filter(headlineEligible).filter(a=>a.sport==='boxing'||a.sport==='mma').filter(a=>view==='all'||a.sport===view).filter(a=>Date.parse(a.publishedAt)<=now+30*60*1000);
+ const base=view==='sumo'?sumoNewsStories():(desk.articles||[]).filter(headlineEligible).filter(a=>a.sport==='boxing'||a.sport==='mma').filter(a=>view==='all'||a.sport===view).filter(a=>Date.parse(a.publishedAt)<=now+30*60*1000);
  const pool=base.filter(a=>promo==='else'?mmaLayer(a)!=='main':mmaLayer(a)==='main');
  const elsewhere=view==='mma'&&promo==='main'?base.filter(a=>mmaLayer(a)==='big').sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,3):[];
- const clusters=window.BEFNNewsFront.buildClusters(pool,desk.deduplication,window.BEFNNewsClusters);
+ const clusters=view==='sumo'?window.BEFNNewsFront.buildClusters(pool,null,null):window.BEFNNewsFront.buildClusters(pool,desk.deduplication,window.BEFNNewsClusters);
  const sumo=window.BEFNNewsPage.usableLanguageStories(desk.language,'sumo');
  const updatedAt=view==='sumo'?(desk.language&&desk.language.lastSuccessfulAt):desk.lastSuccessfulAt;
  return {view,sort:state.newsSort==='covered'?'covered':'latest',page:state.newsPage,clusters,sumo,updatedAt,names:newsFighterNames(),now,loading:!desk.articles.length&&!desk.error,promo,elsewhere};
