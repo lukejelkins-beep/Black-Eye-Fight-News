@@ -129,7 +129,10 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
  keepRolledBases(out,rollingAudit,rollingState);
  const text=JSON.stringify(out,null,1)+'\n';
  if(process.argv.includes('--check')){
-  if(!fs.existsSync(OUT)||fs.readFileSync(OUT,'utf8')!==text){console.error('data/ufc-v4-certified-careers.json is out of date');process.exit(1);}
+  // queueAsOf is the day the offline audit ran, so it changes every day with nothing else changing: the check
+  // compares everything else, so the audit only fails when a certificate, count or source actually differs (3 Dec 2026).
+  const sameButDay=(a,b)=>{try{const x=JSON.parse(a),y=JSON.parse(b);delete x.queueAsOf;delete y.queueAsOf;return JSON.stringify(x)===JSON.stringify(y);}catch{return false;}};
+  if(!fs.existsSync(OUT)||!sameButDay(fs.readFileSync(OUT,'utf8'),text)){console.error('data/ufc-v4-certified-careers.json is out of date');process.exit(1);}
   console.log('certified careers up to date: '+out.certifiedCount+' + extension '+out.extension.certifiedCount+' + rolling '+out.rolling.certifiedCount);
  }else{
   if(!fs.existsSync(OUT)||fs.readFileSync(OUT,'utf8')!==text)fs.writeFileSync(OUT,text);

@@ -8,7 +8,7 @@ this file only says where each thing is. Last updated 2026-12-03.
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
-| #721 | Fighters hub: noise removed, "How it's calculated" dropdown, full-width header band, search spacing; UFC champions moved here from Analysis; division menu replaces the chips | Owner request 3 Dec (phone screenshots). |
+| #723 | Audit check: stop failing when only the audit date changes (certified-careers `--check` ignores `queueAsOf`) | Owner chose "Yes, own PR" (3 Dec). No certification data changed. |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
 

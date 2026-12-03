@@ -2,6 +2,12 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-03 — The audit check no longer fails just because the day changed
+- **Owner** (3 Dec 2026, decision selector): regenerate the out-of-date certified-careers file in its own PR.
+- **Found:** the only difference was `queueAsOf`, the day the offline audit ran (2 Dec in the file, 3 Dec in CI). The `--check` in `scripts/build-ufc-v4-certified-careers.mjs` compared the whole file, so the audit job failed on every PR from the day after each rebuild, with no certificate changed. Regenerating would only have fixed it until midnight.
+- **Change:** `--check` now compares everything except `queueAsOf`. A changed certificate, count, alias or source still fails it. `data/ufc-v4-certified-careers.json` is not changed: certification data still reaches `main` only through the weekly certification job.
+- **Checked** offline (the CI audit steps, then `--check`): the committed file passes; the same file with `certifiedCount` changed by one fails. — Claude
+
 ## 2026-12-03 — UFC champions move to the Fighters hub; a division menu replaces the division chips
 - **Owner** (3 Dec 2026): "I also think the champion selector in analysis area should be in the fighters hub and I like the drop down box for divisions as its neater".
 - **Champions:** the "UFC champions" tile strip leaves MMA Analysis and opens the hub's overview, under the controls, showing the chosen sex's champions (8 men, 3 women today). Same tiles and code (`champStripHTML(..., {bare:true})` via `BEFNFightAnalysis.mmaChampTiles()`); each division name still opens that division in the hub.
