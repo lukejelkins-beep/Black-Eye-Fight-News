@@ -83,3 +83,22 @@ console.log('cutout-std ok');
   const build = fs.readFileSync(path.join(ROOT, 'scripts', 'build-site.mjs'), 'utf8');
   for (const d of ['ufc', 'boxing', 'mma']) assert.ok(build.includes("'assets/img/" + d + "-cutouts'"), d + '-cutouts is listed as source-only in the build');
 }
+
+// Same fighter under two spellings (owner, 3 Dec 2026: "fix the spelling"): the index's aliases point a profile slug at
+// the cut-out filed under the other spelling. An alias never points at a missing cut-out or overrides a real one.
+{
+  const fresh = () => { delete require.cache[require.resolve('../assets/cutout-std.js')]; return require('../assets/cutout-std.js'); };
+  const T = fresh();
+  T._take({ version: 1, ufc: ['cam-nelson', 'real-one'], aliases: { ufc: { 'cameron-nelson': 'cam-nelson', 'ghost': 'not-held', 'real-one': 'cam-nelson' } } });
+  assert.equal(T.url('ufc', 'cameron-nelson', 'l'), 'assets/img/cutouts-std/ufc/cam-nelson.webp');
+  assert.equal(T.url('ufc', 'cameron-nelson', 's'), 'assets/img/cutouts-std/ufc/cam-nelson-sm.webp');
+  assert.equal(T.has('ufc', 'ghost'), false);
+  assert.equal(T.url('ufc', 'real-one', 'l'), 'assets/img/cutouts-std/ufc/real-one.webp');
+  assert.equal(T.has('boxing', 'cameron-nelson'), false);
+  // The shipped index: every alias resolves to a file on disk.
+  const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cutout-standard-index.json'), 'utf8'));
+  const S2 = fresh(); S2._take(idx);
+  for (const [set, m] of Object.entries(idx.aliases || {}))
+    for (const a of Object.keys(m)) assert.ok(fs.existsSync(path.join(ROOT, S2.url(set, a, 'l'))), a);
+  fresh();
+}

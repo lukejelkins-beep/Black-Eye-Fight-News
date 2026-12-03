@@ -102,8 +102,31 @@
 .nwa-empty{font-size:15px;color:var(--nwa-mute);margin:12px 0}
 .nwa-more-link{margin:8px 0 0}
 
+/* Sumo news (owner, 3 Dec 2026: "more visual with photos, similar to the other areas"). The translated stories have
+   no publisher photo, so a story naming a current rikishi shows BEFN's approved JSA picture: on the lead, his
+   transparent cut-out (two when the headline names two) standing in a gunmetal band with a faint raised-dark glow;
+   on cards and rows, his transparent head crop on the same dark ground. Tokens only: gunmetal #14181c, raised dark #303437. */
+.nwa-rikishi-band{display:flex;justify-content:flex-end;align-items:flex-end;padding:18px 28px 0;background:radial-gradient(ellipse 55% 80% at 80% 100%,#303437,#14181c 72%)}
+.nwa-rikishi-band img{height:94%;width:auto;max-width:44%;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.nwa-rikishi-band.is-pair img+img{margin-left:-8px}
+.nwa-lead.is-sumo .nwa-lead-copy{padding-right:44%;background:linear-gradient(transparent,rgba(20,24,28,.85) 45%)}
+.is-rikishi{background:radial-gradient(ellipse 80% 90% at 50% 100%,#303437,#14181c 75%)}
+.nwa-thumb.is-rikishi img,.nwa-card-img.is-rikishi img{object-fit:cover;object-position:50% 30%;background:none}
+.nwa-translated{font-weight:700}
+.nwa-credit{margin:14px 0 0;font-size:12px;color:var(--nwa-mute)}
+.nwa-credit a{text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:12px 0;margin:-12px 0}
+
 @media (max-width:760px){
   .nwa-top{grid-template-columns:minmax(0,1fr)}
+  /* Phone (owner, 3 Dec 2026: "the images on mobile seem a bit off"): the rikishi stands in a fixed 260 px band,
+     shown from the head to the knees at close to the photo's own size, and the headline sits below the band
+     instead of over his legs, the same order as a photo lead on a phone. */
+  .nwa-lead.is-sumo{min-height:0;display:flex;flex-direction:column}
+  .nwa-lead.is-sumo .nwa-rikishi-band{position:relative;inset:auto;height:260px;flex:none;overflow:hidden;justify-content:center;align-items:flex-start;padding:16px 16px 0}
+  .nwa-rikishi-band img{height:330px;max-width:none;filter:none}
+  .nwa-rikishi-band.is-pair img{height:300px}
+  .nwa-rikishi-band.is-pair img+img{margin-left:4px}
+  .nwa-lead.is-sumo .nwa-lead-copy{position:relative;padding:14px 18px 18px;background:#14181c}
   .nwa-lead{min-height:260px}
   .nwa-card{grid-template-columns:100px minmax(0,1fr)}
   .nwa-card-img img{width:100px;min-height:88px}

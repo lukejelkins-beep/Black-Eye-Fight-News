@@ -18,13 +18,18 @@
   const SETS = ['ufc', 'boxing', 'mma', 'champion'];
   const SIZES = { s: [96, 120], m: [192, 240], l: [224, 280] };
   let index = null, pending = null, dir = 'assets/img/cutouts-std/';
-  const held = {};
+  const held = {}, alias = {};
   const SLUG = /^[a-z0-9][a-z0-9-]*$/;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function take(d) {
     index = d && d.version === 1 ? d : {};
     if (typeof index.dir === 'string' && /^assets\/img\/[a-z0-9-]+\/$/.test(index.dir)) dir = index.dir;
     for (const k of SETS) held[k] = new Set(Array.isArray(index[k]) ? index[k] : []);
+    // Same fighter under two spellings (owner, 3 Dec 2026): a profile slug that maps to a held cut-out uses it.
+    for (const k of SETS) {
+      const m = index.aliases && index.aliases[k];
+      alias[k] = new Map(Object.entries(m && typeof m === 'object' ? m : {}).filter(([a, t]) => SLUG.test(a) && held[k].has(t)));
+    }
     return index;
   }
   function load() {
@@ -35,8 +40,9 @@
     }
     return pending;
   }
-  const has = (set, slug) => !!(held[set] && SLUG.test(String(slug || '')) && held[set].has(slug));
-  const url = (set, slug, size) => (has(set, slug) ? dir + set + '/' + slug + (size === 's' ? '-sm' : '') + '.webp' : '');
+  const real = (set, slug) => (!held[set] || !SLUG.test(String(slug || '')) ? '' : held[set].has(slug) ? slug : (alias[set] && alias[set].get(slug)) || '');
+  const has = (set, slug) => !!real(set, slug);
+  const url = (set, slug, size) => { const r = real(set, slug); return r ? dir + set + '/' + r + (size === 's' ? '-sm' : '') + '.webp' : ''; };
   const setOf = d => (SETS.includes(d) ? d : /boxing-cutouts/.test(String(d || '')) ? 'boxing' : /mma-cutouts/.test(String(d || '')) ? 'mma' : /ufc-champions/.test(String(d || '')) ? 'champion' : 'ufc');
   function img(set, slug, size, alt, extra) {
     const u = url(set, slug, size), wh = SIZES[size] || SIZES.s;

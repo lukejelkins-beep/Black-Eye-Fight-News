@@ -30,3 +30,17 @@ Face-only crops whose head is measured on spiky or braided hair, so the standard
 | ☐ | Colton Smith |
 | ☐ | John Lineker |
 | ☐ | Kurt Pellegrino |
+
+## Not shown (dropped by eye, 3 Dec 2026)
+
+Retired fighters whose first cut-out was made on 3 Dec 2026 from the fallback photos of 1 Dec, dropped on the contact sheet.
+
+| | Fighter | Why |
+|---|---|---|
+| ☐ | Hermes Franca | blurry, skewed source |
+| ☐ | Ricco Rodriguez | face turned, odd crop |
+| ☐ | Semmy Schilt | a square of the photo background still shows |
+| ☐ | Shane Nelson | distorted and blurry |
+| ☐ | Jon Olav Einemo | blurry |
+| ☐ | Paul Creighton | very dark and blurry |
+| ☐ | Yuta Sasaki | feather headdress fills the frame |
