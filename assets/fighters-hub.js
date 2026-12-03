@@ -293,6 +293,25 @@
    '<span class="fh-lfr">'+(f.formRank?(glyph?'<span class="fh-mv'+mvClass+'">'+glyph+"</span>":"")+"Form #"+f.formRank:f.champion?"champion":f.injured?"injured":"–")+"</span></a>";
  }
 
+ // "How it's calculated" (owner, 3 Dec 2026: "remove the noise and just have a calculations area where one can go and find
+ // out how its calculated"): every definition the hub used to print beside its numbers, in one closed dropdown at the foot.
+ let howOpen=false;
+ function howHTML(d){
+  const item=(t,x)=>"<dt>"+t+"</dt><dd>"+x+"</dd>";
+  return '<details class="befn-board-how fh-how"'+(howOpen?" open":"")+"><summary>How it’s calculated</summary><dl>"+
+   item("Form","How a fighter is going right now, from their recent UFC fights: 1 to 99, better than that many in 100 active UFC fighters of the same sex.")+
+   item("Score","The BEFN score out of 100 from the whole UFC career: 50 is an average UFC fighter of the same sex.")+
+   item("Who is listed","Champions are left out of Hottest right now, Rank vs form, On fire, Rising stars, Breakout and Slipping; each division page leads with its champion.")+
+   item("Rank vs form","Ranked #1 to #15 fighters whose form rank in their division is furthest above or below their official UFC rank. UFC rank is a media vote; BEFN rates from results and statistics.")+
+   item("On fire","Form 90 or more, won the last three UFC fights and fought in the last 12 months.")+
+   item("Rising stars","Unranked, 3 to 6 UFC fights, debut in the last three years, at most one loss, won their last fight, Form 74 or more.")+
+   item("Breakout","Unranked, Form 79 or more, won the last fight and three of the last four, 10 or fewer UFC fights.")+
+   item("Slipping","Ranked #1 to #15 but failing the form check, for example losing their last fight and four of the last five.")+
+   item("Division pulse","The average Form of each division’s ranked #1 to #5.")+
+   item("Last five","Results read newest on the left; the colour gives the result and the letters how it ended.")+
+   "</dl><p>BEFN data of "+esc(dateText(d.asOf))+(d.rankingDate?" · UFC ranks of "+esc(dateText(d.rankingDate)):"")+".</p></details>";
+ }
+
  function render(mount){
   const d=st.data;
   if(!d){mount.innerHTML='<p class="fh-note">'+(st.loading?"Loading Form…":"Form data is unavailable right now.")+"</p>";return;}
@@ -306,20 +325,19 @@
    const o=overall();
    h+='<div class="fh-sexrow"><div class="fh-sex" role="tablist" aria-label="Men or women">'+
     [["men","Men"],["women","Women"]].map(([k,n])=>'<button type="button" role="tab" data-fh-sex="'+k+'" aria-selected="'+(st.sex===k)+'">'+n+"</button>").join("")+
-    '</div><span class="fh-soft-dark">Champions not included</span></div>'+
+    '</div></div>'+
     '<div class="fh-grid-a">'+podiumHTML(o.podium)+rankVsFormHTML(o.ahead,o.behind)+"</div>"+
     fireHTML(o.fire)+'<div class="fh-grid-b">'+risingHTML(o.rising)+breakoutHTML(o.breakout)+"</div>"+
     slippingHTML(o.slipping)+pulseHTML(o.pulse);
   }else h+=divisionHTML(st.view);
-  h+='<p class="fh-foot">BEFN data of '+esc(dateText(d.asOf))+(d.rankingDate?" · UFC ranks of "+esc(dateText(d.rankingDate)):"")+
-   ". Form is a percentile of how a fighter is going right now: 90 means going better than 90% of active UFC fighters. "+
-   "Score is the BEFN score out of 100: 50 is an average UFC fighter of the same sex. Last five results read newest on the left.</p>";
+  h+=howHTML(d);
   mount.innerHTML=h;
  }
 
  function bind(mount){
   if(mount.dataset.fhBound)return;
   mount.dataset.fhBound="1";
+  mount.addEventListener("toggle",e=>{if(e.target.matches?.(".fh-how"))howOpen=e.target.open;},true);
   mount.addEventListener("input",e=>{
    if(!e.target.matches("[data-fh-q]"))return;
    st.q=e.target.value;
