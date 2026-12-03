@@ -8,7 +8,24 @@
  /* The first tab is the sport's Overview (the all-sports front page was retired, owner 2 Dec 2026). */
  const items=[['home','Overview','home'],['news','News','news'],['fights','Fights','fights'],['fighters','Fighters','fighters'],['analysis','Analysis','analysis'],['social','Fight Talk','social']];
  const groupOf={calendar:'fights',results:'fights',highlights:'fights',champions:'fighters',leaderboards:'analysis'};
+ /* Sumo News (index.html#news/sumo) shows Sumo's five tabs, the same as on the Sumo pages (assets/sumo-site-nav.js),
+    with News current (owner, 3 Dec 2026); leaving it brings the sport's six tabs back. */
+ const sumoItems=[['overview','Overview','home','sumo.html#home'],['news','News','news','index.html#news/sumo'],['fights','Fights','fights','sumo.html#basho'],['fighters','Fighters','fighters','sumo.html#rikishi'],['analysis','Analysis','analysis','sumo-stories.html']];
+ const sumoNews=()=>/^#news\/sumo/.test(location.hash);
+ function fill(dock){
+   const sumo=sumoNews(),want=sumo?'sumo':'main';
+   if(dock.dataset.shown===want)return;
+   dock.dataset.shown=want;dock.classList.toggle('is-sumo',sumo);
+   dock.setAttribute('aria-label',sumo?'Sumo sections':'Mobile quick navigation');
+   dock.textContent='';
+   (sumo?sumoItems:items.map(([k,l,i])=>[k,l,i,'#'+k])).forEach(([key,label,iconKey,href])=>{
+     const a=document.createElement('a');a.href=href;a.dataset.key=key;
+     a.innerHTML=glyph(iconKey)+'<span>'+label+'</span>';
+     dock.append(a);
+   });
+ }
  function active(){
+   const dock=document.querySelector('.befn-mobile-tabs');if(dock)fill(dock);
    const route=location.hash.slice(1).split('/')[0]||'home';
    const key=groupOf[route]||route;
    document.querySelectorAll('.befn-mobile-tabs a').forEach(a=>{
@@ -21,12 +38,8 @@
    const rail=$('.navrail');if(!rail)return;
    /* The phone top bar (logo, sport tabs) is built by assets/phone-nav.js, which also puts Alerts
       and Install in the footer. */
-   const dock=document.createElement('nav');dock.className='befn-mobile-tabs';dock.setAttribute('aria-label','Mobile quick navigation');
-   items.forEach(([key,label,iconKey])=>{
-     const a=document.createElement('a');a.href='#'+key;a.dataset.key=key;
-     a.innerHTML=glyph(iconKey)+'<span>'+label+'</span>';
-     dock.append(a);
-   });
+   const dock=document.createElement('nav');dock.className='befn-mobile-tabs';
+   fill(dock);
    document.body.append(dock);
    active();window.addEventListener('hashchange',active);
    document.addEventListener('befn:sport-change',active);
