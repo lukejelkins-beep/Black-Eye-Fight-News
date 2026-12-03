@@ -2,6 +2,13 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-03 — UFC Riyadh main event: Adesanya vs Kopylov
+- **Owner** (3 Dec 2026): "there is a new main event for adesanya - he is vsing kopylov so update the relevant areas please".
+- **Source:** the UFC announced on 3 Dec that Roman Kopylov replaces Shara Magomedov (illness), five rounds at middleweight (ESPN, CBS Sports, theScore, Yahoo). Records: Adesanya 24-6, Kopylov 16-5 (8-5 UFC), as in `data/ufc-overall-records.json`.
+- **Done:** `data/upcoming-cards.json` card title, main bout, records and note; the "reported, UFC confirmation pending" label and its editorial sentence removed, as the UFC has now announced the card. `data/removed-bout-reasons.json`: Adesanya vs Magomedov with its reason (ESPN, 3 Dec), shown if the feed lists the fight under "Off this card". Generated from the card: snapshots, card scores, fight predictions (Kopylov now predicted; the logged Magomedov prediction stays in the log ungraded), profile research queue.
+- **Poster:** the UFC event art showed Magomedov, so it is taken off the card and recorded as rejected in `data/poster-intake.json`; the card shows both fighters' cut-outs until new art is found. ufc.com refuses this environment, so new art was not looked for.
+- **Checked:** Chromium 390 and 1280 px, Overview and Fights (with the GitHub copy of the card blocked, so the page read this branch): "Adesanya vs Kopylov in 2 days", 24-6 · 16-5, both photos, no page errors. Card, poster, prediction and overview tests and `scripts/test-release-readiness.sh` pass. Not checked: Safari, a real phone. — Claude, owner request 2026-12-03 — awaiting owner "Merge N".
+
 ## 2026-12-03 — 60 more UFC cut-outs from photos BEFN already holds (second model)
 - **Owner** (3 Dec 2026, after the count of fighters with no photo): "do the quick wins please and the 200 with photo but no cutout".
 - **Done:** the 136 fighters (131 retired, 5 current, counting Bruno Silva) whose held photo failed the cut-out checks (soft halo, shoulders missing, lopsided, figure too small or split) were cut out again with the rembg human-segmentation model (`scripts/build-ufc-cutouts.py --model u2net_human_seg`, as for the ESPN headshots in #727). 79 passed the checks; 13 were then dropped by eye (leftover background, face turned or cut, blurry; recorded in `BY_EYE`), 5 failed the standard size check (face fills the photo) and Bruno Silva's existing cut-out was restored (below). 60 new: 59 retired fighters (Daniel Cormier, Nick Diaz, Tyron Woodley, Ben Rothwell, Yoel Romero and others) and Sean Clancy Jr. The 57 that still fail keep their earlier register row. No photo was fetched or added: every cut-out is from a photo already registered.
