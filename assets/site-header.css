@@ -60,11 +60,18 @@
 }
 
 /* Sport first, then section (owner, 23 Nov 2026). Desktop: the top bar lists the sports
-   (the logo is the all-sports front page); the row below names the area and holds its five
+   (the logo opens the current sport's Overview, 2 Dec 2026); the row below names the area and holds its five
    sections. Phone: the row below the masthead lists the sports and the bottom tab bar holds
    the sections, so the section row is hidden there. Sport colours from DIRECTION.md. */
 :root{--area-colour:#b3001b}
 html[data-befn-area="mma"]{--area-colour:#e0a400}
+/* Sumo News (index.html#news/sumo) is in the Sumo area: Sumo blue, as on the Sumo pages (assets/sumo-area-nav.css). */
+html[data-befn-area="sumo"]{--area-colour:#2a4a8f}
+html[data-befn-area="sumo"] .sh-area-name{color:#8ea6dc}
+/* On Sumo News the area is set in <head> (data-sumo-news, index.html only); the section row becomes Sumo's when the
+   page has been read. Until then it is hidden, so the Boxing or MMA sections never flash. The Sumo pages carry
+   data-befn-area="sumo" in their own markup and never set data-sumo-news, so their row is untouched. */
+html[data-sumo-news] [data-area-row] .sh-sections:not([data-shown="sumo"]){visibility:hidden}
 .sh .sh-areas a{font-size:15px;letter-spacing:.06em;padding:0 18px}
 .sh .sh-areas a[aria-current]{color:#fff;border-bottom-color:var(--area-colour)}
 .sh .sh-areas a:hover{border-bottom-color:#51565a}

@@ -224,7 +224,7 @@ test("UFC Honours: the belt picture for a champion, a rank square otherwise, and
  assert.equal(boxer.status,null);
 });
 
-test("a retired fighter's profile shows the score after the last UFC fight and the career highs, never today's place",()=>{
+test("a retired fighter's profile leads with the career peak, then the score after the last UFC fight, never today's place",()=>{
  // Owner, 30 Nov 2026: "create befn, striking, grappling etc ratings for all retired fighters and give them the career highs".
  const history={points:[["2006-01-01",80,1,"W",0,"A"],["2007-06-01",88,1,"W",1,"B"],["2009-03-01",75,1,"L",1,"C"]],peak:["2007-06-01",88]};
  const rating={value:75,pool:"men",provisional:false,retired:true,asOfFight:"2009-03-01",divRank:1,divOf:40,history,
@@ -235,9 +235,14 @@ test("a retired fighter's profile shows the score after the last UFC fight and t
  const f={id:"ufc--old-champ",name:"Old Champ",sport:"MMA",record:"12-3",latest:[]};
  const m=PA.model(f,ins,{...data,today:"2026-11-30"});
  const html=PA.shellHTML(f,m,h);
- assert.match(html,/BEFN score at last UFC fight/);
- assert.match(html,/After Mar 2009/);
- assert.match(html,/Career high 88\.0 · Jun 2007/);
+ // Owner, 2 Dec 2026: the headline is the career peak; the score after the last UFC fight sits under it.
+ assert.match(html,/BEFN career peak<\/span><div class="befn-pa-scoreline"><strong class="befn-v3-score">88\.0/);
+ assert.match(html,/Reached Jun 2007/);
+ assert.match(html,/At last UFC fight 75\.0 · Mar 2009/);
+ // No career high on file: the score after the last UFC fight stays the headline.
+ const noHigh=PA.shellHTML(f,PA.model(f,{...ins,careerHighs:{...ins.careerHighs,score:null}},{...data,today:"2026-11-30"}),h);
+ assert.match(noHigh,/BEFN score at last UFC fight/);
+ assert.match(noHigh,/After Mar 2009/);
  assert.doesNotMatch(html,/#1 of 40/,"no place in today's division");
  assert.doesNotMatch(html,/How the rating is built|moves without a fight/,"nothing about weekly re-measuring");
  assert.match(html,/<h3>Career highs/);

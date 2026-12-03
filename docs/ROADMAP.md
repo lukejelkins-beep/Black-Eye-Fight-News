@@ -3,13 +3,25 @@
 The owner's running list of what is waiting, agreed, or still open, so nothing is forgotten.
 Every Claude or Codex session should read this before starting work, and update it in the same PR when
 an item ships, is agreed or is dropped. Decisions and their reasons still go in `docs/design/DECISIONS.md`;
-this file only says where each thing is. Last updated 2026-12-01 (late evening).
+this file only says where each thing is. Last updated 2026-12-03.
 
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
+
+Merged 3 Dec 2026: #720 Profile photos for 215 retired UFC fighters; Cam Nelson, Joe Kropschot and Mehemmedeli Osmanli spelling aliases (owner: "Merge all of them").
+
+Merged 3 Dec 2026: #724 Fight cards: 12 px corners on the Fights page; cards dated by the reader's day of the main card (owner: "Merge all of them").
+
+Merged 3 Dec 2026: #723 Audit check no longer fails when only the audit date changes (owner: "Merge all of them").
+
+Merged 3 Dec 2026: #721 Fighters hub: less noise, "How it's calculated", full-width header band, UFC champions moved here from Analysis, division menu (owner: "Merge 721").
+
+Merged 3 Dec 2026: #717 Honours: classic UFC belt for titles won before 19 Jan 2019, and the BMF belt (owner: "Merge 717").
+
+Merged 3 Dec 2026: #716 Sumo News photo-led, rikishi pictures from the Japanese headline, same lead, cards and timeline as Boxing and MMA (owner: "Merge 716"; live at c798e736).
 
 Merged 1 Dec 2026: #693 Fighters hub controls and panels in the Sumo shape, page-pill row in sentence case (owner: "Merge 693").
 
@@ -27,7 +39,8 @@ Merged 1 Dec 2026 (owner: "Merge 656", then "Merge all five"): #656 retired figh
 
 ## 3. Open questions for the owner
 - Not going ahead (owner, 1 Dec): picks, round scoring and fan ratings. The plan stays on the branch of research PR #663 (closed); nothing is built until the owner reopens it.
-- None open. Answered 1 Dec: interim-only champions get no belt; the retired marker stays "(r. 2022)"; the rounds-won minimum is 27 judge-rounds (three judged fights).
+- Answered 3 Dec: Sumo article photos are not used; the Japanese headlines stay on the approved Google News method (Yahoo! News Japan, Nikkan Sports, Sports Hochi and Google News block Claude crawlers; the publishers that allow it carry too few sumo stories to be worth a new collector).
+- Answered 1 Dec: interim-only champions get no belt; the retired marker stays "(r. 2022)"; the rounds-won minimum is 27 judge-rounds (three judged fights).
 
 ## 4. Old drafts to review or close
 None. Closed 1 Dec 2026 with the owner's OK: #95, #106, #109, #133, #196, #200, #207, #247, #410, #442, #495, #628, #654 (each with a note on why).

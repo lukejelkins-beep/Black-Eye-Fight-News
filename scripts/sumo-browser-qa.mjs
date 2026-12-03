@@ -804,11 +804,12 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
   // Exercise the redesigned controls, including native keyboard disclosures.
   await open(page,'profile/28','.sumo-poster');
   if(isMobile){
-    // Other sports and the all-sports front page stay one tap away: the sport tabs and the BEFN link in the top bar.
+    // Other sports stay one tap away (the sport tabs), and the BEFN link in the top bar opens Sumo's Overview (owner, 2 Dec 2026:
+    // the all-sports front page is retired; the masthead opens the current sport's Overview).
     // Each sport tab carries its sport in the address (?sport=…, D02) so open-in-new-tab and shared links keep it.
     assert.equal(await page.locator('.befn-phonebar-sports a[href="index.html?sport=boxing#home"]:visible').count(),1,'Boxing is reachable with its sport in the link');
     assert.equal(await page.locator('.befn-phonebar-sports a[href="index.html?sport=mma#home"]:visible').count(),1,'MMA is reachable with its sport in the link');
-    assert.equal(await page.locator('.befn-phonebar-brand[href="index.html#home"]:visible').count(),1,'The masthead opens the front page');
+    assert.equal(await page.locator('.befn-phonebar-brand[href="sumo.html#home"]:visible').count(),1,'The masthead opens the Sumo Overview');
   }
   const currentRows=await page.locator('.sumo-ed-row').count();
   await page.locator('[data-results-mode="tournaments"]').click();
@@ -948,6 +949,29 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
       assert.ok(widths.scroll<=widths.viewport+6,route+' horizontal overflow '+JSON.stringify(widths));
     }
   }
+  // Sumo News (index.html#news/sumo) wears the Sumo header, as the Sumo pages do (owner, 3 Dec 2026): Sumo current,
+  // Sumo's five sections with News current; the phone shows Sumo's five tabs. Leaving it for News brings MMA back.
+  const header=()=>page.evaluate(()=>({
+    area:document.documentElement.dataset.befnArea,
+    top:[...document.querySelectorAll('.sh .sh-areas a[aria-current], .befn-phonebar-sports a[aria-current]')].map(a=>a.textContent.trim()),
+    row:[...document.querySelectorAll('[data-area-row] .sh-sections a')].map(a=>a.textContent.trim()+(a.getAttribute('aria-current')?'*':'')).join(','),
+    tabs:[...document.querySelectorAll('.befn-mobile-tabs a')].map(a=>a.textContent.trim()+(a.getAttribute('aria-current')?'*':'')).join(','),
+    overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth
+  }));
+  await page.goto(new URL('index.html',BASE).href+'#news/sumo',{waitUntil:'domcontentloaded',timeout:25000});
+  await page.waitForSelector('#main .nwa',{timeout:25000});
+  await page.waitForFunction(()=>document.querySelectorAll('.befn-mobile-tabs a').length>0,null,{timeout:25000});
+  const sumoNewsHead=await header();
+  assert.equal(sumoNewsHead.area,'sumo','Sumo News is in the Sumo area: '+JSON.stringify(sumoNewsHead));
+  assert.ok(sumoNewsHead.top.length>0&&sumoNewsHead.top.every(t=>t==='Sumo'),'Sumo is the current sport on Sumo News: '+JSON.stringify(sumoNewsHead));
+  assert.equal(sumoNewsHead.row,'Overview,News*,Fights,Fighters,Analysis','Sumo News shows Sumo’s sections, News current');
+  assert.equal(sumoNewsHead.tabs,'Overview,News*,Fights,Fighters,Analysis','Sumo News shows Sumo’s phone tabs, News current');
+  assert.ok(sumoNewsHead.overflow<=6,'Sumo News has no horizontal overflow: '+JSON.stringify(sumoNewsHead));
+  await snap(page,label+'-sumo-news',{fullPage:false});
+  await page.evaluate(()=>{location.hash='#news';});
+  await page.waitForFunction(()=>document.documentElement.dataset.befnArea!=='sumo',null,{timeout:10000});
+  const mainNewsHead=await header();
+  assert.ok(!mainNewsHead.top.includes('Sumo')&&/Fight Talk/.test(mainNewsHead.row)&&/Fight Talk/.test(mainNewsHead.tabs),'Leaving Sumo News brings the Boxing or MMA header back: '+JSON.stringify(mainNewsHead));
   viewportResults.push({width:viewport.width,status:'pass',profiles:checkedIds.size});
   } catch(error) {
     await snap(page,label+'-failure',{fullPage:false}).catch(()=>{});

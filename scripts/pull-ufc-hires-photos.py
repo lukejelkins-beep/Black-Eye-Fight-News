@@ -53,7 +53,10 @@ HEADSHOT_RE = re.compile(r"headshots/mma/players/full/(\d+)\.png")
 USER_AGENT = "BEFN-photo-pull/1.0 (static site maintenance)"
 # The same spelling differences scripts/enrich-espn-headshots.py already knows about.
 ALIASES = {"oliver schmid": "ollie schmid", "gabriel lourenco": "gabriel lorenco", "seok hyeon ko": "seokhyeon ko",
-           "jose mauro delano": "jose delano", "nina nikolija milosevic": "nina milosevic"}
+           "jose mauro delano": "jose delano", "nina nikolija milosevic": "nina milosevic",
+           # ESPN spellings of active UFC fighters, each checked by eye on the 2 Dec 2026 contact sheet.
+           "matthieu letho duclos": "matthieu duclos", "ilimbek akylbek uulu": "ilimbek akylbek",
+           "michael page": "michael venom page", "ezra elliott": "ezra elliot", "jingnan xiong": "xiong jing nan"}
 # Headshots fetched, looked at by eye and not used (slug -> reason), so a later fetch does not take
 # them back. Written by `scripts/photo-runner.py approve --reject`.
 REVIEWED_OUT = {

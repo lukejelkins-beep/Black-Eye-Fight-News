@@ -79,8 +79,11 @@ for (const tz of [TZ, 'UTC', 'America/New_York']) {
   assert(!F.pageHTML({ view: 'all', sort: 'latest', clusters, sumo: [], updatedAt: live.lastSuccessfulAt, now: liveNow, tz: TZ }, h).includes('Sumo news from Japan'), 'an empty translation feed shows no sumo box');
   const box = F.pageHTML({ view: 'boxing', sort: 'latest', clusters, sumo, now: liveNow, tz: TZ }, h);
   assert(!box.includes('Sumo news from Japan'), 'no sumo box on Boxing');
-  const su = F.pageHTML({ view: 'sumo', sort: 'latest', clusters: [], sumo, now: liveNow, tz: TZ }, h);
-  assert(su.includes('Sumo news from Japan') && !su.includes('data-nwa-sort'), 'Sumo: the box, no order chips');
+  /* Sumo (owner, 3 Dec 2026): the translated stories are the feed itself, in the same lead, cards and timeline
+     as Boxing and MMA, not a text box (assets/sumo-news-photos.js, tests/test-sumo-news-photos.cjs). */
+  const su = F.pageHTML({ view: 'sumo', sort: 'latest', clusters: F.buildClusters(sumo), sumo, now: liveNow, tz: TZ }, h);
+  assert(!su.includes('Sumo news from Japan') && su.includes('nwa-timeline') && !su.includes('data-nwa-sort'), 'Sumo: the stories in the timeline, no box, no order chips');
+  assert(su.includes('headlines translated') && su.includes('class="nwa-translated"'), 'Sumo: translated, said in the head and on each story');
   // No chip rows at all (owner, 1 Dec 2026): the top bar picks the sport and there is one feed.
   for (const pg of [all, box, su]) assert(!/data-nwa-sport|data-nwa-sort|nwa-chips/.test(pg), 'no sport or order chips');
 }
@@ -194,7 +197,7 @@ for (const tz of [TZ, 'UTC', 'America/New_York']) {
 // --- (a) News in the section bar, the phone menu and the Sumo header; page wiring ---
 {
   const site = readIndex();
-  assert(/<a href="#home" data-nav="home" data-section-label>Front page<\/a><a href="#news" data-nav="news">News<\/a>/.test(site), 'News sits after Overview / Front page in the section bar');
+  assert(/<a href="#home" data-nav="home">Overview<\/a><a href="#news" data-nav="news">News<\/a>/.test(site), 'News sits after Overview in the section bar');
   assert(site.includes('assets/news-front.js?v=') && site.includes('assets/news-front.css?v='), 'module and styles load');
   assert(site.includes('pages={home:renderLanding,news:renderHome,'), '#news opens the News page');
   assert(site.includes('BEFNNewsFront.pageHTML(newsFrontModel()'), 'renderHome draws design A');

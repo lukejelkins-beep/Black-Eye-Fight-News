@@ -10,7 +10,7 @@ function boot(href, saved) {
   const ctx = {
     URL, URLSearchParams, CustomEvent: class { constructor(t, o) { this.type = t; this.detail = o && o.detail; } },
     localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
-    location: { get href() { return loc.href; }, get search() { return loc.search; }, get pathname() { return loc.pathname; }, get hash() { return loc.hash; } },
+    location: { get href() { return loc.href; }, get search() { return loc.search; }, get pathname() { return loc.pathname; }, get hash() { return loc.hash; }, replace() {} },
     history: { state: null, replaceState: (_s, _t, u) => { const n = new URL(u, loc.href); loc.href = n.href; } },
     document: { body: null, addEventListener() {}, dispatchEvent() {}, querySelectorAll: () => [], documentElement: { dataset: {} } },
     window: null,
@@ -31,17 +31,21 @@ b = boot('https://site.test/#fights', 'boxing');
 assert.strictEqual(b.sport.get(), 'boxing');
 assert.strictEqual(b.url(), 'https://site.test/?sport=boxing#fights');
 
-// The front page carries no parameter.
-b = boot('https://site.test/?sport=all#home', 'mma');
-assert.strictEqual(b.sport.get(), 'all');
-assert.strictEqual(b.url(), 'https://site.test/#home');
+// The all-sports front page is retired (owner, 2 Dec 2026): an old ?sport=all link opens the saved sport, and says so.
+b = boot('https://site.test/?sport=all#home', 'boxing');
+assert.strictEqual(b.sport.get(), 'boxing');
+assert.strictEqual(b.url(), 'https://site.test/?sport=boxing#home');
+// The site itself (the installed app's start address) gains the sport too.
+b = boot('https://site.test/', null);
+assert.strictEqual(b.sport.get(), 'mma');
+assert.strictEqual(b.url(), 'https://site.test/?sport=mma');
 
 // Switching sport rewrites only the query; the route after # is untouched.
 b = boot('https://site.test/?sport=mma#fights/results', null);
 b.sport.set('boxing');
 assert.strictEqual(b.url(), 'https://site.test/?sport=boxing#fights/results');
 b.sport.set('all');
-assert.strictEqual(b.url(), 'https://site.test/#fights/results');
+assert.strictEqual(b.url(), 'https://site.test/?sport=boxing#fights/results', '"all" is no longer a sport');
 
 // Unknown values are ignored; other query parameters are kept.
 b = boot('https://site.test/?utm_source=x&sport=sumo#home', 'mma');

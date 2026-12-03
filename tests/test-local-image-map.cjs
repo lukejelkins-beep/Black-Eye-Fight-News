@@ -51,7 +51,9 @@ assert(checked > 100, 'expected the UFC library to be mapped too, got ' + checke
 assert(/promoter-press-kit/.test(boxing.rights));
 assert(/attested/i.test(boxing.rightsNote));
 for (const r of boxing.images) {
-  assert(/^https:\/\//.test(r.sourceUrl) && /^https:\/\//.test(r.sourcePage), 'no source recorded for ' + r.name);
+  // A Getty row may have only the image URL, which carries the Getty image id (round 2 of 2026-12-02).
+  const getty = r.rights === 'owner-approved Getty';
+  assert(/^https:\/\//.test(r.sourceUrl) && (getty || /^https:\/\//.test(r.sourcePage)), 'no source recorded for ' + r.name);
   assert(/^[a-f0-9]{64}$/.test(r.sha256), 'no checksum for ' + r.name);
   if (r.rights === 'promoter-press-kit') {
     assert(r.promoter && r.credit, 'no promoter credit for ' + r.name);
@@ -61,6 +63,11 @@ for (const r of boxing.images) {
     assert(r.attestation && attested.includes(r.attestation) && boxing.rightsNote.includes(r.attestation),
       'row attestation must be one the register records: ' + r.name);
     if (r.promoter === 'Top Rank') assert(/2026-11-24/.test(r.attestation), 'Top Rank rows fall under the 2026-11-24 attestation');
+  } else if (getty) {
+    // Getty photographs the owner approved on 2026-12-02: credited to Getty, with the owner's dated statement.
+    assert(/^Getty Images/.test(r.credit || ''), 'no Getty credit for ' + r.name);
+    assert(/^owner, 2026-12-02: /.test(r.attestation || ''), 'no owner attestation for ' + r.name);
+    assert(/^https:\/\/media\.gettyimages\.com\/id\/\d+\//.test(r.sourceUrl), 'no Getty image id for ' + r.name);
   } else {
     // A Creative Commons photograph is only usable with its photographer and licence named.
     assert.strictEqual(r.rights, 'wikimedia-cc', 'unknown rights for ' + r.name + ': ' + r.rights);

@@ -40,6 +40,21 @@ MIN_FRAME_WIDTH = 0.65  # see judge_frame()
 # automatic checks can see that a face is turned away or behind a glove. Named here so a
 # later run does not take them back; each of these boxers keeps the photograph in a disc.
 BY_EYE = {
+    "mikiah-kreps": "weigh-in sign across the cut-out",
+    "michaela-kotaskova": "microphone across the cut-out",
+    "nataly-delgado": "weigh-in sign and another person in the cut-out",
+    "miyo-yoshida": "weigh-in sign across the cut-out",
+    "zach-parker": "second person behind him",
+    "moses-itauma": "background debris left in the cut-out",
+    "junto-nakatani": "second person in the cut-out",
+    "johan-gonzalez": "other figures left in the cut-out",
+    "joel-camilleri": "second person in the cut-out",
+    "gerome-warburton": "second person in the cut-out",
+    "gary-antuanne-russell": "hanging gloves cut out with him",
+    "gabriel-gollaz-valenzuela": "scale and other people in the cut-out",
+    "david-nyika": "referee fills the cut-out",
+    "alexander-castro": "second person in the cut-out",
+    "alejandro-morales-chazaro": "cut-out broken up across the face and body",
     "viddal-riley": "hard vertical crop edge on the right of the cut-out",
     "adam-azim": "full-length side-on shot: the head is a fraction of the frame",
     "alberto-palmetta": "press-conference shot: a microphone across the chin, mouth open mid-sentence",
