@@ -117,7 +117,11 @@ def history_build():
     if not _build:
         sys.path.insert(0, str(ROOT / "scripts"))
         b = load("ufc_build_history", ROOT / "scripts/build-ufc-stats.py")
-        b.is_rated = lambda f: not (f.get("resultSource") == "certified-register" and f.get("outcome") != "NC")
+        # A certified result-only fight that the UFC history matched (its rounds are filled from it, roundsSource) is
+        # that history fight, so it counts here like the others (3 Dec 2026: Ronda Rousey's losses to Holly Holm and
+        # Amanda Nunes); one the history does not hold stays out.
+        b.is_rated = lambda f: not (f.get("resultSource") == "certified-register" and f.get("outcome") != "NC"
+                                    and not f.get("roundsSource"))
         b.unmeasured = lambda f: f
         b.write_departed_profiles = lambda *a, **k: 0
         _build["b"] = b
