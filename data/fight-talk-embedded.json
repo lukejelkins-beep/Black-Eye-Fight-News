@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-03T19:30:55.194Z",
-  "checkedAt": "2026-12-03T19:30:55.194Z",
+  "attemptedAt": "2026-12-03T21:33:45.115Z",
+  "checkedAt": "2026-12-03T21:33:45.115Z",
   "windowDays": 28,
-  "articlesChecked": 26,
+  "articlesChecked": 30,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
   "rssArticleCandidates": 42,
-  "publisherSourcesConfigured": 32,
+  "publisherSourcesConfigured": 33,
   "linksFound": 13,
-  "newEmbedsVerified": 0,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -16,7 +16,7 @@
   "linksRejected": 0,
   "curatedVerified": 10,
   "curatedRejected": 0,
-  "curatedPublisherLinked": 1,
+  "curatedPublisherLinked": 0,
   "posts": [
     {
       "type": "post",
@@ -36,6 +36,25 @@
       "embedVerified": true,
       "linkPriority": 12,
       "url": "https://www.threads.com/t/DgfUHRam_0u/"
+    },
+    {
+      "type": "post",
+      "platform": "Instagram",
+      "sport": "boxing",
+      "name": "Original Instagram post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-12-03T18:02:49+00:00",
+      "discoveredAt": "2026-12-03T21:33:45.115Z",
+      "sourcePublisher": "UFC",
+      "evidenceUrl": "https://www.ufc.com/news/ryan-rozicki-expect-more-same-zuffa-boxing-14",
+      "summary": "Original social post linked in UFC coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://www.instagram.com/reel/DgaD7Jio8Bq/"
     },
     {
       "type": "post",
@@ -2308,25 +2327,6 @@
       "embedVerified": true,
       "linkPriority": 55,
       "url": "https://x.com/Queensberry/status/2125680978538664108"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-11-25T23:56:07+00:00",
-      "discoveredAt": "2026-11-26T01:57:19.162Z",
-      "sourcePublisher": "MMA Fighting",
-      "evidenceUrl": "https://www.mmafighting.com/ufc/523375/charges-dismissed-against-anthony-smith-after-july-arrest-smith-releases-statement",
-      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/p/DgLsEijDIyc/"
     }
   ],
   "seenOriginals": [
@@ -4153,6 +4153,10 @@
     {
       "url": "https://www.instagram.com/p/DRJW7Z4AU-P/",
       "firstSeen": "2026-12-03T17:42:04.566Z"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgaD7Jio8Bq/",
+      "firstSeen": "2026-12-03T21:33:45.115Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
