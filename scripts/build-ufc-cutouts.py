@@ -32,6 +32,19 @@ MIN_WIDTH = 300  # cutouts are shown at about 150 px, so a 300 px source stays s
 # Looked at by eye and dropped (slug -> reason), as for boxing: the page keeps the photo in a disc, and a later
 # run does not take the cutout back. Written by `scripts/photo-runner.py reject-cutout`.
 BY_EYE = {
+    "allen-berube": "face turned, crown cut (3 Dec 2026)",
+    "curtis-stout": "blurry (3 Dec 2026)",
+    "sam-hoger": "face turned away (3 Dec 2026)",
+    "wilson-gouveia": "square photo edge shows (3 Dec 2026)",
+    "wade-shipp": "face in shadow (3 Dec 2026)",
+    "wes-combs": "cage background left (3 Dec 2026)",
+    "phil-johns": "square of background shows by the cap (3 Dec 2026)",
+    "mara-romero-borella": "white background left in the hair (3 Dec 2026)",
+    "jay-silva": "face turned, low quality (3 Dec 2026)",
+    "james-zikic": "background glow left of the figure (3 Dec 2026)",
+    "henry-martinez": "square photo edge shows (3 Dec 2026)",
+    "josh-hendricks": "orange background box left (3 Dec 2026)",
+    "dean-lister": "red background left, face cut (3 Dec 2026)",
     "yuta-sasaki": "feather headdress fills the frame",
     "paul-creighton": "very dark and blurry",
     "jon-olav-einemo": "blurry",
