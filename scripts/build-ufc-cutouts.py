@@ -222,6 +222,10 @@ def main() -> int:
     ap.add_argument("--only", help="comma-separated slugs (default: every card fighter)")
     ap.add_argument("--reframe", action="store_true", help="re-crop the existing cutouts to the common framing (no model needed)")
     ap.add_argument("--all", action="store_true", help="every fighter in the image register, not only card fighters (Fighters hub)")
+    # 3 Dec 2026: on ESPN studio headshots (bare shoulders on white) isnet loses the shoulders or leaves the body
+    # semi-transparent; the rembg human-segmentation model cuts them cleanly. Same checks either way; the model used is
+    # recorded on the register row when it is not the default.
+    ap.add_argument("--model", default="isnet-general-use", help="rembg model (default isnet-general-use; u2net_human_seg for studio headshots)")
     args = ap.parse_args()
     from PIL import Image
     import numpy as np
@@ -262,7 +266,7 @@ def main() -> int:
             reg["cutouts"][slug] = {"ok": False, "reason": "dropped by eye: " + BY_EYE[slug]}
             (OUT_DIR / f"{slug}.webp").unlink(missing_ok=True)
             continue
-        session = session or new_session("isnet-general-use")
+        session = session or new_session(args.model)
         out = remove(Image.open(src).convert("RGB"), session=session)
         arr = np.array(out)
         ok, reason, cleaned = judge(arr[:, :, 3])
@@ -274,7 +278,7 @@ def main() -> int:
                 framed.save(OUT_DIR / f"{slug}.webp", quality=88, method=6)
             else:
                 ok, reason = False, why
-        reg["cutouts"][slug] = {"ok": ok, "reason": reason}
+        reg["cutouts"][slug] = {"ok": ok, "reason": reason, **({"model": args.model} if args.model != "isnet-general-use" else {})}
     reg["cutouts"] = dict(sorted(reg["cutouts"].items()))
     reg["note"] = ("Derived from the owner-cleared portraits in data/ufc-image-register.json (rights owner-cleared, credit ESPN). "
                    "ok=false means the page keeps the original photo in a disc.")

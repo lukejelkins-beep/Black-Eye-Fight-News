@@ -10,6 +10,9 @@ this file only says where each thing is. Last updated 2026-12-03.
 | --- | --- | --- |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
+| (this PR) | 30 of #725's 59 photos as proper cut-outs (ESPN headshots, credited); replaces #725 | 29 not done, reasons in DECISIONS 3 Dec. #725 to be closed. |
+
+Merged 3 Dec 2026: #706, #708, #711 and #715 (owner: "706 711 715 708 - merge all").
 
 Merged 3 Dec 2026: #720 Profile photos for 215 retired UFC fighters; Cam Nelson, Joe Kropschot and Mehemmedeli Osmanli spelling aliases (owner: "Merge all of them").
 
