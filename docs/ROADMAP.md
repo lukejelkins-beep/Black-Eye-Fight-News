@@ -11,6 +11,8 @@ this file only says where each thing is. Last updated 2026-12-03.
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
 
+Merged 3 Dec 2026: #728 21 more current-UFC cut-outs from the owner's retake photos (owner: "Merge 728").
+
 Merged 3 Dec 2026: #727 30 of #725's 59 photos as proper cut-outs from ESPN headshots, credited; replaces #725 (owner: "Merge 727").
 
 Merged 3 Dec 2026: #706, #708, #711 and #715 (owner: "706 711 715 708 - merge all").

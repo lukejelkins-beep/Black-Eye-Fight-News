@@ -29,7 +29,14 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "ufc-cutout-head-metrics.json"
 # Outline width / face width for long hair worn down, checked by eye (28 Nov 2026).
-HAIR = {"champion": {"kayla-harrison": 0.86, "mackenzie-dern": 0.86, "natalia-silva": 0.86}, "fighter": {}, "boxer": {}}
+HAIR = {"champion": {"kayla-harrison": 0.86, "mackenzie-dern": 0.86, "natalia-silva": 0.86}, "fighter": {
+    # 3 Dec 2026, retake of the current UFC fighters: a top knot or mohawk makes the outline
+    # just below the crown far narrower than the head. Factor = 0.744 (the median outline / ear-level width
+    # of 300 ordinary UFC cut-outs) x ear-level width / outline width, then checked by eye on the standard contact sheet.
+    "christos-giagos": 1.55, "cj-vergara": 1.71, "dylan-budka": 1.42, "isaac-dulgarian": 1.56, "jose-johnson": 1.72,
+    "klaudia-sygula": 1.47, "val-woodburn": 1.18, "yan-xiaonan": 1.19,
+    # Big hair widens the outline instead: the long-hair factor used for the champions.
+    "cortavious-romious": 0.86, "da-mon-blackshear": 0.75, "richie-miranda": 0.86}, "boxer": {}}
 # Face boxes [x, y, w, h] in the 480x600 portrait set by eye where the detector finds no face (28 Nov 2026).
 FACE_BY_EYE = {"ryan-garcia": [104, 52, 74, 74]}
 
