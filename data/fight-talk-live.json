@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-03T00:12:40.311Z",
-  "checkedAt": "2026-12-02T22:11:19.071Z",
+  "attemptedAt": "2026-12-03T02:51:33.983Z",
+  "checkedAt": "2026-12-03T02:51:33.983Z",
   "updatedAt": "2026-12-02T21:30:01.962158Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 0,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
-      "state": "not-scheduled",
-      "checked": 0,
+      "state": "connected",
+      "checked": 6,
       "failed": 0,
-      "configured": 0,
-      "message": "0 of 0 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 9,
+      "configured": 27,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 17,
+      "configured": 43,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -54,18 +54,19 @@
   "failures": [],
   "rollingScan": {
     "directoryEntries": 449,
-    "scheduledEntries": 29,
-    "batchIndex": 5,
+    "scheduledEntries": 84,
+    "batchIndex": 0,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 17,
-      "X": 9,
-      "Threads": 3
+      "Instagram": 43,
+      "Bluesky": 6,
+      "X": 27,
+      "Threads": 8
     },
-    "directlyChecked": 0,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
@@ -163,6 +164,54 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-02T22:11:19.071Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3pk65yn7p2g",
+      "cid": "bafyreibuw6ki3o2i57gjyxwfryq5up2hoqlbsdz74s4rde6fk4h7kc7qlu",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Mayweather’s Daughter Says Broner Should Have Hit Woman Back #boxing #boxingnews",
+      "postedAt": "2026-12-02T19:56:00Z",
+      "date": "3 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n3pk65yn7p2g",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n3phq6mfic27",
+      "cid": "bafyreibocxa7hmh3nywd24slh2yk6hoaq2ppiqjyqqvtl2e7mmkqe4hrmm",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Dan Rafael",
+      "handle": "@danrafael1.bsky.social",
+      "role": "commentator",
+      "quote": "#FuryJoshua punch machine insanity!!! Who walks out first and last? We discussed the nonsense! Check our video here: www.youtube.com/watch?v=odqt... #boxing",
+      "postedAt": "2026-12-02T19:12:24.300Z",
+      "date": "3 Dec 2026",
+      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n3phq6mfic27",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -286,6 +335,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n3p5226bf22i",
+      "cid": "bafyreid3ay3zvcrkgsblmxxt7kesae6m3ym6n7q7gulcwdmggqhlyrnugq",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Jack Wannan",
+      "handle": "@jackwannan.bsky.social",
+      "role": "commentator",
+      "quote": "Rumor mill saying something might happen to the Adesanya/Magomedov fight set for this Saturday. Seems like we'll know by EOD....",
+      "postedAt": "2026-12-02T16:01:04.028Z",
+      "date": "3 Dec 2026",
+      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n3p5226bf22i",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3p452ckvp2h",
       "cid": "bafyreie3aifcz3kuddpe27dcfon4lstf4ejjqv3yobjicnnnxxp7xe2ptu",
       "platform": "Bluesky",
@@ -379,6 +452,30 @@
         "shares": 1
       },
       "engagementCheckedAt": "2026-12-02T22:11:19.071Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3oweu4igy2i",
+      "cid": "bafyreiebbqq74hehi4md4jwgnbn5x6qhm6esxndqgmghyiunhqfmvhwktm",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Ali’s Grandson Returns Fire as Boxing Bill Heads to Trump’s Desk #boxing #boxingnews",
+      "postedAt": "2026-12-02T14:01:50Z",
+      "date": "3 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n3oweu4igy2i",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -638,11 +735,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
       "engagement": {
-        "likes": 33,
+        "likes": 35,
         "comments": 0,
         "shares": 5
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -738,7 +835,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -810,7 +907,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -834,7 +931,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -906,7 +1003,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -930,7 +1027,7 @@
         "comments": 0,
         "shares": 1
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -954,7 +1051,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -978,7 +1075,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1002,7 +1099,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1026,7 +1123,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1050,7 +1147,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1098,7 +1195,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1122,7 +1219,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1146,7 +1243,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1170,31 +1267,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3h746yh4s2m",
-      "cid": "bafyreibd4amg2hpl677ion2h4cbrnu6vcxgy7ow3iv5tyzlndewizusreq",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "A Bizarre Stoppage and a Brutal Free Shot as Agit Kabayel Wins #boxing #boxingnews",
-      "postedAt": "2026-11-29T12:16:45Z",
-      "date": "29 Nov 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n3h746yh4s2m",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1218,31 +1291,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3fnopab7k2k",
-      "cid": "bafyreif22avbxwrbnbjkuea2az3hervonwmiora4sex7bzna3suhf4oc24",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "Floyd Mayweather’s Fifth Fight of 2026 Unravels, Promoter Exits #boxing #boxingnews",
-      "postedAt": "2026-11-28T21:32:19Z",
-      "date": "29 Nov 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n3fnopab7k2k",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1266,7 +1315,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1290,7 +1339,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1314,31 +1363,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n37as3accc2e",
-      "cid": "bafyreib4u2zoc7s43uolwkj76vd56hnwekdcbkn27rtqsb65grbzppetj4",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Dan Rafael",
-      "handle": "@danrafael1.bsky.social",
-      "role": "commentator",
-      "quote": "#Boxing Notes: Kabayel dreamed of Usyk fight, but defends vs. Hysa; Dubois to defend vs. Parker; new foe for Vergil Ortiz; purse bid set for Lopez-Catterall; #FuryJoshua prelims set; Quick hits; Show & tell. Read & sign up for my newsletter:  danrafael.substack.com/p/notebook-k... #KabayelHysa",
-      "postedAt": "2026-11-26T08:25:35.860Z",
-      "date": "26 Nov 2026",
-      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n37as3accc2e",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
-      "engagement": {
-        "likes": 3,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1458,7 +1483,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1482,7 +1507,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1506,7 +1531,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1530,7 +1555,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1554,7 +1579,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1578,7 +1603,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-02T13:22:07.730Z",
+      "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1675,30 +1700,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-11-23T02:00:11.262Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n2m5h5vruc23",
-      "cid": "bafyreifwxlo4hqsqqurc2vjzq3imi7lb5uwgwjnw2rmcslva5jmwbuiegi",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Jack Wannan",
-      "handle": "@jackwannan.bsky.social",
-      "role": "commentator",
-      "quote": "Very bizarre segment on last weekend's TNT The Fight broadcast where the analysts discussed, right in front of Terence Crawford, whether he would come out of retirement.\n\n\"No, I don't think he will return,\" Shawn Porter said, while Crawford himself sat on the other side of the table.",
-      "postedAt": "2026-11-18T18:05:13.266Z",
-      "date": "19 Nov 2026",
-      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n2m5h5vruc23",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
-      "engagement": {
-        "likes": 1,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-22T10:30:33.915Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
