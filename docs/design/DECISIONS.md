@@ -2,6 +2,12 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-02 — Result rows with no picture close up
+- **Owner** (2 Dec 2026, boxing Overview screenshot: rows with blank space where photos would be): "Same issues for boxing", then "Yes, open PR" to this fix.
+- **Done** (`assets/sport-overview.css`, end): in the Overview's Latest results rows, a fighter with no standard cut-out no longer leaves an empty 96 × 120 px box. The slot closes to a 4 px edge (text 15 px from the card edge) and to no height, so a row with no pictures is as tall as its text (about 75–90 px at 390 px). Rows with pictures are unchanged. In the 1280 px two-column grid a text-only row matches the height of its neighbour.
+- **Why the rows are empty:** 272 of 361 boxers on the site have no photo. The photo runner (`fetch --sport boxing`) found nothing for Kabayel, Hysa, Kotaskova, Ahio, Fulghum, Warburton or Baumgardner: PBC answers 403, MVP's robots.txt disallows ClaudeBot, and Queensberry has no roster page. Price's and Teremoana's cut-outs were dropped earlier by eye. Their photos have to come from the owner, as Josh Hokit's did.
+- **Checked:** Chromium 390 and 1280 px, boxing Overview; `bash scripts/test-release-readiness.sh` passes. Not checked: Safari, a real phone. — Claude, owner request 2026-12-02 — awaiting owner "Merge N".
+
 ## 2026-12-03 — Missing UFC photos: cut-outs for the photos already held, and three spelling fixes
 - **Owner** (3 Dec 2026, after the list of UFC fighters with no profile photo: 60 current, 505 past): "fix the spelling and do the 454" (the fighters BEFN holds a photo of but shows none).
 - **Cut-outs:** 269 fighters had a cleared photo in `data/ufc-image-register.json` that had never been cut out (nearly all the retired-fighter fallback photos of 1 Dec, whose cut-out step was never run). `scripts/build-ufc-cutouts.py --only` (rembg `isnet-general-use`, offline, same checks) kept 235 and failed 34 on its own checks; `scripts/standardise-cutouts.py` wrote 222 standard cut-outs (the rest too soft, too tight or crown cut, as its rules say). By eye on the contact sheet 7 were dropped (`BY_EYE`, listed in `UFC-PHOTOS-WANTED.md`). Result: 215 past fighters gain a profile photo.
