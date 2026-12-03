@@ -19,7 +19,12 @@
 
   const slug = name => String(name || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const dayKey = ms => new Date(ms).toISOString().slice(0, 10);
-  const daysUntil = (date, now) => Math.round((Date.parse(date + 'T00:00:00Z') - Date.parse(dayKey(now) + 'T00:00:00Z')) / DAY);
+  /* Owner, 3 Dec 2026 ("the date is wrong its on sunday in aus so in 3 days"): an upcoming card is dated and counted
+     down by the day its main card starts where the reader is (the Fights page's own rule, UpcomingCards.auDay), not
+     the venue's calendar date. Without the browser helpers (Node tests) the venue date and UTC day are used. */
+  const evDay = e => { try { return (root.UpcomingCards && root.UpcomingCards.auDay && root.UpcomingCards.auDay(e)) || e.date; } catch (_) { return e.date; } };
+  const today = now => (root.FightTime && root.FightTime.dayKey ? root.FightTime.dayKey(new Date(now)) : '') || dayKey(now);
+  const daysUntil = (date, now) => Math.round((Date.parse(date + 'T00:00:00Z') - Date.parse(today(now) + 'T00:00:00Z')) / DAY);
   const fmt = date => new Date(date + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', '');
   const surname = name => { const p = String(name || '').trim().split(/\s+/); return p.length > 1 ? p[p.length - 1] : p[0] || ''; };
   const initials = name => String(name || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
@@ -59,8 +64,8 @@
 
   /* ---------- data ---------- */
   function upcoming(events, area, now) {
-    const today = dayKey(now);
-    return (events || []).filter(e => e && inArea(e, area) && isDate(e.date) && e.date >= today && Array.isArray(e.bouts) && e.bouts.length && Array.isArray(e.bouts[0].fighters) && e.bouts[0].fighters.length === 2)
+    const day = today(now);
+    return (events || []).filter(e => e && inArea(e, area) && isDate(e.date) && evDay(e) >= day && Array.isArray(e.bouts) && e.bouts.length && Array.isArray(e.bouts[0].fighters) && e.bouts[0].fighters.length === 2)
       .sort((a, b) => a.date.localeCompare(b.date) || String(a.startAt || '').localeCompare(String(b.startAt || '')));
   }
 
@@ -104,9 +109,9 @@
   function bigUpcoming(events, area, featured, now) {
     const list = upcoming(events, area, now);
     const ids = new Set((featured && featured[area]) || []);
-    const f = list.find(e => ids.has(e.id) && daysUntil(e.date, now) <= FEATURED_DAYS);
+    const f = list.find(e => ids.has(e.id) && daysUntil(evDay(e), now) <= FEATURED_DAYS);
     if (f) return f;
-    const soon = list.filter(e => daysUntil(e.date, now) <= BIG_DAYS && (!e.bouts[0].section || e.bouts[0].section === 'main'));
+    const soon = list.filter(e => daysUntil(evDay(e), now) <= BIG_DAYS && (!e.bouts[0].section || e.bouts[0].section === 'main'));
     const weight = e => titleScore(e.bouts[0]) + (area === 'mma' && /^UFC/i.test(e.promotion || '') ? 1 : 0);
     return soon.slice().sort((a, b) => weight(b) - weight(a) || a.date.localeCompare(b.date))[0] || list[0] || null;
   }
@@ -139,9 +144,9 @@
 
   function nextStrip(h, e, now) {
     if (!e) return '';
-    const n = daysUntil(e.date, now), b = e.bouts[0];
+    const n = daysUntil(evDay(e), now), b = e.bouts[0];
     return '<a class="sov-next" href="#calendar"><span class="sov-k">Next fight night</span><b>' + h.esc(b.fighters.join(' vs ')) + '</b>' +
-      '<span class="sov-next-when">' + h.esc(fmt(e.date) + (countryOf(e.location) ? ' · ' + countryOf(e.location) : '')) + '</span>' +
+      '<span class="sov-next-when">' + h.esc(fmt(evDay(e)) + (countryOf(e.location) ? ' · ' + countryOf(e.location) : '')) + '</span>' +
       '<span class="sov-cd">' + (n <= 1 ? '<b>' + h.esc(daysText(n)) + '</b>' : '<b>' + n + '</b> days') + '</span></a>';
   }
 
@@ -185,10 +190,10 @@
       names = o.winner ? [o.winner, o.loser] : b.fighters.map(f => f.name);
       btn = [resultLink(e), 'Full results'];
     } else {
-      const e = hero.event, b = e.bouts[0], n = daysUntil(e.date, ctx.now);
-      kicker = [b.division, placeOf(e.location), fmt(e.date)];
+      const e = hero.event, b = e.bouts[0], n = daysUntil(evDay(e), ctx.now);
+      kicker = [b.division, placeOf(e.location), fmt(evDay(e))];
       title = h.esc(pairName(e)) + ' <span class="sov-nw">' + (n <= 0 ? 'tonight' : n === 1 ? 'tomorrow' : 'in ' + n + ' days') + '</span>';
-      const others = upcoming(ctx.events, area, ctx.now).filter(x => x !== e && !(ctx.shown || []).includes(x) && titleScore(x.bouts[0]) >= 2 && daysUntil(x.date, ctx.now) <= 30).slice(0, 4).map(x => x.bouts[0].fighters.map(surname).join('–'));
+      const others = upcoming(ctx.events, area, ctx.now).filter(x => x !== e && !(ctx.shown || []).includes(x) && titleScore(x.bouts[0]) >= 2 && daysUntil(evDay(x), ctx.now) <= 30).slice(0, 4).map(x => x.bouts[0].fighters.map(surname).join('–'));
       // Within 3 weeks a fight is treated as confirmed (owner, 2 Dec 2026): no "reported" / "announcement pending" line.
       const note = b.note && !/^main event$/i.test(b.note) && !(n <= BIG_DAYS && /reported|pending|awaiting|tbc|unconfirmed/i.test(b.note)) ? b.note.split('·')[0].trim() : '';
       para = (note ? note + '. ' : '') + (others.length && !second ? 'Also coming up: ' + list(others) + '.' : ''); // once, on the first hero
@@ -230,14 +235,14 @@
 
   function upcomingBlock(h, ctx, area) {
     const cards = upcoming(ctx.events, area, ctx.now).slice(0, 6).map(e => {
-      const b = e.bouts[0], n = daysUntil(e.date, ctx.now);
+      const b = e.bouts[0], n = daysUntil(evDay(e), ctx.now);
       const note = String(b.note || '').split('·')[0].trim();
       const sides = b.fighters.map((name, i) => stdPic(h, name, ctx.cutouts, 'm', 'sov-pc is-' + (i ? 'b' : 'a'), name)).join('');
       const poster = heldPoster(h, e);
       const art = poster
         ? '<span class="sov-up-art is-poster"><img class="sov-poster-bg" src="' + poster.src + '" alt="" aria-hidden="true"><img class="sov-up-poster" src="' + poster.src + '" alt="' + h.esc(poster.alt) + '" loading="lazy" decoding="async"></span>'
         : '<span class="sov-up-art">' + sides + '</span>';
-      return '<a class="sov-up" href="#calendar">' + art + '<span class="sov-dd">' + (n <= 0 ? 'Today' : n + 'd') + '</span><span class="sov-ub"><span class="sov-ev">' + h.esc(fmt(e.date) + (e.promotion ? ' · ' + e.promotion : '')) + '</span>' +
+      return '<a class="sov-up" href="#calendar">' + art + '<span class="sov-dd">' + (n <= 0 ? 'Today' : n + 'd') + '</span><span class="sov-ub"><span class="sov-ev">' + h.esc(fmt(evDay(e)) + (e.promotion ? ' · ' + e.promotion : '')) + '</span>' +
         '<strong>' + h.esc(b.fighters.join(' vs ')) + '</strong><span>' + h.esc([b.division, /tbc|pending|awaiting|reported/i.test(note) ? '' : note].filter(Boolean).join(' · ')) + '</span><small>' + h.esc(e.location || '') + '</small></span></a>';
     });
     return cards.length ? '<section class="sov-blk">' + head(h, 'Coming up', ['#calendar', 'Full schedule']) + '<div class="sov-ups">' + cards.join('') + '</div></section>' : '';
@@ -432,7 +437,7 @@
   function bigElsewhere(ctx, F, mainEvents) {
     const shown = new Set(mainEvents);
     const promoKey = e => (F.ELSEWHERE || []).find(k => F.PROMOS[k] && F.PROMOS[k].test(eventText(e))) || 'else';
-    const cards = upcoming(ctx.events, 'mma', ctx.now).filter(e => !shown.has(e) && daysUntil(e.date, ctx.now) <= BIG_DAYS &&
+    const cards = upcoming(ctx.events, 'mma', ctx.now).filter(e => !shown.has(e) && daysUntil(evDay(e), ctx.now) <= BIG_DAYS &&
       cardFighters(e).some(F.isRoster || (() => false)))
       .map(e => ({ kind: 'card', event: e, promo: promoKey(e) }));
     const stories = (ctx.stories || []).filter(a => a && a.title && a.url && a.sport === 'mma' && F.layer(a) === 'big')
@@ -444,9 +449,9 @@
     const link = '<a href="#fights" data-mma-promo="else">Other promotions ›</a>';
     const cards = items.map(x => {
       if (x.kind === 'card') {
-        const e = x.event, b = e.bouts[0], n = daysUntil(e.date, ctx.now);
+        const e = x.event, b = e.bouts[0], n = daysUntil(evDay(e), ctx.now);
         const note = String(b.note || '').split('·')[0].trim();
-        return '<a href="#fights" data-mma-promo="' + h.esc(x.promo) + '"><span class="sov-ev">' + h.esc([e.promotion, fmt(e.date), daysText(n)].filter(Boolean).join(' · ')) + '</span><strong>' +
+        return '<a href="#fights" data-mma-promo="' + h.esc(x.promo) + '"><span class="sov-ev">' + h.esc([e.promotion, fmt(evDay(e)), daysText(n)].filter(Boolean).join(' · ')) + '</span><strong>' +
           h.esc(b.fighters.join(' vs ')) + '</strong>' + (note && !/tbc|pending|awaiting|reported/i.test(note) ? '<span class="sov-m">' + h.esc(note) + '</span>' : '') + '</a>';
       }
       const a = x.story;
@@ -488,7 +493,7 @@
   }
 
 
-  const api = { ownLink, ownSrc, build, mmaLayers, bigElsewhere, pickHero, bigUpcoming, mainEvents, outcome, resultHeadline, methodShort, titleScore, boxingChampions, championPhotoURL, championCutoutURL, spotOffset, upcoming, daysUntil, slug, stdKey, resultLink };
+  const api = { ownLink, ownSrc, build, mmaLayers, bigElsewhere, pickHero, bigUpcoming, mainEvents, outcome, resultHeadline, methodShort, titleScore, boxingChampions, championPhotoURL, championCutoutURL, spotOffset, upcoming, daysUntil, evDay, slug, stdKey, resultLink };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.BEFNSportOverview = api;
 })(typeof window !== 'undefined' ? window : globalThis);

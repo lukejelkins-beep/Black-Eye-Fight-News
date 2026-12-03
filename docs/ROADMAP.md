@@ -8,9 +8,16 @@ this file only says where each thing is. Last updated 2026-12-03.
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
-| #720 | Profile photos for 215 retired UFC fighters (photos already held, never cut out) and three spelling fixes | Owner request 3 Dec. 57 current fighters still need better source photos. |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
+
+Merged 3 Dec 2026: #720 Profile photos for 215 retired UFC fighters; Cam Nelson, Joe Kropschot and Mehemmedeli Osmanli spelling aliases (owner: "Merge all of them").
+
+Merged 3 Dec 2026: #724 Fight cards: 12 px corners on the Fights page; cards dated by the reader's day of the main card (owner: "Merge all of them").
+
+Merged 3 Dec 2026: #723 Audit check no longer fails when only the audit date changes (owner: "Merge all of them").
+
+Merged 3 Dec 2026: #721 Fighters hub: less noise, "How it's calculated", full-width header band, UFC champions moved here from Analysis, division menu (owner: "Merge 721").
 
 Merged 3 Dec 2026: #717 Honours: classic UFC belt for titles won before 19 Jan 2019, and the BMF belt (owner: "Merge 717").
 
