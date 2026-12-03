@@ -934,7 +934,7 @@ def apply_history(fights: list, skipped: dict, history: dict | None = None) -> l
                 for k in name_keys(f[c]["name"]):
                     slugs_by_key.setdefault(k, set()).add(f[c]["slug"])
     count = {"historyFilled": 0, "historyAdded": 0, "historyKnownSides": 0, "historyUnresolved": 0,
-             "historyAmbiguous": 0}
+             "historyAmbiguous": 0, "historyLinkedSides": 0}
     created = {}   # name key -> slug made here, so one departed fighter keeps one slug across fights
 
     def matches(name, side):
@@ -976,6 +976,18 @@ def apply_history(fights: list, skipped: dict, history: dict | None = None) -> l
             continue
         if near:
             f = near[0]
+            # A certified result-only fight names an opponent the archive never held (Holly Holm v Ronda Rousey, UFC 193;
+            # owner, 3 Dec 2026: "Rouseys data looks incorrect"): give that side the slug the history uses for the same
+            # name, so the fight reaches the opponent's own profile and record. It never feeds a rating (is_rated).
+            swap0 = matches(h["a"], f["b"]) or matches(h["b"], f["a"])
+            for c, name in (("a", h["b"] if swap0 else h["a"]), ("b", h["a"] if swap0 else h["b"])):
+                if not f[c].get("slug") and matches(name, f[c]):
+                    made, _new = resolve(name)
+                    if made:
+                        f[c]["slug"] = made
+                        for k in name_keys(f[c]["name"]):
+                            slugs_by_key.setdefault(k, set()).add(made)
+                        count["historyLinkedSides"] = count.get("historyLinkedSides", 0) + 1
             if f["statsComplete"] or not h.get("rounds") or (f.get("endRound") not in (None, h.get("round"))):
                 continue
             swap = matches(h["a"], f["b"]) or matches(h["b"], f["a"])
