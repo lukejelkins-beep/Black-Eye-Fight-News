@@ -44,6 +44,7 @@ The owner stated on 2026-11-22 that **every image held in this repository is app
 | Country flags | 79 (78 flags + licence) | `assets/img/flags/` | licence file kept beside them | flag-icons 7.6.0, MIT (1x1 set, unchanged files) |
 | Anthony Joshua portrait | 1 | `assets/fighter-portraits/` | `assets/portrait-sources.json`, `assets/PHOTO_CREDITS.md` | CC BY 3.0, attribution retained |
 | Honours pictures: UFC belt and gold, silver, bronze medals | 4 (2026-11-30) | `assets/img/honours/` | this table | `owner-supplied` 2026-11-30 (sent in the design chat). **Source and permission to publish not yet recorded:** the owner is asked to confirm both before the PR merges. Belt cut out of a product photo of the UFC belt; medals cut to the round face of a three-medal picture. |
+| Honours pictures: UFC classic belt and BMF belt | 2 (2026-12-03) | `assets/img/honours/` | this table | `owner-supplied` 2026-12-03 (sent in chat). **Source and permission to publish not yet recorded:** the owner is asked to confirm both before the PR merges. Both cut out of product photos onto transparency; the classic belt is the centre plate only (no strap or side plates, owner 3 Dec), on the same 240 × 154 canvas as the current belt. |
 | Site artwork, icons and brush marks | 10 | `assets/` | this table | BEFN's own artwork |
 | Documentation screenshots | 14 | `docs/design/screenshots/` | this table | BEFN's own screenshots of its own pages |
 

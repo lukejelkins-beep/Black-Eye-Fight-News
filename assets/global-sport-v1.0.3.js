@@ -16,7 +16,12 @@
  /* The reader's last sport (owner, 28 Nov 2026; MMA on a first visit): boxing, mma or sumo. */
  const LAST_KEY='befn-last-sport-v1';
  const allowed=new Set(['boxing','mma']);
- const NAMES={boxing:'Boxing',mma:'MMA'};
+ const NAMES={boxing:'Boxing',mma:'MMA',sumo:'Sumo'};
+ /* Sumo News (index.html#news/sumo) is part of the Sumo area (owner, 3 Dec 2026): while it is open the header shows
+    Sumo, in Sumo blue, with Sumo's five sections and News current, the same as on the Sumo pages. The reader's
+    Boxing or MMA choice is kept underneath and comes back as soon as they leave Sumo News. */
+ const sumoNews=()=>/^#news\/sumo/.test(location.hash);
+ const SUMO_SECTIONS=[['overview','Overview','sumo.html#home'],['news','News','index.html#news/sumo'],['fights','Fights','sumo.html#basho'],['fighters','Fighters','sumo.html#rikishi'],['analysis','Analysis','sumo-stories.html']];
  const read=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
  const savedLast=read(LAST_KEY),savedKey=read(KEY);
  const fromURL=(()=>{try{return new URLSearchParams(location.search).get('sport')}catch(_){return null}})();
@@ -43,16 +48,38 @@
   }catch(_){}
  }
  writeURL();
- try{document.documentElement.dataset.befnArea=value}catch(_){}
+ const shown=()=>sumoNews()?'sumo':value;
+ /* data-sumo-news marks Sumo News for site-header.css (hide the section row until it is Sumo's); never set on the Sumo pages. */
+ const markSumoNews=()=>{const r=document.documentElement;if(sumoNews())r.dataset.sumoNews='';else delete r.dataset.sumoNews;};
+ try{document.documentElement.dataset.befnArea=shown();markSumoNews()}catch(_){}
+ let mainSections=null;
+ function sections(area){
+  const nav=document.querySelector('[data-area-row] .sh-sections');
+  if(!nav)return;
+  if(mainSections===null)mainSections={html:nav.innerHTML,label:nav.getAttribute('aria-label')||'Sections'};
+  const want=area==='sumo'?'sumo':'main';
+  if(nav.dataset.shown===want)return;
+  nav.dataset.shown=want;
+  if(want==='sumo'){
+   nav.setAttribute('aria-label','Sumo sections');
+   nav.innerHTML='<span class="sh-area-name" data-area-name>Sumo</span>'+SUMO_SECTIONS.map(([k,l,h])=>'<a href="'+h+'" data-sumo-section="'+k+'"'+(k==='news'?' class="active" aria-current="page"':'')+'>'+l+'</a>').join('');
+  }else{nav.setAttribute('aria-label',mainSections.label);nav.innerHTML=mainSections.html;}
+ }
  function refreshUI(){
   if(!document.body)return;
+  const area=shown();
   document.body.dataset.befnSport=value;
-  document.documentElement.dataset.befnArea=value;
+  document.documentElement.dataset.befnArea=area;
+  markSumoNews();
+  sections(area);
   document.querySelectorAll('.sh [data-area],[data-area-row] [data-area]').forEach(link=>{
-   if(link.dataset.area===value)link.setAttribute('aria-current','true');
+   if(link.dataset.area===area)link.setAttribute('aria-current','true');
    else link.removeAttribute('aria-current');
   });
-  document.querySelectorAll('[data-area-name]').forEach(el=>{el.textContent=NAMES[value]});
+  document.querySelectorAll('.sh [data-area-link="sumo"],[data-area-row] [data-area-link="sumo"]').forEach(link=>{
+   if(area==='sumo')link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('[data-area-name]').forEach(el=>{el.textContent=NAMES[area]});
  }
  function set(next){
   if(!allowed.has(next)||next===value)return;
@@ -72,7 +99,7 @@
   if(!sameRoute)history.replaceState(null,'',to);
   set(area);
  }
- window.BEFNSport=Object.freeze({get:()=>value,last:()=>last,set,enter,options:[...allowed],name:v=>NAMES[v||value]});
+ window.BEFNSport=Object.freeze({get:()=>value,shown,last:()=>last,set,enter,options:[...allowed],name:v=>NAMES[v||value]});
  document.addEventListener('click',event=>{
   if(event.metaKey||event.ctrlKey||event.shiftKey)return;
   /* The logo opens the current sport's Overview: "#home" here, or Sumo's while reading Sumo news. */
@@ -87,6 +114,8 @@
   if(btn){set(btn.dataset.sportValue)}
  });
  document.addEventListener('DOMContentLoaded',refreshUI);
+ /* Into and out of Sumo News: the header follows (the phone bar and tab bar listen to hashchange too). */
+ window.addEventListener('hashchange',refreshUI);
  window.addEventListener('storage',event=>{
   if(event.key===KEY&&allowed.has(event.newValue)&&value!==event.newValue){
    value=event.newValue;writeURL();refreshUI();
