@@ -224,21 +224,25 @@ test("UFC Honours: the belt picture for a champion, a rank square otherwise, and
  assert.equal(boxer.status,null);
 });
 
-test("a retired fighter's profile leads with the career peak, then the score after the last UFC fight, never today's place",()=>{
+test("a retired fighter's profile leads with the career peak and its place then, never today's place",()=>{
  // Owner, 30 Nov 2026: "create befn, striking, grappling etc ratings for all retired fighters and give them the career highs".
  const history={points:[["2006-01-01",80,1,"W",0,"A"],["2007-06-01",88,1,"W",1,"B"],["2009-03-01",75,1,"L",1,"C"]],peak:["2007-06-01",88]};
  const rating={value:75,pool:"men",provisional:false,retired:true,asOfFight:"2009-03-01",divRank:1,divOf:40,history,
   parts:{base:70,age:0,height:0,total:75},fights:6};
  const ins={ufc:true,division:"Welterweight",recent:[],keyNumbers:[],about:[],formLabel:"",pills:[],rating,
   skills:[{label:"Striking",score:80,percentile:false}],
-  careerHighs:{score:[88,"2007-06-01"],striking:[95.25,"2007-06-01"],grappling:[60,"2009-03-01"],rank:[2,320,"2007-06-01"]}};
+  careerHighs:{score:[88,"2007-06-01"],striking:[95.25,"2007-06-01"],grappling:[60,"2009-03-01"],rank:[2,320,"2007-06-01"]},
+  atPeak:{date:"2007-06-01",results:91,striking:95.25,wrestling:70,grappling:55,rank:2,rankOf:320}};
  const f={id:"ufc--old-champ",name:"Old Champ",sport:"MMA",record:"12-3",latest:[]};
  const m=PA.model(f,ins,{...data,today:"2026-11-30"});
  const html=PA.shellHTML(f,m,h);
- // Owner, 2 Dec 2026: the headline is the career peak; the score after the last UFC fight sits under it.
+ // Owner, 2 Dec 2026: the headline is the career peak. Owner, 3 Dec 2026: the peak only, with the place it gave then
+ // ("rather than have their scores at retirement"); the percentiles are the peak night's.
  assert.match(html,/BEFN career peak<\/span><div class="befn-pa-scoreline"><strong class="befn-v3-score">88\.0/);
  assert.match(html,/Reached Jun 2007/);
- assert.match(html,/At last UFC fight 75\.0 · Mar 2009/);
+ assert.doesNotMatch(html,/At last UFC fight/);
+ assert.match(html,/#2 of 320 rated UFC men then/);
+ assert.match(html,/Percentiles <small>at their peak, Jun 2007, better than this many in 100 rated UFC men then/);
  // No career high on file: the score after the last UFC fight stays the headline.
  const noHigh=PA.shellHTML(f,PA.model(f,{...ins,careerHighs:{...ins.careerHighs,score:null}},{...data,today:"2026-11-30"}),h);
  assert.match(noHigh,/BEFN score at last UFC fight/);
@@ -248,7 +252,9 @@ test("a retired fighter's profile leads with the career peak, then the score aft
  assert.match(html,/<h3>Career highs/);
  assert.match(html,/<span>Best rank<\/span><b>#2 of 320<\/b>/);
  assert.match(html,/<span>Striking<\/span><b>95<\/b><small>Jun 2007<\/small>/);
- assert.match(html,/at their last UFC fight, better than this many in 100 rated UFC men then/);
+ // Without an atPeak on file the percentiles say they are from the last UFC fight, as before.
+ const noPeak=PA.shellHTML(f,PA.model(f,{...ins,atPeak:null},{...data,today:"2026-11-30"}),h);
+ assert.match(noPeak,/at their last UFC fight, better than this many in 100 rated UFC men then/);
  assert.match(html,/Final 75\.0/);
  const active=PA.shellHTML(f,PA.model(f,{...ins,rating:{...rating,retired:false},careerHighs:null},{...data,today:"2026-11-30"}),h);
  assert.doesNotMatch(active,/Career highs|at last UFC fight/,"active fighters are unchanged");
