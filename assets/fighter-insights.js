@@ -2150,7 +2150,13 @@
    {value:Math.round(c.judging.roundWinRate*100)+"%",label:"Rounds won on the cards"}:{value:"—",label:"Rounds won: not enough judged fights"});
   else if(Number.isFinite(c?.rates?.diffPm))keyNumbers.push({value:(c.rates.diffPm>0?"+":"")+c.rates.diffPm.toFixed(2),label:"Strike difference per min"});
   const skills=[];
-  if(v2){
+  // A retired fighter's percentiles are the ones from their career peak (owner, 3 Dec 2026), the night the peak BEFN
+  // score was reached (atPeak, from the stats build), not those after their last UFC fight.
+  const atPeak=v2?.retired&&stats?.atPeak;
+  if(atPeak){
+   for(const [id,label] of [["results","Results"],["striking","Striking"],["wrestling","Wrestling"],["grappling","Grappling"]])
+    if(Number.isFinite(atPeak[id]))skills.push({label,score:atPeak[id],percentile:false});
+  }else if(v2){
    // Results first (owner, 28 Nov 2026: the Overview's Skills list shows every rating; the Stats tab no longer repeats the bars).
    const rf=v2.results?.score,rv=Number.isFinite(rf)?rf:v2.results?.percentile;
    if(Number.isFinite(rv))skills.push({label:"Results",score:rv,percentile:!Number.isFinite(rf)});
@@ -2206,7 +2212,7 @@
     history:stats?.ratingHistory||null}:null,
    form:recent.map(x=>x.outcome),formLabel:recent.length===1?"Last UFC fight":"Last "+recent.length+" UFC fights",
    keyNumbers,recent,skills,pills,about,credentials:credentialsHTML(f),
-   careerHighs:stats?.careerHighs||null,
+   careerHighs:stats?.careerHighs||null,atPeak:atPeak||null,
    statsReady:!!stats||!ratedByBuild(f)};
  }
  function layoutProDialog(){

@@ -890,6 +890,21 @@ class UfcHistory(unittest.TestCase):
         self.assertTrue(all(f["resultSource"] == m.HISTORY_SOURCE for f in added))
         self.assertFalse(m.is_rated(m.side_view(added[0], "a")), "an added fight never feeds a rating")
 
+    def test_links_the_unnamed_side_of_a_certified_fight_the_history_matches(self):
+        """Holm v Rousey (UFC 193) was only a certified result row naming Rousey, with no slug for her: the history
+        match gives that side the slug the history uses, so the loss reaches her profile (owner, 3 Dec 2026)."""
+        held = self.fight(a="Holly Holm", b="Ronda Rousey", slug_b=None, day="2015-11-14")
+        held["b"].pop("slug")
+        held["resultSource"] = "certified-register"
+        skipped = {}
+        added = m.apply_history([held], skipped, self.history(
+            self.record(a="Holly Holm", b="Ronda Rousey", day="2015-11-14"),
+            self.record(a="Ronda Rousey", b="Bethe Correia", day="2015-08-01")))
+        self.assertEqual(held["b"]["slug"], "ronda-rousey")
+        self.assertEqual(skipped["historyLinkedSides"], 1)
+        self.assertEqual({f["a"]["slug"] for f in added}, {"ronda-rousey"}, "her other fights use the same slug")
+        self.assertEqual(m.side_view(held, "a")["opponentSlug"], "ronda-rousey")
+
     def test_the_same_pair_a_few_days_apart_is_one_fight(self):
         """The archive dates some cards abroad two days after UFCStats (UFC Japan 2015, TUF Smashes 2012): the same
         two fighters within a week are the same fight, never a second one."""
@@ -1003,6 +1018,10 @@ class RetiredRatings(unittest.TestCase):
         self.assertEqual(highs["grappling"], [60.0, "2009-03-01"], "each skill's own best, whenever it came")
         self.assertEqual(highs["rank"], [2, 320, "2007-06-01"])
         self.assertEqual(highs["score"][1], "2007-06-01")
+        # Owner, 3 Dec 2026: a retired fighter's percentiles are the ones from the night of the peak score.
+        self.assertEqual(parts["atPeak"]["date"], "2007-06-01")
+        self.assertEqual(parts["atPeak"]["striking"], 95.25)
+        self.assertEqual(parts["atPeak"]["rank"], 2)
         self.assertNotIn(1500, [h[0] for h in highs.values()], "points before they were rated are never a high")
 
     def test_nothing_when_the_file_has_no_points(self):

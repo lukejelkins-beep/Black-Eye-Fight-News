@@ -282,7 +282,7 @@
    crumb:[kind==="boxing"?"Boxing":"MMA",kind==="boxing"?"":promotion,division].filter(Boolean).join(" · "),
    eyebrow:[kind==="boxing"?"Boxing":promotion||"MMA",division].filter(Boolean).join(" · "),
    record:rec?rec.text:"",recordSmall:rec&&rec.kos!==null?rec.kos+" KOs":rec?recordLabel:"",
-   pills,status,meta,next,rating:ufc?ins.rating:null,careerHighs:ufc?ins.careerHighs||null:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
+   pills,status,meta,next,rating:ufc?ins.rating:null,careerHighs:ufc?ins.careerHighs||null:null,atPeak:ufc?ins.atPeak||null:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
    keyNumbers:keys,recent,fights,skills:ufc?ins.skills:(ins&&ins.ratings||[]).map(r=>({label:r.label,score:r.score})),
    credentials:ins&&ins.credentials||"",about};
  }
@@ -337,7 +337,8 @@
     return '<aside class="befn-pro-score befn-pa-score" aria-label="Career-peak BEFN score '+esc(peak)+' out of 100"><span class="befn-pa-label">BEFN career peak</span>'+
      '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(peak)+'<small>/100</small></strong>'+
      '<p class="befn-pa-standing">Reached '+esc(monthYear(hi[1]))+'</p>'+
-     '<p class="befn-pa-standing befn-pa-divrank"><b>At last UFC fight '+esc(score)+(r.asOfFight?' · '+esc(monthYear(r.asOfFight)):'')+'</b></p></div>'+
+     // Owner, 3 Dec 2026: the peak only ("rather than have their scores at retirement"); the final score stays on the chart.
+     (m.atPeak&&m.atPeak.rank?'<p class="befn-pa-standing befn-pa-divrank"><b>#'+esc(m.atPeak.rank)+' of '+esc(m.atPeak.rankOf)+' rated UFC '+(r.pool==="women"?"women":"men")+' then</b></p>':'')+'</div>'+
      (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
    }
    if(r.retired){
@@ -391,8 +392,10 @@
   const group=m.rating?.pool==="women"?"women":"men";
   if(pct&&m.rating?.provisional)return '<section class="befn-pa-sec befn-pa-skills"><h3>Percentiles</h3><p class="befn-pa-note">Striking, wrestling, grappling and results percentiles appear after 3 UFC fights with full statistics.</p></section>';
   // Percentiles print as a plain number (87 = better than 87 in 100); only the win chance carries "%" (owner, 28 Nov 2026).
-  const then=m.rating&&m.rating.retired;
-  return '<section class="befn-pa-sec befn-pa-skills"><h3>'+(pct?'Percentiles <small>'+(then?'at their last UFC fight, better than this many in 100 rated UFC '+group+' then':'better than this many in 100 rated UFC '+group)+'</small>':'BEFN ratings')+'</h3>'+
+  // Retired: the percentiles at their career peak (owner, 3 Dec 2026), else after their last UFC fight.
+  const then=m.rating&&m.rating.retired,peakAt=then&&m.atPeak&&m.atPeak.date;
+  const when=peakAt?'at their peak, '+monthYear(peakAt)+', better than this many in 100 rated UFC '+group+' then':then?'at their last UFC fight, better than this many in 100 rated UFC '+group+' then':'better than this many in 100 rated UFC '+group;
+  return '<section class="befn-pa-sec befn-pa-skills"><h3>'+(pct?'Percentiles <small>'+esc(when)+'</small>':'BEFN ratings')+'</h3>'+
    m.skills.map(s=>'<div class="befn-pa-meter"><div><span>'+esc(s.label)+'</span><b>'+(pct?esc(Math.max(1,Math.min(99,Math.round(+s.score)))):esc(s.score)+' / 100')+'</b></div>'+
     '<i role="meter" aria-label="'+esc(s.label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+esc(s.score)+'"><s style="width:'+Math.max(2,Math.min(100,+s.score))+'%"></s></i></div>').join("")+
    (pct?'<p class="befn-pa-note"><button type="button" class="befn-pa-link" data-pa-tab="stats" data-pa-open-how>How the rating works</button></p>':'')+'</section>';
