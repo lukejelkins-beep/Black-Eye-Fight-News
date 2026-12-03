@@ -13,6 +13,12 @@ Format: date — decision — who — where it shows up.
 - **Day**: upcoming cards are dated and counted down by the day the main card starts where the reader is, when a start time is published; the venue's date is used only when none is. Riyadh, Sat 5 Dec at the venue, now reads "Sun 6 Dec · in 3 days" in Australia; UFC 335 "Sun, 13 Dec". One rule for both pages: the Fights page's `UpcomingCards.auDay` (now exported), used by the Overview (`assets/sport-overview.js` `evDay`, next fight strip, hero, coming up, big names elsewhere) and "Also soon" (`assets/also-soon.js`). Results keep their event date.
 - **Checked** in Chromium in the Sydney time zone at 390 and 1280 px: Fights page (headline card rounded, no left edge, "Sun, 13 Dec · 10d") and MMA Overview ("Sun 6 Dec · in 3 days"); no page errors. New `tests/test-overview-local-day.cjs`; Overview, Also soon, upcoming and Fights tests pass. Not checked: Safari, a real phone, other time zones by eye. — Claude
 
+## 2026-12-03 — The audit check no longer fails just because the day changed
+- **Owner** (3 Dec 2026, decision selector): regenerate the out-of-date certified-careers file in its own PR.
+- **Found:** the only difference was `queueAsOf`, the day the offline audit ran (2 Dec in the file, 3 Dec in CI). The `--check` in `scripts/build-ufc-v4-certified-careers.mjs` compared the whole file, so the audit job failed on every PR from the day after each rebuild, with no certificate changed. Regenerating would only have fixed it until midnight.
+- **Change:** `--check` now compares everything except `queueAsOf`. A changed certificate, count, alias or source still fails it. `data/ufc-v4-certified-careers.json` is not changed: certification data still reaches `main` only through the weekly certification job.
+- **Checked** offline (the CI audit steps, then `--check`): the committed file passes; the same file with `certifiedCount` changed by one fails. — Claude
+
 ## 2026-12-03 — UFC champions move to the Fighters hub; a division menu replaces the division chips
 - **Owner** (3 Dec 2026): "I also think the champion selector in analysis area should be in the fighters hub and I like the drop down box for divisions as its neater".
 - **Champions:** the "UFC champions" tile strip leaves MMA Analysis and opens the hub's overview, under the controls, showing the chosen sex's champions (8 men, 3 women today). Same tiles and code (`champStripHTML(..., {bare:true})` via `BEFNFightAnalysis.mmaChampTiles()`); each division name still opens that division in the hub.
