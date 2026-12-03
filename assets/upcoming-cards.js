@@ -340,7 +340,7 @@ window.UpcomingCards=(()=>{
   const showNote=note&&!/tbc|pending|awaiting|reported|^main event$|headline|confirmed/i.test(note);
   const titleFight=/title|championship/i.test(main.note||'')&&!/eliminator/i.test(main.note||'');
   const records=Array.isArray(main.records)&&main.records.some(Boolean)?(main.records.map(r=>r?String(r).split(' (')[0]:'record n/a').join(' · ')):'';
-  const day=new Date(e.date+'T12:00:00Z').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  const day=new Date(auDay(e)+'T12:00:00Z').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});   // the reader's day of the main card, as the countdown (owner, 3 Dec 2026)
   const n=Math.round((Date.parse(auDay(e)+'T00:00:00Z')-Date.parse(localDate()+'T00:00:00Z'))/86400000);
   const summary='<summary class="upcoming-event-summary upcoming-hero upcoming-schedule-row fxc-head'+(art?' has-poster':' is-artwork-missing')+'">'+media+
    '<span class="fxc-days">'+(n<=0?'Today':n===1?'Tomorrow':n+'d')+'</span>'+(titleFight?'<span class="fxc-belt">Title fight</span>':'')+
@@ -684,5 +684,5 @@ window.UpcomingCards=(()=>{
  setInterval(()=>{if(!document.hidden&&location.hash.startsWith('#fights')&&window.BEFNFightsUI?.view==='upcoming')refreshCountdowns()},15000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCountdowns()});
  load();
- return {render,load,valid};
+ return {render,load,valid,auDay};
 })();
