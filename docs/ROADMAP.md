@@ -8,7 +8,7 @@ this file only says where each thing is. Last updated 2026-12-03.
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
-| (this PR) | Sumo News wears the Sumo header: Sumo current in blue, Sumo's five sections and phone tabs with News current | Owner: "Yes" (3 Dec) to the follow-up from #716. |
+| #718 | Sumo News wears the Sumo header: Sumo current in blue, Sumo's five sections and phone tabs with News current | Owner: "Yes" (3 Dec) to the follow-up from #716. |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
 
