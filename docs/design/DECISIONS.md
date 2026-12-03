@@ -2,6 +2,12 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-03 — The audit check no longer fails just because the day changed
+- **Owner** (3 Dec 2026, decision selector): regenerate the out-of-date certified-careers file in its own PR.
+- **Found:** the only difference was `queueAsOf`, the day the offline audit ran (2 Dec in the file, 3 Dec in CI). The `--check` in `scripts/build-ufc-v4-certified-careers.mjs` compared the whole file, so the audit job failed on every PR from the day after each rebuild, with no certificate changed. Regenerating would only have fixed it until midnight.
+- **Change:** `--check` now compares everything except `queueAsOf`. A changed certificate, count, alias or source still fails it. `data/ufc-v4-certified-careers.json` is not changed: certification data still reaches `main` only through the weekly certification job.
+- **Checked** offline (the CI audit steps, then `--check`): the committed file passes; the same file with `certifiedCount` changed by one fails. — Claude
+
 ## 2026-12-03 — Honours: the classic UFC belt for titles won before 2019, and the BMF belt
 - **Owner** (3 Dec 2026, two pictures sent in chat: the classic UFC belt and the BMF belt): "Can you add these to fighters who won these belts (fighters who won belts prior to the new design)".
 - **Classic belt:** the current ("Legacy") belt was first awarded on 19 Jan 2019 (UFC Fight Night: Cejudo vs Dillashaw; ufc.com "Introducing the UFC Legacy Championship Belt"). A former title won before that date sits in its own "Former UFC champion" row with the classic belt (`assets/img/honours/ufc-belt-classic.webp`); titles won from that date keep the current belt. A division can appear in both rows (Amanda Nunes: bantamweight 2016 classic, "won again Jul 2022" current). The classic row comes first (oldest first). The current champion's row is unchanged (current belt with the light sweep). Titles from 1997 to 2000 were won with earlier belt designs BEFN has no picture of; they show the classic belt too.
