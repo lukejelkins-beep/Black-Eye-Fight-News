@@ -181,6 +181,10 @@
  }
  // "won Feb 2024 · UFC 298"; "won again Dec 2018 · UFC 232"; "from Sep 2026" when no fight or event dates it.
  const monthOf=d=>MONTHS[+String(d).slice(5,7)-1]+" "+String(d).slice(0,4);
+ // The UFC's current ("Legacy") belt was first awarded on 19 Jan 2019 (UFC Fight Night: Cejudo vs Dillashaw). A title won
+ // before then shows the classic belt it was won with (owner, 3 Dec 2026: "fighters who won belts prior to the new design").
+ const LEGACY_BELT_FROM="2019-01-19";
+ const isClassic=won=>String(won||"")<LEGACY_BELT_FROM;
  const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" · "+w.event:"from "+monthOf(w.won));
 
  // ---------- the model ----------
@@ -239,6 +243,8 @@
    // Former UFC titles (owner, 1 Dec 2026): first in Honours, under a current title and above a ranking.
    const t=ins.titles?titleLines(ins.titles.entry,ins.titles.fights,champ?ins.divisionSlug:""):null;
    if(t&&(t.current||t.former.length))status={...(status||{type:"none"}),titles:t};
+   // BMF title (owner, 3 Dec 2026): its own row with the BMF belt, after the UFC titles.
+   if(ins.bmf&&Array.isArray(ins.bmf.reigns)&&ins.bmf.reigns.length)status={...(status||{type:"none"}),bmf:ins.bmf};
    if(stage&&!(status&&status.contender))meta.push(stage.text);
    if(unbeaten.length)meta.push("Unbeaten");
    for(const p of ins.pills)if(/^Age \d+$/.test(p.text))meta.push(p.text);
@@ -536,12 +542,21 @@
   if(!s)return "";
   const div=s.division?divWord(s.division):"",t=s.titles;
   const belt=shine=>'<span class="befn-hon-pic is-belt'+(shine?' is-shine" style="--hon-mask:url('+absUrl(HON_IMG+'ufc-belt.webp')+')"':'"')+'><img src="'+HON_IMG+'ufc-belt.webp" alt="UFC championship belt" width="84" height="54" decoding="async"></span>';
+  const classicBelt='<span class="befn-hon-pic is-belt"><img src="'+HON_IMG+'ufc-belt-classic.webp" alt="UFC classic championship belt" width="84" height="54" decoding="async"></span>';
+  const bmfBelt='<span class="befn-hon-pic is-belt is-bmf"><img src="'+HON_IMG+'bmf-belt.webp" alt="UFC BMF belt" width="84" height="54" decoding="async"></span>';
   // The current reign first; an earlier reign in the same division under it.
   const cur=t&&t.current?'<small class="befn-hon-reign">'+t.current.wins.slice().reverse().map((w,i)=>esc(i?"earlier reign, "+winText(w):winText(w))).join('<br>')+'</small>':'';
   // Former titles (owner, 1 Dec 2026): the same belt picture with no light sweep, so current and former read differently.
-  const former=t&&t.former.length?'<div class="befn-hon-row befn-hon-status is-former">'+belt(false)+
-   '<div class="befn-hon-text"><b>Former UFC champion</b><ul class="befn-hon-reigns">'+t.former.map(d=>
-    '<li><span class="befn-hon-div">'+esc(cap(divWord(d.label)))+'</span> <span>'+d.wins.map((w,i)=>'<span class="befn-hon-win">'+esc(winText(w,i>0))+'</span>').join(' · ')+'</span></li>').join('')+'</ul></div></div>':'';
+  // Titles won before 19 Jan 2019 sit in their own row with the classic belt; a division can appear in both rows.
+  const formerRow=(pic,classic)=>{
+   const divs=(t&&t.former||[]).map(d=>({label:d.label,wins:d.wins.map((w,i)=>({w,again:i>0})).filter(x=>isClassic(x.w.won)===classic)})).filter(d=>d.wins.length);
+   return divs.length?'<div class="befn-hon-row befn-hon-status is-former'+(classic?' is-classic':'')+'">'+pic+
+    '<div class="befn-hon-text"><b>Former UFC champion</b><ul class="befn-hon-reigns">'+divs.map(d=>
+     '<li><span class="befn-hon-div">'+esc(cap(divWord(d.label)))+'</span> <span>'+d.wins.map(x=>'<span class="befn-hon-win">'+esc(winText(x.w,x.again))+'</span>').join(' · ')+'</span></li>').join('')+'</ul></div></div>':'';
+  };
+  const bmf=s.bmf&&s.bmf.reigns.length?'<div class="befn-hon-row befn-hon-status is-bmf">'+bmfBelt+'<div class="befn-hon-text"><b>BMF title</b><small>'+
+   (s.bmf.current?'<i>current</i> · ':'')+s.bmf.reigns.slice().reverse().map(r=>esc(winText(r)+(r.defences?" · "+r.defences+(r.defences===1?" defence":" defences"):""))).join('<br>')+'</small></div></div>':'';
+  const former=formerRow(classicBelt,true)+formerRow(belt(false),false)+bmf;
   if(s.type==="champion")return '<div class="befn-hon-row befn-hon-status is-champion">'+belt(true)+
    '<div class="befn-hon-text"><b>UFC champion</b><small>'+(div?esc(cap(div))+' · ':'')+'<i>current</i></small>'+cur+'</div></div>'+former;
   if(s.type!=="rank")return former;
