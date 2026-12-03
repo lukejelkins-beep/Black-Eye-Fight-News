@@ -8,9 +8,11 @@ this file only says where each thing is. Last updated 2026-12-03.
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
-| #716 | Sumo News photo-led: rikishi pictures from the Japanese headline, same lead, cards and timeline as Boxing and MMA | Owner asked 3 Dec. Follow-up to decide: Sumo News still shows the Boxing/MMA header on a first visit. |
+| (this PR) | Sumo News wears the Sumo header: Sumo current in blue, Sumo's five sections and phone tabs with News current | Owner: "Yes" (3 Dec) to the follow-up from #716. |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
+
+Merged 3 Dec 2026: #716 Sumo News photo-led, rikishi pictures from the Japanese headline, same lead, cards and timeline as Boxing and MMA (owner: "Merge 716"; live at c798e736).
 
 Merged 1 Dec 2026: #693 Fighters hub controls and panels in the Sumo shape, page-pill row in sentence case (owner: "Merge 693").
 
