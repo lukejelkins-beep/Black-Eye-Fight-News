@@ -51,6 +51,18 @@ OUT_ROOT = ROOT / "assets/img/cutouts-std"
 REGISTER = DATA / "cutout-standard-register.json"
 INDEX = DATA / "cutout-standard-index.json"
 
+# Same fighter, two slugs (owner, 3 Dec 2026: "fix the spelling"): profile slug -> the slug the photo is filed under.
+# Pages resolve these through data/cutout-standard-index.json "aliases"; no file is copied.
+ALIASES = {
+    "ufc": {
+        "cameron-nelson": "cam-nelson",          # UFCStats "Cameron Nelson"; photo filed as "Cam Nelson"
+        "joseph-kropschot": "joe-kropschot",     # UFCStats "Joseph Kropschot"; photo filed as "Joe Kropschot"
+        # Duplicate stats profile of the same fighter (same single bout, 26 Sep 2026, v Ilimbek Akylbek Uulu). The
+        # profiles themselves are merged by the certification job, not here (AGENTS.md).
+        "mahammadali-osmanli": "mehemmedeli-osmanli",
+    },
+}
+
 W, H, TOP, HEAD_W = 400, 500, 14, 200  # canvas, crown row, head width: the 1 Dec mock-ups' normaliser
 SM_W, SM_H = 192, 240  # the 96x120 slot at 2x
 FADE = 0.24  # chest fade over the bottom 24% of the canvas
@@ -288,6 +300,12 @@ def run(sports, only=None, force=False, root=ROOT, log=print):
                      "Built by scripts/standardise-cutouts.py from data/cutout-standard-register.json."}
     for sport, rows in reg["sets"].items():
         index[sport] = sorted(s for s, r in rows.items() if r.get("use"))
+    # A profile filed under one spelling uses the cut-out filed under another (only when that cut-out is written).
+    aliases = {sport: {a: t for a, t in sorted(m.items()) if t in index.get(sport, []) and a not in index.get(sport, [])}
+               for sport, m in ALIASES.items()}
+    aliases = {k: v for k, v in aliases.items() if v}
+    if aliases:
+        index["aliases"] = aliases
     (root / "data/cutout-standard-index.json").write_text(json.dumps(index, separators=(",", ":")) + "\n", encoding="utf-8")
     return reg, written
 
