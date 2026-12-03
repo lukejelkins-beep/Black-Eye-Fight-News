@@ -1,5 +1,5 @@
 /* Phone navigation, option B (owner, 24 Nov 2026), shared by index.html and the Sumo pages.
-   One slim top bar: "BEFN" (the all-sports front page) and the Boxing / MMA / Sumo tabs.
+   One slim top bar: "BEFN" (the current sport's Overview, 2 Dec 2026) and the Boxing / MMA / Sumo tabs.
    The sections stay in the bottom tab bar (assets/mobile-app.js on the main site,
    assets/sumo-site-nav.js on Sumo). The top bar slides away while you scroll down and comes back as
    soon as you scroll up. Desktop is untouched: everything here is hidden above 760 px.
@@ -16,21 +16,23 @@
     const bar = document.createElement('div'); bar.className = 'befn-phonebar';
     const brand = document.querySelector('.sh .sh-brand');
     const home = document.createElement('a'); home.className = 'befn-phonebar-brand';
-    home.href = brand ? brand.getAttribute('href') : '#home'; home.dataset.area = 'all';
-    home.setAttribute('aria-label', 'Black Eye Fight News home, all sports');
+    home.href = brand ? brand.getAttribute('href') : '#home'; home.dataset.home = '';
+    home.setAttribute('aria-label', (brand && brand.getAttribute('aria-label')) || 'Black Eye Fight News: this sport\u2019s overview');
     home.innerHTML = 'BE<i>FN</i>';
     const sports = document.createElement('nav'); sports.className = 'befn-phonebar-sports'; sports.setAttribute('aria-label', 'Sports');
     document.querySelectorAll('.sh .sh-areas a').forEach(a => sports.append(a.cloneNode(true)));
     bar.append(home, sports); rail.append(bar);
     /* The main site marks the current sport on its own header links; mirror it here. */
     const sync = () => {
-      const now = window.BEFNSport ? window.BEFNSport.get() : null;
+      /* The area shown: Boxing or MMA, or Sumo while Sumo News is open (BEFNSport.shown, owner 3 Dec 2026). */
+      const now = window.BEFNSport ? (window.BEFNSport.shown ? window.BEFNSport.shown() : window.BEFNSport.get()) : null;
       sports.querySelectorAll('a').forEach(a => {
-        const on = a.dataset.area ? a.dataset.area === now : !now; /* Sumo's own link is current only on Sumo pages */
+        /* Sumo's own link is current on Sumo pages and on Sumo News. */
+        const on = a.dataset.area ? a.dataset.area === now : (!now || (a.dataset.areaLink === 'sumo' && now === 'sumo'));
         if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
     };
-    if (window.BEFNSport) { sync(); document.addEventListener('befn:sport-change', sync); }
+    if (window.BEFNSport) { sync(); document.addEventListener('befn:sport-change', sync); window.addEventListener('hashchange', sync); }
   }
 
   /* Alerts and Install, in the footer, on pages that have them (the main site). Nothing is drawn

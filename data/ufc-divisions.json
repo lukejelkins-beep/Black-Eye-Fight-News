@@ -1,58 +1,12 @@
 {
  "schema": 1,
  "source": "ufc.com/rankings",
- "observedOn": "2026-11-25",
+ "observedOn": "2026-12-02",
  "fetchedDivisions": 11,
- "diagnostics": {
-  "womens-featherweight": {
-   "reason": "not on the page"
-  }
- },
- "rosterSource": "cito",
- "rosterObservedOn": "2026-12-01",
- "rosterDiagnostics": {
-  "activeRows": 1140,
-  "matchedWithDivision": 661,
-  "added": 4,
-  "unmatchedToSiteStats": 322,
-  "activeWithoutDivision": 157,
-  "conflicts": [
-   {
-    "slug": "alex-pereira",
-    "saved": "light-heavyweight",
-    "cito": "heavyweight"
-   },
-   {
-    "slug": "anna-melisano",
-    "saved": "womens-flyweight",
-    "cito": "womens-strawweight"
-   },
-   {
-    "slug": "anthony-romero-3",
-    "saved": "featherweight",
-    "cito": "lightweight"
-   },
-   {
-    "slug": "brian-ortega",
-    "saved": "featherweight",
-    "cito": "lightweight"
-   },
-   {
-    "slug": "melquizael-costa",
-    "saved": "lightweight",
-    "cito": "featherweight"
-   },
-   {
-    "slug": "zhang-weili",
-    "saved": "womens-strawweight",
-    "cito": "womens-flyweight"
-   }
-  ]
- },
  "divisions": {
   "heavyweight": {
    "label": "Heavyweight",
-   "observedOn": "2026-11-25",
+   "observedOn": "2026-12-02",
    "rankingDate": "2026-11-17",
    "champion": {
     "slug": "ciryl-gane",
@@ -202,7 +156,7 @@
   },
   "light-heavyweight": {
    "label": "Light Heavyweight",
-   "observedOn": "2026-11-25",
+   "observedOn": "2026-12-02",
    "rankingDate": "2026-11-25",
    "champion": {
     "slug": "carlos-ulberg",
@@ -354,7 +308,7 @@
   },
   "middleweight": {
    "label": "Middleweight",
-   "observedOn": "2026-11-25",
+   "observedOn": "2026-12-02",
    "rankingDate": "2026-11-25",
    "champion": {
     "slug": "sean-strickland",
@@ -532,7 +486,7 @@
   },
   "welterweight": {
    "label": "Welterweight",
-   "observedOn": "2026-11-25",
+   "observedOn": "2026-12-02",
    "rankingDate": "2026-11-25",
    "champion": {
     "slug": "islam-makhachev",
@@ -717,7 +671,7 @@
   },
   "lightweight": {
    "label": "Lightweight",
-   "observedOn": "2026-11-25",
+   "observedOn": "2026-12-02",
    "rankingDate": "2026-11-17",
    "champion": {
     "slug": "justin-gaethje",
@@ -918,7 +872,7 @@
   },
   "featherweight": {
    "label": "Featherweight",
-   "observedOn": "2026-11-25",
+   "observedOn": "2026-12-02",
    "rankingDate": "2026-11-25",
    "champion": {
     "slug": "alexander-volkanovski",
@@ -1104,7 +1058,7 @@
   },
   "bantamweight": {
    "label": "Bantamweight",
-   "observedOn": "2026-11-25",
+   "observedOn": "2026-12-02",
    "rankingDate": "2026-11-25",
    "champion": {
     "slug": "petr-yan",
@@ -1283,7 +1237,7 @@
   },
   "flyweight": {
    "label": "Flyweight",
-   "observedOn": "2026-11-25",
+   "observedOn": "2026-12-02",
    "rankingDate": "2026-11-25",
    "champion": {
     "slug": "joshua-van",
@@ -1468,7 +1422,7 @@
   },
   "womens-bantamweight": {
    "label": "Women's Bantamweight",
-   "observedOn": "2026-11-25",
+   "observedOn": "2026-12-02",
    "rankingDate": "2026-11-25",
    "champion": {
     "slug": "kayla-harrison",
@@ -1595,7 +1549,7 @@
   },
   "womens-flyweight": {
    "label": "Women's Flyweight",
-   "observedOn": "2026-11-25",
+   "observedOn": "2026-12-02",
    "rankingDate": "2026-11-17",
    "champion": {
     "slug": "natalia-silva",
@@ -1725,7 +1679,7 @@
   },
   "womens-strawweight": {
    "label": "Women's Strawweight",
-   "observedOn": "2026-11-25",
+   "observedOn": "2026-12-02",
    "rankingDate": "2026-11-25",
    "champion": {
     "slug": "mackenzie-dern",
@@ -8876,5 +8830,51 @@
    "rank": null,
    "champion": false
   }
+ },
+ "diagnostics": {
+  "womens-featherweight": {
+   "reason": "not on the page"
+  }
+ },
+ "rosterSource": "cito",
+ "rosterObservedOn": "2026-12-01",
+ "rosterDiagnostics": {
+  "activeRows": 1140,
+  "matchedWithDivision": 661,
+  "added": 4,
+  "unmatchedToSiteStats": 322,
+  "activeWithoutDivision": 157,
+  "conflicts": [
+   {
+    "slug": "alex-pereira",
+    "saved": "light-heavyweight",
+    "cito": "heavyweight"
+   },
+   {
+    "slug": "anna-melisano",
+    "saved": "womens-flyweight",
+    "cito": "womens-strawweight"
+   },
+   {
+    "slug": "anthony-romero-3",
+    "saved": "featherweight",
+    "cito": "lightweight"
+   },
+   {
+    "slug": "brian-ortega",
+    "saved": "featherweight",
+    "cito": "lightweight"
+   },
+   {
+    "slug": "melquizael-costa",
+    "saved": "lightweight",
+    "cito": "featherweight"
+   },
+   {
+    "slug": "zhang-weili",
+    "saved": "womens-strawweight",
+    "cito": "womens-flyweight"
+   }
+  ]
  }
 }

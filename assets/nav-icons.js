@@ -1,5 +1,5 @@
 /* One icon set for the phone bottom tab bar on every sport (owner, 1 Dec 2026: "consistency in icons
-   across the site"). Used by assets/mobile-app.js (Boxing, MMA, front page) and assets/sumo-site-nav.js
+   across the site"). Used by assets/mobile-app.js (Boxing, MMA) and assets/sumo-site-nav.js
    (Sumo), so a section has the same picture wherever it appears: Overview is always the house, News the
    page, Fights the calendar, Fighters the person, Analysis the chart, Fight Talk the speech bubble.
    24 x 24 outline strokes; size and colour come from the tab bar CSS. */

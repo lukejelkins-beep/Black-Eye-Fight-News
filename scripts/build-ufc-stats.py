@@ -1305,7 +1305,23 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
     (out_dir / "alltime.json").write_text(json.dumps(build_alltime(per_fighter, computed, fights, weight_labels, as_of),
                                                      separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     write_departed_profiles(out_dir, per_fighter, computed, fights, weight_labels, as_of)
+    write_former_search_index(out_dir, as_of)
     return index
+
+
+def write_former_search_index(out_dir: Path, as_of: dt.date) -> None:
+    """data/ufc-stats/former-search.json: each departed fighter's career-high BEFN score and the year they reached it,
+    read from careerHighs.score in their departed/<slug>.json, so the Fighters hub search (assets/fighters-hub.js) shows
+    "peak <year>" like the all-time board without loading 1,600+ profile files (owner, 2 Dec 2026: "the BEFN rating
+    should be their peak career rating" for retired fighters). A fighter never rated (under 3 UFC fights) is left out."""
+    out = {}
+    for p in sorted((out_dir / "departed").glob("*.json")):
+        high = (json.loads(p.read_text(encoding="utf-8")).get("careerHighs") or {}).get("score")
+        if high and high[0] is not None and high[1]:
+            out[p.stem] = [high[0], int(str(high[1])[:4])]
+    (out_dir / "former-search.json").write_text(json.dumps(
+        {"schema": SCHEMA, "asOf": as_of.isoformat(), "fields": ["peak", "peakYear"], "fighters": out},
+        separators=(",", ":"), sort_keys=True), encoding="utf-8")
 
 
 # Leaderboards: one row per qualifying fighter per window, values in BOARD_STATS order.

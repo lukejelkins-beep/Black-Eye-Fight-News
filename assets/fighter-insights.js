@@ -943,9 +943,18 @@
  // picture beside anyone who has held an undisputed UFC title and is not champion now. data/ufc-former-champions.json
  // comes from scripts/build-ufc-former-champions.py; until it arrives (or if it fails) the boards simply show no belts.
  let exChamps=null,exChampsAsked=false,exChampsAsOf="";
+ // BMF title (owner, 3 Dec 2026: "add these to fighters who won these belts"): data/ufc-bmf-title.json lists every fight
+ // for it in order; the BMF belt picture goes in the winners' Honours.
+ let bmfFights=null,bmfAsOf="";
  function loadExChamps(){
   if(exChampsAsked)return;
   exChampsAsked=true;
+  fetch("data/ufc-bmf-title.json").then(r=>r.ok?r.json():null).then(d=>{
+   if(d?.schema!==1||!Array.isArray(d.fights))return;
+   bmfFights=d.fights.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||""))&&x.winner).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+   bmfAsOf=typeof d.asOf==="string"?d.asOf:"";
+   if(document.querySelector("#fighterDialog[open] .befn-profile-insights[data-befn-profile]"))update();
+  }).catch(()=>{});
   fetch("data/ufc-former-champions.json").then(r=>r.ok?r.json():null).then(d=>{
    if(d?.schema!==1||!d.champions)return;
    exChamps=new Map(Object.entries(d.champions).filter(([,c])=>Array.isArray(c.undisputed)&&c.undisputed.length));
@@ -954,6 +963,18 @@
    // An open profile gains its title lines in Honours (owner, 1 Dec 2026).
    if(document.querySelector("#fighterDialog[open] .befn-profile-insights[data-befn-profile]"))update();
   }).catch(()=>{});
+ }
+ // A fighter's BMF reigns: each win that started one, the defences after it, and whether they hold it now.
+ function bmfFor(slug){
+  if(!bmfFights?.length)return null;
+  const reigns=[];
+  bmfFights.forEach((x,i)=>{
+   const prev=bmfFights[i-1];
+   if(x.winner!==slug)return;
+   if(prev&&prev.winner===slug&&reigns.length)reigns[reigns.length-1].defences++;
+   else reigns.push({won:x.date,event:String(x.event||""),defences:0});
+  });
+  return reigns.length?{reigns,current:bmfFights[bmfFights.length-1].winner===slug}:null;
  }
  // The belt follows the name of current and former UFC champions (owner, 1 Dec 2026: current champions get it too,
  // in place of the Champion and C tags). The All-time view has no champion flag, so it asks the active roster.
@@ -1333,7 +1354,9 @@
   }).join("")+'</ol>':'<p class="befn-bc-empty">'+(view.formLoading?'Loading Form…':'No fighters qualify yet.')+'</p>';
   const more=view.total>n?(opts.link?'<a class="befn-bc-more" href="#analysis" data-board-division="'+escapeHTML(s.division)+'" data-board-metric="'+escapeHTML(metric)+'">All '+view.total+' ›</a>':
    '<button type="button" class="befn-bc-more" data-board-open="'+escapeHTML(metric)+'">All '+view.total+' ›</button>'):'';
-  return '<section class="befn-bcard'+(view.isRating?' is-rating':view.isTotal?' is-total':'')+'"><header><h4>'+escapeHTML(view.label)+'</h4><small>'+escapeHTML(note+" · "+countNote)+'</small></header>'+body+more+'</section>';
+  // No line under the title (owner, 3 Dec 2026: "remove the noise and just have a calculations area"): what the number
+  // is stays in the title's tooltip, and every definition is in "How the numbers work".
+  return '<section class="befn-bcard'+(view.isRating?' is-rating':view.isTotal?' is-total':'')+'"><header><h4 title="'+escapeHTML(note+" · "+countNote)+'">'+escapeHTML(view.label)+'</h4></header>'+body+more+'</section>';
  }
  function boardGridHTML(s){
   const groups={};
@@ -1456,6 +1479,7 @@
    item("Beside each name","The fighter’s UFC record, with draws and no contests only when there are any. A belt marks a current or former UFC champion; (r. 2017) a fighter whose last UFC fight was in 2017.")+
    item("Statistics boards","Need "+BD().minFights+" UFC fights with full statistics and "+Math.round(BD().minCageSeconds/60)+" minutes in the cage in the period. An equal value goes to the fighter with more fights.")+
    item("Totals","Wins and finishes count every UFC fight; strikes, knockdowns, takedowns and control times count fights with full statistics.")+
+   item("Rates and shares","Rates are per minute in the cage; shares are a percentage of attempts. Where less is better (strikes absorbed, for example) the lowest leads.")+
    (allOn()?item("Career highs","The best each fighter reached while rated, after any UFC fight since November 2000, worked out today’s way. “Fights as” boards count the UFC fights after which a fighter was the top rated man or woman, overall or in one skill."):
     item("Period","Changes the statistics and totals, and adds Who moved to the Ratings; the ratings themselves always use the whole UFC career."))+
    item("UFC #","The official UFC ranking, a media vote. BEFN rates from results and statistics, so the order can differ.")+
@@ -2163,8 +2187,11 @@
   loadExChamps();
   const titleEntry=stats?.slug&&exChamps?.get(stats.slug)||null;
   if(titleEntry)about.push("UFC titles: the list of UFC champions on English Wikipedia (facts only), as of "+(exChampsAsOf||"its last check")+"; events from the fights BEFN holds.");
+  const bmf=stats?.slug?bmfFor(stats.slug):null;
+  if(bmf)about.push("BMF title: every fight for it, from CBS Sports’ title history checked against the fights BEFN holds, as of "+(bmfAsOf||"its last check")+".");
   return {ufc:true,division:stats?.division||f.division||"",divisionSlug:stats?.divisionSlug||"",
    titles:titleEntry?{entry:titleEntry,fights:(stats.fights||[]).map(b=>({date:b.date,event:b.event||"",outcome:b.outcome}))}:null,
+   bmf,
    rating:v2&&Number.isFinite(v2.overall)?{value:v2.overall,rank:Number.isInteger(v2.overallRank)?v2.overallRank:null,
     of:Number.isInteger(v2.rankOf)?v2.rankOf:null,pool:v2.pool||null,provisional:!!v2.provisional,
     // Scoring rule book: the build-up in points of win chance, the 12-month move, and the measured fights behind it.

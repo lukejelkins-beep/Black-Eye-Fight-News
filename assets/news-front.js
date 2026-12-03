@@ -76,8 +76,20 @@
     const u = typeof f === 'string' && LOCAL_PHOTO.test(f) ? f.replace(/-(?:thumb|portrait)\.webp$/, '-card.webp') : headlinePhoto(a && a.title, h && h.localImages);
     return u && !failed.has(u) ? u : '';
   }
-  /* The story's picture: its own publisher photo first, else a held fighter photo. */
-  function storyImage(a, h) { return realImage(a) || filePhoto(a, h); }
+  /* Sumo (owner, 3 Dec 2026): a translated story naming a current rikishi shows his approved JSA head crop
+     (assets/sumo-news-photos.js decides who is named and checks the file); the lead shows his cut-out. */
+  const SUMO_HEAD = /^assets\/sumo-photos\/head\/[a-zA-Z0-9_-]+\.webp$/;
+  const SUMO_CUTOUT = /^assets\/sumo-photos\/cutout\/[a-zA-Z0-9_-]+\.webp$/;
+  function sumoHead(a) {
+    const u = a && a.sumoPhoto && a.sumoPhoto.head;
+    return typeof u === 'string' && SUMO_HEAD.test(u) && !failed.has(u) ? u : '';
+  }
+  function sumoCutouts(a) {
+    const list = a && a.sumoPhoto && Array.isArray(a.sumoPhoto.cutouts) ? a.sumoPhoto.cutouts : [];
+    return list.filter(c => c && typeof c.url === 'string' && SUMO_CUTOUT.test(c.url) && !failed.has(c.url)).slice(0, 2);
+  }
+  /* The story's picture: its own publisher photo first, else a held fighter or rikishi photo. */
+  function storyImage(a, h) { return realImage(a) || filePhoto(a, h) || sumoHead(a); }
 
   /* ---- Duplicate groups ----
    * Two existing sources, no new similarity rule:
@@ -204,21 +216,32 @@
         : '<span class="nwa-outlet-plain"><strong>' + h.esc(o.source) + '</strong> · also ran this story</span>') +
       '</li>').join('') + '</ul>';
   }
+  /* A headline translated from Japanese (or Spanish) says so on every story; only the headline is translated. */
+  function translatedTag(a) {
+    return a.language && a.translatedFrom ? '<span class="nwa-dot" aria-hidden="true">·</span><span class="nwa-translated">translated</span>' : '';
+  }
   function meta(c, id, o, h) {
     const a = c.story;
-    return '<p class="nwa-meta">' + sportTag(a) + '<span class="nwa-src">' + h.esc(a.source || 'Publisher') + '</span>' + timeTag(a, o.now, o.tz) + outletsButton(c, id, h) + '</p>';
+    return '<p class="nwa-meta">' + sportTag(a) + '<span class="nwa-src">' + h.esc(a.source || 'Publisher') + '</span>' + timeTag(a, o.now, o.tz) + translatedTag(a) + outletsButton(c, id, h) + '</p>';
   }
   function hit(a, h) {
     return '<a class="nwa-hit" href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + h.esc(a.title) + ' (' + h.esc(a.source || 'publisher') + ')"></a>';
   }
   /* The lead story's photo is fetched first (2 Dec 2026: photos slow to load); timeline thumbnails wait until near view. */
   function img(url, h, cls) {
-    return '<span class="' + cls + (/^assets\//.test(url) ? ' is-file' : '') + '"><img src="' + h.safeURL(url) + '" alt="" loading="' + (cls === 'nwa-thumb' ? 'lazy' : 'eager') + '"' + (cls === 'nwa-lead-img' ? ' fetchpriority="high"' : '') + ' decoding="async" referrerpolicy="no-referrer" data-nwa-img data-src="' + h.esc(url) + '"></span>';
+    return '<span class="' + cls + (SUMO_HEAD.test(url) ? ' is-rikishi' : /^assets\//.test(url) ? ' is-file' : '') + '"><img src="' + h.safeURL(url) + '" alt="" loading="' + (cls === 'nwa-thumb' ? 'lazy' : 'eager') + '"' + (cls === 'nwa-lead-img' ? ' fetchpriority="high"' : '') + ' decoding="async" referrerpolicy="no-referrer" data-nwa-img data-src="' + h.esc(url) + '"></span>';
   }
 
+  /* Sumo lead: the cut-outs of up to two named rikishi standing in the dark band (no publisher photo exists). */
+  function rikishiBand(a, h) {
+    const cuts = realImage(a) ? [] : sumoCutouts(a);
+    if (!cuts.length) return '';
+    return '<span class="nwa-lead-img nwa-rikishi-band' + (cuts.length > 1 ? ' is-pair' : '') + '">' + cuts.map(c =>
+      '<img src="' + h.safeURL(c.url) + '" alt="" loading="eager" decoding="async" data-nwa-img data-src="' + h.esc(c.url) + '" title="' + h.esc(c.name) + ' · Photo © Japan Sumo Association">').join('') + '</span>';
+  }
   function leadHTML(c, o, h) {
-    const a = c.story, id = 'nwa-o' + (++uid);
-    return '<article class="nwa-lead" data-sport="' + h.esc(a.sport) + '">' + hit(a, h) + img(storyImage(a, h), h, 'nwa-lead-img') +
+    const a = c.story, id = 'nwa-o' + (++uid), band = rikishiBand(a, h);
+    return '<article class="nwa-lead' + (band ? ' is-sumo' : '') + '" data-sport="' + h.esc(a.sport) + '">' + hit(a, h) + (band || img(storyImage(a, h), h, 'nwa-lead-img')) +
       '<div class="nwa-lead-copy">' + meta(c, id, o, h) + '<h2 class="nwa-lead-title">' + titleHTML(a.title, o.matcher, h) + '</h2>' + outletsList(c, id, h) + '</div></article>';
   }
   function compactHTML(c, o, h) {
@@ -317,13 +340,16 @@
     const m = model || {}, view = SPORT[m.view] ? m.view : 'all';
     const { o, top, rows } = build(m, h);
     const upd = Date.parse(m.updatedAt);
+    const provider = view === 'sumo' ? ((m.clusters || []).map(c => c.story && c.story.translationProvider).find(Boolean) || '') : '';
     const promo = view === 'mma' && m.promo === 'else' ? 'else' : 'main';
     /* Owner, 1 Dec 2026: no line explaining what the page is ("this is noise"); only when it was updated. */
     const head = '<header class="nwa-head"><h1>News</h1>' +
-      (Number.isFinite(upd) ? '<p><span>Updated <time datetime="' + new Date(upd).toISOString() + '" data-nwa-rel="' + upd + '">' + relTime(upd, o.now, o.tz) + '</time></span></p>' : '') + '</header>';
-    const sumo = view === 'all' || view === 'sumo' ? sumoBoxHTML(m.sumo, o, h) : view === 'mma' && promo === 'main' ? elsewhereBoxHTML(m.elsewhere, o, h) : '';
+      (Number.isFinite(upd) || view === 'sumo' ? '<p>' + (Number.isFinite(upd) ? '<span>Updated <time datetime="' + new Date(upd).toISOString() + '" data-nwa-rel="' + upd + '">' + relTime(upd, o.now, o.tz) + '</time></span>' : '') +
+        (view === 'sumo' ? (Number.isFinite(upd) ? '<span class="nwa-dot" aria-hidden="true">·</span>' : '') + '<span>From Japan, headlines translated' + (provider ? ' by ' + h.esc(provider) : '') + '</span>' : '') + '</p>' : '') + '</header>';
+    const sumo = view === 'all' ? sumoBoxHTML(m.sumo, o, h) : view === 'mma' && promo === 'main' ? elsewhereBoxHTML(m.elsewhere, o, h) : '';
     const empty = m.loading ? 'Checking the latest fight news…' : view === 'sumo' ? 'No sumo headlines right now.' : 'No stories for this sport right now.';
-    const sumoLink = view === 'sumo' ? '<p class="nwa-more-link"><a class="nwa-pill" href="sumo.html#home">Basho results, banzuke and rikishi</a></p>' : '';
+    const sumoLink = view === 'sumo' ? '<p class="nwa-more-link"><a class="nwa-pill" href="sumo.html#home">Basho results, banzuke and rikishi</a></p>' +
+      (top.length || rows.some(c => sumoHead(c.story)) ? '<p class="nwa-credit">Rikishi photos © Japan Sumo Association · <a href="sumo-photo-credits.html">Photo credits</a></p>' : '') : '';
     return '<div class="nwa" data-portrait-ignore>' + head + chipsHTML(view, o.sort, h, promo) + topHTML(top, o, h) + sumo +
       '<section id="news-feed" aria-label="' + (o.sort === 'covered' ? 'News, most covered first' : 'Latest news by day') + '">' + timelineHTML(rows, Object.assign({}, o, { emptyText: top.length || sumo ? '' : empty }), h) + '</section>' + sumoLink + '</div>';
   }
@@ -352,6 +378,7 @@
       if (!i || i.tagName !== 'IMG' || !i.hasAttribute('data-nwa-img')) return;
       if (i.dataset.src) failed.add(i.dataset.src);
       const box = i.parentElement, card = box && box.closest('.nwa-row,.nwa-card,.nwa-lead');
+      if (card) card.classList.remove('is-sumo');
       if (box) box.remove();
       if (card) { card.classList.remove('has-img'); card.classList.add('no-img'); }
       /* The top section holds only stories with a photo: ask the page to draw it again without this one

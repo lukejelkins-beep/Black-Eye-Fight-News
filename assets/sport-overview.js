@@ -19,7 +19,12 @@
 
   const slug = name => String(name || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const dayKey = ms => new Date(ms).toISOString().slice(0, 10);
-  const daysUntil = (date, now) => Math.round((Date.parse(date + 'T00:00:00Z') - Date.parse(dayKey(now) + 'T00:00:00Z')) / DAY);
+  /* Owner, 3 Dec 2026 ("the date is wrong its on sunday in aus so in 3 days"): an upcoming card is dated and counted
+     down by the day its main card starts where the reader is (the Fights page's own rule, UpcomingCards.auDay), not
+     the venue's calendar date. Without the browser helpers (Node tests) the venue date and UTC day are used. */
+  const evDay = e => { try { return (root.UpcomingCards && root.UpcomingCards.auDay && root.UpcomingCards.auDay(e)) || e.date; } catch (_) { return e.date; } };
+  const today = now => (root.FightTime && root.FightTime.dayKey ? root.FightTime.dayKey(new Date(now)) : '') || dayKey(now);
+  const daysUntil = (date, now) => Math.round((Date.parse(date + 'T00:00:00Z') - Date.parse(today(now) + 'T00:00:00Z')) / DAY);
   const fmt = date => new Date(date + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', '');
   const surname = name => { const p = String(name || '').trim().split(/\s+/); return p.length > 1 ? p[p.length - 1] : p[0] || ''; };
   const initials = name => String(name || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
@@ -37,7 +42,6 @@
      to the site's own routes and pages, and BEFN-held photos (including approved sumo cut-outs). */
   const ownLink = (h, u) => /^(#[a-z0-9/_-]*|sumo(-[a-z]+)?\.html(#[a-z0-9/_-]*)?)$/i.test(String(u)) ? String(u) : h.safeURL(u);
   const ownSrc = (h, u) => /\.\./.test(String(u)) ? '#' : /^assets\/(img|sumo-photos)\/[a-z0-9_/-]+\.webp$/i.test(String(u)) ? String(u) : h.safeURL(u);
-  const img = (h, url, cls, alt) => '<img class="' + cls + '" src="' + ownSrc(h, url) + '" alt="' + h.esc(alt || '') + '" loading="lazy" decoding="async">';
   /* Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.js). ctx.cutouts holds only fighters with a
      standard cut-out (BEFNCutoutStd.remap), so cutoutURL is the 400x500 file; stdPic draws one of the three sizes
      (s 96x120, m 192x240, l 224x280) with no disc, frame or greyed loser. With none the slot stays, empty. */
@@ -60,8 +64,8 @@
 
   /* ---------- data ---------- */
   function upcoming(events, area, now) {
-    const today = dayKey(now);
-    return (events || []).filter(e => e && inArea(e, area) && isDate(e.date) && e.date >= today && Array.isArray(e.bouts) && e.bouts.length && Array.isArray(e.bouts[0].fighters) && e.bouts[0].fighters.length === 2)
+    const day = today(now);
+    return (events || []).filter(e => e && inArea(e, area) && isDate(e.date) && evDay(e) >= day && Array.isArray(e.bouts) && e.bouts.length && Array.isArray(e.bouts[0].fighters) && e.bouts[0].fighters.length === 2)
       .sort((a, b) => a.date.localeCompare(b.date) || String(a.startAt || '').localeCompare(String(b.startAt || '')));
   }
 
@@ -105,9 +109,9 @@
   function bigUpcoming(events, area, featured, now) {
     const list = upcoming(events, area, now);
     const ids = new Set((featured && featured[area]) || []);
-    const f = list.find(e => ids.has(e.id) && daysUntil(e.date, now) <= FEATURED_DAYS);
+    const f = list.find(e => ids.has(e.id) && daysUntil(evDay(e), now) <= FEATURED_DAYS);
     if (f) return f;
-    const soon = list.filter(e => daysUntil(e.date, now) <= BIG_DAYS && (!e.bouts[0].section || e.bouts[0].section === 'main'));
+    const soon = list.filter(e => daysUntil(evDay(e), now) <= BIG_DAYS && (!e.bouts[0].section || e.bouts[0].section === 'main'));
     const weight = e => titleScore(e.bouts[0]) + (area === 'mma' && /^UFC/i.test(e.promotion || '') ? 1 : 0);
     return soon.slice().sort((a, b) => weight(b) - weight(a) || a.date.localeCompare(b.date))[0] || list[0] || null;
   }
@@ -140,15 +144,15 @@
 
   function nextStrip(h, e, now) {
     if (!e) return '';
-    const n = daysUntil(e.date, now), b = e.bouts[0];
+    const n = daysUntil(evDay(e), now), b = e.bouts[0];
     return '<a class="sov-next" href="#calendar"><span class="sov-k">Next fight night</span><b>' + h.esc(b.fighters.join(' vs ')) + '</b>' +
-      '<span class="sov-next-when">' + h.esc(fmt(e.date) + (countryOf(e.location) ? ' · ' + countryOf(e.location) : '')) + '</span>' +
+      '<span class="sov-next-when">' + h.esc(fmt(evDay(e)) + (countryOf(e.location) ? ' · ' + countryOf(e.location) : '')) + '</span>' +
       '<span class="sov-cd">' + (n <= 1 ? '<b>' + h.esc(daysText(n)) + '</b>' : '<b>' + n + '</b> days') + '</span></a>';
   }
 
   /* The official poster BEFN holds for an event (assets/local-posters.js, owner-cleared): portrait
-     first, then landscape. Only BEFN's own image paths are accepted. Used by the hero, the Coming up
-     cards and the front page's sport cards, so posters appear the same way everywhere (25 Nov 2026). */
+     first, then landscape. Only BEFN's own image paths are accepted. Used by the hero and the Coming up
+     cards, so posters appear the same way everywhere (25 Nov 2026). */
   function heldPoster(h, event) {
     const held = event && h.poster ? h.poster(event.id) : null;
     const p = held && (held.portrait || held.landscape);
@@ -186,10 +190,10 @@
       names = o.winner ? [o.winner, o.loser] : b.fighters.map(f => f.name);
       btn = [resultLink(e), 'Full results'];
     } else {
-      const e = hero.event, b = e.bouts[0], n = daysUntil(e.date, ctx.now);
-      kicker = [b.division, placeOf(e.location), fmt(e.date)];
+      const e = hero.event, b = e.bouts[0], n = daysUntil(evDay(e), ctx.now);
+      kicker = [b.division, placeOf(e.location), fmt(evDay(e))];
       title = h.esc(pairName(e)) + ' <span class="sov-nw">' + (n <= 0 ? 'tonight' : n === 1 ? 'tomorrow' : 'in ' + n + ' days') + '</span>';
-      const others = upcoming(ctx.events, area, ctx.now).filter(x => x !== e && !(ctx.shown || []).includes(x) && titleScore(x.bouts[0]) >= 2 && daysUntil(x.date, ctx.now) <= 30).slice(0, 4).map(x => x.bouts[0].fighters.map(surname).join('–'));
+      const others = upcoming(ctx.events, area, ctx.now).filter(x => x !== e && !(ctx.shown || []).includes(x) && titleScore(x.bouts[0]) >= 2 && daysUntil(evDay(x), ctx.now) <= 30).slice(0, 4).map(x => x.bouts[0].fighters.map(surname).join('–'));
       // Within 3 weeks a fight is treated as confirmed (owner, 2 Dec 2026): no "reported" / "announcement pending" line.
       const note = b.note && !/^main event$/i.test(b.note) && !(n <= BIG_DAYS && /reported|pending|awaiting|tbc|unconfirmed/i.test(b.note)) ? b.note.split('·')[0].trim() : '';
       para = (note ? note + '. ' : '') + (others.length && !second ? 'Also coming up: ' + list(others) + '.' : ''); // once, on the first hero
@@ -231,14 +235,14 @@
 
   function upcomingBlock(h, ctx, area) {
     const cards = upcoming(ctx.events, area, ctx.now).slice(0, 6).map(e => {
-      const b = e.bouts[0], n = daysUntil(e.date, ctx.now);
+      const b = e.bouts[0], n = daysUntil(evDay(e), ctx.now);
       const note = String(b.note || '').split('·')[0].trim();
       const sides = b.fighters.map((name, i) => stdPic(h, name, ctx.cutouts, 'm', 'sov-pc is-' + (i ? 'b' : 'a'), name)).join('');
       const poster = heldPoster(h, e);
       const art = poster
         ? '<span class="sov-up-art is-poster"><img class="sov-poster-bg" src="' + poster.src + '" alt="" aria-hidden="true"><img class="sov-up-poster" src="' + poster.src + '" alt="' + h.esc(poster.alt) + '" loading="lazy" decoding="async"></span>'
         : '<span class="sov-up-art">' + sides + '</span>';
-      return '<a class="sov-up" href="#calendar">' + art + '<span class="sov-dd">' + (n <= 0 ? 'Today' : n + 'd') + '</span><span class="sov-ub"><span class="sov-ev">' + h.esc(fmt(e.date) + (e.promotion ? ' · ' + e.promotion : '')) + '</span>' +
+      return '<a class="sov-up" href="#calendar">' + art + '<span class="sov-dd">' + (n <= 0 ? 'Today' : n + 'd') + '</span><span class="sov-ub"><span class="sov-ev">' + h.esc(fmt(evDay(e)) + (e.promotion ? ' · ' + e.promotion : '')) + '</span>' +
         '<strong>' + h.esc(b.fighters.join(' vs ')) + '</strong><span>' + h.esc([b.division, /tbc|pending|awaiting|reported/i.test(note) ? '' : note].filter(Boolean).join(' · ')) + '</span><small>' + h.esc(e.location || '') + '</small></span></a>';
     });
     return cards.length ? '<section class="sov-blk">' + head(h, 'Coming up', ['#calendar', 'Full schedule']) + '<div class="sov-ups">' + cards.join('') + '</div></section>' : '';
@@ -384,10 +388,10 @@
 
   /* A news card's top line and names (owner, 1 Dec 2026, quick win 6): the promotion the story names, else
      its sport (assets/news-labels.js), the publisher and the date. The headline is the publisher's, unchanged. */
-  function storyLine(h, x, withSport) {
+  function storyLine(h, x) {
     const L = root.BEFNNewsLabels, l = L ? L.label(x) : { sport: '', promotion: '' };
     const date = L ? L.shortDate(x.publishedAt) : String(x.publishedAt || '').slice(0, 10);
-    return h.esc([l.promotion || (withSport ? '' : l.sport), x.source, date, x.language ? 'translated' : ''].filter(Boolean).join(' · '));
+    return h.esc([l.promotion || l.sport, x.source, date, x.language ? 'translated' : ''].filter(Boolean).join(' · '));
   }
   function newsBlock(h, ctx) {
     const a = (ctx.stories || []).filter(x => x && x.title && x.url).slice(0, 4);
@@ -433,7 +437,7 @@
   function bigElsewhere(ctx, F, mainEvents) {
     const shown = new Set(mainEvents);
     const promoKey = e => (F.ELSEWHERE || []).find(k => F.PROMOS[k] && F.PROMOS[k].test(eventText(e))) || 'else';
-    const cards = upcoming(ctx.events, 'mma', ctx.now).filter(e => !shown.has(e) && daysUntil(e.date, ctx.now) <= BIG_DAYS &&
+    const cards = upcoming(ctx.events, 'mma', ctx.now).filter(e => !shown.has(e) && daysUntil(evDay(e), ctx.now) <= BIG_DAYS &&
       cardFighters(e).some(F.isRoster || (() => false)))
       .map(e => ({ kind: 'card', event: e, promo: promoKey(e) }));
     const stories = (ctx.stories || []).filter(a => a && a.title && a.url && a.sport === 'mma' && F.layer(a) === 'big')
@@ -445,9 +449,9 @@
     const link = '<a href="#fights" data-mma-promo="else">Other promotions ›</a>';
     const cards = items.map(x => {
       if (x.kind === 'card') {
-        const e = x.event, b = e.bouts[0], n = daysUntil(e.date, ctx.now);
+        const e = x.event, b = e.bouts[0], n = daysUntil(evDay(e), ctx.now);
         const note = String(b.note || '').split('·')[0].trim();
-        return '<a href="#fights" data-mma-promo="' + h.esc(x.promo) + '"><span class="sov-ev">' + h.esc([e.promotion, fmt(e.date), daysText(n)].filter(Boolean).join(' · ')) + '</span><strong>' +
+        return '<a href="#fights" data-mma-promo="' + h.esc(x.promo) + '"><span class="sov-ev">' + h.esc([e.promotion, fmt(evDay(e)), daysText(n)].filter(Boolean).join(' · ')) + '</span><strong>' +
           h.esc(b.fighters.join(' vs ')) + '</strong>' + (note && !/tbc|pending|awaiting|reported/i.test(note) ? '<span class="sov-m">' + h.esc(note) + '</span>' : '') + '</a>';
       }
       const a = x.story;
@@ -475,7 +479,7 @@
       (big && big !== next ? heroBlock(h, { type: 'upcoming', event: big }, plain, area, true) : '');
   }
 
-  /* ctx: { area, now, live?, events, results, cutouts, champions:{boxing,mma}, championPhotos, featured, stories, mmaFilter? } */
+  /* ctx: { area, now, live?, also?, events, results, cutouts, champions:{boxing,mma}, championPhotos, featured, stories, mmaFilter? } */
   function build(ctx, h) {
     const area = AREA[ctx.area] ? ctx.area : 'boxing';
     if (!(ctx.events || []).length && !ctx.results) return '<div class="sov sov-' + area + '"><p class="front-loading" role="status">Loading the latest ' + AREA[area] + ' fights…</p></div>';
@@ -483,139 +487,13 @@
     if (F) ctx = mmaLayers(ctx, F);
     /* ctx.live: the "Live now" entry while a UFC card is on (assets/live-event.js entryHTML), first on the MMA Overview. */
     const live = area === 'mma' && ctx.live ? '<div class="sov-live">' + ctx.live + '</div>' : '';
-    return '<div class="sov sov-' + area + '">' + live + topBlock(h, ctx, area) +
+    /* ctx.also: the "Also soon" line, a major event in another sport (assets/also-soon.js, owner 2 Dec 2026). */
+    return '<div class="sov sov-' + area + '">' + live + topBlock(h, ctx, area) + (ctx.also || '') +
       resultsBlock(h, ctx, area) + upcomingBlock(h, ctx, area) + (F ? elsewhereBlock(h, ctx) : '') + championsBlock(h, ctx, area) + newsBlock(h, ctx) + exploreBlock(h, area) + '</div>';
   }
 
 
-  /* ---------- all-sports front page (owner, 24 Nov 2026: design A, hero rotates by sport) ---------- */
-  const SPORT = { boxing: 'Boxing', mma: 'MMA', sumo: 'Sumo' };
-  const SUMO_MONTH = { '01': 'January', '03': 'March', '05': 'May', '07': 'July', '09': 'September', '11': 'November' };
-  const SUMO_PLACE = { '01': 'Tokyo', '03': 'Osaka', '05': 'Tokyo', '07': 'Nagoya', '09': 'Tokyo', '11': 'Fukuoka' };
-  /* A basho starts on the second Sunday of its month. */
-  function bashoStart(id) {
-    const y = Number(String(id).slice(0, 4)), m = Number(String(id).slice(4, 6));
-    const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
-    return new Date(Date.UTC(y, m - 1, 1 + ((7 - first) % 7) + 7)).toISOString().slice(0, 10);
-  }
-  const nextBashoId = id => { let y = Number(String(id).slice(0, 4)), m = Number(String(id).slice(4, 6)) + 2; if (m > 12) { m -= 12; y++; } return y + String(m).padStart(2, '0'); };
-  /* Sumo for the front page, from data/sumo/basho-archive/index.json and banzuke-release-dates.json. */
-  function sumoSummary(index, releases, now) {
-    const done = ((index && index.basho) || []).filter(b => b && /^\d{6}$/.test(b.bashoId) && b.endDate && Date.parse(b.endDate) <= now && b.makuuchiChampion)
-      .sort((a, b) => a.bashoId.localeCompare(b.bashoId));
-    const last = done[done.length - 1];
-    if (!last) return null;
-    const nextId = nextBashoId(last.bashoId), rel = releases && releases.releases && releases.releases[nextId];
-    const r = last.makuuchiChampionRecord;
-    return {
-      last: { id: last.bashoId, name: SUMO_MONTH[last.bashoId.slice(4)] + ' basho', place: SUMO_PLACE[last.bashoId.slice(4)], end: last.endDate.slice(0, 10),
-        champion: last.makuuchiChampion, championId: last.makuuchiChampionId, rank: last.makuuchiChampionRank || '', record: r ? r.wins + '–' + r.losses : '' },
-      next: { id: nextId, name: SUMO_MONTH[nextId.slice(4)] + ' basho', place: SUMO_PLACE[nextId.slice(4)], start: bashoStart(nextId), banzuke: rel && rel.date ? String(rel.date).slice(0, 10) : '' }
-    };
-  }
-  const tag = (h, s) => '<span class="fp-tag fp-' + s + '">' + SPORT[s] + '</span>';
-  const overviewHref = s => s === 'sumo' ? 'sumo.html#home' : '#home';
-  const areaAttr = s => s === 'sumo' ? '' : ' data-area="' + s + '"';
-  const shortName = n => n.replace(/\s+(Jr\.|Sr\.)$/, '');
-
-  function frontNext(h, ctx, sumo) {
-    const cell = (s, title, when, n) => '<a class="fp-n fp-' + s + '" href="' + (s === 'sumo' ? 'sumo.html#home' : '#calendar') + '"' + areaAttr(s) + '>' + tag(h, s) +
-      '<b>' + h.esc(title) + '</b><span>' + h.esc(when) + '</span><em>' + h.esc(daysText(n)) + '</em></a>';
-    const out = [];
-    for (const s of ['boxing', 'mma']) { const e = upcoming(ctx.events, s, ctx.now)[0]; if (e) out.push(cell(s, e.bouts[0].fighters.join(' vs '), fmt(e.date), daysUntil(e.date, ctx.now))); }
-    if (sumo) out.push(cell('sumo', sumo.next.name + ', ' + sumo.next.place, (sumo.next.banzuke ? 'Banzuke ' + fmt(sumo.next.banzuke) + ' · ' : '') + 'day 1 ' + fmt(sumo.next.start), daysUntil(sumo.next.start, ctx.now)));
-    return out.length ? '<div class="fp-next3">' + out.join('') + '</div>' : '';
-  }
-
-  /* The hero for one sport, or null when that sport has nothing to show yet. */
-  function frontHero(h, ctx, s, sumo) {
-    const btns = (a, b) => '<a class="sov-btn" href="' + a[0] + '"' + (a[2] || '') + '>' + h.esc(a[1]) + ' ›</a><a class="sov-btn is-ghost" href="' + b[0] + '"' + (b[2] || '') + '>' + h.esc(b[1]) + '</a>';
-    const wrap = (kicker, title, para, pics, b) => '<section class="sov-hero fp-hero fp-h-' + s + (pics.length ? '' : ' is-flat') + '"><div class="sov-hero-copy">' + tag(h, s) +
-      '<div class="sov-k">' + h.esc(kicker.filter(Boolean).join(' · ')) + '</div><h1>' + title + '</h1>' + (para ? '<p>' + h.esc(para) + '</p>' : '') + b + '</div>' +
-      (pics.length ? '<div class="sov-cast">' + pics.map(u => img(h, u, '', '')).join('') + '</div>' : '') + '</section>';
-    if (s === 'sumo') {
-      if (!sumo) return null;
-      const L = sumo.last, fresh = daysUntil(L.end, ctx.now) >= -14, pic = ctx.sumoPhoto ? [ctx.sumoPhoto] : [];
-      if (fresh) return wrap([L.name, L.place, 'final'], h.esc(L.champion) + ' wins the ' + h.esc(L.name) + (L.record ? ' at <span class="sov-nw">' + h.esc(L.record) + '</span>' : ''),
-        (sumo.next.banzuke ? 'The ' + sumo.next.name.replace(' basho', '') + ' banzuke is out on ' + fmt(sumo.next.banzuke) + ', and day 1 is ' + fmt(sumo.next.start) + '.' : 'Day 1 of the ' + sumo.next.name + ' is ' + fmt(sumo.next.start) + '.'), pic,
-        btns(['sumo.html#review', 'Basho review'], ['sumo.html#home', 'Sumo overview']));
-      const n = daysUntil(sumo.next.start, ctx.now);
-      return wrap([sumo.next.name, sumo.next.place], 'The ' + h.esc(sumo.next.name) + ' starts <span class="sov-nw">' + (n <= 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days') + '</span>',
-        L.champion + ' won the ' + L.name + (L.record ? ' at ' + L.record : '') + '.', pic, btns(['sumo.html#banzuke', 'Rankings'], ['sumo.html#home', 'Sumo overview']));
-    }
-    const hero = pickHero(ctx, s);
-    if (!hero) return null;
-    const html = heroBlock(h, hero, ctx, s);
-    return html.replace('<div class="sov-hero-copy">', '<div class="sov-hero-copy">' + tag(h, s)).replace('class="sov-hero', 'class="sov-hero fp-hero fp-h-' + s)
-      .replace('<a class="sov-btn is-ghost" href="#fights">All fights</a>', '<a class="sov-btn is-ghost" href="#home"' + areaAttr(s) + '>' + SPORT[s] + ' overview</a>');
-  }
-
-  function frontCards(h, ctx, heroSport, sumo) {
-    const card = (s, kicker, title, sub, pic, event) => {
-      const poster = event ? heldPoster(h, event) : null;
-      return '<a class="fp-sc fp-' + s + (poster ? ' has-poster' : '') + '" href="' + overviewHref(s) + '"' + areaAttr(s) + '><span class="fp-sc-copy">' + tag(h, s) +
-        '<span class="sov-ev">' + h.esc(kicker) + '</span><strong>' + h.esc(title) + '</strong><span>' + h.esc(sub) + '</span><em>' + SPORT[s] + ' overview ›</em></span>' +
-        (poster ? '<img class="fp-sc-poster is-' + poster.orient + '" src="' + poster.src + '" alt="' + h.esc(poster.alt) + '" loading="lazy" decoding="async">' : pic ? img(h, pic, /cutouts-std\//.test(pic) ? 'befn-std befn-std-m' : '', '') : '') + '</a>';
-    };
-    const out = [];
-    for (const s of ['boxing', 'mma']) {
-      const big = bigUpcoming(ctx.events, s, ctx.featured, ctx.now), hero = pickHero(ctx, s);
-      const sameAsHero = heroSport === s && hero && hero.type === 'upcoming' && big && hero.event.id === big.id;
-      if (big && !sameAsHero) {
-        const b = big.bouts[0], other = upcoming(ctx.events, s, ctx.now).find(e => e.id !== big.id);
-        const pre = other && other.date < big.date;
-        out.push(card(s, [b.division, big.promotion, fmt(big.date)].filter(Boolean).join(' · '),
-          b.fighters.map(n => surname(shortName(n))).join(' vs ') + ' in ' + daysText(daysUntil(big.date, ctx.now)).toLowerCase(),
-          other ? (pre ? 'First: ' : 'Then: ') + other.bouts[0].fighters.map(n => surname(shortName(n))).join('–') + ', ' + fmt(other.date) : '',
-          cutoutURL(b.fighters[0], ctx.cutouts) || cutoutURL(b.fighters[1], ctx.cutouts), big));
-      } else {
-        const last = mainEvents(ctx.results, s)[0];
-        if (last) { const o = outcome(last.bout); out.push(card(s, [last.bout.division, fmt(last.event.date)].join(' · '), resultHeadline(o, last.bout), last.event.name || '', o.winner ? cutoutURL(o.winner, ctx.cutouts) : '')); }
-      }
-    }
-    if (sumo) {
-      const L = sumo.last;
-      out.push(heroSport === 'sumo'
-        ? card('sumo', sumo.next.name + ' · ' + sumo.next.place, 'Day 1 in ' + daysText(daysUntil(sumo.next.start, ctx.now)).toLowerCase(), sumo.next.banzuke ? 'Banzuke out ' + fmt(sumo.next.banzuke) : '', '')
-        : card('sumo', L.name + ' · final', L.champion + ' wins' + (L.record ? ' at ' + L.record : ''), sumo.next.banzuke ? sumo.next.name.replace(' basho', '') + ' banzuke out ' + fmt(sumo.next.banzuke) : '', ctx.sumoPhoto || ''));
-    }
-    return out.length ? '<section class="sov-blk">' + head(h, 'Pick a sport') + '<div class="fp-scs">' + out.join('') + '</div></section>' : '';
-  }
-
-  function frontResults(h, ctx, sumo) {
-    const rows = [];
-    for (const s of ['boxing', 'mma']) for (const { event: e, bout: b } of mainEvents(ctx.results, s).slice(0, 4)) {
-      const o = outcome(b);
-      rows.push({ date: e.date, html: '<article class="fp-res">' + tag(h, s) + '<div><span class="sov-ev">' + h.esc(fmt(e.date) + ' · ' + (e.name || b.event || '')) + '</span><strong>' +
-        (o.winner ? '<b class="befn-nm">' + h.esc(o.winner) + '</b> beat <span class="befn-nm">' + h.esc(o.loser) + '</span>' : '<b>' + h.esc(b.fighters[0].name) + '</b> and <b>' + h.esc(b.fighters[1].name) + '</b>') +
-        '</strong><span class="sov-m">' + h.esc(methodShort(b.method) + (o.winner && b.round ? ' R' + b.round : '') + (b.division ? ' · ' + b.division : '')) + '</span></div></article>' });
-    }
-    if (sumo) { const L = sumo.last; rows.push({ date: L.end, html: '<article class="fp-res">' + tag(h, 'sumo') + '<div><span class="sov-ev">' + h.esc(fmt(L.end) + ' · ' + L.name + ', ' + L.place) + '</span><strong><b>' + h.esc(L.champion) + '</b> won the ' + h.esc(L.name) + '</strong><span class="sov-m">' + h.esc([L.record, 'Makuuchi title'].filter(Boolean).join(' · ')) + '</span></div></article>' }); }
-    rows.sort((a, b) => b.date.localeCompare(a.date));
-    return rows.length ? '<section class="sov-blk">' + head(h, 'Latest results', ['#results', 'All results']) + '<div class="sov-grid2">' + rows.slice(0, 6).map(r => r.html).join('') + '</div></section>' : '';
-  }
-
-  /* Up to four headlines, taking each sport in turn so no sport crowds the others out. */
-  function frontNews(h, stories) {
-    const by = {};
-    for (const a of stories || []) if (a && a.title && a.url && SPORT[a.sport]) (by[a.sport] = by[a.sport] || []).push(a);
-    const pick = [];
-    for (let i = 0; pick.length < 4 && i < 4; i++) for (const s of ['boxing', 'mma', 'sumo']) if (by[s] && by[s][i] && pick.length < 4) pick.push(by[s][i]);
-    if (!pick.length) return '';
-    return '<section class="sov-blk">' + head(h, 'Latest news', ['#news', 'All news']) + '<div class="sov-news">' + pick.map(a =>
-      '<a href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener">' + tag(h, a.sport) + '<span class="sov-ev">' + storyLine(h, a, true) + '</span><strong>' + h.esc(a.title) + '</strong></a>').join('') + '</div></section>';
-  }
-
-  /* ctx: { now, events, results, cutouts, featured, stories, sumoIndex, sumoReleases, sumoPhoto, heroOrder:['mma','sumo','boxing'] } */
-  function buildFront(ctx, h) {
-    if (!(ctx.events || []).length && !ctx.results) return '<div class="sov fp"><p class="front-loading" role="status">Loading the latest fights…</p></div>';
-    const sumo = sumoSummary(ctx.sumoIndex, ctx.sumoReleases, ctx.now);
-    let hero = '', heroSport = null;
-    for (const s of ctx.heroOrder || ['boxing', 'mma', 'sumo']) { const x = frontHero(h, ctx, s, sumo); if (x) { hero = x; heroSport = s; break; } }
-    return '<div class="sov fp">' + frontNext(h, ctx, sumo) + hero + frontCards(h, ctx, heroSport, sumo) + frontResults(h, ctx, sumo) + frontNews(h, ctx.stories) + '</div>';
-  }
-
-  const api = { ownLink, ownSrc, build, mmaLayers, bigElsewhere, buildFront, sumoSummary, bashoStart, pickHero, bigUpcoming, mainEvents, outcome, resultHeadline, methodShort, titleScore, boxingChampions, championPhotoURL, championCutoutURL, spotOffset, upcoming, daysUntil, slug, stdKey, resultLink };
+  const api = { ownLink, ownSrc, build, mmaLayers, bigElsewhere, pickHero, bigUpcoming, mainEvents, outcome, resultHeadline, methodShort, titleScore, boxingChampions, championPhotoURL, championCutoutURL, spotOffset, upcoming, daysUntil, evDay, slug, stdKey, resultLink };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.BEFNSportOverview = api;
 })(typeof window !== 'undefined' ? window : globalThis);

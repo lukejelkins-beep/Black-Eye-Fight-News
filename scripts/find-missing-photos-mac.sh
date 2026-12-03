@@ -95,6 +95,18 @@ PY
 [ -n "$(ls -A "$WIKI_DROP")" ] && "$PY" scripts/photo-runner.py drop "$WIKI_DROP" --sport ufc \
   --credit "Wikimedia Commons / Wikipedia" --attest "owner, 2026-12-01: Wikipedia is approved - i have the rights" || true
 
+echo "== 3b Boxers: Wikipedia lead photos (owner, 2026-12-02: Wikipedia approval extended to boxing)"
+BOX_WIKI=assets/fighter-portraits/boxing-wikipedia
+if [ "$QUICK" = "0" ]; then
+  "$PY" scripts/boxing-wikipedia-photos.py || true
+  if [ -d "$BOX_WIKI" ] && [ -n "$(ls -A "$BOX_WIKI")" ]; then
+    "$PY" scripts/photo-runner.py drop "$BOX_WIKI" --sport boxing --credit "Wikimedia Commons / Wikipedia" \
+      --attest "owner, 2026-12-02: I approve both (Wikipedia approval extended to boxing)" || true
+  fi
+else
+  echo "   skipped with --quick"
+fi
+
 echo "== 4/6 Active UFC fighters by the ESPN ids you looked up"
 IDS="$HOME/Desktop/BEFN-espn-ids-active.csv"
 if [ -s "$IDS" ]; then
@@ -123,7 +135,7 @@ echo
 read -r -p "Press Enter to send these to Claude for your review (nothing goes on the site), or type n to keep them here: " yn
 if [ "$yn" != "n" ] && [ "$yn" != "N" ]; then
   git add -f $RUNS
-  git add qa/photo-fallback qa/photo-runner/state.json qa/photo-runner/missing.json qa/photo-runner/missing.md 2>/dev/null || true
+  git add qa/photo-fallback qa/photo-boxing-wikipedia qa/photo-runner/state.json qa/photo-runner/missing.json qa/photo-runner/missing.md 2>/dev/null || true
   git commit -q -m "Mac photo run: staged finds for the owner's review (nothing registered)"
   git push -u origin "$WORK_BRANCH"
   echo

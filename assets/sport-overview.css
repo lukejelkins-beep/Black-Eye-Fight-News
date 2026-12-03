@@ -95,34 +95,6 @@
  #main .sov-ch{flex-direction:column;align-items:flex-start;padding:0 10px}#main .sov-chp{align-self:center}
 }
 
-/* All-sports front page (buildFront): sport tags, next fight night per sport, Pick a sport cards, mixed results. */
-#main .fp-tag{display:inline-block;align-self:flex-start;font:800 11px/1 'Inter',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:4px;color:#fff;margin-bottom:8px}
-#main .fp-tag.fp-boxing{background:#b3001b;color:#fff}#main .fp-tag.fp-mma{background:#e0a400;color:#14181c}#main .fp-tag.fp-sumo{background:#2a4a8f;color:#fff}
-#main .fp-next3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
-#main .fp-n{position:relative;display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-top:4px solid #b3001b;border-radius:10px;padding:12px 76px 12px 14px;min-width:0}
-#main .fp-n.fp-mma{border-top-color:#e0a400}#main .fp-n.fp-sumo{border-top-color:#2a4a8f}
-#main .fp-n b{font-size:16px;line-height:1.25}#main .fp-n span:not(.fp-tag){color:var(--mute);font-size:14px}
-#main .fp-n em{position:absolute;top:12px;right:14px;font:800 15px var(--display,'Oswald',sans-serif);font-style:normal;white-space:nowrap}
-#main .fp-hero .fp-tag{margin-bottom:10px}
-#main .fp-scs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-#main .fp-sc{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;min-height:190px;background:var(--dark);color:#fff;border-radius:12px;overflow:hidden;padding:0 0 0 16px;border-bottom:4px solid #b3001b;min-width:0}
-#main .fp-sc.fp-mma{border-bottom-color:#e0a400}#main .fp-sc.fp-sumo{border-bottom-color:#2a4a8f}
-#main .fp-sc-copy{display:flex;flex-direction:column;gap:4px;padding:16px 0;align-self:stretch;min-width:0}
-#main .fp-sc .sov-ev{color:var(--gold)}#main .fp-sc strong{font:800 18px/1.15 var(--display,'Oswald',sans-serif)}
-#main .fp-sc-copy>span:not(.fp-tag):not(.sov-ev){color:#d5d9dd;font-size:14px}
-#main .fp-sc em{font-style:normal;font-weight:800;color:var(--gold);margin-top:auto;padding-top:8px;font-size:14px}
-#main .fp-sc img{height:180px;width:auto;max-width:46%;object-fit:contain;object-position:bottom;flex:none}
-#main .fp-sc img.fp-sc-poster{align-self:center;object-position:center;margin:12px 12px 12px 0;border-radius:6px;height:auto;max-height:166px}
-#main .fp-res{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
-#main .fp-res .fp-tag{margin:2px 0 0;flex:none;width:60px;text-align:center}
-#main .fp-res>div{min-width:0}#main .fp-res strong{display:block;font-weight:500}#main .fp-res strong b{font-weight:800}
-#main .sov-news .fp-tag{margin-bottom:6px}
-@media (max-width:760px){
- #main .fp-next3{grid-template-columns:1fr;gap:8px;margin-top:12px}#main .fp-n{padding:10px 76px 10px 12px}#main .fp-n b{font-size:15px}
- #main .fp-scs{grid-template-columns:1fr}#main .fp-sc{min-height:150px}#main .fp-sc img{height:150px}
-}
-#main .fp-sc strong{color:#fff}
-#main .fp-h-boxing{border-bottom-color:#b3001b}#main .fp-h-mma{border-bottom-color:#e0a400}#main .fp-h-sumo{border-bottom-color:#2a4a8f}
 
 /* UFC champion spotlight (MMA Overview): the centre champion large, the neighbours small and blurred, all borderless
    cut-outs sitting on the page itself. Positions come from the is-c / is-l / is-r / is-ll / is-rr / is-off classes. */
@@ -189,28 +161,23 @@
 #main .sov-spot-f.is-l{transform:translateX(calc(-50% - 240px)) scale(.4286)}#main .sov-spot-f.is-r{transform:translateX(calc(-50% + 240px)) scale(.4286)}
 #main .sov-spot-f.is-ll{transform:translateX(calc(-50% - 360px)) scale(.4286)}#main .sov-spot-f.is-rr{transform:translateX(calc(-50% + 360px)) scale(.4286)}
 #main .sov-spot-nav{top:120px}
-#main .fp-sc img.befn-std{width:192px!important;height:240px!important;max-width:none}
 @media (max-width:760px){
  #main .sov-spot-stage{height:300px}#main .sov-spot-f{height:280px}
  #main .sov-spot-f.is-l{transform:translateX(calc(-50% - 132px)) scale(.4286)}#main .sov-spot-f.is-r{transform:translateX(calc(-50% + 132px)) scale(.4286)}
  #main .sov-spot-f.is-ll{transform:translateX(calc(-50% - 220px)) scale(.4286)}#main .sov-spot-f.is-rr{transform:translateX(calc(-50% + 220px)) scale(.4286)}
  #main .sov-spot-nav{top:120px}
- #main .fp-sc{min-height:240px}
 }
 /* One edge for every card (owner, 2 Dec 2026: "corners look crap", "edges need to be consistent for fight posters/posts").
    Cards and panels are 12 px (DIRECTION.md) and clip what is inside them, so a cut-out or poster never runs square past a
    rounded corner. The coloured foot of the dark cards was a 4 px border, which thins to nothing round a rounded corner; it is
    now a 4 px bar inside the card, clipped by the same corners, so it keeps its weight to the edge. */
-#main .sov-next,#main .sov-hero,#main .sov-res,#main .sov-up,#main .sov-ch,#main .sov-news a,#main .sov-exp a,#main .fp-n,#main .fp-sc,#main .fp-res{border-radius:12px}
-#main .sov-hero,#main .sov-res,#main .sov-up,#main .sov-ch,#main .sov-exp a,#main .fp-sc{overflow:hidden}
-#main .sov-hero,#main .sov-exp a,#main .fp-sc{position:relative;border-bottom:0;--sov-foot:var(--ac)}
-#main .fp-sc{--sov-foot:#b3001b}#main .fp-sc.fp-mma{--sov-foot:#e0a400}#main .fp-sc.fp-sumo{--sov-foot:#2a4a8f}
-#main .fp-n{overflow:hidden;border-top:1px solid var(--line);padding-top:15px;--sov-top:#b3001b}#main .fp-n.fp-mma{--sov-top:#e0a400}#main .fp-n.fp-sumo{--sov-top:#2a4a8f}
-#main .fp-n::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sov-top);pointer-events:none}
+#main .sov-next,#main .sov-hero,#main .sov-res,#main .sov-up,#main .sov-ch,#main .sov-news a,#main .sov-exp a{border-radius:12px}
+#main .sov-hero,#main .sov-res,#main .sov-up,#main .sov-ch,#main .sov-exp a{overflow:hidden}
+#main .sov-hero,#main .sov-exp a{position:relative;border-bottom:0;--sov-foot:var(--ac)}
 #main .sov-else .sov-news a{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:17px}
 #main .sov-else .sov-news a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac);pointer-events:none}
-#main .sov-hero::after,#main .sov-exp a::after,#main .fp-sc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--sov-foot);pointer-events:none;z-index:2}
-#main .sov-hero,#main .fp-sc{padding-bottom:4px}#main .sov-exp a{padding-bottom:22px}
+#main .sov-hero::after,#main .sov-exp a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--sov-foot);pointer-events:none;z-index:2}
+#main .sov-hero{padding-bottom:4px}#main .sov-exp a{padding-bottom:22px}
 /* The whole result row opens the event's card on Results; name links sit above it. */
 #main .sov-res{position:relative}
 #main .sov-res-go{position:absolute;inset:0;z-index:1;border-radius:inherit}

@@ -49,12 +49,4 @@ assert.ok(/<a class="sov-up" href="#calendar"><span class="sov-up-art is-poster"
 assert.strictEqual((u.match(/sov-up-art is-poster/g) || []).length, 1, 'only the card with a held poster uses one');
 assert.ok(/sov-up-art"><span class="befn-std-slot befn-std-slot-m sov-pc is-a">/.test(u), 'the other card keeps its fighters (standard 192x240 slots, owner decision 7)');
 
-// Front page "Pick a sport": the boxing card (not the hero) uses its poster.
-const ufc = { id: 'ufc-x-2026-12-12', date: '2026-12-12', sport: 'mma', title: 'UFC X: A vs B', location: 'Somewhere', promotion: 'UFC',
-  bouts: [{ section: 'main', fighters: ['Alpha One', 'Beta Two'], division: 'Lightweight', note: 'UFC lightweight title' }] };
-const front = O.buildFront({ now, events: [fj, ufc], results: [], cutouts: {}, featured: { boxing: ['fury-joshua-2026-12-11'], mma: ['ufc-x-2026-12-12'] }, heroOrder: ['mma', 'boxing'], stories: [] },
-  { ...base, poster: only('fury-joshua-2026-12-11') });
-const cards = (front.match(/<div class="fp-scs">[\s\S]*?<\/div><\/section>/) || [''])[0];
-assert.ok(/<a class="fp-sc fp-boxing has-poster"[\s\S]*?<img class="fp-sc-poster is-portrait" src="assets\/img\/posters\/fury-joshua-2026-12-11-portrait.webp" alt="Fury vs Joshua official event poster"/.test(cards), cards.slice(0, 700));
-assert.ok(!/fp-mma has-poster/.test(cards), 'a card without a held poster is unchanged');
 console.log('overview poster: ok');
