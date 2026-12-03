@@ -24,13 +24,15 @@
     bar.append(home, sports); rail.append(bar);
     /* The main site marks the current sport on its own header links; mirror it here. */
     const sync = () => {
-      const now = window.BEFNSport ? window.BEFNSport.get() : null;
+      /* The area shown: Boxing or MMA, or Sumo while Sumo News is open (BEFNSport.shown, owner 3 Dec 2026). */
+      const now = window.BEFNSport ? (window.BEFNSport.shown ? window.BEFNSport.shown() : window.BEFNSport.get()) : null;
       sports.querySelectorAll('a').forEach(a => {
-        const on = a.dataset.area ? a.dataset.area === now : !now; /* Sumo's own link is current only on Sumo pages */
+        /* Sumo's own link is current on Sumo pages and on Sumo News. */
+        const on = a.dataset.area ? a.dataset.area === now : (!now || (a.dataset.areaLink === 'sumo' && now === 'sumo'));
         if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
     };
-    if (window.BEFNSport) { sync(); document.addEventListener('befn:sport-change', sync); }
+    if (window.BEFNSport) { sync(); document.addEventListener('befn:sport-change', sync); window.addEventListener('hashchange', sync); }
   }
 
   /* Alerts and Install, in the footer, on pages that have them (the main site). Nothing is drawn
