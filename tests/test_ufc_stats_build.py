@@ -790,7 +790,7 @@ class TotalsAndRecordBook(unittest.TestCase):
                 "lossesBy": {"ko": 1, "tko": 1, "ko_tko": 0, "sub": 1, "dec": 0, "dq": 0},
                 "statFights": statFights,
                 "totals": {"own": {"sigLanded": landed, "knockdowns": 1, "takedowns": 2, "controlSec": ctrl},
-                           "opp": {"sigLanded": absorbed, "controlSec": 30, "knockdowns": 4}}}
+                           "opp": {"sigLanded": absorbed, "controlSec": 30, "knockdowns": 4, "takedowns": 6}}}
 
     def test_window_totals_order_and_rounding(self):
         fights = [{"date": d, "boutId": d, "outcome": o} for d, o in
@@ -799,8 +799,9 @@ class TotalsAndRecordBook(unittest.TestCase):
         self.assertEqual([t[0] for t in m.TOTAL_STATS],
                          ["winsTotal", "koWinsTotal", "subWinsTotal", "sigLandedTotal", "sigAbsorbedTotal",
                           "knockdownsTotal", "takedownsTotal", "controlTotal", "controlledTotal",
-                          "lossesTotal", "koLossesTotal", "subLossesTotal", "lossStreakTotal", "knockedDownTotal"])
-        self.assertEqual(vals, [5, 2, 1, 100, 40, 1, 2, 301, 30, 3, 2, 1, 2, 4])
+                          "lossesTotal", "koLossesTotal", "subLossesTotal", "lossStreakTotal", "knockedDownTotal",
+                          "takenDownTotal"])
+        self.assertEqual(vals, [5, 2, 1, 100, 40, 1, 2, 301, 30, 3, 2, 1, 2, 4, 6])
 
     def test_loss_streak_rule(self):
         """Losses in a row, oldest first: a no contest neither extends nor ends a run; a win or a draw ends it."""

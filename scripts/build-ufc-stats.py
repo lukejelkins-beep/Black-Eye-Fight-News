@@ -1444,6 +1444,9 @@ TOTAL_STATS = (
     ("subLossesTotal", "Times submitted", "Losing records", "count", "fights"),
     ("lossStreakTotal", "Most losses in a row", "Losing records", "count", "fights"),
     ("knockedDownTotal", "Times knocked down", "Losing records", "count", "stat"),
+    # Owner, 4 Dec 2026 (evening): times taken down, fights with full statistics only. "Time controlled by opponents"
+    # was asked for too but is already the Grappling total controlledTotal, so it is not repeated here (owner, 5 Dec).
+    ("takenDownTotal", "Times taken down", "Losing records", "count", "stat"),
 )
 FACT_STOPPED_MIN = 15   # "never stopped" needs this many UFC fights
 FACT_NO_DECISION_MIN = 8  # "never needed the judges" needs this many wins
@@ -1474,7 +1477,7 @@ def window_totals(w: dict, fights: list[dict] | None = None) -> list:
             "controlTotal": own.get("controlSec", 0), "controlledTotal": opp.get("controlSec", 0),
             "lossesTotal": w["L"], "koLossesTotal": sum(w["lossesBy"][m] for m in STRIKE_FINISHES),
             "subLossesTotal": w["lossesBy"]["sub"], "lossStreakTotal": loss_streak(fights or []),
-            "knockedDownTotal": opp.get("knockdowns", 0)}
+            "knockedDownTotal": opp.get("knockdowns", 0), "takenDownTotal": opp.get("takedowns", 0)}
     return [int(round(vals[t[0]])) for t in TOTAL_STATS]
 
 

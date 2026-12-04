@@ -1527,7 +1527,7 @@
    item("Beside each name","The fighter’s UFC record, with draws and no contests only when there are any. A belt marks a current or former UFC champion; (r. 2017) a fighter whose last UFC fight was in 2017.")+
    item("Statistics boards","Need "+BD().minFights+" UFC fights with full statistics and "+Math.round(BD().minCageSeconds/60)+" minutes in the cage in the period. An equal value goes to the fighter with more fights.")+
    item("Totals","Wins and finishes count every UFC fight; strikes, knockdowns, takedowns and control times count fights with full statistics.")+
-   item("Losing records","Losses and stoppages count every UFC fight. Losses in a row run oldest fight first: a win or a draw ends a run, a no contest neither adds to it nor ends it. Times knocked down counts fights with full statistics.")+
+   item("Losing records","Losses and stoppages count every UFC fight. Losses in a row run oldest fight first: a win or a draw ends a run, a no contest neither adds to it nor ends it. Times knocked down and times taken down count fights with full statistics.")+
    item("Rates and shares","Rates are per minute in the cage; shares are a percentage of attempts. Where less is better (strikes absorbed, for example) the lowest leads.")+
    (allOn()?item("Career highs","The best each fighter reached while rated, after any UFC fight since November 2000, worked out today’s way. “Fights as” boards count the UFC fights after which a fighter was the top rated man or woman, overall or in one skill."):
     item("Period","Changes the statistics and totals, and adds Who moved to the Ratings; the ratings themselves always use the whole UFC career."))+
