@@ -2,6 +2,12 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-04 — Countries and All-time greats on MMA Analysis
+
+- Reuse the top-10 cards, division menu and full-list view. The country drill-down opens a full list sorted by BEFN rating.
+- Use the country on the fighter profile. Keep unresolved profiles in a visible Unknown country row for the fighter and champion counts. Average only available peaks.
+- Use each departed fighter’s profile peak and each active fighter’s current rating. Division lists show the career peak for every division in which the fighter has a recorded bout. The optional decade board is deferred.
+
 ## 2026-12-04 — Certified UFC fights with UFCStats round statistics now count in the live BEFN score
 - **Owner** (4 Dec 2026): "Why aldo not recorded before 2015?????", then "Jones fordt befn rating was in 2013??". Asked whether to count them, chose "Count them" over "Charts only" and "Leave as is".
 - **Why:** José Aldo's 2011-2014 title fights and the 2016 Edgar rematch came to BEFN through the certified results register; the live rating never counted register fights (decision of 3 Dec 2026, after rating all 3,774 history and result-only fights made predictions clearly worse), so his score and chart began at the McGregor loss in Dec 2015. 106 current fighters' charts started after their UFC debut (Chris Weidman: 2017).

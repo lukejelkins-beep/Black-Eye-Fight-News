@@ -5,6 +5,7 @@ import json
 import pathlib
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).parents[1]
 spec = importlib.util.spec_from_file_location("stats", ROOT / "scripts/build-ufc-stats.py")
@@ -1112,3 +1113,48 @@ class RoundOverrides(unittest.TestCase):
         self.assertIn("UFCStats", doc["source"])
         self.assertIn("Prefer UFCStats", doc["reason"])
         self.assertEqual(len(doc["fights"]), 2)
+
+class CountryGoatBoards(unittest.TestCase):
+    def test_applies_country_and_peak_rules_to_the_same_roster(self):
+        per_fighter, active, ratings, fights = {}, {}, {}, []
+        for i, name in enumerate(("Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf")):
+            slug = name.lower()
+            labels = ["Women's Strawweight"] if i == 6 else ["Lightweight", "Welterweight"]
+            history = []
+            for j in range(4 if i == 4 else 5):
+                bout_id = f"{i}-{j}"
+                history.append({"boutId": bout_id, "date": f"2020-01-0{j + 1}", "outcome": "W"})
+                fights.append({"boutId": bout_id, "weightClass": labels[j % len(labels)]})
+            per_fighter[slug] = {"name": name, "history": history}
+            if i not in (1, 5):
+                active[slug] = {"divisionSlug": m.division_slug(labels[0])}
+                ratings[slug] = {"eligible": True, "overall": 80 if i <= 2 else 60}
+        reign = {"division": "lightweight", "won": "2020-01-01", "defences": 2, "incumbent": True}
+        documents = {
+            "ufc-fighter-countries.json": {"fighters": {slug: "au" for slug in ("alpha", "bravo", "charlie", "delta", "echo")}},
+            "ufc-former-champions.json": {"champions": {"alpha": {"undisputed": [reign]}, "bravo": {"interim": [reign]}}},
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            out_dir = pathlib.Path(directory)
+            departed = out_dir / "departed"
+            departed.mkdir()
+            (departed / "bravo.json").write_text(json.dumps({
+                "atPeak": {"date": "2020-01-04"}, "careerHighs": {"score": [80, "2020-01-04"]},
+            }))
+            (departed / "foxtrot.json").write_text(json.dumps({"atPeak": None}))
+            with patch.object(m, "load", side_effect=documents.__getitem__):
+                doc = m.build_country_goat(out_dir, per_fighter, active, ratings, fights, {})
+        men, women = doc["pools"]["men"], doc["pools"]["women"]
+        australia = men["countryRows"]["au"]
+        self.assertEqual((men["fighters"], men["champions"]), (6, 1))
+        self.assertEqual((australia["fighters"], australia["champions"], australia["conversion"]), (5, 1, 20))
+        self.assertEqual((australia["reigns"], australia["defences"], australia["current"]), (1, 2, 1))
+        self.assertEqual(australia["average"], 72)
+        self.assertEqual(australia["best"], "bravo")
+        self.assertEqual(men["countries"]["average"], ["au"])
+        self.assertEqual(men["countryRows"]["unknown"]["members"], ["foxtrot"])
+        self.assertEqual(men["peaks"], ["bravo", "alpha", "charlie", "delta"])
+        self.assertEqual(doc["fighters"]["bravo"]["date"], "2020-01-04")
+        self.assertEqual(men["divisionPeaks"]["welterweight"], men["peaks"])
+        self.assertEqual(women["divisionPeaks"]["womens-strawweight"], ["golf"])
+        self.assertEqual(women["countries"]["conversion"], [])

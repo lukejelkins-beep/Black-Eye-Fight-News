@@ -245,3 +245,11 @@
  [data-befn-v3-leaderboards] .befn-bdots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fp-line,#d1d9e1)}
  [data-befn-v3-leaderboards] .befn-bdots button[aria-current="true"]::before{background:var(--fp-red,#b3001b)}
 }
+
+.befn-country-goat li{min-height:44px}
+.befn-country-goat .befn-bc-name small{white-space:normal}
+.befn-country-goat .befn-bc-name a:not(.befn-bc-div){max-width:100%;white-space:normal}
+.befn-board-item{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font:700 13px/1.25 Inter,sans-serif}
+.befn-board-flag{width:22px;height:16px;object-fit:contain}
+.befn-country-link{border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.befn-country-link:hover,.befn-country-link:focus-visible{text-decoration:underline}

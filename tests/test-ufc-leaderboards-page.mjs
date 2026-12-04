@@ -35,7 +35,7 @@ function sandbox({data=null,fail=false}={}){
   opponentPhoto:()=>"",ordinal:n=>n+"th",encodeURIComponent,Math,Number,String,Object,Array,
   formData:null // the Form file is loaded elsewhere in the page; these tests run without it
  };
- const api=vm.runInNewContext(block+"\n({renderV3Boards,boardRows,boardValue,boardRowHTML,searchRows,searchHTML,state:boardState,set:d=>{boardData=d}})",ctx);
+ const api=vm.runInNewContext(block+"\n({renderV3Boards,boardRows,boardValue,boardRowHTML,searchRows,searchHTML,state:boardState,countryGoatBoards,countryGoatCard,countryGoatTable,set:d=>{boardData=d},setTotals:d=>{totalsData=d}})",ctx);
  return {root,api};
 }
 const data={schema:1,asOf:"2026-11-14",minFights:3,minCageSeconds:900,
@@ -130,4 +130,29 @@ test("search finds fighters below the board minimum and links every one",()=>{
 });
 test("only the top thirty rows are displayed",()=>{
  assert.match(block,/view\.rows\.slice\(0,30\)/);
+});
+
+test("Countries and All-time greats share the rendered top rows with their full lists and follow the division's sex",()=>{
+ const {api}=sandbox();
+ const totals=JSON.parse(fs.readFileSync("data/ufc-stats/totals.json","utf8"));
+ api.set({...data,asOf:totals.asOf});
+ api.setTotals(totals);
+ for(const sex of ["men","women"]){
+  const state={division:sex};
+  const boards=api.countryGoatBoards(state);
+  assert.equal(Object.values(boards).filter(board=>board.country).length,4);
+  assert.equal(Object.values(boards).filter(board=>!board.country).length,sex==="men"?9:5);
+  for(const [id,board] of Object.entries(boards)){
+   const card=api.countryGoatCard(state,id,board);
+   const full=api.countryGoatTable({...state,countryGoatOpen:id});
+   const rows=html=>html.match(/<li[ >][\s\S]*?<\/li>/g)||[];
+   assert.equal(rows(full).length,board.rows.length,id);
+   assert.deepEqual(rows(card),rows(full).slice(0,10),id);
+   if(board.rows.length)assert.match(card,new RegExp("All "+board.rows.length+" ›"),id);
+  }
+ }
+ assert.notDeepEqual(api.countryGoatBoards({division:"men"}).peak.rows,api.countryGoatBoards({division:"women"}).peak.rows);
+ const australia=api.countryGoatTable({division:"men",countryOpen:"au"});
+ assert.match(australia,/<h4>Australia UFC fighters<\/h4>/);
+ assert.match(australia,/#fighter\/ufc--alexander-volkanovski/);
 });
