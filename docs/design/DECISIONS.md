@@ -2,6 +2,14 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-05 — Live UFC profile check brought up to date with the approved profile
+- **Why:** "Verify live UFC fighter profiles" had failed on every run since 4 Dec. The site had not regressed; the check was stale against approved changes, and its wait was too short.
+- **Opponent links** (owner, 4 Dec: tap a name to reach the profile) are in-site `#fighter/<id>` links, not research links; the "no external research links" check now leaves them out. Every other link in the dialog is still refused.
+- **Honours** (option C, 30 Nov): the hero has no pills, so the champion check reads the belt on the Honours "UFC champion" row and the stage check reads the plain line under the record (or "Title contender" on the ranking row).
+- **Fights by year:** the check now waits until every fight in the stats file is listed and the newest five read with the stats file's methods. The reviewed rows and a five-row list are drawn first with the same dates and opponents, so a read in between failed on a different fighter each run (Volkanovski 5 of 19; Elijah Smith's reviewed "TKO" for the stats "KO").
+- **Open for the owner:** a fighter whose Form stage is "Established" but who is "Not rated yet" shows no stage at all, not the reviewed "Prospect" (Lucas Fernando, 2 UFC fights). The check accepts this; say if "Prospect" should show instead.
+- **Files:** `tests/test-ufc-profile-visual.mjs` only. — Claude, failing workflow — awaiting owner "Merge N".
+
 ## 2026-12-04 — One UFC score history from UFC 28
 - Replay the saved UFC archive from 17 November 2000 for every fighter, using the existing eligibility rules and the rating pool on each event date. Record the chart point and career high from the same replay. The current score, rankings and prediction workflow use the live inputs. A chart's last fight shows the historical score from that night.
 - Verify both corners before applying UFCStats rounds. Where alternate spellings created two profiles for one fighter, combine their history and keep both profile links working. The weekly history job replays the full date range and checks that every eligible fighter and event date has a saved point. It refreshes the charts, departed ratings and career highs together.
