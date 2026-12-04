@@ -10,8 +10,10 @@ this file only says where each thing is. Last updated 2026-12-04.
 | --- | --- | --- |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
-| (this PR) | Photo swap: Dave Menne and Murilo Bustamante from the owner's Tapology pilot alternates; `photo-runner.py drop --replace` | Owner request 4 Dec; Tanner, Tank Abbott, Caol Uno keep their Sherdog photos. |
-| (this PR) | UFC title reigns: days held and defences in Honours, opponent names link to profiles, four title record tables on MMA Analysis | Owner request 4 Dec. |
+| #737 | Photo swap: Dave Menne and Murilo Bustamante from the owner's Tapology pilot alternates; `photo-runner.py drop --replace` | Owner request 4 Dec; Tanner, Tank Abbott, Caol Uno keep their Sherdog photos. |
+| (this PR) | Stats boards on phones: swipe one full-width board at a time, with dots | Owner request 4 Dec. |
+
+Merged 4 Dec 2026: #734 UFC title reigns: days held and defences in Honours, opponent names link to profiles, four title record tables on MMA Analysis (owner: "Merge 734").
 
 Merged 4 Dec 2026: #735 Losing records on the UFC stats boards: losses, KO/TKO and submission losses, losses in a row, times knocked down (owner: "merge 735").
 
