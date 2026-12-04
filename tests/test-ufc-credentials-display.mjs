@@ -81,7 +81,11 @@ test('spot checks: Tokkos, Belgaroui, Duben, Reese', () => {
   assert.deepEqual(yd.disciplines.map(d => [d.key, d.status, d.singleSource]),
     [['wrestling', 'claimed', true], ['bjj', 'claimed', true], ['grappling', 'claimed', true]]);
   assert.match(yd.disciplines.find(d => d.key === 'grappling').claims[0].text, /luta livre/i);
-  assert.ok(CR.sectionHTML(yd).includes('Single source'));
+  // Owner, 5 Dec 2026: no "Single source" tag; the one source link beside each line shows it.
+  const ydHTML = CR.sectionHTML(yd);
+  assert.ok(!ydHTML.includes('Single source'));
+  for (const row of ydHTML.split('<li class="befn-cred-row').slice(1))
+    assert.match(row, /class="befn-cred-srcs"><a href="https:\/\//, 'each line links its source');
 
   const zr = files.get('zach-reese').disciplines[0];
   assert.deepEqual([zr.key, zr.status, zr.headline, zr.singleSource], ['bjj', 'verified', 'BJJ brown belt', false]);
@@ -103,7 +107,10 @@ test('statuses render honestly', () => {
   const html = CR.sectionHTML(rec);
   assert.ok(html.includes('is-verified">Verified') && html.includes('>Claimed<'));
   assert.ok(html.includes('<small>Wrestling</small><b>NCAA Division I</b>') && html.includes('<b>Judo</b>'), 'discipline above its level, or alone');
-  assert.ok(html.includes('claimed by this source'), 'a Tier C claim says so');
+  // Owner, 5 Dec 2026 ("reduce the words"): the Claimed tag says it once per line, not "claimed by this source" per outlet.
+  assert.ok(!html.includes('claimed by this source'));
+  assert.match(html, /data-cred-discipline="judo" data-cred-status="claimed"[\s\S]*?>Claimed</, 'a Tier C claim is tagged Claimed');
+  assert.match(html, /class="befn-cred-srcs"><a href="https:\/\/en\.wikipedia\.org\/wiki\/T"[^>]*>Wikipedia<\/a>/, 'quick link to the source');
   assert.ok(!/boxing|sambo/i.test(html.replace(/Brazilian/g, '')), 'unknown and none-found draw nothing');
   assert.ok(!/no credential|unknown|none found/i.test(html));
   const chips = CR.heroChips(rec, []);
