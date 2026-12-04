@@ -1182,6 +1182,13 @@
   root.addEventListener("click",e=>{
    const w=e.target.closest("[data-board-window]"),v=e.target.closest("[data-board-view]"),open=e.target.closest("[data-board-open]");
    const more=e.target.closest("[data-records-more]"),sc=e.target.closest("[data-board-scope]"),chip=e.target.closest("[data-board-group]");
+   const extra=e.target.closest("[data-country-goat-open],[data-country-open]");
+   if(extra){
+    boardState.countryGoatOpen=extra.dataset.countryGoatOpen;
+    boardState.countryOpen=extra.dataset.countryOpen;
+    boardState.view="country-goat";
+    showBoard(root);root.scrollIntoView({block:"start"});return;
+   }
    if(chip){boardState.group=chip.dataset.boardGroup;showBoard(root);return;}
    const dot=e.target.closest("[data-bdot]");
    if(dot){
@@ -1405,6 +1412,77 @@
   if(!g||dotFrame)return;
   dotFrame=requestAnimationFrame(()=>{dotFrame=0;syncDots(g);});
  },true);
+ const countryRegion=new Intl.DisplayNames(["en-AU"],{type:"region"});
+ const countryName=code=>({"gb-eng":"England","gb-sct":"Scotland","gb-wls":"Wales","gb-nir":"Northern Ireland",
+  unknown:"Unknown country"})[code]||countryRegion.of(code.toUpperCase());
+ const countryPct=value=>value.toFixed(1)+"%";
+ const countryGoatPool=s=>s.division==="women"||s.division.startsWith("womens-")?"women":"men";
+ const countryGoat=()=>totalsData?.asOf===boardData?.asOf?totalsData?.countryGoat:null;
+ const countryGoatLink=(slug,name)=>'<a href="#fighter/ufc--'+encodeURIComponent(slug)+'">'+escapeHTML(name)+'</a>';
+ function countryGoatBoards(s){
+  const data=countryGoat();
+  const pool=data?.pools[countryGoatPool(s)];
+  if(!pool)return {};
+  const countryTitles={fighters:"Fighters by country",champions:"Champions by country",
+   conversion:"Champion conversion rate",average:"Best average rating by country"};
+  const boards={};
+  for(const [id,label] of Object.entries(countryTitles)){
+   boards["country-"+id]={label,rows:pool.countries[id],country:id,
+    caption:id==="average"?"Average of available career peaks.":""};
+  }
+  // No All-time greats group: the All-time view's Career highs already rank "Peak BEFN score" (owner, 5 Dec 2026).
+  return boards;
+ }
+ function countryGoatRow(s,board,key,i){
+  const data=countryGoat(),pool=data.pools[countryGoatPool(s)];
+  let name,detail,value;
+  if(board.country){
+   const row=pool.countryRows[key],label=escapeHTML(countryName(key));
+   const flag=/^[a-z]{2}(?:-[a-z]{3})?$/.test(key)?
+    '<img class="befn-board-flag" src="assets/img/flags/'+key+'.svg" alt="" loading="lazy">':"";
+   name=board.country==="fighters"?'<button type="button" class="befn-country-link" data-country-open="'+key+'">'+label+'</button>':label;
+   name=flag+name;
+   const best=data.fighters[row.best];
+   if(board.country==="fighters"){
+    detail=countryPct(row.share)+' of fighters · '+row.champions+' champions'+(best?
+     '<br>Best: '+countryGoatLink(row.best,best.name)+' '+best.score.toFixed(1):"");
+    value=row.fighters+' fighters';
+   }else if(board.country==="champions"){
+    detail=row.reigns+' reigns · '+row.defences+' defences · '+row.current+' current';
+    value=row.champions+' champions';
+   }else{
+    detail=row.fighters+' fighters'+(board.country==="conversion"?' · '+row.champions+' champions':"");
+    value=board.country==="conversion"?countryPct(row.conversion):row.average.toFixed(1);
+   }
+  }else{
+   const fighter=data.fighters[key];
+   name=countryGoatLink(key,fighter.name)+exChampMark([key,fighter.name,fighter.divisions[0],null,fighter.current])+
+    (fighter.active?' <span class="befn-retired">Active</span>':retiredMark([key,fighter.name,null,null,false,false,fighter.lastYear]));
+   const divisions=fighter.divisions.map(div=>data.divisions[div]).join(", ");
+   detail=[boardRecord(fighter.record),escapeHTML(divisions),escapeHTML(fighter.date)].filter(Boolean).join(" · ");
+   value=fighter.score===null?"Unrated":fighter.score.toFixed(1);
+  }
+  return '<li'+(i<3?' class="is-top"':'')+'><span class="befn-bc-place">'+(i+1)+'</span>'+
+   '<span class="befn-bc-name"><span class="befn-board-item">'+name+'</span><small>'+detail+
+   '</small></span><b class="befn-bc-value">'+value+'</b></li>';
+ }
+ const countryGoatCaption=board=>board.caption?'<small>'+escapeHTML(board.caption)+'</small>':"";
+ function countryGoatCard(s,id,board){
+  return '<section class="befn-bcard befn-country-goat"><header><h4>'+escapeHTML(board.label)+'</h4>'+countryGoatCaption(board)+'</header>'+
+   (board.rows.length?'<ol>'+board.rows.slice(0,10).map((key,i)=>countryGoatRow(s,board,key,i)).join("")+'</ol>'+
+   '<button type="button" class="befn-bc-more" data-country-goat-open="'+id+'">All '+board.rows.length+
+   ' ›</button>':'<p class="befn-bc-empty">No fighters qualify yet.</p>')+'</section>';
+ }
+ function countryGoatTable(s){
+  const boards=countryGoatBoards(s),pool=countryGoat()?.pools[countryGoatPool(s)];
+  const country=pool?.countryRows[s.countryOpen];
+  const board=country?{label:countryName(s.countryOpen)+" UFC fighters",rows:country.members}:boards[s.countryGoatOpen];
+  const back=country?'<button type="button" class="befn-board-back" data-country-goat-open="country-fighters">‹ Back to countries</button>':"";
+  return '<button type="button" class="befn-board-back" data-board-view="grid">‹ Back to top 10s</button>'+back+
+   (board?'<section class="befn-bcard befn-country-goat"><header><h4>'+escapeHTML(board.label)+'</h4>'+countryGoatCaption(board)+'</header>'+
+   '<ol>'+board.rows.map((key,i)=>countryGoatRow(s,board,key,i)).join("")+'</ol></section>':
+   '<p class="befn-board-placeholder">This list is unavailable for the selected division.</p>');
+ }
  const LOSING="Losing records";
  function boardGridHTML(s){
   const groups={};
@@ -1418,7 +1496,7 @@
   // The definitions that sat under each group heading are in "How the numbers work" below the boards.
   const sec=(title,sub,cards,extra)=>{
    const lead=cards.slice(0,2),rest=cards.slice(2);
-   return '<section class="befn-bgroup" data-group="'+escapeHTML(title)+'"><div class="befn-bgroup-head"><h3>'+escapeHTML(title)+'</h3><span>'+escapeHTML(sub)+'</span></div>'+
+   return '<section class="befn-bgroup" data-group="'+escapeHTML(title)+'"><div class="befn-bgroup-head"><h3>'+escapeHTML(title)+'</h3><span>'+escapeHTML(sub)+'</span></div>'+(extra?.intro||'')+
     '<div class="befn-bgrid" style="--cols:'+(cards.length>5?(cards.length%4===0||cards.length===7?4:3):cards.length)+'">'+
     '<div class="befn-blead">'+lead.join("")+'</div>'+
     (rest.length?'<p class="befn-brail-hint" aria-hidden="true">'+rest.length+' more '+(rest.length===1?'board':'boards')+' · swipe ›</p><div class="befn-brail">'+rest.join("")+'</div>':'')+
@@ -1448,7 +1526,15 @@
   const stats=Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,allOn()?{...s,window:"career"}:s,10)))).join("");
   const body=allOn()?highsSec+totals+losingSec+stats:
    moved+sec("Ratings",scopeLabel(s.division)+" · UFC career"+(rw!=="career"?" · the Period menu changes Who moved and the statistics, never the ratings":""),ratingCards)+totals+losingSec+stats;
-  return recordsHTML(s)+groupChips(body);
+  const boards=countryGoatBoards(s),pool=countryGoat()?.pools[countryGoatPool(s)];
+  const cards=prefix=>Object.entries(boards).filter(([id])=>id.startsWith(prefix))
+   .map(([id,board])=>countryGoatCard(s,id,board));
+  const sex=countryGoatPool(s)==="women"?"Women":"Men";
+  const additions=pool?
+   sec("Countries",sex,cards("country-"),{intro:'<p class="befn-bgroup-key">'+pool.champions+
+    ' UFC champions from '+pool.fighters+' fighters since 2000 — '+countryPct(pool.fighters?100*pool.champions/pool.fighters:0)+
+    ' of fighters ever become champion.</p>'}):"";
+  return recordsHTML(s)+groupChips(body+additions);
  }
  // The chip row over the groups: one chip per group in page order; the chosen one (or the first) is shown on phones.
  function groupChips(body){
@@ -1545,8 +1631,8 @@
   const found=searchRows(boardState.query);
   root.classList.toggle("is-grid",grid&&!found);
   const wantAll=boardState.scope==="alltime";
-  if(windows)windows.hidden=!!found||wantAll||(!grid&&view.isRating&&boardState.metric==="form");
-  if(metricField)metricField.hidden=grid||!!found;
+  if(windows)windows.hidden=!!found||wantAll||boardState.view==="country-goat"||(!grid&&view.isRating&&boardState.metric==="form");
+  if(metricField)metricField.hidden=grid||!!found||boardState.view==="country-goat";
   const periodSel=root.querySelector("#befn-board-window");if(periodSel)periodSel.value=boardState.window;
   root.querySelectorAll("[data-board-scope]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.boardScope===boardState.scope)));
   const ratingGroup=root.querySelector('#befn-board-metric optgroup[label="Ratings"]');
@@ -1554,6 +1640,10 @@
   addHighsOptions(root,wantAll);
   root.querySelectorAll("[data-board-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.boardView===boardState.view)));
   if(found){results.innerHTML=searchHTML(found);return;}
+  if(boardState.view==="country-goat"){
+   results.innerHTML=countryGoatTable(boardState);
+   return;
+  }
   if(wantAll&&!allData){
    results.innerHTML='<p class="befn-board-placeholder">'+(allFailed?'All-time statistics are not available right now.':'Loading every UFC fighter since 2000…')+'</p>';
    return;

@@ -5,6 +5,7 @@ import json
 import pathlib
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).parents[1]
 spec = importlib.util.spec_from_file_location("stats", ROOT / "scripts/build-ufc-stats.py")
@@ -1185,3 +1186,56 @@ class ProfileRecords(unittest.TestCase):
         out = ROOT / "data/ufc-stats"
         doc = m.build_profile_records(json.loads((out / "alltime.json").read_text(encoding="utf-8")))
         self.assertEqual(json.loads((out / "records.json").read_text(encoding="utf-8")), doc)
+
+
+class CountryGoatBoards(unittest.TestCase):
+    def test_applies_country_and_peak_rules_to_the_same_roster(self):
+        per_fighter, active, ratings, fights = {}, {}, {}, []
+        for i, name in enumerate(("Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf")):
+            slug = name.lower()
+            labels = ["Women's Strawweight"] if i == 6 else ["Lightweight", "Welterweight"]
+            history = []
+            for j in range(4 if i == 4 else 5):
+                bout_id = f"{i}-{j}"
+                history.append({"boutId": bout_id, "date": f"2020-01-0{j + 1}", "outcome": "W"})
+                fights.append({"boutId": bout_id, "weightClass": labels[j % len(labels)]})
+            per_fighter[slug] = {"name": name, "history": history}
+            if i not in (1, 5):
+                active[slug] = {"divisionSlug": m.division_slug(labels[0])}
+                ratings[slug] = {"eligible": True, "overall": 80 if i <= 2 else 60}
+        reign = {"division": "lightweight", "won": "2020-01-01", "defences": 2, "incumbent": True}
+        documents = {
+            "ufc-fighter-countries.json": {"fighters": {slug: "au" for slug in ("alpha", "bravo", "charlie", "delta", "echo")}},
+            "ufc-former-champions.json": {"champions": {"alpha": {"undisputed": [reign]}, "bravo": {"interim": [reign]}}},
+            # Career peaks. Alpha is rated 80 today but peaked at 90: every board ranks the peak (owner, 5 Dec 2026:
+            # Jon Jones read 82.1, his rating today, instead of his 95.8 peak). Bravo is departed and not listed, so
+            # his departed file's careerHighs is used.
+            "ufc-career-highs.json": {"fighters": {
+                "alpha": {"score": [90, "2020-01-03"]}, "charlie": {"score": [80, "2020-01-05"]},
+                "delta": {"score": [60, "2020-01-05"]}, "echo": {"score": [60, "2020-01-04"]},
+                "golf": {"score": [60, "2020-01-05"]}}},
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            out_dir = pathlib.Path(directory)
+            departed = out_dir / "departed"
+            departed.mkdir()
+            (departed / "bravo.json").write_text(json.dumps({
+                "atPeak": {"date": "2020-01-04"}, "careerHighs": {"score": [80, "2020-01-04"]},
+            }))
+            (departed / "foxtrot.json").write_text(json.dumps({"atPeak": None}))
+            with patch.object(m, "load", side_effect=documents.__getitem__):
+                doc = m.build_country_goat(out_dir, per_fighter, active, ratings, fights, {})
+        men, women = doc["pools"]["men"], doc["pools"]["women"]
+        australia = men["countryRows"]["au"]
+        self.assertEqual((men["fighters"], men["champions"]), (6, 1))
+        self.assertEqual((australia["fighters"], australia["champions"], australia["conversion"]), (5, 1, 20))
+        self.assertEqual((australia["reigns"], australia["defences"], australia["current"]), (1, 2, 1))
+        self.assertEqual(australia["average"], 74)
+        self.assertEqual(australia["best"], "alpha")
+        self.assertEqual((doc["fighters"]["alpha"]["score"], doc["fighters"]["alpha"]["date"]), (90, "2020-01-03"))
+        self.assertEqual(men["countries"]["average"], ["au"])
+        self.assertEqual(men["countryRows"]["unknown"]["members"], ["foxtrot"])
+        self.assertNotIn("peaks", men, "the All-time view's Career highs already rank peaks")
+        self.assertEqual(doc["fighters"]["bravo"]["date"], "2020-01-04")
+        self.assertEqual(women["countryRows"]["unknown"]["members"], ["golf"])
+        self.assertEqual(women["countries"]["conversion"], [])
