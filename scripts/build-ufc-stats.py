@@ -1375,11 +1375,12 @@ def build(as_of: dt.date, out_dir: Path | None, parity_out: Path | None = None, 
     leaderboards = build_leaderboards(computed, ratings, as_of, rating_windows, changes)
     (out_dir / "leaderboards.json").write_text(json.dumps(leaderboards, separators=(",", ":"), ensure_ascii=False),
                                                encoding="utf-8")
-    (out_dir / "totals.json").write_text(json.dumps(build_totals(computed, leaderboards, as_of), separators=(",", ":"),
-                                                    ensure_ascii=False), encoding="utf-8")
+    totals = build_totals(computed, leaderboards, as_of)
+    write_departed_profiles(out_dir, per_fighter, computed, fights, weight_labels, as_of)
+    totals["countryGoat"] = build_country_goat(out_dir, per_fighter, computed, ratings, fights, weight_labels)
+    (out_dir / "totals.json").write_text(json.dumps(totals, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     (out_dir / "alltime.json").write_text(json.dumps(build_alltime(per_fighter, computed, fights, weight_labels, as_of),
                                                      separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
-    write_departed_profiles(out_dir, per_fighter, computed, fights, weight_labels, as_of)
     write_former_search_index(out_dir, as_of)
     return index
 
@@ -2093,6 +2094,100 @@ def write_departed_profiles(out_dir: Path, per_fighter: dict, computed: dict, fi
         (fighter_dir / f"{slug}.json").write_text(json.dumps(profile, separators=(",", ":")), encoding="utf-8")
         written += 1
     return written
+
+
+def build_country_goat(out_dir: Path, per_fighter: dict, computed: dict, ratings: dict,
+                       fights: list, weight_labels: dict) -> dict:
+    """Analysis-only boards. Country is the profile flag key, including a bucket for missing flags."""
+    countries = load("ufc-fighter-countries.json")["fighters"]
+    titles = load("ufc-former-champions.json")["champions"]
+    divisions = {division_slug(label): label for label in sorted(KNOWN_DIVISION_LABELS)}
+    classes = {}
+    for fight in fights:
+        label = history_division(fight.get("weightClass") or weight_labels.get(str(fight["boutId"])))
+        if label:
+            classes[str(fight["boutId"])] = label
+
+    roster = {}
+    for slug, fighter in sorted(per_fighter.items()):
+        history = [fight for fight in fighter["history"] if fight["date"] and fight["date"] >= HISTORY_START]
+        if not history:
+            continue
+        fought_in = {division_slug(classes[str(fight["boutId"])]) for fight in history
+                     if str(fight["boutId"]) in classes}
+        roster[slug] = {"history": history, "divisionSlug": (computed.get(slug) or {}).get("divisionSlug"),
+                        "divisions": sorted(fought_in)}
+    pools = rating_pools(roster, classes)
+    # Every board here ranks the career peak (spec decisions 4 and 5), for active and departed fighters alike. Using an
+    # active fighter's rating today let current form stand in for a career (Jon Jones 82.1 instead of his 95.8 peak,
+    # Alexander Volkanovski 84.2 below Quillan Salkilld), while departed fighters were already on their peak.
+    peaks = load(CAREER_HIGHS_FILE.name)["fighters"]
+    fighters = {}
+    missing_peak = 0
+    for slug, entry in roster.items():
+        active = slug in computed
+        name = per_fighter[slug]["name"]
+        record = ufc_record(entry["history"])
+        last_fight = max(fight["date"] for fight in entry["history"])
+        peak = (peaks.get(slug) or {}).get("score")
+        if not peak and not active:
+            path = out_dir / "departed" / f"{slug}.json"
+            peak = ((json.loads(path.read_text(encoding="utf-8")).get("careerHighs") or {}).get("score")
+                    if path.exists() else None)
+        score, date = (peak[0], peak[1]) if peak else (None, None)
+        missing_peak += score is None
+        reigns = [r for r in (titles.get(slug) or {}).get("undisputed", [])
+                  if r.get("division") and r.get("won")]
+        fighters[slug] = {"name": name, "record": record, "active": active, "lastYear": int(last_fight[:4]),
+                          "score": score, "date": date, "divisions": entry["divisions"],
+                          "country": countries.get(norm(name), "unknown"), "champion": bool(reigns),
+                          "reigns": len(reigns), "defences": sum(r.get("defences") or 0 for r in reigns),
+                          "current": any(r.get("incumbent") is True for r in reigns)}
+    print(f"Country and GOAT boards: {len(fighters)} fighters, "
+          f"{sum(row['country'] == 'unknown' for row in fighters.values())} without a profile country, "
+          f"{missing_peak} without a career peak (never rated)")
+
+    def ranked(slugs):
+        return sorted(slugs, key=lambda slug: (-(fighters[slug]["score"] if fighters[slug]["score"] is not None else -1),
+                                               -fighters[slug]["record"][0], fighters[slug]["date"] or "", slug))
+
+    boards = {}
+    for pool in ("men", "women"):
+        members = ranked(slug for slug in fighters if pools[slug] == pool)
+        by_country = {}
+        for slug in members:
+            by_country.setdefault(fighters[slug]["country"], []).append(slug)
+        country_rows = {}
+        for code, slugs in by_country.items():
+            peers = [fighters[slug] for slug in slugs]
+            rated = [f["score"] for f in peers if f["score"] is not None]
+            count = len(peers)
+            champions = sum(f["champion"] for f in peers)
+            country_rows[code] = {"fighters": count, "share": 100 * count / len(members), "champions": champions,
+                                  "reigns": sum(f["reigns"] for f in peers), "defences": sum(f["defences"] for f in peers),
+                                  "current": sum(f["current"] for f in peers), "conversion": 100 * champions / count,
+                                  "average": sum(rated) / len(rated) if rated else None,
+                                  "best": slugs[0] if rated else None, "members": slugs}
+        def country_order(key, eligible, *tie_breaks):
+            return sorted((code for code, row in country_rows.items() if eligible(code, row)),
+                          key=lambda code: (*(-country_rows[code][k] for k in (key, *tie_breaks)), code))
+
+        # No all-time peak boards here: the All-time view's Career highs group already ranks "Peak BEFN score" from
+        # the same career highs, by division too (owner, 5 Dec 2026: "Yes, remove them"). Peaks still pick each
+        # country's best fighter and its average.
+        boards[pool] = {"fighters": len(members), "champions": sum(fighters[slug]["champion"] for slug in members),
+                        "countries": {
+                            "fighters": country_order("fighters", lambda code, row: True),
+                            "champions": country_order("champions", lambda code, row: row["champions"] > 0,
+                                                       "defences", "reigns"),
+                            "conversion": country_order("conversion", lambda code, row: code != "unknown" and row["fighters"] >= 5,
+                                                        "champions", "fighters"),
+                            "average": country_order("average", lambda code, row: code != "unknown" and row["fighters"] >= 5
+                                                     and row["average"] is not None)},
+                        "countryRows": country_rows}
+    public_fields = ("name", "record", "active", "lastYear", "score", "date", "divisions", "current")
+    public_fighters = {slug: {key: row[key] for key in public_fields} for slug, row in fighters.items()}
+    return {"divisions": divisions, "fighters": public_fighters, "pools": boards}
 
 
 DIVISION_WINDOW = "l36"

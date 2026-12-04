@@ -535,7 +535,11 @@ try{
    // has the switch, and one from before 28 Nov has neither and goes straight to the table checks.
    const openAll=page.locator('.befn-bc-more[data-board-open]:visible').first(),oldSwitch=page.locator('[data-board-view="table"]');
    if(await page.locator('.befn-bc-more[data-board-open]').count()||await oldSwitch.count()){
-    assert.equal(await page.locator(".befn-bcard:not(.is-total)").count(),22,"Top 10s view should show a card for every board");
+    // Countries (owner, 5 Dec 2026): four country cards (befn-country-goat) sit outside the picker; a deployment from
+    // before then has none.
+    assert.equal(await page.locator(".befn-bcard:not(.is-total):not(.befn-country-goat)").count(),22,"Top 10s view should show a card for every board");
+    const countryCards=await page.locator(".befn-bcard.befn-country-goat").count();
+    assert.ok(countryCards===0||countryCards===4,"Country cards incomplete: "+countryCards);
     // Totals cards (one per Totals board) appear once totals.json has loaded; none on an older deployment.
     const totalCards=await page.locator(".befn-bcard.is-total").count();
     assert.ok(totalCards===totals,"Top 10s view should show a card for every Totals board: "+totalCards+" of "+totals);
