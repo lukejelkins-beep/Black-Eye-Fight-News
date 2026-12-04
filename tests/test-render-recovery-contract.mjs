@@ -30,6 +30,14 @@ test("only built output drift triggers recovery and both hostnames gate post-dep
  assert.match(workflow, /verify-live-ufc-profiles\.yml\/dispatches/);
 });
 
+test("a newer main defers only the branch hook; the API deploys the exact validated commit", () => {
+ const step = workflow.slice(workflow.indexOf("name: Request one Render deploy"), workflow.indexOf("name: Verify the deployed revision"));
+ assert.match(step, /"\$latest" != "\$EXPECTED_SHA" && -z "\$RENDER_API_KEY"/);
+ assert.match(step, /--arg sha "\$EXPECTED_SHA" '\{commitId:\$sha\}'/);
+ // The hook deploys main's head, so it must still recheck main right before it is called.
+ assert.match(step, /git ls-remote origin refs\/heads\/main \| cut -f1\)" != "\$EXPECTED_SHA"[\s\S]+RENDER_DEPLOY_HOOK_URL"/);
+});
+
 test("the offline V3 builder requests guarded recovery only for successfully published changes",()=>{
  const builder=fs.readFileSync(".github/workflows/build-ufc-fighter-v3.yml","utf8");
  assert.match(builder,/actions: write/);
