@@ -8,6 +8,11 @@ this file only says where each thing is. Last updated 2026-12-05.
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
+| #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
+| #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
+| #737 | Photo swap: Dave Menne and Murilo Bustamante from the owner's Tapology pilot alternates; `photo-runner.py drop --replace` | Owner request 4 Dec; Tanner, Tank Abbott, Caol Uno keep their Sherdog photos. |
+| (this PR) | Past UFC predictions with betting prices and a past-predictions table; result chips say KO/TKO/SUB/DEC everywhere (boxing too) | Owner requests 4 Dec. After merge, run the market-odds fit workflow to produce the past picks. |
+| (other open PR) | Live BEFN score counts certified UFC fights that have UFCStats round statistics (José Aldo 2011-2014); score-history charts rebuilt from the start | Owner request 4 Dec ("Count them"). |
 | #739 | Spec for the Country and All-time greats (GOAT) leaderboards; all 7 decisions ruled | Docs only; merge with or before #740. |
 | #740 | Country and GOAT leaderboards on MMA Analysis | Was red on 4 Dec: the Elijah Smith Form test (fixed by #746) and the profile-integrity "Top 10s view should show a card for every board" check; re-run CI and look at the second before merging. #744 has since added 1,967 country entries. |
 | #745 | Two more losing records on the UFC stats boards (time controlled by opponents, times taken down) | |
