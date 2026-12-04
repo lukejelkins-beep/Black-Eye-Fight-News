@@ -27,7 +27,9 @@ class Saved(unittest.TestCase):
         self.assertEqual((f["valter-walker"]["form"], f["valter-walker"]["stage"], f["valter-walker"]["formRank"]),
                          (93.73, "Contender", 2))
         self.assertIn("On fire", f["valter-walker"]["badges"])
-        self.assertEqual((f["elijah-smith"]["stage"], f["elijah-smith"]["form"]), ("Rising star", 95.46))
+        # 95.46 until #738 (4 Dec 2026) added certified fights to the BEFN score histories: two of his opponents
+        # (Davey Grant, Su Young You) now rate slightly lower on the night, so his opposition part and Form dip.
+        self.assertEqual((f["elijah-smith"]["stage"], f["elijah-smith"]["form"]), ("Rising star", 95.32))
         self.assertIn("On fire", f["elijah-smith"]["badges"])
         self.assertEqual((f["alexandre-pantoja"]["stage"], f["alexandre-pantoja"]["lossCap"]), ("Contender", 65))
         self.assertIn("Cooling", f["alexandre-pantoja"]["badges"])
