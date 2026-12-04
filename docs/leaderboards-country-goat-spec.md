@@ -13,7 +13,7 @@
 - The Fighters hub (`?sport=mma#fighters`) has Hottest right now, Rank vs form, On fire, Rising stars, Breakout (fewer than 10 fights), Slipping, and Division pulse (the 8 men's divisions ranked by top-5 average form).
 - Fighter profiles show a division rank (e.g. Volkanovski "#1 of 92 featherweights"), percentile bars vs rated UFC men, and a BEFN score history graph. Retired fighters show their career-peak rating and no Form.
 - There is no country feature anywhere on the site: no countries page, no country filter, no fighters-by-country board. Country appears only per fighter (MMA profile bio line + flag backdrop; Sumo profile badge; Boxing profiles show no country).
-- There is no career-peak rating board anywhere. The Ratings boards rank current ratings, not peaks.
+- ~~There is no career-peak rating board anywhere.~~ **Corrected 5 Dec 2026:** there is one. The All-time view's Career highs group (#667, merged 1 Dec) ranks "Peak BEFN score" from `data/ufc-career-highs.json`, with All men / All women and a division menu. The current-roster Ratings boards rank current ratings.
 
 **Reuse the existing board pattern exactly:** top 10, same columns, "All N ›" full-list link, Men / Women toggle applies, dark photo-led styling, Unbounded + DM Sans. Do not invent a new board layout.
 
@@ -54,6 +54,8 @@ Above the Countries group, one line: "X UFC champions from Y fighters since 2000
 
 ## 3. GOAT boards — new group "All-time greats"
 
+> **Dropped 5 Dec 2026 (Luke: "Yes, remove them").** G1 and G2 repeat the All-time view's existing "Peak BEFN score" board (see §1), with the same values once active fighters are taken at their career peak. Not built; the section is kept for the record. G3 (best peak by decade) was optional and is not built either.
+
 ### G1 — All-time peak BEFN rating
 
 Top 10, full list via "All N ›". Columns: rank, fighter, peak BEFN rating, division(s), peak date (the night of the peak), UFC record. Sorted by peak rating descending.
@@ -88,18 +90,18 @@ Luke chose to build with the spec's recommendations. All seven are decided; do n
 
 1. **Interim champions:** undisputed only. Interim titleholders do not count as champions in C2/C3.
 2. **Minimum fighters for C3/C4:** 5.
-3. **Minimum UFC fights for GOAT boards:** 5.
+3. **Minimum UFC fights for GOAT boards:** 5. *(Moot: GOAT boards dropped 5 Dec.)*
 4. **C4 average:** career-peak average.
-5. **G2 peak:** career peak (shown with the caption noting it is the career peak, not a division-specific peak).
-6. **Women's GOAT boards:** yes, same pattern under the Women toggle.
+5. *(Moot: GOAT boards dropped 5 Dec.)* **G2 peak:** career peak (shown with the caption noting it is the career peak, not a division-specific peak).
+6. **Women's GOAT boards:** yes, same pattern under the Women toggle. *(Moot: GOAT boards dropped 5 Dec.)*
 7. **Dual nationals:** profile value, no double-counting.
 
 ## 6. Acceptance checks (run before opening the PR)
 
 - Country fighter counts sum to the total UFC fighters since 2000 in the fighter files (reconcile against the files, not the 724/126 rated counts).
 - Champion counts in C2 match the existing Champions lists on Analysis.
-- G1 top 10 matches the career-high `score` in `data/ufc-career-highs.json`; spot-check 3 fighters by hand, at least one still active (profile peak = board peak, including the peak date).
+- *(GOAT boards dropped 5 Dec; kept for the record.)* G1 top 10 matches the career-high `score` in `data/ufc-career-highs.json`; spot-check 3 fighters by hand, at least one still active (profile peak = board peak, including the peak date).
 - Every board's "All N ›" full list loads and its top 10 match the board.
-- No fighter without a career peak appears on a GOAT board, and no active fighter is ranked at a value below their career peak.
+- *(GOAT boards dropped 5 Dec.)* No fighter without a career peak appears on a GOAT board, and no active fighter is ranked at a value below their career peak.
 - Spot-check one country by hand (e.g. Australia: fighter count, champion count, conversion %).
 - Men / Women toggle changes every new board's numbers; no board shows the same list under both toggles.
