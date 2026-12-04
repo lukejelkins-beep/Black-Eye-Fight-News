@@ -747,6 +747,15 @@ def cmd_drop(args, p=None):
     else:
         have, _ = holdings(p, args.sport)
     held_ids = set(have.values()) if not fullbody else set()
+    # --replace "slug,slug": the owner's own swap of a photo already on the site (owner, 4 Dec 2026, the Tapology
+    # pilot alternates). Only the slugs named here pass the "already has an approved photo" check; on approve the
+    # old row and its cut-out are replaced, never kept beside the new one.
+    replace = {s.strip() for s in (getattr(args, "replace", "") or "").split(",") if s.strip()}
+    if replace and (fullbody or args.sport != "ufc"):
+        raise SystemExit("refused: --replace is for UFC portraits only")
+    unheld = sorted(replace - held_ids)
+    if unheld:
+        raise SystemExit(f"refused: --replace names fighters without an approved photo: {', '.join(unheld)}")
     refused, files = [], []
     for f in sorted(folder.iterdir()):
         if f.is_dir() or f.name.startswith("."):
@@ -755,7 +764,7 @@ def cmd_drop(args, p=None):
             refused.append((f.name, "not a JPEG, PNG or WebP"))
         elif f.stem in by_slug:
             # Named after a retired fighter's profile slug ("georges-st-pierre.jpg"): exact, so a shared name is fine.
-            if f.stem in held_ids:
+            if f.stem in held_ids and f.stem not in replace:
                 refused.append((f.name, "this fighter already has an approved photo"))
             else:
                 files.append(f)
@@ -765,7 +774,7 @@ def cmd_drop(args, p=None):
                                     "name the file after the retired fighter's profile slug instead"))
         elif fold(f.stem) not in known:
             refused.append((f.name, f"the file name matches no {args.sport} fighter on the site"))
-        elif fold(f.stem) in have:
+        elif fold(f.stem) in have and (fullbody or have[fold(f.stem)] not in replace):
             refused.append((f.name, "this fighter already has a full-body cut-out" if fullbody else "this fighter already has an approved photo"))
         else:
             files.append(f)
@@ -822,6 +831,9 @@ def cmd_drop(args, p=None):
             row.update({"sourceWidth": size[0], "sourceHeight": size[1], "originalSha256": sha})
         if size[0] < 480:
             row["lowRes"] = True
+        if slug in replace:
+            old = next((r for r in (read_json(p["ufc"]) or {}).get("images", []) if r["id"] == slug), {})
+            row["replaces"] = {k: old[k] for k in ("credit", "rights", "sourcePage", "originalFile", "sha256") if old.get(k)}
         entries.append({"sport": args.sport, "id": slug, "name": person["name"], "row": row,
                         "portrait": f"{args.sport}/files/{files_['portrait']}", "credit": row["credit"],
                         "licence": args.attest})
@@ -872,6 +884,8 @@ def register_rows(p, sport, rows, stage):
         reg = read_json(reg_path)
     base = ROOT / reg["basePath"]
     base.mkdir(parents=True, exist_ok=True)
+    swap = {r["id"] for r in rows if r.get("replaces")}
+    reg["images"] = [r for r in reg["images"] if r["id"] not in swap]
     held = {r["id"] for r in reg["images"]}
     for row in rows:
         if row["id"] in held:
@@ -1082,6 +1096,15 @@ def cmd_approve(args, p=None):
                     register_rows(p, "ufc", drops, stage)
             else:
                 register_rows(p, sport, [e["row"] for e in mine], stage)
+            for e in mine:
+                if e["row"].get("replaces"):
+                    # The old photograph's cut-out goes first: if the new one is too small for a cut-out, the page
+                    # shows the new photograph in a disc, never the old fighter's cut-out beside the new credit.
+                    folder = {"boxing": "boxing-cutouts", "mma": "mma-cutouts", "ufc": "ufc-cutouts"}[sport]
+                    (ROOT / "assets/img" / folder / f"{e['id']}.webp").unlink(missing_ok=True)
+                    cut = read_json(p[sport + "_cut"], None)
+                    if cut and cut.get("cutouts", {}).pop(e["id"], None) is not None:
+                        p[sport + "_cut"].write_text(json.dumps(cut, indent=1, sort_keys=True) + "\n", encoding="utf-8")
             if not args.no_cutouts:
                 build_cutouts(p, sport, [e["id"] for e in mine], log)
             for e in mine:
@@ -1209,6 +1232,7 @@ def main(argv=None):
     d.add_argument("--sport", choices=SPORTS, required=True)
     d.add_argument("--credit", required=True)
     d.add_argument("--attest", required=True, help='"owner, YYYY-MM-DD: <wording>"')
+    d.add_argument("--replace", default="", help="UFC slugs whose approved photo this drop replaces (owner's swap)")
     d.add_argument("--kind", choices=("portrait", "fullbody"), default="portrait",
                    help="fullbody: full-length photographs (UFC or boxing) cut out whole into data/fullbody-cutout-register.json")
     e = sub.add_parser("espn-ids", help="stage ESPN headshots by ids the owner looked up (slug,espn_id,espn_name)")
