@@ -2,6 +2,10 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-05 — UFC champion tiles show total days as champion
+
+Owner, 5 Dec 2026: "these should have total days as champion not recent total". The Fighters hub's UFC champion tiles now count every undisputed UFC reign from `data/ufc-former-champions.json` (the same file and the same sum as the title-record lists on Analysis: calendar days, two belts held at once counted once), and add "N reigns" when there is more than one. Defences are the career total too, so days and defences describe the same span (Volkanovski: 2,127 days · 2 reigns · 7 defences). A champion with one reign reads as before. If the reigns file does not yet include the reign held now, the tile keeps the current reign's days rather than show a smaller total.
+
 ## 2026-12-05 — Live UFC profile check brought up to date with the approved profile
 - **Why:** "Verify live UFC fighter profiles" had failed on every run since 4 Dec. The site had not regressed; the check was stale against approved changes, and its wait was too short.
 - **Opponent links** (owner, 4 Dec: tap a name to reach the profile) are in-site `#fighter/<id>` links, not research links; the "no external research links" check now leaves them out. Every other link in the dialog is still refused.

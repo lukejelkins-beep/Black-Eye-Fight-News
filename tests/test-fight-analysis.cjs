@@ -194,3 +194,25 @@ assert.strictEqual(A.resultChip({ o: 'D', m: 'draw' }), '<b class="is-d">DRAW</b
 assert.strictEqual(A.resultChip('W'), '<b class="is-w">W</b>', 'a source without methods (boxing) keeps the letter');
 assert.strictEqual(A.resultWords({ o: 'L', m: 'dec' }), 'Loss by decision');
 console.log('result chip tests passed');
+// Champion tiles show the whole UFC title career (owner, 5 Dec 2026: "total days as champion not recent total"), from the
+// reigns file, with overlapping belts counted once; one reign stays as before; a file without the current reign is ignored.
+{
+  const t = Date.parse('2026-12-05T08:00:00Z');
+  const champs = { champions: {
+    'alexander-volkanovski': { undisputed: [{ division: 'featherweight', label: 'Featherweight', won: '2019-12-14', days: 1526, defences: 5 }, { division: 'featherweight', label: 'Featherweight', won: '2025-04-12', days: 600, defences: 2, incumbent: true }] },
+    'ciryl-gane': { undisputed: [{ division: 'heavyweight', label: 'Heavyweight', won: '2026-09-14', days: 80, defences: 1, incumbent: true }] },
+    'stale-file': { undisputed: [{ division: 'lightweight', label: 'Lightweight', won: '2020-01-01', days: 300, defences: 1 }] },
+  } };
+  const tiles = A.champStripHTML(A.mmaSlides({ champions: [
+    { division: 'Featherweight', name: 'Alexander Volkanovski', start: '12 Apr 2025', defences: 2 },
+    { division: 'Heavyweight', name: 'Ciryl Gane', start: '14 Sep 2026', defences: 1 },
+    { division: 'Lightweight', name: 'Stale File', start: '1 Jun 2026', defences: 0 },
+  ], now: t, events: [], regs: {}, champs }), { bare: true });
+  // 1,526 days + the current reign counted to today (602), 5 + 2 defences.
+  assert(tiles.includes('champion 2,128 days · 2 reigns · 7 defences'), 'Volkanovski: total days, reigns and defences');
+  assert(tiles.includes('champion 82 days · 1 defence') && !tiles.includes('1 reigns'), 'one reign: as before, no reign count');
+  assert(tiles.includes('champion 187 days · no defences yet'), 'reigns file without the current reign: current reign only');
+  const nunes = A.titleCareer([{ division: 'b', won: '2016-07-09', days: 1981, defences: 5 }, { division: 'f', won: '2018-12-29', days: 1634, defences: 2 }], t);
+  assert(nunes.days < 1981 + 1634 && nunes.reigns === 2 && nunes.defences === 7, 'two belts at once count once');
+  console.log('champion total days tests passed');
+}
