@@ -1231,6 +1231,9 @@
   const a=e.target.closest?.("a[data-board-division]");
   if(!a)return;
   boardState.division=a.dataset.boardDivision;boardState.query="";boardState.jump=true;
+  // A profile's all-time record tile opens the All-time boards (owner, 5 Dec 2026); other links the current roster.
+  if(a.dataset.boardScope==="alltime"&&boardData){boardState.scope="alltime";loadAll();}
+  else if(boardState.scope==="alltime")boardState.scope="active";
   if(a.dataset.boardMetric){boardState.metric=a.dataset.boardMetric;boardState.view="table";}else boardState.view="grid";
  });
  // Scoring rule book (owner, 28 Nov 2026): one minimum everywhere. A rating needs 3 UFC fights with full statistics on
@@ -2258,6 +2261,59 @@
  // assets/fighter-profile-a.js from this model. Every field is from data BEFN holds; a missing one is left out.
  const PRETTY_METHOD={ko_tko:"KO/TKO",submission:"Submission",decision_unanimous:"Decision (unanimous)",decision_split:"Decision (split)",
   decision_majority:"Decision (majority)",draw:"Draw",no_contest:"No contest",dq:"DQ"};
+ // Leaderboard placings on the profile (owner, 5 Dec 2026: "incorporate some of the leaderboards info"): every
+ // statistics board, UFC career window, active roster, where the fighter is top 10 in their division or the whole UFC,
+ // ranked by boardRows exactly as the Analysis boards rank them. Best place first; a lower-is-better board (fewest
+ // strikes absorbed) after an equal place on a board of what they do.
+ const PLACE_LABEL={slpm:"Strikes landed per minute",diffPm:"Strike difference per minute",strAcc:"Strike accuracy",
+  kd15:"Knockdowns per 15 minutes",td15:"Takedowns per 15 minutes",tdAcc:"Takedown accuracy",sub15:"Submission attempts per 15 minutes",
+  ctrlShare:"Control time",sapm:"Fewest strikes absorbed",strDef:"Strike defence",tdDef:"Takedown defence",
+  kdAbs15:"Fewest knockdowns absorbed",ctrlAgainstShare:"Least time controlled",finishRate:"Finish rate",
+  roundWinRate:"Rounds won on the cards",paceRetention:"Output after round 1"};
+ const placingCache=new Map();
+ // All-time records (owner, 5 Dec 2026): top-3 places on the All-time career totals since UFC 28, from the small
+ // data/ufc-stats/records.json the stats build writes, so a profile never downloads alltime.json.
+ let recordsData=null,recordsAsked=false;
+ function loadRecords(){
+  if(recordsAsked||typeof fetch!=="function")return;
+  recordsAsked=true;
+  fetch("data/ufc-stats/records.json").then(r=>r.ok?r.json():null).then(d=>{
+   if(d?.schema!==1||!d.fighters||!d.stats)return;
+   recordsData=d;
+   if(typeof window!=="undefined")window.dispatchEvent(new CustomEvent("befn:boards"));
+  }).catch(()=>{});
+ }
+ function recordsFor(slug){
+  if(!recordsData){loadRecords();return [];}
+  return (recordsData.fighters[slug]||[]).filter(r=>Array.isArray(r)&&recordsData.stats[r[0]]&&Number.isInteger(r[1]))
+   .sort((a,b)=>a[1]-b[1]).map(([id,rank,v])=>({id,rank,label:recordsData.stats[id].label,value:boardValue(v,recordsData.stats[id].unit),
+    since:String(recordsData.from||"").slice(0,4)}));
+ }
+ function placingsFor(slug,divSlug){
+  if(!boardData||!slug)return [];
+  const key=slug+"|"+(divSlug||"");
+  if(placingCache.has(key))return placingCache.get(key);
+  const fi=boardData.fighters.findIndex(x=>x[0]===slug),out=[];
+  if(fi>=0){
+   forceActive=true;
+   try{
+    for(const st of boardData.stats){
+     const at=division=>{
+      const v=boardRows({...boardState,scope:"active",metric:st.id,window:"career",ratingWindow:"career",division});
+      const r=v.rows.find(x=>x.f===fi);
+      return r?{rank:r.rank,of:v.total,value:boardValue(r.v,v.unit)}:null;
+     };
+     const div=divSlug&&boardData.divisions[divSlug]?at(divSlug):null,all=at("all");
+     if((div&&div.rank<=10)||(all&&all.rank<=10))out.push({id:st.id,label:PLACE_LABEL[st.id]||st.label,lower:!!st.lowerIsBetter,
+      division:divSlug||"",divName:boardData.divisions[divSlug]||"",div,all});
+    }
+   }finally{forceActive=false;}
+  }
+  const best=p=>Math.min(p.div&&p.div.rank<=10?p.div.rank:99,p.all&&p.all.rank<=10?p.all.rank:99);
+  out.sort((a,b)=>best(a)-best(b)||(a.lower-b.lower)||((a.all?.rank??999)-(b.all?.rank??999)));
+  placingCache.set(key,out);
+  return out;
+ }
  function modelFor(f){
   if(!f)return null;
   if(!isUfcProfile(f)){
@@ -2357,6 +2413,11 @@
    ratingHistory:stats?.ratingHistory||null,
    form:recent.map(x=>x.outcome),formLabel:recent.length===1?"Last UFC fight":"Last "+recent.length+" UFC fights",
    keyNumbers,recent,skills,pills,about,credentials:credentialsHTML(f),
+   // Fighters hub form badges and leaderboard placings (owner, 5 Dec 2026). A fighter who has left the UFC has neither.
+   badges:stats?.departed?[]:(e?.badges||[]).filter(b=>typeof b==="string"&&b),
+   placings:stats?.departed?[]:(boardData?placingsFor(stats?.slug,stats?.divisionSlug):(loadBoards(),[])),
+   // All-time records stay with a fighter who has left the UFC: they are career totals.
+   records:stats?.slug?recordsFor(stats.slug):[],
    careerHighs:stats?.careerHighs||null,atPeak:atPeak||null,
    statsReady:!!stats||!ratedByBuild(f)};
  }

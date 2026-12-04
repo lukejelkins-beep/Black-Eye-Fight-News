@@ -331,3 +331,32 @@
 #fighterDialog.befn-pa-dialog .bsp-yr-opp{font-size:12px;font-weight:500;color:var(--pa-muted);white-space:nowrap}
 #fighterDialog.befn-pa-dialog .bsp-yr-ev{font-size:12px;color:var(--pa-muted);overflow-wrap:anywhere}
 #fighterDialog.befn-pa-dialog .bsp-yr-ev .befn-v3-date{font-size:inherit;color:inherit;white-space:nowrap}
+
+/* Owner, 5 Dec 2026 ("the fighters' photos sit at the bottom of their flag"): on a wider screen the cut-out grows with the
+   hero, up to its full 400x500 size, so the face no longer sits low under a tall empty flag. */
+@media (min-width:761px){
+ #fighterDialog.befn-pa-dialog .befn-pa-hero.has-cutout .befn-pa-pic{align-self:stretch;display:flex;align-items:flex-end;justify-content:center}
+ #fighterDialog.befn-pa-dialog .befn-pa-hero.has-cutout .befn-pa-pic [data-fighter-portrait]{width:100%;height:100%;min-height:280px;max-height:400px}
+}
+@media (min-width:981px){
+ #fighterDialog.befn-pa-dialog .befn-pa-hero.has-cutout{grid-template-columns:320px minmax(0,1fr) 260px}
+}
+@media (min-width:761px) and (max-width:980px){
+ #fighterDialog.befn-pa-dialog .befn-pa-hero.has-cutout{grid-template-columns:260px minmax(0,1fr)}
+}
+
+/* Last five as a link to the Fights tab (owner, 5 Dec 2026). */
+#fighterDialog.befn-pa-dialog button.befn-pa-formwrap{display:block;width:auto;padding:4px 0;margin-top:6px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+#fighterDialog.befn-pa-dialog .befn-pa-formwrap .befn-pa-formlabel{display:block}
+#fighterDialog.befn-pa-dialog button.befn-pa-formwrap:hover .befn-pa-formlabel,#fighterDialog.befn-pa-dialog button.befn-pa-formwrap:focus-visible .befn-pa-formlabel{color:#fff;text-decoration:underline}
+@media (max-width:760px){
+ #fighterDialog.befn-pa-dialog button.befn-pa-formwrap{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+}
+
+/* Leaderboard placings (owner, 5 Dec 2026): tiles in the key-number row that open the board. */
+#fighterDialog.befn-pa-dialog .befn-pa-keys>a.befn-pa-place{display:block;min-width:0;padding:12px;background:var(--pa-card);border:1px solid var(--pa-line);border-radius:10px;color:inherit;text-decoration:none}
+#fighterDialog.befn-pa-dialog .befn-pa-keys>a.befn-pa-place:hover,#fighterDialog.befn-pa-dialog .befn-pa-keys>a.befn-pa-place:focus-visible{border-color:var(--brand-red)}
+#fighterDialog.befn-pa-dialog .befn-pa-place b{display:flex;align-items:baseline;gap:8px}
+#fighterDialog.befn-pa-dialog .befn-pa-place b em{font-size:12px;font-weight:700;line-height:1.2;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-red)}
+#fighterDialog.befn-pa-dialog .befn-pa-place span{color:var(--pa-text);font-weight:700}
+#fighterDialog.befn-pa-dialog .befn-pa-place small{display:block;margin-top:2px;font-size:12px;color:#4a454c}

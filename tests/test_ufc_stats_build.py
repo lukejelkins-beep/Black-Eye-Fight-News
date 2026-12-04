@@ -1196,6 +1196,33 @@ class RoundOverrides(unittest.TestCase):
         self.assertIn("Prefer UFCStats", doc["reason"])
         self.assertEqual(len(doc["fights"]), 2)
 
+
+class ProfileRecords(unittest.TestCase):
+    """records.json: top-3 all-time career totals per fighter, ranked as the All-time totals boards rank them."""
+
+    def alltime(self, totals):
+        fields = ["fighter", "fights", "statFights", "takedownsTotal", "lossesTotal"]
+        return {"asOf": "2026-11-21", "from": "2000-11-17", "totalFields": fields,
+                "totalStats": [{"id": "takedownsTotal", "label": "Takedowns landed", "unit": "count"},
+                               {"id": "lossesTotal", "label": "UFC losses", "unit": "count"}],
+                "fighters": [[s, s.title(), "x", True, 2026, [1, 0, 0, 0]] for s in "abcde"],
+                "totals": totals}
+
+    def test_top_three_ties_and_no_losses(self):
+        # a 124 is 1st; c and d, 90 in 15 fights each, share 2nd; b, 90 in fewer fights, is 4th and out, as is e.
+        doc = m.build_profile_records(self.alltime([[0, 20, 20, 124, 9], [1, 10, 10, 90, 9], [2, 15, 15, 90, 9],
+                                                    [3, 15, 15, 90, 9], [4, 30, 30, 80, 9]]))
+        self.assertEqual(doc["fighters"], {"a": [["takedownsTotal", 1, 124]], "c": [["takedownsTotal", 2, 90]],
+                                           "d": [["takedownsTotal", 2, 90]]})
+        self.assertNotIn("lossesTotal", doc["stats"])
+        self.assertEqual(doc["stats"]["takedownsTotal"], {"label": "Takedowns landed", "unit": "count"})
+
+    def test_committed_file_matches_alltime(self):
+        out = ROOT / "data/ufc-stats"
+        doc = m.build_profile_records(json.loads((out / "alltime.json").read_text(encoding="utf-8")))
+        self.assertEqual(json.loads((out / "records.json").read_text(encoding="utf-8")), doc)
+
+
 class CountryGoatBoards(unittest.TestCase):
     def test_applies_country_and_peak_rules_to_the_same_roster(self):
         per_fighter, active, ratings, fights = {}, {}, {}, []

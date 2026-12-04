@@ -253,9 +253,11 @@ async function checkProfile(page,profile,screen){
     // handover, 30 Nov 2026: "verified shows confidently with its source; claimed shows as claimed with its source").
     // Opponent names link to the opponent's BEFN profile, an in-site "#fighter/<id>" link (owner, 4 Dec 2026: "i should
     // be able to tap these names and get to their profile"); they are not research links and are left out too.
-    publicLinks:[...(d?.querySelectorAll("a[href]")||[])].filter(a=>!a.closest(".rn-block")&&!a.matches("a.befn-am-source,.befn-cred-claims a")&&
-     !/^#fighter\/[^/?#\s]+$/.test(a.getAttribute("href"))).map(a=>a.getAttribute("href")),
-    amateurSourceLinks:[...(d?.querySelectorAll("a.befn-am-source,.befn-cred-claims a")||[])].map(a=>({href:a.getAttribute("href"),target:a.getAttribute("target"),rel:a.getAttribute("rel")||""})),
+    // Owner, 5 Dec 2026: each credential line links its sources (".befn-cred-srcs", checked with the other source
+    // links below), and the leaderboard tiles open the Analysis boards ("#analysis", in-site).
+    publicLinks:[...(d?.querySelectorAll("a[href]")||[])].filter(a=>!a.closest(".rn-block")&&!a.matches("a.befn-am-source,.befn-cred-claims a,.befn-cred-srcs a")&&
+     !/^#fighter\/[^/?#\s]+$/.test(a.getAttribute("href"))&&!(a.matches("a.befn-pa-place")&&a.getAttribute("href")==="#analysis")).map(a=>a.getAttribute("href")),
+    amateurSourceLinks:[...(d?.querySelectorAll("a.befn-am-source,.befn-cred-claims a,.befn-cred-srcs a")||[])].map(a=>({href:a.getAttribute("href"),target:a.getAttribute("target"),rel:a.getAttribute("rel")||""})),
     relatedNewsLinks:[...(d?.querySelectorAll(".rn-block a[href]")||[])].map(a=>a.getAttribute("href")),
     provenanceText:d?.querySelector(".befn-pro-body")?.textContent||"",
     rect:rect&&{left:rect.left,right:rect.right,width:rect.width},
@@ -285,12 +287,16 @@ async function checkProfile(page,profile,screen){
     // under the record (".befn-pa-meta": stage · Unbeaten · Age N), or "Title contender" on the Honours ranking row
     // instead. The older pills are still read where a page has them.
     renderedClassification:[d?.querySelector(".befn-pa-pills")?.textContent,d?.querySelector(".befn-pa-meta")?.textContent].filter(Boolean).join(" "),
+    // Owner, 5 Dec 2026: the Fighters hub form badges ("On fire", "Cooling"...) share that line and are not stages, and
+    // "Contender" is not repeated beside an official rank or a UFC title in Honours, which then stands for it.
     formStage:(()=>{
      const pill=d?.querySelector(".befn-pa-pills .befn-form-chip")?.textContent?.trim();
      if(pill)return pill;
-     const first=(d?.querySelector(".befn-pa-meta")?.textContent||"").split("·")[0].trim();
-     if(first&&!/^(Unbeaten|Age \d+)$/.test(first))return first;
-     return /Title contender/.test(d?.querySelector(".befn-hon-status.is-rank")?.textContent||"")?"Title contender":"";
+     const first=(d?.querySelector(".befn-pa-meta")?.textContent||"").split("·").map(x=>x.trim())
+      .find(x=>x&&!/^(Unbeaten|Age \d+|On fire|Cooling|Inactive risk|Out injured)$/.test(x));
+     if(first)return first;
+     if(/Title contender/.test(d?.querySelector(".befn-hon-status.is-rank")?.textContent||""))return "Title contender";
+     return d?.querySelector(".befn-hon-status.is-rank,.befn-hon-status.is-former,.befn-hon-status.is-champion")?"Contender":"";
     })(),
     // Scoring rule book (28 Nov 2026): a fighter with 1-2 measured fights says "Not rated yet" with the count to 3;
     // any other "Not rated" is still a placeholder.
@@ -374,12 +380,13 @@ async function checkProfile(page,profile,screen){
   // On mobile all outcome/method fields must fit within the dialog itself,
   // not merely exist in the DOM beyond the right-hand edge of the viewport.
   if(screen==="mobile"&&profile.latest.length){
-   // Design A: the full fight cards (with round by round) are under the Fights tab; the Overview has compact rows.
+   // Design A: the full fight cards (with round by round) are under the Fights tab. Since 5 Dec 2026 (owner: no
+   // repeats) the Overview has no fight rows; the hero's last-five tiles lead to the Fights tab, so they must fit.
    const overview=await page.evaluate(()=>{
     const dialog=document.querySelector("#fighterDialog"),edge=dialog.getBoundingClientRect();
-    return [...dialog.querySelectorAll(".befn-pa-panel[data-pa-panel=overview] .befn-pa-fight")].map(row=>{
+    return [...dialog.querySelectorAll(".befn-pa-panel[data-pa-panel=overview] .befn-pa-fight, .befn-pa-side .befn-pa-tile")].map(row=>{
      const r=row.getBoundingClientRect();
-     return r.width>4&&r.left>=edge.left-5&&r.right<=edge.right+5&&!!row.querySelector(".befn-pa-chip")?.textContent.trim();
+     return r.width>4&&r.left>=edge.left-5&&r.right<=edge.right+5&&!!(row.querySelector(".befn-pa-chip")||row).textContent.trim();
     });
    });
    assert(overview.length&&overview.every(Boolean),"mobile Overview recent fights must fit without sideways scrolling");

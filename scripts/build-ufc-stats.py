@@ -1421,8 +1421,10 @@ def build(as_of: dt.date, out_dir: Path | None, parity_out: Path | None = None, 
     write_departed_profiles(out_dir, per_fighter, computed, fights, weight_labels, as_of)
     totals["countryGoat"] = build_country_goat(out_dir, per_fighter, computed, ratings, fights, weight_labels)
     (out_dir / "totals.json").write_text(json.dumps(totals, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
-    (out_dir / "alltime.json").write_text(json.dumps(build_alltime(per_fighter, computed, fights, weight_labels, as_of),
-                                                     separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    alltime = build_alltime(per_fighter, computed, fights, weight_labels, as_of)
+    (out_dir / "alltime.json").write_text(json.dumps(alltime, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    (out_dir / "records.json").write_text(json.dumps(build_profile_records(alltime), separators=(",", ":"),
+                                                     ensure_ascii=False), encoding="utf-8")
     write_former_search_index(out_dir, as_of)
     return index
 
@@ -2046,6 +2048,39 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
         "facts": build_facts(fighters, {"career": [r[:3 + len(TOTAL_STATS)] + r[-3:] for r in totals]}, {"career": rows},
                              as_of, pool="alltime") + highs_facts(fighters, highs),
     }
+
+
+# All-time records on profiles (owner, 5 Dec 2026: "merab would have overall record for takedowns as well right? all
+# time?"): each fighter's top-3 places on the All-time career totals boards since UFC 28, taken from alltime.json and
+# ranked as those boards rank them (more first; an equal total goes to more fights; equal both, a shared place). A small
+# file, so a profile need not download alltime.json. Only totals of what a fighter did, never losses or damage taken.
+RECORD_TOTALS = ("winsTotal", "koWinsTotal", "subWinsTotal", "sigLandedTotal", "knockdownsTotal", "takedownsTotal",
+                 "controlTotal")
+RECORD_TOP = 3
+
+
+def build_profile_records(alltime: dict) -> dict:
+    """data/ufc-stats/records.json: {slug: [[stat id, all-time place, total], ...]} for places 1 to RECORD_TOP."""
+    fields, fighters = alltime["totalFields"], alltime["fighters"]
+    stats = {s["id"]: s for s in alltime.get("totalStats") or []}
+    n_col, out = fields.index("fights"), {}
+    for stat in RECORD_TOTALS:
+        if stat not in fields or stat not in stats:
+            continue
+        col = fields.index(stat)
+        rows = sorted((r for r in alltime["totals"] if (r[col] or 0) > 0),
+                      key=lambda r: (-r[col], -(r[n_col] or 0), fighters[r[0]][1]))
+        rank, prev = 0, None
+        for i, r in enumerate(rows):
+            key = (r[col], r[n_col])
+            if key != prev:
+                rank, prev = i + 1, key
+            if rank > RECORD_TOP:
+                break
+            out.setdefault(fighters[r[0]][0], []).append([stat, rank, r[col]])
+    return {"schema": SCHEMA, "asOf": alltime["asOf"], "from": alltime["from"], "top": RECORD_TOP,
+            "stats": {s: {"label": stats[s]["label"], "unit": stats[s]["unit"]} for s in RECORD_TOTALS if s in stats},
+            "fighters": dict(sorted(out.items()))}
 
 
 RETIRED_RATINGS = DATA / "ufc-retired-ratings.json"

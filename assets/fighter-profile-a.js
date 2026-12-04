@@ -255,21 +255,36 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
    if(t&&(t.current||t.former.length))status={...(status||{type:"none"}),titles:t};
    // BMF title (owner, 3 Dec 2026): its own row with the BMF belt, after the UFC titles.
    if(ins.bmf&&Array.isArray(ins.bmf.reigns)&&ins.bmf.reigns.length)status={...(status||{type:"none"}),bmf:ins.bmf};
-   if(stage&&!(status&&status.contender))meta.push(stage.text);
+   // Owner, 5 Dec 2026 ("avoid duplication"): "Contender" says nothing a title or official rank row in Honours does not.
+   const placed=status&&(status.type==="rank"||status.type==="champion"||status.titles);
+   if(stage&&!(status&&status.contender)&&!(placed&&stage.text==="Contender"))meta.push(stage.text);
+   // The Fighters hub's form badges ("On fire", "Cooling"), so the profile says what the leaderboards say.
+   for(const b of ins.badges||[])meta.push(b);
    if(unbeaten.length)meta.push("Unbeaten");
    for(const p of ins.pills)if(/^Age \d+$/.test(p.text))meta.push(p.text);
    pills=[];
   }
+  // Owner, 5 Dec 2026: the UFC record sits beside the pro record in the hero ("21‚Äì6 pro record ¬∑ 14‚Äì4 UFC") instead of
+  // repeating the record in a tile.
+  const ufcRec=ufc?ins.keyNumbers.find(k=>/^UFC record/.test(k.label)):null;
+  const ufcRecText=ufcRec&&rec&&ufcRec.value!==rec.text?ufcRec.value+" UFC"+(/since 2000/.test(ufcRec.label)?" since 2000":""):"";
   const next=nextFightFor(slug,kind,x.upcoming,today);
   const formRows=recent.filter(r=>r.outcome);
   const form=formRows.map(r=>r.outcome),formMethods=formRows.map(r=>r.method||"");
-  // Key numbers: four at most, each only when the data holds it.
+  // Key numbers: four at most, each only when the data holds it. The record is in the hero, so never a tile.
+  // UFC: leaderboard placings first (keysHTML), and a key number a placing already shows is left out.
   let keys=[];
-  if(ufc)keys=ins.keyNumbers.slice(0,4);
+  // All-time records first (owner, 5 Dec 2026), then the current boards; four tiles at most.
+  const records=ufc&&Array.isArray(ins.records)?ins.records.map(r=>({...r,record:true})):[];
+  const placings=records.concat(ufc&&Array.isArray(ins.placings)?ins.placings:[]).slice(0,4);
+  if(ufc){
+   const placed=new Set(placings.map(p=>p.id));
+   const KEY_ID={"Finish rate":"finishRate","Rounds won on the cards":"roundWinRate"};
+   keys=ins.keyNumbers.filter(k=>!/^UFC record/.test(k.label)&&!placed.has(KEY_ID[k.label])).slice(0,Math.max(0,4-placings.length));
+  }
   else{
-   if(rec)keys.push({value:rec.text,label:/^UFC record/.test(recordLabel)?recordLabel:"Pro record"});
    if(rec&&rec.kos!==null&&rec.w>0)keys.push({value:Math.round(rec.kos/rec.w*100)+"%",label:"KO rate"});
-   if(form.length>1)keys.push({value:winLoss(form),label:"Last "+form.length+" fights"});
+   // No "Last N fights" tile: the hero's Recent form already shows it (owner, 5 Dec 2026).
    const finishes=recent.filter(r=>r.outcome==="W"&&/\b(?:t?ko|knockout|submission|stoppage|rtd)\b/i.test(r.method)).length;
    if(form.length>1&&f.basic)keys.push({value:String(finishes),label:"Wins inside the distance, last "+form.length});
    if(belts.length)keys.push({value:String(belts.length),label:belts.length===1?"Title held":"Titles held"});
@@ -291,7 +306,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
   return {kind,ufc,basic:!!f.basic,name:f.name,slug,promotion,division,
    crumb:[kind==="boxing"?"Boxing":"MMA",kind==="boxing"?"":promotion,division].filter(Boolean).join(" ¬∑ "),
    eyebrow:[kind==="boxing"?"Boxing":promotion||"MMA",division].filter(Boolean).join(" ¬∑ "),
-   record:rec?rec.text:"",recordSmall:rec&&rec.kos!==null?rec.kos+" KOs":rec?recordLabel:"",
+   record:rec?rec.text:"",recordSmall:rec&&rec.kos!==null?rec.kos+" KOs":rec?recordLabel+(ufcRecText?" ¬∑ "+ufcRecText:""):"",placings,
    pills,status,meta,next,rating:ufc?ins.rating:null,ratingHistory:ufc?ins.ratingHistory:null,careerHighs:ufc?ins.careerHighs||null:null,atPeak:ufc?ins.atPeak||null:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
    keyNumbers:keys,recent,fights,skills:ufc?ins.skills:(ins&&ins.ratings||[]).map(r=>({label:r.label,score:r.score})),
    credentials:ins&&ins.credentials||"",about};
@@ -323,9 +338,17 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
    (full&&r.record?'<small>Record after: '+esc(r.record)+'</small>':'')+'</span>'+
    (r.band?'<em class="befn-pa-band is-'+esc(r.band.toLowerCase())+'">'+esc(r.band)+' opponent</em>':'')+'</li>';
  }
+ // The last five lead to the Fights tab (owner, 5 Dec 2026: the separate "Latest fight" box repeated them), when there is one.
+ const hasFightsTab=m=>m.ufc||m.fights.length>1;
+ function formWrapHTML(m,chips){
+  if(!chips)return "";
+  const label='<span class="befn-pa-formlabel">'+esc(m.formLabel)+(hasFightsTab(m)?' <b aria-hidden="true">‚Ä∫</b>':'')+'</span>';
+  return hasFightsTab(m)?'<button type="button" class="befn-pa-formwrap is-link" data-pa-tab="fights" aria-label="'+esc(m.formLabel+", newest first: "+m.form.map((o,i)=>tileWords(o,(m.formMethods||[])[i])).join(", ")+". Open all fights")+'">'+chips+label+'</button>':
+   '<div class="befn-pa-formwrap">'+chips+label+'</div>';
+ }
  function sideHTML(m){
   if(!m.rating&&!m.form.length)return "";
-  const chips=m.form.length?'<div class="befn-pa-form" role="img" aria-label="'+esc(m.formLabel+", newest first: "+m.form.map((o,i)=>tileWords(o,(m.formMethods||[])[i])).join(", "))+'">'+m.form.map((o,i)=>tile(o,(m.formMethods||[])[i])).join("")+'</div>':"";
+  const chips=m.form.length?'<span class="befn-pa-form" role="img" aria-label="'+esc(m.formLabel+", newest first: "+m.form.map((o,i)=>tileWords(o,(m.formMethods||[])[i])).join(", "))+'">'+m.form.map((o,i)=>tile(o,(m.formMethods||[])[i])).join("")+'</span>':"";
   if(m.rating){
    const r=m.rating,who=r.pool==="women"?"woman":"man",group=r.pool==="women"?"women":r.pool==="men"?"men":"fighters";
    // Scoring rule book (owner, 28 Nov 2026): the rating is the chance to beat an average UFC fighter of the same sex;
@@ -333,7 +356,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
    if(r.provisional)return '<aside class="befn-pro-score befn-pa-score is-unrated" aria-label="BEFN rating"><span class="befn-pa-label">BEFN rating</span>'+
     '<div class="befn-pa-scoreline"><strong class="befn-v3-score befn-pa-notyet">Not rated yet</strong>'+
     '<p class="befn-pa-standing">'+esc(Number.isInteger(r.fights)?r.fights:0)+' of 3 UFC fights with full statistics</p></div>'+
-    (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
+    formWrapHTML(m,chips)+'</aside>';
    // One score (owner, 29 Nov 2026: "Gane is an 80"): the BEFN rating as a whole number out of 100, with the fighter's
    // place in their division under it. What the number means is in "How the rating works", not repeated here.
    // One decimal (owner, 29 Nov 2026): whole numbers left many fighters looking tied.
@@ -349,7 +372,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
      '<p class="befn-pa-standing">Reached '+esc(monthYear(hi[1]))+'</p>'+
      // Owner, 3 Dec 2026: the peak only ("rather than have their scores at retirement"); the final score stays on the chart.
      (m.atPeak&&m.atPeak.rank?'<p class="befn-pa-standing befn-pa-divrank"><b>#'+esc(m.atPeak.rank)+' of '+esc(m.atPeak.rankOf)+' rated UFC '+(r.pool==="women"?"women":"men")+' then</b></p>':'')+'</div>'+
-     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
+     formWrapHTML(m,chips)+'</aside>';
    }
    if(r.retired){
     const hi=m.careerHighs&&m.careerHighs.score;
@@ -357,17 +380,17 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
      '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(score)+'<small>/100</small></strong>'+
      (r.asOfFight?'<p class="befn-pa-standing">After '+esc(monthYear(r.asOfFight))+'</p>':'')+
      (hi?'<p class="befn-pa-standing befn-pa-divrank"><b>Career high '+esc((+hi[0]).toFixed(1))+' ¬∑ '+esc(monthYear(hi[1]))+'</b></p>':'')+'</div>'+
-     (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
+     formWrapHTML(m,chips)+'</aside>';
    }
    return '<aside class="befn-pro-score befn-pa-score" aria-label="BEFN score '+esc(score)+' out of 100"><span class="befn-pa-label">BEFN score'+(Number.isInteger(r.fights)&&r.fights<5?' ¬∑ <em class="befn-early">Early</em>':'')+'</span>'+
     '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(score)+'<small>/100</small></strong>'+
     (r.divRank&&r.divOf&&m.division?'<p class="befn-pa-standing befn-pa-divrank"><b>#'+esc(r.divRank)+' of '+esc(r.divOf)+' '+esc(divWord(m.division,true))+'</b></p>':'')+
     (Number.isInteger(r.fights)&&r.fights<5?'<p class="befn-pa-standing befn-pa-early-note">Early: '+esc(r.fights)+' UFC fights with full statistics, so it can move more</p>':'')+'</div>'+
-    (chips?'<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div>':'')+'</aside>';
+    formWrapHTML(m,chips)+'</aside>';
   }
   return '<aside class="befn-pro-score befn-pa-score is-form" aria-label="Recent form"><span class="befn-pa-label">Recent form</span>'+
    '<div class="befn-pa-scoreline"><strong class="befn-v3-score">'+esc(winLoss(m.form))+'</strong></div>'+
-   '<div class="befn-pa-formwrap">'+chips+'<p class="befn-pa-formlabel">'+esc(m.formLabel)+'</p></div></aside>';
+   formWrapHTML(m,chips)+'</aside>';
  }
  function pillsHTML(m,h){
   // A current champion keeps the word "Champion" beside the belt: the belt alone read as a weight class (MMA panel, 29 Nov 2026).
@@ -391,8 +414,24 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
    (card||n.division?'<p class="befn-pa-next-card">'+esc([card,n.division].filter(Boolean).join(" ¬∑ "))+'</p>':'')+
    '</section>';
  }
+ // Leaderboard placings (owner, 5 Dec 2026: "incorporate some of the leaderboards info"): a statistics board, UFC career,
+ // where the fighter is top 10 in their division or the whole UFC, as a tile that opens that board on the Analysis page.
+ function placeHTML(p){
+  // An all-time record: its place among every UFC fighter since 2000, opening the All-time board.
+  if(p.record)return '<a class="befn-pa-place is-record" href="#analysis" data-board-division="all" data-board-scope="alltime" data-board-metric="'+esc(p.id)+'"'+
+   ' aria-label="'+esc("#"+p.rank+" all-time, "+p.label+", "+p.value+" since "+p.since+". Open the leaderboard")+'">'+
+   '<b>#'+esc(p.rank)+'<em>All-time</em></b><span>'+esc(p.label)+'</span><small>'+esc(p.value+(p.since?" ¬∑ since "+p.since:""))+'</small></a>';
+  const inDiv=p.div&&p.div.rank<=10,head=inDiv?p.div:p.all;
+  const scope=inDiv?(p.divName||"Division"):"All UFC";
+  const also=inDiv&&p.all&&p.all.rank<=25?"#"+p.all.rank+" in the UFC":"";
+  return '<a class="befn-pa-place" href="#analysis" data-board-division="'+esc(inDiv?p.division:"all")+'" data-board-metric="'+esc(p.id)+'"'+
+   ' aria-label="'+esc("#"+head.rank+" "+scope+", "+p.label+(also?", "+also:"")+". Open the leaderboard")+'">'+
+   '<b>#'+esc(head.rank)+'<em>'+esc(scope)+'</em></b><span>'+esc(p.label)+'</span>'+
+   '<small>'+esc([head.value,also].filter(Boolean).join(" ¬∑ "))+'</small></a>';
+ }
  function keysHTML(m){
-  return m.keyNumbers.length?'<div class="befn-pa-keys">'+m.keyNumbers.map(k=>'<div><b>'+esc(k.value)+'</b><span>'+esc(k.label)+'</span></div>').join("")+'</div>':"";
+  const tiles=(m.placings||[]).map(placeHTML).concat(m.keyNumbers.map(k=>'<div><b>'+esc(k.value)+'</b><span>'+esc(k.label)+'</span></div>'));
+  return tiles.length?'<div class="befn-pa-keys">'+tiles.join("")+'</div>':"";
  }
  function skillsHTML(m){
   if(!m.skills.length)return "";
@@ -417,10 +456,11 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
   const sg=v=>(v>0?'+':v<0?'‚àí':'¬±')+Math.abs(v).toFixed(1);
   const row=(l,v,n)=>'<div class="befn-pa-bu"><span>'+esc(l)+'</span><b>'+esc(v)+'</b><small>'+esc(n)+'</small></div>';
   return '<section class="befn-pa-sec befn-pa-build"><h3>How the rating is built</h3>'+
-   row('Results and skills',p.base.toFixed(1)+'%','Who they beat and how, and their measured striking, wrestling and grappling')+
+   row('Results and skills',p.base.toFixed(1),'Who they beat and how, and their measured striking, wrestling and grappling')+
    row('Age',sg(p.age),'Fighters past 31 win less often than their record suggests; younger ones more')+
    row('Height',sg(p.height),'Taller or shorter than the average in the division')+
-   '<div class="befn-pa-bu is-total"><span>BEFN rating</span><b>'+esc(p.total.toFixed(1))+'%</b></div>'+
+   // One name and one unit (owner, 5 Dec 2026): the hero's "BEFN score 80.2/100", not "BEFN rating 80.2%".
+   '<div class="befn-pa-bu is-total"><span>BEFN score</span><b>'+esc(p.total.toFixed(1))+'<small>/100</small></b></div>'+
    '<details class="befn-pa-why"><summary>Why this number moves without a fight</summary><p>Every rating is re-measured each week against the whole roster. '+
    'A year or more out of the cage pulls a rating back toward average, the age effect grows each birthday, and new results for past opponents change what beating them was worth.</p></details></section>';
  }
@@ -481,11 +521,13 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
    '<ul class="befn-sr">'+pts.map((p,i)=>'<li>'+esc(monthYear(p[0]))+': '+esc(p[1].toFixed(1))+(data[i][5]?', '+esc(data[i][5]):'')+(p[2]?'':' (not yet rated)')+'</li>').join("")+'</ul></section>';
  }
  function overviewHTML(m,h){
-  // One latest fight; the rest are a tap away on the Fights tab (owner, 28 Nov 2026: no double-up).
-  const more=fightsPanelHTML(m,h)?'<button type="button" class="befn-pa-more" data-pa-tab="fights">All fights ‚Ä∫</button>':"";
-  const fights=m.recent.length?'<section class="befn-pa-sec befn-pa-recent"><h3>Latest fight'+more+'</h3><ul class="befn-pa-fights">'+fightRow(m.recent[0],h)+'</ul></section>':"";
-  const skills=buildHTML(m)+highsHTML(m)+skillsHTML(m);
-  return keysHTML(m)+historyHTML(m)+(fights||skills?'<div class="befn-pa-two'+(fights&&skills?'':' is-one')+'">'+fights+skills+'</div>':"");
+  // Owner, 5 Dec 2026 ("avoid duplication of information"): with a Fights tab the last five in the hero lead there, so
+  // no "Latest fight" box; it stays only for a profile whose one fight has no tab of its own. "How the rating is
+  // built" is on the Stats tab. Score chart and percentiles side by side on a wide screen.
+  const fights=m.recent.length&&!fightsPanelHTML(m,h)?'<section class="befn-pa-sec befn-pa-recent"><h3>Latest fight</h3><ul class="befn-pa-fights">'+fightRow(m.recent[0],h)+'</ul></section>':"";
+  const hist=historyHTML(m),skills=highsHTML(m)+skillsHTML(m);
+  const parts=[hist,fights,skills].filter(Boolean);
+  return keysHTML(m)+(parts.length?'<div class="befn-pa-two'+(parts.length>1?'':' is-one')+'">'+parts.join("")+'</div>':"");
  }
  const overviewNewsHTML=h=>h.newsOne?'<div class="befn-pa-news1">'+h.newsOne+(h.news&&h.news!==h.newsOne?'<button type="button" class="befn-pa-more" data-pa-tab="news">All news ‚Ä∫</button>':"")+'</div>':"";
  // The Overview is redrawn as data arrives, so the credentials (assets/fighter-credentials.js, owner 30 Nov 2026: on the
@@ -502,7 +544,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
  // The whole dialog body. h: {portrait, src, news, newsOne, belts, reign}.
  function shellHTML(f,m,h){
   const panels={overview:overviewPanelHTML(m,h),fights:fightsPanelHTML(m,h),
-   stats:(m.ufc||!m.basic?'<div class="befn-pa-deep" data-pa-deep="stats"></div>':""),
+   stats:(m.ufc||!m.basic?'<div data-pa-build>'+buildHTML(m)+'</div><div class="befn-pa-deep" data-pa-deep="stats"></div>':""),
    news:h.news||""};
   return '<div class="befn-pro befn-pa" data-pa-kind="'+esc(m.kind)+'" data-pa-id="'+esc(f.id)+'">'+
    '<div class="befn-pro-bar befn-pa-bar"><button type="button" class="befn-pro-back befn-pa-back" data-close-fighter>‚Üê Back</button>'+
@@ -539,7 +581,8 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
   return g?'<p class="befn-pa-gym">Trains at: <b>'+g.map(esc).join(", ")+'</b></p>':"";
  }
  function whoHTML(m,h){
-  return '<small class="befn-pro-eyebrow befn-pa-eyebrow">'+esc(m.eyebrow)+'</small><h2 data-profile-name>'+esc(m.name)+'</h2>'+
+  // No eyebrow (owner, 5 Dec 2026): the top bar already names the sport, promotion and division.
+  return '<h2 data-profile-name>'+esc(m.name)+'</h2>'+
    (m.record?'<div class="befn-pa-record"><strong>'+esc(m.record)+'</strong><span>'+esc(m.recordSmall)+'</span></div>':'')+
    pillsHTML(m,h)+metaHTML(m)+gymHTML(m);
  }
@@ -688,7 +731,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
   heroFlag(hero,f,m,pic);
   pa.dataset.paCrumb=m.crumb;pa.querySelector(".befn-pa-crumb").textContent=m.crumb;
   // Overview and the plain Fights list follow the model too.
-  for(const [sel,html] of [['[data-pa-ov]',overviewHTML(m,h)],['[data-pa-ov-news]',overviewNewsHTML(h)]]){
+  for(const [sel,html] of [['[data-pa-ov]',overviewHTML(m,h)],['[data-pa-ov-news]',overviewNewsHTML(h)],['[data-pa-build]',buildHTML(m)]]){
    const ov=pa.querySelector(sel);
    if(ov&&ov.dataset.paHtml!==html){ov.innerHTML=html;ov.dataset.paHtml=html;}
   }
@@ -838,6 +881,10 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
    // "All credentials" in the Honours list: the Credentials section on the Overview.
    const creds=b.hasAttribute("data-pa-open-creds")&&pa.querySelector("[data-befn-credentials]");
    if(creds)creds.scrollIntoView({block:"start"});
+  });
+  // Leaderboard placings need data/ufc-stats/leaderboards.json: an open profile redraws its tiles when it arrives.
+  if(typeof root.addEventListener==="function")root.addEventListener("befn:boards",()=>{
+   const d=root.document.querySelector("#fighterDialog[open]");if(d&&d.querySelector(".befn-pa"))layout(d);
   });
   root.document.addEventListener("keydown",e=>{
    const tab=e.target.closest&&e.target.closest('#fighterDialog .befn-pa-tabs [role="tab"]');
