@@ -242,7 +242,8 @@ async function checkProfile(page,profile,screen){
     // 2026-11-25: "a 'Source' link" on every result); they are checked on their own below.
     // The Credentials section's per-claim source links (assets/fighter-credentials.js) are shown by design too (owner
     // handover, 30 Nov 2026: "verified shows confidently with its source; claimed shows as claimed with its source").
-    publicLinks:[...(d?.querySelectorAll("a[href]")||[])].filter(a=>!a.closest(".rn-block")&&!a.matches("a.befn-am-source,.befn-cred-claims a")).map(a=>a.getAttribute("href")),
+    // In-site links (#fighter/... opponent links, #ufc/... pages) are not external research links.
+    publicLinks:[...(d?.querySelectorAll("a[href]")||[])].filter(a=>!a.closest(".rn-block")&&!a.matches("a.befn-am-source,.befn-cred-claims a")&&!a.getAttribute("href").startsWith("#")).map(a=>a.getAttribute("href")),
     amateurSourceLinks:[...(d?.querySelectorAll("a.befn-am-source,.befn-cred-claims a")||[])].map(a=>({href:a.getAttribute("href"),target:a.getAttribute("target"),rel:a.getAttribute("rel")||""})),
     relatedNewsLinks:[...(d?.querySelectorAll(".rn-block a[href]")||[])].map(a=>a.getAttribute("href")),
     provenanceText:d?.querySelector(".befn-pro-body")?.textContent||"",
@@ -270,13 +271,21 @@ async function checkProfile(page,profile,screen){
     })(),
     closeVisible:!!d?.querySelector("button#closeFighter"),
     // Design A: classification and the Fighters hub stage are pills under the record.
-    renderedClassification:d?.querySelector(".befn-pa-pills")?.textContent||"",
-    formStage:d?.querySelector(".befn-pa-pills .befn-form-chip")?.textContent||"",
+    // fighter-insights.js hides the "Established" stage until the fighter has a BEFN rating.
+    notRatedYet:/Not rated yet/.test(d?.querySelector(".befn-pa-score")?.textContent||""),
+    renderedClassification:[".befn-pa-pills",".befn-pa-meta",".befn-pa-honours"].map(s=>d?.querySelector(s)?.textContent||"").join(" "),
+    // The Form stage chip sits in the pills or, since the score panel redesign, beside the BEFN score.
+    // The Form stage was a chip in the pills; it is now the first item of the meta line ("Rising star · Unbeaten"),
+    // or "Title contender" in Honours for a ranked contender.
+    formStage:d?.querySelector(".befn-pa-pills .befn-form-chip")?.textContent||
+     ((d?.querySelector(".befn-pa-meta")?.textContent||"").split("·")[0].trim().match(/^(Champion|Title contender|Contender|Slipping|Rising star|Prospect|Breakout|Inactive|Established)$/)||[])[0]||
+     (d?.querySelector(".befn-pa-honours .befn-hon-status.is-rank b")?.textContent==="Title contender"?"Title contender":""),
     // Scoring rule book (28 Nov 2026): a fighter with 1-2 measured fights says "Not rated yet" with the count to 3;
     // any other "Not rated" is still a placeholder.
     placeholderText:["Not rated","No credentials listed","No title history listed","Unassessed"].filter(w=>
      (d?.innerText||"").replace(/Not rated yet(?=[\s\S]{0,120}of 3 UFC fights with full statistics)/g,"").includes(w)),
-    championshipBelt:!!d?.querySelector(".befn-title-belts"),
+    // A current champion's belt moved from the pills to Honours (#717); either place counts.
+    championshipBelt:!!d?.querySelector(".befn-title-belts,.befn-pa-honours .is-belt"),
     clippedElements:[...(d?.querySelectorAll(".befn-pro-card h3,.befn-pro-hero h2,.befn-pro-meter-head,.befn-profile-block h3,.befn-classifier-indices strong")||[])]
       .filter(x=>{const c=getComputedStyle(x);return (x.scrollWidth>x.clientWidth+5&&c.overflowX==="hidden")||
        (x.scrollHeight>x.clientHeight+5&&c.overflowY==="hidden")})
@@ -403,7 +412,7 @@ async function checkProfile(page,profile,screen){
    else if(details.formStage)
     assert(/^(Champion|Title contender|Contender|Slipping|Rising star|Prospect|Breakout|Inactive|Established)$/.test(details.formStage),
      "unknown Fighters hub stage: "+details.formStage);
-   else if(["Contender","Prospect"].includes(expectedCategory))
+   else if(["Contender","Prospect"].includes(expectedCategory)&&!details.notRatedYet)
     assert(details.renderedClassification.includes(expectedCategory),
      "algorithmically assigned contender/prospect label missing");
   }

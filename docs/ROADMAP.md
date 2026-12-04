@@ -3,15 +3,19 @@
 The owner's running list of what is waiting, agreed, or still open, so nothing is forgotten.
 Every Claude or Codex session should read this before starting work, and update it in the same PR when
 an item ships, is agreed or is dropped. Decisions and their reasons still go in `docs/design/DECISIONS.md`;
-this file only says where each thing is. Last updated 2026-12-04.
+this file only says where each thing is. Last updated 2026-12-05.
 
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
-| #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
-| #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
-| #737 | Photo swap: Dave Menne and Murilo Bustamante from the owner's Tapology pilot alternates; `photo-runner.py drop --replace` | Owner request 4 Dec; Tanner, Tank Abbott, Caol Uno keep their Sherdog photos. |
-| (this PR) | Live BEFN score counts certified UFC fights that have UFCStats round statistics (José Aldo 2011-2014); score-history charts rebuilt from the start | Owner request 4 Dec ("Count them"). |
+| #739 | Spec for the Country and All-time greats (GOAT) leaderboards; all 7 decisions ruled | Docs only; merge with or before #740. |
+| #740 | Country and GOAT leaderboards on MMA Analysis | Was red on 4 Dec: the Elijah Smith Form test (fixed by #746) and the profile-integrity "Top 10s view should show a card for every board" check; re-run CI and look at the second before merging. #744 has since added 1,967 country entries. |
+| #745 | Two more losing records on the UFC stats boards (time controlled by opponents, times taken down) | |
+| #743 | Draft. Now three changes: the Form test fix (already done by #746, so it conflicts), past UFC predictions with betting prices, and KO/TKO/SUB/DEC chips on every result | Grew after "Merge 743" was given for the test fix alone, so not merged; needs a rebase and the owner's look at the two features. Also lists possible card changes (Spivac vs Pinto, Pinas vs Ewert/Susurkaev). |
+| #747 | Draft. Form needs 3 UFC fights in 36 months (was 2): 176 fighters lose Form, six stages change | Owner: "Raise to 3 fights" (3 Dec), paused, then "Resume it" (4 Dec). |
+| (this PR) | Live profile check: stale selectors fixed (internal opponent links, the belt in Honours, the stage in the meta line); this roadmap brought up to date | |
+
+Merged 4-5 Dec 2026: #737 Menne and Bustamante photo swap; #738 BEFN score counts certified fights with round statistics; #741 every eligible UFC BEFN score since UFC 28; #742 flag SVGs for the new country codes; #744 country registry folded in (734 → 2,701 fighters); #746 Elijah Smith Form test re-baselined, which unblocked the hourly stats job. #696 and the Dependabot bumps #640–#644 were merged on 1 Dec.
 
 Merged 4 Dec 2026: #736 Stats boards on phones: swipe one full-width board at a time, with dots (owner: "Merge 736").
 
@@ -62,9 +66,12 @@ Merged 1 Dec 2026 (owner: "Merge 656", then "Merge all five"): #656 retired figh
 - **Fighter photos** (owner, 1 Dec): Sherdog added (owner holds Sherdog and Tapology rights); #703 adds 306 Sherdog photos. Still without a photo: 266 boxers (not on Sherdog; need more promoter press kits or the Wikipedia approval extended to boxing), 92 retired UFC, 52 other MMA, 26 active UFC (ESPN ids from the Mac or Tapology by hand). Tapology is never fetched automatically: its robots.txt blocks Claude and Anthropic crawlers.
 
 ## 3. Open questions for the owner
+- **Photo review #748** (Mac run of 4 Dec, review only): approve Enkh-Orgil Baatarkhuu and Amin Bouazza, and say whether to use the Wikimedia photos of Erislandy Lara, Murat Gassiev and Keith Thurman. ESPN has no headshot for Ahejiang Ailinuer, Meng Bo, Takaya Suzuki, Yilizhati Maimaitijiang or YoungJae Song.
+- **Live site lag** (found 4 Dec): the published site ran up to about 3 hours behind the saved headlines, Fight Talk and cards (Website refresh health target 45 min). Data commits reach Render only through `befn-render-deploy-recovery.yml`. Its `:31,:57` schedule ran about hourly on 4 Dec, and 7 of 26 runs deployed nothing because `main` moved during validation ("Deferred"). Fixing it changes the deploy gate, so it waits for the owner.
+- **Elijah Smith vs Toshiomi Kazama** (found 4 Dec): the profile shows "TKO R1 4:10" but `data/ufc-stats/fighters/elijah-smith.json` says KO. It is the one data failure left in the live profile check. It is certification data, so the fix goes through the certification job (AGENTS.md).
 - Not going ahead (owner, 1 Dec): picks, round scoring and fan ratings. The plan stays on the branch of research PR #663 (closed); nothing is built until the owner reopens it.
 - Answered 3 Dec: Sumo article photos are not used; the Japanese headlines stay on the approved Google News method (Yahoo! News Japan, Nikkan Sports, Sports Hochi and Google News block Claude crawlers; the publishers that allow it carry too few sumo stories to be worth a new collector).
 - Answered 1 Dec: interim-only champions get no belt; the retired marker stays "(r. 2022)"; the rounds-won minimum is 27 judge-rounds (three judged fights).
 
 ## 4. Old drafts to review or close
-None. Closed 1 Dec 2026 with the owner's OK: #95, #106, #109, #133, #196, #200, #207, #247, #410, #442, #495, #628, #654 (each with a note on why).
+None. Audit of 4 Dec: every closed, unmerged PR has a reason; #726's 59 cut-outs went in through #727, #728 and #720's aliases, and the rest were left out on purpose (DECISIONS, 3 Dec). The branches `photos/tapology-alternates-20261204` (settled by #737) and `photos/mac-run` (#748) are tracked. Closed 1 Dec 2026 with the owner's OK: #95, #106, #109, #133, #196, #200, #207, #247, #410, #442, #495, #628, #654 (each with a note on why).
