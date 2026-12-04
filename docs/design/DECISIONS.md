@@ -2,6 +2,10 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-04 — One UFC score history from UFC 28
+- Replay the saved UFC archive from 17 November 2000 for every fighter, using the existing eligibility rules and the rating pool on each event date. Record the chart point and career high from the same replay. The current score, rankings and prediction workflow use the live inputs. A chart's last fight shows the historical score from that night.
+- Verify both corners before applying UFCStats rounds. Where alternate spellings created two profiles for one fighter, combine their history and keep both profile links working. The weekly history job replays the full date range and checks that every eligible fighter and event date has a saved point. It refreshes the charts, departed ratings and career highs together.
+
 ## 2026-12-04 — Certified UFC fights with UFCStats round statistics now count in the live BEFN score
 - **Owner** (4 Dec 2026): "Why aldo not recorded before 2015?????", then "Jones fordt befn rating was in 2013??". Asked whether to count them, chose "Count them" over "Charts only" and "Leave as is".
 - **Why:** José Aldo's 2011-2014 title fights and the 2016 Edgar rematch came to BEFN through the certified results register; the live rating never counted register fights (decision of 3 Dec 2026, after rating all 3,774 history and result-only fights made predictions clearly worse), so his score and chart began at the McGregor loss in Dec 2015. 106 current fighters' charts started after their UFC debut (Chris Weidman: 2017).

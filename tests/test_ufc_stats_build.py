@@ -692,6 +692,26 @@ def test_rating_timeline_ends_at_todays_score():
     assert h["points"][-1] == ["2026-11-21", 70.0, 1, None, 0, None]
     assert len(same_day["points"]) == 1
 
+
+class ArchiveTimeline(unittest.TestCase):
+    def test_uses_snapshot_pool_and_ends_at_last_fight(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "timeline.json"
+            path.write_text(json.dumps({"basis": "ufc-archive", "fighters": {
+                "x": [["2005-10-07", 1700.0, 3, 1, "women"]],
+            }}))
+            saved, m.RATING_TIMELINE = m.RATING_TIMELINE, path
+            m._timeline.clear()
+            try:
+                h = m.rating_timeline("x", "men", [], ("2026-11-21", 90.0))
+            finally:
+                m.RATING_TIMELINE = saved
+                m._timeline.clear()
+        self.assertEqual(h["basis"], "ufc-archive")
+        self.assertEqual(h["peak"], ["2005-10-07", m.ufc_ratings.win_chance(1700.0, "women")])
+        self.assertEqual(len(h["points"]), 1)
+
+
 class KoTkoSplitTest(unittest.TestCase):
     """data/ko-tko-classifications.json splits the provider's lumped ko_tko into KO and TKO, bout by bout."""
 
@@ -880,6 +900,24 @@ class UfcHistory(unittest.TestCase):
         self.assertIsNone(f["rounds"][0]["a"]["groundTimeSec"], "position times stay missing, never zero")
         self.assertEqual(skipped["historyFilled"], 1)
 
+    def test_archive_rounds_require_both_corners(self):
+        held = self.fight()
+        held["resultSource"] = "certified-register"
+        skipped = {}
+        m.apply_history([held], skipped, self.history(self.record(b="Charlie Three")))
+        self.assertFalse(held["statsComplete"])
+        self.assertFalse(m.is_rated(m.side_view(held, "a")))
+        self.assertEqual(skipped["historyAmbiguous"], 1)
+
+    def test_verified_alias_and_second_corner_match(self):
+        held = self.fight(a="Alexander Romanov")
+        held["resultSource"] = "certified-register"
+        distractor = self.fight(b="Charlie Three", day="2010-05-02")
+        m.apply_history([held, distractor], {}, self.history(self.record(a="Alexandr Romanov")))
+        self.assertTrue(held["statsComplete"])
+        self.assertFalse(distractor["statsComplete"])
+        self.assertTrue(m.is_rated(m.side_view(held, "a")))
+
     def test_never_overwrites_measured_rounds_or_a_different_finish(self):
         held = self.fight(stats=True)
         held["rounds"] = ["kept"]
@@ -940,6 +978,14 @@ class UfcHistory(unittest.TestCase):
             self.record(a="Mike Davis", b="Hotel Eight", day="2018-01-01"), shared=["mikedavis"]))
         self.assertEqual(added, [])
         self.assertEqual(skipped["historyUnresolved"], 2)
+
+    def test_shared_mcdonald_name_requires_reviewed_bout_id(self):
+        known = self.record(a="Michael McDonald", day="2011-03-26", fightId="c67473192bda50d8")
+        unknown = self.record(a="Michael McDonald", day="2011-04-20", fightId="unreviewed")
+        skipped = {}
+        added = m.apply_history([], skipped, self.history(known, unknown, shared=["michaelmcdonald"]))
+        self.assertEqual([(f["date"], f["a"]["slug"]) for f in added], [("2011-03-26", "michael-mcdonald")])
+        self.assertEqual(skipped["historyUnresolved"], 1)
 
     def test_feeder_events_and_fights_before_ufc_28_are_left_out(self):
         added = m.apply_history([], {}, self.history(

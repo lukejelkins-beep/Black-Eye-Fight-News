@@ -1,7 +1,5 @@
 """scripts/build-ufc-retired-ratings.py: career highs, including the "fights as #1" counts per skill."""
 import importlib.util
-import json
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -20,20 +18,18 @@ def chance(rating, pool):
 
 
 class SkillLeaders(unittest.TestCase):
-    def write(self, folder, slug, eligible, pool, striking, results):
-        (folder / f"{slug}.json").write_text(json.dumps({"ratings": {
-            "eligible": eligible, "pool": pool,
-            "skills": {"striking": {"roster": 90, "score": striking}, "grappling": {"roster": 10}},
-            "results": {"percentile": 99, "score": results}}}))
+    def fighter(self, eligible, pool, striking, results):
+        return {"eligible": eligible, "pool": pool,
+                "skills": {"striking": {"roster": 90, "score": striking}, "grappling": {"roster": 10}},
+                "results": {"percentile": 99, "score": results}}
 
     def test_best_established_fighter_per_pool_and_skill_ties_share(self):
-        with tempfile.TemporaryDirectory() as t:
-            d = Path(t)
-            self.write(d, "a", True, "men", 99.5, 80)
-            self.write(d, "b", True, "men", 99.5, 90)
-            self.write(d, "c", False, "men", 99.9, 99)      # not established: never leads
-            self.write(d, "w", True, "women", 70, 60)
-            tops = m.skill_leaders(d)
+        tops = m.skill_leaders({
+            "a": self.fighter(True, "men", 99.5, 80),
+            "b": self.fighter(True, "men", 99.5, 90),
+            "c": self.fighter(False, "men", 99.9, 99),
+            "w": self.fighter(True, "women", 70, 60),
+        })
         self.assertEqual(tops[("men", "striking")], {"a", "b"})
         self.assertEqual(tops[("men", "results")], {"b"})
         self.assertEqual(tops[("men", "grappling")], {"a", "b"}, "the roster percentile stands in for a missing score")
@@ -53,6 +49,22 @@ class CareerHighs(unittest.TestCase):
     def test_without_leaders_no_skill_counts(self):
         h = m.career_highs([point("2015-01-01")], chance)
         self.assertFalse([k for k in h if k.endswith("One")])
+
+
+class ReplayCoverage(unittest.TestCase):
+    def test_event_index_uses_both_corners_regardless_of_current_profile(self):
+        fighters = m.fight_days([
+            {"date": "2000-11-17", "a": {"slug": "departed"}, "b": {"slug": "active"}},
+            {"date": "2000-11-17", "a": {"slug": "active"}, "b": {"slug": "another"}},
+        ])
+        self.assertEqual(fighters, {"2000-11-17": {"departed", "active", "another"}})
+
+    def test_missing_or_provisional_point_fails_for_an_eligible_event(self):
+        day = "2005-10-07"
+        expected = {("a", day)}
+        with self.assertRaisesRegex(ValueError, "1 missing"):
+            m.validate_coverage(expected, {"a": [[day, 1600, 3, 0, "men"]]})
+        self.assertEqual(m.validate_coverage(expected, {"a": [[day, 1600, 3, 1, "men"]]}), 1)
 
 
 if __name__ == "__main__":
