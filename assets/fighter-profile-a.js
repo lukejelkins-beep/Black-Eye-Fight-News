@@ -245,10 +245,11 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   let status=null;const meta=[];
   if(ufc){
    const stage=ins.pills.find(p=>p.stage||["Contender","Prospect"].includes(p.text));
-   const ranked=ins.pills.map(p=>/^UFC #(\d+)\s/.exec(p.text)).find(Boolean);
+   // The rank's own division ("UFC #4 Light Heavyweight"): a fighter who has moved up keeps his old ranking under it.
+   const ranked=ins.pills.map(p=>/^UFC #(\d+)\s(.*)$/.exec(p.text)).find(Boolean);
    const champ=ins.pills.some(p=>p.text==="Champion");
    if(champ)status={type:"champion",division};
-   else if(ranked)status={type:"rank",rank:+ranked[1],division,contender:!!stage&&stage.text==="Title contender"};
+   else if(ranked)status={type:"rank",rank:+ranked[1],division:ranked[2]||division,contender:!!stage&&stage.text==="Title contender"};
    // Former UFC titles (owner, 1 Dec 2026): first in Honours, under a current title and above a ranking.
    const t=ins.titles?titleLines(ins.titles.entry,ins.titles.fights,champ?ins.divisionSlug:""):null;
    if(t&&(t.current||t.former.length))status={...(status||{type:"none"}),titles:t};

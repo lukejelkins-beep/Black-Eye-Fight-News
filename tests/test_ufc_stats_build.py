@@ -174,6 +174,41 @@ class Divisions(unittest.TestCase):
         self.assertEqual((c["slug"], c["source"]), ("flyweight", "reviewed"))
         self.assertEqual(m.resolve_division("d", "Nobody", official, weight, reviewed)["slug"], None)
 
+    def test_moved_when_latest_and_next_bout_agree(self):
+        # Pereira (owner, 5 Dec 2026): official Light Heavyweight #4, last bout and next booking at heavyweight.
+        official = {"p": {"division": "light-heavyweight", "label": "Light Heavyweight", "rank": 4},
+                    "h": {"division": "lightweight", "label": "Lightweight", "rank": 4},
+                    "c": {"division": "bantamweight", "label": "Bantamweight", "champion": True}}
+        weight = {"p": {"division": "Heavyweight"}, "h": {"division": "Welterweight"}, "c": {"division": "Featherweight"}}
+        booked = {"p": "Heavyweight", "h": "Lightweight", "c": "Featherweight"}
+        p = m.resolve_division("p", "P", official, weight, {}, booked)
+        self.assertEqual((p["slug"], p["label"], p["source"]), ("heavyweight", "Heavyweight", "moved"))
+        # One fight up, booked back in the official division: stays. No booking at all: stays.
+        self.assertEqual(m.resolve_division("h", "H", official, weight, {}, booked)["slug"], "lightweight")
+        self.assertEqual(m.resolve_division("p", "P", official, weight, {}, {})["slug"], "light-heavyweight")
+        # A champion keeps the division of their belt.
+        self.assertEqual(m.resolve_division("c", "C", official, weight, {}, booked)["slug"], "bantamweight")
+
+    def test_next_booked_division_from_upcoming_cards(self):
+        doc = {"events": [
+            {"sport": "mma", "promotion": "UFC", "date": "2026-12-12", "bouts": [
+                {"fighters": ["Alex Pereira", "Sergei Pavlovich"], "division": "Heavyweight"},
+                {"fighters": ["Cat Weight", "Other"], "division": "Catch Weight (150 lb)"}]},
+            {"sport": "mma", "promotion": "UFC", "date": "2027-02-01", "bouts": [
+                {"fighters": ["Alex Pereira", "Someone"], "division": "Light Heavyweight"}]},
+            {"sport": "mma", "promotion": "PFL", "date": "2026-12-10", "bouts": [
+                {"fighters": ["Pfl Guy", "X"], "division": "Lightweight"}]},
+            {"sport": "mma", "promotion": "UFC", "date": "2026-11-01", "bouts": [
+                {"fighters": ["Past Guy", "Y"], "division": "Flyweight"}]}]}
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "cards.json"
+            path.write_text(json.dumps(doc), encoding="utf-8")
+            booked = m.next_booked_divisions(dt.date(2026, 12, 5), path)
+        # The earliest booking wins (Pereira: heavyweight, not the later light heavyweight one); no catch weights,
+        # other promotions or past cards.
+        self.assertEqual(booked, {"alex-pereira": "Heavyweight", "sergei-pavlovich": "Heavyweight",
+                                  "someone": "Light Heavyweight"})
+
     def test_dormant_official_division_yields_to_the_latest_bout(self):
         official = {"a": {"division": "womens-featherweight", "label": "Women's Featherweight", "dormant": True}}
         weight = {"a": {"division": "Women's Bantamweight"}}

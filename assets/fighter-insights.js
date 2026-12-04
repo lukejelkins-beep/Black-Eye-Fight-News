@@ -2310,6 +2310,10 @@
   const champion=stats?.champion===true||(isReviewedUfc(f)&&f.category==="Champion");
   if(champion)pills.push({text:"Champion",gold:true});
   else if(Number.isInteger(stats?.officialRank)&&stats.officialRank>0&&stats.division)pills.push({text:"UFC #"+stats.officialRank+" "+stats.division,gold:true});
+  // A fighter who has moved division (owner, 5 Dec 2026: Pereira) is unranked where he fights now; his official
+  // ranking keeps its own division ("UFC #4 Light Heavyweight"), never the new one.
+  else if(Number.isInteger(stats?.officialRanking?.rank)&&stats.officialRanking.rank>0&&stats.officialRanking.division)
+   pills.push({text:"UFC #"+stats.officialRanking.rank+" "+stats.officialRanking.division,gold:true});
   // Panel, 28 Nov 2026: "Established" beside "Not rated yet" read as a contradiction, so a fighter below the rating
   // minimum gets no Established stage pill (other stages, such as Prospect, still show).
   const notRatedYet=!!stats?.ratings&&stats.ratings.eligible===false;

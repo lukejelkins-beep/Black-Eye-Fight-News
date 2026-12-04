@@ -2,6 +2,12 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-05 — A fighter who has moved division is shown where he fights now
+
+Owner, 5 Dec 2026: "fix Pereira's division mismatch". His basic profile read Heavyweight and his UFC stats profile read "UFC · Light Heavyweight", Ranked #4, "#5 of 52 light heavyweights", while his last bout (Gane) and his next booking (Pavlovich, UFC 335) are at heavyweight. The official UFC roster still lists him at light heavyweight #4.
+
+Rule, in `scripts/build-ufc-stats.py` `resolve_division`: the official roster wins, unless the fighter's latest labelled UFC bout **and** their next booked UFC bout (`data/upcoming-cards.json`, a named division, not a catch weight) are both in another division, and they hold no belt. Then the profile, ratings pool and leaderboards use the new division (source `moved`), and `officialRank` is cleared there so no heavyweight board tags him "UFC #4". His profile file keeps `officialRanking: {rank: 4, division: "Light Heavyweight"}`, and Honours reads "Ranked #4 · UFC light heavyweight ranking". One fight up or down with nothing booked there (Holloway at welterweight, Usman at middleweight, Zhang at flyweight) is not a move. On today's data only Pereira moves; his BEFN score is then measured against heavyweights (76.4 → 75.9, #6 of 50 heavyweights). Historical and research rebuilds don't read bookings.
+
 ## 2026-12-05 — Live UFC profile check brought up to date with the approved profile
 - **Why:** "Verify live UFC fighter profiles" had failed on every run since 4 Dec. The site had not regressed; the check was stale against approved changes, and its wait was too short.
 - **Opponent links** (owner, 4 Dec: tap a name to reach the profile) are in-site `#fighter/<id>` links, not research links; the "no external research links" check now leaves them out. Every other link in the dialog is still refused.
