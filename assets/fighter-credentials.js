@@ -14,7 +14,8 @@
  const DIR='data/ufc-credentials-display/';
  const INDEX_URL='data/ufc-credentials-display/index.json?v=20261130-cr3';
  const VER='20261130-cr3';
- const HERO_MAX=3,CLAIM_FOLD=3,RESULT_FOLD=5;
+ // Everything under Details is already one tap away, so it is not folded again (owner, 5 Dec 2026).
+ const HERO_MAX=3,CLAIM_FOLD=99,RESULT_FOLD=99;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const safeURL=u=>/^https:\/\//i.test(u||'')?u:'';
  const slugify=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase()
@@ -163,22 +164,43 @@
    (reported.length?'<p class="befn-hon-sub">Reported, not verified</p>'+reported.map(honourRowHTML).join(''):'')+'</div>';
  }
  // full: drawn once every source has arrived; only then does a later redraw leave the rows alone.
+ // Owner, 5 Dec 2026 ("reduce the words"): the hero lists two honours at most and only settled ones; claimed lines
+ // are in the Credentials section, one tap away ("All credentials").
+ const HERO_HONOURS=2;
  function heroHTML(rec,legacy,slug,amateur,full=true){
-  return honoursHTML(heroItems(rec,legacy,amateur),' data-cred-hero="'+esc(slug||'')+'"'+(full?' data-cred-full':''));
+  // A claimed line stays when the roster holds its own source-linked credential for that sport (Joshua Van's BJJ),
+  // so a credential the profile has always shown does not vanish; it is still marked claimed.
+  const backed=new Set((legacy||[]).map(c=>LEGACY_DISCIPLINE[c.kind]).filter(Boolean));
+  return honoursHTML(heroItems(rec,legacy,amateur).filter(i=>!i.claimed||backed.has(i.kind)).slice(0,HERO_HONOURS),' data-cred-hero="'+esc(slug||'')+'"'+(full?' data-cred-full':''));
  }
 
+ // Owner, 5 Dec 2026: one tag, Verified or Claimed; the source links beside it show how many sources there are, so no
+ // "Single source" tag. A dispute or a check in progress still says so.
  function tagsHTML(c){
   const t=[c.status==='verified'?'<span class="befn-cred-tag is-verified">Verified</span>':'<span class="befn-cred-tag">Claimed</span>'];
   if(c.conflict)t.push('<span class="befn-cred-tag is-dispute">Sources disagree</span>');
   if(c.underReview)t.push('<span class="befn-cred-tag is-quiet">Being checked</span>');
-  if(c.singleSource)t.push('<span class="befn-cred-tag is-quiet">Single source</span>');
   return '<span class="befn-cred-tags">'+t.join('')+'</span>';
  }
  function claimHTML(c){
   const url=safeURL(c.url);
   const meta=[url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(c.source||'Source')+'</a>':esc(c.source||''),
-   c.year?String(c.year):'',c.claimed?'<em>claimed by this source</em>':''].filter(Boolean).join('<span aria-hidden="true"> · </span>');
+   c.year?String(c.year):''].filter(Boolean).join('<span aria-hidden="true"> · </span>');
   return '<li><p>'+esc(c.text)+'</p><small>'+meta+'</small></li>';
+ }
+ // Quick links to where a line comes from (owner, 5 Dec 2026: "people can find where they were claimed or verified"):
+ // the governing body's record first, then each outlet once. Three at most; the rest are under Details.
+ const SRC_LINKS=3;
+ function sourcesHTML(c){
+  const seen=new Set(),links=[];
+  const add=(name,url)=>{url=safeURL(url);const k=String(name||'').toLowerCase();if(!url||!k||seen.has(k))return;seen.add(k);links.push([name,url]);};
+  const official=c.results.find(r=>safeURL(r.source?.url));
+  if(official)add('Official result',official.source.url);
+  for(const x of c.claims)add(x.source||'Source',x.url);
+  if(!links.length)return '';
+  const shown=links.slice(0,SRC_LINKS),more=links.length-shown.length;
+  return '<span class="befn-cred-srcs">'+shown.map(([n,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(n)+'</a>').join('<span aria-hidden="true"> · </span>')+
+   (more>0?'<span aria-hidden="true"> · </span><span>+'+more+'</span>':'')+'</span>';
  }
  const fold=(items,n,html,word,list)=>{
   const shown=items.slice(0,n),rest=items.slice(n);
@@ -195,9 +217,17 @@
    fold(c.results,RESULT_FOLD,r=>am.rowHTML(r,{sport:mixed}),n=>n===1?'result':'results',x=>'<ol class="befn-am-list">'+x+'</ol>'):'';
   const claims=c.claims.length?(c.results.length?'<h4 class="befn-cred-sub">Reported by</h4>':'')+
    fold(c.claims,CLAIM_FOLD,claimHTML,n=>n===1?'source':'sources',x=>'<ol class="befn-cred-claims">'+x+'</ol>'):'';
-  return '<li class="befn-cred-row" data-cred-discipline="'+esc(c.key)+'" data-cred-status="'+esc(c.status)+'"'+(c.conflict?' data-cred-conflict':'')+'>'+
-   '<div class="befn-cred-head"><div>'+title+'</div>'+tagsHTML(c)+'</div>'+
-   (also.length?'<p class="befn-cred-also">'+also.map(esc).join(' · ')+'</p>':'')+results+claims+'</li>';
+  // Owner, 5 Dec 2026 ("reduce the words"): one line per discipline (what, Verified or Claimed, where from); the official
+  // results and what each outlet says are under Details.
+  const detail=results+claims;
+  const best=c.results.filter(r=>MEDAL.includes(r.medal)).sort((a,b)=>MEDAL.indexOf(a.medal)-MEDAL.indexOf(b.medal))[0];
+  const mark=best&&am?.placeHTML?am.placeHTML(best.medal,best.place):'';
+  // The whole line opens the details (a source link inside it still opens that source).
+  const line='<span class="befn-cred-head">'+mark+'<span class="befn-cred-what">'+title+'</span>'+tagsHTML(c)+
+   (detail?'<span class="befn-cred-chev" aria-hidden="true"></span>':'')+'</span>'+
+   (also.length?'<span class="befn-cred-also">'+also.map(esc).join(' · ')+'</span>':'')+sourcesHTML(c);
+  return '<li class="befn-cred-row is-compact" data-cred-discipline="'+esc(c.key)+'" data-cred-status="'+esc(c.status)+'"'+(c.conflict?' data-cred-conflict':'')+'>'+
+   (detail?'<details class="befn-cred-detail"><summary>'+line+'</summary><div class="befn-cred-body">'+detail+'</div></details>':line)+'</li>';
  }
  function noticeHTML(rec){
   const n=[];
@@ -224,8 +254,9 @@
   return '<section class="befn-cred-card befn-pa-sec" data-befn-credentials data-cred-slug="'+esc(rec?.slug||'')+'">'+
    '<h3>Credentials</h3>'+noticeHTML(rec)+
    '<ol class="befn-cred-rows">'+cards.map(cardHTML).join('')+'</ol>'+
-   '<p class="befn-cred-key"><b>Verified</b> official results, a governing body’s records, or two independent outlets. '+
-   '<b>Claimed</b> one outlet, or a source that is not independent.</p>'+
+   // What Verified and Claimed mean goes to "About this profile" (owner, 5 Dec 2026: fewer words on the page).
+   '<p data-pa-about hidden>Credentials: Verified means official results, a governing body’s records, or two independent outlets; '+
+   'Claimed means one outlet, or a source that is not independent.</p>'+
    // Verification wording is staff text: the profile moves it to "About this profile" (DIRECTION rule 6).
    (results?'<p data-pa-about hidden>Official results: only results checked against the governing body’s own records appear, each with its source.</p>':'')+
    '</section>';
