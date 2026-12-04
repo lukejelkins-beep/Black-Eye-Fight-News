@@ -62,6 +62,9 @@
 #main .fa-rank{font:800 16px var(--display,'Oswald',sans-serif);width:22px;color:#b3001b}
 #main .fa-def-n{flex:1;min-width:0}#main .fa-def small,#main .fa-ub small{display:block;color:var(--mute);font-size:12px}
 #main .fa-def em{font:800 22px var(--display,'Oswald',sans-serif);font-style:normal}
+/* UFC title records (owner, 4 Dec 2026): names are plain links to the profile. */
+#main .fa-def a{color:inherit;text-decoration:none;text-underline-offset:3px}
+#main .fa-def a:hover,#main .fa-def a:focus-visible{text-decoration:underline}
 #main .fa-ub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 #main .fa-ub>a{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
 #main .fa-ub b{font-size:14px}

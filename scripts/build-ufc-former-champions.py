@@ -28,6 +28,8 @@ OUT = ROOT / "data/ufc-former-champions.json"
 ALLTIME = ROOT / "data/ufc-stats/alltime.json"
 PAGE = "List_of_UFC_champions"
 API = f"https://en.wikipedia.org/w/api.php?action=parse&page={PAGE}&prop=text&format=json&formatversion=2"
+# The page endpoint: same tables, used when the API refuses (it rate-limits shared addresses).
+REST = f"https://en.wikipedia.org/api/rest_v1/page/html/{PAGE}"
 UA = "BEFN-champion-list/1.0 (one page; python)"
 DIVISIONS = {  # section anchor -> (division slug as in the stats build, label)
     "Heavyweight_Championship": ("heavyweight", "Heavyweight"),
@@ -68,27 +70,54 @@ def parse_date(s: str):
             return None
 
 
+def reign_days(cell: str):
+    """'385 days' -> (385, False); '896 days (1,281 days)' -> (896, False); '80 days (incumbent)' -> (80, True);
+    '? days' or '—' -> (None, False). The first number is this reign; a bracketed one is the fighter's total."""
+    m = re.match(r"\s*([\d,]+)\s*days?", cell)
+    return (int(m.group(1).replace(",", "")) if m else None), "incumbent" in cell.lower()
+
+
+def defences_in(cell: str) -> int:
+    """'1. def. A at UFC 1 on ... 2. def. B ...' -> 2. A no contest ('NC. vs. ...') is not a defence."""
+    return len(re.findall(r"(?:^|\s)\d+\.\s*def\.", cell))
+
+
+def section_table(soup, anchor: str):
+    """The first table after a section heading; the API and the page endpoint spell the women's anchors differently."""
+    for a in (anchor, anchor.replace(".27", "'")):
+        h = soup.find(id=a)
+        if h is not None:
+            return h.find_next("table")
+    return None
+
+
 def reigns(page: str) -> list[dict]:
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(page, "html.parser")
     out = []
     for anchor, (slug, label) in DIVISIONS.items():
-        at = page.find(f'id="{anchor}"')
-        if at < 0:
+        table = section_table(soup, anchor)
+        if table is None:
             raise SystemExit(f"section {anchor} not found: the page layout changed")
-        table = page[page.find("<table", at):page.find("</table>", page.find("<table", at))]
-        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table, re.S):
-            cells = re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row, re.S)
+        for tr in table.find_all("tr"):
+            for sup in tr.find_all("sup"):
+                sup.decompose()
+            cells = [re.sub(r"\s+", " ", c.get_text(" ", strip=True)) for c in tr.find_all(["th", "td"], recursive=False)]
             if len(cells) < 4:
                 continue
-            number, who = text(cells[0]), text(cells[1])
-            if number == "No.":
+            number, who = cells[0], cells[1]
+            if number in ("No.", "Number") or not who or who == "Name":
                 continue
             interim = not number[:1].isdigit()
             if interim and "interim" not in who.lower():
                 continue
             name = re.sub(r"\s*\(\d+\)\s*$", "", re.split(r" def\. | promoted ", who)[0]).strip()
             name = ALIASES.get(name, name)
+            days, incumbent = reign_days(cells[4]) if len(cells) > 4 else (None, False)
             out.append({"name": name, "division": slug, "divisionLabel": label, "interim": interim,
-                        "won": parse_date(text(cells[3])), "event": text(cells[2])})
+                        "won": parse_date(cells[3]), "event": cells[2],
+                        "days": None if interim else days, "incumbent": incumbent and not interim,
+                        "defences": defences_in(cells[5]) if len(cells) > 5 else None})
     return out
 
 
@@ -100,7 +129,11 @@ def main():
         page = Path(a.html).read_text(encoding="utf-8")
     else:
         raw = subprocess.run(["curl", "-sS", "--max-time", "60", "-A", UA, API], capture_output=True, check=True).stdout
-        page = json.loads(raw)["parse"]["text"]
+        try:
+            page = json.loads(raw)["parse"]["text"]
+        except (ValueError, KeyError):
+            page = subprocess.run(["curl", "-sS", "--fail", "--max-time", "60", "-A", UA, REST],
+                                  capture_output=True, check=True).stdout.decode("utf-8")
     found = reigns(page)
     if len({r["division"] for r in found}) < len(DIVISIONS) or len(found) < 100:
         raise SystemExit(f"only {len(found)} reigns found: the page layout changed, keeping the old file")
@@ -113,15 +146,20 @@ def main():
         key = fold(r["name"])
         if counts.get(key) != 1:
             unmatched.append({"name": r["name"], "division": r["division"], "won": r["won"],
-                              "why": "shared name" if counts.get(key) else "not in the stats (before UFC 28 or unknown)"})
+                              **({} if r["interim"] else {"days": r["days"], "defences": r["defences"]}),
+                              "interim": r["interim"], "why": "shared name" if counts.get(key) else "not in the stats (before UFC 28 or unknown)"})
             continue
         entry = champions.setdefault(by_name[key], {"name": r["name"], "undisputed": [], "interim": []})
-        entry["interim" if r["interim"] else "undisputed"].append(
-            {"division": r["division"], "label": r["divisionLabel"], "won": r["won"], "event": r["event"]})
+        reign = {"division": r["division"], "label": r["divisionLabel"], "won": r["won"], "event": r["event"]}
+        if not r["interim"]:
+            reign.update(days=r["days"], defences=r["defences"], **({"incumbent": True} if r["incumbent"] else {}))
+        entry["interim" if r["interim"] else "undisputed"].append(reign)
     doc = {
         "schema": 1, "asOf": dt.date.today().isoformat(),
         "source": {"page": f"https://en.wikipedia.org/wiki/{PAGE}", "licence": "CC BY-SA 4.0 (facts only, no text copied)"},
-        "note": "undisputed = held an undisputed UFC title; interim = interim reigns only, listed but not shown as a belt",
+        "note": ("undisputed = held an undisputed UFC title; interim = interim reigns only, listed but not shown as a belt. "
+                 "days = that reign's length as the list gives it (null when unknown; for an incumbent, as of asOf: count on "
+                 "from won); defences = successful defences in that reign (a no contest is not one)."),
         "champions": dict(sorted(champions.items())),
         "unmatched": sorted(unmatched, key=lambda u: (u["division"], u["won"] or "")),
     }

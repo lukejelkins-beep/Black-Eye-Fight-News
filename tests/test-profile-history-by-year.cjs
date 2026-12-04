@@ -87,7 +87,7 @@ test("Honours: current title first, former belt without the light sweep, then th
  const champ=PA.statusHTML({status:{type:"champion",division:"Welterweight",titles:t}});
  assert.ok(champ.indexOf("UFC champion")<champ.indexOf("Former UFC champion"),"current title before the former one");
  assert.match(champ,/won Nov 2025 · UFC 322/);
- assert.match(champ,/Lightweight<\/span> <span><span class="befn-hon-win">won Oct 2022 · UFC 280<\/span> · <span class="befn-hon-win">from Jan 2024<\/span>/);
+ assert.match(champ,/Lightweight<\/span> <span><span class="befn-hon-win">won Oct 2022 · UFC 280<\/span><span class="befn-hon-win">from Jan 2024<\/span>/);
  const former=champ.slice(champ.indexOf("is-former"));
  assert.doesNotMatch(former,/is-shine/,"no light sweep on a former belt");
  assert.match(champ.slice(0,champ.indexOf("is-former")),/is-shine/,"the current belt keeps its sweep");

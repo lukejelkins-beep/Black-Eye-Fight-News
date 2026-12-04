@@ -669,6 +669,11 @@
  // the profile redraws). A row: result, opponent (a link when BEFN has their profile), the opponent's UFC record going
  // in when their own file allows it, how and when it ended, event and date, and the round-by-round totals.
  // No referee: the stats build does not hold one. bands: [[boutId,{q,band}]] for the recent fights only, as before.
+ // The opponent's name opens their profile (owner, 4 Dec 2026: "i should be able to tap these names and get to their
+ // profile"). Every slug the stats build gives an opponent has a profile file (departed fighters included); a name with no
+ // slug stays plain text. A plain link, as DIRECTION.md asks of fighter names.
+ const oppName=b=>b.opponentSlug&&/^[a-z0-9-]+$/.test(String(b.opponentSlug))?
+  '<a class="befn-opp-link" href="#fighter/ufc--'+encodeURIComponent(b.opponentSlug)+'">'+escapeHTML(b.opponent)+'</a>':escapeHTML(b.opponent);
  const yearsOpen=new Map();  // stats slug -> Map(year -> open)
  function yearsHTML(stats,bands){
   const SP=window.BEFNStatsProfile,slug=stats.slug,band=new Map(bands||[]);
@@ -680,7 +685,7 @@
     opp?'<small class="bsp-yr-opp">'+escapeHTML(opp)+'</small>':'';
    const bd=band.get(String(b.boutId)),ev=b.event?(globalThis.BEFNEventTitle||(t=>t))(b.event):'';
    return '<li class="'+klass+'">'+opponentPhoto(b.opponent)+
-    '<div class="befn-pro-fight-main"><span class="bsp-yr-who"><strong class="befn-v3-opponent befn-nm">'+escapeHTML(b.opponent)+'</strong>'+rec+'</span>'+
+    '<div class="befn-pro-fight-main"><span class="bsp-yr-who"><strong class="befn-v3-opponent befn-nm">'+oppName(b)+'</strong>'+rec+'</span>'+
     '<span class="befn-v3-method">'+escapeHTML(SP.boutText(b))+'</span>'+
     '<span class="bsp-yr-ev">'+(ev?escapeHTML(ev)+' · ':'')+'<time class="befn-v3-date" datetime="'+escapeHTML(b.date)+'">'+escapeHTML(SP.longDate(b.date))+'</time></span></div>'+
     '<div class="befn-pro-fight-side"><span class="befn-power-result '+klass+'">'+symbol+'</span>'+
@@ -901,7 +906,7 @@
    const q=v2?strength.get(norm(b.opponent)):strength.get(norm(b.opponent)+':'+(b.date||''));
    const band=opponentBand(q);
    return '<li class="'+klass+'">'+opponentPhoto(b.opponent)+
-    '<div class="befn-pro-fight-main"><strong class="befn-v3-opponent">'+escapeHTML(b.opponent)+'</strong>'+
+    '<div class="befn-pro-fight-main"><strong class="befn-v3-opponent">'+oppName(b)+'</strong>'+
     '<span class="befn-v3-method">'+escapeHTML((b.method||'Method unavailable').replaceAll('_',' '))+'</span>'+
     '<time class="befn-v3-date">'+escapeHTML(b.date||'Date unavailable')+'</time></div>'+
     '<div class="befn-pro-fight-side"><span class="befn-power-result '+klass+'">'+symbol+'</span>'+

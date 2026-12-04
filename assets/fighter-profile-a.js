@@ -173,7 +173,8 @@
   const reigns=(entry&&Array.isArray(entry.undisputed)?entry.undisputed:[]).filter(r=>r&&ISO.test(String(r.won||""))&&r.division&&r.label);
   for(const r of reigns.sort((a,b)=>String(a.won).localeCompare(String(b.won)))){
    if(!by.has(r.division))by.set(r.division,{division:r.division,label:String(r.label),wins:[]});
-   by.get(r.division).wins.push({won:r.won,event:titleEvent(r.won,r.event,fights)});
+   by.get(r.division).wins.push({won:r.won,event:titleEvent(r.won,r.event,fights),
+    days:Number.isInteger(r.days)?r.days:null,defences:Number.isInteger(r.defences)?r.defences:null,incumbent:r.incumbent===true});
   }
   const current=currentDiv&&by.get(currentDiv)||null;
   if(current)by.delete(currentDiv);
@@ -185,7 +186,15 @@
  // before then shows the classic belt it was won with (owner, 3 Dec 2026: "fighters who won belts prior to the new design").
  const LEGACY_BELT_FROM="2019-01-19";
  const isClassic=won=>String(won||"")<LEGACY_BELT_FROM;
- const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" · "+w.event:"from "+monthOf(w.won));
+ // Days held and defences (owner, 4 Dec 2026: "include title reign in days held on the fighter profiles"), from the list
+// of UFC champions: "won Oct 2010 · UFC 121 · 385 days", "… · 896 days · 2 defences". A reign held now counts its days to
+// today; a reign whose length the list does not give shows none.
+const reignDaysNow=w=>w.incumbent&&ISO.test(String(w.won||""))?Math.max(0,Math.floor((Date.now()-Date.parse(w.won+"T00:00:00Z"))/864e5)):w.days;
+const reignText=w=>{
+ const d=reignDaysNow(w),n=w.defences;
+ return (Number.isInteger(d)?" · "+d.toLocaleString("en-AU")+(d===1?" day":" days"):"")+(Number.isInteger(n)&&n>0?" · "+n+(n===1?" defence":" defences"):"");
+};
+const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" · "+w.event:"from "+monthOf(w.won))+reignText(w);
 
  // ---------- the model ----------
  function winLoss(list){
@@ -555,10 +564,10 @@
    const divs=(t&&t.former||[]).map(d=>({label:d.label,wins:d.wins.map((w,i)=>({w,again:i>0})).filter(x=>isClassic(x.w.won)===classic)})).filter(d=>d.wins.length);
    return divs.length?'<div class="befn-hon-row befn-hon-status is-former'+(classic?' is-classic':'')+'">'+pic+
     '<div class="befn-hon-text"><b>Former UFC champion</b><ul class="befn-hon-reigns">'+divs.map(d=>
-     '<li><span class="befn-hon-div">'+esc(cap(divWord(d.label)))+'</span> <span>'+d.wins.map(x=>'<span class="befn-hon-win">'+esc(winText(x.w,x.again))+'</span>').join(' · ')+'</span></li>').join('')+'</ul></div></div>':'';
+     '<li><span class="befn-hon-div">'+esc(cap(divWord(d.label)))+'</span> <span>'+d.wins.map(x=>'<span class="befn-hon-win">'+esc(winText(x.w,x.again))+'</span>').join('')+'</span></li>').join('')+'</ul></div></div>':'';
   };
   const bmf=s.bmf&&s.bmf.reigns.length?'<div class="befn-hon-row befn-hon-status is-bmf">'+bmfBelt+'<div class="befn-hon-text"><b>BMF title</b><small>'+
-   (s.bmf.current?'<i>current</i> · ':'')+s.bmf.reigns.slice().reverse().map(r=>esc(winText(r)+(r.defences?" · "+r.defences+(r.defences===1?" defence":" defences"):""))).join('<br>')+'</small></div></div>':'';
+   (s.bmf.current?'<i>current</i> · ':'')+s.bmf.reigns.slice().reverse().map(r=>esc(winText(r))).join('<br>')+'</small></div></div>':'';
   const former=formerRow(classicBelt,true)+formerRow(belt(false),false)+bmf;
   if(s.type==="champion")return '<div class="befn-hon-row befn-hon-status is-champion">'+belt(true)+
    '<div class="befn-hon-text"><b>UFC champion</b><small>'+(div?esc(cap(div))+' · ':'')+'<i>current</i></small>'+cur+'</div></div>'+former;

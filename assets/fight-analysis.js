@@ -107,6 +107,48 @@
     return [...by.values()].sort((a, b) => b.defences - a.defences || a.name.localeCompare(b.name)).slice(0, limit || 6);
   }
 
+  /* UFC title records (owner, 4 Dec 2026: "more leaderboard tables about days as champion, defences etc"), from
+     data/ufc-former-champions.json (the list of UFC champions on English Wikipedia, facts only): undisputed reigns only,
+     each with its days and defences. A reign held now counts its days to `now`; a reign whose length the list does not
+     give is left out of the day counts and marks that fighter's total as "at least" (more: true). Fighters the stats
+     build does not know (champions before UFC 28) come from "unmatched", with no profile link. */
+  function titleRecords(doc, now, limit) {
+    const n = limit || 10, people = [], reigns = [];
+    const daysOf = r => r.incumbent && /^\d{4}-\d{2}-\d{2}$/.test(String(r.won || '')) ? Math.max(0, Math.floor(((now || Date.now()) - Date.parse(r.won + 'T00:00:00Z')) / DAY)) : (Number.isInteger(r.days) ? r.days : null);
+    const add = (slug, name, list) => {
+      const rs = list.filter(r => r && r.division && r.won);
+      if (!rs.length) return;
+      const p = { slug, name, reigns: rs.length, days: 0, more: false, defences: 0, current: rs.some(r => r.incumbent === true), divisions: [...new Set(rs.map(r => r.label || r.division))] };
+      const spans = [];
+      for (const r of rs) {
+        const d = daysOf(r);
+        if (d === null) p.more = true;
+        else {
+          reigns.push({ slug, name, label: r.label || r.division, won: r.won, days: d, current: r.incumbent === true });
+          const a = Math.round(Date.parse(r.won + 'T00:00:00Z') / DAY); spans.push([a, a + d]);
+        }
+        if (Number.isInteger(r.defences)) p.defences += r.defences;
+      }
+      // Days as champion are calendar days: two belts held at once (Nunes, Cormier) count once.
+      spans.sort((x, y) => x[0] - y[0]);
+      let end = -Infinity;
+      for (const [a, b] of spans) { if (b > end) { p.days += b - Math.max(a, end); end = b; } }
+      people.push(p);
+    };
+    for (const [slug, c] of Object.entries((doc && doc.champions) || {})) add(slug, c.name, Array.isArray(c.undisputed) ? c.undisputed : []);
+    const byName = new Map();
+    for (const u of (doc && doc.unmatched) || []) if (u && !u.interim) { if (!byName.has(u.name)) byName.set(u.name, []); byName.get(u.name).push({ ...u, label: u.label || divLabel(u.division) }); }
+    for (const [name, list] of byName) add('', name, list);
+    const by = (k, t) => (a, b) => b[k] - a[k] || (t ? b[t] - a[t] : 0) || a.name.localeCompare(b.name);
+    return {
+      days: people.filter(p => p.days > 0).sort(by('days')).slice(0, n),
+      longest: reigns.sort(by('days')).slice(0, n),
+      defences: people.filter(p => p.defences > 0).sort(by('defences', 'days')).slice(0, n),
+      reigns: people.filter(p => p.reigns > 1).sort(by('reigns', 'days')).slice(0, n),
+    };
+  }
+  const divLabel = s => String(s || '').replace(/^womens-/, "women's-").split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
   /* ---------- champions carousel (owner, 25 Nov 2026) ----------
    * One champion per view, heaviest division first; UFC women's divisions after the men's. The figure is
    * BEFN's own picture only: a full-body cut-out from data/fullbody-cutout-register.json, else the sport's
@@ -382,6 +424,24 @@
     return '<section class="sov-blk">' + head('Most title defences') + '<ol class="fa-def">' + list.map((r, i) =>
       '<li><span class="fa-rank">' + (i + 1) + '</span>' + H.face(r.name) + '<span class="fa-def-n"><b>' + esc(r.name) + '</b><small>' + esc(r.division + ' · ' + r.belts.join(', ')) + '</small></span><em>' + r.defences + '</em></li>').join('') + '</ol></section>';
   }
+  /* The four UFC title-record lists, in the "Most title defences" list style. Names open the fighter's profile. */
+  function titleRecordsHTML(H, rec) {
+    if (!rec || !rec.days.length) return '';
+    const yr = d => String(d || '').slice(0, 4);
+    const who = r => r.slug ? '<a href="#fighter/ufc--' + encodeURIComponent(r.slug) + '">' + esc(r.name) + '</a>' : esc(r.name);
+    const num = v => v.toLocaleString('en-AU');
+    const list = (title, rows, sub, big) => '<section class="sov-blk">' + head(title) + '<ol class="fa-def">' + rows.map((r, i) =>
+      '<li><span class="fa-rank">' + (i + 1) + '</span>' + H.face(r.name) + '<span class="fa-def-n"><b>' + who(r) + '</b><small>' + esc(sub(r)) + '</small></span><em>' + big(r) + '</em></li>').join('') + '</ol></section>';
+    const divs = r => r.divisions.join(', ') + (r.current ? ' · champion now' : '');
+    return '<div class="fa-titles">' +
+      '<div class="fa-two">' +
+      list('Most days as UFC champion', rec.days, r => divs(r) + ' · ' + r.reigns + (r.reigns === 1 ? ' reign' : ' reigns'), r => num(r.days) + (r.more ? '+' : '')) +
+      list('Most UFC title defences', rec.defences, r => divs(r) + ' · ' + num(r.days) + (r.more ? '+' : '') + ' days', r => String(r.defences)) +
+      '</div><div class="fa-two">' +
+      list('Longest single title reign', rec.longest, r => r.label + ' · from ' + yr(r.won) + (r.current ? ' · champion now' : ''), r => num(r.days)) +
+      (rec.reigns.length ? list('Most UFC title reigns', rec.reigns, r => divs(r), r => String(r.reigns)) : '') +
+      '</div><p class="sov-sub">Undisputed UFC titles only; days held up to today for a current champion. Source: the list of UFC champions on English Wikipedia (facts only).</p></div>';
+  }
   function zerosHTML(H, list) {
     if (!list.length) return '';
     return '<section class="sov-blk">' + head('Unbeaten records ended', list.length + (list.length === 1 ? ' boxer' : ' boxers') + ' lost their 0 in the last two weeks') + '<div class="sov-grid2">' + list.map(z =>
@@ -420,7 +480,8 @@
        in the fighters hub"): see mmaChampTiles below. */
     return '<div class="sov fa fa-mma"><a class="fp-teaser" href="#predictions"><span><b>Fight predictions</b><small>Who wins, whether it ends in a finish and how, for the announced UFC cards</small></span><span class="fp-teaser-go">Open</span></a>' +
       '<a class="fp-teaser" href="analysis-ufc-gyms.html"><span><b>Do UFC gyms decide fights?</b><small>UFC fights in 2025 and 2026: gym records against what was expected</small></span><span class="fp-teaser-go">Read</span></a>' + 
-      '<div class="fa-two">' + endedHTML(H, withClips(ended(recent(ctx.results, 'MMA', now)), ctx, 'mma'), 'mma') + fightsHTML(H, titleFights(ctx.events, 'mma', now), 'UFC title fights coming up') + '</div></div>';
+      '<div class="fa-two">' + endedHTML(H, withClips(ended(recent(ctx.results, 'MMA', now)), ctx, 'mma'), 'mma') + fightsHTML(H, titleFights(ctx.events, 'mma', now), 'UFC title fights coming up') + '</div>' +
+      titleRecordsHTML(H, titleRecords(ctx.champs, now, 10)) + '</div>';
   }
 
   /* ---------- browser ---------- */
@@ -473,8 +534,10 @@
     if (root.addEventListener) root.addEventListener('resize', () => { if (sec.isConnected) track.scrollLeft = slides[cur].offsetLeft; });
   }
   const URLS = { events: 'data/upcoming-cards.json', results: 'data/results.json', form: 'data/ufc-fighter-form.json',
-    ufcCutouts: 'data/ufc-cutout-register.json', belts: 'data/ufc-champion-photo-register.json', boxingCutouts: 'data/boxing-cutout-register.json', fullbody: 'data/fullbody-cutout-register.json', film: 'data/fight-film.json' };
+    ufcCutouts: 'data/ufc-cutout-register.json', champs: 'data/ufc-former-champions.json', belts: 'data/ufc-champion-photo-register.json', boxingCutouts: 'data/boxing-cutout-register.json', fullbody: 'data/fullbody-cutout-register.json', film: 'data/fight-film.json' };
   const NEEDS = { mma: ['events', 'results', 'form', 'ufcCutouts', 'fullbody', 'film', 'belts', 'heads', 'std'], boxing: ['events', 'results', 'boxingCutouts', 'fullbody', 'film', 'std'] };
+  /* The Analysis page also shows the UFC title records; the Fighters hub's champion tiles (mmaChampTiles) do not fetch them. */
+  const pageNeeds = kind => kind === 'mma' ? NEEDS.mma.concat('champs') : NEEDS[kind];
   const st = {}, pending = {};
   function get(key) {
     // Head measurements come through the shared helper, so the page fetches them once.
@@ -488,7 +551,7 @@
   }
   function render(m) {
     const kind = m.dataset.befnAnalysis === 'mma' ? 'mma' : 'boxing';
-    if (!NEEDS[kind].every(k => k in st)) { m.innerHTML = '<p class="front-loading" role="status">Loading analysis…</p>'; return; }
+    if (!pageNeeds(kind).every(k => k in st)) { m.innerHTML = '<p class="front-loading" role="status">Loading analysis…</p>'; return; }
     const ctx = Object.assign({ data: root.COMBAT_DATA, now: Date.now() }, st);
     m.innerHTML = kind === 'mma' ? mmaTop(ctx) : boxingPage(ctx);
     m.querySelectorAll('[data-fa-cs]').forEach(wire);
@@ -509,7 +572,7 @@
     document.querySelectorAll('[data-befn-analysis]').forEach(m => {
       if (m.dataset.faDone) return; m.dataset.faDone = '1'; render(m);
       const kind = m.dataset.befnAnalysis === 'mma' ? 'mma' : 'boxing';
-      Promise.all(NEEDS[kind].map(get)).then(() => { if (m.isConnected) render(m); });
+      Promise.all(pageNeeds(kind).map(get)).then(() => { if (m.isConnected) render(m); });
     });
   }
   function play(btn) {
@@ -522,7 +585,7 @@
     box.className = 'fa-vid fa-player'; box.appendChild(frame); btn.replaceWith(box); frame.focus();
   }
   if (typeof document !== 'undefined') document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-fa-play]'); if (t && t.closest('.fa')) { e.preventDefault(); play(t); } });
-  const api = { technique, stoppageClips, titleGrid, titleFights, recent, ended, zerosEnded, defences, boxingPage, mmaTop, methodKind,
+  const api = { technique, stoppageClips, titleGrid, titleFights, recent, ended, zerosEnded, defences, titleRecords, titleRecordsHTML, boxingPage, mmaTop, methodKind,
     divisionRank, figureFor, nextTitleFight, mmaSlides, boxingSlides, carouselHTML, champStripHTML, mmaChampTiles, resultChip, resultWords };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.BEFNFightAnalysis = api;
