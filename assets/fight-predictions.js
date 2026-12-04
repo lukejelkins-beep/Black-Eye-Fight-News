@@ -193,10 +193,10 @@
     if (m.includes('decision')) return 'dec';
     return 'other';
   }
-  function pickReview(log, eventId, names, result) {
+  function pickReview(log, eventId, names, result, hist) {
     if (!eventId || !Array.isArray(names) || names.length !== 2) return null;
     const e = ((log && log.entries) || []).find(x => x && x.key === logKey(eventId, names));
-    if (!e || !Array.isArray(e.winProbability) || e.winProbability.length !== 2 || !Array.isArray(e.fighters)) return null;
+    if (!e || !Array.isArray(e.winProbability) || e.winProbability.length !== 2 || !Array.isArray(e.fighters)) return pastReview(hist, dateOf(eventId), names);
     const pick = e.winProbability[0] >= e.winProbability[1] ? 0 : 1, pct = wholePercents(e.winProbability)[pick];
     let winner = null, kind = '', void_ = false;
     if (e.result) {
@@ -215,11 +215,82 @@
     const early = kind === 'ko' || kind === 'sub' ? true : kind === 'dec' ? false : null;
     const fp = e.finishProbability, callEarly = typeof fp === 'number' ? fp >= .5 : null;
     return {
-      name: e.fighters[pick], pct, void: void_,
+      name: e.fighters[pick], pct, void: void_, market: e.basis === 'market+rating',
       correct: void_ || winner === null ? null : winner === pick,
       finish: callEarly === null ? null : { early: callEarly, pct: Math.round((callEarly ? fp : 1 - fp) * 100),
         happened: void_ ? null : early, correct: void_ || early === null ? null : early === callEarly }
     };
+  }
+  /* Past picks (owner, 4 Dec 2026: "show past predictions with betting included in predictions prior to the fight
+   * happening"; replaces the 1 Dec rule of logged picks only). data/ufc-prediction-history.json, from
+   * scripts/ufc-market-odds-fit.py: one pick per past UFC bout from data known before it (ratings at the start of the
+   * fight's quarter, the closing betting line where there was one, weights fitted on earlier fights). Worked out
+   * afterwards, so it is labelled as such; a logged pick (data/ufc-prediction-log.json) always wins over it. */
+  const dateOf = id => (/(\d{4}-\d{2}-\d{2})$/.exec(String(id || '')) || [])[1] || '';
+  const near = (a, b) => { const x = Date.parse(a + 'T12:00:00Z'), y = Date.parse(b + 'T12:00:00Z'); return Number.isFinite(x) && Number.isFinite(y) && Math.abs(x - y) <= 1.5 * DAY; };
+  const pairKey = names => names.map(fold).sort().join('|');
+  function historyEntry(hist, date, names) {
+    if (!date || !Array.isArray(names) || names.length !== 2) return null;
+    const want = pairKey(names);
+    return ((hist && hist.bouts) || []).find(h => h && Array.isArray(h.fighters) && near(h.date, date) && pairKey(h.fighters.map(f => f.name)) === want) || null;
+  }
+  function pastReview(hist, date, names) {
+    const h = historyEntry(hist, date, names);
+    if (!h || !Array.isArray(h.winProbability) || h.winProbability.length !== 2) return null;
+    const pick = h.winProbability[0] >= h.winProbability[1] ? 0 : 1;
+    return { name: h.fighters[pick].name, pct: wholePercents(h.winProbability)[pick], void: false, correct: h.winner === pick,
+      finish: null, past: true, market: h.basis === 'market+rating' };
+  }
+  /* Every scored pick, newest first: logged picks, then past picks for the bouts the log does not have. */
+  function pastRows(log, hist) {
+    const rows = [];
+    for (const e of (log && log.entries) || []) {
+      if (!e || !e.result || !Number.isInteger(e.result.winner) || !Array.isArray(e.winProbability)) continue;
+      rows.push({ date: e.result.date || e.date, event: e.event || '', names: e.fighters.slice(0, 2), p: e.winProbability, winner: e.result.winner,
+        market: e.basis === 'market+rating', logged: true });
+    }
+    for (const h of (hist && hist.bouts) || []) {
+      if (!h || !Array.isArray(h.fighters) || !Array.isArray(h.winProbability) || !Number.isInteger(h.winner)) continue;
+      const names = h.fighters.map(f => f.name), key = pairKey(names);
+      if (rows.some(r => r.logged && near(r.date, h.date) && pairKey(r.names) === key)) continue;
+      rows.push({ date: h.date, event: h.event || '', names, p: h.winProbability, winner: h.winner, market: h.basis === 'market+rating', logged: false });
+    }
+    for (const r of rows) { r.pick = r.p[0] >= r.p[1] ? 0 : 1; r.pct = wholePercents(r.p)[r.pick]; r.right = r.pick === r.winner; }
+    return rows.sort((a, b) => b.date.localeCompare(a.date));
+  }
+  /* Rows grouped by card (event title, else date), newest card first. */
+  function pastCards(rows) {
+    const out = [];
+    for (const r of rows) {
+      const last = out[out.length - 1];
+      if (last && (r.event ? last.event === r.event : !last.event && last.date === r.date) && near(last.date, r.date)) last.rows.push(r);
+      else out.push({ event: r.event, date: r.date, rows: [r] });
+    }
+    return out;
+  }
+  const PAST_STEP = 6;
+  function pastHTML(log, hist, shown) {
+    const rows = pastRows(log, hist);
+    if (!rows.length) return '';
+    const cards = pastCards(rows), n = Math.min(shown || PAST_STEP, cards.length);
+    const rate = xs => xs.length ? Math.round(xs.filter(r => r.right).length / xs.length * 100) + '%' : '';
+    const mk = rows.filter(r => r.market), since = rows[rows.length - 1].date;
+    const tile = (big, small) => '<div class="fp-stat"><b>' + big + '</b><span>' + small + '</span></div>';
+    const strip = '<div class="fp-strip">' + tile(rate(rows), 'winners right, ' + rows.length.toLocaleString('en-GB') + ' fights since ' + esc(since.slice(0, 4))) +
+      (mk.length ? tile(rate(mk), 'with betting prices (' + mk.length.toLocaleString('en-GB') + ' fights)') : '') +
+      tile(rate(rows.filter(r => r.pct >= 70)), 'when 70% or more (' + rows.filter(r => r.pct >= 70).length.toLocaleString('en-GB') + ')') + '</div>';
+    const name = (r, i) => '<span class="fp-past-n' + (r.winner === i ? ' is-won' : '') + '">' + esc(r.names[i]) + '</span>';
+    const body = cards.slice(0, n).map(c => {
+      const right = c.rows.filter(r => r.right).length;
+      return '<div class="fp-rec-card fp-past-card"><h3>' + esc(c.event ? (root.BEFNEventTitle || (t => t))(c.event) : 'UFC') + '</h3><p class="fp-when">' + esc(fmt(c.date)) + ' · BEFN picked ' + right + ' of ' + c.rows.length + '</p>' +
+        '<table class="fp-tbl fp-past-tbl"><thead><tr><th scope="col">Fight</th><th scope="col">BEFN pick</th><th scope="col"><span class="fp-sr">Result</span></th></tr></thead><tbody>' +
+        c.rows.map(r => '<tr><td class="fp-past-fight">' + name(r, 0) + ' <i>vs</i> ' + name(r, 1) + '</td><td class="fp-past-pick"><b>' + esc(surname(r.names[r.pick])) + ' ' + r.pct + '%</b>' +
+          (r.market ? '<small>with betting prices</small>' : '') + (r.logged ? '<small>saved before the fight</small>' : '') + '</td><td class="fp-past-v">' + verdict(r.right) + '</td></tr>').join('') +
+        '</tbody></table></div>';
+    }).join('');
+    return '<section class="fp-past" id="fp-past"><h2>Past predictions</h2>' + strip + body +
+      (n < cards.length ? '<button type="button" class="fp-past-more" data-fp-past-more>Show older cards</button>' : '') +
+      '<p class="fp-foot">Each pick uses only what was known before the fight: the BEFN ratings as they stood at the start of that quarter and, where the fight had one, the closing betting price. Picks from 5 Dec 2026 are also saved before the fight and never changed. The winner’s name is in bold. Not betting advice.</p></section>';
   }
   const verdict = ok => ok === null ? '' : '<em class="fp-verdict ' + (ok ? 'is-right' : 'is-wrong') + '">' + (ok ? 'Correct' : 'Missed') + '</em>';
   function reviewHTML(r) {
@@ -227,10 +298,11 @@
     const f = r.finish;
     const finishLine = f ? '<span class="fp-review-row"><span>' + f.pct + '% ' + (f.early ? 'ends early' : 'goes the distance') +
       (f.happened === null ? '' : ' · ' + (f.happened ? 'it ended early' : 'it went the distance')) + '</span>' + verdict(f.correct) + '</span>' : '';
-    return '<div class="fp-review" role="group" aria-label="BEFN pick, logged before the fight">' +
+    const note = [r.past ? 'From what was known before the fight' : '', r.market ? 'includes betting prices' : ''].filter(Boolean).join(' · ');
+    return '<div class="fp-review" role="group" aria-label="' + (r.past ? 'BEFN pick from before-fight data' : 'BEFN pick, logged before the fight') + '">' +
       '<span class="fp-review-k">BEFN pick</span>' +
       '<span class="fp-review-row"><span><b>' + esc(surname(r.name)) + ' ' + r.pct + '%</b>' + (r.void ? ' · no verdict, no winner' : '') + '</span>' + verdict(r.correct) + '</span>' +
-      finishLine + '</div>';
+      finishLine + (note ? '<span class="fp-review-note">' + esc(note.charAt(0).toUpperCase() + note.slice(1)) + '</span>' : '') + '</div>';
   }
 
   /* The evidence strip: overall hit rate, the hit rate at 70%+, and the live record. */
@@ -244,7 +316,7 @@
       (hacc == null ? '' : tile(Math.round(hacc * 100) + '%', 'right when 70%+ (' + hn + ' fights)')) +
       (L.since ? tile(fights ? right + '–' + (fights - right) : L.pending, fights ? 'live record' : 'live picks saved') : '') + '</div>';
   }
-  function pageHTML(data, model, now, log) {
+  function pageHTML(data, model, now, log, hist, pastShown) {
     const floor = dayKey(now - 2 * DAY);
     const events = ((data && data.events) || []).filter(e => e.date >= floor).sort((a, b) => a.date.localeCompare(b.date));
     const body = events.map(e => {
@@ -256,6 +328,7 @@
     return '<div class="fp"><a class="fp-back" href="#analysis">Analysis</a><h1 class="fa-h1">Fight predictions</h1>' +
       '<p class="fp-lede"><span class="fp-key">' + badge('high') + ' favourite at 70% or more</span> Not betting advice.</p>' + stripHTML(model, log) +
       (body || '<p class="fp-skip">No announced UFC cards to estimate right now.</p>') +
+      '<div data-fp-past>' + pastHTML(log, hist, pastShown) + '</div>' +
       (records ? '<details class="fp-more" id="fp-how"><summary>See how it did</summary>' + records + '</details>' : '') + '</div>';
   }
 
@@ -266,7 +339,8 @@
     if (!pending) pending = Promise.all([
       fetch('data/ufc-fight-predictions.json').then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('data/ufc-prediction-model.json').then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('data/ufc-prediction-log.json').then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, m, l]) => { st.data = d; st.model = m; st.log = l; st.done = true; });
+      fetch('data/ufc-prediction-log.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('data/ufc-prediction-history.json').then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, m, l, h]) => { st.data = d; st.model = m; st.log = l; st.hist = h; st.done = true; });
     return pending;
   }
   function fill() {
@@ -279,7 +353,7 @@
     document.querySelectorAll('[data-befn-predictions]').forEach(m => {
       if (m.dataset.fpDone) return;
       m.dataset.fpDone = '1';
-      m.innerHTML = pageHTML(st.data, st.model, Date.now(), st.log);
+      m.innerHTML = pageHTML(st.data, st.model, Date.now(), st.log, st.hist, st.pastShown);
       const sub = String(root.location.hash || '').split('/')[1];
       const t = sub && root.document.getElementById('fp-' + decodeURIComponent(sub));
       if (t) {
@@ -294,15 +368,22 @@
   /* The pick review for a finished bout once the log is in; '' meanwhile, and onReady runs when it arrives. */
   function reviewFor(eventId, names, result, onReady) {
     if (!st.done) { load().then(() => { if (typeof onReady === 'function') onReady(); }); return ''; }
-    return reviewHTML(pickReview(st.log, eventId, names, result));
+    return reviewHTML(pickReview(st.log, eventId, names, result, st.hist));
   }
   function scan() {
     if (typeof document === 'undefined') return;
     if (!document.querySelector('.fp-ref[data-fp-ev]:not([data-fp-done]), [data-befn-predictions]:not([data-fp-done])')) return;
     load().then(fill);
   }
+  if (typeof document !== 'undefined') document.addEventListener('click', e => {
+    const b = e.target && e.target.closest && e.target.closest('[data-fp-past-more]');
+    if (!b) return;
+    st.pastShown = (st.pastShown || PAST_STEP) + PAST_STEP;
+    const box = b.closest('[data-fp-past]');
+    if (box) box.innerHTML = pastHTML(st.log, st.hist, st.pastShown);
+  });
   if (typeof document !== 'undefined') document.addEventListener('error', e => { const t = e.target; if (t && t.matches && t.matches('.fp-ph img')) t.remove(); }, true);
-  const api = { basisText, tier, logKey, methodKind, pickReview, reviewHTML, reviewFor, stripHTML, driversHTML, fold, wholePercents, lookup, summary, refHTML, boutHTML, recordHTML, liveSummary, liveHTML, pageHTML, anchor };
+  const api = { pastRows, pastCards, pastHTML, pastReview, historyEntry, basisText, tier, logKey, methodKind, pickReview, reviewHTML, reviewFor, stripHTML, driversHTML, fold, wholePercents, lookup, summary, refHTML, boutHTML, recordHTML, liveSummary, liveHTML, pageHTML, anchor };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.BEFNPredictions = api;
   if (typeof document !== 'undefined') {

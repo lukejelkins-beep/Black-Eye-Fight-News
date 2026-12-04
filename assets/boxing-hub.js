@@ -40,7 +40,7 @@
     const o=/no contest/.test(m)?"NC":/draw/.test(m)?"D":Number.isInteger(b.winner)?(b.winner===i?"W":"L"):null;
     if(!o)return;
     const k=slug(f.name);if(!out.has(k))out.set(k,[]);
-    out.get(k).push({date:b.date,o,record:tidy(f.record)});
+    out.get(k).push({date:b.date,o,m:b.method||"",record:tidy(f.record)});
    });
   }
   for(const xs of out.values())xs.sort((a,b)=>b.date.localeCompare(a.date));
@@ -50,9 +50,10 @@
   const upd=later(results);
   return (fighters||[]).filter(f=>f&&f.sport==="Boxing"&&f.name&&f.id).map(f=>{
    const x={id:f.id,name:f.name,division:f.division,category:f.category,record:record(f),
-    last:(f.latest||[]).map(y=>y&&y.outcome).filter(o=>["W","L","D","NC"].includes(o)).slice(0,5)};
+    last:[],lastM:[]};
+   for(const y of f.latest||[])if(y&&["W","L","D","NC"].includes(y.outcome)&&x.last.length<5){x.last.push(y.outcome);x.lastM.push(y.method||"");}
    const u=upd.get(slug(f.name));
-   if(u&&u.length){x.last=u.map(y=>y.o).concat(x.last).slice(0,5);x.record=u[0].record||"";x.updated=u[0].date;}
+   if(u&&u.length){x.last=u.map(y=>y.o).concat(x.last).slice(0,5);x.lastM=u.map(y=>y.m).concat(x.lastM).slice(0,5);x.record=u[0].record||"";x.updated=u[0].date;}
    return x;
   });
  }
@@ -73,7 +74,10 @@
   return u?'<img class="befn-std fh-face'+(cls?" "+cls:"")+'" src="'+esc(u)+'" alt="" loading="lazy" decoding="async">':'<span class="fh-face fh-std-empty" aria-hidden="true"></span>';};
  const href=f=>f.id?'#fighter/'+encodeURIComponent(f.id):"";
  const tag=(f,inner,cls)=>{const h=href(f);return h?'<a class="'+cls+'" href="'+h+'">'+inner+"</a>":'<div class="'+cls+'">'+inner+"</div>";};
- const l5=f=>f.last&&f.last.length?'<span class="fh-l5" aria-label="Last fights, newest first: '+esc(f.last.join(" "))+'">'+f.last.map(o=>'<b class="is-'+(o==="W"?"w":o==="L"?"l":"d")+'">'+esc(o==="NC"?"N":o)+"</b>").join("")+"</span>":"";
+ // Result chips (owner, 4 Dec 2026): the chip says how it ended (KO, TKO, DEC...), the colour the result, as on MMA.
+ const RC=()=>root.BEFNResultChip;
+ const l5=f=>f.last&&f.last.length?'<span class="fh-l5" title="Last fights, newest on the left" aria-label="Last fights, newest first: '+esc(f.last.map((o,i)=>RC()?RC().label(o,(f.lastM||[])[i]):o).join(", "))+'">'+
+  f.last.map((o,i)=>'<b class="is-'+(o==="W"?"w":o==="L"?"l":"d")+'">'+esc(RC()?RC().code(o,(f.lastM||[])[i]):o==="NC"?"N":o)+"</b>").join("")+"</span>":"";
  const belts=b=>'<span class="bxh-belts">'+b.map(o=>"<i>"+esc(o)+"</i>").join("")+"</span>";
  const head=(t,sub)=>'<div class="fh-head"><h2>'+esc(t)+"</h2>"+(sub?"<span>"+esc(sub)+"</span>":"")+"</div>";
 

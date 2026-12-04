@@ -54,6 +54,9 @@ def verify_profile(html, expected):
                 continue
             if not parsed.path.startswith("/fighters/bodyshots/"):
                 continue
+            # PFL's stand-in silhouette when it has no photo (default-male.png, 4 Dec 2026: Amin Bouazza).
+            if re.search(r"/default-[a-z]+\.[a-z]+$", parsed.path, re.I):
+                continue
             return url
     return None
 
