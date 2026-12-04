@@ -380,12 +380,13 @@ async function checkProfile(page,profile,screen){
   // On mobile all outcome/method fields must fit within the dialog itself,
   // not merely exist in the DOM beyond the right-hand edge of the viewport.
   if(screen==="mobile"&&profile.latest.length){
-   // Design A: the full fight cards (with round by round) are under the Fights tab; the Overview has compact rows.
+   // Design A: the full fight cards (with round by round) are under the Fights tab. Since 5 Dec 2026 (owner: no
+   // repeats) the Overview has no fight rows; the hero's last-five tiles lead to the Fights tab, so they must fit.
    const overview=await page.evaluate(()=>{
     const dialog=document.querySelector("#fighterDialog"),edge=dialog.getBoundingClientRect();
-    return [...dialog.querySelectorAll(".befn-pa-panel[data-pa-panel=overview] .befn-pa-fight")].map(row=>{
+    return [...dialog.querySelectorAll(".befn-pa-panel[data-pa-panel=overview] .befn-pa-fight, .befn-pa-side .befn-pa-tile")].map(row=>{
      const r=row.getBoundingClientRect();
-     return r.width>4&&r.left>=edge.left-5&&r.right<=edge.right+5&&!!row.querySelector(".befn-pa-chip")?.textContent.trim();
+     return r.width>4&&r.left>=edge.left-5&&r.right<=edge.right+5&&!!(row.querySelector(".befn-pa-chip")||row).textContent.trim();
     });
    });
    assert(overview.length&&overview.every(Boolean),"mobile Overview recent fights must fit without sideways scrolling");

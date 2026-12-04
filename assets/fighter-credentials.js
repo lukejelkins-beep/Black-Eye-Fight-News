@@ -168,7 +168,10 @@
  // are in the Credentials section, one tap away ("All credentials").
  const HERO_HONOURS=2;
  function heroHTML(rec,legacy,slug,amateur,full=true){
-  return honoursHTML(heroItems(rec,legacy,amateur).filter(i=>!i.claimed).slice(0,HERO_HONOURS),' data-cred-hero="'+esc(slug||'')+'"'+(full?' data-cred-full':''));
+  // A claimed line stays when the roster holds its own source-linked credential for that sport (Joshua Van's BJJ),
+  // so a credential the profile has always shown does not vanish; it is still marked claimed.
+  const backed=new Set((legacy||[]).map(c=>LEGACY_DISCIPLINE[c.kind]).filter(Boolean));
+  return honoursHTML(heroItems(rec,legacy,amateur).filter(i=>!i.claimed||backed.has(i.kind)).slice(0,HERO_HONOURS),' data-cred-hero="'+esc(slug||'')+'"'+(full?' data-cred-full':''));
  }
 
  // Owner, 5 Dec 2026: one tag, Verified or Claimed; the source links beside it show how many sources there are, so no
