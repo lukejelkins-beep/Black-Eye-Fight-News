@@ -41,7 +41,7 @@ Minimum 5 fighters to qualify (recommendation — stops a 1-fighter-1-champion c
 
 ### C4 — Best average rating by country
 
-Average career-peak BEFN rating per country. Columns: rank, country, fighters, average peak rating. Minimum 5 fighters to qualify. Active fighters count at their current rating (their peak so far).
+Average career-peak BEFN rating per country. Columns: rank, country, fighters, average peak rating. Minimum 5 fighters to qualify. Active fighters count at their career peak so far, not their rating today (see G1).
 
 ### Headline stat (not a board)
 
@@ -58,9 +58,9 @@ Above the Countries group, one line: "X UFC champions from Y fighters since 2000
 
 Top 10, full list via "All N ›". Columns: rank, fighter, peak BEFN rating, division(s), peak date (the night of the peak), UFC record. Sorted by peak rating descending.
 
-- Source: `atPeak` on departed fighter files (added by PR #729: 1,087 of 1,674 departed fighters have values; 587 have `atPeak: null`). Active fighters' peak = their current BEFN rating (their peak so far).
+- Source: `data/ufc-career-highs.json` (`score`: the peak value and the night it was reached) for active and departed fighters alike; departed fighters' `careerHighs` / `atPeak` agree with it. An active fighter's rating today is **not** their peak so far: Jon Jones reads 82.1 today against a 95.8 peak, Alexander Volkanovski 84.2 against 91.4, Israel Adesanya 53.7 against 90.6 (corrected 5 Dec 2026, owner, after the first build ranked active fighters at today's rating).
 - Retired fighters show "(r. year)" per the site convention. Active fighters are marked as active — their peak can still rise.
-- Fighters with `atPeak: null` do not appear on the board. Count them in the build log, not on the page.
+- Fighters with no career peak (never rated) do not appear on the board. Count them in the build log, not on the page.
 - Minimum 5 UFC fights to qualify (recommendation — stops a 1–0 debutant topping an all-time board).
 - Tie-break: higher rating, then more UFC wins, then earlier peak date.
 
@@ -98,8 +98,8 @@ Luke chose to build with the spec's recommendations. All seven are decided; do n
 
 - Country fighter counts sum to the total UFC fighters since 2000 in the fighter files (reconcile against the files, not the 724/126 rated counts).
 - Champion counts in C2 match the existing Champions lists on Analysis.
-- G1 top 10 matches the `atPeak` values in the fighter files; spot-check 3 fighters by hand (profile peak = board peak, including the peak date).
+- G1 top 10 matches the career-high `score` in `data/ufc-career-highs.json`; spot-check 3 fighters by hand, at least one still active (profile peak = board peak, including the peak date).
 - Every board's "All N ›" full list loads and its top 10 match the board.
-- No fighter with `atPeak: null` appears on a GOAT board.
+- No fighter without a career peak appears on a GOAT board, and no active fighter is ranked at a value below their career peak.
 - Spot-check one country by hand (e.g. Australia: fighter count, champion count, conversion %).
 - Men / Women toggle changes every new board's numbers; no board shows the same list under both toggles.
