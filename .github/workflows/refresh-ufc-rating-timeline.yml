@@ -1,19 +1,9 @@
 name: Refresh UFC rating history (weekly)
-# Adds the newest UFC events to the score-history chart on profiles (data/ufc-stats/rating-timeline.json,
-# scripts/build-ufc-rating-timeline.py). Reads saved files only: no provider requests, no cost.
-# Normal run: rebuild the event dates from the last 40 days (about 1 minute). If the rating model has changed since
-# the file was written, --since refuses, and the job rebuilds every event date instead (about 45 minutes).
-# Then the stats build adds each fighter's points to their file, and both are committed to main the same way the
-# hourly stats build commits (owner, 29 Nov 2026: weekly).
+# Replay all saved dates so corrections to earlier bouts reach the entire timeline and career highs.
 on:
   schedule:
-    - cron: '41 4 * * 2'   # 04:41 UTC every Tuesday, the day after the Monday certification job
+    - cron: '41 4 * * 2'
   workflow_dispatch:
-    inputs:
-      full:
-        description: 'Rebuild every event date (about 45 minutes), not just the last 40 days'
-        type: boolean
-        default: false
 concurrency:
   group: befn-ufc-derived-data-${{ github.ref }}
   queue: max
@@ -23,27 +13,13 @@ jobs:
   timeline:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install the prediction build dependency
-        run: python -m pip install "numpy>=2,<3"
-      - name: Build the rating timeline (new events, or everything after a model change)
-        shell: bash
-        run: |
-          set -euo pipefail
-          since=$(date -u -d '40 days ago' +%Y-%m-%d)
-          if [ "${{ inputs.full }}" = "true" ]; then
-            python scripts/build-ufc-rating-timeline.py --workers 4
-          elif ! python scripts/build-ufc-rating-timeline.py --since "$since" --workers 4; then
-            echo "Top-up refused (rating model changed?); rebuilding every event date"
-            python scripts/build-ufc-rating-timeline.py --workers 4
-          fi
-          cp data/ufc-stats/rating-timeline.json "$RUNNER_TEMP/rating-timeline.json"
-      - name: Commit the timeline and fighter files (rebuild on a fresh main, never rebase generated files)
+      - name: Rebuild and publish the UFC score timeline
         shell: bash
         run: |
           set -euo pipefail
@@ -53,14 +29,12 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin "$branch"
             git reset -q --hard "origin/$branch"
-            cp "$RUNNER_TEMP/rating-timeline.json" data/ufc-stats/rating-timeline.json
+            python -m unittest discover -s tests -p 'test_ufc_retired_ratings.py'
+            python scripts/build-ufc-rating-timeline.py --workers 4
             python scripts/build-ufc-stats.py
-            python scripts/build-ufc-fight-predictions.py
-            python -m unittest discover -s tests -p 'test_ufc_fight_predictions.py'
-            git add -A data/ufc-stats data/ufc-fight-predictions.json
-            if git diff --cached --quiet; then echo 'No rating history changed'; exit 0; fi
-            git commit -q -m 'Refresh UFC rating history with the newest events'
+            git add -A data/ufc-stats data/ufc-retired-ratings.json data/ufc-career-highs.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -q -m 'Refresh archive-backed UFC score history'
             if git push -q origin "HEAD:$branch"; then exit 0; fi
-            sleep 5
           done
           exit 1

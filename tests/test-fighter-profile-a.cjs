@@ -259,3 +259,13 @@ test("a retired fighter's profile leads with the career peak and its place then,
  const active=PA.shellHTML(f,PA.model(f,{...ins,rating:{...rating,retired:false},careerHighs:null},{...data,today:"2026-11-30"}),h);
  assert.doesNotMatch(active,/Career highs|at last UFC fight/,"active fighters are unchanged");
 });
+
+test("a single eligible archive score is shown even without a current rating",()=>{
+ const f={id:"ufc--archive-fighter",name:"Archive Fighter",sport:"MMA",record:"3-0",latest:[]};
+ const ratingHistory={basis:"ufc-archive",points:[["2002-03-22",72,1,"W",0,"Opponent"]],peak:["2002-03-22",72]};
+ const ins={ufc:true,recent:[],keyNumbers:[],about:[],pills:[],skills:[],ratingHistory};
+ const html=PA.shellHTML(f,PA.model(f,ins,{...data,today:"2026-12-04"}),h);
+ assert.match(html,/BEFN score after each UFC fight/);
+ assert.match(html,/Last fight 72\.0/);
+ assert.match(html,/Mar 2002: 72\.0, W vs Opponent/);
+});
