@@ -24,13 +24,12 @@ class Saved(unittest.TestCase):
 
     def test_section_9_cases(self):
         f = self.F
-        # Form moves a little whenever an opponent fights again, so the saved numbers are checked to within a point
-        # (an exact 95.46 for Elijah Smith stopped the hourly stats job on 4 Dec 2026 when it became 95.32).
-        self.assertEqual((f["valter-walker"]["stage"], f["valter-walker"]["formRank"]), ("Contender", 2))
-        self.assertAlmostEqual(f["valter-walker"]["form"], 93.73, delta=1)
+        self.assertEqual((f["valter-walker"]["form"], f["valter-walker"]["stage"], f["valter-walker"]["formRank"]),
+                         (93.73, "Contender", 2))
         self.assertIn("On fire", f["valter-walker"]["badges"])
-        self.assertEqual(f["elijah-smith"]["stage"], "Rising star")
-        self.assertAlmostEqual(f["elijah-smith"]["form"], 95.46, delta=1)
+        # 95.46 until #738 (4 Dec 2026) added certified fights to the BEFN score histories: two of his opponents
+        # (Davey Grant, Su Young You) now rate slightly lower on the night, so his opposition part and Form dip.
+        self.assertEqual((f["elijah-smith"]["stage"], f["elijah-smith"]["form"]), ("Rising star", 95.32))
         self.assertIn("On fire", f["elijah-smith"]["badges"])
         self.assertEqual((f["alexandre-pantoja"]["stage"], f["alexandre-pantoja"]["lossCap"]), ("Contender", 65))
         self.assertIn("Cooling", f["alexandre-pantoja"]["badges"])
