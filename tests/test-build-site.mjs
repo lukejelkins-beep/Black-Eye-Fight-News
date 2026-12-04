@@ -72,7 +72,8 @@ test('internal files and research data stay off the public site', () => {
   // 48 -> 49 on 1 Dec 2026: data/removed-bout-reasons.json (editorial reasons under "Off this card", assets/upcoming-cards.js).
   // 49 -> 50 on 1 Dec 2026: data/live-results.json (automated live results while a UFC card is on, assets/live-event.js).
   // 50 -> 51 on 3 Dec 2026: data/ufc-bmf-title.json (BMF belt in the Honours of its winners, assets/fighter-insights.js).
-  assert.ok(published.filter(name => name.endsWith('.json')).length <= 51, 'only referenced data files are published');
+  // 51 -> 52 on 5 Dec 2026: data/ufc-prediction-history.json (past UFC predictions table, assets/fighter-insights.js, #755).
+  assert.ok(published.filter(name => name.endsWith('.json')).length <= 52, 'only referenced data files are published');
   assert.ok(!existsSync(join(out, 'data', 'cutout-standard-register.json')), 'the standard cut-out register stays off the site');
   // Widening allowedDirs must not let a research file ride along inside a published folder:
   // only the files a page actually asks for are copied.
