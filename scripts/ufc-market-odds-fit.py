@@ -23,6 +23,7 @@ import datetime as dt
 import importlib.util
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
@@ -113,10 +114,9 @@ def fit(rows, women, share=None):
     return {"market": round(float(w[0]), 4), "rating": round(float(w[1]), 4)}, report, len(ys)
 
 
-def score(R, rows, share=None):
-    """Walk-forward rating / market / blend scores on the bouts that have a closing line."""
-    if not rows:
-        return {"bouts": 0}
+def walk_forward(R, rows, share=None):
+    """Quarterly walk-forward: each quarter's bouts predicted from earlier quarters only (k and blend weights fitted on
+    them, ratings as of the quarter's start). Returns (rows sorted, arrays, predictions by kind, has-a-line mask)."""
     rows, A = R.pool_arrays(rows)
     pm = np.array([np.nan if r.get("pm") is None else r["pm"] for r in rows], float)
     have = ~np.isnan(pm)
@@ -136,6 +136,14 @@ def score(R, rows, share=None):
         w = blend_weights(R, lm[t2], k * A["d"][t2], A["y"][t2], share)
         tb = te & have
         P["blend"][tb] = R.lg(np.c_[lm[tb], k * A["d"][tb]] @ w)
+    return rows, A, P, have
+
+
+def score(R, rows, share=None):
+    """Walk-forward rating / market / blend scores on the bouts that have a closing line."""
+    if not rows:
+        return {"bouts": 0}
+    rows, A, P, have = walk_forward(R, rows, share)
     m = (A["date"] >= R.TEST_FROM) & have & ~np.isnan(P["blend"])
     if m.sum() < 30:
         return {"bouts": int(m.sum())}
@@ -147,6 +155,69 @@ def score(R, rows, share=None):
     vs = R.compare({"market": P["market"][m], "blend": P["blend"][m]}, A["y"][m], "market")["blend"]
     out["blendVsMarket"] = {x: vs[x] for x in ("gain", "interval")}
     return out
+
+
+def picks(rows, women, share=None, names=None, since=None):
+    """Owner, 4 Dec 2026: "show past predictions with betting included in predictions prior to the fight happening".
+    One BEFN pick per past bout from the same walk-forward as the scores (each pool its own k): the blend where the bout
+    had a closing line, else the rating alone. Only BEFN's own chance is written, never the market's number.
+    names: slug -> {"name", "events": {boutId: event}} for display; since: first date written (default TEST_FROM)."""
+    R = research()
+    names = names or {}
+    out = []
+    for pool, rs in (("men", [r for r in rows if not women.get(r["a"])]), ("women", [r for r in rows if women.get(r["a"])])):
+        if not rs:
+            continue
+        rs, A, P, have = walk_forward(R, rs, share)
+        for i, r in enumerate(rs):
+            blend = have[i] and not np.isnan(P["blend"][i])
+            p = P["blend"][i] if blend else P["rating"][i]
+            if np.isnan(p) or r["date"] < (since or R.TEST_FROM):
+                continue
+            na, nb = names.get(r["a"]) or {}, names.get(r["b"]) or {}
+            out.append({"id": str(r["id"]), "date": r["date"], "pool": pool,
+                        "event": (na.get("events") or {}).get(str(r["id"])) or (nb.get("events") or {}).get(str(r["id"])) or "",
+                        "fighters": [{"name": na.get("name") or r["a"], "slug": r["a"]}, {"name": nb.get("name") or r["b"], "slug": r["b"]}],
+                        "winProbability": [round(float(p), 4), round(1 - float(p), 4)],
+                        "basis": "market+rating" if blend else "rating", "winner": 0 if r["y"] == 1 else 1})
+    out.sort(key=lambda x: (x["date"], x["id"]), reverse=True)
+    return out
+
+
+def fighter_names(stats_dir=ROOT / "data/ufc-stats/fighters"):
+    """slug -> {"name", "events": {boutId: event title}} from the stats build's fighter files."""
+    out = {}
+    for f in sorted(Path(stats_dir).glob("*.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        out[d.get("slug") or f.stem] = {"name": d.get("name") or f.stem,
+                                        "events": {str(b.get("boutId")): b.get("event") or "" for b in d.get("fights") or [] if b.get("boutId")}}
+    return out
+
+
+def picks_file(entries, share):
+    tally = {}
+    for e in entries:
+        pick = 0 if e["winProbability"][0] >= e["winProbability"][1] else 1
+        for k in ("all", e["basis"]):
+            t = tally.setdefault(k, {"fights": 0, "right": 0})
+            t["fights"] += 1
+            t["right"] += pick == e["winner"]
+    return {"schema": 1, "builtAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "ratingShare": share,
+            "note": "BEFN's pick for past UFC bouts from data known before each fight: ratings as of the start of the fight's "
+                    "quarter, the closing betting line where there was one (basis market+rating) and weights fitted on earlier "
+                    "fights only. Worked out afterwards, not saved before the fight (that is data/ufc-prediction-log.json). "
+                    "Only BEFN's chance is published, never the market's. Not betting advice.",
+            "record": tally, "bouts": entries}
+
+
+def dump_picks(doc):
+    """Compact, one bout per line (the page downloads it; diffs stay readable)."""
+    head = {k: v for k, v in doc.items() if k != "bouts"}
+    lines = [json.dumps(b, ensure_ascii=False, separators=(",", ":")) for b in doc["bouts"]]
+    return json.dumps(head, ensure_ascii=False, separators=(",", ":"))[:-1] + ',"bouts":[\n' + ",\n".join(lines) + "\n]}\n"
 
 
 def score_shares(rows, women, shares):
@@ -198,6 +269,7 @@ def main():
     ap.add_argument("--rows", required=True, type=Path)
     ap.add_argument("--history", required=True, type=Path)
     ap.add_argument("--write", action="store_true", help="update data/ufc-prediction-model.json")
+    ap.add_argument("--picks-out", type=Path, help="also write the past picks file (data/ufc-prediction-history.json)")
     args = ap.parse_args()
     rows = json.loads(args.rows.read_text())
     if not rows or not all("a" in r for r in rows[:5]):
@@ -219,6 +291,10 @@ def main():
     print(json.dumps(market, indent=1))
     if weights is None:
         raise SystemExit(f"only {n} bouts with a closing line (need {MIN_FIT}); weights not written")
+    if args.picks_out:
+        entries = picks(rows, women, args.rating_share, fighter_names())
+        args.picks_out.write_text(dump_picks(picks_file(entries, args.rating_share)), encoding="utf-8")
+        print(f"{len(entries)} past picks written to {args.picks_out}", file=sys.stderr)
     if args.write:
         model = json.loads(MODEL.read_text())
         model["market"] = market
