@@ -1179,6 +1179,13 @@ class CountryGoatBoards(unittest.TestCase):
         documents = {
             "ufc-fighter-countries.json": {"fighters": {slug: "au" for slug in ("alpha", "bravo", "charlie", "delta", "echo")}},
             "ufc-former-champions.json": {"champions": {"alpha": {"undisputed": [reign]}, "bravo": {"interim": [reign]}}},
+            # Career peaks. Alpha is rated 80 today but peaked at 90: every board ranks the peak (owner, 5 Dec 2026:
+            # Jon Jones read 82.1, his rating today, instead of his 95.8 peak). Bravo is departed and not listed, so
+            # his departed file's careerHighs is used.
+            "ufc-career-highs.json": {"fighters": {
+                "alpha": {"score": [90, "2020-01-03"]}, "charlie": {"score": [80, "2020-01-05"]},
+                "delta": {"score": [60, "2020-01-05"]}, "echo": {"score": [60, "2020-01-04"]},
+                "golf": {"score": [60, "2020-01-05"]}}},
         }
         with tempfile.TemporaryDirectory() as directory:
             out_dir = pathlib.Path(directory)
@@ -1195,11 +1202,12 @@ class CountryGoatBoards(unittest.TestCase):
         self.assertEqual((men["fighters"], men["champions"]), (6, 1))
         self.assertEqual((australia["fighters"], australia["champions"], australia["conversion"]), (5, 1, 20))
         self.assertEqual((australia["reigns"], australia["defences"], australia["current"]), (1, 2, 1))
-        self.assertEqual(australia["average"], 72)
-        self.assertEqual(australia["best"], "bravo")
+        self.assertEqual(australia["average"], 74)
+        self.assertEqual(australia["best"], "alpha")
+        self.assertEqual((doc["fighters"]["alpha"]["score"], doc["fighters"]["alpha"]["date"]), (90, "2020-01-03"))
         self.assertEqual(men["countries"]["average"], ["au"])
         self.assertEqual(men["countryRows"]["unknown"]["members"], ["foxtrot"])
-        self.assertEqual(men["peaks"], ["bravo", "alpha", "charlie", "delta"])
+        self.assertEqual(men["peaks"], ["alpha", "bravo", "charlie", "delta"])
         self.assertEqual(doc["fighters"]["bravo"]["date"], "2020-01-04")
         self.assertEqual(men["divisionPeaks"]["welterweight"], men["peaks"])
         self.assertEqual(women["divisionPeaks"]["womens-strawweight"], ["golf"])

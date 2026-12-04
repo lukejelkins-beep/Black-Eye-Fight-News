@@ -2115,6 +2115,10 @@ def build_country_goat(out_dir: Path, per_fighter: dict, computed: dict, ratings
         roster[slug] = {"history": history, "divisionSlug": (computed.get(slug) or {}).get("divisionSlug"),
                         "divisions": sorted(fought_in)}
     pools = rating_pools(roster, classes)
+    # Every board here ranks the career peak (spec decisions 4 and 5), for active and departed fighters alike. Using an
+    # active fighter's rating today let current form stand in for a career (Jon Jones 82.1 instead of his 95.8 peak,
+    # Alexander Volkanovski 84.2 below Quillan Salkilld), while departed fighters were already on their peak.
+    peaks = load(CAREER_HIGHS_FILE.name)["fighters"]
     fighters = {}
     missing_peak = 0
     for slug, entry in roster.items():
@@ -2122,17 +2126,13 @@ def build_country_goat(out_dir: Path, per_fighter: dict, computed: dict, ratings
         name = per_fighter[slug]["name"]
         record = ufc_record(entry["history"])
         last_fight = max(fight["date"] for fight in entry["history"])
-        if active:
-            rating = ratings.get(slug) or {}
-            score = rating.get("overall") if rating.get("eligible") else None
-            date = last_fight if score is not None else None
-        else:
+        peak = (peaks.get(slug) or {}).get("score")
+        if not peak and not active:
             path = out_dir / "departed" / f"{slug}.json"
-            profile = json.loads(path.read_text(encoding="utf-8"))
-            peak = (profile.get("careerHighs") or {}).get("score")
-            at_peak = profile.get("atPeak")
-            score, date = (peak[0], at_peak["date"]) if peak and at_peak else (None, None)
-            missing_peak += score is None
+            peak = ((json.loads(path.read_text(encoding="utf-8")).get("careerHighs") or {}).get("score")
+                    if path.exists() else None)
+        score, date = (peak[0], peak[1]) if peak else (None, None)
+        missing_peak += score is None
         reigns = [r for r in (titles.get(slug) or {}).get("undisputed", [])
                   if r.get("division") and r.get("won")]
         fighters[slug] = {"name": name, "record": record, "active": active, "lastYear": int(last_fight[:4]),
@@ -2142,7 +2142,7 @@ def build_country_goat(out_dir: Path, per_fighter: dict, computed: dict, ratings
                           "current": any(r.get("incumbent") is True for r in reigns)}
     print(f"Country and GOAT boards: {len(fighters)} fighters, "
           f"{sum(row['country'] == 'unknown' for row in fighters.values())} without a profile country, "
-          f"{missing_peak} departed fighters without a career peak")
+          f"{missing_peak} without a career peak (never rated)")
 
     def ranked(slugs):
         return sorted(slugs, key=lambda slug: (-(fighters[slug]["score"] if fighters[slug]["score"] is not None else -1),

@@ -1530,7 +1530,7 @@
    sec("Countries",sex,cards("country-"),{intro:'<p class="befn-bgroup-key">'+pool.champions+
     ' UFC champions from '+pool.fighters+' fighters since 2000 — '+countryPct(pool.fighters?100*pool.champions/pool.fighters:0)+
     ' of fighters ever become champion.</p>'})+
-   sec("All-time greats",sex,cards("peak"),{intro:'<p class="befn-bgroup-key">Active fighters are shown at their current rating.</p>'}):"";
+   sec("All-time greats",sex,cards("peak"),{intro:'<p class="befn-bgroup-key">Each fighter at their career peak, the night it was reached; an active fighter’s peak can still rise.</p>'}):"";
   return recordsHTML(s)+groupChips(body+additions);
  }
  // The chip row over the groups: one chip per group in page order; the chosen one (or the first) is shown on phones.
