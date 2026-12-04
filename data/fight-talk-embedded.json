@@ -1,13 +1,13 @@
 {
-  "attemptedAt": "2026-12-04T20:48:23.539Z",
-  "checkedAt": "2026-12-04T20:48:23.539Z",
+  "attemptedAt": "2026-12-04T21:43:55.012Z",
+  "checkedAt": "2026-12-04T21:43:55.012Z",
   "windowDays": 28,
   "articlesChecked": 29,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
   "rssArticleCandidates": 41,
   "publisherSourcesConfigured": 32,
-  "linksFound": 18,
+  "linksFound": 15,
   "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
@@ -18,6 +18,25 @@
   "curatedRejected": 0,
   "curatedPublisherLinked": 0,
   "posts": [
+    {
+      "type": "post",
+      "platform": "Threads",
+      "sport": "mma",
+      "name": "Original Threads post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-12-04T21:43:55.012Z",
+      "discoveredAt": "2026-12-04T21:43:55.012Z",
+      "sourcePublisher": "UFC",
+      "evidenceUrl": "https://www.ufc.com/",
+      "summary": "Original social post linked in UFC coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 12,
+      "url": "https://www.threads.com/t/Dgilxptlbm3/"
+    },
     {
       "type": "post",
       "platform": "Threads",
@@ -2300,25 +2319,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/p/DgOLkxKkp7q/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-11-26T18:45:00+00:00",
-      "discoveredAt": "2026-11-27T22:33:28.673Z",
-      "sourcePublisher": "MMA Junkie",
-      "evidenceUrl": "https://mmajunkie.usatoday.com/story/sports/mma/blue-corner/2026/11/26/ufc-mma-community-celebrates-thanksgiving-2026-social-media/92964522007/",
-      "summary": "Original social post linked in MMA Junkie coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/p/DgOOmlYI7xz/"
     }
   ],
   "seenOriginals": [
@@ -4221,6 +4221,10 @@
     {
       "url": "https://www.instagram.com/p/DXzrB3FCS-B/",
       "firstSeen": "2026-12-04T20:48:23.539Z"
+    },
+    {
+      "url": "https://www.threads.com/t/Dgilxptlbm3/",
+      "firstSeen": "2026-12-04T21:43:55.012Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
