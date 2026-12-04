@@ -965,12 +965,23 @@ class UfcHistory(unittest.TestCase):
 
 
 class HistoryKeepsRatings(unittest.TestCase):
-    """The history changes statistics, never a rating: the same ratings with and without it, on the committed data."""
+    """A fight the history adds changes statistics, never a rating: the same ratings with and without the added fights,
+    on the committed data. (The UFCStats rounds it fills into a certified fight do count since 4 Dec 2026, so both
+    builds keep those.)"""
 
     def test_ratings_identical_with_and_without_history(self):
+        real = m.apply_history
+
+        def fills_only(fights, skipped, doc=None):
+            real(fights, skipped) if doc is None else real(fights, skipped, doc)
+            return []
         with tempfile.TemporaryDirectory() as with_h, tempfile.TemporaryDirectory() as without:
             m.build(dt.date(2026, 11, 21), pathlib.Path(with_h))
-            m.build(dt.date(2026, 11, 21), pathlib.Path(without), history=False)
+            m.apply_history = fills_only
+            try:
+                m.build(dt.date(2026, 11, 21), pathlib.Path(without))
+            finally:
+                m.apply_history = real
             boards = [json.loads((pathlib.Path(d) / "leaderboards.json").read_text()) for d in (with_h, without)]
 
             def by_slug(b, rows):
