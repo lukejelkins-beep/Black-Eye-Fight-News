@@ -89,4 +89,32 @@ const withMarket = { ...model, market: { weights: { market: 1.04, rating: 0.26 }
 const rec = P.recordHTML(withMarket);
 assert(/With betting-market prices/.test(rec) && /1,180 fights/.test(rec) && /0\.1969 against 0\.2126/.test(rec) && /70\.8%/.test(rec));
 assert(!/With betting-market prices/.test(P.recordHTML(model)), 'no card before the blend is fitted');
+
+// Past picks (owner, 4 Dec 2026): from data/ufc-prediction-history.json where no logged pick exists; a logged pick wins.
+const hist = { bouts: [
+  { id: 'h1', date: '2026-11-21', event: 'UFC Fight Night: Prochazka vs Stirling', pool: 'men', basis: 'market+rating', winner: 0,
+    fighters: [{ name: 'Jiří Procházka', slug: 'jiri-prochazka' }, { name: 'Navajo Stirling', slug: 'navajo-stirling' }], winProbability: [.62, .38] },
+  { id: 'h2', date: '2026-11-21', event: 'UFC Fight Night: Prochazka vs Stirling', pool: 'men', basis: 'rating', winner: 0,
+    fighters: [{ name: 'Old A', slug: 'old-a' }, { name: 'Old B', slug: 'old-b' }], winProbability: [.3, .7] },
+  { id: 'h3', date: '2026-11-14', event: 'UFC 334: Gane vs Hokit', pool: 'men', basis: 'market+rating', winner: 1,
+    fighters: [{ name: 'Ciryl Gane', slug: 'ciryl-gane' }, { name: 'Josh Hokit', slug: 'josh-hokit' }], winProbability: [.8, .2] }] };
+const pr = P.pickReview({ entries: [] }, 'ufc-fight-night-2026-11-22', ['Navajo Stirling', 'Jiri Prochazka'], null, hist);
+assert(pr && pr.past && pr.market && pr.correct === true && pr.name === 'Jiří Procházka' && pr.pct === 62, 'history pick found a day either side, names in any order');
+assert.strictEqual(P.pickReview({ entries: [] }, 'ufc-x-2026-10-01', ['Navajo Stirling', 'Jiri Prochazka'], null, hist), null, 'wrong date: no pick');
+const prh = P.reviewHTML(pr);
+assert(/From what was known before the fight · includes betting prices/.test(prh) && /Correct/.test(prh) && /Procházka 62%/.test(prh));
+assert.strictEqual(P.pickReview({ entries: [] }, 'ufc-x-2026-11-14', ['Ciryl Gane', 'Josh Hokit'], null, hist).correct, false);
+const plog = { entries: [{ key: 'k', event: 'UFC 334: Gane vs Hokit', date: '2026-11-14', fighters: ['Ciryl Gane', 'Josh Hokit'], winProbability: [.45, .55],
+  basis: 'rating', result: { date: '2026-11-14', winner: 1, method: 'dec' } }] };
+const rows = P.pastRows(plog, hist);
+assert.strictEqual(rows.length, 3, 'the logged Gane pick replaces the history one');
+const gane = rows.find(r => r.names.includes('Ciryl Gane'));
+assert(gane.logged && gane.right && gane.pct === 55);
+assert.deepStrictEqual(P.pastCards(rows).map(c => c.rows.length), [2, 1], 'grouped by card, newest first');
+const ph = P.pastHTML(plog, hist, 6);
+assert(/Past predictions/.test(ph) && /BEFN picked 1 of 2/.test(ph) && />B 70%</.test(ph) && /with betting prices/.test(ph) && /saved before the fight/.test(ph));
+assert(/67%<\/b><span>winners right, 3 fights since 2026/.test(ph), 'record over every past pick');
+assert(!/Show older cards/.test(ph) && /Show older cards/.test(P.pastHTML(plog, hist, 1)));
+assert.strictEqual(P.pastHTML(null, null), '', 'nothing to show without picks');
+assert(/data-fp-past/.test(P.pageHTML(data, model, now, log, hist)));
 console.log('fight predictions: ok');

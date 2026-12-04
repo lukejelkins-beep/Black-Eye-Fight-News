@@ -53,6 +53,9 @@ export const OPTIONAL_DATA = new Map([
   // fighter-insights.js loads reviewed cohorts tolerantly (a 404 becomes null);
   // the ranked cohort has not been published yet.
   ['data/ufc-ranked-profiles.json', 'unpublished reviewed cohort, fetched with a null fallback'],
+  // Past UFC picks (owner, 4 Dec 2026): written only by ufc-market-odds-fit.yml, which alone can read the private
+  // closing-line cache; assets/fight-predictions.js fetches it with a null fallback and hides the section until it lands.
+  ['data/ufc-prediction-history.json', 'written by the market-odds fit workflow after merge; fetched with a null fallback'],
 ]);
 const DATA_REF = /(?:^|[^A-Za-z0-9_-])\/?(data\/[A-Za-z0-9_./-]+?\.json)/g;
 
