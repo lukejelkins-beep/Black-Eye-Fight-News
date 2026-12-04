@@ -132,7 +132,7 @@ test("only the top thirty rows are displayed",()=>{
  assert.match(block,/view\.rows\.slice\(0,30\)/);
 });
 
-test("Countries and All-time greats share the rendered top rows with their full lists and follow the division's sex",()=>{
+test("Countries share the rendered top rows with their full lists and follow the division's sex",()=>{
  const {api}=sandbox();
  const totals=JSON.parse(fs.readFileSync("data/ufc-stats/totals.json","utf8"));
  api.set({...data,asOf:totals.asOf});
@@ -141,7 +141,7 @@ test("Countries and All-time greats share the rendered top rows with their full 
   const state={division:sex};
   const boards=api.countryGoatBoards(state);
   assert.equal(Object.values(boards).filter(board=>board.country).length,4);
-  assert.equal(Object.values(boards).filter(board=>!board.country).length,sex==="men"?9:5);
+  assert.equal(Object.values(boards).filter(board=>!board.country).length,0,"no All-time greats boards");
   for(const [id,board] of Object.entries(boards)){
    const card=api.countryGoatCard(state,id,board);
    const full=api.countryGoatTable({...state,countryGoatOpen:id});
@@ -151,7 +151,7 @@ test("Countries and All-time greats share the rendered top rows with their full 
    if(board.rows.length)assert.match(card,new RegExp("All "+board.rows.length+" ›"),id);
   }
  }
- assert.notDeepEqual(api.countryGoatBoards({division:"men"}).peak.rows,api.countryGoatBoards({division:"women"}).peak.rows);
+ assert.notDeepEqual(api.countryGoatBoards({division:"men"})["country-fighters"].rows,api.countryGoatBoards({division:"women"})["country-fighters"].rows);
  const australia=api.countryGoatTable({division:"men",countryOpen:"au"});
  assert.match(australia,/<h4>Australia UFC fighters<\/h4>/);
  assert.match(australia,/#fighter\/ufc--alexander-volkanovski/);

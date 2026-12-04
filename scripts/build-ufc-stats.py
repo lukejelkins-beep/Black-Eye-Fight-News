@@ -2169,8 +2169,9 @@ def build_country_goat(out_dir: Path, per_fighter: dict, computed: dict, ratings
             return sorted((code for code, row in country_rows.items() if eligible(code, row)),
                           key=lambda code: (*(-country_rows[code][k] for k in (key, *tie_breaks)), code))
 
-        peaks = [slug for slug in members if fighters[slug]["score"] is not None
-                 and sum(fighters[slug]["record"]) >= 5]
+        # No all-time peak boards here: the All-time view's Career highs group already ranks "Peak BEFN score" from
+        # the same career highs, by division too (owner, 5 Dec 2026: "Yes, remove them"). Peaks still pick each
+        # country's best fighter and its average.
         boards[pool] = {"fighters": len(members), "champions": sum(fighters[slug]["champion"] for slug in members),
                         "countries": {
                             "fighters": country_order("fighters", lambda code, row: True),
@@ -2180,9 +2181,7 @@ def build_country_goat(out_dir: Path, per_fighter: dict, computed: dict, ratings
                                                         "champions", "fighters"),
                             "average": country_order("average", lambda code, row: code != "unknown" and row["fighters"] >= 5
                                                      and row["average"] is not None)},
-                        "countryRows": country_rows, "peaks": peaks,
-                        "divisionPeaks": {div: [slug for slug in peaks if div in fighters[slug]["divisions"]]
-                                          for div in divisions if div.startswith("womens-") == (pool == "women")}}
+                        "countryRows": country_rows}
     public_fields = ("name", "record", "active", "lastYear", "score", "date", "divisions", "current")
     public_fighters = {slug: {key: row[key] for key in public_fields} for slug, row in fighters.items()}
     return {"divisions": divisions, "fighters": public_fighters, "pools": boards}

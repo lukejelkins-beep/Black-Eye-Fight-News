@@ -99,8 +99,12 @@ jobs:
         run: |
           set -euo pipefail
           latest=$(git ls-remote origin refs/heads/main | cut -f1)
-          if [[ "$latest" != "$EXPECTED_SHA" ]]; then
-            echo 'Deferred: main advanced during validation. The next run will assess it.' >> "$GITHUB_STEP_SUMMARY"
+          # The Render API deploys the exact validated commit, so a newer main does not matter: the
+          # next run validates and publishes the newer revision. The branch hook can only deploy
+          # main's head, which is unvalidated once main has moved, so that path still defers. On
+          # 4 Dec 2026, 7 of 26 runs deferred this way while data commits kept landing.
+          if [[ "$latest" != "$EXPECTED_SHA" && -z "$RENDER_API_KEY" ]]; then
+            echo 'Deferred: main advanced during validation and only the branch hook is configured. The next run will assess it.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           origin=$(node scripts/release-manifest.mjs compare dist/release-manifest.json "$ORIGIN_URL")
