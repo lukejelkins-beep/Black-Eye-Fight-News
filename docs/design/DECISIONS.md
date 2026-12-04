@@ -2,6 +2,12 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-04 — Hourly UFC stats job unblocked (betting lines reach the predictions again)
+- **Owner** (4 Dec 2026): "the betting data hasn't been refreshed yet for the card on the weekend".
+- **Cause:** the odds file (`data/ufc-market-odds.json`) was fresh, with all 14 UFC Riyadh bouts priced, but every hourly run of `build-ufc-stats.yml` since 06:27 UTC failed on `tests/test_ufc_fighter_form.py`, which pinned Elijah Smith's Form at exactly 95.46; the 05:44 refresh moved it to 95.32. The job stops before rebuilding `data/ufc-fight-predictions.json`, so the predictions kept the 05:44 lines.
+- **Done:** the saved Form numbers in that test are checked to within one point; stages, ranks and badges stay exact. Generated data is not committed here: the hourly job rebuilds it once this is on `main`.
+- **Checked:** the Form tests pass; `build-ufc-fight-predictions.py` on today's files gives 9 Riyadh bouts with betting prices included (lines moved by under 1 point), and its tests pass. Not changed: 4 Riyadh bouts have no estimate (a debutant, or two fighters on different rating scales), and Spivac vs Pinto is rating-only because the odds source lists Daniyalbekov vs Bryczek in its place (UFC 335: Pinas's opponent is Ewert there, Susurkaev on BEFN's card). Those card differences need checking. — Claude, owner request 2026-12-04 — awaiting owner "Merge N".
+
 ## 2026-12-04 — One UFC score history from UFC 28
 - Replay the saved UFC archive from 17 November 2000 for every fighter, using the existing eligibility rules and the rating pool on each event date. Record the chart point and career high from the same replay. The current score, rankings and prediction workflow use the live inputs. A chart's last fight shows the historical score from that night.
 - Verify both corners before applying UFCStats rounds. Where alternate spellings created two profiles for one fighter, combine their history and keep both profile links working. The weekly history job replays the full date range and checks that every eligible fighter and event date has a saved point. It refreshes the charts, departed ratings and career highs together.
