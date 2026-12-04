@@ -227,3 +227,21 @@
  .befn-records-more .is-wide{display:inline}
 }
 @media (max-width:680px){.befn-bchips{flex-wrap:nowrap}}
+
+/* Phones: swipe one board at a time (owner, 4 Dec 2026, "Swipe between boards"). Every board of the chosen group is a
+   full-width card in one snap row (no stacked first two, no "N more boards" line), with dots under it; "Who moved" stays
+   a single card. Wider screens keep the grid, so the dots are hidden there. */
+.befn-bdots{display:none}
+@media (max-width:680px){
+ [data-befn-v3-leaderboards] .befn-bgroup:not(.befn-bgroup-moved) .befn-bgrid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 0 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+ [data-befn-v3-leaderboards] .befn-bgroup .befn-bgrid::-webkit-scrollbar{display:none}
+ [data-befn-v3-leaderboards] .befn-bgroup:not(.befn-bgroup-moved) .befn-blead,
+ [data-befn-v3-leaderboards] .befn-bgroup:not(.befn-bgroup-moved) .befn-brail{display:contents}
+ [data-befn-v3-leaderboards] .befn-bgroup .befn-brail-hint{display:none}
+ [data-befn-v3-leaderboards] .befn-bgroup:not(.befn-bgroup-moved) .befn-bgrid>*>.befn-bcard,
+ [data-befn-v3-leaderboards] .befn-bgroup:not(.befn-bgroup-moved) .befn-bgrid>*>.befn-compare{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+ [data-befn-v3-leaderboards] .befn-bdots{display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin:6px 0 0}
+ [data-befn-v3-leaderboards] .befn-bdots button{width:32px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+ [data-befn-v3-leaderboards] .befn-bdots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fp-line,#d1d9e1)}
+ [data-befn-v3-leaderboards] .befn-bdots button[aria-current="true"]::before{background:var(--fp-red,#b3001b)}
+}
