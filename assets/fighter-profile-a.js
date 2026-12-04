@@ -291,7 +291,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
    crumb:[kind==="boxing"?"Boxing":"MMA",kind==="boxing"?"":promotion,division].filter(Boolean).join(" Â· "),
    eyebrow:[kind==="boxing"?"Boxing":promotion||"MMA",division].filter(Boolean).join(" Â· "),
    record:rec?rec.text:"",recordSmall:rec&&rec.kos!==null?rec.kos+" KOs":rec?recordLabel:"",
-   pills,status,meta,next,rating:ufc?ins.rating:null,careerHighs:ufc?ins.careerHighs||null:null,atPeak:ufc?ins.atPeak||null:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
+   pills,status,meta,next,rating:ufc?ins.rating:null,ratingHistory:ufc?ins.ratingHistory:null,careerHighs:ufc?ins.careerHighs||null:null,atPeak:ufc?ins.atPeak||null:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
    keyNumbers:keys,recent,fights,skills:ufc?ins.skills:(ins&&ins.ratings||[]).map(r=>({label:r.label,score:r.score})),
    credentials:ins&&ins.credentials||"",about};
  }
@@ -443,11 +443,12 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
  // they stay round and readable at any width. A list of the points is there for screen readers.
  const monthYear=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"});
  function historyHTML(m){
-  const hst=m.rating&&m.rating.history,pts=(hst&&hst.points||[]).filter(p=>Number.isFinite(p[1]));
-  if(pts.length<2)return "";
+  const hst=m.ratingHistory||m.rating?.history,pts=(hst&&hst.points||[]).filter(p=>Number.isFinite(p[1]));
+  const historical=hst&&hst.basis==="ufc-archive";
+  if(!pts.length||(!historical&&pts.length<2))return "";
   const t=pts.map(p=>Date.parse(p[0]+"T12:00:00Z")),t0=t[0],t1=t[t.length-1],span=Math.max(1,t1-t0);
   const vals=pts.map(p=>p[1]),lo=Math.max(0,Math.min(46,Math.floor(Math.min(...vals))-4)),hi=Math.min(100,Math.max(54,Math.ceil(Math.max(...vals))+4));
-  const X=i=>((t[i]-t0)/span)*100,Y=v=>(1-(v-lo)/(hi-lo))*100;
+  const X=i=>pts.length===1?50:((t[i]-t0)/span)*100,Y=v=>(1-(v-lo)/(hi-lo))*100;
   const line=(idx)=>idx.map(i=>X(i).toFixed(2)+","+Y(pts[i][1]).toFixed(2)).join(" ");
   const firstRated=pts.findIndex(p=>p[2]);
   const pre=firstRated===-1?pts.map((_,i)=>i):pts.slice(0,firstRated+1).map((_,i)=>i);
@@ -456,12 +457,12 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   const dot=(i,cls)=>'<span class="befn-pa-hdot '+cls+'" style="left:'+X(i).toFixed(2)+'%;top:'+Y(pts[i][1]).toFixed(2)+'%"></span>';
   const word={W:"W",L:"L",D:"Draw",NC:"NC"};
   const data=pts.map((p,i)=>[X(i).toFixed(2),Y(p[1]).toFixed(2),monthYear(p[0]),p[1].toFixed(1),p[2]?1:0,
-   (p[3]?(word[p[3]]||p[3])+(p[5]?" vs "+p[5]:""):i===pts.length-1?"today":"")+(p[4]?" Â· title fight":"")]);
+   (p[3]?(word[p[3]]||p[3])+(p[5]?" vs "+p[5]:""):i===pts.length-1&&!historical?"today":"")+(p[4]?" Â· title fight":"")]);
   // A dot per fight (owner, 29 Nov 2026): green win, red loss, grey draw or no contest; a dark ring marks a title fight.
   const rdots=pts.map((p,i)=>!p[3]?'':'<span class="befn-pa-rdot is-'+(p[3]==="W"?"w":p[3]==="L"?"l":"d")+(p[4]?" is-title":"")+'" style="left:'+X(i).toFixed(2)+'%;top:'+Y(p[1]).toFixed(2)+'%"></span>').join("");
   const anyTitle=pts.some(p=>p[4]);
   return '<section class="befn-pa-sec befn-pa-hist"><h3>BEFN score after each UFC fight</h3>'+
-   (peak?'<p class="befn-pa-peak">Peak <b>'+esc(peak[1].toFixed(1))+'</b> Â· '+esc(monthYear(peak[0]))+' <span>'+(m.rating.retired?'Final ':'Now ')+esc(pts[last][1].toFixed(1))+'</span></p>':'')+
+   (peak?'<p class="befn-pa-peak">Peak <b>'+esc(peak[1].toFixed(1))+'</b> Â· '+esc(monthYear(peak[0]))+' <span>'+(m.rating?.retired?'Final ':historical?'Last fight ':'Now ')+esc(pts[last][1].toFixed(1))+'</span></p>':'')+
    '<div class="befn-pa-chart" data-pa-chart=\''+esc(JSON.stringify(data))+'\' aria-hidden="true">'+
     '<svg viewBox="0 0 100 100" preserveAspectRatio="none">'+
      (lo<50&&hi>50?'<line class="befn-pa-havg" x1="0" x2="100" y1="'+Y(50).toFixed(2)+'" y2="'+Y(50).toFixed(2)+'"/>':'')+
@@ -472,7 +473,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
     rdots+(pi>-1?dot(pi,"is-peak"):'')+(!pts[last][3]&&pi!==last?dot(last,"is-now"):'')+
     '<span class="befn-pa-hguide" hidden></span><span class="befn-pa-htip" hidden></span>'+
    '</div>'+
-   '<div class="befn-pa-haxis"><span>'+esc(monthYear(pts[0][0]))+'</span><span>'+esc(monthYear(pts[last][0]))+'</span></div>'+
+   '<div class="befn-pa-haxis"><span>'+esc(monthYear(pts[0][0]))+'</span>'+(last?'<span>'+esc(monthYear(pts[last][0]))+'</span>':'')+'</div>'+
    '<p class="befn-pa-hkey"><span><i class="befn-pa-rdot is-w"></i>Win</span><span><i class="befn-pa-rdot is-l"></i>Loss</span>'+
     (pts.some(p=>p[3]&&p[3]!=="W"&&p[3]!=="L")?'<span><i class="befn-pa-rdot is-d"></i>Draw or no contest</span>':'')+
     (anyTitle?'<span><i class="befn-pa-rdot is-w is-title"></i>Title fight</span>':'')+'<span><i class="befn-pa-hdot is-peak"></i>Peak</span></p>'+

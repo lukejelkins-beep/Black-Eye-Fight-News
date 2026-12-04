@@ -25,14 +25,21 @@ class Saved(unittest.TestCase):
     def test_section_9_cases(self):
         f = self.F
         self.assertEqual((f["valter-walker"]["form"], f["valter-walker"]["stage"], f["valter-walker"]["formRank"]),
-                         (93.73, "Contender", 2))
+                         (94.14, "Contender", 2))   # 93.73 before the 3-fight minimum shrank the pool (3 Dec 2026)
         self.assertIn("On fire", f["valter-walker"]["badges"])
-        self.assertEqual((f["elijah-smith"]["stage"], f["elijah-smith"]["form"]), ("Rising star", 95.46))
+        # 95.46 until #738 (4 Dec 2026) added certified fights to the BEFN score histories: two of his opponents
+        # (Davey Grant, Su Young You) now rate slightly lower on the night, so his opposition part and Form dip.
+        # 95.77 since the 3-fight minimum (3 Dec 2026) shrank the pool he is ranked against.
+        self.assertEqual((f["elijah-smith"]["stage"], f["elijah-smith"]["form"]), ("Rising star", 95.77))
         self.assertIn("On fire", f["elijah-smith"]["badges"])
         self.assertEqual((f["alexandre-pantoja"]["stage"], f["alexandre-pantoja"]["lossCap"]), ("Contender", 65))
         self.assertIn("Cooling", f["alexandre-pantoja"]["badges"])
         self.assertEqual(f["israel-adesanya"]["stage"], "Slipping")
         self.assertEqual(f["israel-adesanya"]["why"], ["lost last fight and 4 of last 5"])
+        # Owner, 3 Dec 2026: Form needs 3 UFC fights in the last 36 months (was 2). Thomas Gantt (2) has none.
+        self.assertEqual(fb.ELIGIBLE_FIGHTS, 3)
+        self.assertIsNone(f["thomas-gantt"]["form"])
+        self.assertTrue(f["thomas-gantt"]["limited"])
         self.assertIsNone(f["tom-aspinall"]["form"])
         self.assertTrue(f["tom-aspinall"]["limited"])
         self.assertEqual(f["tom-aspinall"]["stage"], "Title contender")

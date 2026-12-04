@@ -591,18 +591,20 @@ def windows_for(history: list[dict], as_of: dt.date) -> dict:
     def within(months):
         cutoff = as_of - dt.timedelta(days=int(months * 30.44))
         return [f for f in history if (parse_date(f["date"]) or as_of) >= cutoff]
-    weights = []
-    for f in history:
-        age = (as_of - (parse_date(f["date"]) or as_of)).days
-        weights.append(round(math.pow(0.5, max(age, 0) / HALF_LIFE_DAYS), 6))
     return {
         "last5": aggregate(history[:5]),
         "last10": aggregate(history[:10]),   # R3 period view; a no-contest holds its chronological slot
         "l12": aggregate(within(12)),
         "l36": aggregate(within(36)),
         "career": aggregate(history),
-        "weighted": aggregate(history, weights),
+        "weighted": weighted_window(history, as_of),
     }
+
+
+def weighted_window(history: list[dict], as_of: dt.date) -> dict:
+    ages = [(as_of - (parse_date(f["date"]) or as_of)).days for f in history]
+    weights = [round(math.pow(0.5, max(age, 0) / HALF_LIFE_DAYS), 6) for age in ages]
+    return aggregate(history, weights)
 
 
 def official_divisions(path: Path | None = None) -> dict[str, dict]:
@@ -875,12 +877,43 @@ def certified_result_only_bouts(fights: list, skipped: dict) -> list:
 # UFC history since UFC 28 (owner, 30 Nov 2026: "Start from 2000, numbers can change, go ahead"), from
 # data/ufc-history-fights.json (scripts/build-ufc-history-fights.py, the free UFCStats export). It fills the rounds of
 # fights already here that have none, and adds the fights this build does not hold at all (mostly between fighters who
-# have left the UFC). Neither ever feeds a rating: added fights are not rated (is_rated) and filled rounds are taken
-# back out of the rating inputs (unmeasured), so no published rating moves; statistics, totals and records do change.
+# have left the UFC). Archive-only bouts feed historical scores. Live ratings use the existing inputs and accept
+# imported rounds only when both fighters match.
 HISTORY = DATA / "ufc-history-fights.json"
 HISTORY_START = "2000-11-17"
 HISTORY_SOURCE = "ufcstats-history"
 HISTORY_DATE_SLACK = 7   # days either side within which the same two fighters' fight is one fight (see apply_history)
+
+
+# UFCStats spelling or ring name -> the saved record's spelling, reviewed against event and opponent.
+# UFC documents José Souza / José Henrique on its Macau scorecards, and Tina Black on /athlete/valesca-machado.
+HISTORY_NAME_ALIASES = {
+    "Aleksei Kunchenko": "Alexey Kunchenko",
+    "Alexandr Romanov": "Alexander Romanov",
+    "Alatengheili": "Heili Alateng",
+    "Ariane da Silva": "Ariane Lipski da Silva",
+    "Cam Nelson": "Cameron Nelson",
+    "Jose Delgado": "Jose Miguel Delgado",
+    "Jose Souza": "Jose Henrique",
+    "Josefine Knutsson": "Josefine Lindgren Knutsson",
+    "Kai Kamaka": "Kai Kamaka III",
+    "Marcus Buchecha": "Marcus Almeida",
+    "Patricio Freire": "Patricio Pitbull",
+    "Philip De Fries": "Phil De Fries",
+    "Rafael Cerquiera": "Rafael Cerqueira",
+    "Sean King III": "Sean King",
+    "Tina Black": "Valesca Machado",
+    "Tommy Gantt": "Thomas Gantt",
+}
+
+
+# The export has two fighters named Michael McDonald. These UFCStats bout IDs are the
+# nine bouts of the bantamweight listed at https://www.ufc.com/athlete/michael-mcdonald.
+MCDONALD_BANTAMWEIGHT_BOUTS = frozenset({
+    "c67473192bda50d8", "556952a9520d0ae0", "52f77a9f9eb66ab7", "33a93002fef6c89d",
+    "3dbf17b9946d26db", "8e41d022b55277ae", "00566b4d89565373", "a19d619f1b9bee7b",
+    "08c6b88ac22717ed",
+})
 
 
 def name_keys(name) -> set:
@@ -917,7 +950,8 @@ def history_rounds(record: dict, fields: list, swap: bool, end_round, end_time) 
     return out
 
 
-def apply_history(fights: list, skipped: dict, history: dict | None = None) -> list:
+def apply_history(fights: list, skipped: dict, history: dict | None = None,
+                  *, historical: bool = False) -> list:
     """Fill fights here that lack rounds and return the history fights this build does not hold (see HISTORY)."""
     if history is None:
         try:
@@ -936,12 +970,23 @@ def apply_history(fights: list, skipped: dict, history: dict | None = None) -> l
     count = {"historyFilled": 0, "historyAdded": 0, "historyKnownSides": 0, "historyUnresolved": 0,
              "historyAmbiguous": 0, "historyLinkedSides": 0}
     created = {}   # name key -> slug made here, so one departed fighter keeps one slug across fights
+    aliases = {frozenset(name_keys(source)): name_keys(saved) for source, saved in HISTORY_NAME_ALIASES.items()}
+
+    def history_name_keys(name):
+        keys = name_keys(name)
+        return keys | aliases.get(frozenset(keys), set())
 
     def matches(name, side):
-        return bool(name_keys(name) & name_keys(side.get("name")))
+        return bool(history_name_keys(name) & name_keys(side.get("name")))
 
-    def resolve(name):
-        keys = name_keys(name)
+    def resolve(name, fight_id):
+        if name == "Michael McDonald":
+            if fight_id not in MCDONALD_BANTAMWEIGHT_BOUTS:
+                return None, False
+            slug = "michael-mcdonald"
+            slugs.add(slug)
+            return slug, True
+        keys = history_name_keys(name)
         found = set().union(*(slugs_by_key.get(k, set()) for k in keys))
         if len(found) == 1:
             return next(iter(found)), False
@@ -962,27 +1007,29 @@ def apply_history(fights: list, skipped: dict, history: dict | None = None) -> l
         day = parse_date(h.get("date"))
         if not day or h["date"] < HISTORY_START or is_feeder_event(h.get("event")):
             continue
-        # The same fight: the same two fighters within a week (the archive dates some cards abroad two days after
-        # UFCStats, e.g. UFC Japan 2015 and TUF Smashes 2012), or one of them on the same day give or take one.
-        near = []
+        # Card dates can differ across feeds. A nearby one-corner match is an unresolved identity,
+        # unless both corners identify the same bout.
+        near, partial = [], False
         for offset in range(-HISTORY_DATE_SLACK, HISTORY_DATE_SLACK + 1):
             for f in by_day.get((day + dt.timedelta(days=offset)).isoformat(), []):
                 both = (matches(h["a"], f["a"]) and matches(h["b"], f["b"])) or (matches(h["a"], f["b"]) and matches(h["b"], f["a"]))
-                one = any(matches(n, f[c]) for n in (h["a"], h["b"]) for c in ("a", "b"))
-                if both or (one and abs(offset) <= 1):
+                if both:
                     near.append(f)
-        if len(near) > 1:
+                elif abs(offset) <= 1 and any(matches(h[n], f[c]) for n in ("a", "b") for c in ("a", "b")):
+                    partial = True
+        if len(near) > 1 or (not near and partial):
             count["historyAmbiguous"] += 1
             continue
         if near:
             f = near[0]
             # A certified result-only fight names an opponent the archive never held (Holly Holm v Ronda Rousey, UFC 193;
             # owner, 3 Dec 2026: "Rouseys data looks incorrect"): give that side the slug the history uses for the same
-            # name, so the fight reaches the opponent's own profile and record. It never feeds a rating (is_rated).
+            # name, so the fight reaches the opponent's own profile and record.
             swap0 = matches(h["a"], f["b"]) or matches(h["b"], f["a"])
             for c, name in (("a", h["b"] if swap0 else h["a"]), ("b", h["a"] if swap0 else h["b"])):
-                if not f[c].get("slug") and matches(name, f[c]):
-                    made, _new = resolve(name)
+                keys = history_name_keys(name) if historical else name_keys(name)
+                if not f[c].get("slug") and keys & name_keys(f[c]["name"]):
+                    made, _new = resolve(name, h.get("fightId"))
                     if made:
                         f[c]["slug"] = made
                         for k in name_keys(f[c]["name"]):
@@ -1001,7 +1048,8 @@ def apply_history(fights: list, skipped: dict, history: dict | None = None) -> l
             f["rounds"], f["statsComplete"], f["roundsSource"] = rounds, True, "ufcstats"
             count["historyFilled"] += 1
             continue
-        (sa, new_a), (sb, new_b) = resolve(h["a"]), resolve(h["b"])
+        sid = h.get("fightId")
+        (sa, new_a), (sb, new_b) = resolve(h["a"], sid), resolve(h["b"], sid)
         if not sa or not sb or sa == sb or h.get("winner") is None:
             count["historyUnresolved"] += 1
             continue
@@ -1064,15 +1112,10 @@ def apply_round_overrides(fights: list, skipped: dict, doc: dict | None = None) 
     return done
 
 
-def is_rated(fight: dict) -> bool:
-    """False for a fight added from the UFC history (apply_history) and for a certified result-only win, loss or draw
-    (certified_result_only_bouts) that UFCStats has no round statistics for. A certified fight whose rounds the UFC
-    history filled in (roundsSource) is rated like any other (owner, 4 Dec 2026, "Count them", after José Aldo's
-    2011-2014 title fights were missing from his score: tested on 351 such fights, the results part's predictions barely
-    moved, log loss 0.6527 -> 0.6548 on 2016-2023 and 0.6561 -> 0.6592 on 2024 on; counting all 3,774 history and
-    result-only fights made them clearly worse, so those stay out)."""
+def is_rated(fight: dict, *, archive: bool = False) -> bool:
+    """Historical replay counts archive bouts. Both paths require verified rounds for certified results."""
     if fight.get("resultSource") == HISTORY_SOURCE:
-        return False
+        return archive
     return not (fight.get("resultSource") == "certified-register" and fight.get("outcome") != "NC"
                 and not fight.get("roundsSource"))
 
@@ -1099,13 +1142,15 @@ def pre_ufc_priors() -> dict:
     return ufc_ratings.pre_ufc_priors(records)
 
 
-def results_bouts(per_fighter: dict) -> list[dict]:
+def results_bouts(per_fighter: dict, *, historical: bool = False) -> list[dict]:
     """Every archived UFC bout once, from one corner, for the results rating. Uses all fighters, including those
     who have left the UFC, so a win over a since-retired fighter still counts."""
     out, seen = [], set()
     for slug, entry in per_fighter.items():
         for f in entry["history"]:
-            if f["boutId"] in seen or not f.get("opponentSlug") or not f.get("date") or not is_rated(f):
+            if f["boutId"] in seen or not f.get("opponentSlug") or not f.get("date"):
+                continue
+            if not is_rated(f, archive=historical):
                 continue
             seen.add(f["boutId"])
             out.append({"boutId": f["boutId"], "date": f["date"], "a": slug, "b": f["opponentSlug"],
@@ -1146,16 +1191,10 @@ def rating_pools(computed: dict, labels: dict[str, str]) -> dict[str, str]:
     return pools
 
 
-def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs: bool = True,
-          before: dt.date | None = None, history: bool = True) -> dict:
+def prepare_fights(repairs: bool = True, history: bool = True, *, historical: bool = False) -> tuple[list, dict]:
     archive = load("ufc-research-archive.json")["fights"]
     bouts = load("ufcalendar-rich-progress.json")["bouts"]
     judging = load("ufcalendar-judging-research.json").get("decisions", {})
-    divisions = known_divisions()
-    official = official_divisions()
-    weight = weight_class_divisions()
-    weight_labels = bout_weight_labels()
-
     showcases = attested_showcase_ids()
     fights, skipped = [], {"noResult": 0, "unaligned": 0, "unresolved": 0, "feederSeries": 0}
     for record in archive.values():
@@ -1179,9 +1218,20 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
     fights += certified_result_only_bouts(fights, skipped)
     apply_round_overrides(fights, skipped)
     if history:
-        fights += apply_history(fights, skipped)
+        fights += apply_history(fights, skipped, historical=True) if historical else apply_history(fights, skipped)
     skipped["breakdownRoundsRepaired"] = apply_breakdown_repairs(fights, load_repairs()) if repairs else 0
     apply_display_names(fights)
+    return fights, skipped
+
+
+def build(as_of: dt.date, out_dir: Path | None, parity_out: Path | None = None, repairs: bool = True,
+          before: dt.date | None = None, history: bool = True, *, historical_fights: list | None = None) -> dict:
+    historical = historical_fights is not None
+    fights, skipped = (historical_fights, {}) if historical else prepare_fights(repairs, history)
+    divisions = known_divisions()
+    official = official_divisions()
+    weight = weight_class_divisions()
+    weight_labels = bout_weight_labels()
     if before is not None:   # research only (R4 calibration): the stats as they stood on this day, fights from it on left out
         fights = [f for f in fights if (parse_date(f["date"]) or before) < before]
 
@@ -1195,12 +1245,6 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
             entry["history"].append(side_view(fight, corner))
 
     active_cutoff = as_of - dt.timedelta(days=int(ACTIVE_MONTHS * 30.44))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    fighter_dir = out_dir / "fighters"
-    fighter_dir.mkdir(exist_ok=True)
-    for old in fighter_dir.glob("*.json"):
-        old.unlink()
-
     # Pass 1: windows for every active fighter. Pass 2: rate the whole roster.
     computed = {}
     for slug, entry in sorted(per_fighter.items()):
@@ -1213,22 +1257,35 @@ def build(as_of: dt.date, out_dir: Path, parity_out: Path | None = None, repairs
         computed[slug] = {"entry": entry, "history": history, "windows": windows_for(history, as_of),
                           "listed": listed, "division": division["label"],
                           "divisionSlug": division["slug"], "divisionSource": division["source"]}
-    # Ratings read only rated fights: a certified result-only win/loss/draw counts in the record, never in a rating.
+    # A certified result-only win/loss/draw feeds the rating once its measured rounds are linked.
     rate_inputs = {}
     born_path = DATA / "ufc-fighter-born.json"   # birth dates for the rating's age adjustment (scripts/ufc_ratings.py)
     born_file = json.loads(born_path.read_text(encoding="utf-8")) if born_path.exists() else {}
     born, heights = born_file.get("fighters") or {}, born_file.get("heightInches") or {}
     pools = rating_pools(computed, weight_labels)
     for slug, c in computed.items():
-        h = [unmeasured(f) for f in c["history"] if is_rated(f)]
-        same = len(h) == len(c["history"]) and not any(f.get("roundsSource") for f in c["history"])
-        w = c["windows"]["weighted"] if same else windows_for(h, as_of)["weighted"]
+        if historical:
+            h = [f for f in c["history"] if is_rated(f, archive=True)]
+            w = weighted_window(h, as_of)
+        else:
+            h = [unmeasured(f) for f in c["history"] if is_rated(f)]
+            same = len(h) == len(c["history"]) and not any(f.get("roundsSource") for f in c["history"])
+            w = c["windows"]["weighted"] if same else weighted_window(h, as_of)
         rate_inputs[slug] = {"window": w, "history": h, "divisionSlug": c["divisionSlug"], "born": born.get(slug),
                              "height": heights.get(slug), "pool": pools[slug]}
-    bouts = results_bouts(per_fighter)
+    bouts = results_bouts(per_fighter, historical=True) if historical else results_bouts(per_fighter)
     priors = pre_ufc_priors()
     ratings = ufc_ratings.rate_roster(rate_inputs, bouts, as_of.isoformat(), priors)
     ufc_ratings.division_standing(ratings, {slug: x["divisionSlug"] for slug, x in rate_inputs.items()})
+    if historical:
+        return ratings
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fighter_dir = out_dir / "fighters"
+    fighter_dir.mkdir(exist_ok=True)
+    for old in fighter_dir.glob("*.json"):
+        old.unlink()
+
     rating_windows = windowed_ratings(rate_inputs, bouts, priors, as_of)
     changes = rating_changes(ratings, as_of)
 
@@ -1582,7 +1639,9 @@ def rating_timeline(slug: str, pool: str | None, fights: list | None = None, now
     fights) are kept but flagged, and never count as the peak. None when the file has no points for them."""
     if "f" not in _timeline:
         try:
-            _timeline["f"] = json.loads(RATING_TIMELINE.read_text(encoding="utf-8")).get("fighters") or {}
+            doc = json.loads(RATING_TIMELINE.read_text(encoding="utf-8"))
+            _timeline["f"] = doc.get("fighters") or {}
+            _timeline["basis"] = doc.get("basis")
         except (OSError, ValueError):
             _timeline["f"] = {}
     pts = _timeline["f"].get(slug)
@@ -1594,17 +1653,20 @@ def rating_timeline(slug: str, pool: str | None, fights: list | None = None, now
     for f in fights or []:
         by_date.setdefault(str(f.get("date") or "")[:10], f)
     out = []
-    for d, r, _n, rated in pts:
+    for d, r, _n, rated, *snapshot_pool in pts:
         f = by_date.get(d) or {}
-        out.append([d, ufc_ratings.win_chance(r, pool or "men"), rated, f.get("outcome"), 1 if f.get("titleFight") else 0,
+        point_pool = (snapshot_pool or [pool])[0] or "men"
+        out.append([d, ufc_ratings.win_chance(r, point_pool), rated, f.get("outcome"), 1 if f.get("titleFight") else 0,
                     f.get("opponent")])
     # The score keeps moving between fights (age, and the rest of the pool), so the line ends at today's score, the one
     # the profile shows: now = (stats date, current score), a point with no fight (no result dot on the chart).
-    if now and now[1] is not None and now[0] > out[-1][0]:
+    basis = _timeline.get("basis")
+    if not basis and now and now[1] is not None and now[0] > out[-1][0]:
         out.append([now[0], now[1], 1, None, 0, None])
     rated = [p for p in out if p[2]]
     peak = max(rated, key=lambda p: (p[1], p[0])) if rated else None
-    return {"points": out, "peak": [peak[0], peak[1]] if peak else None}
+    return {"points": out, "peak": [peak[0], peak[1]] if peak else None,
+            **({"basis": basis} if basis else {})}
 
 
 CHANGE_WINDOWS = {"l12": 12, "l24": 24, "l36": 36}
@@ -2023,6 +2085,9 @@ def write_departed_profiles(out_dir: Path, per_fighter: dict, computed: dict, fi
                    "windows": {k: public_window(v) for k, v in windows_for(history, as_of).items()},
                    "fights": [compact_fight(f) for f in history]}
         profile.update(retired_rating_parts(slug, history, retired_doc))
+        timeline = rating_timeline(slug, None, history)
+        if timeline and timeline.get("basis") == "ufc-archive":
+            profile["ratingHistory"] = timeline
         (fighter_dir / f"{slug}.json").write_text(json.dumps(profile, separators=(",", ":")), encoding="utf-8")
         written += 1
     return written
