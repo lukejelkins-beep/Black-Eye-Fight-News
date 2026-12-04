@@ -3,13 +3,14 @@
 The owner's running list of what is waiting, agreed, or still open, so nothing is forgotten.
 Every Claude or Codex session should read this before starting work, and update it in the same PR when
 an item ships, is agreed or is dropped. Decisions and their reasons still go in `docs/design/DECISIONS.md`;
-this file only says where each thing is. Last updated 2026-12-03.
+this file only says where each thing is. Last updated 2026-12-04.
 
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
+| #737 | Photo swap: Dave Menne and Murilo Bustamante from the owner's Tapology pilot alternates; `photo-runner.py drop --replace` | Owner request 4 Dec; Tanner, Tank Abbott, Caol Uno keep their Sherdog photos. |
 | (this PR) | Stats boards on phones: swipe one full-width board at a time, with dots | Owner request 4 Dec. |
 
 Merged 4 Dec 2026: #734 UFC title reigns: days held and defences in Honours, opponent names link to profiles, four title record tables on MMA Analysis (owner: "Merge 734").
