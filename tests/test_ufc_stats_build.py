@@ -947,12 +947,14 @@ class UfcHistory(unittest.TestCase):
             self.record(a="Kilo One", b="Lima Two", day="2000-06-09")))
         self.assertEqual(added, [])
 
-    def test_ratings_read_the_fight_without_filled_rounds(self):
+    def test_ratings_read_filled_rounds_and_rate_matched_certified_fights(self):
+        """Owner, 4 Dec 2026 ("Count them"): UFCStats rounds the history filled in count, and a certified fight with
+        them is rated (José Aldo's 2011-2014 title fights); a result-only one and an added history fight are not."""
         filled = {"rounds": [1], "statsComplete": True, "roundsSource": "ufcstats", "outcome": "W"}
-        self.assertEqual(m.unmeasured(filled)["rounds"], [])
-        self.assertFalse(m.unmeasured(filled)["statsComplete"])
-        plain = {"rounds": [1], "statsComplete": True}
-        self.assertIs(m.unmeasured(plain), plain)
+        self.assertIs(m.unmeasured(filled), filled)
+        self.assertTrue(m.is_rated({**filled, "resultSource": "certified-register"}))
+        self.assertFalse(m.is_rated({"outcome": "W", "resultSource": "certified-register"}))
+        self.assertFalse(m.is_rated({**filled, "resultSource": m.HISTORY_SOURCE}))
 
     def test_five_minute_formats_and_division_labels(self):
         self.assertTrue(m.five_minute_rounds("3 Rnd + OT (5-5-5-5)"))
@@ -963,12 +965,23 @@ class UfcHistory(unittest.TestCase):
 
 
 class HistoryKeepsRatings(unittest.TestCase):
-    """The history changes statistics, never a rating: the same ratings with and without it, on the committed data."""
+    """A fight the history adds changes statistics, never a rating: the same ratings with and without the added fights,
+    on the committed data. (The UFCStats rounds it fills into a certified fight do count since 4 Dec 2026, so both
+    builds keep those.)"""
 
     def test_ratings_identical_with_and_without_history(self):
+        real = m.apply_history
+
+        def fills_only(fights, skipped, doc=None):
+            real(fights, skipped) if doc is None else real(fights, skipped, doc)
+            return []
         with tempfile.TemporaryDirectory() as with_h, tempfile.TemporaryDirectory() as without:
             m.build(dt.date(2026, 11, 21), pathlib.Path(with_h))
-            m.build(dt.date(2026, 11, 21), pathlib.Path(without), history=False)
+            m.apply_history = fills_only
+            try:
+                m.build(dt.date(2026, 11, 21), pathlib.Path(without))
+            finally:
+                m.apply_history = real
             boards = [json.loads((pathlib.Path(d) / "leaderboards.json").read_text()) for d in (with_h, without)]
 
             def by_slug(b, rows):
@@ -1092,7 +1105,7 @@ class RoundOverrides(unittest.TestCase):
         self.assertEqual(fight["roundsOverride"], "ufcstats")
         self.assertEqual(other["rounds"], ["kept"])
         self.assertTrue(m.unmeasured(m.side_view(fight, "a"))["statsComplete"],
-                        "corrected rounds stay in the rating inputs, unlike rounds filled from the history")
+                        "corrected rounds stay in the rating inputs")
 
     def test_the_committed_file_names_its_source_and_reason(self):
         doc = json.loads((ROOT / "data/ufc-round-overrides.json").read_text())

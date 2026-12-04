@@ -1065,16 +1065,22 @@ def apply_round_overrides(fights: list, skipped: dict, doc: dict | None = None) 
 
 
 def is_rated(fight: dict) -> bool:
-    """False for a certified result-only win, loss or draw (certified_result_only_bouts) and for a fight added from the
-    UFC history (apply_history): neither ever feeds a rating."""
+    """False for a fight added from the UFC history (apply_history) and for a certified result-only win, loss or draw
+    (certified_result_only_bouts) that UFCStats has no round statistics for. A certified fight whose rounds the UFC
+    history filled in (roundsSource) is rated like any other (owner, 4 Dec 2026, "Count them", after José Aldo's
+    2011-2014 title fights were missing from his score: tested on 351 such fights, the results part's predictions barely
+    moved, log loss 0.6527 -> 0.6548 on 2016-2023 and 0.6561 -> 0.6592 on 2024 on; counting all 3,774 history and
+    result-only fights made them clearly worse, so those stay out)."""
     if fight.get("resultSource") == HISTORY_SOURCE:
         return False
-    return not (fight.get("resultSource") == "certified-register" and fight.get("outcome") != "NC")
+    return not (fight.get("resultSource") == "certified-register" and fight.get("outcome") != "NC"
+                and not fight.get("roundsSource"))
 
 
 def unmeasured(fight: dict) -> dict:
-    """A fight as the ratings see it: rounds filled from the UFC history are taken back out (see HISTORY)."""
-    return {**fight, "rounds": [], "statsComplete": False} if fight.get("roundsSource") else fight
+    """A fight as the ratings see it. Rounds the UFC history filled in are UFCStats' own round statistics, so since
+    4 Dec 2026 the ratings read them like any other measured fight (they used to be taken back out)."""
+    return fight
 
 
 def pre_ufc_priors() -> dict:
