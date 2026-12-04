@@ -2,6 +2,15 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-05 — Live UFC profile check brought up to date with the approved profile
+- **Why:** "Verify live UFC fighter profiles" had failed on every run since 4 Dec. The site had not regressed; the check was stale against approved changes, and its wait was too short.
+- **Opponent links** (owner, 4 Dec: tap a name to reach the profile) are in-site `#fighter/<id>` links, not research links; the "no external research links" check now leaves them out. Every other link in the dialog is still refused.
+- **Honours** (option C, 30 Nov): the hero has no pills, so the champion check reads the belt on the Honours "UFC champion" row and the stage check reads the plain line under the record (or "Title contender" on the ranking row).
+- **Fights by year:** the check now waits until every fight in the stats file is listed and the newest five read with the stats file's methods. The reviewed rows and a five-row list are drawn first with the same dates and opponents, so a read in between failed on a different fighter each run (Volkanovski 5 of 19; Elijah Smith's reviewed "TKO" for the stats "KO").
+- **Owner** (5 Dec 2026, asked whether a not-yet-rated fighter with a hidden "Established" stage should show nothing or the reviewed label): "Show Prospect". `assets/fighter-insights.js`: when the 28 Nov rule hides "Established" beside "Not rated yet", a reviewed Contender or Prospect shows its own label in the line under the record (Lucas Fernando: "Prospect · Age 29", was "Age 29"). Fighters without a reviewed label still show no stage.
+- **Checked:** Chromium 390 and 1280 px from a local server (Lucas Fernando, Bia Mesquita, Austin Bashi): no page errors, no sideways scroll. Not checked: Safari, a real phone.
+- **Files:** `tests/test-ufc-profile-visual.mjs`, `assets/fighter-insights.js`, `index.html` (cache-buster). — Claude, failing workflow and owner choice — awaiting owner "Merge N".
+
 ## 2026-12-04 — Result chips say how the fight ended everywhere (boxing too)
 - **Owner** (4 Dec 2026): "Anywhere on the website there is w or l icons i need there to have green red or grey for ko sub tko dec just like it has in other areas".
 - **Done:** one rule, `assets/result-chip.js` (KO, TKO, KO/TKO where the source does not say which, SUB, DEC, DQ, DRAW, NC; RTD counts as TKO; UD, SD, MD, PTS and technical decisions as DEC; a method it cannot read keeps the letter). Now used on the Boxing Fighters cards (the roster does hold methods, "KO R2", "UD 12", so the 1 Dec note that boxing records carry none was wrong), the tale-of-the-tape form row on fight cards (MMA and boxing), the fight history tab and the older snapshot form row, the Results "Last five fights" pills (the line under each chip now gives just the round) and the profile's fights-by-year list. Colours are the DIRECTION result colours on all of them: some showed a loss in grey or pale pink, now blood red; win green, draw and no contest grey. Codes in Oswald 600 at 12 px, sized to the word. Screen readers hear "Win by TKO". Sumo keeps W and L (no KO or submission in sumo).
