@@ -2219,8 +2219,11 @@
   // Panel, 28 Nov 2026: "Established" beside "Not rated yet" read as a contradiction, so a fighter below the rating
   // minimum gets no Established stage pill (other stages, such as Prospect, still show).
   const notRatedYet=!!stats?.ratings&&stats.ratings.eligible===false;
-  if(e?.stage&&e.stage!=="Champion"&&!(notRatedYet&&e.stage==="Established"))pills.push({text:e.stage,stage:STAGE_CLASS[e.stage]||"established"});
-  else if(!e&&isReviewedUfc(f)&&["Contender","Prospect"].includes(f.category)&&f.classification?.label===f.category)pills.push({text:f.category});
+  // Owner, 5 Dec 2026: when that "Established" is hidden, a reviewed Contender or Prospect shows its own label instead
+  // of no stage at all (Lucas Fernando, 2 UFC fights).
+  const hiddenEstablished=notRatedYet&&e?.stage==="Established";
+  if(e?.stage&&e.stage!=="Champion"&&!hiddenEstablished)pills.push({text:e.stage,stage:STAGE_CLASS[e.stage]||"established"});
+  else if((!e||hiddenEstablished)&&isReviewedUfc(f)&&["Contender","Prospect"].includes(f.category)&&f.classification?.label===f.category)pills.push({text:f.category});
   if(Number.isInteger(e?.age)&&e.age>15&&e.age<60)pills.push({text:"Age "+e.age});
   // A fighter who has left the UFC (owner, 30 Nov 2026): the plain line under the record says so, and when.
   const dateLong=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(d||""));

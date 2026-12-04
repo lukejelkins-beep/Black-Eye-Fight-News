@@ -63,10 +63,6 @@ function statsFileFor(name){
  const file=slug&&path.join(root,"data/ufc-stats/fighters",slug+".json");
  return file&&fs.existsSync(file)?JSON.parse(fs.readFileSync(file,"utf8")):null;
 }
-// data/ufc-fighter-form.json: the Fighters hub stage for each stats-build slug.
-const formFile=fs.existsSync(path.join(root,"data/ufc-fighter-form.json"))?
- JSON.parse(fs.readFileSync(path.join(root,"data/ufc-fighter-form.json"),"utf8")):null;
-const hiddenEstablished=name=>formFile?.fighters?.[statsNames[normalized(name)]]?.stage==="Established";
 const nameWords=x=>String(x||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
  .replace(/ł/g,"l").replace(/Ł/g,"L").replace(/ø/g,"o").replace(/Ø/g,"O").replace(/đ/g,"d").replace(/ß/g,"ss")
  .toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>1);
@@ -297,7 +293,6 @@ async function checkProfile(page,profile,screen){
     })(),
     // Scoring rule book (28 Nov 2026): a fighter with 1-2 measured fights says "Not rated yet" with the count to 3;
     // any other "Not rated" is still a placeholder.
-    notRatedYet:/Not rated yet/.test(d?.innerText||""),
     placeholderText:["Not rated","No credentials listed","No title history listed","Unassessed"].filter(w=>
      (d?.innerText||"").replace(/Not rated yet(?=[\s\S]{0,120}of 3 UFC fights with full statistics)/g,"").includes(w)),
     // Honours (30 Nov 2026): a current champion's belt is the first Honours row's picture, not the old drawn belt.
@@ -428,10 +423,8 @@ async function checkProfile(page,profile,screen){
    else if(details.formStage)
     assert(/^(Champion|Title contender|Contender|Slipping|Rising star|Prospect|Breakout|Inactive|Established)$/.test(details.formStage),
      "unknown Fighters hub stage: "+details.formStage);
-   // A Form entry whose stage is "Established" while the fighter is "Not rated yet" shows no stage at all (panel,
-   // 28 Nov 2026: "Established" beside "Not rated yet" read as a contradiction), and with a Form entry the older
-   // label is not used (Lucas Fernando, 2 UFC fights, 5 Dec 2026). Any other Contender/Prospect must show its label.
-   else if(["Contender","Prospect"].includes(expectedCategory)&&!(hiddenEstablished(profile.name)&&details.notRatedYet))
+   // A fighter "Not rated yet" whose hidden Form stage is "Established" shows the reviewed label (owner, 5 Dec 2026).
+   else if(["Contender","Prospect"].includes(expectedCategory))
     assert(details.renderedClassification.includes(expectedCategory),
      "algorithmically assigned contender/prospect label missing");
   }
