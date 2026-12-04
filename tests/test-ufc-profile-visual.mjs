@@ -216,7 +216,8 @@ async function checkProfile(page,profile,screen){
     .map(row=>[
      row.querySelector("time")?.getAttribute("datetime")||row.querySelector("time")?.textContent?.trim()||"",
      row.querySelector(".befn-v3-opponent")?.textContent?.trim()||"",
-     row.querySelector(".befn-power-result")?.textContent?.trim()||"",
+     // The chip says how it ended (owner, 4 Dec 2026: KO, SUB, DEC...); the result is its colour class.
+     (c=>c?.contains("is-win")?"W":c?.contains("is-loss")?"L":c?.contains("is-no-contest")?"NC":c?.contains("is-draw")?"D":"")(row.querySelector(".befn-power-result")?.classList),
      row.querySelector(".befn-v3-method")?.textContent?.trim()||""
     ]);
    const metrics=d?.querySelectorAll(".befn-pro-ratings .befn-pro-meter").length??0;
