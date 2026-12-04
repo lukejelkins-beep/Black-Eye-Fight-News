@@ -38,10 +38,10 @@
   "logLoss": 0.6681
  },
  "market": {
-  "fittedAt": "2026-11-29T03:47:05+00:00",
-  "fittedOn": 1229,
+  "fittedAt": "2026-12-04T21:38:57+00:00",
+  "fittedOn": 1231,
   "historyCards": 161,
-  "matchedBouts": 1229,
+  "matchedBouts": 1231,
   "maxAgeDays": 10,
   "ratingShare": 0.25,
   "schema": 1,
@@ -49,35 +49,35 @@
   "walkForward": {
    "all": {
     "blend": {
-     "accuracy": 0.716,
-     "brier": 0.1915,
-     "gain": 0.0276,
+     "accuracy": 0.718,
+     "brier": 0.1918,
+     "gain": 0.028,
      "interval": [
-      0.0204,
-      0.035
+      0.0206,
+      0.0349
      ]
     },
     "blendVsMarket": {
-     "gain": -0.0009,
+     "gain": -0.001,
      "interval": [
-      -0.0037,
-      0.002
+      -0.0039,
+      0.0017
      ]
     },
-    "bouts": 1097,
+    "bouts": 1098,
     "from": "2024-04-06",
     "market": {
      "accuracy": 0.719,
-     "brier": 0.1906,
-     "gain": 0.0285,
+     "brier": 0.1908,
+     "gain": 0.029,
      "interval": [
-      0.021,
-      0.0356
+      0.0218,
+      0.0361
      ]
     },
     "rating": {
-     "accuracy": 0.655,
-     "brier": 0.2191,
+     "accuracy": 0.661,
+     "brier": 0.2198,
      "gain": 0.0,
      "interval": [
       0.0,
@@ -88,16 +88,16 @@
    },
    "men": {
     "blend": {
-     "accuracy": 0.707,
-     "brier": 0.1967,
+     "accuracy": 0.708,
+     "brier": 0.1968,
      "gain": 0.0243,
      "interval": [
-      0.0164,
-      0.0322
+      0.0165,
+      0.0321
      ]
     },
     "blendVsMarket": {
-     "gain": -0.0015,
+     "gain": -0.0016,
      "interval": [
       -0.0048,
       0.0017
@@ -108,14 +108,14 @@
     "market": {
      "accuracy": 0.709,
      "brier": 0.1952,
-     "gain": 0.0258,
+     "gain": 0.0259,
      "interval": [
       0.018,
-      0.0338
+      0.0337
      ]
     },
     "rating": {
-     "accuracy": 0.65,
+     "accuracy": 0.656,
      "brier": 0.221,
      "gain": 0.0,
      "interval": [
@@ -128,18 +128,18 @@
    "women": {
     "blend": {
      "accuracy": 0.792,
-     "brier": 0.1493,
-     "gain": 0.052,
+     "brier": 0.1487,
+     "gain": 0.0553,
      "interval": [
-      0.0309,
-      0.0711
+      0.034,
+      0.0752
      ]
     },
     "blendVsMarket": {
-     "gain": 0.0061,
+     "gain": 0.0067,
      "interval": [
-      -0.0018,
-      0.0135
+      -0.0006,
+      0.0136
      ]
     },
     "bouts": 125,
@@ -147,15 +147,15 @@
     "market": {
      "accuracy": 0.8,
      "brier": 0.1554,
-     "gain": 0.046,
+     "gain": 0.0486,
      "interval": [
-      0.0256,
-      0.0659
+      0.0279,
+      0.0676
      ]
     },
     "rating": {
-     "accuracy": 0.712,
-     "brier": 0.2014,
+     "accuracy": 0.72,
+     "brier": 0.2039,
      "gain": 0.0,
      "interval": [
       0.0,
@@ -166,8 +166,8 @@
    }
   },
   "weights": {
-   "market": 1.0261,
-   "rating": 0.342
+   "market": 1.021,
+   "rating": 0.3403
   }
  },
  "method": {
