@@ -23,6 +23,7 @@ node tests/test-sport-overview.cjs
 node tests/test-mma-overview-layers.cjs
 node tests/test-fight-analysis.cjs
 node tests/test-fight-predictions.cjs
+node tests/test-result-chip.cjs
 node tests/test-fight-film.cjs
 node tests/test-fights-route.cjs
 node tests/test-results-layout.cjs

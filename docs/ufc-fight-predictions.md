@@ -29,10 +29,19 @@ The finish and method models are scored separately, so their product does not ad
 ## Live record (prediction history)
 `scripts/update-ufc-prediction-log.py` runs hourly in the stats workflow after the generator. It writes each predicted bout on a not-yet-held card once, frozen, to `data/ufc-prediction-log.json` (never changed or removed, and only for cards dated after today), then scores an entry when `data/results.json` has the same event and the same two fighters: winner (as an index into the logged fighters) and how it ended. Draws and no contests are kept but not scored. The Predictions page shows the record per pool ("N of M winners picked", finish call, latest 20 results) and says "too few fights to judge yet" under 30 fights. The log started 26 Nov 2026, with the 17 bouts on the four announced cards.
 
+## Past predictions (owner, 4 Dec 2026)
+Owner: "I want to show past predictions with betting included in predictions prior to the fight happening - and have a BEFN predictions table showing our prediction %". This replaces the 1 Dec rule that a finished bout shows only a pick logged before the fight.
+
+- `scripts/ufc-market-odds-fit.py --picks-out data/ufc-prediction-history.json` (run by `ufc-market-odds-fit.yml`, which alone can read the private closing-line cache) writes one pick per UFC bout since 2024 from the same quarterly walk-forward as the track record: ratings as they stood at the start of the fight's quarter, the closing betting line where the bout had one (`basis` `market+rating`, else `rating`), and blend weights and slope fitted on earlier quarters only. Only BEFN's own chance is written, never the market's number. Draws and no contests are left out; so is a bout where a fighter had no rating at the quarter's start.
+- These picks were worked out afterwards from before-fight data, so the page says so ("From what was known before the fight"); picks in `data/ufc-prediction-log.json` were also saved before the fight and always win over a history pick for the same bout.
+- The Predictions page shows them under **Past predictions**: a record strip (all fights, fights with betting prices, picks at 70% or more), then one table per card (Fight, BEFN pick %, Correct / Missed; the winner in bold), six cards at a time with "Show older cards". The BEFN pick box on a finished bout (results and live pages) falls back to the history pick, matched by the two names and the card date a day either side.
+- The file is refreshed only when the fit workflow is run (by hand, draft PR, "Merge N"). Cards from 5 Dec 2026 on are covered by the live log anyway.
+
 ## Files and how to refresh
 - `scripts/ufc-prediction-calibrate.py` (slow, by hand when the rating engine or fight data change materially) writes `data/ufc-prediction-model.json`: slopes, track record, reliability tables, finish and method gains. Refresh the rating rows with `python3 scripts/ufc-rating-variants.py run current` first, or let it run them.
 - `scripts/build-ufc-fight-predictions.py` (fast, in the stats workflow after the Form build) writes `data/ufc-fight-predictions.json` for the announced cards.
 - `assets/fight-predictions.js` draws the page and fills the `.fp-ref` placeholder that `assets/upcoming-cards.js` leaves on each UFC bout.
 - `data/ufc-prediction-log.json`: the live record (see above).
+- `data/ufc-prediction-history.json`: past picks from before-fight data, written by the fit workflow (see "Past predictions").
 - Tests: `tests/test_ufc_fight_predictions.py`, `tests/test-fight-predictions.cjs`.
 - A bug found while building (so keep the note): the finish model uses each fighter's results rating as a feature. Feeding it zeros instead of the real rating moved Adesanya vs Magomedov from 42% to 58% finish. The generator passes the fighters' real results ratings.
