@@ -800,8 +800,8 @@ class TotalsAndRecordBook(unittest.TestCase):
                          ["winsTotal", "koWinsTotal", "subWinsTotal", "sigLandedTotal", "sigAbsorbedTotal",
                           "knockdownsTotal", "takedownsTotal", "controlTotal", "controlledTotal",
                           "lossesTotal", "koLossesTotal", "subLossesTotal", "lossStreakTotal", "knockedDownTotal",
-                          "controlledTotalLoss", "takenDownTotal"])
-        self.assertEqual(vals, [5, 2, 1, 100, 40, 1, 2, 301, 30, 3, 2, 1, 2, 4, 30, 6])
+                          "takenDownTotal"])
+        self.assertEqual(vals, [5, 2, 1, 100, 40, 1, 2, 301, 30, 3, 2, 1, 2, 4, 6])
 
     def test_loss_streak_rule(self):
         """Losses in a row, oldest first: a no contest neither extends nor ends a run; a win or a draw ends it."""

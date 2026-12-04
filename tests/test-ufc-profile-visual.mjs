@@ -197,10 +197,18 @@ async function checkProfile(page,profile,screen){
   if(statsFileFor(profile.name))await page.waitForFunction(expected=>{
    // Fights by year (owner, 1 Dec 2026): every fight is listed, newest first, dated "7 Nov 2026" with the ISO date in
    // datetime; the five newest rows are what this check compares.
-   const rows=[...document.querySelectorAll("#fighterDialog .befn-v3-fights li")].slice(0,5).map(r=>{const t=r.querySelector("time");return [
-    t?.getAttribute("datetime")||t?.textContent?.trim()||"",r.querySelector(".befn-v3-opponent")?.textContent?.trim()||""];});
-   return rows.length===expected.length&&rows.every((r,i)=>r[0]===expected[i][0]&&r[1]===expected[i][1]);
-  },statsFileFor(profile.name).fights.slice(0,5).map(f=>[f.date,f.opponent]),{timeout:12000}).catch(()=>{});
+   // The reviewed rows and a five-row stats list are drawn before the full Fights by year list, with the same dates and
+   // opponents, so also wait for every fight to be listed and for each method to read as the stats file's (live runs
+   // on 2026-12-04 read 5 of 19 rows for Volkanovski, and Elijah Smith's reviewed "TKO" before the stats "KO").
+   const all=[...document.querySelectorAll("#fighterDialog .befn-v3-fights li")];
+   const rows=all.slice(0,5).map(r=>{const t=r.querySelector("time");return [
+    t?.getAttribute("datetime")||t?.textContent?.trim()||"",r.querySelector(".befn-v3-opponent")?.textContent?.trim()||"",
+    r.querySelector(".befn-v3-method")?.textContent?.trim()||""];});
+   return all.length===expected.total&&rows.length===expected.top.length&&rows.every((r,i)=>r[0]===expected.top[i][0]&&
+    r[1]===expected.top[i][1]&&!!expected.top[i][2]&&r[2].startsWith(expected.top[i][2])&&r[2][expected.top[i][2].length]!=="/");
+  },{total:statsFileFor(profile.name).fights.length,
+    top:statsFileFor(profile.name).fights.slice(0,5).map(f=>[f.date,f.opponent,STATS_METHOD_LABEL[f.method]||""])},
+   {timeout:15000}).catch(()=>{});
   // Wait briefly for portrait requests to settle. A cached or slow image
   // must not be declared broken just because it was read instantly. This applies to local runs too: many
   // portraits are hotlinked, and on a slow network a mid-load frame was reported as "neither image nor fallback".
@@ -216,7 +224,8 @@ async function checkProfile(page,profile,screen){
     .map(row=>[
      row.querySelector("time")?.getAttribute("datetime")||row.querySelector("time")?.textContent?.trim()||"",
      row.querySelector(".befn-v3-opponent")?.textContent?.trim()||"",
-     row.querySelector(".befn-power-result")?.textContent?.trim()||"",
+     // The chip says how it ended (owner, 4 Dec 2026: KO, SUB, DEC...); the result is its colour class.
+     (c=>c?.contains("is-win")?"W":c?.contains("is-loss")?"L":c?.contains("is-no-contest")?"NC":c?.contains("is-draw")?"D":"")(row.querySelector(".befn-power-result")?.classList),
      row.querySelector(".befn-v3-method")?.textContent?.trim()||""
     ]);
    const metrics=d?.querySelectorAll(".befn-pro-ratings .befn-pro-meter").length??0;
@@ -242,7 +251,10 @@ async function checkProfile(page,profile,screen){
     // 2026-11-25: "a 'Source' link" on every result); they are checked on their own below.
     // The Credentials section's per-claim source links (assets/fighter-credentials.js) are shown by design too (owner
     // handover, 30 Nov 2026: "verified shows confidently with its source; claimed shows as claimed with its source").
-    publicLinks:[...(d?.querySelectorAll("a[href]")||[])].filter(a=>!a.closest(".rn-block")&&!a.matches("a.befn-am-source,.befn-cred-claims a")).map(a=>a.getAttribute("href")),
+    // Opponent names link to the opponent's BEFN profile, an in-site "#fighter/<id>" link (owner, 4 Dec 2026: "i should
+    // be able to tap these names and get to their profile"); they are not research links and are left out too.
+    publicLinks:[...(d?.querySelectorAll("a[href]")||[])].filter(a=>!a.closest(".rn-block")&&!a.matches("a.befn-am-source,.befn-cred-claims a")&&
+     !/^#fighter\/[^/?#\s]+$/.test(a.getAttribute("href"))).map(a=>a.getAttribute("href")),
     amateurSourceLinks:[...(d?.querySelectorAll("a.befn-am-source,.befn-cred-claims a")||[])].map(a=>({href:a.getAttribute("href"),target:a.getAttribute("target"),rel:a.getAttribute("rel")||""})),
     relatedNewsLinks:[...(d?.querySelectorAll(".rn-block a[href]")||[])].map(a=>a.getAttribute("href")),
     provenanceText:d?.querySelector(".befn-pro-body")?.textContent||"",
@@ -269,14 +281,23 @@ async function checkProfile(page,profile,screen){
       photoVerified:!!f?.photoRightsVerified};
     })(),
     closeVisible:!!d?.querySelector("button#closeFighter"),
-    // Design A: classification and the Fighters hub stage are pills under the record.
-    renderedClassification:d?.querySelector(".befn-pa-pills")?.textContent||"",
-    formStage:d?.querySelector(".befn-pa-pills .befn-form-chip")?.textContent||"",
+    // Honours (owner, option C, 30 Nov 2026): the hero has no pills. The stage is the first item of the plain line
+    // under the record (".befn-pa-meta": stage · Unbeaten · Age N), or "Title contender" on the Honours ranking row
+    // instead. The older pills are still read where a page has them.
+    renderedClassification:[d?.querySelector(".befn-pa-pills")?.textContent,d?.querySelector(".befn-pa-meta")?.textContent].filter(Boolean).join(" "),
+    formStage:(()=>{
+     const pill=d?.querySelector(".befn-pa-pills .befn-form-chip")?.textContent?.trim();
+     if(pill)return pill;
+     const first=(d?.querySelector(".befn-pa-meta")?.textContent||"").split("·")[0].trim();
+     if(first&&!/^(Unbeaten|Age \d+)$/.test(first))return first;
+     return /Title contender/.test(d?.querySelector(".befn-hon-status.is-rank")?.textContent||"")?"Title contender":"";
+    })(),
     // Scoring rule book (28 Nov 2026): a fighter with 1-2 measured fights says "Not rated yet" with the count to 3;
     // any other "Not rated" is still a placeholder.
     placeholderText:["Not rated","No credentials listed","No title history listed","Unassessed"].filter(w=>
      (d?.innerText||"").replace(/Not rated yet(?=[\s\S]{0,120}of 3 UFC fights with full statistics)/g,"").includes(w)),
-    championshipBelt:!!d?.querySelector(".befn-title-belts"),
+    // Honours (30 Nov 2026): a current champion's belt is the first Honours row's picture, not the old drawn belt.
+    championshipBelt:!!d?.querySelector(".befn-title-belts,.befn-hon-row.befn-hon-status.is-champion .befn-hon-pic.is-belt img"),
     clippedElements:[...(d?.querySelectorAll(".befn-pro-card h3,.befn-pro-hero h2,.befn-pro-meter-head,.befn-profile-block h3,.befn-classifier-indices strong")||[])]
       .filter(x=>{const c=getComputedStyle(x);return (x.scrollWidth>x.clientWidth+5&&c.overflowX==="hidden")||
        (x.scrollHeight>x.clientHeight+5&&c.overflowY==="hidden")})
@@ -403,6 +424,7 @@ async function checkProfile(page,profile,screen){
    else if(details.formStage)
     assert(/^(Champion|Title contender|Contender|Slipping|Rising star|Prospect|Breakout|Inactive|Established)$/.test(details.formStage),
      "unknown Fighters hub stage: "+details.formStage);
+   // A fighter "Not rated yet" whose hidden Form stage is "Established" shows the reviewed label (owner, 5 Dec 2026).
    else if(["Contender","Prospect"].includes(expectedCategory))
     assert(details.renderedClassification.includes(expectedCategory),
      "algorithmically assigned contender/prospect label missing");
@@ -504,9 +526,9 @@ try{
    const options=await page.locator("#befn-board-metric option:not(optgroup[data-totals] option)").count();
    assert.equal(options,22,"UFC leaderboard choices incomplete");
    const totals=await page.locator("#befn-board-metric optgroup[data-totals] option").count();
-   // Losing records (owner, 4 Dec 2026): five more total boards in their own optgroup, so 14 in all, then two more that
-   // evening (time controlled by opponents, times taken down), so 16; a deployment from before then has 9 or 14.
-   assert.ok(totals===0||totals===9||totals===14||totals===16,"UFC Totals choices incomplete: "+totals);
+   // Losing records (owner, 4 Dec 2026): five more total boards in their own optgroup, so 14 in all, then times taken
+   // down (5 Dec), so 15; a deployment from before then has 9 or 14.
+   assert.ok(totals===0||totals===9||totals===14||totals===15,"UFC Totals choices incomplete: "+totals);
    if(totals>=14)assert.equal(await page.locator('#befn-board-metric optgroup[data-totals][label="Losing records"] option').count(),totals-9,"Losing records choices incomplete");
    // Default view is "Top 10s" (owner, 28 Nov 2026): one card per board, each with 1-10 qualified rows.
    // Owner, 1 Dec 2026: no view switch; a card's "All N ›" opens that board's full table. A deployment from before then

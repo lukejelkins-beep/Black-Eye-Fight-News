@@ -1,5 +1,6 @@
 """Tests for scripts/ufc-market-odds-fit.py (29 Nov 2026): matching closing lines to backtest bouts, and the fit."""
 import datetime as dt
+import json
 import importlib.util
 import math
 import pathlib
@@ -80,6 +81,57 @@ class Fitting(unittest.TestCase):
         weights, _, n = fit.fit(rows, {})
         self.assertIsNone(weights)
         self.assertEqual(n, 150)
+
+
+class PastPicks(unittest.TestCase):
+    """Owner, 4 Dec 2026: past picks with betting prices, from data known before each fight."""
+
+    def rows(self):
+        rows = Fitting().synthetic()
+        for r in rows[::3]:
+            r["pm"] = None                                          # a third without a line: rating only
+        return rows
+
+    def test_one_pick_per_scored_bout_and_no_market_number(self):
+        rows = self.rows()
+        names = {"a5": {"name": "Alpha Five", "events": {"5": "UFC Test"}}}
+        out = fit.picks(rows, {}, 0.25, names, since="2023-01-01")
+        self.assertTrue(out)
+        self.assertEqual({e["basis"] for e in out}, {"market+rating", "rating"})
+        for e in out:
+            self.assertAlmostEqual(sum(e["winProbability"]), 1, places=3)
+            self.assertNotIn("pm", e)
+            self.assertNotIn("market", json.dumps(e).replace("market+rating", ""))
+        self.assertEqual(out[0]["date"], max(e["date"] for e in out))    # newest first
+        named = [e for e in out if e["id"] == "5"]
+        if named:
+            self.assertEqual((named[0]["fighters"][0]["name"], named[0]["event"]), ("Alpha Five", "UFC Test"))
+
+    def test_first_quarter_has_no_pick_and_test_window_respected(self):
+        rows = self.rows()
+        out = fit.picks(rows, {})
+        self.assertTrue(all(e["date"] >= "2024-01-01" for e in out))
+        first = min(r["fold"] for r in rows)
+        early = {r["id"] for r in rows if r["fold"] == first}
+        self.assertFalse(early & {e["id"] for e in fit.picks(rows, {}, since="2000-01-01")})
+
+    def test_pick_uses_only_earlier_quarters(self):
+        rows = self.rows()
+        base = {e["id"]: e["winProbability"][0] for e in fit.picks(rows, {}, 0.25)}
+        late = max(r["fold"] for r in rows)
+        for r in rows:                                                # flip every result in the last quarter
+            if r["fold"] == late:
+                r["y"] = 1 - r["y"]
+        after = {e["id"]: e["winProbability"][0] for e in fit.picks(rows, {}, 0.25)}
+        self.assertEqual(base, after)
+
+    def test_record_counts_right_picks(self):
+        f = fit.picks_file([{"basis": "rating", "winProbability": [0.6, 0.4], "winner": 0},
+                            {"basis": "market+rating", "winProbability": [0.3, 0.7], "winner": 0}], 0.25)
+        self.assertEqual(f["record"]["all"], {"fights": 2, "right": 1})
+        self.assertEqual(f["record"]["market+rating"], {"fights": 1, "right": 0})
+        f["bouts"] = [{"id": "1", "winProbability": [0.6, 0.4]}]
+        self.assertEqual(json.loads(fit.dump_picks(f)), f)
 
 
 if __name__ == "__main__":

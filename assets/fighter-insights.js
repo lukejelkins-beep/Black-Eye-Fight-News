@@ -100,19 +100,21 @@
   if(evidence)input.performanceEvidence=evidence;
   return engine.evaluate(input,historyFor(f));
  }
- function resultSymbol(outcome){
-  const text=String(outcome||"").toLowerCase();
-  if(text==="w"||text==="win")return ["W","is-win"];
-  if(text==="l"||text==="loss")return ["L","is-loss"];
+ // The chip says how the fight ended where the method is known (owner, 4 Dec 2026), its colour the result.
+ function resultSymbol(outcome,method){
+  const text=String(outcome||"").toLowerCase(),RC=globalThis.BEFNResultChip;
+  const code=RC?RC.code(outcome,method):"";
+  if(text==="w"||text==="win")return [code||"W","is-win"];
+  if(text==="l"||text==="loss")return [code||"L","is-loss"];
   if(text==="nc"||text==="no contest")return ["NC","is-no-contest"];
-  return ["D","is-draw"];
+  return [RC?"DRAW":"D","is-draw"];
  }
  function formHTML(f){
   const h=historyFor(f);
   if(!h.length)return '<span class="befn-credential-empty">Recent results not yet available</span>';
   return '<div class="befn-profile-form">'+h.map(x=>{
-   const [symbol,klass]=resultSymbol(x.result);
-   return '<span class="befn-power-result '+klass+'" title="'+escapeHTML((x.date||"")+" · "+(x.opponent||""))+'">'+symbol+'</span>';
+   const [symbol,klass]=resultSymbol(x.result,x.method);
+   return '<span class="befn-power-result '+klass+'" title="'+escapeHTML((x.date||"")+" · "+(x.opponent||""))+'" aria-label="'+escapeHTML(globalThis.BEFNResultChip?globalThis.BEFNResultChip.label(x.result,x.method):x.result)+'">'+symbol+'</span>';
   }).join("")+'</div>';
  }
  function performanceMeter(m,reverse,tier){
@@ -254,7 +256,7 @@
   const known=ratings.length?ratings:[{label:'Striking',score:null},{label:'Wrestling',score:null},
    {label:'Grappling',score:null},{label:'Defence',score:null},{label:'Recent Form',score:null}];
   const history=fights.map(x=>{
-   const [symbol,klass]=resultSymbol(x.outcome||x.result);
+   const [symbol,klass]=resultSymbol(x.outcome||x.result,x.method);
    return '<li class="'+klass+'">'+opponentPhoto(x.opponent)+
     '<div class="befn-pro-fight-main"><strong class="befn-v3-opponent">'+escapeHTML(x.opponent)+'</strong>'+
     '<span class="befn-v3-method">'+escapeHTML(x.method||'Method unavailable')+'</span>'+
@@ -262,7 +264,7 @@
     '<div class="befn-pro-fight-side"><span class="befn-power-result '+klass+'">'+symbol+'</span></div>'+
     (window.BEFNStatsProfile&&statsFor(f)?window.BEFNStatsProfile.fightDetail(statsFor(f),{date:x.date,opponent:x.opponent}):'')+'</li>';
   }).join('');
-  const pills=fights.map(x=>{const [s,k]=resultSymbol(x.outcome||x.result);return '<span class="befn-power-result '+k+'">'+s+'</span>'}).join('');
+  const pills=fights.map(x=>{const [s,k]=resultSymbol(x.outcome||x.result,x.method);return '<span class="befn-power-result '+k+'">'+s+'</span>'}).join('');
   // UFC fighters outside the old V3 snapshot use the stats build directly when
   // their file exists: v2 ratings (if eligible) and the stats sections.
   const stats=statsFor(f),SP=window.BEFNStatsProfile,v2=(stats?.ratings?.eligible||stats?.ratings?.provisional)?stats.ratings:null;
@@ -366,7 +368,7 @@
   const e=formEntry(stats);
   if(!e)return FORM_LINE;
   if(e.certified!==true)return 'Form not shown until this record is certified';
-  if(!formShown(e))return 'Limited data: fewer than 2 UFC fights in 36 months';
+  if(!formShown(e))return 'Limited data: fewer than 3 UFC fights in 36 months';
   return 'Going better right now than '+pctileText(e.form)+' in 100 active UFC fighters. '+FORM_LINE;
  };
  const STAGE_CLASS={"Champion":"champ","Title contender":"title","Contender":"contender","Slipping":"slipping",
@@ -582,6 +584,8 @@
   const r=String(x.outcome||x.result||"").toUpperCase().trim();
   return r==="W"||r==="WIN"?"W":r==="L"||r==="LOSS"?"L":r==="NC"||r==="NO CONTEST"?"NC":"D";
  });
+ // How each of those fights ended, for the result chips (owner, 4 Dec 2026: KO, TKO, SUB, DEC in place of W and L).
+ const formMethods=p=>latestRows(p).map(x=>x.method||"");
  // Ratings v2: per-fighter files from scripts/build-ufc-stats.py, loaded on
  // demand (names.json maps display names to provider slugs).
  const statsNames=new Map(),statsCache=new Map(),statsPending=new Set();
@@ -682,7 +686,7 @@
   const SP=window.BEFNStatsProfile,slug=stats.slug,band=new Map(bands||[]);
   const keep=yearsOpen.get(slug)||new Map();
   const row=b=>{
-   const [symbol,klass]=resultSymbol(b.outcome);
+   const [symbol,klass]=resultSymbol(b.outcome,STATS_METHOD[b.method]||b.method);
    const opp=b.opponentSlug&&statsCache.has(b.opponentSlug)?SP.recordThenText(SP.recordThen(statsCache.get(b.opponentSlug),b,slug)):null;
    const rec=opp===null&&b.opponentSlug?'<small class="bsp-yr-opp" data-opp-rec="'+escapeHTML(b.opponentSlug+'|'+b.boutId)+'" hidden></small>':
     opp?'<small class="bsp-yr-opp">'+escapeHTML(opp)+'</small>':'';
@@ -1523,7 +1527,7 @@
    item("Beside each name","The fighter’s UFC record, with draws and no contests only when there are any. A belt marks a current or former UFC champion; (r. 2017) a fighter whose last UFC fight was in 2017.")+
    item("Statistics boards","Need "+BD().minFights+" UFC fights with full statistics and "+Math.round(BD().minCageSeconds/60)+" minutes in the cage in the period. An equal value goes to the fighter with more fights.")+
    item("Totals","Wins and finishes count every UFC fight; strikes, knockdowns, takedowns and control times count fights with full statistics.")+
-   item("Losing records","Losses and stoppages count every UFC fight. Losses in a row run oldest fight first: a win or a draw ends a run, a no contest neither adds to it nor ends it. Times knocked down, time controlled by opponents and times taken down count fights with full statistics.")+
+   item("Losing records","Losses and stoppages count every UFC fight. Losses in a row run oldest fight first: a win or a draw ends a run, a no contest neither adds to it nor ends it. Times knocked down and times taken down count fights with full statistics.")+
    item("Rates and shares","Rates are per minute in the cage; shares are a percentage of attempts. Where less is better (strikes absorbed, for example) the lowest leads.")+
    (allOn()?item("Career highs","The best each fighter reached while rated, after any UFC fight since November 2000, worked out today’s way. “Fights as” boards count the UFC fights after which a fighter was the top rated man or woman, overall or in one skill."):
     item("Period","Changes the statistics and totals, and adds Who moved to the Ratings; the ratings themselves always use the whole UFC career."))+
@@ -1643,10 +1647,10 @@
   const result=String(item.outcome||item.result||"").toUpperCase().trim();
   const mark=result==="W"||result==="WIN"?"W":result==="L"||result==="LOSS"?"L":result==="NC"||result==="NO CONTEST"?"NC":"D";
   const className=mark==="W"?"is-win":mark==="L"?"is-loss":mark==="NC"?"is-no-contest":"is-draw";
-  const meth=String(item.method||"").toUpperCase();
-  // KO and TKO stay apart where the source says which (owner, 1 Dec 2026); "KO/TKO" where it does not.
-  const tag=/KO\/TKO/.test(meth)?"KO/TKO":/\bTKO\b/.test(meth)?"TKO":/\bKO\b/.test(meth)?"KO":/SUB|CHOKE|ARMBAR/.test(meth)?"SUB":/DEC|UD|SD|MD/.test(meth)?"DEC":mark==="NC"?"NC":"";
-  return '<span class="befn-history-outcome '+className+'"><b>'+mark+'</b>'+(tag?'<small>'+tag+'</small>':'')+'</span>';
+  // One chip (owner, 4 Dec 2026): it says how the fight ended (KO, TKO, KO/TKO where the source does not say which, SUB,
+  // DEC), the colour gives the result; the letter only where the method is unknown.
+  const RC=globalThis.BEFNResultChip,text=RC?RC.code(mark,item.method):mark;
+  return '<span class="befn-history-outcome '+className+'" aria-label="'+escapeHTML(RC?RC.label(mark,item.method):mark)+'"><b>'+escapeHTML(text)+'</b></span>';
  }
  // Read exact elapsed bout time from BEFN's UFC statistical archive when older
  // scouting summaries omitted cageSec. Only match the same opponent and date.
@@ -1794,7 +1798,7 @@
   const rowRecord=i=>article.querySelectorAll(".result-contender-info .upcoming-fighter-record")[i]?.textContent.trim()||"";
   // Rank, champion and tier tags from the card row travel with the name, since the open snapshot hides that row.
   const rowTags=i=>{const c=article.querySelectorAll(".result-contender-info")[i];return c?[...c.querySelectorAll(".result-fighter-rank,.result-fighter-tier")].map(x=>x.textContent.trim()).filter(Boolean):[]};
-  const sides=names.map((n,i)=>({name:n,record:f[i]?.record?shortRecord(f[i]):rowRecord(i)||"—",form:formLetters(f[i]),fig:figureFor(pair[i],n),tags:rowTags(i),gym:fighterGyms?.[T.fold(n)]||null}));
+  const sides=names.map((n,i)=>({name:n,record:f[i]?.record?shortRecord(f[i]):rowRecord(i)||"—",form:formLetters(f[i]),formMethods:formMethods(f[i]),fig:figureFor(pair[i],n),tags:rowTags(i),gym:fighterGyms?.[T.fold(n)]||null}));
   const shared=pair[0]?.division&&pair[0].division===pair[1]?.division?pair[0].division:"";
   const tabs=bTabs(article,names),stored=selectedTabs.get(key);
   const active=tabs.some(t=>t[0]===stored)?stored:"stats";
@@ -1936,7 +1940,7 @@
   const rowTags=i=>contenders[i]?[...contenders[i].querySelectorAll(".result-fighter-rank,.result-fighter-tier")].map(x=>x.textContent.trim()).filter(Boolean):[];
   const sides=names.map((n,i)=>{
    const r=recordOf(i);
-   return {name:n,record:r.record,note:r.note,form:finished?[]:formLetters(f[i]),
+   return {name:n,record:r.record,note:r.note,form:finished?[]:formLetters(f[i]),formMethods:finished?[]:formMethods(f[i]),
     fig:B.boxingFigure(slugOf(n),boxingCutouts,rowSrc(i)),tags:finished?(i===winner?["Won"]:[]):rowTags(i)};
   });
   const side=i=>({tape:{stance:B.stanceOf(f[i]?.meta)}});
@@ -1996,7 +2000,7 @@
   return "";
  }
  const NAME_SELECTORS=[".result-contender-info > strong",".sb-name",".upcoming-hero-fighter-name",".befn-snapshot-head strong",
-  ".befn-history-stats-head strong",".befn-history-fighter b",".befn-pa-fight-main strong",".befn-pa-next-opp",".rn-names",".befn-nm",".sr-name",".sr-l5c > header > b",".befn-compare-bar > b"].join(",");
+  ".befn-history-stats-head strong",".befn-history-fighter b",".befn-pa-fight-main strong",".befn-pa-next-opp",".rn-names",".befn-nm",".sr-name",".sr-l5c > header > b",".befn-compare-bar > b",".fp-past-n"].join(",");
  function nameContext(el){
   const dlg=el.closest("#fighterDialog");
   if(dlg){
@@ -2219,8 +2223,11 @@
   // Panel, 28 Nov 2026: "Established" beside "Not rated yet" read as a contradiction, so a fighter below the rating
   // minimum gets no Established stage pill (other stages, such as Prospect, still show).
   const notRatedYet=!!stats?.ratings&&stats.ratings.eligible===false;
-  if(e?.stage&&e.stage!=="Champion"&&!(notRatedYet&&e.stage==="Established"))pills.push({text:e.stage,stage:STAGE_CLASS[e.stage]||"established"});
-  else if(!e&&isReviewedUfc(f)&&["Contender","Prospect"].includes(f.category)&&f.classification?.label===f.category)pills.push({text:f.category});
+  // Owner, 5 Dec 2026: when that "Established" is hidden, a reviewed Contender or Prospect shows its own label instead
+  // of no stage at all (Lucas Fernando, 2 UFC fights).
+  const hiddenEstablished=notRatedYet&&e?.stage==="Established";
+  if(e?.stage&&e.stage!=="Champion"&&!hiddenEstablished)pills.push({text:e.stage,stage:STAGE_CLASS[e.stage]||"established"});
+  else if((!e||hiddenEstablished)&&isReviewedUfc(f)&&["Contender","Prospect"].includes(f.category)&&f.classification?.label===f.category)pills.push({text:f.category});
   if(Number.isInteger(e?.age)&&e.age>15&&e.age<60)pills.push({text:"Age "+e.age});
   // A fighter who has left the UFC (owner, 30 Nov 2026): the plain line under the record says so, and when.
   const dateLong=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(d||""));

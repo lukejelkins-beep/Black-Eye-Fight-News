@@ -84,7 +84,9 @@ class Data(unittest.TestCase):
                  "zachreese": "zacharyreese", "abusmagomedov": "abusupiyanmagomedov", "sharamagomedov": "sharabutdinmagomedov"}
         for short, full in pairs.items():
             self.assertEqual(f[short], f[full], short)
-        self.assertNotIn("brunosilva", f)  # two UFC fighters share the name
+        # Two UFC fighters share the folded key "brunosilva" (flyweight "Bulldog", middleweight "Blindado").
+        # The 2026-12-05 country review confirmed both represent Brazil, so the one shared entry is safe.
+        self.assertEqual(f["brunosilva"], "br")
 
 
 if __name__ == "__main__":

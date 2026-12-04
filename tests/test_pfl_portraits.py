@@ -22,6 +22,11 @@ class PFLPortraitTests(unittest.TestCase):
         self.assertIsNone(m.verify_profile('<title>Thad Jean | MMA</title><img alt="Fighter" src="https://untrusted.example/fighters/bodyshots/1.png">',"Thad Jean"))
         self.assertIsNone(m.verify_profile('<title>Thad Jean | MMA</title><img alt="Fighter Headshot" src="https://pflmma-prod.s3.amazonaws.com/fighters/headshots/other.png">',"Thad Jean"))
 
+    def test_default_silhouette_is_not_a_photo(self):
+        # PFL serves bodyshots/default-male.png when it has no photo (Amin Bouazza, 4 Dec 2026).
+        for f in ("default-male.png", "default-female.png"):
+            self.assertIsNone(m.verify_profile('<title>Thad Jean | MMA</title><img alt="Fighter" src="https://pflmma-prod.s3.amazonaws.com/fighters/bodyshots/'+f+'">',"Thad Jean"))
+
     def test_photo_applied_only_to_correct_fighter(self):
         data={"results":[{"eventId":"pfl-2026-07-25-washington-dc",
                           "fighters":[{"name":"Thad Jean"},{"name":"Ernesto Rodriguez"}]}]}
