@@ -189,6 +189,10 @@ html body #main .fights-unified #upcoming-cards-root .upcoming-list-heading,html
 #fighterDialog.befn-pro-dialog .befn-pro-fight-main .befn-v3-opponent{font-size:14px!important}
 .bsp-latest-main strong{font-size:14px!important}
 .bsp-history-row strong{font-size:13px!important}
+/* Opponent names open their profile (owner, 4 Dec 2026): a plain link in the name's own colour, underlined on hover and
+   focus, so it reads as a name, not a button. */
+#fighterDialog .befn-opp-link{color:inherit;text-decoration:none;text-underline-offset:3px}
+#fighterDialog .befn-opp-link:hover,#fighterDialog .befn-opp-link:focus-visible{text-decoration:underline}
 
 /* ---- Fighters directory: its own ID rule uses `all:unset` and wins ---- */
 #main .fighters-unified #fighterGrid .fighter-body h3{

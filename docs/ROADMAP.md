@@ -10,7 +10,9 @@ this file only says where each thing is. Last updated 2026-12-03.
 | --- | --- | --- |
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
-| (this PR) | UFC Riyadh main event now Adesanya vs Kopylov (Magomedov out); old poster removed | Owner request 3 Dec. Time-sensitive: card is Sat 5 Dec. |
+| (this PR) | UFC title reigns: days held and defences in Honours, opponent names link to profiles, four title record tables on MMA Analysis | Owner request 4 Dec. |
+
+Merged 3 Dec 2026: #733 UFC Riyadh main event now Adesanya vs Kopylov (Magomedov out); old poster removed (owner: "Merge 733").
 
 Merged 3 Dec 2026: #732 60 more UFC cut-outs (59 retired, Sean Clancy Jr.) from photos already held (owner: "Merge 732").
 

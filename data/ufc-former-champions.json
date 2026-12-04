@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "asOf": "2026-12-01",
+ "asOf": "2026-12-04",
  "source": {
   "page": "https://en.wikipedia.org/wiki/List_of_UFC_champions",
   "licence": "CC BY-SA 4.0 (facts only, no text copied)"
  },
- "note": "undisputed = held an undisputed UFC title; interim = interim reigns only, listed but not shown as a belt",
+ "note": "undisputed = held an undisputed UFC title; interim = interim reigns only, listed but not shown as a belt. days = that reign's length as the list gives it (null when unknown; for an incumbent, as of asOf: count on from won); defences = successful defences in that reign (a no contest is not one).",
  "champions": {
   "alex-pereira": {
    "name": "Alex Pereira",
@@ -14,19 +14,25 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2023-11-11",
-     "event": "UFC 295 New York City, NY, US"
+     "event": "UFC 295 New York City, NY, US",
+     "days": 483,
+     "defences": 3
     },
     {
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2025-10-04",
-     "event": "UFC 320 Las Vegas, NV, US"
+     "event": "UFC 320 Las Vegas, NV, US",
+     "days": 189,
+     "defences": 0
     },
     {
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2022-11-12",
-     "event": "UFC 281 New York City, NY, US"
+     "event": "UFC 281 New York City, NY, US",
+     "days": 147,
+     "defences": 0
     }
    ],
    "interim": []
@@ -38,7 +44,9 @@
      "division": "womens-flyweight",
      "label": "Women's Flyweight",
      "won": "2023-03-04",
-     "event": "UFC 285 Las Vegas, NV, US"
+     "event": "UFC 285 Las Vegas, NV, US",
+     "days": 561,
+     "defences": 0
     }
    ],
    "interim": []
@@ -50,13 +58,18 @@
      "division": "featherweight",
      "label": "Featherweight",
      "won": "2019-12-14",
-     "event": "UFC 245 Las Vegas, NV, US"
+     "event": "UFC 245 Las Vegas, NV, US",
+     "days": 1526,
+     "defences": 5
     },
     {
      "division": "featherweight",
      "label": "Featherweight",
      "won": "2025-04-12",
-     "event": "UFC 314 Miami, FL, US"
+     "event": "UFC 314 Miami, FL, US",
+     "days": 600,
+     "defences": 2,
+     "incumbent": true
     }
    ],
    "interim": []
@@ -68,7 +81,9 @@
      "division": "flyweight",
      "label": "Flyweight",
      "won": "2023-07-08",
-     "event": "UFC 290 Las Vegas, NV, US"
+     "event": "UFC 290 Las Vegas, NV, US",
+     "days": 882,
+     "defences": 4
     }
    ],
    "interim": []
@@ -80,7 +95,9 @@
      "division": "bantamweight",
      "label": "Bantamweight",
      "won": "2021-03-06",
-     "event": "UFC 259 Las Vegas, NV, US"
+     "event": "UFC 259 Las Vegas, NV, US",
+     "days": 896,
+     "defences": 3
     }
    ],
    "interim": []
@@ -92,19 +109,25 @@
      "division": "womens-bantamweight",
      "label": "Women's Bantamweight",
      "won": "2016-07-09",
-     "event": "UFC 200 Las Vegas, NV, US"
+     "event": "UFC 200 Las Vegas, NV, US",
+     "days": 1981,
+     "defences": 5
     },
     {
      "division": "womens-bantamweight",
      "label": "Women's Bantamweight",
      "won": "2022-07-30",
-     "event": "UFC 277 Dallas, TX, US"
+     "event": "UFC 277 Dallas, TX, US",
+     "days": 325,
+     "defences": 1
     },
     {
      "division": "womens-featherweight",
      "label": "Women's Featherweight",
      "won": "2018-12-29",
-     "event": "UFC 232 Inglewood, CA, US"
+     "event": "UFC 232 Inglewood, CA, US",
+     "days": 1634,
+     "defences": 2
     }
    ],
    "interim": []
@@ -116,7 +139,9 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2006-10-14",
-     "event": "UFC 64 Las Vegas, NV, US"
+     "event": "UFC 64 Las Vegas, NV, US",
+     "days": 2457,
+     "defences": 10
     }
    ],
    "interim": []
@@ -128,7 +153,9 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2005-08-12",
-     "event": "—"
+     "event": "—",
+     "days": 246,
+     "defences": 1
     }
    ],
    "interim": [
@@ -147,7 +174,9 @@
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2013-08-31",
-     "event": "UFC 164 Milwaukee, WI, US"
+     "event": "UFC 164 Milwaukee, WI, US",
+     "days": 560,
+     "defences": 1
     }
    ],
    "interim": []
@@ -171,7 +200,9 @@
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2024-07-27",
-     "event": "UFC 304 Manchester, England"
+     "event": "UFC 304 Manchester, England",
+     "days": 287,
+     "defences": 0
     }
    ],
    "interim": []
@@ -183,7 +214,9 @@
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2012-02-26",
-     "event": "UFC 144 Saitama, Japan"
+     "event": "UFC 144 Saitama, Japan",
+     "days": 552,
+     "defences": 3
     }
    ],
    "interim": []
@@ -195,13 +228,17 @@
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2004-01-31",
-     "event": "UFC 46 Las Vegas, NV, US"
+     "event": "UFC 46 Las Vegas, NV, US",
+     "days": 107,
+     "defences": 0
     },
     {
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2008-01-19",
-     "event": "UFC 80 Newcastle, England"
+     "event": "UFC 80 Newcastle, England",
+     "days": 812,
+     "defences": 3
     }
    ],
    "interim": []
@@ -213,13 +250,17 @@
      "division": "flyweight",
      "label": "Flyweight",
      "won": "2021-06-12",
-     "event": "UFC 263 Glendale, AZ, US"
+     "event": "UFC 263 Glendale, AZ, US",
+     "days": 224,
+     "defences": 0
     },
     {
      "division": "flyweight",
      "label": "Flyweight",
      "won": "2023-01-21",
-     "event": "UFC 283 Rio de Janeiro, Brazil"
+     "event": "UFC 283 Rio de Janeiro, Brazil",
+     "days": 168,
+     "defences": 0
     }
    ],
    "interim": [
@@ -238,7 +279,9 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2008-11-15",
-     "event": "UFC 91 Las Vegas, NV, US"
+     "event": "UFC 91 Las Vegas, NV, US",
+     "days": 707,
+     "defences": 2
     }
    ],
    "interim": []
@@ -250,13 +293,17 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2010-10-23",
-     "event": "UFC 121 Anaheim, CA, US"
+     "event": "UFC 121 Anaheim, CA, US",
+     "days": 385,
+     "defences": 0
     },
     {
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2012-12-29",
-     "event": "UFC 155 Las Vegas, NV, US"
+     "event": "UFC 155 Las Vegas, NV, US",
+     "days": 896,
+     "defences": 2
     }
    ],
    "interim": []
@@ -268,13 +315,17 @@
      "division": "womens-strawweight",
      "label": "Women's Strawweight",
      "won": "2014-12-12",
-     "event": "The Ultimate Fighter: A Champion Will Be Crowned Finale Las Vegas, NV, US"
+     "event": "The Ultimate Fighter: A Champion Will Be Crowned Finale Las Vegas, NV, US",
+     "days": 92,
+     "defences": 0
     },
     {
      "division": "womens-strawweight",
      "label": "Women's Strawweight",
      "won": "2022-05-07",
-     "event": "UFC 274 Phoenix, AZ, US"
+     "event": "UFC 274 Phoenix, AZ, US",
+     "days": 190,
+     "defences": 0
     }
    ],
    "interim": []
@@ -298,7 +349,9 @@
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2001-05-04",
-     "event": "UFC 31 Atlantic City, NJ, US"
+     "event": "UFC 31 Atlantic City, NJ, US",
+     "days": 183,
+     "defences": 0
     }
    ],
    "interim": []
@@ -310,7 +363,10 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2026-04-11",
-     "event": "UFC 327 Miami, FL, US"
+     "event": "UFC 327 Miami, FL, US",
+     "days": 236,
+     "defences": 0,
+     "incumbent": true
     }
    ],
    "interim": []
@@ -322,7 +378,9 @@
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2021-05-15",
-     "event": "UFC 262 Houston, TX, US"
+     "event": "UFC 262 Houston, TX, US",
+     "days": 357,
+     "defences": 1
     }
    ],
    "interim": []
@@ -334,7 +392,9 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2013-07-06",
-     "event": "UFC 162 Las Vegas, NV, US"
+     "event": "UFC 162 Las Vegas, NV, US",
+     "days": 889,
+     "defences": 3
     }
    ],
    "interim": []
@@ -346,7 +406,9 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2005-04-16",
-     "event": "UFC 52 Las Vegas, NV, US"
+     "event": "UFC 52 Las Vegas, NV, US",
+     "days": 770,
+     "defences": 4
     }
    ],
    "interim": []
@@ -358,7 +420,10 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2026-09-14",
-     "event": "—"
+     "event": "—",
+     "days": 80,
+     "defences": 1,
+     "incumbent": true
     }
    ],
    "interim": [
@@ -383,7 +448,9 @@
      "division": "bantamweight",
      "label": "Bantamweight",
      "won": "2016-12-30",
-     "event": "UFC 207 Las Vegas, NV, US"
+     "event": "UFC 207 Las Vegas, NV, US",
+     "days": 309,
+     "defences": 0
     }
    ],
    "interim": []
@@ -407,13 +474,17 @@
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2016-11-12",
-     "event": "UFC 205 New York City, NY, US"
+     "event": "UFC 205 New York City, NY, US",
+     "days": 511,
+     "defences": 0
     },
     {
      "division": "featherweight",
      "label": "Featherweight",
      "won": "2015-12-12",
-     "event": "UFC 194 Las Vegas, NV, US"
+     "event": "UFC 194 Las Vegas, NV, US",
+     "days": 350,
+     "defences": 0
     }
    ],
    "interim": [
@@ -432,7 +503,9 @@
      "division": "womens-featherweight",
      "label": "Women's Featherweight",
      "won": "2017-07-29",
-     "event": "UFC 214 Anaheim, CA, US"
+     "event": "UFC 214 Anaheim, CA, US",
+     "days": 517,
+     "defences": 2
     }
    ],
    "interim": []
@@ -444,13 +517,17 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2018-07-07",
-     "event": "UFC 226 Las Vegas, NV, US"
+     "event": "UFC 226 Las Vegas, NV, US",
+     "days": 406,
+     "defences": 1
     },
     {
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2015-05-23",
-     "event": "UFC 187 Las Vegas, NV, US"
+     "event": "UFC 187 Las Vegas, NV, US",
+     "days": 1315,
+     "defences": 3
     }
    ],
    "interim": []
@@ -462,7 +539,9 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2001-09-28",
-     "event": "UFC 33 Las Vegas, NV, US"
+     "event": "UFC 33 Las Vegas, NV, US",
+     "days": 105,
+     "defences": 0
     }
    ],
    "interim": []
@@ -474,13 +553,17 @@
      "division": "flyweight",
      "label": "Flyweight",
      "won": "2020-07-19",
-     "event": "UFC Fight Night: Figueiredo vs. Benavidez 2 Abu Dhabi, UAE"
+     "event": "UFC Fight Night: Figueiredo vs. Benavidez 2 Abu Dhabi, UAE",
+     "days": 328,
+     "defences": 1
     },
     {
      "division": "flyweight",
      "label": "Flyweight",
      "won": "2022-01-22",
-     "event": "UFC 270 Anaheim, CA, US"
+     "event": "UFC 270 Anaheim, CA, US",
+     "days": 364,
+     "defences": 0
     }
    ],
    "interim": []
@@ -492,7 +575,9 @@
      "division": "flyweight",
      "label": "Flyweight",
      "won": "2012-09-22",
-     "event": "UFC 152 Toronto, ON, Canada"
+     "event": "UFC 152 Toronto, ON, Canada",
+     "days": 2142,
+     "defences": 11
     }
    ],
    "interim": []
@@ -504,13 +589,17 @@
      "division": "bantamweight",
      "label": "Bantamweight",
      "won": "2010-12-16",
-     "event": "WEC 53 Glendale, AZ, US"
+     "event": "WEC 53 Glendale, AZ, US",
+     "days": 1117,
+     "defences": 2
     },
     {
      "division": "bantamweight",
      "label": "Bantamweight",
      "won": "2016-01-17",
-     "event": "UFC Fight Night: Dillashaw vs. Cruz Boston, MA, US"
+     "event": "UFC Fight Night: Dillashaw vs. Cruz Boston, MA, US",
+     "days": 348,
+     "defences": 1
     }
    ],
    "interim": []
@@ -522,7 +611,9 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2024-01-20",
-     "event": "UFC 297 Toronto, ON, Canada"
+     "event": "UFC 297 Toronto, ON, Canada",
+     "days": 574,
+     "defences": 2
     }
    ],
    "interim": []
@@ -546,7 +637,9 @@
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2016-07-07",
-     "event": "UFC Fight Night: dos Anjos vs. Alvarez Las Vegas, NV, US"
+     "event": "UFC Fight Night: dos Anjos vs. Alvarez Las Vegas, NV, US",
+     "days": 128,
+     "defences": 0
     }
    ],
    "interim": []
@@ -558,7 +651,9 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2005-02-05",
-     "event": "UFC 51 Las Vegas, NV, US"
+     "event": "UFC 51 Las Vegas, NV, US",
+     "days": 119,
+     "defences": 0
     }
    ],
    "interim": []
@@ -570,7 +665,9 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2015-06-13",
-     "event": "UFC 188 Mexico City, Mexico"
+     "event": "UFC 188 Mexico City, Mexico",
+     "days": 336,
+     "defences": 0
     }
    ],
    "interim": [
@@ -589,7 +686,9 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2008-07-05",
-     "event": "UFC 86 Las Vegas, NV, US"
+     "event": "UFC 86 Las Vegas, NV, US",
+     "days": 175,
+     "defences": 0
     }
    ],
    "interim": []
@@ -601,7 +700,9 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2021-03-27",
-     "event": "UFC 260 Las Vegas, NV, US"
+     "event": "UFC 260 Las Vegas, NV, US",
+     "days": 659,
+     "defences": 1
     }
    ],
    "interim": []
@@ -613,7 +714,9 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2004-06-19",
-     "event": "UFC 48 Las Vegas, NV, US"
+     "event": "UFC 48 Las Vegas, NV, US",
+     "days": 419,
+     "defences": 0
     }
    ],
    "interim": [
@@ -632,7 +735,9 @@
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2010-04-10",
-     "event": "UFC 112 Abu Dhabi, UAE"
+     "event": "UFC 112 Abu Dhabi, UAE",
+     "days": 687,
+     "defences": 2
     }
    ],
    "interim": []
@@ -644,19 +749,25 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2017-11-04",
-     "event": "UFC 217 New York City, NY, US"
+     "event": "UFC 217 New York City, NY, US",
+     "days": 33,
+     "defences": 0
     },
     {
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2006-11-18",
-     "event": "UFC 65 Sacramento, CA, US"
+     "event": "UFC 65 Sacramento, CA, US",
+     "days": 140,
+     "defences": 0
     },
     {
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2008-04-19",
-     "event": "UFC 83 Montreal, QC, Canada"
+     "event": "UFC 83 Montreal, QC, Canada",
+     "days": 2064,
+     "defences": 9
     }
    ],
    "interim": [
@@ -675,7 +786,9 @@
      "division": "womens-featherweight",
      "label": "Women's Featherweight",
      "won": "2017-02-11",
-     "event": "UFC 208 Brooklyn, NY, US"
+     "event": "UFC 208 Brooklyn, NY, US",
+     "days": 128,
+     "defences": 0
     }
    ],
    "interim": []
@@ -687,7 +800,9 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2021-10-30",
-     "event": "UFC 267 Abu Dhabi, UAE"
+     "event": "UFC 267 Abu Dhabi, UAE",
+     "days": 225,
+     "defences": 0
     }
    ],
    "interim": []
@@ -699,13 +814,17 @@
      "division": "bantamweight",
      "label": "Bantamweight",
      "won": "2019-06-08",
-     "event": "UFC 238 Chicago, IL, US"
+     "event": "UFC 238 Chicago, IL, US",
+     "days": 352,
+     "defences": 1
     },
     {
      "division": "flyweight",
      "label": "Flyweight",
      "won": "2018-08-04",
-     "event": "UFC 227 Los Angeles, CA, US"
+     "event": "UFC 227 Los Angeles, CA, US",
+     "days": 574,
+     "defences": 1
     }
    ],
    "interim": []
@@ -717,7 +836,9 @@
      "division": "womens-bantamweight",
      "label": "Women's Bantamweight",
      "won": "2015-11-15",
-     "event": "UFC 193 Melbourne, Australia"
+     "event": "UFC 193 Melbourne, Australia",
+     "days": 111,
+     "defences": 0
     }
    ],
    "interim": []
@@ -729,13 +850,17 @@
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2025-06-28",
-     "event": "UFC 317 Las Vegas, NV, US"
+     "event": "UFC 317 Las Vegas, NV, US",
+     "days": 351,
+     "defences": 0
     },
     {
      "division": "featherweight",
      "label": "Featherweight",
      "won": "2024-02-17",
-     "event": "UFC 298 Anaheim, CA, US"
+     "event": "UFC 298 Anaheim, CA, US",
+     "days": 419,
+     "defences": 1
     }
    ],
    "interim": []
@@ -747,13 +872,18 @@
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2025-11-15",
-     "event": "UFC 322 New York City, NY, US"
+     "event": "UFC 322 New York City, NY, US",
+     "days": 383,
+     "defences": 1,
+     "incumbent": true
     },
     {
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2022-10-22",
-     "event": "UFC 280 Abu Dhabi, UAE"
+     "event": "UFC 280 Abu Dhabi, UAE",
+     "days": 980,
+     "defences": 4
     }
    ],
    "interim": []
@@ -765,13 +895,17 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2019-10-06",
-     "event": "UFC 243 Melbourne, Australia"
+     "event": "UFC 243 Melbourne, Australia",
+     "days": 1134,
+     "defences": 5
     },
     {
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2023-04-08",
-     "event": "UFC 287 Miami, FL, US"
+     "event": "UFC 287 Miami, FL, US",
+     "days": 155,
+     "defences": 0
     }
    ],
    "interim": [
@@ -790,7 +924,9 @@
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2025-05-10",
-     "event": "UFC 315 Montreal, QC, Canada"
+     "event": "UFC 315 Montreal, QC, Canada",
+     "days": 189,
+     "defences": 0
     }
    ],
    "interim": []
@@ -802,7 +938,9 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2023-01-21",
-     "event": "UFC 283 Rio de Janeiro, Brazil"
+     "event": "UFC 283 Rio de Janeiro, Brazil",
+     "days": 174,
+     "defences": 0
     }
    ],
    "interim": []
@@ -814,7 +952,9 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2020-09-27",
-     "event": "UFC 253 Abu Dhabi, UAE"
+     "event": "UFC 253 Abu Dhabi, UAE",
+     "days": 398,
+     "defences": 1
     }
    ],
    "interim": []
@@ -826,7 +966,9 @@
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2001-02-23",
-     "event": "UFC 30 Atlantic City, NJ, US"
+     "event": "UFC 30 Atlantic City, NJ, US",
+     "days": 393,
+     "defences": 2
     }
    ],
    "interim": []
@@ -838,7 +980,9 @@
      "division": "womens-strawweight",
      "label": "Women's Strawweight",
      "won": "2019-05-11",
-     "event": "UFC 237 Rio de Janeiro, Brazil"
+     "event": "UFC 237 Rio de Janeiro, Brazil",
+     "days": 112,
+     "defences": 0
     }
    ],
    "interim": []
@@ -850,7 +994,9 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2022-06-12",
-     "event": "UFC 275 Kallang, Singapore"
+     "event": "UFC 275 Kallang, Singapore",
+     "days": 164,
+     "defences": 0
     }
    ],
    "interim": []
@@ -862,7 +1008,9 @@
      "division": "womens-strawweight",
      "label": "Women's Strawweight",
      "won": "2015-03-14",
-     "event": "UFC 185 Dallas, TX, US"
+     "event": "UFC 185 Dallas, TX, US",
+     "days": 966,
+     "defences": 5
     }
    ],
    "interim": []
@@ -874,7 +1022,9 @@
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2014-03-15",
-     "event": "UFC 171 Dallas, TX, US"
+     "event": "UFC 171 Dallas, TX, US",
+     "days": 266,
+     "defences": 0
     }
    ],
    "interim": []
@@ -886,19 +1036,25 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2023-03-04",
-     "event": "UFC 285 Las Vegas, NV, US"
+     "event": "UFC 285 Las Vegas, NV, US",
+     "days": 840,
+     "defences": 1
     },
     {
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2011-03-19",
-     "event": "UFC 128 Newark, NJ, US"
+     "event": "UFC 128 Newark, NJ, US",
+     "days": 1501,
+     "defences": 8
     },
     {
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2018-12-29",
-     "event": "UFC 232 Inglewood, CA, US"
+     "event": "UFC 232 Inglewood, CA, US",
+     "days": 597,
+     "defences": 3
     }
    ],
    "interim": [
@@ -917,13 +1073,17 @@
      "division": "featherweight",
      "label": "Featherweight",
      "won": "2010-11-20",
-     "event": "UFC 123 Auburn Hills, MI, US"
+     "event": "UFC 123 Auburn Hills, MI, US",
+     "days": 1848,
+     "defences": 7
     },
     {
      "division": "featherweight",
      "label": "Featherweight",
      "won": "2016-11-26",
-     "event": "—"
+     "event": "—",
+     "days": 189,
+     "defences": 0
     }
    ],
    "interim": [
@@ -942,7 +1102,9 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2002-03-22",
-     "event": "UFC 36 Las Vegas, NV, US"
+     "event": "UFC 36 Las Vegas, NV, US",
+     "days": 126,
+     "defences": 0
     }
    ],
    "interim": []
@@ -954,7 +1116,10 @@
      "division": "flyweight",
      "label": "Flyweight",
      "won": "2025-12-06",
-     "event": "UFC 323 Las Vegas, NV, US"
+     "event": "UFC 323 Las Vegas, NV, US",
+     "days": 362,
+     "defences": 2,
+     "incumbent": true
     }
    ],
    "interim": []
@@ -966,13 +1131,17 @@
      "division": "womens-bantamweight",
      "label": "Women's Bantamweight",
      "won": "2021-12-11",
-     "event": "UFC 269 Las Vegas, NV, US"
+     "event": "UFC 269 Las Vegas, NV, US",
+     "days": 232,
+     "defences": 0
     },
     {
      "division": "womens-bantamweight",
      "label": "Women's Bantamweight",
      "won": "2024-10-05",
-     "event": "UFC 307 Salt Lake City, UT, US"
+     "event": "UFC 307 Salt Lake City, UT, US",
+     "days": 242,
+     "defences": 0
     }
    ],
    "interim": []
@@ -984,7 +1153,9 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2011-11-12",
-     "event": "UFC on Fox: Velasquez vs. dos Santos Anaheim, CA, US"
+     "event": "UFC on Fox: Velasquez vs. dos Santos Anaheim, CA, US",
+     "days": 413,
+     "defences": 1
     }
    ],
    "interim": []
@@ -996,7 +1167,10 @@
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2026-06-14",
-     "event": "UFC Freedom 250 Washington, D.C., US"
+     "event": "UFC Freedom 250 Washington, D.C., US",
+     "days": 172,
+     "defences": 0,
+     "incumbent": true
     }
    ],
    "interim": [
@@ -1021,7 +1195,9 @@
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2019-03-02",
-     "event": "UFC 235 Las Vegas, NV, US"
+     "event": "UFC 235 Las Vegas, NV, US",
+     "days": 1267,
+     "defences": 5
     }
    ],
    "interim": []
@@ -1033,7 +1209,10 @@
      "division": "womens-bantamweight",
      "label": "Women's Bantamweight",
      "won": "2025-06-07",
-     "event": "UFC 316 Newark, NJ, US"
+     "event": "UFC 316 Newark, NJ, US",
+     "days": 544,
+     "defences": 1,
+     "incumbent": true
     }
    ],
    "interim": []
@@ -1045,7 +1224,9 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "1999-11-19",
-     "event": "UFC 23 Tokyo, Japan"
+     "event": "UFC 23 Tokyo, Japan",
+     "days": 364,
+     "defences": 1
     }
    ],
    "interim": []
@@ -1057,7 +1238,9 @@
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2018-04-07",
-     "event": "UFC 223 Brooklyn, NY, US"
+     "event": "UFC 223 Brooklyn, NY, US",
+     "days": 1077,
+     "defences": 3
     }
    ],
    "interim": []
@@ -1069,7 +1252,9 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2025-08-16",
-     "event": "UFC 319 Chicago, IL, US"
+     "event": "UFC 319 Chicago, IL, US",
+     "days": 266,
+     "defences": 0
     }
    ],
    "interim": []
@@ -1081,7 +1266,9 @@
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2022-08-20",
-     "event": "UFC 278 Salt Lake City, UT, US"
+     "event": "UFC 278 Salt Lake City, UT, US",
+     "days": 707,
+     "defences": 2
     }
    ],
    "interim": []
@@ -1093,7 +1280,9 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2015-12-12",
-     "event": "UFC 194 Las Vegas, NV, US"
+     "event": "UFC 194 Las Vegas, NV, US",
+     "days": 175,
+     "defences": 0
     }
    ],
    "interim": []
@@ -1105,7 +1294,9 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2009-05-23",
-     "event": "UFC 98 Las Vegas, NV, US"
+     "event": "UFC 98 Las Vegas, NV, US",
+     "days": 350,
+     "defences": 1
     }
    ],
    "interim": []
@@ -1117,7 +1308,10 @@
      "division": "womens-strawweight",
      "label": "Women's Strawweight",
      "won": "2025-10-25",
-     "event": "UFC 321 Abu Dhabi, UAE"
+     "event": "UFC 321 Abu Dhabi, UAE",
+     "days": 404,
+     "defences": 1,
+     "incumbent": true
     }
    ],
    "interim": []
@@ -1129,7 +1323,9 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2025-03-08",
-     "event": "UFC 313 Las Vegas, NV, US"
+     "event": "UFC 313 Las Vegas, NV, US",
+     "days": 210,
+     "defences": 0
     }
    ],
    "interim": []
@@ -1141,7 +1337,9 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "1997-02-07",
-     "event": "UFC 12 Dothan, AL, US"
+     "event": "UFC 12 Dothan, AL, US",
+     "days": 170,
+     "defences": 0
     }
    ],
    "interim": []
@@ -1153,13 +1351,17 @@
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2001-11-02",
-     "event": "UFC 34 Las Vegas, NV, US"
+     "event": "UFC 34 Las Vegas, NV, US",
+     "days": 820,
+     "defences": 5
     },
     {
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2004-10-22",
-     "event": "UFC 50 Atlantic City, NJ, US"
+     "event": "UFC 50 Atlantic City, NJ, US",
+     "days": 757,
+     "defences": 2
     }
    ],
    "interim": []
@@ -1171,7 +1373,9 @@
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2007-04-07",
-     "event": "UFC 69 Houston, TX, US"
+     "event": "UFC 69 Houston, TX, US",
+     "days": 378,
+     "defences": 0
     }
    ],
    "interim": []
@@ -1183,7 +1387,9 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "1997-07-27",
-     "event": "UFC 14 Birmingham, AL, US"
+     "event": "UFC 14 Birmingham, AL, US",
+     "days": 147,
+     "defences": 1
     }
    ],
    "interim": []
@@ -1195,7 +1401,9 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2010-05-08",
-     "event": "UFC 113 Montreal, QC, Canada"
+     "event": "UFC 113 Montreal, QC, Canada",
+     "days": 315,
+     "defences": 0
     }
    ],
    "interim": []
@@ -1207,7 +1415,9 @@
      "division": "featherweight",
      "label": "Featherweight",
      "won": "2017-06-03",
-     "event": "UFC 212 Rio de Janeiro, Brazil"
+     "event": "UFC 212 Rio de Janeiro, Brazil",
+     "days": 925,
+     "defences": 3
     }
    ],
    "interim": [
@@ -1226,7 +1436,9 @@
      "division": "bantamweight",
      "label": "Bantamweight",
      "won": "2024-09-14",
-     "event": "UFC 306 Las Vegas, NV, US"
+     "event": "UFC 306 Las Vegas, NV, US",
+     "days": 448,
+     "defences": 3
     }
    ],
    "interim": []
@@ -1238,7 +1450,9 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2016-06-04",
-     "event": "UFC 199 Inglewood, CA, US"
+     "event": "UFC 199 Inglewood, CA, US",
+     "days": 518,
+     "defences": 1
     }
    ],
    "interim": []
@@ -1250,7 +1464,9 @@
      "division": "womens-bantamweight",
      "label": "Women's Bantamweight",
      "won": "2016-03-05",
-     "event": "UFC 196 Las Vegas, NV, US"
+     "event": "UFC 196 Las Vegas, NV, US",
+     "days": 126,
+     "defences": 0
     }
    ],
    "interim": []
@@ -1262,7 +1478,9 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2002-01-11",
-     "event": "UFC 35 Las Vegas, NV, US"
+     "event": "UFC 35 Las Vegas, NV, US",
+     "days": 267,
+     "defences": 1
     }
    ],
    "interim": []
@@ -1274,7 +1492,10 @@
      "division": "womens-flyweight",
      "label": "Women's Flyweight",
      "won": "2026-10-03",
-     "event": "UFC 332 Salt Lake City, UT, US"
+     "event": "UFC 332 Salt Lake City, UT, US",
+     "days": 61,
+     "defences": 0,
+     "incumbent": true
     }
    ],
    "interim": []
@@ -1286,7 +1507,9 @@
      "division": "womens-flyweight",
      "label": "Women's Flyweight",
      "won": "2017-12-01",
-     "event": "The Ultimate Fighter: A New World Champion Finale Las Vegas, NV, US"
+     "event": "The Ultimate Fighter: A New World Champion Finale Las Vegas, NV, US",
+     "days": 280,
+     "defences": 0
     }
    ],
    "interim": []
@@ -1298,7 +1521,9 @@
      "division": "welterweight",
      "label": "Welterweight",
      "won": "1998-10-16",
-     "event": "UFC Brazil São Paulo, Brazil"
+     "event": "UFC Brazil São Paulo, Brazil",
+     "days": 931,
+     "defences": 4
     }
    ],
    "interim": []
@@ -1310,13 +1535,18 @@
      "division": "bantamweight",
      "label": "Bantamweight",
      "won": "2020-07-12",
-     "event": "UFC 251 Abu Dhabi, UAE"
+     "event": "UFC 251 Abu Dhabi, UAE",
+     "days": 237,
+     "defences": 0
     },
     {
      "division": "bantamweight",
      "label": "Bantamweight",
      "won": "2025-12-06",
-     "event": "UFC 323 Las Vegas, NV, US"
+     "event": "UFC 323 Las Vegas, NV, US",
+     "days": 362,
+     "defences": 1,
+     "incumbent": true
     }
    ],
    "interim": [
@@ -1335,7 +1565,9 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2007-05-26",
-     "event": "UFC 71 Las Vegas, NV, US"
+     "event": "UFC 71 Las Vegas, NV, US",
+     "days": 406,
+     "defences": 1
     }
    ],
    "interim": []
@@ -1347,7 +1579,9 @@
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2015-03-14",
-     "event": "UFC 185 Dallas, TX, US"
+     "event": "UFC 185 Dallas, TX, US",
+     "days": 481,
+     "defences": 1
     }
    ],
    "interim": []
@@ -1359,31 +1593,41 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "1997-12-21",
-     "event": "UFC Japan Yokohama, Japan"
+     "event": "UFC Japan Yokohama, Japan",
+     "days": null,
+     "defences": 0
     },
     {
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2000-11-17",
-     "event": "UFC 28 Atlantic City, NJ, US"
+     "event": "UFC 28 Atlantic City, NJ, US",
+     "days": 490,
+     "defences": 2
     },
     {
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2007-03-03",
-     "event": "UFC 68 Columbus, OH, US"
+     "event": "UFC 68 Columbus, OH, US",
+     "days": 623,
+     "defences": 1
     },
     {
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2003-09-26",
-     "event": "UFC 44 Las Vegas, NV, US"
+     "event": "UFC 44 Las Vegas, NV, US",
+     "days": 127,
+     "defences": 0
     },
     {
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2004-08-21",
-     "event": "UFC 49 Las Vegas, NV, US"
+     "event": "UFC 49 Las Vegas, NV, US",
+     "days": 238,
+     "defences": 0
     }
    ],
    "interim": [
@@ -1402,7 +1646,9 @@
      "division": "womens-bantamweight",
      "label": "Women's Bantamweight",
      "won": "2024-01-20",
-     "event": "UFC 297 Toronto, ON, Canada"
+     "event": "UFC 297 Toronto, ON, Canada",
+     "days": 255,
+     "defences": 0
     }
    ],
    "interim": []
@@ -1414,7 +1660,9 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2008-12-27",
-     "event": "UFC 92 Las Vegas, NV, US"
+     "event": "UFC 92 Las Vegas, NV, US",
+     "days": 147,
+     "defences": 0
     }
    ],
    "interim": []
@@ -1426,7 +1674,9 @@
      "division": "bantamweight",
      "label": "Bantamweight",
      "won": "2014-01-06",
-     "event": "—"
+     "event": "—",
+     "days": 138,
+     "defences": 1
     }
    ],
    "interim": [
@@ -1445,7 +1695,9 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2002-09-27",
-     "event": "UFC 39 Uncasville, CT, US"
+     "event": "UFC 39 Uncasville, CT, US",
+     "days": 154,
+     "defences": 0
     }
    ],
    "interim": []
@@ -1457,7 +1709,9 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2005-06-04",
-     "event": "UFC 53 Atlantic City, NJ, US"
+     "event": "UFC 53 Atlantic City, NJ, US",
+     "days": 497,
+     "defences": 2
     }
    ],
    "interim": []
@@ -1469,7 +1723,9 @@
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2014-12-06",
-     "event": "UFC 181 Las Vegas, NV, US"
+     "event": "UFC 181 Las Vegas, NV, US",
+     "days": 602,
+     "defences": 2
     }
    ],
    "interim": []
@@ -1481,7 +1737,9 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2017-12-07",
-     "event": "—"
+     "event": "—",
+     "days": 660,
+     "defences": 0
     }
    ],
    "interim": [
@@ -1500,7 +1758,9 @@
      "division": "womens-bantamweight",
      "label": "Women's Bantamweight",
      "won": "2012-12-06",
-     "event": "UFC on Fox: Henderson vs. Diaz Seattle, WA, US"
+     "event": "UFC on Fox: Henderson vs. Diaz Seattle, WA, US",
+     "days": 1074,
+     "defences": 6
     }
    ],
    "interim": []
@@ -1512,13 +1772,17 @@
      "division": "womens-strawweight",
      "label": "Women's Strawweight",
      "won": "2017-11-04",
-     "event": "UFC 217 New York City, NY, US"
+     "event": "UFC 217 New York City, NY, US",
+     "days": 554,
+     "defences": 1
     },
     {
      "division": "womens-strawweight",
      "label": "Women's Strawweight",
      "won": "2021-04-24",
-     "event": "UFC 261 Jacksonville, FL, US"
+     "event": "UFC 261 Jacksonville, FL, US",
+     "days": 378,
+     "defences": 1
     }
    ],
    "interim": []
@@ -1530,7 +1794,9 @@
      "division": "bantamweight",
      "label": "Bantamweight",
      "won": "2023-08-19",
-     "event": "UFC 292 Boston, MA, US"
+     "event": "UFC 292 Boston, MA, US",
+     "days": 393,
+     "defences": 1
     }
    ],
    "interim": []
@@ -1542,7 +1808,9 @@
      "division": "lightweight",
      "label": "Lightweight",
      "won": "2006-10-14",
-     "event": "UFC 64 Las Vegas, NV, US"
+     "event": "UFC 64 Las Vegas, NV, US",
+     "days": 420,
+     "defences": 1
     }
    ],
    "interim": []
@@ -1554,13 +1822,18 @@
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2023-09-10",
-     "event": "UFC 293 Sydney, Australia"
+     "event": "UFC 293 Sydney, Australia",
+     "days": 132,
+     "defences": 0
     },
     {
      "division": "middleweight",
      "label": "Middleweight",
      "won": "2026-05-09",
-     "event": "UFC 328 Newark, NJ, US"
+     "event": "UFC 328 Newark, NJ, US",
+     "days": 208,
+     "defences": 0,
+     "incumbent": true
     }
    ],
    "interim": []
@@ -1584,13 +1857,17 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2016-05-14",
-     "event": "UFC 198 Curitiba, Brazil"
+     "event": "UFC 198 Curitiba, Brazil",
+     "days": 784,
+     "defences": 3
     },
     {
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2019-08-17",
-     "event": "UFC 241 Anaheim, CA, US"
+     "event": "UFC 241 Anaheim, CA, US",
+     "days": 588,
+     "defences": 1
     }
    ],
    "interim": []
@@ -1602,13 +1879,17 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2003-02-28",
-     "event": "UFC 41 Atlantic City, NJ, US"
+     "event": "UFC 41 Atlantic City, NJ, US",
+     "days": 229,
+     "defences": 1
     },
     {
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2006-04-15",
-     "event": "UFC 59 Anaheim, CA, US"
+     "event": "UFC 59 Anaheim, CA, US",
+     "days": 322,
+     "defences": 2
     }
    ],
    "interim": []
@@ -1620,7 +1901,9 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2000-04-14",
-     "event": "UFC 25 Tokyo, Japan"
+     "event": "UFC 25 Tokyo, Japan",
+     "days": 1260,
+     "defences": 5
     }
    ],
    "interim": []
@@ -1632,13 +1915,17 @@
      "division": "bantamweight",
      "label": "Bantamweight",
      "won": "2014-05-24",
-     "event": "UFC 173 Las Vegas, NV, US"
+     "event": "UFC 173 Las Vegas, NV, US",
+     "days": 603,
+     "defences": 2
     },
     {
      "division": "bantamweight",
      "label": "Bantamweight",
      "won": "2017-11-04",
-     "event": "UFC 217 New York City, NY, US"
+     "event": "UFC 217 New York City, NY, US",
+     "days": 501,
+     "defences": 1
     }
    ],
    "interim": []
@@ -1650,7 +1937,9 @@
      "division": "heavyweight",
      "label": "Heavyweight",
      "won": "2025-06-21",
-     "event": "—"
+     "event": "—",
+     "days": 450,
+     "defences": 0
     }
    ],
    "interim": [
@@ -1681,7 +1970,9 @@
      "division": "welterweight",
      "label": "Welterweight",
      "won": "2016-07-30",
-     "event": "UFC 201 Atlanta, GA, US"
+     "event": "UFC 201 Atlanta, GA, US",
+     "days": 945,
+     "defences": 3
     }
    ],
    "interim": []
@@ -1693,13 +1984,17 @@
      "division": "womens-flyweight",
      "label": "Women's Flyweight",
      "won": "2018-12-08",
-     "event": "UFC 231 Toronto, ON, Canada"
+     "event": "UFC 231 Toronto, ON, Canada",
+     "days": 1547,
+     "defences": 7
     },
     {
      "division": "womens-flyweight",
      "label": "Women's Flyweight",
      "won": "2024-09-14",
-     "event": "UFC 306 Las Vegas, NV, US"
+     "event": "UFC 306 Las Vegas, NV, US",
+     "days": 749,
+     "defences": 2
     }
    ],
    "interim": []
@@ -1711,7 +2006,9 @@
      "division": "light-heavyweight",
      "label": "Light Heavyweight",
      "won": "2004-01-31",
-     "event": "UFC 46 Las Vegas, NV, US"
+     "event": "UFC 46 Las Vegas, NV, US",
+     "days": 203,
+     "defences": 0
     }
    ],
    "interim": []
@@ -1735,13 +2032,17 @@
      "division": "womens-strawweight",
      "label": "Women's Strawweight",
      "won": "2019-08-31",
-     "event": "UFC Fight Night: Andrade vs. Zhang Shenzhen, China"
+     "event": "UFC Fight Night: Andrade vs. Zhang Shenzhen, China",
+     "days": 603,
+     "defences": 1
     },
     {
      "division": "womens-strawweight",
      "label": "Women's Strawweight",
      "won": "2022-11-12",
-     "event": "UFC 281 New York City, NY, US"
+     "event": "UFC 281 New York City, NY, US",
+     "days": 1078,
+     "defences": 3
     }
    ],
    "interim": []
@@ -1752,12 +2053,18 @@
    "name": "Bas Rutten",
    "division": "heavyweight",
    "won": "1999-05-07",
+   "days": 34,
+   "defences": 0,
+   "interim": false,
    "why": "not in the stats (before UFC 28 or unknown)"
   },
   {
    "name": "Frank Shamrock",
    "division": "light-heavyweight",
    "won": "1997-12-21",
+   "days": 703,
+   "defences": 4,
+   "interim": false,
    "why": "not in the stats (before UFC 28 or unknown)"
   }
  ]
