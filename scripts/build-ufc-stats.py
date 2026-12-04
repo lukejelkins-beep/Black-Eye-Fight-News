@@ -1373,20 +1373,45 @@ TOTAL_STATS = (
     ("takedownsTotal", "Takedowns landed", "Grappling", "count", "stat"),
     ("controlTotal", "Control time", "Grappling", "time", "stat"),
     ("controlledTotal", "Time controlled by opponents", "Grappling", "time", "stat"),
+    # Losing records (owner, 4 Dec 2026: "negative records as well like most times knocked out or submitted, most
+    # losses, consecutive losses"). Kept after the others so every existing column keeps its place; the boards show
+    # them as their own "Losing records" group.
+    ("lossesTotal", "UFC losses", "Losing records", "count", "fights"),
+    ("koLossesTotal", "Times stopped by KO/TKO", "Losing records", "count", "fights"),
+    ("subLossesTotal", "Times submitted", "Losing records", "count", "fights"),
+    ("lossStreakTotal", "Most losses in a row", "Losing records", "count", "fights"),
+    ("knockedDownTotal", "Times knocked down", "Losing records", "count", "stat"),
 )
 FACT_STOPPED_MIN = 15   # "never stopped" needs this many UFC fights
 FACT_NO_DECISION_MIN = 8  # "never needed the judges" needs this many wins
 FACT_COMPLETE_MIN = 8   # "top 10 on most boards" needs this many measured fights, so a 3-fight start cannot lead it
 
 
-def window_totals(w: dict) -> list:
-    """The TOTAL_STATS values of one aggregate() window, in order (whole numbers; time in seconds)."""
+def loss_streak(fights: list[dict]) -> int:
+    """Longest run of losses in a row (owner, 4 Dec 2026: "negative records ... consecutive losses"), oldest fight first.
+    A no contest is not a result, so it neither extends nor ends a run; a win or a draw ends it."""
+    run = longest = 0
+    for fight in sorted(fights, key=lambda f: (str(f.get("date") or ""), str(f.get("boutId") or ""))):
+        if fight["outcome"] == "L":
+            run += 1
+            longest = max(longest, run)
+        elif fight["outcome"] != "NC":
+            run = 0
+    return longest
+
+
+def window_totals(w: dict, fights: list[dict] | None = None) -> list:
+    """The TOTAL_STATS values of one aggregate() window, in order (whole numbers; time in seconds). fights: the window's
+    own fights, for the losing-run count."""
     own, opp = w["totals"]["own"], w["totals"]["opp"]
     strike = sum(w["winsBy"][m] for m in STRIKE_FINISHES)
     vals = {"winsTotal": w["W"], "koWinsTotal": strike, "subWinsTotal": w["winsBy"]["sub"],
             "sigLandedTotal": own.get("sigLanded", 0), "sigAbsorbedTotal": opp.get("sigLanded", 0),
             "knockdownsTotal": own.get("knockdowns", 0), "takedownsTotal": own.get("takedowns", 0),
-            "controlTotal": own.get("controlSec", 0), "controlledTotal": opp.get("controlSec", 0)}
+            "controlTotal": own.get("controlSec", 0), "controlledTotal": opp.get("controlSec", 0),
+            "lossesTotal": w["L"], "koLossesTotal": sum(w["lossesBy"][m] for m in STRIKE_FINISHES),
+            "subLossesTotal": w["lossesBy"]["sub"], "lossStreakTotal": loss_streak(fights or []),
+            "knockedDownTotal": opp.get("knockdowns", 0)}
     return [int(round(vals[t[0]])) for t in TOTAL_STATS]
 
 
@@ -1738,12 +1763,13 @@ def build_totals(computed: dict, leaderboards: dict, as_of: dt.date) -> dict:
         rows = []
         for i, slug in enumerate(slugs):
             c = computed[slug]
-            w = c["windows"].get(key) or aggregate(window_fights(c["history"], as_of, key))
+            in_window = window_fights(c["history"], as_of, key)
+            w = c["windows"].get(key) or aggregate(in_window)
             fights = w["W"] + w["L"] + w["D"] + w["NC"]
             if not fights:
                 continue
             # Three extra columns for the facts only (decision wins, KO/TKO/submission losses, KO/TKO losses).
-            rows.append([i, fights, w["statFights"], *window_totals(w), w["winsBy"]["dec"],
+            rows.append([i, fights, w["statFights"], *window_totals(w, in_window), w["winsBy"]["dec"],
                          w["finishedLosses"], sum(w["lossesBy"][m] for m in STRIKE_FINISHES)])
         full[key] = rows
     return {
@@ -1876,7 +1902,7 @@ def build_alltime(per_fighter: dict, computed: dict, fights: list, weight_labels
         h = highs.get(slug) or {}
         high_vals = [(h.get(key) or [None])[0] for _id, _l, _u, key, _b in HIGH_STATS]
         high_years = [int(str((h.get(key) or [None, "0"])[-1])[:4]) if h.get(key) else None for _id, _l, _u, key, _b in HIGH_STATS]
-        totals.append([i, fights_n, w["statFights"], *window_totals(w), *high_vals, *high_years, w["winsBy"]["dec"],
+        totals.append([i, fights_n, w["statFights"], *window_totals(w, history), *high_vals, *high_years, w["winsBy"]["dec"],
                        w["finishedLosses"], sum(w["lossesBy"][m] for m in STRIKE_FINISHES)])
         if (w.get("statFights") or 0) >= BOARD_MIN_FIGHTS and (w.get("cageSeconds") or 0) >= BOARD_MIN_SECONDS:
             values = [board_value(w, source, stat) for stat, *_rest, source in BOARD_STATS]
