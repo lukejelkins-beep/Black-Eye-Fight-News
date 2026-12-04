@@ -12,6 +12,8 @@ this file only says where each thing is. Last updated 2026-12-03.
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
 | (this PR) | UFC title reigns: days held and defences in Honours, opponent names link to profiles, four title record tables on MMA Analysis | Owner request 4 Dec. |
 
+Merged 4 Dec 2026: #735 Losing records on the UFC stats boards: losses, KO/TKO and submission losses, losses in a row, times knocked down (owner: "merge 735").
+
 Merged 3 Dec 2026: #733 UFC Riyadh main event now Adesanya vs Kopylov (Magomedov out); old poster removed (owner: "Merge 733").
 
 Merged 3 Dec 2026: #732 60 more UFC cut-outs (59 retired, Sean Clancy Jr.) from photos already held (owner: "Merge 732").

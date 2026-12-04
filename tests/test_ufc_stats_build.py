@@ -765,18 +765,30 @@ class KoTkoSplitTest(unittest.TestCase):
 class TotalsAndRecordBook(unittest.TestCase):
     """data/ufc-stats/totals.json (owner, 30 Nov 2026: totals boards and facts on the leaderboards)."""
 
-    def window(self, W=0, dec=0, ko=0, sub=0, finished=0, landed=0, absorbed=0, ctrl=0, statFights=1):
-        return {"W": W, "winsBy": {"ko": ko, "tko": 0, "ko_tko": 0, "sub": sub, "dec": dec, "dq": 0},
+    def window(self, W=0, dec=0, ko=0, sub=0, finished=0, landed=0, absorbed=0, ctrl=0, statFights=1, L=0):
+        return {"W": W, "L": L, "winsBy": {"ko": ko, "tko": 0, "ko_tko": 0, "sub": sub, "dec": dec, "dq": 0},
+                "lossesBy": {"ko": 1, "tko": 1, "ko_tko": 0, "sub": 1, "dec": 0, "dq": 0},
                 "statFights": statFights,
                 "totals": {"own": {"sigLanded": landed, "knockdowns": 1, "takedowns": 2, "controlSec": ctrl},
-                           "opp": {"sigLanded": absorbed, "controlSec": 30}}}
+                           "opp": {"sigLanded": absorbed, "controlSec": 30, "knockdowns": 4}}}
 
     def test_window_totals_order_and_rounding(self):
-        vals = m.window_totals(self.window(W=5, ko=2, sub=1, landed=100.0, absorbed=40.4, ctrl=300.6))
+        fights = [{"date": d, "boutId": d, "outcome": o} for d, o in
+                  (("2020-01-01", "L"), ("2020-06-01", "L"), ("2021-01-01", "W"), ("2022-01-01", "L"))]
+        vals = m.window_totals(self.window(W=5, ko=2, sub=1, landed=100.0, absorbed=40.4, ctrl=300.6, L=3), fights)
         self.assertEqual([t[0] for t in m.TOTAL_STATS],
                          ["winsTotal", "koWinsTotal", "subWinsTotal", "sigLandedTotal", "sigAbsorbedTotal",
-                          "knockdownsTotal", "takedownsTotal", "controlTotal", "controlledTotal"])
-        self.assertEqual(vals, [5, 2, 1, 100, 40, 1, 2, 301, 30])
+                          "knockdownsTotal", "takedownsTotal", "controlTotal", "controlledTotal",
+                          "lossesTotal", "koLossesTotal", "subLossesTotal", "lossStreakTotal", "knockedDownTotal"])
+        self.assertEqual(vals, [5, 2, 1, 100, 40, 1, 2, 301, 30, 3, 2, 1, 2, 4])
+
+    def test_loss_streak_rule(self):
+        """Losses in a row, oldest first: a no contest neither extends nor ends a run; a win or a draw ends it."""
+        f = lambda *outs: [{"date": f"2020-01-{i + 1:02d}", "outcome": o} for i, o in enumerate(outs)]
+        self.assertEqual(m.loss_streak(f("L", "NC", "L", "L", "W", "L")), 3)
+        self.assertEqual(m.loss_streak(f("L", "D", "L")), 1)
+        self.assertEqual(m.loss_streak(list(reversed(f("W", "L", "L")))), 2, "order of the list does not matter")
+        self.assertEqual(m.loss_streak([]), 0)
 
     def test_clock(self):
         self.assertEqual(m.clock(8820), "2h 27m")

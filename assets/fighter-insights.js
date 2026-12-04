@@ -1072,9 +1072,13 @@
  function addTotalsOptions(root){
   const metric=root.querySelector("#befn-board-metric");
   if(!metric||!totalsReady()||metric.querySelector('optgroup[data-totals]'))return;
+  const opts=list=>list.map(t=>'<option value="'+escapeHTML(t.id)+'">'+escapeHTML(t.label)+'</option>').join("");
   const g=document.createElement("optgroup");g.label="Totals";g.dataset.totals="true";
-  g.innerHTML=totalsData.stats.map(t=>'<option value="'+escapeHTML(t.id)+'">'+escapeHTML(t.label)+'</option>').join("");
-  metric.appendChild(g);metric.value=boardState.metric;
+  g.innerHTML=opts(totalsData.stats.filter(t=>t.group!==LOSING));
+  metric.appendChild(g);
+  const lose=totalsData.stats.filter(t=>t.group===LOSING);
+  if(lose.length){const l=document.createElement("optgroup");l.label=LOSING;l.dataset.totals="true";l.innerHTML=opts(lose);metric.appendChild(l);}
+  metric.value=boardState.metric;
  }
  // The All-time view's career-high boards in the full-table menu, usable only there (as Ratings are only on the roster).
  // "Fights as #1" boards: what being #1 meant on each (overall BEFN rating, or one skill's score).
@@ -1363,6 +1367,7 @@
   // is stays in the title's tooltip, and every definition is in "How the numbers work".
   return '<section class="befn-bcard'+(view.isRating?' is-rating':view.isTotal?' is-total':'')+'"><header><h4 title="'+escapeHTML(note+" · "+countNote)+'">'+escapeHTML(view.label)+'</h4></header>'+body+more+'</section>';
  }
+ const LOSING="Losing records";
  function boardGridHTML(s){
   const groups={};
   // Finishing (2 boards) and Pace (1) share a row so no group is a lone card.
@@ -1398,10 +1403,13 @@
   // Career highs (owner, 1 Dec 2026): All-time only, their own group; the Totals group keeps the counts.
   const highs=totalsReady()?TD().stats.filter(t=>t.group==="Career highs"):[];
   const highsSec=highs.length?sec("Career highs","Best while rated, after any UFC fight since 2000 · "+scopeLabel(s.division),highs.map(t=>boardCardHTML(t.id,{...s,window:"career"},10))):'';
-  const totals=totalsReady()?sec("Totals",win+" · "+scopeLabel(s.division),TD().stats.filter(t=>t.group!=="Career highs").map(t=>boardCardHTML(t.id,s,10))):'';
+  const totals=totalsReady()?sec("Totals",win+" · "+scopeLabel(s.division),TD().stats.filter(t=>t.group!=="Career highs"&&t.group!==LOSING).map(t=>boardCardHTML(t.id,s,10))):'';
+  // Losing records (owner, 4 Dec 2026: "negative records as well"): the same total boards, in their own group after Totals.
+  const losing=totalsReady()?TD().stats.filter(t=>t.group===LOSING):[];
+  const losingSec=losing.length?sec(LOSING,win+" · "+scopeLabel(s.division),losing.map(t=>boardCardHTML(t.id,s,10))):'';
   const stats=Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,allOn()?{...s,window:"career"}:s,10)))).join("");
-  const body=allOn()?highsSec+totals+stats:
-   moved+sec("Ratings",scopeLabel(s.division)+" · UFC career"+(rw!=="career"?" · the Period menu changes Who moved and the statistics, never the ratings":""),ratingCards)+totals+stats;
+  const body=allOn()?highsSec+totals+losingSec+stats:
+   moved+sec("Ratings",scopeLabel(s.division)+" · UFC career"+(rw!=="career"?" · the Period menu changes Who moved and the statistics, never the ratings":""),ratingCards)+totals+losingSec+stats;
   return recordsHTML(s)+groupChips(body);
  }
  // The chip row over the groups: one chip per group in page order; the chosen one (or the first) is shown on phones.
@@ -1484,6 +1492,7 @@
    item("Beside each name","The fighter’s UFC record, with draws and no contests only when there are any. A belt marks a current or former UFC champion; (r. 2017) a fighter whose last UFC fight was in 2017.")+
    item("Statistics boards","Need "+BD().minFights+" UFC fights with full statistics and "+Math.round(BD().minCageSeconds/60)+" minutes in the cage in the period. An equal value goes to the fighter with more fights.")+
    item("Totals","Wins and finishes count every UFC fight; strikes, knockdowns, takedowns and control times count fights with full statistics.")+
+   item("Losing records","Losses and stoppages count every UFC fight. Losses in a row run oldest fight first: a win or a draw ends a run, a no contest neither adds to it nor ends it. Times knocked down counts fights with full statistics.")+
    item("Rates and shares","Rates are per minute in the cage; shares are a percentage of attempts. Where less is better (strikes absorbed, for example) the lowest leads.")+
    (allOn()?item("Career highs","The best each fighter reached while rated, after any UFC fight since November 2000, worked out today’s way. “Fights as” boards count the UFC fights after which a fighter was the top rated man or woman, overall or in one skill."):
     item("Period","Changes the statistics and totals, and adds Who moved to the Ratings; the ratings themselves always use the whole UFC career."))+
