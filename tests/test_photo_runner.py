@@ -415,6 +415,41 @@ class RetiredUfc(Base):
                                                      credit="x", attest=self.attest), self.p)
         self.assertIsNone(again, "a retired fighter who now has a photo is refused")
 
+    def test_replace_swaps_a_held_photo_and_drops_its_old_cutout(self):
+        """Owner, 4 Dec 2026: swap in cleaner alternates for photos already on the site (`drop --replace`)."""
+        first = self.runner.cmd_drop(SimpleNamespace(folder=str(self.folder("tito-ortiz.png")), sport="ufc",
+                                                     credit="Sherdog", attest=self.attest), self.p)
+        self.runner.cmd_approve(SimpleNamespace(run_id=first["runId"], all=True, only="", reject="",
+                                                owner_cleared=False, no_cutouts=True), self.p)
+        old_sha = next(r for r in json.loads((self.root / "data/ufc-image-register.json").read_text())["images"]
+                       if r["id"] == "tito-ortiz")["sha256"]
+        cut_dir = self.root / "assets/img/ufc-cutouts"
+        cut_dir.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (40, 50)).save(cut_dir / "tito-ortiz.webp")
+        write(self.root, "data/ufc-cutout-register.json", {"version": 1, "cutouts": {"tito-ortiz": {"ok": True, "reason": "x"}}})
+        d = self.root / "drop-swap"
+        d.mkdir()
+        Image.new("RGB", (60, 80), (200, 10, 10)).save(d / "tito-ortiz.jpg")
+        Image.new("RGB", (60, 80), (10, 200, 10)).save(d / "georges-st-pierre.jpg")
+        attest = "owner, 2026-12-04: swap in the cleaner photo"
+        with self.assertRaises(SystemExit, msg="only a fighter who has a photo can be replaced"):
+            self.runner.cmd_drop(SimpleNamespace(folder=str(d), sport="ufc", credit="x", attest=attest,
+                                                 replace="georges-st-pierre"), self.p)
+        refused = self.runner.cmd_drop(SimpleNamespace(folder=str(d), sport="ufc", credit="x", attest=attest), self.p)
+        self.assertIn("tito-ortiz.jpg", {s["name"] for s in refused["skipped"]}, "without --replace a held photo is refused")
+        swap = self.runner.cmd_drop(SimpleNamespace(folder=str(d), sport="ufc", credit="Supplied by the owner",
+                                                    attest=attest, replace="tito-ortiz"), self.p)
+        self.runner.cmd_approve(SimpleNamespace(run_id=swap["runId"], all=False, only="Tito Ortiz", reject="",
+                                                owner_cleared=False, no_cutouts=True), self.p)
+        rows = [r for r in json.loads((self.root / "data/ufc-image-register.json").read_text())["images"]
+                if r["id"] == "tito-ortiz"]
+        self.assertEqual(len(rows), 1, "the old row is replaced, not kept beside the new one")
+        self.assertEqual((rows[0]["credit"], rows[0]["attestation"], rows[0]["replaces"]["sha256"]),
+                         ("Supplied by the owner", attest, old_sha))
+        self.assertEqual(Image.open(self.root / "assets/img/ufc/tito-ortiz-portrait.webp").convert("RGB").getpixel((5, 5))[0] > 150, True)
+        self.assertFalse((cut_dir / "tito-ortiz.webp").exists(), "the old fighter photo's cut-out is gone")
+        self.assertNotIn("tito-ortiz", json.loads((self.root / "data/ufc-cutout-register.json").read_text())["cutouts"])
+
     def test_retired_fighters_stay_out_of_the_weekly_fetch(self):
         doc = self.runner.cmd_missing(SimpleNamespace(sport="ufc"), self.p)
         names = {m["name"] for m in doc["sports"]["ufc"]["missing"]}

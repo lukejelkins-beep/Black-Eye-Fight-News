@@ -1174,6 +1174,13 @@
    const w=e.target.closest("[data-board-window]"),v=e.target.closest("[data-board-view]"),open=e.target.closest("[data-board-open]");
    const more=e.target.closest("[data-records-more]"),sc=e.target.closest("[data-board-scope]"),chip=e.target.closest("[data-board-group]");
    if(chip){boardState.group=chip.dataset.boardGroup;showBoard(root);return;}
+   const dot=e.target.closest("[data-bdot]");
+   if(dot){
+    const grid=dot.closest(".befn-bgroup")?.querySelector(".befn-bgrid"),cards=grid?[...grid.querySelectorAll(".befn-bcard,.befn-compare")]:[];
+    const card=cards[+dot.dataset.bdot];
+    if(card){grid.scrollTo({left:card.offsetLeft-grid.offsetLeft,behavior:"auto"});syncDots(grid);}
+    return;
+   }
    if(sc){
     boardState.scope=sc.dataset.boardScope;
     // Ratings are the active roster's only: All-time opens on a statistics board.
@@ -1367,6 +1374,25 @@
   // is stays in the title's tooltip, and every definition is in "How the numbers work".
   return '<section class="befn-bcard'+(view.isRating?' is-rating':view.isTotal?' is-total':'')+'"><header><h4 title="'+escapeHTML(note+" · "+countNote)+'">'+escapeHTML(view.label)+'</h4></header>'+body+more+'</section>';
  }
+ // Phones swipe one board at a time (owner, 4 Dec 2026: "can we have the boards swipe right", answered "Swipe between
+ // boards"): each group is a row of full-width cards with dots under it, the current one in the accent colour; a dot
+ // jumps to its board. Wider screens keep the grid and hide the dots (ufc-stat-leaderboards.css).
+ const dotsHTML=n=>n>1?'<div class="befn-bdots" role="group" aria-label="Boards in this group">'+
+  Array.from({length:n},(_,i)=>'<button type="button" data-bdot="'+i+'" aria-label="Board '+(i+1)+' of '+n+'"'+(i?'':' aria-current="true"')+'></button>').join("")+'</div>':'';
+ function syncDots(grid){
+  const dots=grid?.parentElement?.querySelector(":scope>.befn-bdots");
+  if(!dots||!grid.clientWidth)return;
+  const cards=[...grid.querySelectorAll(".befn-bcard,.befn-compare")];
+  if(!cards.length)return;
+  const x=grid.scrollLeft,at=cards.reduce((best,c,i)=>Math.abs(c.offsetLeft-grid.offsetLeft-x)<Math.abs(cards[best].offsetLeft-grid.offsetLeft-x)?i:best,0);
+  dots.querySelectorAll("[data-bdot]").forEach((d,i)=>{if(i===at)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current");});
+ }
+ let dotFrame=0;
+ if(typeof document!=="undefined"&&typeof document.addEventListener==="function")document.addEventListener("scroll",e=>{
+  const g=typeof Element!=="undefined"&&e.target instanceof Element&&e.target.matches("[data-befn-v3-leaderboards] .befn-bgroup .befn-bgrid")?e.target:null;
+  if(!g||dotFrame)return;
+  dotFrame=requestAnimationFrame(()=>{dotFrame=0;syncDots(g);});
+ },true);
  const LOSING="Losing records";
  function boardGridHTML(s){
   const groups={};
@@ -1384,7 +1410,7 @@
     '<div class="befn-bgrid" style="--cols:'+(cards.length>5?(cards.length%4===0||cards.length===7?4:3):cards.length)+'">'+
     '<div class="befn-blead">'+lead.join("")+'</div>'+
     (rest.length?'<p class="befn-brail-hint" aria-hidden="true">'+rest.length+' more '+(rest.length===1?'board':'boards')+' · swipe ›</p><div class="befn-brail">'+rest.join("")+'</div>':'')+
-    '</div>'+(extra&&extra.after||'')+'</section>';
+    '</div>'+dotsHTML(cards.length)+(extra&&extra.after||'')+'</section>';
   };
   const rw=s.ratingWindow&&s.ratingWindow!=="career"&&boardData.ratingChange?.[s.ratingWindow]?s.ratingWindow:"career";
   // A window adds its own "Who moved" section above the Ratings, which stay on the whole career (panels, 28 Nov 2026:
