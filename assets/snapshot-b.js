@@ -149,7 +149,9 @@
       (tagLine ? '<span class="sb-tags">' + (s.tags || []).map(t => '<em>' + esc(t) + '</em>').join('') + '</span>' : '') +
       '<span class="sb-record">' + esc(s.record || '—') + (s.note ? ' <small>' + esc(s.note) + '</small>' : '') + '</span>' +
       (s.form && s.form.length ? '<span class="sb-form" aria-label="Last ' + s.form.length + ' fights, newest first: ' + esc(s.form.join(', ')) + '">' +
-        s.form.map(x => '<i class="' + (FORM_CLASS[x] || 'is-draw') + '">' + esc(x) + '</i>').join('') + '</span>' : '') +
+        s.form.map((x, j) => { const RC = root.BEFNResultChip, m = (s.formMethods || [])[j];
+          // The chip says how it ended (owner, 4 Dec 2026), the colour the result.
+          return '<i class="' + (FORM_CLASS[x] || 'is-draw') + '" title="' + esc(RC ? RC.label(x, m) : x) + '">' + esc(RC ? RC.code(x, m) : x) + '</i>'; }).join('') + '</span>' : '') +
       (gymLine ? '<span class="sb-gym"><small>Trains at</small> ' + esc(s.gym && s.gym.length ? s.gym.slice(0, 2).join(', ') : '—') + '</span>' : '') + '</div>';
     const rowHTML = tapeRowsHTML(rows, esc);
     // A long chip ("Main event · Cruiserweight · 12 rounds") wraps on a phone: keep each part whole, break only at the dots.

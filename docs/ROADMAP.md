@@ -11,7 +11,8 @@ this file only says where each thing is. Last updated 2026-12-04.
 | #696 | Stats boards on desktop: chips and one group at a time, Record book one row of four | Owner: "go 3". |
 | #640–#644 | GitHub Actions version bumps (Dependabot) | Check CI before merging. |
 | #737 | Photo swap: Dave Menne and Murilo Bustamante from the owner's Tapology pilot alternates; `photo-runner.py drop --replace` | Owner request 4 Dec; Tanner, Tank Abbott, Caol Uno keep their Sherdog photos. |
-| (this PR) | Live BEFN score counts certified UFC fights that have UFCStats round statistics (José Aldo 2011-2014); score-history charts rebuilt from the start | Owner request 4 Dec ("Count them"). |
+| (this PR) | Past UFC predictions with betting prices and a past-predictions table; result chips say KO/TKO/SUB/DEC everywhere (boxing too) | Owner requests 4 Dec. After merge, run the market-odds fit workflow to produce the past picks. |
+| (other open PR) | Live BEFN score counts certified UFC fights that have UFCStats round statistics (José Aldo 2011-2014); score-history charts rebuilt from the start | Owner request 4 Dec ("Count them"). |
 
 Merged 4 Dec 2026: #736 Stats boards on phones: swipe one full-width board at a time, with dots (owner: "Merge 736").
 

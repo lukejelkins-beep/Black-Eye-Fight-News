@@ -1,7 +1,8 @@
 name: UFC market odds fit (draft PR)
 # Fits the market-odds blend for the UFC winner model and scores it walk-forward (scripts/ufc-market-odds-fit.py).
 # No UFCalendar calls: the input is the closing-line history that ufcalendar-rich-backfill.yml keeps in a private Actions
-# cache. Only model outputs (blend weights and scores) are committed, through a draft PR merged by the owner ("Merge N").
+# cache. Only model outputs (blend weights, scores and BEFN's own past picks in data/ufc-prediction-history.json, never a
+# market number) are committed, through a draft PR merged by the owner ("Merge N").
 # Run by hand after the history has filled, and again when the rating engine changes materially.
 on:
   workflow_dispatch:
@@ -88,14 +89,15 @@ jobs:
           SHARE: ${{ inputs.rating_share }}
         run: |
           python scripts/ufc-market-odds-fit.py --rows "$RUNNER_TEMP/variants/current.json" \
-            --history .cache/ufc-odds-history.json --write ${SHARE:+--rating-share "$SHARE"} | tee "$RUNNER_TEMP/fit.json"
+            --history .cache/ufc-odds-history.json --write ${SHARE:+--rating-share "$SHARE"} \
+            --picks-out data/ufc-prediction-history.json | tee "$RUNNER_TEMP/fit.json"
       # The hourly stats workflow rebuilds data/ufc-fight-predictions.json with the new weights after the merge.
       - name: Open or update the draft PR
         if: inputs.shares == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/ufc-prediction-model.json
+          git add data/ufc-prediction-model.json data/ufc-prediction-history.json
           if git diff --cached --quiet; then
             echo "No change to the fitted blend." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -122,7 +124,8 @@ jobs:
               if "blend" in x:
                   print(f"| {p} | {x['bouts']} | {x['rating']['brier']} | {x['market']['brier']} | {x['blend']['brier']} | "
                         f"{x['blend']['gain']:+.4f} ({x['blend']['interval'][0]:+.4f} to {x['blend']['interval'][1]:+.4f}) |")
-          print('\nOnly weights and scores are committed, no odds. Merge with "Merge N" as usual.')
+          print('\nAlso BEFN\'s past picks (data/ufc-prediction-history.json): BEFN\'s own chance per bout, never the market\'s.')
+          print('\nOnly weights, scores and BEFN picks are committed, no odds. Merge with "Merge N" as usual.')
           PY
           if [ "$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')" != "0" ]; then
             gh pr edit "$BRANCH" --title "Fit the UFC market-odds blend" --body-file "$RUNNER_TEMP/body.md"

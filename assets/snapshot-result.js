@@ -349,10 +349,13 @@
     const chipHTML = m.chips.length ? '<div class="sr-chips">' + m.chips.map(c => '<div class="sr-chip"><b>' + esc(c.big) + '</b><span>' + esc(c.small) + '</span></div>').join('') + '</div>' : '';
     return '<section class="sr-stats" aria-label="Fight statistics"><h3 class="sr-h3">Fight statistics</h3>' + chipHTML + rows + '</section>';
   }
+  // Under the chip, what the chip does not already say: the round ("KO/TKO R2" -> "R2"), else the method as written.
+  const pillRest = p => { const m = String(p.method || '').trim(), C = root.BEFNResultChip, code = C ? C.code(p.outcome, m) : '';
+    const rest = code && m.toUpperCase().startsWith(code) ? m.slice(code.length).trim() : m; return rest || (code && code !== p.outcome ? '\u00a0' : '—'); };
   function lastFiveHTML(rows, names) {
     if (!rows || !rows[0] || !rows[1]) return '';
     const card = (name, list) => '<div class="sr-l5c"><header><b>' + esc(name) + '</b><span>Up to this fight, newest first</span></header><div class="sr-pills">' +
-      list.map(p => '<div class="sr-pill ' + (p.outcome === 'W' ? 'is-w' : p.outcome === 'L' ? 'is-l' : 'is-d') + '"><b>' + esc(p.outcome) + '</b><em>' + esc(p.opponent) + '</em><small>' + esc(p.method || '—') + '</small></div>').join('') + '</div></div>';
+      list.map(p => '<div class="sr-pill ' + (p.outcome === 'W' ? 'is-w' : p.outcome === 'L' ? 'is-l' : 'is-d') + '"><b' + (root.BEFNResultChip ? ' aria-label="' + esc(root.BEFNResultChip.label(p.outcome, p.method)) + '"' : '') + '>' + esc(root.BEFNResultChip ? root.BEFNResultChip.code(p.outcome, p.method) : p.outcome) + '</b><em>' + esc(p.opponent) + '</em><small>' + esc(pillRest(p)) + '</small></div>').join('') + '</div></div>';
     return '<section class="sr-last5" aria-label="Last five fights"><h3 class="sr-h3">Last five fights</h3><div class="sr-l5">' + card(names[0], rows[0]) + card(names[1], rows[1]) + '</div></section>';
   }
 
