@@ -504,7 +504,10 @@ try{
    const options=await page.locator("#befn-board-metric option:not(optgroup[data-totals] option)").count();
    assert.equal(options,22,"UFC leaderboard choices incomplete");
    const totals=await page.locator("#befn-board-metric optgroup[data-totals] option").count();
-   assert.ok(totals===0||totals===9,"UFC Totals choices incomplete: "+totals);
+   // Losing records (owner, 4 Dec 2026): five more total boards in their own optgroup, so 14 in all; a deployment from
+   // before then has the 9.
+   assert.ok(totals===0||totals===9||totals===14,"UFC Totals choices incomplete: "+totals);
+   if(totals===14)assert.equal(await page.locator('#befn-board-metric optgroup[data-totals][label="Losing records"] option').count(),5,"Losing records choices incomplete");
    // Default view is "Top 10s" (owner, 28 Nov 2026): one card per board, each with 1-10 qualified rows.
    // Owner, 1 Dec 2026: no view switch; a card's "All N ›" opens that board's full table. A deployment from before then
    // has the switch, and one from before 28 Nov has neither and goes straight to the table checks.
