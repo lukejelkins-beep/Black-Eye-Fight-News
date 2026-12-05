@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-05T00:07:30.259Z",
-  "checkedAt": "2026-12-05T00:07:30.259Z",
-  "updatedAt": "2026-12-05T00:00:45Z",
+  "attemptedAt": "2026-12-05T00:45:33.276Z",
+  "checkedAt": "2026-12-05T00:45:33.276Z",
+  "updatedAt": "2026-12-05T00:02:23Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 4,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 4,
+      "checked": 6,
       "failed": 0,
-      "configured": 4,
-      "message": "4 of 4 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 27,
+      "configured": 34,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 39,
+      "configured": 36,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 2,
+      "configured": 1,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,22 +55,46 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 3,
+    "batchIndex": 4,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Threads": 12,
-      "X": 27,
-      "Instagram": 39,
-      "Bluesky": 4,
-      "Reddit": 2
+      "Instagram": 36,
+      "X": 34,
+      "Bluesky": 6,
+      "Threads": 7,
+      "Reddit": 1
     },
-    "directlyChecked": 4,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3uyuku6rc2p",
+      "cid": "bafyreibfdokitqotafyl7ydbqddghuovtna25n3fjrdsuqou36zszxshue",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Jake Paul could give his detractors an early Christmas present on December 24.\n\nThe YouTuber has vowed to retire from boxing if Cédric Doumbé defeats him in Dubai on Christmas Eve. 🎄🥊",
+      "postedAt": "2026-12-05T00:02:23Z",
+      "date": "5 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3uyuku6rc2p",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3uyrnqvvx2l",
       "cid": "bafyreia27h5exik63nvd3tw6pozubpb7hqzeudpx6gamsbf2frvfexu3dq",
@@ -117,6 +141,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-05T00:07:30.259Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3uvgwi6id2d",
+      "cid": "bafyreich7fpqii64fwvoya2bk3pqnki4tcjodnpmgub7ofhojq3lou3ati",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "UFC Saudi Arabia Preview Show: Can Israel Adesanya stop the slide against a short-notice Roman Kopylov? www.mmafighting.com/ufc/524579/u...",
+      "postedAt": "2026-12-04T23:01:00.910956Z",
+      "date": "5 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3uvgwi6id2d",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -188,7 +236,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -212,7 +260,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -260,7 +308,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -308,7 +356,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -356,7 +404,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -380,7 +428,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -404,7 +452,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -428,7 +476,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -452,7 +500,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -476,7 +524,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -500,7 +548,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -548,7 +596,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -572,7 +620,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -596,31 +644,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3tyv5msif2q",
-      "cid": "bafyreibd3cluwiomfdyj5ztyz6fx32odry6755g4n3uwtar2o4ibqekmfm",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "The Christmas Eve boxing event headlined by Jake Paul vs. Cedric Doumbe will be streamed on PPV via Amazon Prime and DAZN. \n\nThoughts? 🤔\n\n📰 mma-fighting.visitlink.me/ehqNi7",
-      "postedAt": "2026-12-04T14:30:01.773915Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3tyv5msif2q",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -668,7 +692,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -716,7 +740,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -764,7 +788,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -836,7 +860,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
+      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -861,30 +885,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-05T00:07:30.259Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3s7hsbj7b2z",
-      "cid": "bafyreiabqoawhnyiitssqiyfsuyz7oyqvjjvfreo2dvakgfttstomfgnmy",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Jack Catterall isn't backing down, and Teofimo Lopez faces being stripped if he doesn't fight his mandatory challenger.\n\nRyan Garcia insists he won't fight Lopez on February 6 if he loses his belt, despite their unification clash already being agreed. 🥊",
-      "postedAt": "2026-12-03T21:22:31Z",
-      "date": "4 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3s7hsbj7b2z",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 2,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-04T22:30:44.192Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
