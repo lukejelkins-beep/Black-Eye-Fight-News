@@ -9,8 +9,8 @@
   "note": "UFC athlete page: Ailin 'Fiona' Perez, Argentine women's bantamweight, born 5 Oct 1994 in Hurlingham, Buenos Aires. Wikipedia matches (same birth date/place, 14-2 pro MMA)."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -100,7 +100,7 @@
      "url": "https://en.wikipedia.org/wiki/Ail%C3%ADn_P%C3%A9rez"
     }
    ],
-   "note": "Sanda titles rest on the UFC profile alone; no FAWK or IWUF record found to confirm them. Kung fu red belt is outside the seven disciplines, so it is not claimed."
+   "note": "Sanda titles rest on the UFC profile alone; no FAWK or IWUF record found to confirm them. Kung fu red belt is filed in other_titles."
   },
   "boxing": {
    "status": "unknown",
@@ -170,6 +170,16 @@
    "note": "No background; FIAS not searched."
   }
  },
+ "other_titles": [
+  {
+   "title": "Red belt in Kung Fu",
+   "body": "kung fu",
+   "source_url": "https://www.ufc.com/athlete/ailin-perez",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -180,6 +190,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

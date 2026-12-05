@@ -9,11 +9,11 @@
   "note": "Joshua 'Kuya' Culibao, Australian featherweight, born 24 May 1994 in Camperdown, Sydney, NSW; trains at Igor MMA, Sydney. Pro MMA since 2016; UFC debut Feb 2020; reported removed from the UFC roster Feb 2025."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -101,16 +101,16 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/joshua-culibao"
     },
     {
      "name": "Wikipedia — Joshua Culibao",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://en.wikipedia.org/wiki/Joshua_Culibao"
     }
    ],
-   "note": "UFC Q&A lists a BJJ purple belt; Wikipedia repeats it (Tier C, derivative). Pankration world medals and childhood taekwondo have no slot and were not filed."
+   "note": "UFC Q&A lists a BJJ purple belt; Wikipedia repeats it (Tier C, derivative). Pankration world medals and the Urban Fight Night amateur title are now filed in other_titles; childhood taekwondo was training only (re-checked 2026-12-02)."
   },
   "sambo": {
    "status": "unknown",
@@ -126,6 +126,24 @@
    "note": "No sambo credential found."
   }
  },
+ "other_titles": [
+  {
+   "title": "World Pankration gold and silver medallist",
+   "body": "pankration",
+   "source_url": "https://www.ufc.com/athlete/joshua-culibao",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  },
+  {
+   "title": "Urban Fight Night featherweight amateur champion",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/joshua-culibao",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -136,6 +154,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

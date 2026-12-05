@@ -9,8 +9,8 @@
   "note": "UFC lightweight 'Pride of Palestine', Fortis MMA, Dallas; pro MMA since 2012; Desert Force, Brave CF and Fury FC champion per UFC. Secondary sources conflict on birth date and place (see escalation)."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources",
@@ -72,7 +72,8 @@
   "kickboxing": {
    "status": "claimed",
    "levels": [
-    "national_champion"
+    "national_champion",
+    "other"
    ],
    "claims": [
     {
@@ -80,21 +81,32 @@
      "source_url": "https://www.ufc.com/athlete/abdul-kareem-al-selwady",
      "source_name": "UFC",
      "tier": "B",
-     "retrieved": "2026-11-29",
+     "retrieved": "2026-12-02",
      "year": null,
      "level": "national_champion",
      "level_note": "Jordan national kickboxing championships; years and governing body not stated",
+     "display": "sourced"
+    },
+    {
+     "text": "Went 22-1 in amateur Muay Thai, per his UFC profile.",
+     "source_url": "https://www.ufc.com/athlete/abdul-kareem-al-selwady",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "amateur Muay Thai record",
      "display": "sourced"
     }
    ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/abdul-kareem-al-selwady"
     }
    ],
-   "note": "UFC says he won every national kickboxing championship in Jordan before switching to MMA; no years or governing body are stated. His 22-1 amateur Muay Thai record is noted separately, not mapped to kickboxing."
+   "note": "UFC says he won every national kickboxing championship in Jordan before switching to MMA; no years or governing body are stated. His 22-1 amateur Muay Thai record is now filed as a kickboxing claim under Ruling 2 (re-checked 2026-12-02)."
   },
   "boxing": {
    "status": "unknown",
@@ -103,11 +115,16 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/abdul-kareem-al-selwady"
+    },
+    {
+     "name": "MMA News7",
+     "checked": "2026-12-02",
+     "url": "https://mmanews7.com/abdul-kareem-al-selwady-the-pride-of-palestine/"
     }
    ],
-   "note": "No boxing record; BoxRec not searched. A secondary bio says he trained karate from age 9 (snippet only); karate has no slot."
+   "note": "No boxing record; BoxRec not searched. A secondary bio says he started karate training at age nine; training only, no karate title or rank found, so nothing is filed in other_titles."
   },
   "bjj": {
    "status": "claimed",
@@ -159,6 +176,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

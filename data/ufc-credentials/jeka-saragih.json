@@ -9,11 +9,11 @@
   "note": "Indonesian featherweight, first Indonesian signed to the UFC; UFC lists him as Not Fighting. Wushu Sanda national champion; One Pride lightweight champion."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -56,17 +56,35 @@
    "note": "No judo background, rank or title found in UFC Q&A or search."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "national_champion"
+   ],
+   "claims": [
+    {
+     "text": "National Wushu Sanda champion, listed among his amateur accomplishments.",
+     "source_url": "https://www.ufc.com/athlete/jeka-saragih",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
      "checked": "2026-11-29",
      "url": "https://www.ufc.com/athlete/jeka-saragih"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/jeka-saragih"
     }
    ],
-   "note": "Wushu Sanda national title is not mapped to kickboxing; early Muay Thai training is training-only. No kickboxing record found."
+   "note": "National Wushu Sanda title now filed as kickboxing per Ruling 2. Early Muay Thai training is training-only, so no claim."
   },
   "boxing": {
    "status": "unknown",
@@ -118,6 +136,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

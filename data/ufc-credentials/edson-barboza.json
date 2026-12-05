@@ -9,13 +9,12 @@
   "note": "Edson 'Junior' Barboza, Brazilian-American former UFC lightweight/featherweight born 21 January 1986 in Nova Friburgo; pro MMA since 2009, UFC 2010-2026; announced his MMA retirement in August 2026."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -86,9 +85,77 @@
    "note": "No judo rank, bout or result found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "verified",
+   "levels": [
+    "national_champion",
+    "pro",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Compiled a 25-3 professional Muay Thai record before switching to MMA.",
+     "source_url": "https://www.si.com/more-sports/2012/05/24/edson-barboza",
+     "source_name": "Sports Illustrated",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "pro",
+     "display": "sourced"
+    },
+    {
+     "text": "His professional Muay Thai record stands at 25-3.",
+     "source_url": "https://en.wikipedia.org/wiki/Edson_Barboza",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "pro",
+     "display": "claimed"
+    },
+    {
+     "text": "Won the Brazilian national Muay Thai championship.",
+     "source_url": "https://www.ufc.com/news/edson-barboza-finding-new-destiny",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the Brazilian Circuit Muay Thai title.",
+     "source_url": "https://www.ufc.com/news/edson-barboza-finding-new-destiny",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Brazilian Circuit Muay Thai title",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the 2007 Demolition Fight grand prix in Muay Thai.",
+     "source_url": "https://www.ufc.com/news/edson-barboza-finding-new-destiny",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": 2007,
+     "level": "other",
+     "level_note": "Muay Thai tournament title",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the Demolition Fight grand prix in 2007.",
+     "source_url": "https://www.si.com/more-sports/2012/05/24/edson-barboza",
+     "source_name": "Sports Illustrated",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": 2007,
+     "level": "other",
+     "level_note": "Muay Thai tournament title",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -97,16 +164,26 @@
     },
     {
      "name": "Wikipedia",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://en.wikipedia.org/wiki/Edson_Barboza"
     },
     {
      "name": "Sherdog",
      "checked": "2026-11-29",
      "url": "https://www.sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Edson-Barboza-151895"
+    },
+    {
+     "name": "Sports Illustrated",
+     "checked": "2026-12-02",
+     "url": "https://www.si.com/more-sports/2012/05/24/edson-barboza"
+    },
+    {
+     "name": "UFC - Finding a New Destiny",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/news/edson-barboza-finding-new-destiny"
     }
    ],
-   "note": "His 25-3 record and titles (Brazilian national, three Rio state, 2007 Demolition GP) are described as Muay Thai by Sherdog and Wikipedia's body text, so they are not mapped into kickboxing; Luke to rule whether any of it counts."
+   "note": "His Muay Thai record and titles are filed as kickboxing under Ruling 2 (re-checked 2026-12-02): 25-3 pro record, Brazilian national and Circuit titles, 2007 Demolition GP. Three Rio state titles were not re-confirmed from a page opened today, so they are not filed."
   },
   "boxing": {
    "status": "unknown",
@@ -216,6 +293,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

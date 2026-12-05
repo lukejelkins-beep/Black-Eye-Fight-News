@@ -9,8 +9,8 @@
   "note": "UFC slug armen-petrosyan; Wikipedia confirms born 3 Nov 1990 in Krasnoyarsk, dual Russian-Armenian. Not related to the Petrosyan kickboxing brothers despite the shared surname."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [],
  "disciplines": {
@@ -69,9 +69,49 @@
    "note": "No judo credential found on UFC or Wikipedia pages."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "national_champion",
+    "world_medal",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Petrosyan is an IFMA Muay Thai world champion.",
+     "source_url": "https://www.ufc.com/athlete/armen-petrosyan",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "world_medal",
+     "level_note": "IFMA Muay Thai world title",
+     "audit": "confirmed",
+     "display": "sourced"
+    },
+    {
+     "text": "Petrosyan is a national Muay Thai champion.",
+     "source_url": "https://www.ufc.com/athlete/armen-petrosyan",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "national_champion",
+     "audit": "confirmed",
+     "display": "sourced"
+    },
+    {
+     "text": "Petrosyan holds the Honored Master of Sports rank in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/armen-petrosyan",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Honored Master of Sports in Muay Thai",
+     "audit": "confirmed",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -82,9 +122,14 @@
      "name": "Wikipedia",
      "checked": "2026-11-29",
      "url": "https://en.wikipedia.org/wiki/Armen_Petrosyan_(fighter)"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/armen-petrosyan"
     }
    ],
-   "note": "No kickboxing credential found. His titles are Muay Thai (IFMA/Russian); Muay Thai mapping to kickboxing is undecided, so held as notes-only."
+   "note": "Muay Thai titles filed as kickboxing per Ruling 2: IFMA world champion, national champion and Honored Master of Sports rank, all per UFC."
   },
   "boxing": {
    "status": "unknown",
@@ -151,8 +196,33 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
+  },
+  {
+   "pass": 3,
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:15:02.095Z"
   }
  ],
+ "audit": {
+  "pass": 3,
+  "model": "claude-sonnet-5-5",
+  "at": "2026-12-01T20:15:02.095Z",
+  "date": "2026-12-02",
+  "sampled": true,
+  "hasTierA": false,
+  "confirmed": 3,
+  "partial": 0,
+  "refuted": 0,
+  "unreachable": 0,
+  "audited": 3
+ },
+ "rejected_claims": [],
  "validation": {
   "dropped": [],
   "adjustments": []

@@ -9,8 +9,8 @@
   "note": "Matches the Russian bantamweight born 23 Jan 1996 in St Petersburg, nickname Iron Lady, 10-4 pro MMA; also spelled Darya Zheleznyakova / Dariya Zheleznyakova. UFC athlete page does not resolve under daria- or darya- spellings; both redirect to UFC search results."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -91,9 +91,14 @@
      "name": "Combat Edge",
      "checked": "2026-11-29",
      "url": "https://combat-edge.com/fighter/darya-zheleznyakova-1140/"
+    },
+    {
+     "name": "Combat Edge",
+     "checked": "2026-12-02",
+     "url": "https://combat-edge.com/fighter/darya-zheleznyakova-1140/"
     }
    ],
-   "note": "Single Tier B source, so claimed. Combat Edge also credits a 2019 pankration world title; pankration is not filed and needs a ruling. Year of the K-1 bronze is not stated."
+   "note": "Single Tier B source, so claimed. Pankration world title (2019) now filed under other_titles. Year of the K-1 bronze is not stated."
   },
   "boxing": {
    "status": "claimed",
@@ -157,6 +162,16 @@
    "note": "Sambo is claimed only on the conflated Waged War page, so it is not filed. Needs escalation."
   }
  },
+ "other_titles": [
+  {
+   "title": "Pankration world champion",
+   "body": "pankration",
+   "source_url": "https://combat-edge.com/fighter/darya-zheleznyakova-1140/",
+   "source_name": "Combat Edge",
+   "retrieved": "2026-12-02",
+   "year": 2019
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -167,6 +182,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

@@ -9,40 +9,15 @@
   "note": "UFC athlete page and Wikipedia agree on identity: American women's flyweight, born 10 Dec 1993 in Phoenix, Arizona."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [
-  "thin_sources"
- ],
+ "flags": [],
  "disciplines": {
   "wrestling": {
-   "status": "claimed",
-   "levels": [
-    "high_school"
-   ],
-   "claims": [
-    {
-     "text": "Took up wrestling during high school in Phoenix after her brother died, using training to work through her grief.",
-     "source_url": "https://en.bioherspotlight.com/tracy-cortez-biography/",
-     "source_name": "BioHerSpotlight",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "high_school",
-     "display": "claimed"
-    },
-    {
-     "text": "Became heavily involved in wrestling and martial arts as a teenager while attending Maryvale High School in Phoenix.",
-     "source_url": "https://vunae.com/tracy-cortez/",
-     "source_name": "Vunae",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "high_school",
-     "display": "claimed"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -65,7 +40,7 @@
      "url": "https://vunae.com/tracy-cortez/"
     }
    ],
-   "note": "Two Tier C claims only, so claimed with thin_sources. No school team, coach, record or tournament result was found in any source checked."
+   "note": "Took up wrestling in high school per two low-quality bios, but no school team, competition or result found; training only, so no claim under Ruling 3."
   },
   "grappling": {
    "status": "unknown",
@@ -186,6 +161,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

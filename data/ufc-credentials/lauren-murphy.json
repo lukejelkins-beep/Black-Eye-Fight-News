@@ -9,12 +9,11 @@
   "note": "American flyweight Lauren Murphy, born in Anchorage, Alaska; former Invicta FC bantamweight champion; UFC debut August 2014."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -106,7 +105,7 @@
      "url": "https://en.wikipedia.org/wiki/Lauren_Murphy"
     }
    ],
-   "note": "No kickboxing title or bout found; training at a boxing and Muay Thai gym is training only, and Muay Thai is not mapped to kickboxing."
+   "note": "No kickboxing title or bout found; trains at Main Street Boxing and Muay Thai gym, which is training only. No Muay Thai result, title or rank found to map under Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -196,6 +195,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

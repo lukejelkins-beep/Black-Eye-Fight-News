@@ -9,12 +9,10 @@
   "note": "Brazilian heavyweight, born Curitiba 23 Jun 1991; Santa Fe Team / Thai Boxe; former GLORY kickboxer, MMA pro since 2022."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [
-  "needs_escalation"
- ],
+ "flags": [],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -59,7 +57,8 @@
    "status": "verified",
    "levels": [
     "national_champion",
-    "pro"
+    "pro",
+    "other"
    ],
    "claims": [
     {
@@ -67,7 +66,7 @@
      "source_url": "https://www.ufc.com/athlete/jhonata-diniz",
      "source_name": "UFC",
      "tier": "B",
-     "retrieved": "2026-11-29",
+     "retrieved": "2026-12-02",
      "year": null,
      "level": "national_champion",
      "display": "sourced"
@@ -77,7 +76,7 @@
      "source_url": "https://www.ufc.com/athlete/jhonata-diniz",
      "source_name": "UFC",
      "tier": "B",
-     "retrieved": "2026-11-29",
+     "retrieved": "2026-12-02",
      "year": null,
      "level": "pro",
      "display": "sourced"
@@ -91,12 +90,23 @@
      "year": 2012,
      "level": "pro",
      "display": "sourced"
+    },
+    {
+     "text": "Holds a black belt in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/jhonata-diniz",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai black belt",
+     "display": "sourced"
     }
    ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/jhonata-diniz"
     },
     {
@@ -105,7 +115,7 @@
      "url": "https://glorykickboxing.com/fighters/jhonata-diniz"
     }
    ],
-   "note": "Former pro kickboxer with GLORY bouts; UFC lists three world and four national kickboxing titles. Muay Thai black belt not mapped here."
+   "note": "Former pro kickboxer with GLORY bouts; UFC lists three world and four national kickboxing titles. Muay Thai black belt filed as a kickboxing claim under Ruling 2 (re-checked 2026-12-02)."
   },
   "boxing": {
    "status": "unknown",
@@ -185,6 +195,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

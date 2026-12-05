@@ -9,30 +9,17 @@
   "note": "UFC athlete page: Ilia Topuria, lightweight, age 29, Spain/Georgia, Climent Club per ESPN."
  },
  "researched": {
-  "date": "2026-11-22",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
-   "status": "claimed",
-   "levels": [
-    "youth"
-   ],
-   "claims": [
-    {
-     "text": "Began Greco-Roman wrestling at a local school in Georgia around age seven, according to an interview cited by Wikipedia; no competition level stated.",
-     "source_url": "https://en.wikipedia.org/wiki/Ilia_Topuria",
-     "source_name": "Wikipedia",
-     "tier": "C",
-     "retrieved": "2026-11-22",
-     "year": 2007,
-     "level": "youth",
-     "display": "claimed"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UWW athletes search",
@@ -41,11 +28,11 @@
     },
     {
      "name": "Wikipedia",
-     "checked": "2026-11-22",
+     "checked": "2026-12-02",
      "url": "https://en.wikipedia.org/wiki/Ilia_Topuria"
     }
    ],
-   "note": "Greco-Roman wrestling as a child per Wikipedia citing an interview; no UWW record found (UWW athlete search page loaded but listed no Topuria)."
+   "note": "Started Greco-Roman wrestling at a local school in Georgia at age seven; training only, no competition level stated, so the claim was removed under Ruling 3 (re-checked 2026-12-02)."
   },
   "grappling": {
    "status": "unknown",
@@ -128,6 +115,7 @@
      "retrieved": "2026-11-29",
      "year": 2014,
      "level": "continental_medal",
+     "audit": "confirmed",
      "display": "sourced"
     }
    ],
@@ -173,8 +161,33 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
+  },
+  {
+   "pass": 3,
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:15:02.095Z"
   }
  ],
+ "audit": {
+  "pass": 3,
+  "model": "claude-sonnet-5-5",
+  "at": "2026-12-01T20:15:02.095Z",
+  "date": "2026-12-02",
+  "sampled": false,
+  "hasTierA": true,
+  "confirmed": 1,
+  "partial": 0,
+  "refuted": 0,
+  "unreachable": 0,
+  "audited": 1
+ },
+ "rejected_claims": [],
  "validation": {
   "dropped": [],
   "adjustments": []

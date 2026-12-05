@@ -9,12 +9,11 @@
   "note": "American UFC welterweight, born 6 Sep 1991 in Biloxi, Mississippi; fights out of Las Vegas at Syndicate MMA; Muay Thai coach there."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -62,9 +61,34 @@
    "note": "No judo credential found in UFC profile, UFC feature or other sources checked."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a 6-1 record in amateur Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/jonny-parsons",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "amateur Muay Thai record",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the USMTA amateur Tri State Muay Thai championship.",
+     "source_url": "https://www.ufc.com/athlete/jonny-parsons",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "USMTA amateur Tri State Muay Thai title",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -75,9 +99,14 @@
      "name": "Fightomic profile",
      "checked": "2026-11-29",
      "url": "https://fightomic.com/jonny-parsons-profile/"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/jonny-parsons"
     }
    ],
-   "note": "No kickboxing credential filed. Muay Thai is not mapped to kickboxing: amateur Muay Thai 6-1, USMTA amateur Tri State title and Muay Thai coaching are noted for escalation."
+   "note": "Amateur Muay Thai 6-1 record and USMTA amateur Tri State title now filed as kickboxing per Ruling 2. Muay Thai coaching is training-only, noted not claimed."
   },
   "boxing": {
    "status": "unknown",
@@ -147,6 +176,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

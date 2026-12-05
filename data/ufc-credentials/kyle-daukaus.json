@@ -9,8 +9,8 @@
   "note": "American middleweight, born 27 Feb 1993, younger brother of Chris Daukaus; UFC, Sherdog and Wikipedia agree on identity."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources",
@@ -80,17 +80,31 @@
    "note": "No judo credential found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a purple belt in Bang Muay Thai under Duane Ludwig",
+     "source_url": "https://www.ufc.com/athlete/kyle-daukaus",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Purple belt in Bang Muay Thai",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/kyle-daukaus"
     }
    ],
-   "note": "UFC lists a purple belt in Bang Muay Thai under Duane Ludwig; Muay Thai is not mapped to kickboxing, so no kickboxing claim is filed."
+   "note": "Purple belt in Bang Muay Thai under Duane Ludwig, filed as kickboxing per Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -175,6 +189,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

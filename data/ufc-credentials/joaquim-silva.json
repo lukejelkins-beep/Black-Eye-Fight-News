@@ -9,8 +9,8 @@
   "note": "Brazilian UFC lightweight Joaquim Antonio Magalhaes da Silva, born 5 Feb 1989 in Anapolis, Goias; nickname Netto BJJ; UFC and Sherdog agree on identity."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "needs_escalation"
@@ -56,13 +56,38 @@
    "note": "No judo credential found in the UFC profile or other sources checked."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "State Muay Thai champion.",
+     "source_url": "https://www.ufc.com/athlete/joaquim-silva",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "State Muay Thai title, filed as kickboxing per Ruling 2",
+     "display": "sourced"
+    },
+    {
+     "text": "Holds a black kruang rank in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/joaquim-silva",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai black kruang rank, filed as kickboxing per Ruling 2",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/joaquim-silva"
     },
     {
@@ -71,7 +96,7 @@
      "url": "https://en.wikipedia.org/wiki/Joaquim_Silva_(fighter)"
     }
    ],
-   "note": "No kickboxing credential found. UFC lists a Muay Thai black kruang and state Muay Thai title; Muay Thai is not mapped into kickboxing, see escalations."
+   "note": "State Muay Thai title and black kruang rank per UFC, filed as kickboxing claims under Ruling 2; no separate kickboxing bout or title found."
   },
   "boxing": {
    "status": "unknown",
@@ -173,6 +198,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

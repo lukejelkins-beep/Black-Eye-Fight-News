@@ -9,8 +9,8 @@
   "note": "UFC and Wikipedia agree: Said Makhachevich Nurmagomedov, born 5 Apr 1992, Makhachkala, Dagestan; not related to Khabib Nurmagomedov."
  },
  "researched": {
-  "date": "2026-11-30",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [],
  "disciplines": {
@@ -109,7 +109,7 @@
    "sources_checked": [
     {
      "name": "UFC",
-     "checked": "2026-11-30",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/said-nurmagomedov"
     },
     {
@@ -118,9 +118,27 @@
      "url": "https://www.collegenetworth.com/said-nurmagomedov-mma/"
     }
    ],
-   "note": "No fileable sambo credential; sole IMS-sambo line conflicts with UFC IMS in amateur MMA, not filed."
+   "note": "No sambo credential found. UFC lists International Master of Sport in amateur MMA, not sambo; filed under other_titles per Ruling 1."
   }
  },
+ "other_titles": [
+  {
+   "title": "Amateur MMA champion at world, Russian and European level",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/said-nurmagomedov",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  },
+  {
+   "title": "International Master of Sport in amateur MMA",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/said-nurmagomedov",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -131,6 +149,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

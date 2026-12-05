@@ -9,12 +9,11 @@
   "note": "Brazilian UFC strawweight 'Psycho', born 5 March 1998 in Duque de Caxias, Rio de Janeiro; fights out of CWB Fighter; former Shooto Brasil and LFA strawweight champion."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -57,9 +56,34 @@
    "note": "No judo rank, title or competition result found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a Muay Thai black tip rank.",
+     "source_url": "https://www.ufc.com/athlete/julia-polastri",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai black tip rank",
+     "display": "sourced"
+    },
+    {
+     "text": "Has fought more than 50 Muay Thai and kickboxing bouts.",
+     "source_url": "https://www.ufc.com/athlete/julia-polastri",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "50+ Muay Thai/kickboxing fights",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -67,7 +91,7 @@
      "url": "https://www.ufc.com/athlete/julia-polastri"
     }
    ],
-   "note": "Muay Thai black tip and 50+ Muay Thai/kickboxing fights per UFC Q&A, but Muay Thai is not mapped to kickboxing; no standalone kickboxing title or belt shown. Escalation."
+   "note": "Muay Thai black tip rank and 50+ Muay Thai/kickboxing fights per UFC Q&A, filed as kickboxing claims under Ruling 2; single source, so claimed."
   },
   "boxing": {
    "status": "unknown",
@@ -119,6 +143,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

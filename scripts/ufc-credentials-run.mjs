@@ -20,7 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {SCHEMA_VERSION, SCOPE, DISCIPLINES, LEVELS, FLAGS, TIERS, validateRecord, summarise} from './ufc-credentials-schema.mjs';
+import {SCHEMA_VERSION, SCOPE, DISCIPLINES, LEVELS, FLAGS, TIERS, validateRecord, summarise, localToday} from './ufc-credentials-schema.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PILOT_CAP = 25;
@@ -114,7 +114,16 @@ const TEMPLATE = {
       ncaa_division: 'only for ncaa_d1 / ncaa_other: I | II | III',
       ncaa_result: 'only for ncaa_d1 / ncaa_other: participant | all_american | finalist | champion'}],
   }])),
+  other_titles: [{title: 'optional: a title with no discipline slot, in your own words', body: 'the art, e.g. amateur MMA or karate',
+    source_url: 'https page that states it', source_name: 'publisher or database', retrieved: 'YYYY-MM-DD', year: 2015}],
 };
+/** The owner's rulings of 30 Nov and 2 Dec 2026 (docs/ufc-credentials-pipeline.md, "Rulings applied"). */
+export const RULINGS = [
+  'Ruling 1: a title with no discipline slot (amateur MMA, pankration, karate, kung fu, Tang Soo Do, hand-to-hand combat, Kudo) goes in other_titles with its own source, not in a discipline note or claim. Omit other_titles when there are none.',
+  'Ruling 2: Muay Thai and Sanda (Sanshou, Wushu Sanda) results, titles and ranks count as kickboxing. File them as kickboxing claims with the usual tiers and levels, and say in the claim text that it was Muay Thai or Sanda.',
+  'Ruling 4 (2 Dec 2026): Taekwondo results, titles and belts count as kickboxing too, filed the same way as Ruling 2 and naming Taekwondo in the claim text. Professional MMA titles (for example Invicta, LFA, BAMMA, C3) are out of scope: leave them out of claims and other_titles; a note may mention them.',
+  'Ruling 3: training alone (started at age N, trained under a coach, trains at a gym, teaches the art) is never a claim. Mention it in the discipline note only; it earns no status.',
+];
 export function systemPrompt(pass) {
   return [
     'You research the external combat-sport background of one UFC fighter for a personal, non-commercial fight-news site. Accuracy matters more than coverage: the main risk is confident invention of belts, medals and titles, so a wrong claim is far worse than an empty answer.',
@@ -124,6 +133,8 @@ export function systemPrompt(pass) {
     'College wrestling: NCAA means NCAA only. Use ncaa_d1 (Division I) or ncaa_other (Division II or III) with ncaa_division, and ncaa_result: participant = on the team roster; all_american = placed top eight at the NCAA championships; finalist = reached the final; champion = won the NCAA title. One claim per season or result. Junior college (NJCAA) and NAIA are not NCAA: use level "other" with level_note "NJCAA" or "NAIA". A college\'s own athletics site (its roster or wrestler bio) counts as Tier A for participation only; All-American, finalist and champion need the NCAA championship bracket or results (ncaa.com, ncaa.org) or two independent Tier B outlets. Check the division of the school in that season: schools move between divisions.',
     'Status per discipline: none_found = you searched the relevant sources and list them in sources_checked and found nothing; claimed = a claim exists but only Tier C or a single weak source; verified = a Tier A record, or two independent Tier B sources; unknown = you could not tell. Unknown beats a guess. Never infer a credential from a fight style or a gym name.',
     'Identity: confirm the person with the UFC athlete page (name, division, country, age) before using any result. Common names and same-name athletes are traps: if you cannot tell them apart, set identity.status to "unclear" and add the identity_unclear flag instead of choosing one.',
+    'Depth: do not stop at the UFC page, Wikipedia and Sherdog (they repeat each other). For each discipline open the relevant authority yourself where it loads: UWW and NCAA results for wrestling, JudoInside and IJF for judo, IBJJF results and ADCC for BJJ and grappling, FIAS and WCSF for sambo, WAKO, IFMA, GLORY and K-1 for kickboxing, BoxRec, Olympedia and national federations for boxing. A "verified" needs a Tier A page you actually read, or two Tier B sources that do not just repeat the fighter. Use none_found only after you searched a Tier A authority for that discipline and list its exact URL in sources_checked; if the authority would not load, use unknown. Cite only pages you opened, not search snippets.',
+    ...RULINGS,
     'Write every claim in your own words, one fact each, under 300 characters, with no quotation marks around source wording.',
     `Flags: ${FLAGS.join(', ')}. Use conflict when sources disagree, thin_sources when a claim rests on a single or weak source, needs_escalation when a stronger model should look again.`,
     `Use today's date for every "retrieved" and "checked" value. Reply with one JSON object only, no prose, in this shape:\n${JSON.stringify(TEMPLATE)}`,
@@ -136,7 +147,16 @@ export function pass1User({slug, name, lastUfcFight, today, only = null}) {
 }
 export function pass2User({slug, name, today, record}) {
   const keep = {identity: record.identity, flags: record.flags, disciplines: Object.fromEntries(DISCIPLINES.map(d => [d, {status: record.disciplines[d].status, claims: record.disciplines[d].claims.map(({text, source_url, source_name, tier, level, level_note, year, ncaa_division, ncaa_result}) => ({text, source_url, source_name, tier, level, level_note, year, ncaa_division, ncaa_result}))}]))};
+  if (record.other_titles?.length) keep.other_titles = record.other_titles;
   return `Today is ${today}. Fighter: ${name} (roster slug ${slug}). The first pass flagged: ${record.flags.join(', ') || 'nothing'}. First-pass result:\n${JSON.stringify(keep)}\nResolve the flags and return the full JSON object.`;
+}
+/** Retro-fix prompt (30 Nov rulings): the whole saved record, notes included, plus the worklist hits to resolve. */
+export function retrofixUser({slug, name, today, record, items}) {
+  const keep = {identity: record.identity, flags: record.flags, disciplines: Object.fromEntries(DISCIPLINES.map(d => [d, {status: record.disciplines[d].status, note: record.disciplines[d].note,
+    sources_checked: record.disciplines[d].sources_checked, claims: record.disciplines[d].claims.map(({text, source_url, source_name, tier, level, level_note, year, retrieved}) => ({text, source_url, source_name, tier, level, level_note, year, retrieved}))}]))};
+  if (record.other_titles?.length) keep.other_titles = record.other_titles;
+  const todo = items.map(i => `- Ruling ${i.ruling}, ${i.discipline}${i.claim !== undefined ? ` claim ${i.claim}` : ''}: ${i.why}. ${i.text || i.note}`).join('\n');
+  return `Today is ${today}. Fighter: ${name} (roster slug ${slug}). This saved record predates some of the owner's rulings. Apply Rulings 1-4 to it. Open the source page again before filing any new claim or other_titles entry; if it no longer states the fact, leave it as a note. Keep every claim and source that the rulings do not touch, update the notes you change, and return the full corrected JSON object.\nPoints to resolve (found by wording, so some may need no change):\n${todo}\nSaved record:\n${JSON.stringify(keep)}`;
 }
 export function pass3System() {
   return `You audit research claims about a UFC fighter's combat-sport background. For each claim, open its source_url yourself (fetch it, or search for the exact record) and check three things: the page states the fact, it is about this same person, and the level and year are right. Never trust the claim text. Verdicts: confirmed, partial (supported but level, year or detail is off), refuted (the source does not say this, or it is another person), unreachable (you could not open or find the source). Reply with one JSON object only: {"audits":[{"id":"...","verdict":"confirmed|partial|refuted|unreachable","note":"short, own words"}]}. Use today's date nowhere; no other fields.`;
@@ -167,6 +187,7 @@ export function buildRecord({slug, name, parsed, pass, usage, today, model, effo
   return {
     schema: SCHEMA_VERSION, scope: SCOPE, nonproduction: true, slug, name,
     identity: parsed.identity, flags: parsed.flags, disciplines: parsed.disciplines,
+    ...(Array.isArray(parsed.other_titles) ? {other_titles: parsed.other_titles} : {}),
     researched: {date: today, pass},
     history: [{pass, model, effort, at, requests: usage.requests, input_tokens: usage.input, output_tokens: usage.output, web_searches: usage.searches}],
   };
@@ -316,8 +337,8 @@ function loadRecord(out, slug) { const f = fighterFile(out, slug); return fs.exi
  * Run one pass over `slugs`. `call` is injectable so tests never touch the network.
  * Returns per-outcome counts. Fighters are checkpointed one by one; --resume skips completed ones.
  */
-export async function runPass({pass, slugs, roster, out, runDir, call, workers = 4, maxCalls, resume = false, today, only = null, sample = {}, log = null, now = () => new Date().toISOString()}) {
-  const cfg = PASSES[pass]; if (!cfg) throw Error('pass must be 1, 2 or 3');
+export async function runPass({pass, slugs, roster, out, runDir, call, workers = 4, maxCalls, resume = false, today, only = null, sample = {}, log = null, now = () => new Date().toISOString(), retrofix = null, modelLabel = null}) {
+  const base = PASSES[pass]; const cfg = base && modelLabel ? {...base, model: modelLabel, effort: 'external'} : base; if (!cfg) throw Error('pass must be 1, 2 or 3');
   fs.mkdirSync(runDir, {recursive: true});
   const runLog = log || new RunLog(runDir, {runId: path.basename(runDir)});
   const done = resume ? loadCheckpoint(runDir) : new Set();
@@ -325,6 +346,7 @@ export async function runPass({pass, slugs, roster, out, runDir, call, workers =
   const checkpoint = rec => fs.appendFileSync(path.join(runDir, 'checkpoint.jsonl'), JSON.stringify({...rec, at: now()}) + '\n');
   let queue;
   if (pass === 1) queue = slugs.map(slug => ({slug}));
+  else if (pass === 2 && retrofix) queue = slugs.filter(s => retrofix.has(s)).map(slug => ({slug, record: loadRecord(out, slug), items: retrofix.get(slug)})).filter(x => x.record);
   else if (pass === 2) queue = slugs.map(slug => ({slug, record: loadRecord(out, slug)})).filter(x => x.record && x.record.flags.length && !(x.record.history || []).some(h => h.pass >= 2));
   else {
     const recs = slugs.map(slug => loadRecord(out, slug)).filter(Boolean);
@@ -340,7 +362,7 @@ export async function runPass({pass, slugs, roster, out, runDir, call, workers =
       const sys = pass === 3 ? pass3System() : systemPrompt(pass);
       let user, items;
       if (pass === 1) user = pass1User({slug, name: info.name, lastUfcFight: info.lastUfcFight, today, only});
-      else if (pass === 2) user = pass2User({slug, name: info.name, today, record: item.record});
+      else if (pass === 2) user = item.items ? retrofixUser({slug, name: info.name, today, record: item.record, items: item.items}) : pass2User({slug, name: info.name, today, record: item.record});
       else { items = claimItems(item.record, {allClaims: item.sampled}); user = pass3User({slug, name: info.name, items, today}); }
       const res = await call({model: cfg.model, effort: cfg.effort, system: sys, user, tools: cfg.tools, budget,
         onRequest: r => runLog.request({slug, pass, model: cfg.model, effort: cfg.effort, input_tokens: r.input, output_tokens: r.output, cache_read_tokens: r.cacheRead, cache_write_tokens: r.cacheWrite, web_searches: r.searches, ms: r.ms, stop_reason: r.stop_reason, served_by: r.served_by, estimated_cost_usd: estimateCost(cfg.model, r)})});
@@ -351,6 +373,7 @@ export async function runPass({pass, slugs, roster, out, runDir, call, workers =
       else {
         raw = buildRecord({slug, name: info.name, parsed, pass, usage: res.usage, today, model: cfg.model, effort: cfg.effort, at: now()});
         if (pass === 2) { raw.history = [...(item.record.history || []), ...raw.history]; }
+        if (item.items) for (const k of ['audit', 'rejected_claims']) if (item.record[k] !== undefined) raw[k] = item.record[k];
       }
       const v = validateRecord(raw, {today, rosterSlugs: roster.set, skipSlugs: roster.skip, schoolHosts: roster.schoolHosts || []});
       if (!v.ok) throw Object.assign(Error('validation: ' + v.errors.join(',')), {code: 'invalid'});
@@ -387,29 +410,40 @@ export async function main(argv = process.argv.slice(2)) {
   roster.skip = dup.skip;
   let selection;
   if (a.pilot) selection = read(path.join(root, PILOT_DIR, '_pilot.json')).fighters.map(f => f.slug);
+  else if (a.cohort) { // --cohort data/file.json [--skip-done] [--offset N --limit N]: ordered list from a cohort file
+    let list = read(path.resolve(root, a.cohort)).fighters.map(f => f.slug);
+    if (a['skip-done']) list = list.filter(s => !loadRecord(out, s));
+    selection = list.slice(Number(a.offset || 0), a.limit ? Number(a.offset || 0) + Number(a.limit) : undefined);
+  }
   else if (a.slugs) selection = String(a.slugs).split(',').map(s => s.trim()).filter(Boolean);
-  else throw Error('choose --pilot or --slugs a,b (a full-roster run is not wired: it needs the owner\'s budget and approval)');
+  else throw Error('choose --pilot, --cohort FILE or --slugs a,b (a full-roster run is not wired: it needs the owner\'s budget and approval)');
   const bad = selection.filter(s => !roster.set.has(s)); if (bad.length) throw Error('not in approved roster: ' + bad.join(', '));
   const skipped = selection.filter(s => roster.skip.has(s)); selection = selection.filter(s => !roster.skip.has(s));
   // A plan-only run (prompts out, saved replies in) makes no model call, so the API budget guard does not apply.
   const planOnly = Boolean(a['emit-prompts'] || a['from-dir']);
   const only = a.disciplines ? String(a.disciplines).split(',').map(x => x.trim()).filter(Boolean) : null;
   if (only && only.some(d => !DISCIPLINES.includes(d))) throw Error('unknown discipline in --disciplines');
+  const external = planOnly; // no API calls: a person or another AI does the research
+  const retrofix = a.retrofix ? new Map(read(path.join(out, '_rulings-worklist.json')).fighters.map(f => [f.slug, f.items])) : null;
+  if (retrofix && pass !== 2) throw Error('--retrofix runs as pass 2');
+  if (a['model-label'] && !a['from-dir']) throw Error('--model-label only labels ingested replies (--from-dir)');
   if (!planOnly && selection.length > PILOT_CAP && !(Number(process.env.BEFN_CREDENTIALS_APPROVED_CALLS) >= maxCalls))
     throw Error(`More than ${PILOT_CAP} fighters needs the owner's approved model-call budget: set BEFN_CREDENTIALS_APPROVED_CALLS to at least --max-calls`);
-  const today = a.today || new Date().toISOString().slice(0, 10);
+  const today = a.today || localToday();
   const runId = a['run-id'] || `run-${today}-${Date.now().toString(36)}`;
   const runDir = path.join(out, '_runs', runId);
-  console.log(JSON.stringify({pass, model: PASSES[pass].model, effort: PASSES[pass].effort, fighters: selection.length, skippedDuplicateIdentity: skipped, maxCalls, runDir: path.relative(root, runDir), dryRun: !!a['dry-run']}));
+  console.log(JSON.stringify({pass, model: a['model-label'] || (a['emit-prompts'] ? 'external' : PASSES[pass].model), effort: external ? 'external' : PASSES[pass].effort, fighters: selection.length, skippedDuplicateIdentity: skipped, maxCalls, runDir: path.relative(root, runDir), dryRun: !!a['dry-run']}));
   if (a['dry-run']) return;
   fs.mkdirSync(out, {recursive: true});
   if (a['emit-prompts']) { // write one prompt file per fighter for a human-driven (Claude Code subagent) run; no model call
     const dir = path.resolve(a['emit-prompts']); fs.mkdirSync(dir, {recursive: true});
     for (const slug of selection) {
       const info = roster.names.get(slug) || {name: slug}, rec = loadRecord(out, slug);
-      if (pass === 2 && !(rec && rec.flags.length)) continue;
+      if (pass === 2 && !retrofix && !(rec && rec.flags.length)) continue;
+      if (retrofix && !(rec && retrofix.has(slug))) continue;
       let user;
       if (pass === 1) user = pass1User({slug, name: info.name, lastUfcFight: info.lastUfcFight, today, only});
+      else if (retrofix) user = retrofixUser({slug, name: info.name, today, record: rec, items: retrofix.get(slug)});
       else if (pass === 2) user = pass2User({slug, name: info.name, today, record: rec});
       else { const s = selectPass3(selection.map(x => loadRecord(out, x)).filter(Boolean), {rate: a.sample ? Number(a.sample) : 0.075, seed: a.seed || 'befn-credentials'}).find(x => x.slug === slug); if (!s) continue; user = pass3User({slug, name: info.name, items: claimItems(rec, {allClaims: s.sampled}), today}); }
       fs.writeFileSync(path.join(dir, slug + '.txt'), (pass === 3 ? pass3System() : systemPrompt(pass)) + '\n\n---\n\n' + user + '\n');
@@ -426,7 +460,7 @@ export async function main(argv = process.argv.slice(2)) {
   const onStop = () => { log.save({interrupted: true}); process.exit(130); };
   process.on('SIGINT', onStop); process.on('SIGTERM', onStop);
   const counts = await runPass({pass, slugs: selection, roster, out, runDir, call, workers: Number(a.workers || 4), maxCalls, resume: !!a.resume, today, only, log,
-    sample: {rate: a.sample ? Number(a.sample) : 0.075, seed: a.seed || 'befn-credentials'}});
+    sample: {rate: a.sample ? Number(a.sample) : 0.075, seed: a.seed || 'befn-credentials'}, retrofix, modelLabel: a['model-label'] || null});
   console.log(JSON.stringify({counts, totals: log.data.totals}));
   const recs = selection.map(s => loadRecord(out, s)).filter(Boolean);
   console.log(JSON.stringify(summarise(recs)));

@@ -9,8 +9,8 @@
   "note": "UFC athlete page matches name and division; Fightomic profile corroborates identity and background."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -66,9 +66,19 @@
      "name": "UFC athlete page",
      "checked": "2026-11-29",
      "url": "https://www.ufc.com/athlete/dakota-hope"
+    },
+    {
+     "name": "Fightomic",
+     "checked": "2026-12-02",
+     "url": "https://fightomic.com/dakota-hope-profile/"
+    },
+    {
+     "name": "Tapology",
+     "checked": "2026-12-02",
+     "url": "https://www.tapology.com/fightcenter/bouts/380406-cage-combat-32-justice-torres-vs-dakota-hope"
     }
    ],
-   "note": "No separate grappling tournament or title found; amateur MMA 3-0 (2018) and Peak Fighting MMA title are not filed here."
+   "note": "No separate grappling tournament or title found. His Cage Combat amateur featherweight title (2018) and Peak Fighting featherweight title (2021) are filed in other_titles."
   },
   "judo": {
    "status": "unknown",
@@ -164,6 +174,24 @@
    "note": "No sambo training, bout, rank or title found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Cage Combat amateur featherweight championship",
+   "body": "amateur MMA",
+   "source_url": "https://www.tapology.com/fightcenter/bouts/380406-cage-combat-32-justice-torres-vs-dakota-hope",
+   "source_name": "Tapology",
+   "retrieved": "2026-12-02",
+   "year": 2018
+  },
+  {
+   "title": "Peak Fighting featherweight title",
+   "body": "pro MMA",
+   "source_url": "https://fightomic.com/dakota-hope-profile/",
+   "source_name": "Fightomic",
+   "retrieved": "2026-12-02",
+   "year": 2021
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -174,6 +202,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

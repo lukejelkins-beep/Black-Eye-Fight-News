@@ -9,8 +9,8 @@
   "note": "UFC athlete page: bantamweight, Tbilisi Georgia, age 35. JudoInside entry is Georgia sambo 2019 world combat 68kg, matching Wikipedia."
  },
  "researched": {
-  "date": "2026-11-22",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -19,17 +19,17 @@
   "wrestling": {
    "status": "claimed",
    "levels": [
-    "youth"
+    "pro"
    ],
    "claims": [
     {
-     "text": "Trained from a young age in traditional Georgian wrestling (chidaoba) alongside khridoli, sambo and judo; no competitive results are listed.",
+     "text": "Fought four professional freestyle bouts for Real American Freestyle in 2026, beating Frankie Edgar, Henry Cejudo and Marlon Moraes and losing a rematch to Cejudo",
      "source_url": "https://en.wikipedia.org/wiki/Merab_Dvalishvili",
      "source_name": "Wikipedia",
      "tier": "C",
-     "retrieved": "2026-11-22",
-     "year": null,
-     "level": "youth",
+     "retrieved": "2026-12-02",
+     "year": 2026,
+     "level": "pro",
      "display": "claimed"
     }
    ],
@@ -41,11 +41,11 @@
     },
     {
      "name": "Wikipedia",
-     "checked": "2026-11-22",
+     "checked": "2026-12-02",
      "url": "https://en.wikipedia.org/wiki/Merab_Dvalishvili"
     }
    ],
-   "note": "Only Wikipedia mentions traditional Georgian wrestling training and recent Real American Freestyle bouts (tallies inconsistent); no governing-body record found."
+   "note": "Childhood chidaoba training only, no results. Pro freestyle for Real American Freestyle in 2026, 3-1 in four bouts per the career section; the infobox tally differs."
   },
   "grappling": {
    "status": "claimed",
@@ -244,13 +244,24 @@
    "pass": 3,
    "model": "claude-opus-5-5",
    "at": "2026-11-22T10:16:27.149Z"
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
+  },
+  {
+   "pass": 3,
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:15:02.095Z"
   }
  ],
  "audit": {
   "pass": 3,
-  "model": "claude-opus-5-5",
-  "at": "2026-11-22T10:16:27.149Z",
-  "date": "2026-11-22",
+  "model": "claude-sonnet-5-5",
+  "at": "2026-12-01T20:15:02.095Z",
+  "date": "2026-12-02",
   "sampled": false,
   "hasTierA": true,
   "confirmed": 1,
@@ -262,9 +273,6 @@
  "rejected_claims": [],
  "validation": {
   "dropped": [],
-  "adjustments": [
-   "kickboxing:none_found_without_authority_search_set_unknown",
-   "boxing:none_found_without_authority_search_set_unknown"
-  ]
+  "adjustments": []
  }
 }

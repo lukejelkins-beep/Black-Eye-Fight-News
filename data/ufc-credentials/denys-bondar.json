@@ -9,12 +9,10 @@
   "note": "Ukrainian flyweight, Kharkiv; UFC athlete page confirms name, division and nickname Psycho."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [
-  "needs_escalation"
- ],
+ "flags": [],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -40,7 +38,7 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/denys-bondar"
     },
     {
@@ -48,7 +46,7 @@
      "checked": "2026-11-29"
     }
    ],
-   "note": "No grappling title or rank found. UFC Q&A amateur MMA honours (Ukraine champion, 2019 GAMMA world title) are not filed in any discipline."
+   "note": "No grappling title or rank found. His UFC Q&A amateur MMA honours (Ukraine champion, 2019 GAMMA world title) are now filed in other_titles under Ruling 1 (re-checked 2026-12-02)."
   },
   "judo": {
    "status": "unknown",
@@ -74,7 +72,7 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/denys-bondar"
     },
     {
@@ -82,7 +80,7 @@
      "checked": "2026-11-29"
     }
    ],
-   "note": "No kickboxing credential found. Cageside Kickboxing C is an analyst grade, and his favourite striking technique is muay thai clinching, which is not mapped."
+   "note": "No kickboxing credential found. Cageside Kickboxing C is an analyst grade, and his favourite striking technique is muay thai clinching, a preference, not a result, so nothing maps under Ruling 2 (re-checked 2026-12-02)."
   },
   "boxing": {
    "status": "unknown",
@@ -136,6 +134,24 @@
    "note": "No sambo credential found in UFC profile or other sources checked."
   }
  },
+ "other_titles": [
+  {
+   "title": "2019 GAMMA amateur world champion at bantamweight",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/denys-bondar",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": 2019
+  },
+  {
+   "title": "Amateur MMA champion of Ukraine",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/denys-bondar",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -146,6 +162,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

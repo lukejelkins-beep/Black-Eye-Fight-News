@@ -9,8 +9,8 @@
   "note": "Joseph Oliver Pyfer, born 17 September 1996, Vineland, New Jersey, USA; UFC middleweight."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -65,6 +65,11 @@
      "name": "Wikipedia",
      "checked": "2026-11-29",
      "url": "https://en.wikipedia.org/wiki/Joe_Pyfer"
+    },
+    {
+     "name": "Philly Wrestling",
+     "checked": "2026-12-02",
+     "url": "https://www.phillywrestling.com/news/ufc-contender-joe-pyfer-set-for-wrestling-return-against-luke-rockhold-at-raf-13"
     }
    ],
    "note": "High-school wrestling plus a 2026 pro freestyle win over Rockhold; sources disagree on the RAF 13 date (18 vs 19 September 2026)."
@@ -224,6 +229,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

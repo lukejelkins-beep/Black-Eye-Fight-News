@@ -9,8 +9,8 @@
   "note": "Li 'The Leech' Jingliang, Chinese UFC welterweight from Tacheng, Xinjiang; trains at China Top Team; pro since 2007; UFC debut May 2014."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "needs_escalation"
@@ -69,9 +69,14 @@
      "name": "UFC athlete page",
      "checked": "2026-11-29",
      "url": "https://www.ufc.com/athlete/li-jingliang"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-12-02",
+     "url": "https://en.wikipedia.org/wiki/Li_Jingliang"
     }
    ],
-   "note": "No kickboxing bout, record or title found; his Sanda background is not mapped to kickboxing."
+   "note": "Trained in Sanda before moving to Beijing in 2008; no Sanda competition result or title found, so no kickboxing claim per Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -167,6 +172,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

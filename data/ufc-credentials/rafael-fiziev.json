@@ -9,8 +9,8 @@
   "note": "UFC lightweight; born in Korday, Kazakhstan; represented Kyrgyzstan until 2021 and Azerbaijan since 2021."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -71,9 +71,87 @@
    "note": "No credential found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "national_champion",
+    "world_medal",
+    "pro",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Won three Kyrgyzstan Muay Thai championships in 2007, 2008 and 2009.",
+     "source_url": "https://en.wikipedia.org/wiki/Rafael_Fiziev",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "national_champion",
+     "display": "claimed"
+    },
+    {
+     "text": "Won silver at the 2009 IFMA World Junior Muay Thai Championships.",
+     "source_url": "https://en.wikipedia.org/wiki/Rafael_Fiziev",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-12-02",
+     "year": 2009,
+     "level": "world_medal",
+     "display": "claimed"
+    },
+    {
+     "text": "Won bronze at the 2016 IFMA World Muay Thai Championships, B-class 71 kg.",
+     "source_url": "https://muaythai.lt/wp-content/uploads/2018/09/2016-World-Championsips-Jankoping-Sweden.pdf",
+     "source_name": "IFMA",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": 2016,
+     "level": "world_medal",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the 2011 Kazakhstan national Muay Thai championship.",
+     "source_url": "https://en.wikipedia.org/wiki/Rafael_Fiziev",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-12-02",
+     "year": 2011,
+     "level": "national_champion",
+     "display": "claimed"
+    },
+    {
+     "text": "Won the 2010 WMF Intercontinental Muay Thai championship at 63.5 kg.",
+     "source_url": "https://en.wikipedia.org/wiki/Rafael_Fiziev",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-12-02",
+     "year": 2010,
+     "level": "other",
+     "level_note": "WMF Intercontinental Muay Thai champion, 63.5 kg, 2010",
+     "display": "claimed"
+    },
+    {
+     "text": "Holds the Master of Sport rank in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/rafael-fiziev",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Master of Sport in Muay Thai",
+     "display": "sourced"
+    },
+    {
+     "text": "Compiled a 39-8 professional Muay Thai record with 29 knockouts.",
+     "source_url": "https://en.wikipedia.org/wiki/Rafael_Fiziev",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "pro",
+     "display": "claimed"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -91,7 +169,7 @@
      "url": "https://muaythai.lt/wp-content/uploads/2018/09/2016-World-Championsips-Jankoping-Sweden.pdf"
     }
    ],
-   "note": "Muay Thai evidence held separately, not mapped to kickboxing: IFMA junior silver 2009, IFMA world bronze 2016, 3x Kyrgyzstan champion 2007-09, WMF intercontinental 2010, master of sports."
+   "note": "Muay Thai evidence filed as kickboxing under Ruling 2: IFMA junior silver 2009, IFMA world bronze 2016, 3x Kyrgyzstan champion 2007-09, WMF intercontinental 2010, Kazakhstan champion 2011, Master of Sport, 39-8 pro record."
   },
   "boxing": {
    "status": "unknown",
@@ -184,6 +262,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

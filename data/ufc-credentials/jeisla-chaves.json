@@ -9,12 +9,11 @@
   "note": "Brazilian women's flyweight 'A Braba' from Bahia, Gomes Fight Team; ex-ring girl turned fighter, UFC debut June 2026."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -57,9 +56,45 @@
    "note": "No judo background, rank or title found in UFC Q&A or search."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Won the Bahia Muay Thai championship.",
+     "source_url": "https://www.ufc.com/athlete/jeisla-chaves",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Bahia Muay Thai champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the LEM Fight Muay Thai championship.",
+     "source_url": "https://www.ufc.com/athlete/jeisla-chaves",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "LEM Fight Muay Thai champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Holds the Kruang Verde rank in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/jeisla-chaves",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Kruang Verde Muay Thai rank",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -67,7 +102,7 @@
      "url": "https://www.ufc.com/athlete/jeisla-chaves"
     }
    ],
-   "note": "Bahia and LEM Fight Muay Thai titles plus Kruang Verde rank per UFC Q&A are not mapped to kickboxing; no kickboxing record found."
+   "note": "Bahia and LEM Fight Muay Thai titles plus Kruang Verde rank per UFC Q&A, filed as kickboxing claims under Ruling 2; single source, so claimed."
   },
   "boxing": {
    "status": "unknown",
@@ -144,6 +179,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

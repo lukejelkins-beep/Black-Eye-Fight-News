@@ -18,6 +18,7 @@ Records what each approved UFC fighter has done in wrestling, grappling, judo, k
 Per discipline: `status` (`none_found`, `claimed`, `verified`, `unknown`), `levels` (derived from claims, from the fixed list below), `claims[]`, and `sources_checked[]`.
 A claim: `text` (own words, under 300 characters), `source_url`, `source_name`, `tier` (A/B/C), `retrieved` (date), `year` (or null), `level`, optional `level_note`, computed `display` (`claimed` for Tier C, `sourced` otherwise) and, after pass 3, `audit`.
 Fighter level: `identity` (`confirmed` or `unclear`), `flags[]` (`conflict`, `thin_sources`, `identity_unclear`, `needs_escalation`), `history[]` (pass, model, effort, request and token counts), `audit`, `rejected_claims[]`, `validation` (what was dropped and why).
+Top-level optional `other_titles[]`, placed right after `disciplines`, holds titles with no discipline slot — amateur MMA, pankration, karate, kung fu, Tang Soo Do, hand-to-hand combat, Kudo. Each entry: `title` (own words, under 300 characters, no quoted span of five or more words), optional `body` (the art label), `source_url`, `source_name`, `retrieved` (date), `year` (or null). Every entry needs an http(s) source; titles earn no discipline status. Never write an empty `other_titles` array.
 
 Top-level optional `other_titles[]`, placed right after `disciplines`, holds titles with no discipline slot — amateur MMA, pankration, karate, kung fu, Tang Soo Do, hand-to-hand combat, Kudo. Each entry: `title` (own words, under 300 characters, no quoted span of five or more words), optional `body` (the art label), `source_url`, `source_name`, `retrieved` (date), `year` (or null). Every entry needs an http(s) source; titles earn no discipline status. Never write an empty `other_titles` array. The validator checks them (`validateOtherTitle`); profiles show them as reported, in a card for their sport.
 
@@ -28,6 +29,23 @@ The owner's decisions on the three open rulings, applied by the research program
 - Ruling 1 — titles with no discipline slot get the top-level `other_titles` field described in Record above; the title text moves out of the discipline note it lived in.
 - Ruling 2 — Sanda and Muay Thai both map into kickboxing, with a retro-fix pass over Batches 3–5 and later notes-only cases.
 - Ruling 3 — training-only claims become notes only, not claims. The display build still drops any claim that only says the fighter trained, took up or grew up with a sport (`trainingOnly()`), as a guard.
+
+
+Where they stand (2 Dec 2026):
+- The runner's system prompt carries all three rulings (`RULINGS` in `scripts/ufc-credentials-run.mjs`) and its reply template asks for `other_titles`; pass 1 records and the pass 2 input keep them. The validator also reports a saved file whose `other_titles` is not normalised (for example an empty array).
+- The 733 records from the 29 Nov full-roster pass were written before the rulings, so most still hold Muay Thai, Sanda and no-slot titles as notes. Only 16 have `other_titles` and 11 cite Ruling 2.
+- `node scripts/ufc-credentials-rulings-worklist.mjs --write` lists what is left in `data/ufc-credentials/_rulings-worklist.json` (each hit with its note or claim) and writes a slug list to `data/ufc-credentials-rulings-retrofix.json` for `--cohort`. On 2 Dec: 135 fighters (Ruling 1: 28, Ruling 2: 75, Ruling 3: 43). The matching is by wording, so read the hits before spending calls: some Ruling 2 hits are a Muay Thai style or gym with no result, and some Ruling 3 hits are real school competition.
+- The retro-fix itself is a model run (pass 2 style, one call per fighter) and needs the owner's budget approval before it starts.
+- Round 1 (Muse, finished 2 Dec 2026): 127 fighters changed. The records were edited directly rather than imported from `replies/`, so there is no checkpoint log, the history says `claude-sonnet-5-5`, and the audit Muse reported (36/36) has no trace on disk. All 783 records validate.
+- The validator, runner and worklist now use the local calendar date. Before this, claims dated in Melbourne in the morning counted as "in the future" in UTC and were dropped.
+
+## Rulings — 2 Dec 2026
+- Ruling 4: Taekwondo results, titles and belts count as kickboxing, filed like Ruling 2 (owner chose this over other_titles).
+- Professional MMA titles (Invicta, LFA, BAMMA, C3 and similar) are out of scope: no claim and no other_titles entry; a note may mention them.
+- Ruling 2 already covers Muay Thai ranks and belts, so they are filed as kickboxing.
+- Round 2 for Muse: 39 fighters (Ruling 1: 1, Ruling 2: 17, Ruling 3: 16, Ruling 4: 5) in `data/ufc-credentials/_handover/rulings-retrofix-2/`.
+
+- The one record saved under the wrong slug (`loneer-kavanagh`) now uses the roster slug `lone-er-kavanagh`.
 
 ## What the validator enforces
 - A claim without an http(s) URL, a tier A/B/C or a real retrieved date (not in the future) is dropped, as is one with no source name, a level outside the list, search-engine URLs, text over 300 characters, or a quoted span of five or more words (copied wording).

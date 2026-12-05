@@ -9,8 +9,8 @@
   "note": "UFC athlete page: flyweight, Angola/Portugal, age 33; matches Wikipedia (born 1993, Luanda)."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 2
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources",
@@ -56,31 +56,22 @@
    "note": "JudoInside search page returned only an empty form, so no real search was possible."
   },
   "kickboxing": {
-   "status": "claimed",
-   "levels": [
-    "other"
-   ],
-   "claims": [
-    {
-     "text": "UFC bio says he began kickboxing at age 15; no event or result was found to back it.",
-     "source_url": "https://www.ufc.com/athlete/manel-kape",
-     "source_name": "UFC.com",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "other",
-     "level_note": "started kickboxing training, no competition record found",
-     "display": "sourced"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC athlete page",
      "checked": "2026-11-22",
      "url": "https://www.ufc.com/athlete/manel-kape"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/manel-kape"
     }
    ],
-   "note": "Only the UFC bio; no WAKO/K-1/GLORY record opened."
+   "note": "UFC lists kickboxing since age 15 and three years training Muay Thai in Thailand; training only, so the claim was removed. No WAKO/K-1/GLORY record found."
   },
   "boxing": {
    "status": "claimed",
@@ -172,6 +163,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

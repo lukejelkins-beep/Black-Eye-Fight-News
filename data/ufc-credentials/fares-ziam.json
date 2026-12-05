@@ -9,10 +9,11 @@
   "note": "French lightweight, born 21 Mar 1997 in Venissieux, France; UFC debut 7 Sep 2019 vs Don Madge. UFC page uses the accented form Fares Ziam."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
+  "thin_sources",
   "needs_escalation"
  ],
  "disciplines": {
@@ -88,7 +89,8 @@
    "levels": [
     "national_champion",
     "continental_medal",
-    "pro"
+    "pro",
+    "other"
    ],
    "claims": [
     {
@@ -132,6 +134,17 @@
      "year": 2017,
      "level": "pro",
      "display": "claimed"
+    },
+    {
+     "text": "Ziam lists Sanda among the striking titles he has held, alongside K-1.",
+     "source_url": "https://www.ufc.com/athlete/fares-ziam",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Sanda title listed alongside K-1",
+     "display": "sourced"
     }
    ],
    "sources_checked": [
@@ -144,9 +157,14 @@
      "name": "Wikipedia",
      "checked": "2026-11-29",
      "url": "https://en.wikipedia.org/wiki/Far%C3%A8s_Ziam"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/fares-ziam"
     }
    ],
-   "note": "Only one Tier B source for the titles; Wikipedia is Tier C, so claimed not verified. Sanda is not mapped into kickboxing."
+   "note": "Only one Tier B source for the titles; Wikipedia is Tier C, so claimed not verified. Sanda listed among his titles and now filed as kickboxing per Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -233,6 +251,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

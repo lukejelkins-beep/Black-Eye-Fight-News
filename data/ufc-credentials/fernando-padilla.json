@@ -9,8 +9,8 @@
   "note": "Mexican featherweight, born 15 Dec 1996, fights out of Chihuahua, trains at Team Oyama; UFC profile, nickname El Valiente and record match."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "needs_escalation"
@@ -125,7 +125,7 @@
      "url": "https://cagesidepress.com/2023/04/28/welcome-to-the-ufc-fernando-padilla/"
     }
    ],
-   "note": "Verified on two independent Tier B hosts (UFC Q&A and a 2018 MMA Weekly LFA preview). 10th Planet is a no-gi system; filed under bjj as UFC labels it Jiu-Jitsu. Karate also in background — no slot, not filed."
+   "note": "Verified on two Tier B hosts (UFC Q&A, 2018 MMA Weekly LFA preview). 10th Planet is no-gi; filed under bjj as UFC labels it Jiu-Jitsu. Karate was childhood practice only, with no rank or title found, so nothing filed under Ruling 1."
   },
   "sambo": {
    "status": "unknown",
@@ -151,6 +151,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

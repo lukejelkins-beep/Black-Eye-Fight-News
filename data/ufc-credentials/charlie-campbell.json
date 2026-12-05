@@ -9,41 +9,17 @@
   "note": "Charlie 'The Cannibal' Campbell, American UFC lightweight from New York, New York; trains at LAW MMA / Longo-Weidman MMA; pro since 2019, UFC debut September 2023."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
-   "status": "verified",
-   "levels": [
-    "youth"
-   ],
-   "claims": [
-    {
-     "text": "UFC profile says Campbell began wrestling at age six and had no wrestling programme at his high school.",
-     "source_url": "https://www.ufc.com/athlete/charlie-campbell",
-     "source_name": "UFC",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "youth",
-     "display": "sourced"
-    },
-    {
-     "text": "Combat Edge bio says Campbell joined the Lynbrook wrestling programme as a young boy.",
-     "source_url": "https://combat-edge.com/fighter/charlie-campbell-7771/",
-     "source_name": "Combat Edge",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "youth",
-     "display": "sourced"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -60,7 +36,7 @@
      "url": "https://combat-edge.com/fighter/charlie-campbell-7771/"
     }
    ],
-   "note": "Youth wrestling only; no school, college or competition result found. Combat Edge adds the Lynbrook programme detail, so kept verified."
+   "note": "Wrestling at age six with no high school programme, per UFC Q&A; no school team, competition or result found, so training only and no claim under Ruling 3."
   },
   "grappling": {
    "status": "claimed",
@@ -221,6 +197,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

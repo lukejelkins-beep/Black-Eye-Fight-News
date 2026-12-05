@@ -9,8 +9,8 @@
   "note": "Guinean-born Belgian featherweight, 'Black Panther', trains at Lamiro Fight Club. UFC page confirms identity; name also rendered Losene Keita without accents."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources",
@@ -62,9 +62,22 @@
    "note": "No judo rank, title or result found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "pro"
+   ],
+   "claims": [
+    {
+     "text": "Won a Muay Thai bout in Oktagon, standing 1-0 in Muay Thai.",
+     "source_url": "https://severemma.com/2023/02/oktagon-39-preview-jungworth-v-de-oliveira-keita-v-bark/",
+     "source_name": "SevereMMA",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "pro",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -73,11 +86,11 @@
     },
     {
      "name": "Severe MMA",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://severemma.com/2023/02/oktagon-39-preview-jungworth-v-de-oliveira-keita-v-bark/"
     }
    ],
-   "note": "No kickboxing title, belt or pro record found. He is described as a Muay Thai-style striker and had a single Oktagon Muay Thai bout; Muay Thai is not mapped to kickboxing."
+   "note": "Won a Muay Thai bout in Oktagon, going 1-0 in Muay Thai, filed as a kickboxing claim under Ruling 2; no kickboxing title or belt found."
   },
   "boxing": {
    "status": "unknown",
@@ -152,6 +165,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

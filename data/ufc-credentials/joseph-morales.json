@@ -9,12 +9,10 @@
   "note": "Joseph Morales, 'Bopo', b. 22 Aug 1994 in Clovis, California; flyweight, Team Alpha Male, Sacramento."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [
-  "needs_escalation"
- ],
+ "flags": [],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -25,9 +23,14 @@
      "name": "UFC athlete page",
      "checked": "2026-11-29",
      "url": "https://www.ufc.com/athlete/joseph-morales"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/joseph-morales"
     }
    ],
-   "note": "No wrestling credential found. A 2017 profile called him a good wrestler, with no title or level. UFC pankration titles are not filed (no slot, awaiting Luke ruling)."
+   "note": "No wrestling credential found. A 2017 profile called him a good wrestler, with no title or level. His pankration titles are now filed under other_titles."
   },
   "grappling": {
    "status": "unknown",
@@ -136,6 +139,32 @@
    "note": "No sambo credential found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Four-time national pankration champion",
+   "body": "pankration",
+   "source_url": "https://www.ufc.com/athlete/joseph-morales",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  },
+  {
+   "title": "Five-time state pankration champion",
+   "body": "pankration",
+   "source_url": "https://www.ufc.com/athlete/joseph-morales",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  },
+  {
+   "title": "Three-time world youth pankration champion",
+   "body": "pankration",
+   "source_url": "https://www.ufc.com/athlete/joseph-morales",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -146,6 +175,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

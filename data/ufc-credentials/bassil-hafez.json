@@ -9,8 +9,8 @@
   "note": "American welterweight from Philadelphia; UFC and Sherdog agree on identity; no Wikipedia page found."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -81,11 +81,11 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/bassil-hafez"
     }
    ],
-   "note": "No kickboxing record found. Morning Muay Thai is training only; Muay Thai mapping is undecided, so it is not mapped here."
+   "note": "No kickboxing record found. Morning Muay Thai is training only; re-checked under Ruling 2 on 2026-12-02, training alone maps to nothing. His XFE amateur MMA titles are filed in other_titles."
   },
   "boxing": {
    "status": "unknown",
@@ -160,6 +160,24 @@
    "note": "No sambo credential found."
   }
  },
+ "other_titles": [
+  {
+   "title": "XFE amateur welterweight champion",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/bassil-hafez",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  },
+  {
+   "title": "XFE amateur middleweight champion",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/bassil-hafez",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -170,6 +188,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

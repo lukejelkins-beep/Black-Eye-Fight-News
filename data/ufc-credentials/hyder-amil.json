@@ -9,8 +9,8 @@
   "note": "Hyder Osman Amil, 'The Hurricane', Filipino-American UFC featherweight born 28 May 1990 in Cebu City, Philippines; raised in the San Francisco Bay Area; trains at El Nino Training Center; pro since 2017, UFC debut February 2024."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -119,9 +119,19 @@
      "name": "Sherdog",
      "checked": "2026-11-29",
      "url": "https://www.sherdog.com/news/news/Hyder-Amil-Details-Transition-to-MMA-After-Being-Raised-to-Become-an-Artist-194401"
+    },
+    {
+     "name": "Diamond MMA",
+     "checked": "2026-12-02",
+     "url": "https://www.diamondmma.com/en-ca/blogs/news/why-i-fight-hyder-amil"
+    },
+    {
+     "name": "MMA UK",
+     "checked": "2026-12-02",
+     "url": "https://mmauk.net/2023/06/30/becoming-hyder-amil-an-extraordinary-story-of-fighting-family-and-fate/"
     }
    ],
-   "note": "American kickboxing training from about age 10-13, but no kickboxing bout, record or title found; training only. His early Bok-fu, karate and kung fu are not filed."
+   "note": "American kickboxing and Bok-fu training from about age 12-13, but no bout, record or title found; training only. No karate or kung fu title found to file in other_titles."
   },
   "boxing": {
    "status": "unknown",
@@ -198,6 +208,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

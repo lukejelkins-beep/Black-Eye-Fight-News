@@ -9,10 +9,12 @@
   "note": "Cameroonian middleweight, born 10 Apr 2002, Manchester Top Team. UFC and Wikipedia agree on name and identity; birthplace differs, see report."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [],
+ "flags": [
+  "thin_sources"
+ ],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -69,9 +71,24 @@
    "note": "No judo credential found in UFC or Wikipedia pages."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Won the UAE Young Muay Thai Championship.",
+     "source_url": "https://en.wikipedia.org/wiki/Ateba_Gautier",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "UAE Young Muay Thai Championship win",
+     "audit": "confirmed",
+     "display": "claimed"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -84,7 +101,7 @@
      "url": "https://en.wikipedia.org/wiki/Ateba_Gautier"
     }
    ],
-   "note": "No kickboxing claim recorded. Wikipedia reports a UAE Young Muay Thai Championship win; Muay Thai mapping is undecided, so not mapped."
+   "note": "Won the UAE Young Muay Thai Championship, filed as a kickboxing claim under Ruling 2; Wikipedia only, so claimed."
   },
   "boxing": {
    "status": "unknown",
@@ -136,6 +153,7 @@
      "retrieved": "2026-11-29",
      "year": 2024,
      "level": "continental_medal",
+     "audit": "confirmed",
      "display": "sourced"
     },
     {
@@ -146,6 +164,7 @@
      "retrieved": "2026-11-29",
      "year": 2024,
      "level": "continental_medal",
+     "audit": "confirmed",
      "display": "sourced"
     }
    ],
@@ -179,8 +198,33 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
+  },
+  {
+   "pass": 3,
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:15:02.095Z"
   }
  ],
+ "audit": {
+  "pass": 3,
+  "model": "claude-sonnet-5-5",
+  "at": "2026-12-01T20:15:02.095Z",
+  "date": "2026-12-02",
+  "sampled": true,
+  "hasTierA": true,
+  "confirmed": 3,
+  "partial": 0,
+  "refuted": 0,
+  "unreachable": 0,
+  "audited": 3
+ },
+ "rejected_claims": [],
  "validation": {
   "dropped": [],
   "adjustments": []

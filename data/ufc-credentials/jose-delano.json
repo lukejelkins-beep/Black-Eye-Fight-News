@@ -9,12 +9,11 @@
   "note": "Brazilian UFC featherweight, born 11 Sep 1996 in Recife; fights out of Rio de Janeiro at Brazilian Top Team; former Shooto Brazil champion."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -57,13 +56,28 @@
    "note": "No judo credential found in UFC profile or other sources checked."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/jose-delano",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai black belt",
+     "audit": "confirmed",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/jose-delano"
     },
     {
@@ -72,7 +86,7 @@
      "url": "https://www.tapology.com/forum/threads/88924?page=4"
     }
    ],
-   "note": "No kickboxing credential filed. Muay Thai black belt is not mapped to kickboxing per the batch rules; noted here for escalation."
+   "note": "Muay Thai black belt filed as a kickboxing claim under Ruling 2 (re-checked 2026-12-02)."
   },
   "boxing": {
    "status": "unknown",
@@ -101,6 +115,7 @@
      "retrieved": "2026-11-29",
      "year": null,
      "level": "belt_purple",
+     "audit": "confirmed",
      "display": "sourced"
     }
    ],
@@ -142,8 +157,33 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
+  },
+  {
+   "pass": 3,
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:15:02.095Z"
   }
  ],
+ "audit": {
+  "pass": 3,
+  "model": "claude-sonnet-5-5",
+  "at": "2026-12-01T20:15:02.095Z",
+  "date": "2026-12-02",
+  "sampled": true,
+  "hasTierA": false,
+  "confirmed": 2,
+  "partial": 0,
+  "refuted": 0,
+  "unreachable": 0,
+  "audited": 2
+ },
+ "rejected_claims": [],
  "validation": {
   "dropped": [],
   "adjustments": []

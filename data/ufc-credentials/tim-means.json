@@ -9,8 +9,8 @@
   "note": "UFC athlete page matches the long-tenured welterweight Tim Means; no same-name confusion found."
  },
  "researched": {
-  "date": "2026-11-30",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [],
  "disciplines": {
@@ -79,7 +79,7 @@
      "url": "https://www.ufc.com/athlete/tim-means?page=1"
     }
    ],
-   "note": "No kickboxing title or bout record found; a Muay Thai background mention is no-slot and not mapped here."
+   "note": "No kickboxing title or bout record found; a Muay Thai background mention is training only, with no Muay Thai bout, title or rank found, so no kickboxing claim under Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -136,6 +136,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

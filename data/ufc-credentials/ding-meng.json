@@ -9,12 +9,11 @@
   "note": "Meng Ding, 'The Ruthless Assassin', Chinese UFC welterweight; Sanda background, pro MMA since 2015; JCK and WLF MMA championships; UFC debut May 2026 after DWCS in 2024."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -79,7 +78,7 @@
      "source_url": "https://www.ufc.com/athlete/ding-meng",
      "source_name": "UFC",
      "tier": "B",
-     "retrieved": "2026-11-29",
+     "retrieved": "2026-12-02",
      "year": null,
      "level": "pro",
      "display": "sourced"
@@ -98,7 +97,7 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/ding-meng"
     },
     {
@@ -111,7 +110,7 @@
      "url": "https://combat-edge.com/fighter/meng-ding-9450/"
     }
    ],
-   "note": "Held at claimed, not verified, despite two Tier B sources: the bouts sit inside a Sanda career and one database files the same bouts as boxing. Luke to rule whether WLF bouts count as kickboxing."
+   "note": "Re-checked 2026-12-02 under Rulings 2 and 3: Sanda counts as kickboxing, and fighting many kickboxing events is a competition result, not training alone, so both claims stay. One database files the same bouts as boxing."
   },
   "boxing": {
    "status": "unknown",
@@ -180,6 +179,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

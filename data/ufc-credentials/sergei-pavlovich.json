@@ -9,40 +9,17 @@
   "note": "UFC athlete page: Sergei Pavlovich, heavyweight, Russia, age 34. Wikipedia and Sherdog news article describe the same Orlovsky-born heavyweight. The guessed Sherdog fighter URL was a different person and was not used."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 2
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
-   "status": "claimed",
-   "levels": [
-    "high_school"
-   ],
-   "claims": [
-    {
-     "text": "Began Greco-Roman wrestling at age five under coach Alexander Aloyan and kept training through roughly the last years of school.",
-     "source_url": "https://en.wikipedia.org/wiki/Sergei_Pavlovich",
-     "source_name": "Wikipedia",
-     "tier": "C",
-     "retrieved": "2026-11-22",
-     "year": null,
-     "level": "high_school",
-     "display": "claimed"
-    },
-    {
-     "text": "Heavy.com also says he did Greco-Roman wrestling until 11th grade under the same coach; it may repeat the same underlying interview.",
-     "source_url": "https://heavy.com/sports/ufc/from-russia-with-knockouts-ufc/",
-     "source_name": "Heavy.com",
-     "tier": "B",
-     "retrieved": "2026-11-22",
-     "year": null,
-     "level": "high_school",
-     "display": "sourced"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "Wikipedia",
@@ -58,9 +35,14 @@
      "name": "UFC athlete page",
      "checked": "2026-11-22",
      "url": "https://www.ufc.com/athlete/sergei-pavlovich"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-12-02",
+     "url": "https://en.wikipedia.org/wiki/Sergei_Pavlovich"
     }
    ],
-   "note": "Youth and school-age Greco-Roman only; no UWW or Russian federation result opened. Audit 2026-11-29: wrestled until 12th grade under Alexander Aloyan (multiple sources); Heavy.com's '11th grade' is the outlier. Invited to train with Russian Olympic team but declined to focus on sambo tournaments."
+   "note": "Greco-Roman wrestling from age five under coach Alexander Aloyan through school is training only; no UWW or Russian federation result found."
   },
   "grappling": {
    "status": "unknown",
@@ -91,8 +73,7 @@
   "kickboxing": {
    "status": "claimed",
    "levels": [
-    "national_champion",
-    "other"
+    "national_champion"
    ],
    "claims": [
     {
@@ -103,17 +84,7 @@
      "retrieved": "2026-11-22",
      "year": null,
      "level": "national_champion",
-     "display": "claimed"
-    },
-    {
-     "text": "Wikipedia says he is a one-time Russian champion in Combat Kung Fu, citing the Russian Kung Fu Federation champions list, which was not opened.",
-     "source_url": "https://en.wikipedia.org/wiki/Sergei_Pavlovich",
-     "source_name": "Wikipedia",
-     "tier": "C",
-     "retrieved": "2026-11-22",
-     "year": null,
-     "level": "other",
-     "level_note": "Russian Combat Kung Fu title, undated, unverified",
+     "audit": "confirmed",
      "display": "claimed"
     }
    ],
@@ -127,9 +98,14 @@
      "name": "UFC athlete page",
      "checked": "2026-11-22",
      "url": "https://www.ufc.com/athlete/sergei-pavlovich"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-12-02",
+     "url": "https://en.wikipedia.org/wiki/Sergei_Pavlovich"
     }
    ],
-   "note": "Wushu sanda is a striking sport close to kickboxing, not kickboxing itself. Audit 2026-11-29: Russian Wushu Sanda gold (over 90 kg) and one-time Russian Combat Kung Fu champion confirmed via Wikipedia/MMA Official; no Russian Kung Fu Federation list opened directly."
+   "note": "Wushu Sanda gold (over 90 kg) filed as kickboxing per Ruling 2. Combat Kung Fu title moved to other_titles per Ruling 1."
   },
   "boxing": {
    "status": "unknown",
@@ -182,6 +158,7 @@
      "year": null,
      "level": "other",
      "level_note": "unspecified combat sambo competition wins, self-reported",
+     "audit": "confirmed",
      "display": "claimed"
     }
    ],
@@ -200,6 +177,16 @@
    "note": "Only a general claim from one interview via Wikipedia; no FIAS or Russian sambo federation record opened."
   }
  },
+ "other_titles": [
+  {
+   "title": "One-time Russian champion in Combat Kung Fu",
+   "body": "kung fu",
+   "source_url": "https://en.wikipedia.org/wiki/Sergei_Pavlovich",
+   "source_name": "Wikipedia",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -210,8 +197,33 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
+  },
+  {
+   "pass": 3,
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:15:02.095Z"
   }
  ],
+ "audit": {
+  "pass": 3,
+  "model": "claude-sonnet-5-5",
+  "at": "2026-12-01T20:15:02.095Z",
+  "date": "2026-12-02",
+  "sampled": true,
+  "hasTierA": false,
+  "confirmed": 2,
+  "partial": 0,
+  "refuted": 0,
+  "unreachable": 0,
+  "audited": 2
+ },
+ "rejected_claims": [],
  "validation": {
   "dropped": [],
   "adjustments": []

@@ -9,8 +9,8 @@
   "note": "Brazilian lightweight; former interim Jungle Fight featherweight champion (MMA title, not in scope)."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -99,9 +99,23 @@
    "note": "Began judo at age eight; training only, with no rank, title or result found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in Muay Thai.",
+     "source_url": "https://en.wikipedia.org/wiki/Renato_Moicano",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai black belt",
+     "display": "claimed"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -117,9 +131,19 @@
      "name": "Sherdog",
      "checked": "2026-11-29",
      "url": "https://www.sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Renato-Carneiro-156907"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/renato-moicano"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-12-02",
+     "url": "https://en.wikipedia.org/wiki/Renato_Moicano"
     }
    ],
-   "note": "No kickboxing title found; his reported Muay Thai black belt is not mapped to kickboxing pending the owner's decision."
+   "note": "Muay Thai black belt now filed as kickboxing per Ruling 2. No kickboxing title found."
   },
   "boxing": {
    "status": "unknown",
@@ -214,6 +238,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

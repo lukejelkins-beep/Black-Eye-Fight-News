@@ -9,8 +9,8 @@
   "note": "UFC welterweight from Oregon; wrestled at high school and Southwestern Oregon Community College. X1 World Events welterweight champion is an MMA title, not a credential."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -56,17 +56,64 @@
    "note": "No judo background on the UFC page; JudoInside/IJF not searched."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Two-time USEACA Muay Thai champion.",
+     "source_url": "https://www.ufc.com/athlete/adam-fugitt",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Amateur Muay Thai title, filed as kickboxing per Ruling 2",
+     "display": "sourced"
+    },
+    {
+     "text": "CMTA Muay Thai champion.",
+     "source_url": "https://www.ufc.com/athlete/adam-fugitt",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Amateur Muay Thai title, filed as kickboxing per Ruling 2",
+     "display": "sourced"
+    },
+    {
+     "text": "MTG Muay Thai champion.",
+     "source_url": "https://www.ufc.com/athlete/adam-fugitt",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Amateur Muay Thai title, filed as kickboxing per Ruling 2",
+     "display": "sourced"
+    },
+    {
+     "text": "SAAAS Muay Thai champion.",
+     "source_url": "https://www.ufc.com/athlete/adam-fugitt",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Amateur Muay Thai title, filed as kickboxing per Ruling 2",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/adam-fugitt"
     }
    ],
-   "note": "UFC lists Muay Thai titles (2x USEACA, CMTA, MTG and SAAAS champion); Muay Thai mapping is undecided, so noted separately, not mapped to kickboxing."
+   "note": "Muay Thai titles (2x USEACA, CMTA, MTG and SAAAS champion) filed as kickboxing claims under Ruling 2; he also fought Muay Thai for three years before his MMA debut."
   },
   "boxing": {
    "status": "unknown",
@@ -131,6 +178,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

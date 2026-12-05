@@ -9,8 +9,8 @@
   "note": "Alatengheili ('The Mongolian Knight'), Chinese UFC bantamweight of Mongol ethnicity, born 14 December 1991 in Alxa, Inner Mongolia; trains at Fight Ready; pro since 2013, UFC debut August 2019. UFC athlete slug is heili-alateng; UFC displays the name as Alatengheili."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources",
@@ -20,7 +20,6 @@
   "wrestling": {
    "status": "claimed",
    "levels": [
-    "youth",
     "other"
    ],
    "claims": [
@@ -45,16 +44,6 @@
      "level": "other",
      "level_note": "Mongolian traditional wrestling (Bohke) medals; placement under wrestling needs owner ruling",
      "display": "sourced"
-    },
-    {
-     "text": "Wikipedia records Alateng starting wrestling in school, following his father, and lists freestyle wrestling as his style.",
-     "source_url": "https://en.wikipedia.org/wiki/Alateng_Heili",
-     "source_name": "Wikipedia",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "youth",
-     "display": "claimed"
     }
    ],
    "sources_checked": [
@@ -67,9 +56,14 @@
      "name": "Wikipedia",
      "checked": "2026-11-29",
      "url": "https://en.wikipedia.org/wiki/Alateng_Heili"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-12-02",
+     "url": "https://en.wikipedia.org/wiki/Alateng_Heili"
     }
    ],
-   "note": "Ranked No.3 freestyle wrestler in China per UFC, corroborated by Wikipedia on style and school wrestling. Bohke medals are traditional wrestling; owner to rule on placement."
+   "note": "Ranked No.3 freestyle wrestler in China per UFC, corroborated by Wikipedia on style. School wrestling is training only, so that claim was removed. Bohke medals are traditional wrestling; owner to rule on placement."
   },
   "grappling": {
    "status": "unknown",
@@ -190,6 +184,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

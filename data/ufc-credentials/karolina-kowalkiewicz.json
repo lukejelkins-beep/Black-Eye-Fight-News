@@ -9,12 +9,11 @@
   "note": "Karolina Kowalkiewicz, Polish UFC strawweight, born 15 October 1985 in Łódź; trains at Shark Top Team/Gracie Barra Łódź; former KSW flyweight champion; UFC debut December 2015; challenged for the strawweight title at UFC 205."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -77,13 +76,38 @@
    "note": "No judo rank, bout or result found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Fought five amateur Muay Thai bouts.",
+     "source_url": "https://www.ufc.com/athlete/karolina-kowalkiewicz",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "amateur Muay Thai bouts",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the Polish Cup in Muay Thai as an amateur.",
+     "source_url": "https://www.ufc.com/athlete/karolina-kowalkiewicz",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Polish Cup, amateur Muay Thai",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/karolina-kowalkiewicz"
     },
     {
@@ -97,7 +121,7 @@
      "url": "https://www.ufc.com/news/welcome-ufc-karolina-kowalkiewicz"
     }
    ],
-   "note": "UFC profile records five amateur Muay Thai fights and a Polish Cup win; Muay Thai is not mapped into kickboxing. A low-quality bio's pro Muay Thai titles are uncorroborated and it wrongly calls her UFC champion, so they are not filed."
+   "note": "Five amateur Muay Thai fights and a Polish Cup win, filed as kickboxing under Ruling 2 (re-checked 2026-12-02). A low-quality bio's pro Muay Thai titles are uncorroborated and it wrongly calls her UFC champion, so they are not filed."
   },
   "boxing": {
    "status": "unknown",
@@ -174,6 +198,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

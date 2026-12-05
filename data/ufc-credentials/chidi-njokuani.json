@@ -9,12 +9,11 @@
   "note": "Chidi Godson Njokuani, 'Bang Bang', American UFC welterweight from Dallas, Texas; trains at One Kick's Gym / Njokuani Muay Thai; pro since 2007, UFC debut February 2022; younger brother of Anthony Njokuani."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -128,9 +127,14 @@
      "name": "Sherdog",
      "checked": "2026-11-29",
      "url": "https://www.sherdog.com/news/pressreleases/Lion-Fight-Promotions-Battle-In-The-Desert-4-36228/amp"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-12-02",
+     "url": "https://en.wikipedia.org/wiki/Chidi_Njokuani"
     }
    ],
-   "note": "Claimed on a 12-1-1 pro kickboxing record, but much of the underlying career is Muay Thai (Lion Fight, WCL). Muay Thai was not mapped into kickboxing; Luke to rule whether this record counts as kickboxing."
+   "note": "12-1-1 pro kickboxing record stands. Under Ruling 2 the Muay Thai bouts behind it (Lion Fight, WCL) now count as kickboxing, so the record is filed as kickboxing."
   },
   "boxing": {
    "status": "unknown",
@@ -229,6 +233,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

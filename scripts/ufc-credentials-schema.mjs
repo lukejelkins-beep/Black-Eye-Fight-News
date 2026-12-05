@@ -19,6 +19,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 export const SCHEMA_VERSION = 1;
+/** Today's date where the research runs (Melbourne). UTC would reject claims dated this morning as "in the future". */
+export const localToday = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const SCOPE = 'ufc-external-credentials';
 export const DISCIPLINES = ['wrestling', 'grappling', 'judo', 'kickboxing', 'boxing', 'bjj', 'sambo'];
 export const STATUSES = ['none_found', 'claimed', 'verified', 'unknown'];
@@ -107,7 +109,7 @@ export function validateClaim(raw, {today, notes = [], schoolHosts = []} = {}) {
     tier = 'A';
   }
   else if (tier === 'A' && !hostIn(host, TIER_A_HOSTS)) { notes.push('tier_A_held_at_B_unlisted_host:' + host); tier = 'B'; }
-  const thisYear = Number((today || new Date().toISOString().slice(0, 10)).slice(0, 4));
+  const thisYear = Number((today || localToday()).slice(0, 4));
   let year = raw.year ?? null;
   if (year !== null && !(Number.isInteger(year) && year >= 1950 && year <= thisYear)) { notes.push('invalid_year_cleared'); year = null; }
   const claim = {text, source_url: url, source_name: name, tier, retrieved: raw.retrieved, year, level};
@@ -134,7 +136,7 @@ export function validateOtherTitle(raw, {today, notes = []} = {}) {
   if (!name) return {drop: 'missing_source_name'};
   if (!validDate(raw.retrieved)) return {drop: 'missing_or_invalid_retrieved_date'};
   if (today && raw.retrieved > today) return {drop: 'retrieved_date_in_future'};
-  const thisYear = Number((today || new Date().toISOString().slice(0, 10)).slice(0, 4));
+  const thisYear = Number((today || localToday()).slice(0, 4));
   let year = raw.year ?? null;
   if (year !== null && !(Number.isInteger(year) && year >= 1950 && year <= thisYear)) { notes.push('invalid_year_cleared'); year = null; }
   const body = str(raw.body);
@@ -173,7 +175,7 @@ function validateSourcesChecked(list, today, notes) {
  * Validate and normalise a whole fighter record.
  * @returns {{ok:boolean, errors:string[], record?:object, dropped:object[], adjustments:string[]}}
  */
-export function validateRecord(raw, {today = new Date().toISOString().slice(0, 10), rosterSlugs = null, skipSlugs = null, schoolHosts = []} = {}) {
+export function validateRecord(raw, {today = localToday(), rosterSlugs = null, skipSlugs = null, schoolHosts = []} = {}) {
   const errors = [], dropped = [], adjustments = [];
   if (!isPlain(raw)) return {ok: false, errors: ['record_not_an_object'], dropped, adjustments};
   if (raw.schema !== SCHEMA_VERSION) errors.push('schema_version_mismatch');
@@ -290,6 +292,7 @@ export function validateDirectory(dir, opts = {}) {
     if (r.ok && f !== r.record.slug + '.json') errors.push('filename_does_not_match_slug');
     // a saved file must already be normalised: re-validation may not change it
     if (r.ok && JSON.stringify(r.record.disciplines) !== JSON.stringify(raw.disciplines)) errors.push('saved_file_not_normalised');
+    if (r.ok && JSON.stringify(r.record.other_titles) !== JSON.stringify(raw.other_titles)) errors.push('saved_other_titles_not_normalised');
     return {file: f, ok: errors.length === 0, errors};
   });
   return {files: files.length, failures: results.filter(r => !r.ok), results};

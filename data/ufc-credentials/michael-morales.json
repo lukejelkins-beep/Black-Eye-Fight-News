@@ -9,8 +9,8 @@
   "note": "UFC athlete page: welterweight, 19-0-0, born Pasaje, Ecuador, fighting out of Tijuana. Wikipedia: Michael Jonathan Morales Hurtado, born 24 Jun 1999, Pasaje, El Oro."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -31,6 +31,7 @@
      "retrieved": "2026-11-29",
      "year": 2019,
      "level": "national_team",
+     "audit": "confirmed",
      "display": "sourced"
     },
     {
@@ -87,32 +88,9 @@
    "note": "No ADCC record; ADCC not searched."
   },
   "judo": {
-   "status": "claimed",
-   "levels": [
-    "youth"
-   ],
-   "claims": [
-    {
-     "text": "He practised judo from the age of five, with his mother as his first coach, before switching to wrestling at ten.",
-     "source_url": "https://en.wikipedia.org/wiki/Michael_Morales_(fighter)",
-     "source_name": "Wikipedia",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "youth",
-     "display": "claimed"
-    },
-    {
-     "text": "In a 2022 interview he said he began judo at about five, taught by his mother, then moved to wrestling at ten and youth tournaments at 13.",
-     "source_url": "https://sportsweek.org/en/judo/news/309230495/",
-     "source_name": "Sportsweek",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": 2022,
-     "level": "youth",
-     "display": "claimed"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -121,11 +99,11 @@
     },
     {
      "name": "Wikipedia",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://en.wikipedia.org/wiki/Michael_Morales_(fighter)"
     }
    ],
-   "note": "Childhood judo only; his own belt grade and any judo competition record are not stated anywhere read. His mother's third-dan black belt is hers, not his."
+   "note": "Practised judo from age five to ten under his mother, then switched to wrestling; no judo competition record or belt grade found — childhood training only."
   },
   "kickboxing": {
    "status": "claimed",
@@ -236,8 +214,33 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
+  },
+  {
+   "pass": 3,
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:15:02.095Z"
   }
  ],
+ "audit": {
+  "pass": 3,
+  "model": "claude-sonnet-5-5",
+  "at": "2026-12-01T20:15:02.095Z",
+  "date": "2026-12-02",
+  "sampled": false,
+  "hasTierA": true,
+  "confirmed": 1,
+  "partial": 0,
+  "refuted": 0,
+  "unreachable": 0,
+  "audited": 1
+ },
+ "rejected_claims": [],
  "validation": {
   "dropped": [],
   "adjustments": []

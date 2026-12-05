@@ -9,11 +9,12 @@
   "note": "Josias 'The KO Wizard' Musasa, Congolese bantamweight, born 10 Oct 1998 in Lubumbashi, DR Congo; trains at Elite Training Center, Lubumbashi. Pro MMA since 2022; UFC debut Mar 2025."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
+  "thin_sources",
   "needs_escalation"
  ],
  "disciplines": {
@@ -99,7 +100,7 @@
      "url": "https://combat-edge.com/fighter/josias-musasa-2899/"
     }
    ],
-   "note": "Amateur boxing Katanga Regional Champion per UFC Q&A. Combat Edge (Tier B) repeats the same title with no added detail, so it is treated as derivative and does not verify. Amateur MMA titles in the same answer have no slot."
+   "note": "Amateur boxing Katanga Regional Champion per UFC Q&A. Combat Edge (Tier B) repeats the same title with no added detail, so it is treated as derivative and does not verify. Amateur MMA titles from the same answer now filed under other_titles."
   },
   "bjj": {
    "status": "unknown",
@@ -128,6 +129,16 @@
    "note": "No sambo credential found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Amateur MMA champion of Congo at bantamweight in 2020 and 2021",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/josias-musasa",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -138,6 +149,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

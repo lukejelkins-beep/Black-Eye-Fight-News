@@ -9,8 +9,8 @@
   "note": "Swedish-born Norwegian middleweight, born 10 June 1988 in Uddevalla, Sweden; fights out of Frontline Academy, Oslo. UFC slug jack-hermansson."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -18,7 +18,7 @@
  ],
  "disciplines": {
   "wrestling": {
-   "status": "verified",
+   "status": "claimed",
    "levels": [
     "youth"
    ],
@@ -27,16 +27,6 @@
      "text": "Wrestled for ten years before turning to MMA in 2008.",
      "source_url": "https://www.ufc.com/athlete/jack-hermansson",
      "source_name": "UFC",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "youth",
-     "display": "sourced"
-    },
-    {
-     "text": "Began training in Greco-Roman wrestling at age nine.",
-     "source_url": "https://www.sherdog.com/news/articles/5-Defining-Moments-Jack-Hermansson-192537",
-     "source_name": "Sherdog",
      "tier": "B",
      "retrieved": "2026-11-29",
      "year": null,
@@ -59,9 +49,14 @@
      "name": "MMAmania",
      "checked": "2026-11-29",
      "url": "https://www.mmamania.com/21753941/jack-hermansson-fighter-breakdown-strengths-weaknesses-marvin-vettori-ufc-vegas-16-espn-mma"
+    },
+    {
+     "name": "Sherdog",
+     "checked": "2026-12-02",
+     "url": "https://www.sherdog.com/news/articles/5-Defining-Moments-Jack-Hermansson-192537"
     }
    ],
-   "note": "Sherdog and MMAmania say he began Greco-Roman wrestling aged nine; UFC says he wrestled for ten years. No wrestling title found."
+   "note": "UFC says he wrestled for ten years before MMA in 2008. The age-nine Greco-Roman start is training only, so that claim was removed. No wrestling title found."
   },
   "grappling": {
    "status": "unknown",
@@ -185,6 +180,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

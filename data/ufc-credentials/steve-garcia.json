@@ -9,8 +9,8 @@
   "note": "Steve Garcia, UFC featherweight; full name Estevan M. Garcia Jr. Identity matches UFC athlete page and Wikipedia."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -81,37 +81,27 @@
      "source_url": "https://www.ufc.com/athlete/steve-garcia",
      "source_name": "UFC",
      "tier": "B",
-     "retrieved": "2026-11-29",
+     "retrieved": "2026-12-02",
      "year": null,
      "level": "other",
      "level_note": "IKF amateur kickboxing title, super lightweight 145 lb; scope (national or international) not stated in source.",
+     "audit": "confirmed",
      "display": "sourced"
-    },
-    {
-     "text": "Garcia trained in kickboxing at Luttrell's MMA before moving to Jackson-Wink MMA Academy.",
-     "source_url": "https://en.wikipedia.org/wiki/Steve_Garcia",
-     "source_name": "Wikipedia",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "other",
-     "level_note": "Training only; supports kickboxing background, not the title itself.",
-     "display": "claimed"
     }
    ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/steve-garcia"
     },
     {
      "name": "Wikipedia",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://en.wikipedia.org/wiki/Steve_Garcia"
     }
    ],
-   "note": "Single Tier B source for the IKF title; no second source or IKF record found. Year and geographic scope of the title are unstated. UFC wording from a search snippet; page not opened directly."
+   "note": "Single Tier B source for the IKF title; no second source or IKF record found. Year and geographic scope of the title are unstated. UFC page opened directly 2026-12-02. Kickboxing training at Luttrell's MMA was training only, so that claim was removed under Ruling 3."
   },
   "boxing": {
    "status": "unknown",
@@ -178,8 +168,33 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
+  },
+  {
+   "pass": 3,
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:15:02.095Z"
   }
  ],
+ "audit": {
+  "pass": 3,
+  "model": "claude-sonnet-5-5",
+  "at": "2026-12-01T20:15:02.095Z",
+  "date": "2026-12-02",
+  "sampled": true,
+  "hasTierA": false,
+  "confirmed": 1,
+  "partial": 0,
+  "refuted": 0,
+  "unreachable": 0,
+  "audited": 1
+ },
+ "rejected_claims": [],
  "validation": {
   "dropped": [],
   "adjustments": []

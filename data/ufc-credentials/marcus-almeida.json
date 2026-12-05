@@ -9,32 +9,17 @@
   "note": "Marcus Vinicius Oliveira de Almeida, 'Buchecha', Brazilian heavyweight, born 8 Jan 1990 in Santos, Checkmat / American Top Team."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
-   "status": "claimed",
-   "levels": [
-    "other"
-   ],
-   "claims": [
-    {
-     "text": "Wrestling training at American Top Team as part of MMA preparation",
-     "source_url": "https://www.onefc.com/features/building-buchecha-how-marcus-almeida-forged-his-legendary-grappling-game/",
-     "source_name": "ONE FC",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "other",
-     "level_note": "Training-only; no wrestling competition credential found",
-     "display": "sourced"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC",
@@ -43,11 +28,11 @@
     },
     {
      "name": "ONE FC",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.onefc.com/features/building-buchecha-how-marcus-almeida-forged-his-legendary-grappling-game/"
     }
    ],
-   "note": "Training-only wrestling; filed as claimed pending the owner's ruling on training-only claims. ONE FC page re-opened at ingest and confirms he trains wrestling."
+   "note": "Trains wrestling at American Top Team as part of MMA preparation; training only, no competition result, so the claim was removed under Ruling 3 (re-checked 2026-12-02)."
   },
   "grappling": {
    "status": "verified",
@@ -250,6 +235,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

@@ -6,11 +6,11 @@
  "name": "Diyar Nurgozhay",
  "identity": {
   "status": "confirmed",
-  "note": "Diyar Nurgozhay, Kazakh UFC light heavyweight; pro MMA since 2017, former Eagle FC light heavyweight champion; UFC debut March 2025. Pankration and hand-to-hand titles have no slot; Luke to rule."
+  "note": "Diyar Nurgozhay, Kazakh UFC light heavyweight; pro MMA since 2017, former Eagle FC light heavyweight champion; UFC debut March 2025. Pankration and hand-to-hand titles now filed under other_titles per Ruling 1."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -82,9 +82,14 @@
     {
      "name": "Wikipedia - no article found",
      "checked": "2026-11-29"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/diyar-nurgozhay"
     }
    ],
-   "note": "No kickboxing bout, record or title found. A staging-site bio credits a national Muay Thai championship; Muay Thai is not mapped into kickboxing and that source was not used."
+   "note": "No kickboxing bout, record or title found. A secondary outlet credits a national Muay Thai title, but the UFC profile does not mention Muay Thai and that source was not opened; not filed."
   },
   "boxing": {
    "status": "unknown",
@@ -138,6 +143,32 @@
    "note": "No sambo rank, bout or result found."
   }
  },
+ "other_titles": [
+  {
+   "title": "World champion in pankration",
+   "body": "pankration",
+   "source_url": "https://www.ufc.com/athlete/diyar-nurgozhay",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  },
+  {
+   "title": "Three-time Kazakhstan champion in hand-to-hand combat",
+   "body": "hand-to-hand combat",
+   "source_url": "https://www.ufc.com/athlete/diyar-nurgozhay",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  },
+  {
+   "title": "International Master of Sport in pankration",
+   "body": "pankration",
+   "source_url": "https://www.ufc.com/athlete/diyar-nurgozhay",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -148,6 +179,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

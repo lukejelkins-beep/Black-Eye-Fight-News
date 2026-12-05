@@ -9,8 +9,8 @@
   "note": "Asu Abaiuly Almabayev, born 25 January 1994, Kazakhstan, UFC flyweight, 'Zulfikar', DAR Pro Team. A low-quality source gave 1 Oct 1993 as DOB; Wikipedia and UFC agree on 25 Jan 1994."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -20,20 +20,9 @@
   "wrestling": {
    "status": "claimed",
    "levels": [
-    "youth",
     "pro"
    ],
    "claims": [
-    {
-     "text": "Began training in wrestling at age five in Kazakhstan before moving to Almaty.",
-     "source_url": "https://en.wikipedia.org/wiki/Asu_Almabayev",
-     "source_name": "Wikipedia",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "youth",
-     "display": "claimed"
-    },
     {
      "text": "Competed in a professional freestyle wrestling bout at RAF 12 on 22 August 2026, losing 10-0 to Johnni DiJulius.",
      "source_url": "https://www.realamericanfreestyle.com/athletes/asu-almabayev",
@@ -53,7 +42,7 @@
     },
     {
      "name": "Wikipedia",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://en.wikipedia.org/wiki/Asu_Almabayev"
     },
     {
@@ -62,7 +51,7 @@
      "url": "https://www.realamericanfreestyle.com/athletes/asu-almabayev"
     }
    ],
-   "note": "Youth training only plus one pro freestyle bout, lost. No wrestling title or national-team record found."
+   "note": "Began wrestling training at age five (training only, noted here, not a claim). One pro freestyle bout, lost. No wrestling title or national-team record found."
   },
   "grappling": {
    "status": "claimed",
@@ -246,6 +235,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

@@ -9,8 +9,8 @@
   "note": "Kaan Ofli, 'Genghis', Australian UFC featherweight; TUF 32 finalist; former HEX and Bushido featherweight champion; BJJ coach at Absolute MMA and in Bali."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [],
  "disciplines": {
@@ -77,9 +77,14 @@
      "name": "Absolute MMA coaches page",
      "checked": "2026-11-29",
      "url": "https://absolutemma.com.au/our-team/"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/kaan-ofli"
     }
    ],
-   "note": "Muay Thai experience is not mapped into kickboxing; no kickboxing title, rank or bout record found."
+   "note": "Re-checked 2026-12-02: no Muay Thai title, rank or bout on the UFC page or Absolute MMA coaches page, so no kickboxing claim. Muay Thai experience is training only."
   },
   "boxing": {
    "status": "unknown",
@@ -179,6 +184,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

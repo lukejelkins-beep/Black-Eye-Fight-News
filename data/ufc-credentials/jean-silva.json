@@ -9,8 +9,8 @@
   "note": "UFC athlete page: Jean 'Lord' Silva, Brazilian featherweight from Foz do Iguacu, born 13 Dec 1996. Wikipedia: Jackson Jean da Silva, same birth date/place, 18-3 pro MMA."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -104,34 +104,9 @@
    "note": "No background; JudoInside not searched."
   },
   "kickboxing": {
-   "status": "claimed",
-   "levels": [
-    "other"
-   ],
-   "claims": [
-    {
-     "text": "Muay Thai in his youth in Foz do Iguacu gave him the striking base he carried into MMA.",
-     "source_url": "https://en.wikipedia.org/wiki/Jean_Silva",
-     "source_name": "Wikipedia",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "other",
-     "level_note": "Muay Thai training background; no fight record, titles or dates found",
-     "display": "claimed"
-    },
-    {
-     "text": "Another bio profile also traces his striking foundation to early Muay Thai training.",
-     "source_url": "https://theconwaybulletin.com/fighter/jean-silva/",
-     "source_name": "The Conway Bulletin",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "other",
-     "level_note": "Muay Thai training background; no fight record, titles or dates found",
-     "display": "claimed"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -226,6 +201,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

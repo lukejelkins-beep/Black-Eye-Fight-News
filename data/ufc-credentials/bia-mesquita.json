@@ -9,8 +9,8 @@
   "note": "Full name Beatriz de Oliveira Mesquita, born 7 Apr 1991 in Rio de Janeiro. UFC page uses Bia Mesquita; Wikipedia uses Beatriz Mesquita. Same person."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -142,17 +142,6 @@
      "level": "other",
      "level_note": "Medalled in several youth judo competitions before age 12; no belt, rank or named event found",
      "display": "claimed"
-    },
-    {
-     "text": "Trained in judo as well as BJJ, wrestling and swimming from childhood.",
-     "source_url": "https://en.wikipedia.org/wiki/Beatriz_Mesquita",
-     "source_name": "Wikipedia",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "other",
-     "level_note": "Childhood judo training; no belt, rank or named event found",
-     "display": "claimed"
     }
    ],
    "sources_checked": [
@@ -163,16 +152,16 @@
     },
     {
      "name": "Wikipedia",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://en.wikipedia.org/wiki/Beatriz_Mesquita"
     },
     {
      "name": "BJJ Heroes",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.bjjheroes.com/bjj-fighters/beatriz-mesquita"
     }
    ],
-   "note": "Childhood judo only; no senior judo record, belt or IJF/JudoInside profile found."
+   "note": "Childhood judo: medalled in several competitions from age nine to 12; no senior judo record, belt or IJF/JudoInside profile found."
   },
   "kickboxing": {
    "status": "unknown",
@@ -316,6 +305,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {
