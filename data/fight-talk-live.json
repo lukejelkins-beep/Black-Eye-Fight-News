@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-05T07:29:21.800Z",
-  "checkedAt": "2026-12-05T07:29:21.800Z",
-  "updatedAt": "2026-12-05T05:23:53Z",
+  "attemptedAt": "2026-12-05T08:37:06.531Z",
+  "checkedAt": "2026-12-05T08:37:06.531Z",
+  "updatedAt": "2026-12-05T06:13:12Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 4,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 4,
+      "checked": 6,
       "failed": 0,
-      "configured": 4,
-      "message": "4 of 4 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 27,
+      "configured": 34,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 39,
+      "configured": 36,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 2,
+      "configured": 1,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,22 +55,46 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 3,
+    "batchIndex": 4,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Threads": 12,
-      "X": 27,
-      "Instagram": 39,
-      "Bluesky": 4,
-      "Reddit": 2
+      "Instagram": 36,
+      "X": 34,
+      "Bluesky": 6,
+      "Threads": 7,
+      "Reddit": 1
     },
-    "directlyChecked": 4,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3vnlmyk2s2k",
+      "cid": "bafyreihukteixi2buaa36spsp5vvqx7qaayehvcpajdnwunilxj56q2o7a",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Despite Tyson Fury and Anthony Joshua being in questionable form, one of them could be crowned a three-time world heavyweight champion following the WBA's decision to demote Murat Gassiev.\n\nUnless there's a draw or no contest, Fury or Joshua will join an elite club of heavyweight champions. 🥊🇬🇧",
+      "postedAt": "2026-12-05T06:13:12Z",
+      "date": "5 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3vnlmyk2s2k",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3vkthn6qm2i",
       "cid": "bafyreihcbdtwod73gmfha7l5adazdduymks2e22olnnbvrlhbu5bl6mohu",
@@ -96,6 +120,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3vjpxhqvi2z",
+      "cid": "bafyreia7uekt4dyrpmztyjdkwklrjg6b2paich7oqnx7dmypeysrzj7xm4",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "UFC Saudi Arabia Results: Adesanya vs. Kopylov www.mmafighting.com/ufc/524574/u...",
+      "postedAt": "2026-12-05T05:04:01.086947Z",
+      "date": "5 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3vjpxhqvi2z",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n3ve3r3ul22e",
       "cid": "bafyreibvxpxnkwpnzgslrqsa73x64fydyzm3wkxexguuropixuj3ccwgfu",
       "platform": "Bluesky",
@@ -117,6 +165,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-05T03:43:48.105Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3vd4ghuub2q",
+      "cid": "bafyreictg7jjtqv6myd7sqsewd22uxrq2l2qzb5gvnjuxhzularpewalby",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "David Benavidez wants the IBF to install him as mandatory challenger to Jai Opetaia, allowing him to challenge the champion or fight for the vacant cruiserweight title in May. 🥊",
+      "postedAt": "2026-12-05T03:05:44Z",
+      "date": "5 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3vd4ghuub2q",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -168,6 +240,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3v45h7fzq2j",
+      "cid": "bafyreidexbnnj3mnv3l3uysjgc4w3o4ko5dzj4zbvxd2sdimrh6p4mgvja",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Modestino Rodrigues sharing UFC Saudi Arabia card with one of the men that inspired him to fight MMA www.mmafighting.com/ufc/524163/m...",
+      "postedAt": "2026-12-05T01:01:00.640147Z",
+      "date": "5 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3v45h7fzq2j",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3uyuku6rc2p",
       "cid": "bafyreibfdokitqotafyl7ydbqddghuovtna25n3fjrdsuqou36zszxshue",
       "platform": "Bluesky",
@@ -188,7 +284,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -260,7 +356,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -332,7 +428,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -356,7 +452,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -404,7 +500,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -452,7 +548,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -500,7 +596,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -524,7 +620,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -548,7 +644,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -569,10 +665,10 @@
       "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
       "engagement": {
         "likes": 0,
-        "comments": 0,
+        "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -596,7 +692,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -620,7 +716,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -644,7 +740,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -672,30 +768,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3u637gwv22z",
-      "cid": "bafyreicmsb3xnguqfchiffbqmxw23koiatjsodiclayyi37wvkir5sawl4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Israel Adesanya ‘a lot happier’ in his new training camp ahead of UFC Saudi Arabia: ‘I know it’s working’ www.mmafighting.com/ufc/524281/i...",
-      "postedAt": "2026-12-04T16:02:52.723308Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3u637gwv22z",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3u4ezbeo42k",
       "cid": "bafyreigq6dvvupglgi3jsoz7pfyckrtcx44p7wxaon3dvwg6gpt2xxorhi",
       "platform": "Bluesky",
@@ -716,31 +788,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3u4dxonrf2i",
-      "cid": "bafyreifbfhwnenoyptnitsdtholngszzu7he4dmpenj4tbvkstudvqcuw4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "‘It was so loud’: Watch UFC BJJ match end with leg-snapping submission www.mmafighting.com/ufc/524519/i...",
-      "postedAt": "2026-12-04T15:32:00.367473Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3u4dxonrf2i",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -788,7 +836,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -836,31 +884,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3tql2nfwo2v",
-      "cid": "bafyreicdfug4ene2bftwvxjk2a22z2zsszry4vqbswxuumiwdypsf3gcxe",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Ryan Garcia has revealed his fight with Teofimo Lopez could be scrapped despite an agreement to meet on February 6.\n\nGarcia was ready to announce the fight but confirmed circumstances beyond his control have put the announcement on hold. 🥊\n\nLopez has a WBA mandatory due. 👑",
-      "postedAt": "2026-12-04T12:01:14Z",
-      "date": "4 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3tql2nfwo2v",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
+      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -885,30 +909,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-05T03:43:48.105Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3sdvatcol2h",
-      "cid": "bafyreihxuzfkpnn4tjvfbsc6i5ebqrrtcvja6w237m4goivo4vkcyhzyni",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Final face-off complete! 🥊\n\nUnified WBA and WBO champion David Benavidez went eye-to-eye with WBC titleholder Michał Cieślak in Arizona ahead of Saturday night’s cruiserweight unification clash.\n\nThree world titles on the line. 👑👑👑",
-      "postedAt": "2026-12-03T22:41:38Z",
-      "date": "4 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3sdvatcol2h",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-05T00:45:33.276Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
