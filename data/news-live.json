@@ -1,6 +1,6 @@
 {
-  "attemptedAt": "2026-12-04T23:57:28.160330+00:00",
-  "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00",
+  "attemptedAt": "2026-12-05T01:26:42.845272+00:00",
+  "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00",
   "sources": [
     {
       "name": "World Boxing News",
@@ -8,7 +8,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.worldboxingnews.com/feed/",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "MMA Fighting",
@@ -16,7 +16,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmafighting.com/rss/index.xml",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "MMA Junkie",
@@ -24,7 +24,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Ammajunkie.usatoday.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "Sherdog",
@@ -32,7 +32,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.sherdog.com/rss/news.xml",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "UFC",
@@ -40,7 +40,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.ufc.com/rss/news",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "ONE MMA",
@@ -48,7 +48,7 @@
       "ok": true,
       "items": 4,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "ONE Submission Grappling",
@@ -60,16 +60,18 @@
     {
       "name": "Cage Warriors",
       "sport": "mma",
-      "ok": false,
-      "lastSuccessfulAt": "2026-12-04T21:55:54.622271+00:00",
-      "error": "cagewarriors.com: HTTP Error 403: Forbidden | www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "ok": true,
+      "items": 9,
+      "feedUrl": "https://www.bing.com/news/search?q=site%3Acagewarriors.com&format=rss&setmkt=en-US",
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "RIZIN",
       "sport": "mma",
-      "ok": false,
-      "lastSuccessfulAt": "2026-12-04T22:57:50.265528+00:00",
-      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "ok": true,
+      "items": 3,
+      "feedUrl": "https://www.bing.com/news/search?q=site%3Ajp.rizinff.com&format=rss&setmkt=en-US",
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "KSW",
@@ -77,14 +79,14 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Akswmma.com%2Fen&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "ADCC",
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "adcombat.com: No recent, source-verified articles | www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "error": "adcombat.com: No recent, source-verified articles | www.bing.com: No recent, source-verified articles"
     },
     {
       "name": "NCAA Division I Wrestling",
@@ -92,14 +94,14 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.ncaa.com/news/wrestling-men/d1/rss.xml",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "NCAA Division II Wrestling",
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.ncaa.com: No recent, source-verified articles | www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "error": "www.ncaa.com: No recent, source-verified articles | www.bing.com: No recent, source-verified articles"
     },
     {
       "name": "NCAA Division III Wrestling",
@@ -113,7 +115,7 @@
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "error": "www.bing.com: No recent, source-verified articles"
     },
     {
       "name": "IBJJF",
@@ -128,7 +130,7 @@
       "ok": true,
       "items": 4,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Aflograppling.com%2Farticles&format=rss",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "Real American Freestyle",
@@ -150,7 +152,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.onefc.com/category/live-results/feed/",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "Bloody Elbow",
@@ -158,7 +160,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bloodyelbow.com/feed",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "MMA Weekly",
@@ -166,7 +168,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmaweekly.com/feed",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "GracieMag",
@@ -174,7 +176,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.graciemag.com/feed/",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "D3 Wrestle",
@@ -182,7 +184,7 @@
       "ok": true,
       "items": 7,
       "feedUrl": "https://d3wrestle.com/feed",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "BoxingScene",
@@ -190,7 +192,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingscene.com/feed",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "BBC Sport Boxing",
@@ -198,7 +200,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://feeds.bbci.co.uk/sport/boxing/rss.xml",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "Boxing News 24",
@@ -206,7 +208,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingnews24.com/feed/",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "Boxing Insider",
@@ -214,7 +216,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxinginsider.com/feed/",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "The Guardian Boxing",
@@ -222,7 +224,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.theguardian.com/sport/boxing/rss",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "BBC Sport MMA",
@@ -230,7 +232,7 @@
       "ok": true,
       "items": 5,
       "feedUrl": "https://www.bbc.co.uk/sport/mixed-martial-arts/rss.xml",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "MMA News",
@@ -238,33 +240,84 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmanews.com/feed",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "lastSuccessfulAt": "2026-12-05T01:26:42.845272+00:00"
     },
     {
       "name": "Cageside Press",
       "sport": "mma",
-      "ok": true,
-      "items": 10,
-      "feedUrl": "https://www.cagesidepress.com/feed/",
-      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00"
+      "ok": false,
+      "lastSuccessfulAt": "2026-12-04T23:57:28.160330+00:00",
+      "error": "www.cagesidepress.com: HTTP Error 503: Service Unavailable"
     }
   ],
   "articles": [
     {
-      "id": "3f95be4c04eb5b2bd6cf",
-      "title": "Adam Azim beats Gabriel Valenzuela to approach title shot",
-      "url": "https://www.boxingscene.com/articles/adam-azim-beats-gabriel-valenzuela-to-approach-title-shot",
-      "source": "BoxingScene",
+      "id": "daf4f331ec295a66056e",
+      "title": "Adam Azim Drops Gabriel Gollaz Valenzuela, Sweeps Cards in IBF Eliminator",
+      "url": "https://www.boxingnews24.com/2026/12/adam-azim-drops-gabriel-gollaz-valenzuela-sweeps-cards-in-ibf-eliminator/",
+      "source": "Boxing News 24",
       "sport": "boxing",
-      "publishedAt": "2026-12-04T23:30:26+00:00",
-      "score": 3,
-      "image": null,
-      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
+      "publishedAt": "2026-12-05T01:03:08+00:00",
+      "score": 0,
+      "image": {
+        "url": "https://www.boxingnews24.com/wp-content/uploads/2026/12/Adam-Azim-vs-Valenzuela5.jpg",
+        "alt": "Article image: Adam Azim Drops Gabriel Gollaz Valenzuela, Sweeps Cards in IBF Eliminator",
+        "credit": "",
+        "sourceUrl": "https://www.boxingnews24.com/2026/12/adam-azim-drops-gabriel-gollaz-valenzuela-sweeps-cards-in-ibf-eliminator/",
+        "kind": "publisher",
+        "checkedAt": "2026-12-05T01:26:42.845272+00:00"
+      },
+      "summaryCheckedAt": "2026-12-05T01:26:42.845272+00:00",
+      "summaryQualityVersion": 3,
+      "firstSeenAt": "2026-12-05T01:26:42.845272+00:00",
+      "coverage": 2,
+      "alsoCoveredBy": [
+        "BoxingScene"
+      ]
+    },
+    {
+      "id": "ad501b712a9ac32113a5",
+      "title": "Modestino Rodrigues sharing UFC Saudi Arabia card with one of the men that inspired him to fight MMA",
+      "url": "https://www.mmafighting.com/ufc/524163/modestino-rodrigues-sharing-ufc-saudi-arabia-card-with-one-of-the-men-that-inspired-him-to-fight-mma",
+      "source": "MMA Fighting",
+      "sport": "mma",
+      "publishedAt": "2026-12-05T01:00:00+00:00",
+      "score": 1,
+      "image": {
+        "url": "https://platform.mmafighting.com/wp-content/uploads/sites/109/2026/12/gettyimages-2293083932.jpg?quality=90&strip=all&crop=0,0,100,100&w=640",
+        "alt": "Article image: Modestino Rodrigues sharing UFC Saudi Arabia card with one of the men that inspired him to fight MMA",
+        "credit": "Photo by Chris Unger/Zuffa LLC",
+        "sourceUrl": "https://www.mmafighting.com/ufc/524163/modestino-rodrigues-sharing-ufc-saudi-arabia-card-with-one-of-the-men-that-inspired-him-to-fight-mma",
+        "kind": "publisher",
+        "checkedAt": "2026-12-05T01:26:42.845272+00:00"
+      },
+      "summaryCheckedAt": "2026-12-05T01:26:42.845272+00:00",
       "summaryQualityVersion": 3,
       "summaryPoints": [
-        "Azim moved closer to a world title shot with an impressive unanimous decision victory over Valenzuela on Friday at London's Copper Box Arena"
+        "Modestino Rodrigues scored knockouts in every single one of his MMA wins, and part of that is thanks to UFC Saudi Arabia headliner Israel Adesanya.",
+        "5, just hours before “The Last Stylebender” meets last-minute replacement Roman Kopylov.",
+        "Despite that impressive knockout record, and the fact he’s trained by a former Alex Pereira coach in Vinicius Reviravolta, kickboxing wasn’t his original door into the combat sports world."
       ],
-      "firstSeenAt": "2026-12-04T23:57:28.160330+00:00",
+      "firstSeenAt": "2026-12-05T01:26:42.845272+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "4e590a3e683794ff0211",
+      "title": "Martial arts legend Sam Greco reveals how signing to WCW landed him star role in 2002’s Scooby Doo",
+      "url": "https://bloodyelbow.com/2026/12/04/martial-arts-legend-sam-greco-reveals-how-signing-to-wcw-landed-him-star-role-in-2002s-scooby-doo/",
+      "source": "Bloody Elbow",
+      "sport": "mma",
+      "publishedAt": "2026-12-05T01:00:00+00:00",
+      "score": 0,
+      "image": null,
+      "summaryCheckedAt": "2026-12-05T01:26:42.845272+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Sam Greco explained the story of how he was cast as the villainous wrestler Zarkos.",
+        "Many may know him, albeit behind a mask, as one of the villains in the 2002 Scooby Doo movie, which only came around due to the project’s first choice being unavailable.",
+        "He explained, while in attendance for the SENSHI 34 heavyweight Grand Prix as one of the coaches, that both intertwine with each other."
+      ],
+      "firstSeenAt": "2026-12-05T01:26:42.845272+00:00",
       "coverage": 1
     },
     {
@@ -276,13 +329,13 @@
       "publishedAt": "2026-12-04T23:27:38+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Dana White’s efforts to avoid a leak have been unsuccessful as eagle-eyed fans managed to spot a few big fights for their February card.",
         "On February 27 next year, the octagon will return to Orlando, Florida for UFC 337 at the KIA Center.",
         "It looks as though they are planning to deliver a massive card, with viewers noticing some big names on the famous matchmaking board during an episode of The Resilient Show ."
       ],
+      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T23:57:28.160330+00:00",
       "coverage": 1,
       "fighterImage": {
@@ -301,13 +354,13 @@
       "publishedAt": "2026-12-04T23:00:17+00:00",
       "score": 5,
       "image": null,
-      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Russ Millions finally got the chance to make his ring debut tonight against rival Kirky tonight after weeks of obstacles, and landed a debut win on the scorecards.",
         "It had appeared that circumstances would keep the two rappers from throwing hands over the past few weeks as multiple issues got in their way.",
         "The initial fight last month was cancelled minutes before their ring walks when Tommy Robinson and Mo Deen started a brawl that forced the event to be evacuated."
       ],
+      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T23:57:28.160330+00:00",
       "coverage": 1
     },
@@ -327,18 +380,18 @@
         "kind": "publisher",
         "checkedAt": "2026-12-04T23:57:28.160330+00:00"
       },
-      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Plus, the co-main event features a five-round welterweight scrap between Ian Machado Garry and Yaroslav Amosov in a bout with possible title implications for 170 pounds.",
         "Join MMA Fighting’s Jed Meshew and Alexander K.",
         "Lee as they break down all the big matchups and biggest storylines ahead of UFC Saudi Arabia."
       ],
+      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T23:57:28.160330+00:00",
       "coverage": 6,
       "alsoCoveredBy": [
         "BBC Sport MMA",
-        "Cageside Press",
+        "Bloody Elbow",
         "MMA Junkie",
         "Sherdog",
         "UFC"
@@ -353,11 +406,11 @@
       "publishedAt": "2026-12-04T22:58:42+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Vargas is already eyeing 140lbs belt holders, but the 2025 Prospect of the Year first has a consequential matchup with Juarez on Saturday"
       ],
+      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T23:57:28.160330+00:00",
       "coverage": 1
     },
@@ -487,10 +540,7 @@
       "summaryCheckedAt": "2026-12-04T21:55:54.622271+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T21:55:54.622271+00:00",
-      "coverage": 2,
-      "alsoCoveredBy": [
-        "Boxing News 24"
-      ]
+      "coverage": 1
     },
     {
       "id": "ff041c8fd6f99b35c79b",
@@ -872,6 +922,25 @@
         "BoxingScene",
         "MMA Junkie"
       ]
+    },
+    {
+      "id": "800ddfeea8df2e35ae7f",
+      "title": "Bare-knuckle boxer Janusz Magdon dies after convulsing in ring from body shot",
+      "url": "https://mmajunkie.usatoday.com/story/sports/boxing/2026/12/04/gromda-27-bare-knuckle-boxer-janusz-magdon-dies-body-shot/93093354007/",
+      "source": "MMA Junkie",
+      "sport": "mma",
+      "publishedAt": "2026-12-04T16:25:00+00:00",
+      "score": 0,
+      "sourceMethod": "Bing News indexed MMA Junkie original",
+      "timeBasis": "Bing News feed timestamp",
+      "image": null,
+      "summaryCheckedAt": "2026-12-05T01:26:42.845272+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Tragedy struck a Polish bare-knuckle boxing event Friday after heavyweight fighter Janusz Magdon died from injuries sustained in his bout."
+      ],
+      "firstSeenAt": "2026-12-05T01:26:42.845272+00:00",
+      "coverage": 1
     },
     {
       "id": "f80e53e9fb863424312e",
@@ -1755,10 +1824,7 @@
       "summaryCheckedAt": "2026-12-04T03:22:54.022604+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T03:22:54.022604+00:00",
-      "coverage": 2,
-      "alsoCoveredBy": [
-        "MMA Junkie"
-      ]
+      "coverage": 1
     },
     {
       "id": "5fba73b7936ea688dd0c",
@@ -4492,11 +4558,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-04T21:55:54.622271+00:00"
       },
-      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Alex Pereira says he would gladly wait if Tom Aspinall is cleared for the next heavyweight title shot, as long as he beats Sergei Pavlovich at UFC 335 first."
       ],
+      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-02T20:40:56.664447+00:00",
       "coverage": 1
     },
@@ -4674,11 +4740,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-04T11:47:59.886251+00:00"
       },
-      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Fran Hennessy will fight unbeaten Johanna Wonyou on Friday at the Copper Box Arena in London."
       ],
+      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-03T10:45:54.394594+00:00",
       "coverage": 1
     },
@@ -5254,12 +5320,12 @@
       "publishedAt": "2026-12-01T19:08:00+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Emmanuel (MA) @ Hunter Johns Hopkins @ Elizabethtown Augustana (IL) @ Ill.",
         "Wesleyan Saturday 12/05 UW-Stevens Point and UW-Oshkosh Triangular, WI Elmhurst @ Millikin Luther @ UW-Stevens Point UW-Oshkosh @ UW-Stevens Point Gannon @ CWRU UW-Eau Claire @ UW-Whitewater Blackburn @ Westminster (MO)"
       ],
+      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
       "coverage": 1
     },
@@ -5390,7 +5456,7 @@
       "publishedAt": "2026-12-01T18:09:08+00:00",
       "score": 1,
       "image": null,
-      "summaryCheckedAt": "2026-12-04T11:47:59.886251+00:00",
+      "summaryCheckedAt": "2026-12-05T01:26:42.845272+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
       "coverage": 1,
@@ -5440,7 +5506,7 @@
         "kind": "publisher",
         "checkedAt": "2026-12-02T18:33:11.620013+00:00"
       },
-      "summaryCheckedAt": "2026-12-04T12:55:49.062082+00:00",
+      "summaryCheckedAt": "2026-12-05T01:26:42.845272+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T18:31:00.378764+00:00",
       "coverage": 1
@@ -5847,7 +5913,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-04T12:55:49.062082+00:00",
+      "summaryCheckedAt": "2026-12-05T01:26:42.845272+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
       "coverage": 1,
@@ -5963,7 +6029,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-04T12:55:49.062082+00:00",
+      "summaryCheckedAt": "2026-12-05T01:26:42.845272+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T18:31:00.378764+00:00",
       "coverage": 1,
@@ -6123,12 +6189,12 @@
         "kind": "publisher",
         "checkedAt": "2026-12-04T14:24:15.508488+00:00"
       },
-      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Anthony Joshua's former head teacher kept using a word in assemblies - 'stickability'.",
         "The boxer did not seem to be listening at the time, but it has become clear he was."
       ],
+      "summaryCheckedAt": "2026-12-04T23:57:28.160330+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T06:54:12.635300+00:00",
       "coverage": 1
     },
@@ -6762,73 +6828,6 @@
       "summaryPoints": [
         "Manny Pacquiao joins CSI Sports in a multiyear pact, with exhibitions and pro bouts against ring legends ahead as the icon nears his 48th birthday."
       ]
-    },
-    {
-      "id": "cf2f94e28c20b263af4d",
-      "title": "Israel Adesanya Tunes Out The Noise Despite Four Straight Losses",
-      "url": "https://www.mmanews.com/article/israel-adesanya-tunes-out-noise-despite-four-straight-losses",
-      "source": "MMA News",
-      "sport": "mma",
-      "publishedAt": "2026-11-30T20:12:37+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://media.mmanews.com/uploads/2026/10/Israel-Adesanya-.jpg",
-        "alt": "Article image: Israel Adesanya Tunes Out The Noise Despite Four Straight Losses",
-        "credit": "",
-        "sourceUrl": "https://www.mmanews.com/article/israel-adesanya-tunes-out-noise-despite-four-straight-losses",
-        "kind": "publisher",
-        "checkedAt": "2026-12-04T14:24:15.508488+00:00"
-      },
-      "summaryPoints": [
-        "Israel Adesanya says he feels no pressure to prove anything to anyone as he looks to snap a four-fight skid against Shara Magomedov at UFC Saudi Arabia."
-      ],
-      "summaryCheckedAt": "2026-12-04T21:55:54.622271+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T02:24:23.107622+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "4b64fc728f0535162017",
-      "title": "Dustin Poirier Compares Yaroslav Amosov To Khabib Nurmagomedov",
-      "url": "https://www.mmanews.com/article/dustin-poirier-compares-yaroslav-amosov-khabib-nurmagomedov",
-      "source": "MMA News",
-      "sport": "mma",
-      "publishedAt": "2026-11-30T20:12:27+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://media.mmanews.com/uploads/2025/08/Dustin-Poirier-as-desk-analyst.jpg",
-        "alt": "Article image: Dustin Poirier Compares Yaroslav Amosov To Khabib Nurmagomedov",
-        "credit": "",
-        "sourceUrl": "https://www.mmanews.com/article/dustin-poirier-compares-yaroslav-amosov-khabib-nurmagomedov",
-        "kind": "publisher",
-        "checkedAt": "2026-12-04T14:24:15.508488+00:00"
-      },
-      "summaryPoints": [
-        "Dustin Poirier picked ATT teammate Yaroslav Amosov to beat Ian Machado Garry at UFC Saudi Arabia, saying his grappling makes him more like Khabib than Islam."
-      ],
-      "summaryCheckedAt": "2026-12-04T21:55:54.622271+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T02:24:23.107622+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "0728618b9c182f2e0435",
-      "title": "d3wrestle.com 2026-2027 Rankings #4",
-      "url": "https://www.d3wrestle.com/d3wrestle-com-2026-2027-rankings-4/?utm_source=rss&utm_medium=rss&utm_campaign=d3wrestle-com-2026-2027-rankings-4",
-      "source": "D3 Wrestle",
-      "sport": "grappling",
-      "publishedAt": "2026-11-30T20:10:55+00:00",
-      "score": 0,
-      "image": null,
-      "summaryPoints": [
-        "John’s Pascoe Albion Strianese Williams Tamai Wilkes West Central 141 lbs 1.",
-        "Vincent Sanders Coast Guard Shelley Baldwin Wallace 157 lbs 1.",
-        "Cady La Crosse Contender Cariveau Stevens Point Composto Gettysburg Lichter St."
-      ],
-      "summaryCheckedAt": "2026-11-30T20:52:36.393107+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-11-30T20:52:36.393107+00:00",
-      "coverage": 1
     }
   ],
   "resultReports": [
@@ -6850,10 +6849,8 @@
         "checkedAt": "2026-12-04T23:57:28.160330+00:00"
       },
       "firstSeenAt": "2026-12-04T23:57:28.160330+00:00",
-      "coverage": 5,
+      "coverage": 3,
       "alsoCoveredBy": [
-        "Cageside Press",
-        "MMA Fighting",
         "MMA Weekly",
         "UFC"
       ]
@@ -7417,13 +7414,13 @@
     }
   ],
   "leads": {
-    "newest": "https://www.boxingscene.com/articles/adam-azim-beats-gabriel-valenzuela-to-approach-title-shot",
+    "newest": "https://www.boxingnews24.com/2026/12/adam-azim-drops-gabriel-gollaz-valenzuela-sweeps-cards-in-ibf-eliminator/",
     "mostCovered": "https://www.mmafighting.com/ufc/524579/ufc-saudi-arabia-preview-show-can-israel-adesanya-stop-the-slide-against-a-short-notice-roman-kopylov"
   },
   "deduplication": {
-    "checkedAt": "2026-12-04T23:57:28.160330+00:00",
-    "removedArticles": 27,
-    "removedResultReports": 4,
+    "checkedAt": "2026-12-05T01:26:42.845272+00:00",
+    "removedArticles": 26,
+    "removedResultReports": 3,
     "examples": [
       {
         "url": "https://www.mmaweekly.com/news/shara-magomedov-out-of-ufc-saudi-arabia-israel-adesanya-gets-new-opponent",
@@ -7434,25 +7431,9 @@
         "reason": "same story"
       },
       {
-        "url": "https://cagesidepress.com/2026/12/03/ufc-saudi-arab-new-headliner-roman-kopylov-israel-adesanya/",
-        "title": "UFC Saudi Arab Gets New Headliner, Israel Adesanya Now Faces Roman Kopylov",
-        "source": "Cageside Press",
-        "keptUrl": "https://www.mmafighting.com/ufc/524579/ufc-saudi-arabia-preview-show-can-israel-adesanya-stop-the-slide-against-a-short-notice-roman-kopylov",
-        "keptTitle": "UFC Saudi Arabia Preview Show: Can Israel Adesanya stop the slide against a short-notice Roman Kopylov?",
-        "reason": "same story"
-      },
-      {
         "url": "https://www.ufc.com/news/roman-kopylov-stepping-in-to-steal-the-show-ufc-saudi-arabia",
         "title": "Roman Kopylov Is Stepping In To Steal The Show",
         "source": "UFC",
-        "keptUrl": "https://www.mmafighting.com/ufc/524579/ufc-saudi-arabia-preview-show-can-israel-adesanya-stop-the-slide-against-a-short-notice-roman-kopylov",
-        "keptTitle": "UFC Saudi Arabia Preview Show: Can Israel Adesanya stop the slide against a short-notice Roman Kopylov?",
-        "reason": "same story"
-      },
-      {
-        "url": "https://www.sherdog.com/news/news/Roman-Kopylovs-teammate-predicts-quick-KO-of-Israel-Adesanya-203853",
-        "title": "Roman Kopylov's teammate predicts quick KO of Israel Adesanya",
-        "source": "Sherdog",
         "keptUrl": "https://www.mmafighting.com/ufc/524579/ufc-saudi-arabia-preview-show-can-israel-adesanya-stop-the-slide-against-a-short-notice-roman-kopylov",
         "keptTitle": "UFC Saudi Arabia Preview Show: Can Israel Adesanya stop the slide against a short-notice Roman Kopylov?",
         "reason": "same story"
@@ -7514,14 +7495,6 @@
         "reason": "same story"
       },
       {
-        "url": "https://www.boxingnews24.com/2026/12/shakur-stevenson-returns-to-matchroom-ahead-of-muratalla-deadline/",
-        "title": "Shakur Stevenson Returns to Matchroom Ahead of Muratalla Deadline",
-        "source": "Boxing News 24",
-        "keptUrl": "https://www.boxinginsider.com/headlines/shakur-stevenson-reportedly-decides-to-sign-with-matchroom-boxing/",
-        "keptTitle": "Shakur Stevenson Reportedly Decides To Sign With Matchroom Boxing",
-        "reason": "same story"
-      },
-      {
         "url": "https://www.boxinginsider.com/headlines/trump-grants-posthumous-pardon-to-joe-louis-over-tax-debt-after-wbc-petition/",
         "title": "Trump Grants Posthumous Pardon to Joe Louis Over Tax Debt After WBC Petition",
         "source": "Boxing Insider",
@@ -7546,11 +7519,35 @@
         "reason": "same story"
       },
       {
+        "url": "https://bloodyelbow.com/2026/12/04/israel-adesanya-vs-roman-kopylov-bloody-elbow-staff-predict-the-ufc-saudi-arabia-main-event/",
+        "title": "Israel Adesanya vs Roman Kopylov: Bloody Elbow staff predict the UFC Saudi Arabia main event",
+        "source": "Bloody Elbow",
+        "keptUrl": "https://www.mmafighting.com/ufc/524579/ufc-saudi-arabia-preview-show-can-israel-adesanya-stop-the-slide-against-a-short-notice-roman-kopylov",
+        "keptTitle": "UFC Saudi Arabia Preview Show: Can Israel Adesanya stop the slide against a short-notice Roman Kopylov?",
+        "reason": "same story"
+      },
+      {
+        "url": "https://www.sherdog.com/news/news/Roman-Kopylovs-teammate-predicts-quick-KO-of-Israel-Adesanya-203853",
+        "title": "Roman Kopylov's teammate predicts quick KO of Israel Adesanya",
+        "source": "Sherdog",
+        "keptUrl": "https://www.mmafighting.com/ufc/524579/ufc-saudi-arabia-preview-show-can-israel-adesanya-stop-the-slide-against-a-short-notice-roman-kopylov",
+        "keptTitle": "UFC Saudi Arabia Preview Show: Can Israel Adesanya stop the slide against a short-notice Roman Kopylov?",
+        "reason": "same story"
+      },
+      {
         "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/04/israel-adesanya-vs-roman-kopylov-prediction-pick-start-time/93088105007/",
         "title": "Israel Adesanya vs. Roman Kopylov prediction, pick: Is short-notice upset looming?",
         "source": "MMA Junkie",
         "keptUrl": "https://www.mmafighting.com/ufc/524579/ufc-saudi-arabia-preview-show-can-israel-adesanya-stop-the-slide-against-a-short-notice-roman-kopylov",
         "keptTitle": "UFC Saudi Arabia Preview Show: Can Israel Adesanya stop the slide against a short-notice Roman Kopylov?",
+        "reason": "same story"
+      },
+      {
+        "url": "https://www.boxingscene.com/articles/adam-azim-beats-gabriel-valenzuela-to-approach-title-shot",
+        "title": "Adam Azim beats Gabriel Valenzuela to approach title shot",
+        "source": "BoxingScene",
+        "keptUrl": "https://www.boxingnews24.com/2026/12/adam-azim-drops-gabriel-gollaz-valenzuela-sweeps-cards-in-ibf-eliminator/",
+        "keptTitle": "Adam Azim Drops Gabriel Gollaz Valenzuela, Sweeps Cards in IBF Eliminator",
         "reason": "same story"
       },
       {
@@ -7583,14 +7580,6 @@
         "source": "BoxingScene",
         "keptUrl": "https://www.boxingnews24.com/2026/12/jake-paul-cedric-doumbe-lands-on-prime-video-and-dazn-ppv-for-december-24/",
         "keptTitle": "Jake Paul vs Cédric Doumbé Lands on Prime Video and DAZN PPV for December 24",
-        "reason": "same story"
-      },
-      {
-        "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/03/raf-18-merab-dvalishvili-vs-demetrious-johnson-main-event-booked/93067771007/",
-        "title": "Demetrious Johnson to headline RAF 18 vs. fellow former UFC champion",
-        "source": "MMA Junkie",
-        "keptUrl": "https://www.mmaweekly.com/news/merab-dvalishvili-vs-demetrious-johnson-headlines-raf-18",
-        "keptTitle": "Merab Dvalishvili vs. Demetrious Johnson headlines RAF 18",
         "reason": "same story"
       },
       {
@@ -7642,22 +7631,6 @@
         "reason": "same story"
       },
       {
-        "url": "https://www.mmafighting.com/ufc/524467/ufc-saudi-arabia-weigh-in-results-roman-kopylov-makes-weight-for-last-minute-fight-with-israel-adesanya",
-        "title": "UFC Saudi Arabia weigh-in results: Roman Kopylov makes weight for last-minute fight with Israel Adesanya",
-        "source": "MMA Fighting",
-        "keptUrl": "https://www.sherdog.com/news/news/UFC-Saudi-Arabia-weighin-results-Israel-Adesanya-sets-return-203859",
-        "keptTitle": "UFC Saudi Arabia weigh-in results: Israel Adesanya sets return",
-        "reason": "same story"
-      },
-      {
-        "url": "https://cagesidepress.com/2026/12/04/ufc-saudi-arabia-adesanya-vs-kopylov-weigh-in-results/",
-        "title": "UFC Saudi Arabia: Adesanya vs. Kopylov Weigh-In Results",
-        "source": "Cageside Press",
-        "keptUrl": "https://www.sherdog.com/news/news/UFC-Saudi-Arabia-weighin-results-Israel-Adesanya-sets-return-203859",
-        "keptTitle": "UFC Saudi Arabia weigh-in results: Israel Adesanya sets return",
-        "reason": "same story"
-      },
-      {
         "url": "https://www.mmaweekly.com/news/ufc-saudi-arabia-weigh-in-results",
         "title": "UFC Saudi Arabia weigh-in results",
         "source": "MMA Weekly",
@@ -7671,6 +7644,14 @@
         "source": "UFC",
         "keptUrl": "https://www.sherdog.com/news/news/UFC-Saudi-Arabia-weighin-results-Israel-Adesanya-sets-return-203859",
         "keptTitle": "UFC Saudi Arabia weigh-in results: Israel Adesanya sets return",
+        "reason": "same story"
+      },
+      {
+        "url": "https://cagewarriors.com/cw-amateur-academy-2-fight-results/",
+        "title": "CW Amateur Academy 2 Fight Results",
+        "source": "Cage Warriors",
+        "keptUrl": "https://cagewarriors.com/cw-amateur-academy-weigh-in-results/",
+        "keptTitle": "CW Amateur Academy 2 Weigh-in Results",
         "reason": "same story"
       }
     ],
