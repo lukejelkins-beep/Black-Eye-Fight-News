@@ -1480,7 +1480,6 @@ TOTAL_STATS = (
     ("knockdownsTotal", "Knockdowns scored", "Striking", "count", "stat"),
     ("takedownsTotal", "Takedowns landed", "Grappling", "count", "stat"),
     ("controlTotal", "Control time", "Grappling", "time", "stat"),
-    ("controlledTotal", "Time controlled by opponents", "Grappling", "time", "stat"),
     # Losing records (owner, 4 Dec 2026: "negative records as well like most times knocked out or submitted, most
     # losses, consecutive losses"). Kept after the others so every existing column keeps its place; the boards show
     # them as their own "Losing records" group.
@@ -1489,9 +1488,11 @@ TOTAL_STATS = (
     ("subLossesTotal", "Times submitted", "Losing records", "count", "fights"),
     ("lossStreakTotal", "Most losses in a row", "Losing records", "count", "fights"),
     ("knockedDownTotal", "Times knocked down", "Losing records", "count", "stat"),
-    # Owner, 4 Dec 2026 (evening): times taken down, fights with full statistics only. "Time controlled by opponents"
-    # was asked for too but is already the Grappling total controlledTotal, so it is not repeated here (owner, 5 Dec).
+    # Owner, 4 Dec 2026 (evening): times taken down, fights with full statistics only.
     ("takenDownTotal", "Times taken down", "Losing records", "count", "stat"),
+    # Owner, 5 Dec 2026 ("Keep Losing records only"): time controlled by opponents was a Grappling total; it moves here
+    # so it shows once, beside the other losing records. Columns are read by id, so the move changes no other board.
+    ("controlledTotal", "Time controlled by opponents", "Losing records", "time", "stat"),
 )
 FACT_STOPPED_MIN = 15   # "never stopped" needs this many UFC fights
 FACT_NO_DECISION_MIN = 8  # "never needed the judges" needs this many wins
