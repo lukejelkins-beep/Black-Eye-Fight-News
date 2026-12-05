@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T00:34:25Z",
+  "updatedAt": "2026-12-05T02:07:10Z",
   "refreshPolicy": "YouTube rights-holder feeds are checked approximately every five minutes. Manually sourced public UFC highlight pages remain visible while current; Australian playback is labelled separately from verified YouTube clips.",
   "sources": [
     "YouTube public uploads from official rights holders",
@@ -9,6 +9,25 @@
     "MMA Fighting finish-video coverage"
   ],
   "videos": [
+    {
+      "id": "yt-xwozQZER5Zw",
+      "category": "boxing",
+      "discipline": "Boxing",
+      "title": "FULL CARD HIGHLIGHTS | Adam Azim vs. Gabriel Valenzuela",
+      "url": "https://www.youtube.com/watch?v=xwozQZER5Zw",
+      "thumbnail": "https://i.ytimg.com/vi/xwozQZER5Zw/maxresdefault.jpg",
+      "publisher": "DAZN Boxing",
+      "date": "2026-12-05",
+      "verified": true,
+      "kind": "Highlights",
+      "isFinish": false,
+      "source": "Verified publisher YouTube upload feed",
+      "sport": "boxing",
+      "auAvailable": true,
+      "auVerification": "youtube-api-region-restriction",
+      "auVerifiedAt": "2026-12-05T02:07:07Z",
+      "isShort": false
+    },
     {
       "id": "yt-u7SiF32b_CY",
       "category": "boxing",
@@ -2839,25 +2858,6 @@
       "auVerification": "youtube-api-region-restriction",
       "auVerifiedAt": "2026-12-01T17:24:06Z",
       "isShort": true
-    },
-    {
-      "id": "yt-cJybAV6yI4w",
-      "category": "combat",
-      "discipline": "MMA",
-      "title": "TIGHT SPLIT DECISION 👀🫡 | Paddy Rutledge vs. Omar Sargent | CW 212 Spanish Showcase Fight Highlights",
-      "url": "https://www.youtube.com/watch?v=cJybAV6yI4w",
-      "thumbnail": "https://i.ytimg.com/vi/cJybAV6yI4w/maxresdefault.jpg",
-      "publisher": "Cage Warriors",
-      "date": "2026-11-09",
-      "verified": true,
-      "kind": "Highlights",
-      "isFinish": false,
-      "source": "Public publisher channel videos page",
-      "sport": "mma",
-      "auAvailable": true,
-      "auVerification": "youtube-api-region-restriction",
-      "auVerifiedAt": "2026-11-30T20:51:50Z",
-      "isShort": false
     }
   ],
   "regionPolicy": "Videos need documented YouTube API AU region permission (or verified public player country metadata) plus an original video thumbnail; unconfirmed videos are withheld.",
