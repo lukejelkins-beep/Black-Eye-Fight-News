@@ -9,10 +9,12 @@
   "note": "Kevin Christian, born 21 Jan 1995 in Rio Preto da Eva, Amazonas, Brazil; UFC light heavyweight, Cosme Junior Team; civil engineering graduate; former Rei da Selva middleweight champion."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [],
+ "flags": [
+  "thin_sources"
+ ],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -54,17 +56,31 @@
    "note": "No judo credential found; UFC athlete page lists no judo rank, title or placement."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a dark blue level rank in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/kevin-christian",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai dark blue level rank, filed as kickboxing per Ruling 2",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/kevin-christian"
     }
    ],
-   "note": "UFC also lists a dark blue level in Muay Thai; Muay Thai is not mapped into kickboxing, so not filed."
+   "note": "Dark blue level in Muay Thai per UFC, filed as a kickboxing claim under Ruling 2; no kickboxing bout or title found."
   },
   "boxing": {
    "status": "unknown",
@@ -129,6 +145,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

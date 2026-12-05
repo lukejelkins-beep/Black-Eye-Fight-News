@@ -9,8 +9,8 @@
   "note": "Luana Carolina Carvalho de Souza, born 11 June 1993 in Sao Paulo, Brazil; UFC women's flyweight/bantamweight known as Dread; trains with Capital da Luta."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -72,9 +72,45 @@
    "note": "No judo rank or result found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "national_champion",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Won two Sao Paulo Muay Thai championships.",
+     "source_url": "https://www.ufc.com/athlete/luana-carolina",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Two-time Sao Paulo Muay Thai champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Won two national Muay Thai championships.",
+     "source_url": "https://www.ufc.com/athlete/luana-carolina",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Holds a black belt in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/luana-carolina",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Black belt in Muay Thai",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -92,7 +128,7 @@
      "url": "https://combat-edge.com/fighter/luana-carolina-2342/"
     }
    ],
-   "note": "Muay Thai is not mapped into kickboxing. UFC lists a Muay Thai black belt and two Sao Paulo and two national Muay Thai titles; older sources list a blue belt in Muay Thai. No kickboxing rank or title found."
+   "note": "Two Sao Paulo and two national Muay Thai titles plus a Muay Thai black belt per UFC Q&A, filed as kickboxing claims under Ruling 2; single source, so claimed. Older sources list a blue belt, conflicting with the black belt."
   },
   "boxing": {
    "status": "unknown",
@@ -177,6 +213,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

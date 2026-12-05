@@ -9,8 +9,8 @@
   "note": "Elijah 'Swift' Smith, American UFC bantamweight born 5 September 2002 in Colorado Springs; son of former UFC fighter Gilbert Smith; pro since 2022, UFC debut February 2025. Amateur MMA 5-0 with two belts has no discipline slot."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -19,20 +19,9 @@
   "wrestling": {
    "status": "verified",
    "levels": [
-    "youth",
     "high_school"
    ],
    "claims": [
-    {
-     "text": "UFC profile says Smith started wrestling at the age of five.",
-     "source_url": "https://www.ufc.com/athlete/elijah-smith",
-     "source_name": "UFC",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "youth",
-     "display": "sourced"
-    },
     {
      "text": "UFC profile says Smith was a two-time state qualifier in wrestling.",
      "source_url": "https://www.ufc.com/athlete/elijah-smith",
@@ -70,9 +59,14 @@
      "name": "Gazette",
      "checked": "2026-11-29",
      "url": "https://shs.hsd2.org/news/posts/~board/shs-news/post/gazette-former-sierra-stallion-elijah-smith-could-earn-competitive-ufc-contract"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/elijah-smith"
     }
    ],
-   "note": "Verified by UFC plus the Gazette, both directly opened. The Gazette adds detail: 2020 3A 145 lb bracket, tech-fall win then two losses."
+   "note": "Verified by UFC plus the Gazette, both directly opened. The Gazette adds detail: 2020 3A 145 lb bracket, tech-fall win then two losses. Started wrestling at age five (training only, not filed as a claim)."
   },
   "grappling": {
    "status": "unknown",
@@ -190,6 +184,16 @@
    "note": "No sambo rank, bout or result found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Two amateur MMA belts, 5-0 amateur record",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/elijah-smith",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -200,6 +204,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

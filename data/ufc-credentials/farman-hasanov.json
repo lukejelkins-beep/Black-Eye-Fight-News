@@ -9,8 +9,8 @@
   "note": "Azerbaijani welterweight, born 1 Aug 1995 in Baku, trains at American Top Team; UFC profile, 6-1 record and Master of Sport rank match across sources."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -49,9 +49,14 @@
      "name": "MMA Sucka",
      "checked": "2026-11-29",
      "url": "https://mmasucka.com/news/ufc-vegas-123-pre-facts-125-lb-contender-touts-very-active-schedule/"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/farman-hasanov"
     }
    ],
-   "note": "Single UFC Q&A claim; other outlets repeat the same UFC line with no added detail, so not verified. Amateur MMA silver (2022 Europeans) not filed — no slot for amateur MMA."
+   "note": "Master of Sport rank in freestyle wrestling; also worked as a freestyle wrestler before MMA. Amateur MMA silver now filed under other_titles."
   },
   "grappling": {
    "status": "unknown",
@@ -132,6 +137,16 @@
    "note": "No sambo rank, title or bout found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Silver medallist at the 2022 European MMA Championships as an amateur",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/farman-hasanov",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": 2022
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -142,6 +157,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

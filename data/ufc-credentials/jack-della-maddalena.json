@@ -9,8 +9,8 @@
   "note": "UFC page and Wikipedia agree: Giacomo Della Maddalena, born 10 Sep 1996 in Perth; welterweight, former UFC welterweight champion May-Nov 2025, Scrappy MMA."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [],
  "disciplines": {
@@ -87,34 +87,9 @@
    "note": "No record; WAKO not searched."
   },
   "boxing": {
-   "status": "claimed",
-   "levels": [
-    "other"
-   ],
-   "claims": [
-    {
-     "text": "Started boxing at age 14 and joined a mixed martial arts gym at 16.",
-     "source_url": "https://www.ufc.com/athlete/jack-della-maddalena",
-     "source_name": "UFC",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "other",
-     "level_note": "Boxing gym training from age 14; no recorded bouts, titles or competitive record",
-     "display": "sourced"
-    },
-    {
-     "text": "Joined a boxing gym at fourteen, encouraged by his older brother, to improve his conditioning for rugby, then fell in love with combat sports.",
-     "source_url": "https://en.wikipedia.org/wiki/Jack_Della_Maddalena",
-     "source_name": "Wikipedia",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "other",
-     "level_note": "Boxing gym training from age 14; no recorded bouts, titles or competitive record",
-     "display": "claimed"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -213,6 +188,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

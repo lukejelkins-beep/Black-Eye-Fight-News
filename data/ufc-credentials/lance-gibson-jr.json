@@ -9,8 +9,8 @@
   "note": "Canadian lightweight Lance Gibson Jr., born in Seattle, WA; UFC debut December 2025; son of former UFC fighter Lance Gibson Sr."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources",
@@ -116,7 +116,7 @@
      "url": "https://www.ufc.com/athlete/lance-gibson-jr"
     }
    ],
-   "note": "No kickboxing rank, title or bout record found; a generic profile mention of Muay Thai training is training only and Muay Thai is not mapped to kickboxing."
+   "note": "No kickboxing rank, title or bout record found; a generic profile mention of Muay Thai training is training only, and no Muay Thai bout, title or rank was found, so no kickboxing claim under Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -173,6 +173,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

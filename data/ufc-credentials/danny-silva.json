@@ -9,42 +9,15 @@
   "note": "UFC athlete page matches Santa Ana-born featherweight Danny Silva, nickname El Puma, who began MMA in 2017."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [
-  "thin_sources"
- ],
+ "flags": [],
  "disciplines": {
   "wrestling": {
-   "status": "claimed",
-   "levels": [
-    "other"
-   ],
-   "claims": [
-    {
-     "text": "Silva says he wrestled while growing up, before he started MMA training in 2017.",
-     "source_url": "https://www.ufc.com/athlete/danny-silva",
-     "source_name": "UFC",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "other",
-     "level_note": "Wrestled growing up; no school, level or record stated.",
-     "display": "sourced"
-    },
-    {
-     "text": "Silva boxed and wrestled growing up, before committing to MMA.",
-     "source_url": "https://combat-edge.com/fighter/danny-silva-3737/",
-     "source_name": "Combat Edge",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "other",
-     "level_note": "Wrestled growing up; no school, level or record stated.",
-     "display": "sourced"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -57,7 +30,7 @@
      "url": "https://combat-edge.com/fighter/danny-silva-3737/"
     }
    ],
-   "note": "Claimed, not verified: Combat Edge adds no detail beyond the UFC Q&A, so it does not count as an independent second Tier B source. No school, level or record stated."
+   "note": "Wrestled and boxed while growing up, per UFC Q&A; no school team, competition or result found, so training only and no claim under Ruling 3."
   },
   "grappling": {
    "status": "unknown",
@@ -111,34 +84,9 @@
    "note": "No kickboxing credential found; preview pieces calling him a kickboxer describe MMA striking, not a kickboxing record or title."
   },
   "boxing": {
-   "status": "claimed",
-   "levels": [
-    "other"
-   ],
-   "claims": [
-    {
-     "text": "Silva says he boxed while growing up, before he started MMA training in 2017.",
-     "source_url": "https://www.ufc.com/athlete/danny-silva",
-     "source_name": "UFC",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "other",
-     "level_note": "Boxed growing up; no level, bout or record stated.",
-     "display": "sourced"
-    },
-    {
-     "text": "Silva boxed and wrestled growing up, before committing to MMA.",
-     "source_url": "https://combat-edge.com/fighter/danny-silva-3737/",
-     "source_name": "Combat Edge",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "other",
-     "level_note": "Boxed growing up; no level, bout or record stated.",
-     "display": "sourced"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -151,7 +99,7 @@
      "url": "https://combat-edge.com/fighter/danny-silva-3737/"
     }
    ],
-   "note": "Claimed, not verified: Combat Edge adds no detail beyond the UFC Q&A. No BoxRec profile found. UFC also says he was ranked 2nd in California and held a regional title, with no discipline named, so that is not filed."
+   "note": "Boxing while growing up only; no bouts, titles or record found. No BoxRec profile found. UFC also says he was ranked 2nd in California and held a regional title, with no discipline named, so that is not filed."
   },
   "bjj": {
    "status": "unknown",
@@ -198,6 +146,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

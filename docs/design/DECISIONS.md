@@ -2,6 +2,10 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-05 — UFC credentials: rulings retro-fix, round 1, reaches the site
+
+Owner, 5 Dec 2026: "Finish credentials pipeline". The rulings of 30 Nov and 2 Dec (Ruling 1 no-slot titles go in `other_titles`; Ruling 2 Muay Thai and Sanda, and Ruling 4 Taekwondo, count as kickboxing; Ruling 3 training alone is never a claim; professional MMA titles stay out) were applied to 127 research records on 2 Dec but never committed. They are now in `data/ufc-credentials/`, with the runner's `RULINGS` prompt, `--retrofix`, `--cohort` and `--model-label`, the read-only `scripts/ufc-credentials-rulings-worklist.mjs`, and local-date handling in the validator. Rebuilt reader copies: 111 profiles change, 10 gain a credentials line (for example Said Nurmagomedov's amateur MMA titles, Karolina Kowalkiewicz's amateur Muay Thai bouts as kickboxing), and 3 lose one because their only claim was training (Danny Silva, Elise Reed, Tracy Cortez). `loneer-kavanagh` is renamed to the roster slug `lone-er-kavanagh`. Round 2 (39 fighters, worklist in `data/ufc-credentials/_rulings-worklist.json`) is not done.
+
 ## 2026-12-05 — A fighter who has moved division is shown where he fights now
 
 Owner, 5 Dec 2026: "fix Pereira's division mismatch". His basic profile read Heavyweight and his UFC stats profile read "UFC · Light Heavyweight", Ranked #4, "#5 of 52 light heavyweights", while his last bout (Gane) and his next booking (Pavlovich, UFC 335) are at heavyweight. The official UFC roster still lists him at light heavyweight #4.

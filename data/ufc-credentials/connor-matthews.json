@@ -9,8 +9,8 @@
   "note": "Connor 'The Controller' Matthews, American UFC featherweight from Fall River, Massachusetts; former US Air Force Special Tactics operator (combat controller). Spelling is Connor, not Conor."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -90,9 +90,14 @@
      "name": "Tapology forum",
      "checked": "2026-11-29",
      "url": "https://www.tapology.com/forum/threads/66643"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/Connor-Matthews"
     }
    ],
-   "note": "No kickboxing bout, title or rank found. Muay Thai training and amateur titles are noted separately and not mapped to kickboxing."
+   "note": "No kickboxing bout, title or rank found. Muay Thai appears only as training in the UFC profile; no Muay Thai title found."
   },
   "boxing": {
    "status": "unknown",
@@ -159,6 +164,16 @@
    "note": "No sambo record found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Black belt in Taekwondo",
+   "body": "taekwondo",
+   "source_url": "https://www.ufc.com/athlete/Connor-Matthews",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -169,6 +184,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

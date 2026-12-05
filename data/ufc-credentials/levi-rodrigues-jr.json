@@ -9,12 +9,11 @@
   "note": "Levi 'Baby Monster' Rodrigues Jr., Brazilian UFC light heavyweight from Sao Paulo state; trains at Inside Muay Thai; pro MMA since 2021; UFC debut July 2026."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -37,11 +36,11 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/levi-rodrigues-jr"
     }
    ],
-   "note": "No grappling event, title or rank found; his 7-0 amateur MMA record is amateur MMA, which is not filed in any discipline."
+   "note": "No grappling event, title or rank found; his 7-0 amateur MMA record is now filed in other_titles under Ruling 1 (re-checked 2026-12-02)."
   },
   "judo": {
    "status": "unknown",
@@ -67,17 +66,39 @@
      "source_url": "https://www.ufc.com/athlete/levi-rodrigues-jr",
      "source_name": "UFC",
      "tier": "B",
-     "retrieved": "2026-11-29",
+     "retrieved": "2026-12-02",
      "year": null,
      "level": "other",
      "level_note": "Many kickboxing medals; no event named",
+     "display": "sourced"
+    },
+    {
+     "text": "Holds a black belt in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/levi-rodrigues-jr",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai black belt",
+     "display": "sourced"
+    },
+    {
+     "text": "Won multiple Muay Thai championships, earning several belts since his debut in 2013.",
+     "source_url": "https://www.ufc.com/athlete/levi-rodrigues-jr",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai championships",
      "display": "sourced"
     }
    ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/levi-rodrigues-jr"
     },
     {
@@ -86,7 +107,7 @@
      "url": "https://letsbjj.com/en/news/news-20260718-spoiler-felipe-franco-vs-l-rodrigues-jr/"
     }
    ],
-   "note": "Single UFC claim; no event, medal colour or count is named, so level is other and the claim is thin — owner ruling sought on whether 'many medals' counts."
+   "note": "UFC profile says Rodrigues competed extensively in kickboxing, winning many medals before moving to MMA. His Muay Thai black belt and multiple Muay Thai championships are filed as kickboxing claims under Ruling 2 (re-checked 2026-12-02)."
   },
   "boxing": {
    "status": "unknown",
@@ -151,6 +172,16 @@
    "note": "No sambo rank, bout or result found."
   }
  },
+ "other_titles": [
+  {
+   "title": "7-0 amateur MMA record, all first-round knockouts",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/levi-rodrigues-jr",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -161,6 +192,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

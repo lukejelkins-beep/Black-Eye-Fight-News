@@ -9,8 +9,8 @@
   "note": "UFC light heavyweight Bruno Lopes, The Brazilian Cowboy, born 1993 in Cotia, Brazil. No Wikipedia page found; identity rests on the UFC profile and Tapology record."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -56,17 +56,36 @@
    "note": "No judo credential found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Lopes holds a black belt in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/bruno-lopes",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai black belt",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
      "checked": "2026-11-29",
      "url": "https://www.ufc.com/athlete/bruno-lopes"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/bruno-lopes"
     }
    ],
-   "note": "No kickboxing credential found. UFC also lists a Muay Thai black belt; Muay Thai mapping is undecided, so it is held as notes-only, not mapped here."
+   "note": "Muay Thai black belt filed as kickboxing per Ruling 2; no kickboxing bout or title found."
   },
   "boxing": {
    "status": "unknown",
@@ -143,6 +162,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

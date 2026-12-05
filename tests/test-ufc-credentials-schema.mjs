@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {validateClaim, validateRecord, supportedStatus, validateDirectory, summarise, DISCIPLINES, LEVELS, SCHEMA_VERSION, SCOPE} from '../scripts/ufc-credentials-schema.mjs';
+import {validateClaim, validateOtherTitle, validateRecord, supportedStatus, validateDirectory, summarise, DISCIPLINES, LEVELS, SCHEMA_VERSION, SCOPE} from '../scripts/ufc-credentials-schema.mjs';
 
 const today = '2026-11-22';
 const claim = (o = {}) => ({text: 'Won a national title in 2012.', source_url: 'https://www.ijf.org/judoka/1', source_name: 'IJF', tier: 'A', retrieved: today, year: 2012, level: 'national_champion', ...o});
@@ -219,4 +219,53 @@ test('a Division I participation claim from a school site verifies; a title from
     retrieved: '2026-11-24', year: 2015, level: 'ncaa_d1', ncaa_result: 'participant'};
   assert.equal(rec([roster]), 'verified');
   assert.equal(rec([{...roster, ncaa_result: 'champion'}]), 'claimed');
+});
+
+const other = (o = {}) => ({title: 'Won a national amateur MMA title in 2014.', body: 'amateur MMA', source_url: 'https://www.ufc.com/athlete/x', source_name: 'UFC', retrieved: today, year: 2014, ...o});
+
+test('other_titles (Ruling 1): an entry needs a title and a real source, and copied wording is dropped', () => {
+  assert.ok(validateOtherTitle(other(), {today}).entry);
+  assert.equal(validateOtherTitle(other({title: ''}), {today}).drop, 'missing_title');
+  assert.equal(validateOtherTitle(other({source_url: 'not a url'}), {today}).drop, 'missing_or_invalid_url');
+  assert.equal(validateOtherTitle(other({source_url: 'https://www.google.com/search?q=x'}), {today}).drop, 'search_result_url');
+  assert.equal(validateOtherTitle(other({source_name: ''}), {today}).drop, 'missing_source_name');
+  assert.equal(validateOtherTitle(other({retrieved: '2026-12-01'}), {today}).drop, 'retrieved_date_in_future');
+  assert.equal(validateOtherTitle(other({title: 'He was "the best karate fighter in the whole country" then.'}), {today}).drop, 'copied_quote');
+  const notes = []; assert.equal(validateOtherTitle(other({year: 1900}), {today, notes}).entry.year, null); assert.deepEqual(notes, ['invalid_year_cleared']);
+});
+
+test('other_titles in a record: kept after disciplines, deduplicated, never an empty array, no discipline status', () => {
+  const r = v(rec({}, {other_titles: [other(), other(), other({source_url: ''})]}));
+  assert.equal(r.record.other_titles.length, 1);
+  assert.deepEqual(r.dropped.filter(d => d.section === 'other_titles').map(d => d.reason).sort(), ['duplicate_title', 'missing_or_invalid_url']);
+  assert.ok(DISCIPLINES.every(d => r.record.disciplines[d].status !== 'verified' && r.record.disciplines[d].status !== 'claimed'));
+  const keys = Object.keys(r.record); assert.equal(keys.indexOf('other_titles'), keys.indexOf('disciplines') + 1);
+  assert.equal('other_titles' in v(rec({}, {other_titles: []})).record, false);
+});
+
+test('a saved file whose other_titles would change on re-validation is reported', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'credother-'));
+  const good = v(rec({}, {other_titles: [other()]})).record;
+  fs.writeFileSync(path.join(dir, 'test-fighter.json'), JSON.stringify(good));
+  assert.equal(validateDirectory(dir, {today}).failures.length, 0);
+  fs.writeFileSync(path.join(dir, 'test-fighter.json'), JSON.stringify({...good, other_titles: []}));
+  assert.deepEqual(validateDirectory(dir, {today}).failures[0].errors, ['saved_other_titles_not_normalised']);
+});
+
+test('the rulings worklist spots unmapped Muay Thai, unfiled no-slot titles and training-only claims', async () => {
+  const {worklistFor} = await import('../scripts/ufc-credentials-rulings-worklist.mjs');
+  const d = (note, claims = []) => ({status: 'unknown', levels: [], claims, sources_checked: [], note});
+  const base = Object.fromEntries(DISCIPLINES.map(x => [x, d('')]));
+  const r = n => worklistFor({disciplines: {...base, ...n}}).map(i => i.ruling);
+  assert.deepEqual(r({kickboxing: d('UFC lists two national Muay Thai titles; Muay Thai is not mapped into kickboxing.')}), [2]);
+  assert.deepEqual(r({kickboxing: d('Two Muay Thai titles filed as kickboxing per Ruling 2.')}), []);
+  assert.deepEqual(r({wrestling: d('UFC pankration titles are not filed (no slot).')}), [1]);
+  assert.deepEqual(worklistFor({disciplines: {...base, wrestling: d('Pankration title is not filed (no slot).')}, other_titles: [{title: 'x'}]}), []);
+  assert.deepEqual(r({wrestling: d('', [claim({text: 'Began wrestling at age six.'})])}), [3]);
+  assert.deepEqual(r({wrestling: d('', [claim({text: 'Began wrestling at six and won a state title in 2010.'})])}), []);
+});
+
+test('the default date is the local calendar date, not UTC', async () => {
+  const {localToday} = await import('../scripts/ufc-credentials-schema.mjs');
+  assert.equal(localToday(new Date(2026, 11, 2, 7, 30)), '2026-12-02');
 });

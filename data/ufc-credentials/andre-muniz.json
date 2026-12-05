@@ -9,8 +9,8 @@
   "note": "Andre Muniz de Aguiar, born 17 February 1990 in Montes Claros, Minas Gerais, Brazil. UFC page and Wikipedia agree on identity; Wikipedia reports he left the UFC roster after UFC 320 in Oct 2025."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -94,9 +94,23 @@
    "note": "No judo record, rank or result found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a dark blue prajied rank in Muay Thai.",
+     "source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9_Muniz",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Dark blue prajied in Muay Thai",
+     "display": "claimed"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -109,7 +123,7 @@
      "url": "https://en.wikipedia.org/wiki/Andr%C3%A9_Muniz"
     }
    ],
-   "note": "No kickboxing title or record found. His Muay Thai prajied is recorded separately as notes-only; it was not mapped to kickboxing."
+   "note": "Holds a dark blue prajied in Muay Thai, filed as a kickboxing claim under Ruling 2; Wikipedia only, so claimed."
   },
   "boxing": {
    "status": "unknown",
@@ -227,6 +241,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

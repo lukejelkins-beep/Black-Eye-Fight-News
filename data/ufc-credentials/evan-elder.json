@@ -9,8 +9,8 @@
   "note": "UFC lightweight, born 11 Apr 1997 in Hillsboro, Missouri; UFC debut Apr 2022 vs Preston Parsons. Matches UFC athlete page and fight record."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [],
  "disciplines": {
@@ -28,6 +28,7 @@
      "retrieved": "2026-11-29",
      "year": null,
      "level": "youth",
+     "audit": "confirmed",
      "display": "sourced"
     },
     {
@@ -38,18 +39,19 @@
      "retrieved": "2026-11-29",
      "year": null,
      "level": "youth",
+     "audit": "confirmed",
      "display": "sourced"
     }
    ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/evan-elder"
     },
     {
      "name": "FloCombat",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.flocombat.com/articles/6396025-shamrock-fc-316s-evan-elder-inspired-by-teammate-kamaru-usman"
     }
    ],
@@ -154,8 +156,33 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
+  },
+  {
+   "pass": 3,
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:15:02.095Z"
   }
  ],
+ "audit": {
+  "pass": 3,
+  "model": "claude-sonnet-5-5",
+  "at": "2026-12-01T20:15:02.095Z",
+  "date": "2026-12-02",
+  "sampled": true,
+  "hasTierA": false,
+  "confirmed": 2,
+  "partial": 0,
+  "refuted": 0,
+  "unreachable": 0,
+  "audited": 2
+ },
+ "rejected_claims": [],
  "validation": {
   "dropped": [],
   "adjustments": []

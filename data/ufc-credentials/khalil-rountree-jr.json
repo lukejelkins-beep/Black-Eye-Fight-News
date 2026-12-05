@@ -9,13 +9,10 @@
   "note": "UFC page, Wikipedia and Sherdog agree: Khalil Ibn Rountree Jr., born 6 Feb 1990 in Los Angeles; light heavyweight, Syndicate MMA and Tiger Muay Thai; former UFC title challenger, UFC 307, 2024."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [
-  "thin_sources",
-  "needs_escalation"
- ],
+ "flags": [],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -72,34 +69,9 @@
    "note": "No background; JudoInside not searched."
   },
   "kickboxing": {
-   "status": "claimed",
-   "levels": [
-    "other"
-   ],
-   "claims": [
-    {
-     "text": "Moved full-time to Thailand in 2019 to train Muay Thai at Tiger Muay Thai, then beat Eryk Anders at UFC 236 in his first bout after the move.",
-     "source_url": "https://www.ufc.com/news/rountrees-journey-will-never-end-features?language_content_entity=fr",
-     "source_name": "UFC",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": 2019,
-     "level": "other",
-     "level_note": "Muay Thai training base; no competitive Muay Thai or kickboxing record found",
-     "display": "sourced"
-    },
-    {
-     "text": "He trained in Thailand before UFC 236, focusing on Muay Thai, having taken up the art years earlier in Las Vegas.",
-     "source_url": "https://en.wikipedia.org/wiki/Khalil_Rountree_Jr.",
-     "source_name": "Wikipedia",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": 2019,
-     "level": "other",
-     "level_note": "Muay Thai training base; no competitive Muay Thai or kickboxing record found",
-     "display": "claimed"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -112,7 +84,7 @@
      "url": "https://en.wikipedia.org/wiki/Khalil_Rountree_Jr."
     }
    ],
-   "note": "Muay Thai training base only: began in 2010, Tiger Muay Thai from 2019. No competitive Muay Thai or kickboxing bouts, titles or records found; IFMA/WAKO not searched."
+   "note": "Muay Thai training base only: began in 2010, Tiger Muay Thai from 2019. No competitive Muay Thai or kickboxing bouts, titles or records found."
   },
   "boxing": {
    "status": "unknown",
@@ -201,6 +173,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

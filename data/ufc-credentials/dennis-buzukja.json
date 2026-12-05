@@ -9,8 +9,8 @@
   "note": "American featherweight, Staten Island; UFC athlete page confirms name and division."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -65,6 +65,7 @@
      "year": null,
      "level": "other",
      "level_note": "Multiple amateur judo gold medals; event and level unspecified.",
+     "audit": "confirmed",
      "display": "sourced"
     }
    ],
@@ -94,9 +95,14 @@
     {
      "name": "Wikipedia - no article found",
      "checked": "2026-11-29"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/dennis-buzukja"
     }
    ],
-   "note": "No kickboxing credential found. His brown belt in karate and kumite golds (UFC Q&A) are not filed, as karate is out of scope."
+   "note": "No kickboxing credential found. His brown belt in karate and kumite golds are now filed under other_titles."
   },
   "boxing": {
    "status": "unknown",
@@ -129,6 +135,7 @@
      "retrieved": "2026-11-29",
      "year": null,
      "level": "belt_blue",
+     "audit": "confirmed",
      "display": "sourced"
     }
    ],
@@ -163,6 +170,24 @@
    "note": "No sambo credential found in UFC profile or other sources checked."
   }
  },
+ "other_titles": [
+  {
+   "title": "Brown belt in karate",
+   "body": "karate",
+   "source_url": "https://www.ufc.com/athlete/dennis-buzukja",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  },
+  {
+   "title": "Multiple gold medals in kumite",
+   "body": "karate",
+   "source_url": "https://www.ufc.com/athlete/dennis-buzukja",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -173,8 +198,33 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
+  },
+  {
+   "pass": 3,
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:15:02.095Z"
   }
  ],
+ "audit": {
+  "pass": 3,
+  "model": "claude-sonnet-5-5",
+  "at": "2026-12-01T20:15:02.095Z",
+  "date": "2026-12-02",
+  "sampled": true,
+  "hasTierA": false,
+  "confirmed": 2,
+  "partial": 0,
+  "refuted": 0,
+  "unreachable": 0,
+  "audited": 2
+ },
+ "rejected_claims": [],
  "validation": {
   "dropped": [],
   "adjustments": []

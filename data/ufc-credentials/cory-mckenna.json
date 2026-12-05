@@ -9,8 +9,8 @@
   "note": "Cory 'Poppins' McKenna, born 11 July 1999 in Cwmbran, Wales; UFC strawweight. Reported removed from the UFC roster in October 2024."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -90,9 +90,22 @@
    "note": "No judo record found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "national_champion"
+   ],
+   "claims": [
+    {
+     "text": "McKenna held multiple British and English Muay Thai titles before moving into MMA.",
+     "source_url": "https://www.ufc.com/athlete/cory-mckenna",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -103,9 +116,14 @@
      "name": "Wikipedia",
      "checked": "2026-11-29",
      "url": "https://en.wikipedia.org/wiki/Cory_McKenna"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/cory-mckenna"
     }
    ],
-   "note": "No kickboxing bout or title found. Her British and English Muay Thai titles are not mapped to kickboxing."
+   "note": "British and English Muay Thai titles filed as kickboxing per Ruling 2; no separate kickboxing bout or title found."
   },
   "boxing": {
    "status": "claimed",
@@ -231,6 +249,16 @@
    "note": "No sambo record found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Amateur MMA champion at 115 lb and 125 lb",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/cory-mckenna",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -241,6 +269,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

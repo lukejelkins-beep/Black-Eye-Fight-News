@@ -9,8 +9,8 @@
   "note": "UFC athlete page at damon-blackshear matches name and division; task slug da-mon-blackshear does not resolve."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -41,7 +41,7 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/damon-blackshear"
     },
     {
@@ -50,7 +50,7 @@
      "url": "https://cagesidepress.com/2022/08/12/welcome-ufc-damon-blackshear/"
     }
    ],
-   "note": "Good jiu-jitsu and MMA submission wins are not a separate grappling credential; amateur MMA titles (Spartyka, Battle in the South) are not filed."
+   "note": "Amateur MMA titles (Spartyka and Battle in the South) are now filed under other_titles per Ruling 1; good jiu-jitsu and MMA submission wins are not a separate grappling credential."
   },
   "judo": {
    "status": "unknown",
@@ -72,11 +72,11 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/damon-blackshear"
     }
    ],
-   "note": "Muay Thai training at Tiger Muay Thai is training only and is not mapped to kickboxing; no kickboxing bout or record found."
+   "note": "Muay Thai training at Tiger Muay Thai is training only; no Muay Thai bout, title or rank found, so no kickboxing claim under Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -105,6 +105,7 @@
      "retrieved": "2026-11-29",
      "year": null,
      "level": "belt_black",
+     "audit": "confirmed",
      "display": "sourced"
     }
    ],
@@ -131,6 +132,24 @@
    "note": "No sambo training, bout, rank or title found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Amateur Spartyka champion",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/damon-blackshear",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  },
+  {
+   "title": "Amateur Battle in the South champion",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/damon-blackshear",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -141,8 +160,33 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
+  },
+  {
+   "pass": 3,
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:15:02.095Z"
   }
  ],
+ "audit": {
+  "pass": 3,
+  "model": "claude-sonnet-5-5",
+  "at": "2026-12-01T20:15:02.095Z",
+  "date": "2026-12-02",
+  "sampled": true,
+  "hasTierA": false,
+  "confirmed": 1,
+  "partial": 0,
+  "refuted": 0,
+  "unreachable": 0,
+  "audited": 1
+ },
+ "rejected_claims": [],
  "validation": {
   "dropped": [],
   "adjustments": []

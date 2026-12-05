@@ -9,8 +9,8 @@
   "note": "Gauge Dillan Young, 'Gee Money', American UFC lightweight from Sedalia, Missouri; trains at Ignite Jiu-Jitsu & MMA; pro since 2020, UFC debut April 2025."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources",
@@ -18,22 +18,9 @@
  ],
  "disciplines": {
   "wrestling": {
-   "status": "claimed",
-   "levels": [
-    "youth"
-   ],
-   "claims": [
-    {
-     "text": "UFC profile says Young began wrestling at age 12 and started kickboxing a few years later.",
-     "source_url": "https://www.ufc.com/athlete/gauge-young",
-     "source_name": "UFC",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "youth",
-     "display": "sourced"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -43,9 +30,14 @@
     {
      "name": "Wikipedia - no article found",
      "checked": "2026-11-29"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/gauge-young"
     }
    ],
-   "note": "Wrestling since age 12 per his UFC Q&A; no school, college or competition result found. Total Apex repeats the UFC account and was not counted as a second source."
+   "note": "Wrestling since age 12 per his UFC Q&A is training only, so the claim was removed; no school, college or competition result found."
   },
   "grappling": {
    "status": "unknown",
@@ -196,6 +188,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

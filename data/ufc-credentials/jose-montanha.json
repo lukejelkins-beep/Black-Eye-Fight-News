@@ -9,8 +9,8 @@
   "note": "Jose Luiz Miranda da Silva, 'Montanha', b. 25 Aug 1996, heavyweight, Gile Ribeiro Team. UFC slug is jose-montanha-da-silva. Birthplace conflicts: UFC says Nova Olimpia, Tapology/Sportradar say Tangara da Serra."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -127,13 +127,23 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/jose-montanha-da-silva"
     }
    ],
-   "note": "No sambo credential found. UFC lists a state karate title, which is not filed (karate has no slot)."
+   "note": "No sambo credential found. State karate title filed under other_titles per Ruling 1."
   }
  },
+ "other_titles": [
+  {
+   "title": "State karate champion",
+   "body": "karate",
+   "source_url": "https://www.ufc.com/athlete/jose-montanha-da-silva",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -144,6 +154,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

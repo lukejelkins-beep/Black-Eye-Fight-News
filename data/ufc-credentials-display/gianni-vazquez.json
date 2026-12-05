@@ -2,11 +2,42 @@
  "schema": 1,
  "slug": "gianni-vazquez",
  "name": "Gianni Vazquez",
- "researched": "2026-11-29",
+ "researched": "2026-12-02",
  "identityUnclear": false,
  "conflict": false,
  "underReview": false,
  "disciplines": [
+  {
+   "key": "kickboxing",
+   "label": "Kickboxing",
+   "status": "verified",
+   "headline": "Kickboxing · National champion",
+   "rank": "National champion",
+   "levels": [
+    "National champion"
+   ],
+   "singleSource": false,
+   "conflict": false,
+   "underReview": false,
+   "claims": [
+    {
+     "text": "UFC profile names a Mexican national kickboxing title among Vazquez's amateur accomplishments.",
+     "url": "https://www.ufc.com/athlete/gianni-vazquez",
+     "source": "UFC",
+     "tier": "B",
+     "year": null,
+     "level": "national_champion"
+    },
+    {
+     "text": "Competed in Muay Thai bouts early in his career, alongside BJJ and MMA",
+     "url": "https://mixedmartialarts.com/news/smooth-sailing-for-gianni-vazquez-heading-into-fury-fc-73-it-is-my-time",
+     "source": "MixedMartialArts.com",
+     "tier": "B",
+     "year": null,
+     "level": "other"
+    }
+   ]
+  },
   {
    "key": "bjj",
    "label": "Brazilian jiu-jitsu",
@@ -27,29 +58,6 @@
      "tier": "B",
      "year": null,
      "level": "belt_black"
-    }
-   ]
-  },
-  {
-   "key": "kickboxing",
-   "label": "Kickboxing",
-   "status": "claimed",
-   "headline": "Kickboxing · National champion",
-   "rank": "National champion",
-   "levels": [
-    "National champion"
-   ],
-   "singleSource": true,
-   "conflict": false,
-   "underReview": false,
-   "claims": [
-    {
-     "text": "UFC profile names a Mexican national kickboxing title among Vazquez's amateur accomplishments.",
-     "url": "https://www.ufc.com/athlete/gianni-vazquez",
-     "source": "UFC",
-     "tier": "B",
-     "year": null,
-     "level": "national_champion"
     }
    ]
   }

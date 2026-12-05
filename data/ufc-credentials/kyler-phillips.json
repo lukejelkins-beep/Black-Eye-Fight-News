@@ -9,8 +9,8 @@
   "note": "American bantamweight, born 12 Jun 1995 in Torrance, California, nicknamed The Matrix; UFC, Cageside Press and Wikipedia agree on identity."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources",
@@ -76,7 +76,7 @@
      "url": "https://cagesidepress.com/2019/03/18/welcome-ufc-kyler-phillips/"
     }
    ],
-   "note": "No grappling credential found separate from bjj; the IBJJF world title is filed under bjj, not grappling. Pankration fights at age 12 are not filed."
+   "note": "No grappling credential found separate from bjj; the IBJJF world title is filed under bjj, not grappling. Pankration fights at age 12 are bouts, not titles, so nothing is filed under other_titles."
   },
   "judo": {
    "status": "claimed",
@@ -227,6 +227,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

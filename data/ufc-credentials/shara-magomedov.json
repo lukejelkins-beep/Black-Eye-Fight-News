@@ -9,8 +9,8 @@
   "note": "UFC and Wikipedia agree on identity: Sharabutdin Magomedovich Magomedov, born 16 May 1994 in Makhachkala, Dagestan, Russia; fights as Shara Magomedov."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -30,6 +30,7 @@
      "retrieved": "2026-11-29",
      "year": 2026,
      "level": "pro",
+     "audit": "confirmed",
      "display": "sourced"
     },
     {
@@ -40,6 +41,7 @@
      "retrieved": "2026-11-29",
      "year": 2026,
      "level": "pro",
+     "audit": "confirmed",
      "display": "claimed"
     }
    ],
@@ -101,6 +103,7 @@
   "kickboxing": {
    "status": "claimed",
    "levels": [
+    "national_champion",
     "other"
    ],
    "claims": [
@@ -113,6 +116,7 @@
      "year": null,
      "level": "other",
      "level_note": "Master of Sport rank (Russia); no event or year stated",
+     "audit": "confirmed",
      "display": "sourced"
     },
     {
@@ -124,6 +128,7 @@
      "year": null,
      "level": "other",
      "level_note": "K1 rules tournaments; dates and event names not stated",
+     "audit": "confirmed",
      "display": "sourced"
     },
     {
@@ -135,13 +140,60 @@
      "year": null,
      "level": "other",
      "level_note": "Master of Sport rank (Russia)",
+     "audit": "confirmed",
      "display": "claimed"
+    },
+    {
+     "text": "Holds the Master of Sport rank in Thai boxing.",
+     "source_url": "https://www.ufc.com/athlete/shara-magomedov",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Master of Sport rank in Thai boxing, filed as kickboxing per Ruling 2",
+     "audit": "confirmed",
+     "display": "sourced"
+    },
+    {
+     "text": "Won an international Muay Thai tournament.",
+     "source_url": "https://www.ufc.com/athlete/shara-magomedov",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "International Muay Thai tournament win, filed as kickboxing per Ruling 2",
+     "audit": "confirmed",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the All-Russian Muay Thai competition.",
+     "source_url": "https://www.ufc.com/athlete/shara-magomedov",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "national_champion",
+     "audit": "confirmed",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the Russian professional Thai boxing championship.",
+     "source_url": "https://www.ufc.com/athlete/shara-magomedov",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "national_champion",
+     "audit": "confirmed",
+     "display": "sourced"
     }
    ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/shara-magomedov"
     },
     {
@@ -150,7 +202,7 @@
      "url": "https://en.wikipedia.org/wiki/Sharabutdin_Magomedov"
     }
    ],
-   "note": "UFC bio lists Master of Sport rank and K1 tournament wins in China; Wikipedia repeats the kickboxing rank. Muay Thai record is noted separately, not mapped here."
+   "note": "UFC bio lists Master of Sport rank and K1 tournament wins in China; Muay Thai ranks and titles (Master of Sport in Thai boxing, international and All-Russian tournament wins, Russian pro Thai boxing title) now filed as kickboxing claims under Ruling 2."
   },
   "boxing": {
    "status": "claimed",
@@ -167,6 +219,7 @@
      "year": null,
      "level": "other",
      "level_note": "International tournament win; event name and year not stated",
+     "audit": "confirmed",
      "display": "sourced"
     }
    ],
@@ -217,6 +270,7 @@
      "year": null,
      "level": "other",
      "level_note": "Candidate rank, below Master of Sport, in combat sambo",
+     "audit": "confirmed",
      "display": "sourced"
     },
     {
@@ -228,6 +282,7 @@
      "year": null,
      "level": "other",
      "level_note": "Candidate rank in combat sambo",
+     "audit": "confirmed",
      "display": "claimed"
     }
    ],
@@ -256,8 +311,33 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
+  },
+  {
+   "pass": 3,
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:15:02.095Z"
   }
  ],
+ "audit": {
+  "pass": 3,
+  "model": "claude-sonnet-5-5",
+  "at": "2026-12-01T20:15:02.095Z",
+  "date": "2026-12-02",
+  "sampled": true,
+  "hasTierA": false,
+  "confirmed": 12,
+  "partial": 0,
+  "refuted": 0,
+  "unreachable": 0,
+  "audited": 12
+ },
+ "rejected_claims": [],
  "validation": {
   "dropped": [],
   "adjustments": []

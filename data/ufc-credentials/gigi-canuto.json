@@ -9,8 +9,8 @@
   "note": "Giovanna 'Gigi' Canuto, 'Diamond', Brazilian UFC strawweight from Manaus; began jiu-jitsu at seven, turned pro in MMA in 2021, UFC debut August 2026 against Carol Foro."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -94,9 +94,14 @@
     {
      "name": "Wikipedia - no article found",
      "checked": "2026-11-29"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/gigi-canuto"
     }
    ],
-   "note": "No kickboxing bout, record or title found. Reports of her loving boxing and Muay Thai training are training only, and Muay Thai is not mapped into kickboxing."
+   "note": "No kickboxing bout, record or title found. The UFC profile does not mention Muay Thai; reports of Muay Thai training are training only and not filed."
   },
   "boxing": {
    "status": "unknown",
@@ -186,6 +191,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

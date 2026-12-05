@@ -9,11 +9,12 @@
   "note": "JJ Ryan Aldrich, American flyweight from Denver, Colorado; in the UFC since 2016, formerly strawweight; trains with Elevation Fight Team."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "conflict"
+  "conflict",
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -56,17 +57,31 @@
    "note": "No judo rank, bout or title found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Won one Muay Thai title in amateur competition",
+     "source_url": "https://www.ufc.com/athlete/jj-aldrich",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Amateur Muay Thai title",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/jj-aldrich"
     }
    ],
-   "note": "UFC Q&A reports one amateur Muay Thai title; Muay Thai is not mapped into kickboxing, so it is not filed."
+   "note": "One amateur Muay Thai title, won in amateur competition across five states; filed as kickboxing per Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -131,6 +146,16 @@
    "note": "No sambo rank, bout or title found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Three amateur MMA titles won in competition across five states",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/jj-aldrich",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -141,6 +166,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

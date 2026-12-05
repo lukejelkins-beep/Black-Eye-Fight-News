@@ -9,8 +9,8 @@
   "note": "UFC athlete page: Alexander 'Ironside' Poppeck, German heavyweight, Munich Top Team, age 34, Octagon debut 1 Aug 2026. No dedicated Wikipedia page was found."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [],
  "disciplines": {
@@ -89,7 +89,7 @@
      "url": "https://oktagonmma.com/en/fighters/alexander-poppeck/"
     }
    ],
-   "note": "No kickboxing bout or title was found. A snippet-only OKTAGON profile says he began with Thai boxing at 18; Muay Thai is noted separately and not mapped to kickboxing, per the undecided mapping."
+   "note": "No kickboxing bout or title found. Began Thai boxing at 18, which is training background only; no Muay Thai bout, title or rank found, so no kickboxing claim under Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -161,6 +161,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

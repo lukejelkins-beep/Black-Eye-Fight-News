@@ -9,8 +9,8 @@
   "note": "UFC page and Wikipedia agree on Robert Bryczek, born 4 July 1990, Bielsko-Biala, Poland."
  },
  "researched": {
-  "date": "2026-11-30",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -36,7 +36,7 @@
    "sources_checked": [
     {
      "name": "UFC",
-     "checked": "2026-11-30",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/robert-bryczek"
     },
     {
@@ -45,7 +45,7 @@
      "url": "https://www.mmamania.com/2024/2/9/24065476/ufc-vegas-86-preview-contender-series-quartet-robert-bryczek-espn-mma"
     }
    ],
-   "note": "UFC page says he won many amateur MMA and grappling tournaments in Poland, with no event, body, division or year; not filed."
+   "note": "UFC page re-opened 2026-12-02: amateur MMA tournament wins are now filed in other_titles under Ruling 1. Grappling tournament wins and medals name no event, body or year, so no grappling claim is filed."
   },
   "judo": {
    "status": "unknown",
@@ -146,6 +146,16 @@
    "note": "No sambo rank, title or competition result found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Winner of many amateur MMA tournaments in Poland",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/robert-bryczek",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -156,6 +166,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

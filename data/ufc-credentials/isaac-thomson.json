@@ -9,8 +9,8 @@
   "note": "Australian featherweight, Sydney-born, based at Team Alpha Male in Sacramento; UFC debut December 2025 against Joanderson Brito."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "needs_escalation"
@@ -63,7 +63,8 @@
   "kickboxing": {
    "status": "verified",
    "levels": [
-    "national_champion"
+    "national_champion",
+    "other"
    ],
    "claims": [
     {
@@ -85,6 +86,28 @@
      "year": 2017,
      "level": "national_champion",
      "display": "sourced"
+    },
+    {
+     "text": "Thomson is the MASA NSW Muay Thai champion.",
+     "source_url": "https://www.ufc.com/athlete/isaac-thomson",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "MASA NSW Muay Thai champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Thomson holds an 8-0 amateur Muay Thai and K1 fight record.",
+     "source_url": "https://www.ufc.com/athlete/isaac-thomson",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "8-0 amateur Muay Thai/K1 record",
+     "display": "sourced"
     }
    ],
    "sources_checked": [
@@ -97,9 +120,14 @@
      "name": "Sherrod Sports Visas",
      "checked": "2026-11-29",
      "url": "https://www.sherrodsportsvisas.com/mma-immigration-success-highly-talented-martial-artist-isaac-thomson-receives-p1-visa"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/isaac-thomson"
     }
    ],
-   "note": "WAKO Australian K1 champion (60 kg and 66 kg); Muay Thai titles from the same UFC list not mapped into kickboxing."
+   "note": "WAKO Australian K1 champion (60 kg and 66 kg); Muay Thai titles from the same UFC list now filed as kickboxing per Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -186,6 +214,32 @@
    "note": "No sambo credential found."
   }
  },
+ "other_titles": [
+  {
+   "title": "World Goju Ryu karate kumite champion at age 14",
+   "body": "karate",
+   "source_url": "https://www.ufc.com/athlete/isaac-thomson",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  },
+  {
+   "title": "ISKA Koshiki world karate champion in 2011 and 2014",
+   "body": "karate",
+   "source_url": "https://www.ufc.com/athlete/isaac-thomson",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  },
+  {
+   "title": "Koshiki Australian karate champion",
+   "body": "karate",
+   "source_url": "https://www.ufc.com/athlete/isaac-thomson",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -196,6 +250,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

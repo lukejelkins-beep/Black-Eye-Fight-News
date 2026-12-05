@@ -9,8 +9,8 @@
   "note": "Jose Henrique Nascimento de Souza, 'Canela', b. 23 May 2002 in Manaus, Amazonas, Brazil; welterweight, Nova Uniao. UFC page is titled Jose Souza but sits at slug jose-henrique."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [],
  "disciplines": {
@@ -25,7 +25,7 @@
      "url": "https://www.ufc.com/athlete/jose-henrique"
     }
    ],
-   "note": "No wrestling credential found. UFC lists an Amazonian amateur MMA title, which is not filed (amateur MMA has no slot)."
+   "note": "No wrestling credential found. UFC lists an Amazonian amateur MMA title, now filed under other_titles."
   },
   "grappling": {
    "status": "unknown",
@@ -54,17 +54,47 @@
    "note": "No judo credential found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Muay Thai champion, listed among his amateur combat sports accomplishments.",
+     "source_url": "https://www.ufc.com/athlete/jose-henrique",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Amazonian Muay Thai champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Holds a black grade in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/jose-henrique",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai black grade",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
      "checked": "2026-11-29",
      "url": "https://www.ufc.com/athlete/jose-henrique"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/jose-henrique"
     }
    ],
-   "note": "No kickboxing credential filed. UFC lists a Muay Thai black grade and Amazonian Muay Thai title; Muay Thai is not mapped into kickboxing."
+   "note": "Muay Thai now maps to kickboxing: his Amazonian Muay Thai title and black grade are filed as kickboxing claims per Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -131,6 +161,16 @@
    "note": "No sambo credential found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Amazonian amateur MMA champion",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/jose-henrique",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -141,6 +181,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

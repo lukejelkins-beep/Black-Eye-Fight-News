@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {extractJson, loadRoster, duplicateIdentitySkips, selectPass3, applyAudit, claimItems, runPass, RunLog, loadCheckpoint, Budget, pool,
-  estimateCost, systemPrompt, pass1User, PASSES, PILOT_CAP, mulberry32} from '../scripts/ufc-credentials-run.mjs';
+  estimateCost, systemPrompt, pass1User, pass2User, retrofixUser, buildRecord, RULINGS, PASSES, PILOT_CAP, mulberry32} from '../scripts/ufc-credentials-run.mjs';
 import {validateRecord, DISCIPLINES, SCHEMA_VERSION, SCOPE} from '../scripts/ufc-credentials-schema.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -207,4 +207,39 @@ test('RunLog survives a restart and counts it', () => {
   const l = new RunLog(dir, {runId: 'x'}); l.request({pass: 1, input_tokens: 5, output_tokens: 2, web_searches: 1}); l.save();
   const again = new RunLog(dir, {runId: 'x'});
   assert.equal(again.data.totals.requests, 1); assert.equal(again.data.resumes, 1);
+});
+
+test('the prompt carries the three 30 Nov rulings and asks for other_titles; records and pass 2 keep them', () => {
+  const s = systemPrompt(1);
+  assert.equal(RULINGS.length, 4); assert.ok(systemPrompt(1).includes("Taekwondo"));
+  for (const r of RULINGS) assert.ok(s.includes(r));
+  assert.ok(/Muay Thai/.test(s) && /Sanda/.test(s) && s.includes('other_titles'));
+  const t = {title: 'Amateur MMA champion.', source_url: 'https://www.ufc.com/athlete/x', source_name: 'UFC', retrieved: today, year: 2014};
+  const parsed = {identity: {status: 'confirmed'}, flags: [], disciplines: {}, other_titles: [t]};
+  const usage0 = {requests: 1, input: 1, output: 1, searches: 0};
+  const built = buildRecord({slug: 'x', name: 'X', parsed, pass: 1, usage: usage0, today, model: 'm', effort: 'e', at: today});
+  assert.deepEqual(built.other_titles, [t]);
+  assert.equal('other_titles' in buildRecord({slug: 'x', name: 'X', parsed: {...parsed, other_titles: undefined}, pass: 1, usage: usage0, today, model: 'm', effort: 'e', at: today}), false);
+  const rec = validateRecord({...built, disciplines: Object.fromEntries(DISCIPLINES.map(d => [d, {status: 'unknown', claims: [], sources_checked: []}]))}, {today}).record;
+  assert.ok(pass2User({slug: 'x', name: 'X', today, record: rec}).includes('Amateur MMA champion.'));
+});
+
+test('retro-fix (pass 2 with worklist): runs unflagged fighters, shows notes and points, labels the external model', async () => {
+  const out = tmp(), runDir = path.join(out, '_runs', 'r');
+  const empty = Object.fromEntries(DISCIPLINES.map(d => [d, {status: 'unknown', claims: [], sources_checked: []}]));
+  const saved = validateRecord({schema: SCHEMA_VERSION, scope: SCOPE, nonproduction: true, slug: 'aa', name: 'AA', identity: {status: 'confirmed'}, flags: [],
+    disciplines: {...empty, kickboxing: {status: 'unknown', claims: [], sources_checked: [], note: 'Two Muay Thai titles; Muay Thai is not mapped into kickboxing.'}},
+    history: [{pass: 1, model: 'muse-spark'}], audit: {kept: true}}, {today}).record;
+  fs.writeFileSync(path.join(out, 'aa.json'), JSON.stringify(saved));
+  const items = [{ruling: 2, discipline: 'kickboxing', why: 'Muay Thai held as a note', note: saved.disciplines.kickboxing.note}];
+  const user = retrofixUser({slug: 'aa', name: 'AA', today, record: saved, items});
+  assert.ok(user.includes('not mapped into kickboxing') && user.includes('Ruling 2, kickboxing'));
+  const reply = modelReply({kickboxing: {status: 'claimed', claims: [claim({text: 'Won a national Muay Thai title in 2012.', source_url: 'https://www.ufc.com/athlete/aa', source_name: 'UFC', tier: 'B'})], sources_checked: []}});
+  const counts = await runPass({pass: 2, slugs: ['aa'], roster: mkRoster(['aa']), out, runDir, call: fake({aa: reply}), maxCalls: 5, today,
+    retrofix: new Map([['aa', items]]), modelLabel: 'muse-spark'});
+  assert.equal(counts.ok, 1);
+  const r = JSON.parse(fs.readFileSync(path.join(out, 'aa.json'), 'utf8'));
+  assert.equal(r.disciplines.kickboxing.claims.length, 1);
+  assert.deepEqual(r.history.map(h => [h.pass, h.model]), [[1, 'muse-spark'], [2, 'muse-spark']]);
+  assert.deepEqual(r.audit, {kept: true});
 });

@@ -9,8 +9,8 @@
   "note": "Brazilian featherweight 'Mosquitinho', born 28 Nov 1996 in Beberibe, Ceara; UFC athlete page, 12-2 record and Chute Boxe affiliation all match."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -67,7 +67,7 @@
      "url": "https://www.ufc.com/athlete/gabriel-santos"
     }
    ],
-   "note": "No pro kickboxing record found. UFC Q&A mentions Muay Thai only as training; Muay Thai is not mapped into kickboxing under current rules."
+   "note": "UFC Q&A mentions Muay Thai only as training; no Muay Thai bout, title or rank found, so no kickboxing claim under Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -141,7 +141,7 @@
      "url": "https://www.ufc.com/athlete/gabriel-santos"
     }
    ],
-   "note": "No sambo credential found. UFC Q&A also lists a 3-0 amateur MMA record, which is not filed under current rules."
+   "note": "No sambo credential found. UFC Q&A also lists a 3-0 amateur MMA record, which is a record not a title, so nothing filed under Ruling 1."
   }
  },
  "history": [
@@ -154,6 +154,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

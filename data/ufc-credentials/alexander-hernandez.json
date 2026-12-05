@@ -9,8 +9,8 @@
   "note": "UFC athlete page: Alexander 'El Gran Chango' Hernandez, lightweight, UTSA business finance graduate. Wikipedia matches full name Alexander Xavier Hernandez, born 1 Oct 1992 in St. Louis, Missouri."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -97,9 +97,14 @@
      "name": "Wikipedia",
      "checked": "2026-11-29",
      "url": "https://en.wikipedia.org/wiki/Alexander_Hernandez"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/alexander-hernandez"
     }
    ],
-   "note": "No kickboxing bout or title was found in opened pages. A snippet-only profile says he trains at Factory X Muay Thai; Muay Thai is noted separately and not mapped to kickboxing."
+   "note": "No kickboxing bout or title found in opened pages. A snippet-only profile says he trains at Factory X Muay Thai; training only, and not verified from an opened page, so nothing filed."
   },
   "boxing": {
    "status": "unknown",
@@ -189,6 +194,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

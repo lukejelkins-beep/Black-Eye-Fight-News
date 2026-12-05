@@ -9,10 +9,11 @@
   "note": "Brazilian UFC welterweight 'Toddynho' from Rio de Janeiro; former LFA interim lightweight champion, UFC debut June 2026."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
+  "thin_sources",
   "needs_escalation"
  ],
  "disciplines": {
@@ -84,17 +85,31 @@
    "note": "Brown belt per UFC Q&A; began judo at age three. Single source only, so claimed not verified."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds the black level rank in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/jefferson-nascimento",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai black level rank, filed as kickboxing per Ruling 2",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/jefferson-nascimento"
     }
    ],
-   "note": "Muay Thai 'Black Level' per UFC Q&A is not mapped to kickboxing; no kickboxing record or title found."
+   "note": "Black level rank in Muay Thai per UFC Q&A, filed as a kickboxing claim under Ruling 2; no kickboxing bout or title found."
   },
   "boxing": {
    "status": "unknown",
@@ -179,6 +194,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

@@ -9,8 +9,8 @@
   "note": "UFC athlete page and Wikipedia agree on Damir Hadzovic, Bosnian-born Danish lightweight."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -51,9 +51,14 @@
      "name": "UFC athlete page",
      "checked": "2026-11-29",
      "url": "https://www.ufc.com/athlete/damir-hadzovic"
+    },
+    {
+     "name": "Waged War bio",
+     "checked": "2026-12-02",
+     "url": "https://wagedwar.com/ufc-athlete/damir-hadzovic/"
     }
    ],
-   "note": "One low-quality bio claims he began judo at age four, with no rank or competition; not filed. Karate is claimed in the same bio and also not filed."
+   "note": "Re-checked 2026-12-02: the bio says he began judo at age four and later trained karate, with no rank or title in either; both are training only, so nothing filed under other_titles."
   },
   "kickboxing": {
    "status": "unknown",
@@ -131,6 +136,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

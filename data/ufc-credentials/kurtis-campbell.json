@@ -9,12 +9,11 @@
   "note": "English featherweight, born 29 Jul 2002, nicknamed The Pink Panther; UFC athlete page and Sherdog agree on identity and record."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -62,22 +61,47 @@
    "note": "No judo credential found; a judo brown belt line on the UFC Paris facts page belongs to Punahele Soriano, not Campbell."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "verified",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Won a junior Muay Thai world title in 2018.",
+     "source_url": "https://www.ufcalendar.com/fighters/kurtis-campbell",
+     "source_name": "UFCalendar",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": 2018,
+     "level": "other",
+     "level_note": "junior Muay Thai world title",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the World Cup Open Thai championship in Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/kurtis-campbell",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "World Cup Open Thai, Muay Thai title",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/kurtis-campbell"
     },
     {
      "name": "UFCalendar",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufcalendar.com/fighters/kurtis-campbell"
     }
    ],
-   "note": "Muay Thai titles (junior world title, World Cup Open Thai champion) are not mapped to kickboxing; starting Muay Thai at age 7 is participation only."
+   "note": "Muay Thai titles filed as kickboxing under Ruling 2 (re-checked 2026-12-02): 2018 junior world title and World Cup Open Thai championship. Starting Muay Thai at age 7 is participation only."
   },
   "boxing": {
    "status": "unknown",
@@ -147,6 +171,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

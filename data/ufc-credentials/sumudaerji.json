@@ -9,10 +9,12 @@
   "note": "Also written Su Mudaerji; first UFC fighter of Tibetan ethnicity. Spelling variant, same person."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [],
+ "flags": [
+  "thin_sources"
+ ],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -69,9 +71,22 @@
    "note": "No credential found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "youth"
+   ],
+   "claims": [
+    {
+     "text": "Took second place at the 2010 Sichuan Youth Sanda Championship",
+     "source_url": "https://en.wikipedia.org/wiki/Su_Mudaerji",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-12-02",
+     "year": 2010,
+     "level": "youth",
+     "display": "claimed"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -80,11 +95,11 @@
     },
     {
      "name": "Wikipedia",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://en.wikipedia.org/wiki/Su_Mudaerji"
     }
    ],
-   "note": "Wikipedia lists 2nd place, 2010 Sichuan Youth Sanda Championship; Sanda is not mapped to kickboxing pending owner decision."
+   "note": "Second place at the 2010 Sichuan Youth Sanda Championship, filed as kickboxing per Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -151,6 +166,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

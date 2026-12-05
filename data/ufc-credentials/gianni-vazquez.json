@@ -9,8 +9,8 @@
   "note": "Gianni Carlo Di Chiara Vazquez, 'Kriptonita', Mexican UFC featherweight, born 13 July 1994 in Mexico City; trains at Team Oyama; pro since March 2014, UFC debut February 2026."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -71,9 +71,10 @@
    "note": "No judo rank, bout or result found."
   },
   "kickboxing": {
-   "status": "claimed",
+   "status": "verified",
    "levels": [
-    "national_champion"
+    "national_champion",
+    "other"
    ],
    "claims": [
     {
@@ -85,12 +86,23 @@
      "year": null,
      "level": "national_champion",
      "display": "sourced"
+    },
+    {
+     "text": "Competed in Muay Thai bouts early in his career, alongside BJJ and MMA",
+     "source_url": "https://mixedmartialarts.com/news/smooth-sailing-for-gianni-vazquez-heading-into-fury-fc-73-it-is-my-time",
+     "source_name": "MixedMartialArts.com",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai bouts",
+     "display": "sourced"
     }
    ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/gianni-vazquez"
     },
     {
@@ -100,11 +112,11 @@
     },
     {
      "name": "MixedMartialArts.com",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://mixedmartialarts.com/news/smooth-sailing-for-gianni-vazquez-heading-into-fury-fc-73-it-is-my-time"
     }
    ],
-   "note": "Single UFC source for the national title; no second source found. A 2023 profile mentions muay Thai bouts, which are not mapped into kickboxing."
+   "note": "Mexican national kickboxing title per UFC; also competed in Muay Thai bouts early in his career. Muay Thai filed as kickboxing per Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -184,6 +196,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

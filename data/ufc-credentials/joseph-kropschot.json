@@ -9,12 +9,10 @@
   "note": "Joseph Edward Kropschot, 'Joe', 'The Land Animal', b. 19 Jun 1995 in San Ramon, California; middleweight, Team Santos Jiu Jitsu."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [
-  "needs_escalation"
- ],
+ "flags": [],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -133,9 +131,27 @@
      "url": "https://www.ufc.com/athlete/joseph-kropschot"
     }
    ],
-   "note": "No sambo credential found. UFC lists a 2-time amateur MMA title and LFA middleweight title, which are MMA titles, not filed."
+   "note": "No sambo credential found. His two-time amateur MMA title and LFA middleweight title are filed in other_titles."
   }
  },
+ "other_titles": [
+  {
+   "title": "Two-time amateur MMA champion",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/joseph-kropschot",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  },
+  {
+   "title": "LFA middleweight world champion",
+   "body": "pro MMA",
+   "source_url": "https://www.ufc.com/athlete/joseph-kropschot",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -146,6 +162,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

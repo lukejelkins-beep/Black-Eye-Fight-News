@@ -9,10 +9,11 @@
   "note": "UFC athlete page: Petr Yan, bantamweight, Krasnoyarsk Krai, Russia, age 33, 21-5-0. Sovsport, AiF, Sherdog and ESPN profiles match by name, hometown and fight record."
  },
  "researched": {
-  "date": "2026-11-22",
-  "pass": 2
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
+  "conflict",
   "thin_sources"
  ],
  "disciplines": {
@@ -140,7 +141,7 @@
      "url": "https://aif.ru/sport/person/pyotr-yan-dose"
     }
    ],
-   "note": "Master of Sport is a Russian sports-ranking title, not a medal. No amateur results or medals are listed in any source. No professional boxing record found on Boxerbook. BoxRec blocked automated access."
+   "note": "Master of Sport is a Russian sports-ranking title earned through competition, not a medal; Ruling 3 check keeps the claims. No amateur results or medals listed; no pro boxing record found on Boxerbook; BoxRec blocked automated access."
   },
   "bjj": {
    "status": "claimed",
@@ -190,7 +191,7 @@
      "display": "sourced"
     },
     {
-     "text": "ESPN lists his first-round KO/TKO win over Artur Mirzakhanyan at Professional Combat Sambo Russia Cup.",
+     "text": "ESPN lists his first-round KO/TKO win over Artur Mirzakhanyan at Professional Combat Sambo Russia Cup, dated February 2015.",
      "source_url": "https://www.espn.com/mma/fighter/history/_/id/4293517",
      "source_name": "ESPN",
      "tier": "B",
@@ -215,14 +216,9 @@
      "name": "Sovsport",
      "checked": "2026-11-22",
      "url": "https://www.sovsport.ru/mma/articles/975525-voshodjaschie-zvezdy-mma-universalnyj-soldat-iz-sibiri-petr-jan-video"
-    },
-    {
-     "name": "Sherdog event page",
-     "checked": "2026-11-29",
-     "url": "https://www.sherdog.com/events/Professional-Combat-Sambo-Russia-Cup-46679"
     }
    ],
-   "note": "This is a single professional combat sambo bout, also counted in his MMA record. Audit 2026-11-29: date is 5 July 2015 per the Sherdog event page (Blinov Sports Complex, Omsk); ESPN's February 2015 date is incorrect. No amateur sambo titles were found. FIAS records were not searched."
+   "note": "This is a single professional combat sambo bout, also counted in his MMA record. The sources disagree on its date: Sherdog gives 5 July 2015 and ESPN gives 10 February 2015. No amateur sambo titles were found. FIAS records were not searched."
   }
  },
  "history": [
@@ -245,6 +241,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

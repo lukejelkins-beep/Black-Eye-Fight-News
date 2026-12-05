@@ -9,8 +9,8 @@
   "note": "UFC strawweight 'Overkill', Alliance MMA, former Invicta FC strawweight champion. Born 12 Jan 1985 in Prince George's County per Wikipedia (snippet only; page not opened, 429)."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -57,9 +57,67 @@
    "note": "No judo background; JudoInside not searched."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "pro",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "WKA North American Muay Thai champion in 2010, listed as an amateur accomplishment.",
+     "source_url": "https://www.ufc.com/athlete/angela-hill",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": 2010,
+     "level": "other",
+     "level_note": "WKA North American Muay Thai title (amateur)",
+     "display": "sourced"
+    },
+    {
+     "text": "WKA North American Muay Thai champion in 2012, listed as an amateur accomplishment.",
+     "source_url": "https://www.ufc.com/athlete/angela-hill",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": 2012,
+     "level": "other",
+     "level_note": "WKA North American Muay Thai title (amateur)",
+     "display": "sourced"
+    },
+    {
+     "text": "WKA North American Muay Thai champion in 2014, listed as a professional accomplishment.",
+     "source_url": "https://www.ufc.com/athlete/angela-hill",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": 2014,
+     "level": "pro",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the WIKBA Muay Thai world title with a split-decision win over Ashley Nichols in February 2014.",
+     "source_url": "https://fightomic.com/angela-hill-profile/",
+     "source_name": "Fightomic",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": 2014,
+     "level": "other",
+     "level_note": "WIKBA Muay Thai world title",
+     "display": "sourced"
+    },
+    {
+     "text": "Won the IMTF Muay Thai world title with a split-decision win over Ashley Nichols in February 2014.",
+     "source_url": "https://fightomic.com/angela-hill-profile/",
+     "source_name": "Fightomic",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": 2014,
+     "level": "other",
+     "level_note": "IMTF Muay Thai world title",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -70,9 +128,19 @@
      "name": "Wikipedia",
      "checked": "2026-11-29",
      "url": "https://en.wikipedia.org/wiki/Angela_Hill"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/angela-hill"
+    },
+    {
+     "name": "Fightomic profile",
+     "checked": "2026-12-02",
+     "url": "https://fightomic.com/angela-hill-profile/"
     }
    ],
-   "note": "WKA North American Muay Thai titles 2010 and 2012 (amateur) and 2014 (pro) per UFC; Wikipedia adds WIKBA/IMTF world titles in 2014 (snippet). Muay Thai mapping is undecided, so this is not claimed as kickboxing."
+   "note": "WKA North American Muay Thai titles 2010 and 2012 (amateur) and 2014 (pro) plus WIKBA and IMTF world titles 2014 now filed as kickboxing per Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -147,6 +215,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

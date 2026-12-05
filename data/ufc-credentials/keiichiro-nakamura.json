@@ -9,8 +9,8 @@
   "note": "Keiichiro Nakamura, Japanese UFC featherweight, born 2 December 1998; trains at EXFIGHT; former Japan Maritime Self-Defense Force member; won the Road to UFC Season 4 featherweight tournament; UFC debut November 2026."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources",
@@ -87,7 +87,7 @@
      "url": "https://www.sherdog.com/fighter/Keiichiro-Nakamura-403670"
     }
    ],
-   "note": "No kickboxing bout, record or title found; his striking is described as karate-style, and karate has no slot."
+   "note": "No kickboxing bout, record or title found; his striking is described as karate-style, and no karate title was found."
   },
   "boxing": {
    "status": "unknown",
@@ -154,6 +154,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

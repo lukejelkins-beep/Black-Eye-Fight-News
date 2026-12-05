@@ -9,10 +9,12 @@
   "note": "UFC slug aoriqileng; Wikipedia lists him as Aori Qileng, born 25 June 1993 in Inner Mongolia. UFC page status Not Fighting; Wikipedia reports removal from UFC roster 5 Sep 2026."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [],
+ "flags": [
+  "thin_sources"
+ ],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -69,9 +71,45 @@
    "note": "No judo credential found on UFC or Wikipedia pages."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Won the 2012 Inner Mongolia National Games Sanda title at 52 kg",
+     "source_url": "https://en.wikipedia.org/wiki/Aori_Qileng",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-12-02",
+     "year": 2012,
+     "level": "other",
+     "level_note": "Regional games Sanda title",
+     "display": "claimed"
+    },
+    {
+     "text": "Won the 2013 Inner Mongolia Sanshou Tournament Sanda title at 56 kg",
+     "source_url": "https://en.wikipedia.org/wiki/Aori_Qileng",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-12-02",
+     "year": 2013,
+     "level": "other",
+     "level_note": "Regional Sanshou tournament title",
+     "display": "claimed"
+    },
+    {
+     "text": "Won the gold belt in the 61 kg four-man Sanda tournament at the 2016 Sino-French King of Fighters Match",
+     "source_url": "https://en.wikipedia.org/wiki/Aori_Qileng",
+     "source_name": "Wikipedia",
+     "tier": "C",
+     "retrieved": "2026-12-02",
+     "year": 2016,
+     "level": "other",
+     "level_note": "Four-man Sanda tournament gold belt",
+     "display": "claimed"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -80,11 +118,11 @@
     },
     {
      "name": "Wikipedia",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://en.wikipedia.org/wiki/Aori_Qileng"
     }
    ],
-   "note": "No kickboxing credential found. Sanda/Sanshou titles exist but Sanda mapping to kickboxing is undecided; held as notes-only, see escalation."
+   "note": "Sanda titles filed as kickboxing per Ruling 2: 2012 Inner Mongolia National Games, 2013 Inner Mongolia Sanshou Tournament and 2016 Sino-French King of Fighters gold belt; also won 2014 and 2015 Fight King Tournaments."
   },
   "boxing": {
    "status": "unknown",
@@ -151,6 +189,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

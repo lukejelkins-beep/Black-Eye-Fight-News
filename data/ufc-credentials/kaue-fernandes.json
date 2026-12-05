@@ -9,8 +9,8 @@
   "note": "Kauê Fernandes, Brazilian UFC lightweight, born 17 March 1995 in Rio de Janeiro; Nova União; pro since 2014, UFC debut November 2023; former Shooto Brasil champion (MMA title, no slot)."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources",
@@ -67,17 +67,31 @@
    "note": "No judo rank, bout or result found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Holds a black belt in Muay Thai",
+     "source_url": "https://www.ufc.com/athlete/kaue-fernandes",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Black belt in Muay Thai",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/kaue-fernandes"
     }
    ],
-   "note": "UFC lists a black belt in Muay Thai; Muay Thai is not mapped into kickboxing, and no kickboxing bout or title was found."
+   "note": "Black belt in Muay Thai filed as kickboxing per Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -193,6 +207,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

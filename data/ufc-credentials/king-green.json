@@ -9,8 +9,8 @@
   "note": "King Green, born Bobby Ray Green, 9 September 1986 in San Bernardino, California; UFC lightweight, Pinnacle MMA; pro since 2008, UFC debut February 2013; legally changed name from Bobby Green to King Green in 2024."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -59,9 +59,14 @@
      "name": "Sherdog",
      "checked": "2026-11-29",
      "url": "https://www.sherdog.com/news/news/Bobby-Green-Explains-Why-He-and-Justin-Gaethje-Choose-Not-to-Wrestle-191291/amp"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/king-green"
     }
    ],
-   "note": "Two-time state placer, per UFC and Wikipedia. Sherdog snippet calls him a CIF wrestling champion, which conflicts with placer; that claim was not filed."
+   "note": "Re-checked 2026-12-02: UFC confirms two-time state placer in high-school wrestling, so the placing claim stands as a competition result, not training-only. Sherdog snippet calls him a CIF wrestling champion, which conflicts with placer; that claim was not filed."
   },
   "grappling": {
    "status": "unknown",
@@ -214,6 +219,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

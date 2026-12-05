@@ -9,11 +9,11 @@
   "note": "Russian middleweight; UFC athlete page confirms name, division and Moscow birthplace."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -68,9 +68,23 @@
    "note": "No judo credential found in UFC profile or other sources checked."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Won the Moscow championship in Thai boxing (Muay Thai).",
+     "source_url": "https://www.ufc.com/athlete/denis-tiuliulin",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "Moscow champion in Thai boxing",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -82,7 +96,7 @@
      "checked": "2026-11-29"
     }
    ],
-   "note": "UFC Q&A lists Moscow champion in Thai boxing. Per batch rules Thai boxing (muay thai) is not mapped to kickboxing, so nothing filed; needs a mapping ruling."
+   "note": "Moscow champion in Thai boxing (Muay Thai), filed as a kickboxing claim under Ruling 2; UFC Q&A only, so claimed."
   },
   "boxing": {
    "status": "unknown",
@@ -146,6 +160,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

@@ -9,10 +9,12 @@
   "note": "Welsh former UFC featherweight/bantamweight, born 6 February 1995 in Abertillery, Wales; retired from pro MMA in December 2024. UFC slug jack-shore."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [],
+ "flags": [
+  "thin_sources"
+ ],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -54,9 +56,8 @@
    "note": "No judo record found. His first-dan black belt is in traditional Jiu-Jitsu, which has no slot and was not filed."
   },
   "kickboxing": {
-   "status": "verified",
+   "status": "claimed",
    "levels": [
-    "youth",
     "other"
    ],
    "claims": [
@@ -69,16 +70,6 @@
      "year": null,
      "level": "other",
      "level_note": "Kickboxing black belt",
-     "display": "sourced"
-    },
-    {
-     "text": "Started kickboxing at about age six at his father's encouragement.",
-     "source_url": "https://combat-edge.com/fighter/jack-shore-5921/",
-     "source_name": "Combat Edge",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "youth",
      "display": "sourced"
     }
    ],
@@ -99,7 +90,7 @@
      "url": "https://en.wikipedia.org/wiki/Jack_Shore"
     }
    ],
-   "note": "UFC lists a kickboxing black belt; Combat Edge says he started kickboxing around age six. No kickboxing bout record found."
+   "note": "UFC lists a kickboxing black belt. Starting kickboxing at about age six is training only, so that claim was removed under Ruling 3 (re-checked 2026-12-02); no kickboxing bout record found."
   },
   "boxing": {
    "status": "claimed",
@@ -219,6 +210,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

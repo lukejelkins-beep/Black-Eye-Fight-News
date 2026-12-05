@@ -9,8 +9,8 @@
   "note": "David Aliga Onama, born 7 Jun 1994 in Kyangwali, Uganda; UFC featherweight fighting out of Kansas City, Missouri; pro MMA since 2019, UFC debut Oct 2021; only Ugandan on the UFC roster per UFC."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -86,7 +86,7 @@
      "url": "https://en.wikipedia.org/wiki/David_Onama"
     }
    ],
-   "note": "He trains at FactoryX Muay Thai, but that is training only with no competition record given; Muay Thai mapping is also undecided, so no kickboxing claim."
+   "note": "He trains at FactoryX Muay Thai, but that is training only with no competition record given; no Muay Thai bout, title or rank found, so no kickboxing claim under Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -166,6 +166,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:05:48Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

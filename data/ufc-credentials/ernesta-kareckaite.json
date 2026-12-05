@@ -9,12 +9,11 @@
   "note": "Lithuanian flyweight Ernesta Kareckaite, born in Kaunas; UFC profile and fight record agree on identity."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
-  "thin_sources",
-  "needs_escalation"
+  "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
@@ -175,11 +174,26 @@
      "name": "UFC athlete page",
      "checked": "2026-11-29",
      "url": "https://www.ufc.com/athlete/ernesta-kareckaite"
+    },
+    {
+     "name": "Total Apex Sports",
+     "checked": "2026-12-02",
+     "url": "https://staging.totalapexsports.com/mma/ernesta-kareckaite/"
     }
    ],
-   "note": "No sambo credential found; Kudo titles in the UFC Q&A have no slot and are not filed."
+   "note": "No sambo credential found; her two Lithuanian Kudo titles are now filed in other_titles under Ruling 1 (re-checked 2026-12-02)."
   }
  },
+ "other_titles": [
+  {
+   "title": "Two-time Lithuanian Kudo champion",
+   "body": "Kudo",
+   "source_url": "https://staging.totalapexsports.com/mma/ernesta-kareckaite/",
+   "source_name": "Total Apex Sports",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -190,6 +204,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

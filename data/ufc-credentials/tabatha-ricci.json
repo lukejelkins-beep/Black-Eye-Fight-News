@@ -9,10 +9,12 @@
   "note": "Tabatha Ricci Fabri Salto, born 21 February 1995, Birigui, Sao Paulo, Brazil; UFC women's strawweight."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [],
+ "flags": [
+  "thin_sources"
+ ],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -65,16 +67,6 @@
      "year": null,
      "level": "belt_black",
      "display": "sourced"
-    },
-    {
-     "text": "Wikipedia credits Michihiro Omigawa as the coach behind her top judo grade.",
-     "source_url": "https://en.wikipedia.org/wiki/Tabatha_Ricci",
-     "source_name": "Wikipedia",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "belt_black",
-     "display": "claimed"
     }
    ],
    "sources_checked": [
@@ -89,7 +81,7 @@
      "url": "https://en.wikipedia.org/wiki/Tabatha_Ricci"
     }
    ],
-   "note": "Black belt only; no IJF or JudoInside competition record was found, and the Kodokan award reported in secondary sources was not verified against a governing-body database."
+   "note": "Black belt only; no IJF or JudoInside competition record was found. Michihiro Omigawa coached her top judo grade; coaching alone is not a claim."
   },
   "kickboxing": {
    "status": "claimed",
@@ -243,6 +235,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

@@ -9,10 +9,12 @@
   "note": "Kai Asakura, born 31 October 1993 in Toyohashi, Aichi, Japan; UFC bantamweight (also flyweight), Japan Top Team; two-time Rizin bantamweight champion."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
- "flags": [],
+ "flags": [
+  "thin_sources"
+ ],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -60,7 +62,7 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/kai-asakura"
     },
     {
@@ -69,7 +71,7 @@
      "url": "https://www.essentiallysports.com/ufc-mma-news-what-is-kai-asakuras-fighting-style-is-he-a-bjj-black-belt/"
     }
    ],
-   "note": "No kickboxing title or rank found. Zendo-kai karate black belt (UFC) has no discipline slot and is not filed; Muay Thai training is not mapped into kickboxing."
+   "note": "No kickboxing title or rank found. His Zendo-kai karate black belt is now filed in other_titles under Ruling 1; Muay Thai training is not a result, so nothing maps to kickboxing (re-checked 2026-12-02)."
   },
   "boxing": {
    "status": "unknown",
@@ -139,6 +141,16 @@
    "note": "No sambo rank, title or placement found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Zendo-kai karate black belt",
+   "body": "karate",
+   "source_url": "https://www.ufc.com/athlete/kai-asakura",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -149,6 +161,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:06:47Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

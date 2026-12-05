@@ -9,8 +9,8 @@
   "note": "Australian featherweight from Bacchus Marsh, Victoria, training at Absolute MMA, Melbourne. UFC slug jack-jenkins."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -64,28 +64,19 @@
   "kickboxing": {
    "status": "claimed",
    "levels": [
-    "youth"
+    "other"
    ],
    "claims": [
     {
-     "text": "Started training at a kickboxing gym at age 12, the first sport he was good at.",
-     "source_url": "https://www.ufc.com/athlete/jack-jenkins?page=1",
-     "source_name": "UFC",
+     "text": "Holds an undefeated 3-0 record in Muay Thai.",
+     "source_url": "https://www.ufcalendar.com/fighters/jack-jenkins",
+     "source_name": "UFCalendar",
      "tier": "B",
-     "retrieved": "2026-11-29",
+     "retrieved": "2026-12-02",
      "year": null,
-     "level": "youth",
+     "level": "other",
+     "level_note": "Muay Thai record 3-0",
      "display": "sourced"
-    },
-    {
-     "text": "Began kickboxing at 12 after his brother took him to a gym.",
-     "source_url": "https://staging.totalapexsports.com/mma/jack-jenkins/",
-     "source_name": "Total Apex Sports",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "youth",
-     "display": "claimed"
     }
    ],
    "sources_checked": [
@@ -103,9 +94,19 @@
      "name": "Absolute MMA",
      "checked": "2026-11-29",
      "url": "https://absolutemma.com.au/our-team/"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/jack-jenkins?page=1"
+    },
+    {
+     "name": "UFCalendar",
+     "checked": "2026-12-02",
+     "url": "https://www.ufcalendar.com/fighters/jack-jenkins"
     }
    ],
-   "note": "UFC says he started at a kickboxing gym aged 12; other sources say 14 or 15 (conflict). His 3-0 Muay Thai record is not mapped into kickboxing."
+   "note": "UFC says he started at a kickboxing gym aged 12; other sources say 14 or 15 (conflict). The two age-12 training claims were removed as training-only. His 3-0 Muay Thai record is now filed as kickboxing per Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -185,6 +186,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

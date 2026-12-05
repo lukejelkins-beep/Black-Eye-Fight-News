@@ -9,8 +9,8 @@
   "note": "UFC athlete page: Song Yadong, bantamweight, China (Heilongjiang), age 28, Team Alpha Male; Wikipedia agrees (born 1997, Harbin)."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 2
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -68,7 +68,6 @@
   "kickboxing": {
    "status": "claimed",
    "levels": [
-    "youth",
     "other"
    ],
    "claims": [
@@ -82,16 +81,6 @@
      "level": "other",
      "level_note": "provincial sanda title (Hebei), unverified",
      "display": "claimed"
-    },
-    {
-     "text": "Sixth Tone says he began formal government-run sanda training at about age 13.",
-     "source_url": "https://www.sixthtone.com/news/1011201/song-yadong:-the-man-fighting-to-make-ufc-history",
-     "source_name": "Sixth Tone",
-     "tier": "B",
-     "retrieved": "2026-11-22",
-     "year": null,
-     "level": "youth",
-     "display": "sourced"
     },
     {
      "text": "Won the 2011 Hebei Provincial Sanda Championship, 60 kg division.",
@@ -117,7 +106,7 @@
      "url": "https://www.sixthtone.com/news/1011201/song-yadong:-the-man-fighting-to-make-ufc-history"
     }
    ],
-   "note": "Sanda (Chinese kickboxing) title claim rests on Wikipedia only; no sanda federation record opened. Audit 2026-11-29: also listed 5th place at the 2011 National Muay Thai Championship and 4th place at the 2012 Shanghai Jiu-Jitsu Open (Wikipedia accomplishments, placements only, no claims made)."
+   "note": "Hebei provincial sanda title (2011) rests on Wikipedia only; no federation record opened. Training-only sanda claim removed under Ruling 3. Audit note: 5th at 2011 National Muay Thai Champs, 4th at 2012 Shanghai Jiu-Jitsu Open (placements only, no claims)."
   },
   "boxing": {
    "status": "unknown",
@@ -182,6 +171,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:12:49Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

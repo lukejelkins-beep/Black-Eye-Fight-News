@@ -9,8 +9,8 @@
   "note": "Josiah Harrell, American lightweight/welterweight, born 13 Nov 1998 in Columbus, Ohio; trains at Grove City BJJ Academy, Grove City, Ohio; Licking Heights High School class of 2017. Pro MMA since 2018."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "needs_escalation"
@@ -126,7 +126,7 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/josiah-harrell"
     },
     {
@@ -135,7 +135,7 @@
      "url": "https://grovecityjiujitsu.com/about-us"
     }
    ],
-   "note": "Brown belt per UFC Q&A, corroborated by his gym's instructor list (Tier C). Amateur MMA titles in the same Q&A have no slot and were not filed."
+   "note": "Brown belt per UFC Q&A, corroborated by his gym's instructor list (Tier C). Amateur MMA titles filed under other_titles per Ruling 1."
   },
   "sambo": {
    "status": "unknown",
@@ -151,6 +151,16 @@
    "note": "No sambo credential found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Two amateur MMA titles, won by beating two of the top-ranked amateurs in the USA",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/josiah-harrell",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -161,6 +171,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:31Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

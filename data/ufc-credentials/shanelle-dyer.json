@@ -9,8 +9,8 @@
   "note": "UFC athlete page matches name, strawweight division and record."
  },
  "researched": {
-  "date": "2026-11-30",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -62,9 +62,37 @@
    "note": "No judo rank, bout or title found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "world_medal",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Dyer won five amateur Muay Thai world titles among 35 amateur belts.",
+     "source_url": "https://www.ufc.com/athlete/shanelle-dyer",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "world_medal",
+     "level_note": "Five amateur Muay Thai world titles",
+     "audit": "confirmed",
+     "display": "sourced"
+    },
+    {
+     "text": "Dyer was ranked number one in the UK for Muay Thai.",
+     "source_url": "https://www.ufc.com/athlete/shanelle-dyer",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-02",
+     "year": null,
+     "level": "other",
+     "level_note": "UK number one Muay Thai ranking",
+     "audit": "confirmed",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC",
@@ -80,9 +108,14 @@
      "name": "Sporf",
      "checked": "2026-11-30",
      "url": "https://www.sporf.com/meet-shanelle-dyer-the-fighter-loved-by-tom-hardy-competing-at-hexagone-mma-7/"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/shanelle-dyer"
     }
    ],
-   "note": "No kickboxing credential found; her Muay Thai record is a no-slot discipline, not mapped into kickboxing."
+   "note": "Muay Thai record filed as kickboxing per Ruling 2: five amateur world titles and a UK number one ranking, per UFC."
   },
   "boxing": {
    "status": "unknown",
@@ -111,6 +144,7 @@
      "retrieved": "2026-11-30",
      "year": null,
      "level": "belt_purple",
+     "audit": "confirmed",
      "display": "sourced"
     }
    ],
@@ -162,8 +196,33 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:04:53Z",
+   "date": "2026-12-02"
+  },
+  {
+   "pass": 3,
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:15:02.095Z"
   }
  ],
+ "audit": {
+  "pass": 3,
+  "model": "claude-sonnet-5-5",
+  "at": "2026-12-01T20:15:02.095Z",
+  "date": "2026-12-02",
+  "sampled": true,
+  "hasTierA": false,
+  "confirmed": 3,
+  "partial": 0,
+  "refuted": 0,
+  "unreachable": 0,
+  "audited": 3
+ },
+ "rejected_claims": [],
  "validation": {
   "dropped": [],
   "adjustments": []

@@ -9,8 +9,8 @@
   "note": "Venezuelan featherweight Erik Silva, born in Caracas; not Erick Silva, the Brazilian former UFC welterweight."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "thin_sources"
@@ -108,9 +108,14 @@
      "name": "Sherdog fighter page",
      "checked": "2026-11-29",
      "url": "https://www.sherdog.com/fighter/Erik-Silva-220027"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-02",
+     "url": "https://www.ufc.com/athlete/erik-silva"
     }
    ],
-   "note": "UFC Q&A lists a BJJ blue belt; single source only, no second source found. His 4th Dan Kenpo Karate is not filed, as karate has no slot."
+   "note": "UFC Q&A lists a BJJ blue belt; single source only, no second source found. His 4th Dan Kenpo Karate is now filed under other_titles."
   },
   "sambo": {
    "status": "unknown",
@@ -126,6 +131,16 @@
    "note": "No sambo credential found."
   }
  },
+ "other_titles": [
+  {
+   "title": "4th Dan black belt in Kenpo Karate",
+   "body": "Kenpo Karate",
+   "source_url": "https://www.ufc.com/athlete/erik-silva",
+   "source_name": "UFC",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -136,6 +151,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {

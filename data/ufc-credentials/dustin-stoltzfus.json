@@ -6,11 +6,11 @@
  "name": "Dustin Stoltzfus",
  "identity": {
   "status": "confirmed",
-  "note": "Dustin Stoltzfus, American-German UFC middleweight from Lancaster, Pennsylvania, fighting out of Germersheim, Germany; pro since 2014, UFC debut November 2020. Also a Tang Soo Do red belt; no discipline slot."
+  "note": "Dustin Stoltzfus, American-German UFC middleweight from Lancaster, Pennsylvania, fighting out of Germersheim, Germany; pro since 2014, UFC debut November 2020. Tang Soo Do red belt, filed under other_titles."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-02",
+  "pass": "rulings-retrofix"
  },
  "flags": [
   "conflict",
@@ -19,22 +19,9 @@
  ],
  "disciplines": {
   "wrestling": {
-   "status": "claimed",
-   "levels": [
-    "youth"
-   ],
-   "claims": [
-    {
-     "text": "Stoltzfus started folkstyle wrestling as a child before moving on to other martial arts.",
-     "source_url": "https://en.wikipedia.org/wiki/Dustin_Stoltzfus",
-     "source_name": "Wikipedia",
-     "tier": "C",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "youth",
-     "display": "claimed"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -45,9 +32,14 @@
      "name": "Wikipedia",
      "checked": "2026-11-29",
      "url": "https://en.wikipedia.org/wiki/Dustin_Stoltzfus"
+    },
+    {
+     "name": "Wikipedia",
+     "checked": "2026-12-02",
+     "url": "https://en.wikipedia.org/wiki/Dustin_Stoltzfus"
     }
    ],
-   "note": "Folkstyle wrestling as a child only; no school, college or competition result found."
+   "note": "Folkstyle wrestling as a child only, per Wikipedia; training only, so the claim was removed. No school, college or competition result found."
   },
   "grappling": {
    "status": "claimed",
@@ -207,6 +199,16 @@
    "note": "No sambo rank, bout or result found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Red belt in Tang Soo Do",
+   "body": "Tang Soo Do",
+   "source_url": "https://en.wikipedia.org/wiki/Dustin_Stoltzfus",
+   "source_name": "Wikipedia",
+   "retrieved": "2026-12-02",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
@@ -217,6 +219,12 @@
    "input_tokens": 0,
    "output_tokens": 0,
    "web_searches": 0
+  },
+  {
+   "pass": "rulings-retrofix",
+   "model": "claude-sonnet-5-5",
+   "at": "2026-12-01T20:07:05Z",
+   "date": "2026-12-02"
   }
  ],
  "validation": {
