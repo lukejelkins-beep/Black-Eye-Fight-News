@@ -63,7 +63,8 @@ for (const tz of [TZ, 'UTC', 'America/New_York']) {
     assert(!/np-photo-empty|nwa-photo-empty|PHOTOGRAPH UNAVAILABLE/.test(page), 'never the striped placeholder tile');
     /* Headlines may use the word ("Amosov's grappling", 28 Nov 2026); the rule is that grappling is
        not a sport, filter or section here, so check the page with story titles taken out. */
-    const titles = clusters.flatMap(c => [c.story, ...(c.others || [])]).map(s => s.title || '').filter(Boolean);
+    /* Publisher names are taken out too: "ONE Submission Grappling" is a publisher (5 Dec 2026), not a section. */
+    const titles = clusters.flatMap(c => [c.story, ...(c.others || [])]).flatMap(s => [s.title, s.source]).filter(Boolean);
     const chrome = titles.reduce((t, title) => t.split(title).join(' ').split(esc(title)).join(' '), text);
     assert(!/grappling/i.test(chrome), 'grappling is not part of the News page');
     if (view !== 'sumo') assert(/\d+m ago|\d+h ago/.test(text), 'recent stories show relative local times');
