@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-05T13:53:59.422Z",
-  "checkedAt": "2026-12-05T13:53:59.422Z",
-  "updatedAt": "2026-12-05T13:02:11Z",
+  "attemptedAt": "2026-12-05T14:57:50.806Z",
+  "checkedAt": "2026-12-05T14:57:50.806Z",
+  "updatedAt": "2026-12-05T14:17:39Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 4,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 4,
+      "checked": 6,
       "failed": 0,
-      "configured": 4,
-      "message": "4 of 4 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 27,
+      "configured": 34,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 39,
+      "configured": 36,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 2,
+      "configured": 1,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,22 +55,70 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 3,
+    "batchIndex": 4,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Threads": 12,
-      "X": 27,
-      "Instagram": 39,
-      "Bluesky": 4,
-      "Reddit": 2
+      "Instagram": 36,
+      "X": 34,
+      "Bluesky": 6,
+      "Threads": 7,
+      "Reddit": 1
     },
-    "directlyChecked": 4,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3winvhjyy2h",
+      "cid": "bafyreieexcfr4d6i3cgn3e6gmav67ecny6liexmlwj5rhpre74r2go7q4e",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Jack Catterall is counting on the WBA to “stand on business” when it comes to securing his world title shot against Teofimo Lopez. 🇬🇧🥊",
+      "postedAt": "2026-12-05T14:17:39Z",
+      "date": "6 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3winvhjyy2h",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3wem2xzlb2j",
+      "cid": "bafyreiavmtgdgzs7sfwllp35qxirfpeu7gahkfgubbth5haex6xvp2f5y4",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Daniel Cormier thinks coach had no right to tell Israel Adesanya to retire: ‘You’ve got to ride with him until the wheels fall off’ www.mmafighting.com/ufc/524507/d...",
+      "postedAt": "2026-12-05T13:05:00.863968Z",
+      "date": "6 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3wem2xzlb2j",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3wegxs32m2y",
       "cid": "bafyreibfmmfemjw5lnl2g6boxykmttqpxy74dphokwmw37zxm5mvxsvtam",
@@ -96,6 +144,54 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3wdpqmq3s2z",
+      "cid": "bafyreich6ktaicsdbb4gcr6m2leoacykastbhijxcn6khzb7xlp4wderdm",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Bare-Knuckle Heavyweight Dies After One-Punch KO, Event Canceled #boxing #boxingnews",
+      "postedAt": "2026-12-05T12:49:12Z",
+      "date": "5 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3wdpqmq3s2z",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3w7ovpije2f",
+      "cid": "bafyreib25hjozasnyevb63cn22ksy3sehwvvw3bs6bs6wt2ewxr7tooplu",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Devin Haney has shared footage of himself undergoing testing after initially declining to enroll voluntarily with VADA ahead of his fight with Liam Paro.\n\nThe footage comes just days after the California State Athletic Commission intervened to arrange testing. 🥊",
+      "postedAt": "2026-12-05T11:37:09Z",
+      "date": "5 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3w7ovpije2f",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3w4vw5mfo2i",
       "cid": "bafyreihsjx35jrcmvsdusphnldn4csoehxnawkky56qxbkrqdad7nfn7iy",
       "platform": "Bluesky",
@@ -117,6 +213,54 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-05T13:53:59.422Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3vylnngzh2e",
+      "cid": "bafyreiduddh46ogsumjuyfdzp5whhjy7fwrcsvoiwevpvnkyazrwgnoaue",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Marco Tulio knows the  \"TikTok generation\" has changed the UFC forever\n\n📰 mma-fighting.visitlink.me/CKWK_E",
+      "postedAt": "2026-12-05T09:30:02.544380Z",
+      "date": "5 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3vylnngzh2e",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3vy5e7zjk2z",
+      "cid": "bafyreidq3624b2425ls5fnidq425bgc5ecigbnldxcdaivdehyyjfeyrfe",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Get every World Boxing News story sent straight to your phone. 🥊\n\nJoin our official WhatsApp, Facebook, and Instagram Channels for instant alerts whenever a new WBN article goes live.\n\n#WorldBoxingNews #BoxingNews #Boxing",
+      "postedAt": "2026-12-05T09:22:04.693Z",
+      "date": "5 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3vy5e7zjk2z",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -164,7 +308,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -212,7 +356,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -332,7 +476,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -404,7 +548,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -428,7 +572,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -500,7 +644,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -572,7 +716,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -596,7 +740,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -644,7 +788,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -692,7 +836,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -716,7 +860,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -740,7 +884,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -764,55 +908,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3ucwzsdbz2r",
-      "cid": "bafyreievuimlduwmktbsnz3pia2mv7rtz7l4aq6izdscix2gjxktq7q3t4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Jiri Prochazka shoots down Jan Blachowicz fight talk ahead of potential division change — and Blachowicz responds 👀 \n\n📰 mma-fighting.visitlink.me/wszS-g",
-      "postedAt": "2026-12-04T17:30:02.448966Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3ucwzsdbz2r",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3ubijcv7c26",
-      "cid": "bafyreiawdybz5gud4ttck6guuyg2adx2lzwv7clvlpahnzctsaz33c5bz4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Jiri Prochazka shoots down Jan Blachowicz fight talk ahead of potential division change, Blachowicz responds www.mmafighting.com/ufc/524531/j...",
-      "postedAt": "2026-12-04T17:04:00.835400Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n3ubijcv7c26",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -836,31 +932,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3u6iurpn22z",
-      "cid": "bafyreiactt5twbc4eh4ufep7x4nizmpmqpx7cqlv5z7zwo6g6rc5otnurm",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Mike Tyson Had an STD the Night He Made Boxing History in 1986 #boxing #boxingnews",
-      "postedAt": "2026-12-04T16:10:34Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3u6iurpn22z",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
+      "engagementCheckedAt": "2026-12-05T14:57:50.806Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -888,54 +960,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3u4ezbeo42k",
-      "cid": "bafyreigq6dvvupglgi3jsoz7pfyckrtcx44p7wxaon3dvwg6gpt2xxorhi",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Mike Tyson was suffering from an STD on the night he became the youngest heavyweight champion in boxing history.🥊",
-      "postedAt": "2026-12-04T15:32:36Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3u4ezbeo42k",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3twsr63ky2a",
-      "cid": "bafyreifwkhkvcka626rnceqowqeewsxxtkq7kpb6tljcpdfwy47fec4lbm",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Anthony Joshua's life changed forever on the day he was involved in a car accident in Nigeria. 🇳🇬\n\nThe heavyweight star swapped seats, a decision that saved his life.\n\nSome things are bigger than boxing. But AJ now has to prepare for the biggest fight of his life. 🙏",
-      "postedAt": "2026-12-04T13:52:55Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3twsr63ky2a",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3tumc3wy62m",
       "cid": "bafyreifrgmuf4vfsialz3pds6iuc5pu5uv3p2weyldo5l7vpkiptnho5ee",
       "platform": "Bluesky",
@@ -957,30 +981,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-05T10:40:20.577Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3tumcnem52f",
-      "cid": "bafyreifrgmuf4vfsialz3pds6iuc5pu5uv3p2weyldo5l7vpkiptnho5ee",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "‘The Next Deontay Wilder’ Wants to Fight… Deontay Wilder #boxing #boxingnews",
-      "postedAt": "2026-12-04T13:13:31Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3tumcnem52f",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-05T08:37:06.531Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
