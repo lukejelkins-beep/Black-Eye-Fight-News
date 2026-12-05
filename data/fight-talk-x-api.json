@@ -1,8 +1,8 @@
 {
   "platform": "X",
-  "status": "connected",
+  "status": "unavailable",
   "type": "original-source-posts",
-  "attemptedAt": "2026-12-04T23:41:54.698Z",
+  "attemptedAt": "2026-12-05T01:43:47.355Z",
   "checkedAt": "2026-12-04T23:41:54.698Z",
   "updatedAt": "2026-12-04T23:41:54.698Z",
   "trackedAccounts": 141,
@@ -22,9 +22,9 @@
   "returnedCount": 3,
   "matchedOriginalPosts": 3,
   "postCount": 180,
-  "paidXApiCalls": 346,
+  "paidXApiCalls": 347,
   "budgetMonth": "2026-12",
-  "estimatedReservedUsd": 0.2142,
+  "estimatedReservedUsd": 0.2176,
   "monthlyBudgetUsd": 2,
   "billingNote": "Pessimistic request reservations, not confirmed provider charges. Provider prepaid balance and disabled auto top-ups remain necessary.",
   "posts": [
@@ -4058,5 +4058,7 @@
       "verifiedHandle": "PFLMMA",
       "sourceProvider": "twitterapi.io"
     }
-  ]
+  ],
+  "message": "X API temporarily unavailable; existing public posts retained.",
+  "lastErrorCode": "TwitterAPI.io returned HTTP 503"
 }
