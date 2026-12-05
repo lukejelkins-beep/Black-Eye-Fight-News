@@ -142,67 +142,6 @@
     },
     {
      "basis": {
-      "durability": "division",
-      "grappling": "division",
-      "power": "division",
-      "striking": "division",
-      "wrestling": "division"
-     },
-     "division": "Heavyweight",
-     "fighters": [
-      "sergheispivac",
-      "mariopinto"
-     ],
-     "id": "serghei-spivac-2026-12-05",
-     "scores": [
-      {
-       "durability": {
-        "band": "gold",
-        "score": 59
-       },
-       "grappling": {
-        "band": "green",
-        "score": 85
-       },
-       "power": {
-        "band": "red",
-        "score": 11
-       },
-       "striking": {
-        "band": "red",
-        "score": 7
-       },
-       "wrestling": {
-        "band": "gold",
-        "score": 57
-       }
-      },
-      {
-       "durability": {
-        "band": "gold",
-        "score": 69
-       },
-       "grappling": {
-        "band": "green",
-        "score": 83
-       },
-       "power": {
-        "band": "green",
-        "score": 77
-       },
-       "striking": {
-        "band": "green",
-        "score": 91
-       },
-       "wrestling": {
-        "band": "green",
-        "score": 97
-       }
-      }
-     ]
-    },
-    {
-     "basis": {
       "durability": "roster",
       "grappling": "roster",
       "power": "roster",
@@ -851,59 +790,44 @@
     },
     {
      "basis": {
-      "durability": "division",
-      "grappling": "division",
+      "durability": "roster",
+      "grappling": "roster",
       "power": "roster",
-      "striking": "division",
-      "wrestling": "division"
+      "striking": "roster",
+      "wrestling": "roster"
      },
-     "division": "Middleweight",
+     "division": null,
      "fighters": [
       "damianpinas",
-      "baisangursusurkaev"
+      "christopherewert"
      ],
      "id": "damian-pinas-2026-12-12",
      "scores": [
       {
        "durability": {
         "band": "gold",
-        "score": 70
+        "score": 61
        },
        "grappling": {
-        "band": "gold",
-        "score": 57
+        "band": "orange",
+        "score": 52
        },
        "power": null,
        "striking": {
         "band": "green",
-        "score": 81
+        "score": 86
        },
        "wrestling": {
         "band": "orange",
-        "score": 48
+        "score": 44
        }
       },
       {
-       "durability": {
-        "band": "gold",
-        "score": 72
-       },
-       "grappling": {
-        "band": "green",
-        "score": 93
-       },
-       "power": {
-        "band": "green",
-        "score": 75
-       },
-       "striking": {
-        "band": "green",
-        "score": 83
-       },
-       "wrestling": {
-        "band": "green",
-        "score": 81
-       }
+       "durability": null,
+       "grappling": null,
+       "power": null,
+       "striking": null,
+       "wrestling": null
       }
      ]
     },
@@ -1982,18 +1906,6 @@
    "statFights": 5,
    "status": "scored"
   },
-  "baisangursusurkaev": {
-   "division": "Middleweight",
-   "divisionSlug": "middleweight",
-   "divisionSource": "official-roster",
-   "latestBoutDivision": "Middleweight",
-   "name": "Baisangur Susurkaev",
-   "newToDivision": false,
-   "previousDivision": null,
-   "slug": "baisangur-susurkaev",
-   "statFights": 3,
-   "status": "scored"
-  },
   "benoitsaintdenis": {
    "division": "Lightweight",
    "divisionSlug": "lightweight",
@@ -2113,6 +2025,18 @@
    "slug": "chidi-njokuani",
    "statFights": 5,
    "status": "scored"
+  },
+  "christopherewert": {
+   "division": null,
+   "divisionSlug": null,
+   "divisionSource": null,
+   "latestBoutDivision": null,
+   "name": "Christopher Ewert",
+   "newToDivision": false,
+   "previousDivision": null,
+   "slug": null,
+   "statFights": 0,
+   "status": "none"
   },
   "damianpinas": {
    "division": "Middleweight",
@@ -2522,18 +2446,6 @@
    "statFights": 4,
    "status": "scored"
   },
-  "mariopinto": {
-   "division": "Heavyweight",
-   "divisionSlug": "heavyweight",
-   "divisionSource": "official-roster",
-   "latestBoutDivision": "Heavyweight",
-   "name": "Mario Pinto",
-   "newToDivision": false,
-   "previousDivision": null,
-   "slug": "mario-pinto",
-   "statFights": 4,
-   "status": "scored"
-  },
   "marwanrahiki": {
    "division": "Featherweight",
    "divisionSlug": "featherweight",
@@ -2759,18 +2671,6 @@
    "newToDivision": false,
    "previousDivision": null,
    "slug": "sergei-pavlovich",
-   "statFights": 5,
-   "status": "scored"
-  },
-  "sergheispivac": {
-   "division": "Heavyweight",
-   "divisionSlug": "heavyweight",
-   "divisionSource": "official-roster",
-   "latestBoutDivision": "Heavyweight",
-   "name": "Serghei Spivac",
-   "newToDivision": false,
-   "previousDivision": null,
-   "slug": "serghei-spivac",
    "statFights": 5,
    "status": "scored"
   },
