@@ -9,8 +9,8 @@
   "note": "Brazilian welterweight 'PQD', born 21 January 1998 in Rio de Janeiro, also known as Michael Oliveira Andrade. UFC debut August 2026 vs Oban Elliott."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "thin_sources"
@@ -116,21 +116,32 @@
      "level": "other",
      "level_note": "Black belt in kickboxing",
      "display": "sourced"
+    },
+    {
+     "text": "Oliveira lists a black belt in Muay Thai among his striking ranks (Muay Thai filed as kickboxing).",
+     "source_url": "https://www.ufc.com/athlete/michael-oliveira",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai black belt",
+     "display": "sourced"
     }
    ],
    "sources_checked": [
     {
-     "name": "UFC",
-     "checked": "2026-11-29",
-     "url": "https://www.ufc.com/athlete/michael-oliveira"
-    },
-    {
      "name": "Sherdog",
      "checked": "2026-11-29",
      "url": "https://www.sherdog.com/fighter/Michael-Oliveira-400985"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-05",
+     "url": "https://www.ufc.com/athlete/michael-oliveira"
     }
    ],
-   "note": "All three claims rest on the single UFC Q&A page; no second source found for any of them. Muay Thai black belt is no-slot and not filed."
+   "note": "All four claims, including the Muay Thai black belt filed under Ruling 2 after re-reading the UFC Q&A on 2026-12-05, rest on that single page; no second source found."
   },
   "boxing": {
    "status": "unknown",
@@ -201,6 +212,16 @@
    "model": "muse-spark",
    "effort": "medium",
    "at": "2026-11-29T10:40:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.614Z",
    "requests": 0,
    "input_tokens": 0,
    "output_tokens": 0,

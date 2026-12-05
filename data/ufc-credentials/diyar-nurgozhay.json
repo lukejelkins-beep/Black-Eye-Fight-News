@@ -6,11 +6,11 @@
  "name": "Diyar Nurgozhay",
  "identity": {
   "status": "confirmed",
-  "note": "Diyar Nurgozhay, Kazakh UFC light heavyweight; pro MMA since 2017, former Eagle FC light heavyweight champion; UFC debut March 2025. Pankration and hand-to-hand titles now filed under other_titles per Ruling 1."
+  "note": "Diyar Nurgozhay, Kazakh UFC light heavyweight; pro MMA since 2017, former Eagle FC light heavyweight champion; UFC debut March 2025. Pankration and hand-to-hand titles now filed under other_titles per Ruling 1. Amateur MMA (GAMMA) title also filed under other_titles."
  },
  "researched": {
-  "date": "2026-12-02",
-  "pass": "rulings-retrofix"
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "conflict",
@@ -70,9 +70,22 @@
    "note": "No judo rank, bout or result found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "national_champion"
+   ],
+   "claims": [
+    {
+     "text": "Nurgozhay's UFC fighter facts list him as a national champion in Muay Thai; the country and year are not given.",
+     "source_url": "https://www.ufc.com/athlete/diyar-nurgozhay",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -87,9 +100,14 @@
      "name": "UFC athlete page",
      "checked": "2026-12-02",
      "url": "https://www.ufc.com/athlete/diyar-nurgozhay"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-05",
+     "url": "https://www.ufc.com/athlete/diyar-nurgozhay"
     }
    ],
-   "note": "No kickboxing bout, record or title found. A secondary outlet credits a national Muay Thai title, but the UFC profile does not mention Muay Thai and that source was not opened; not filed."
+   "note": "Muay Thai title filed under kickboxing per Ruling 2: the UFC athlete page, re-opened 2026-12-05, now lists him as a national Muay Thai champion in its fighter facts. Single Tier B source, no year or federation record; no kickboxing bout found."
   },
   "boxing": {
    "status": "unknown",
@@ -167,6 +185,14 @@
    "source_name": "UFC",
    "retrieved": "2026-12-02",
    "year": null
+  },
+  {
+   "title": "Champion of the 2021 GAMMA World Amateur MMA Championship",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/diyar-nurgozhay",
+   "source_name": "UFC",
+   "retrieved": "2026-12-05",
+   "year": 2021
   }
  ],
  "history": [
@@ -185,6 +211,16 @@
    "model": "claude-sonnet-5-5",
    "at": "2026-12-01T20:04:53Z",
    "date": "2026-12-02"
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.607Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
   }
  ],
  "validation": {

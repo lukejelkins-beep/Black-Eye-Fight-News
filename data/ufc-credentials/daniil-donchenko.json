@@ -9,8 +9,8 @@
   "note": "Ukrainian UFC welterweight and TUF 33 welterweight winner, born Korosten 4 Aug 2001; UFC page matches name and division."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "thin_sources"
@@ -73,7 +73,8 @@
     "national_champion",
     "continental_medal",
     "world_medal",
-    "pro"
+    "pro",
+    "other"
    ],
    "claims": [
     {
@@ -115,6 +116,17 @@
      "year": null,
      "level": "pro",
      "display": "sourced"
+    },
+    {
+     "text": "UFC profile lists him as silver medallist at Ukraine's IFMA Muay Thai championship at 71 kg.",
+     "source_url": "https://www.ufc.com/athlete/daniil-donchenko",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "other",
+     "level_note": "Silver medal at the Ukrainian national IFMA Muay Thai championship",
+     "display": "sourced"
     }
    ],
    "sources_checked": [
@@ -127,9 +139,14 @@
      "name": "Cageside Press",
      "checked": "2026-11-29",
      "url": "https://cagesidepress.com/2025/02/19/the-ultimate-fighter-33-cast-breakdown-welterweight/6/"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-05",
+     "url": "https://www.ufc.com/athlete/daniil-donchenko"
     }
    ],
-   "note": "Two Tier B sources on different hosts, so verified. IFMA silver is Muay Thai and is not filed; the 18-2 figure mixes kickboxing and Muay Thai."
+   "note": "Two Tier B sources on different hosts, so verified. Re-opened the UFC page 2026-12-05: it lists a silver medal at the Ukrainian IFMA (Muay Thai) championship at 71 kg, now filed as a kickboxing claim under Ruling 2 (IFMA site not fetched). The 18-2 figure mixes kickboxing and Muay Thai. The UFC page"
   },
   "boxing": {
    "status": "unknown",
@@ -192,12 +209,32 @@
    "note": "No sambo rank, title or competition result found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Ukrainian champion in MMA (free-fight), listed among his amateur accomplishments",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/daniil-donchenko",
+   "source_name": "UFC",
+   "retrieved": "2026-12-05",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
    "model": "muse-spark",
    "effort": "medium",
    "at": "2026-11-29T07:57:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.606Z",
    "requests": 0,
    "input_tokens": 0,
    "output_tokens": 0,

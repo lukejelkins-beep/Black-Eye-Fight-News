@@ -9,40 +9,15 @@
   "note": "UFC lightweight, born 11 Apr 1997 in Hillsboro, Missouri; UFC debut Apr 2022 vs Preston Parsons. Matches UFC athlete page and fight record."
  },
  "researched": {
-  "date": "2026-12-02",
-  "pass": "rulings-retrofix"
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [],
  "disciplines": {
   "wrestling": {
-   "status": "verified",
-   "levels": [
-    "youth"
-   ],
-   "claims": [
-    {
-     "text": "Wrestled in 7th and 8th grade before starting MMA, after his father wanted him to wrestle first.",
-     "source_url": "https://www.ufc.com/athlete/evan-elder",
-     "source_name": "UFC",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "youth",
-     "audit": "confirmed",
-     "display": "sourced"
-    },
-    {
-     "text": "Began wrestling in seventh grade to build a base before transitioning to MMA.",
-     "source_url": "https://www.flocombat.com/articles/6396025-shamrock-fc-316s-evan-elder-inspired-by-teammate-kamaru-usman",
-     "source_name": "FloCombat",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "youth",
-     "audit": "confirmed",
-     "display": "sourced"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC athlete page",
@@ -55,7 +30,7 @@
      "url": "https://www.flocombat.com/articles/6396025-shamrock-fc-316s-evan-elder-inspired-by-teammate-kamaru-usman"
     }
    ],
-   "note": "Two independent Tier B sources agree: school wrestling in grades 7-8 only, no higher wrestling level found."
+   "note": "Ruling 3: both former claims (UFC and FloCombat) only say he wrestled in 7th and 8th grade to build a base before MMA, with no result, title or record, so they were removed. No wrestling result at any level found; no Tier A wrestling authority searched."
   },
   "grappling": {
    "status": "unknown",
@@ -167,6 +142,16 @@
    "pass": 3,
    "model": "claude-sonnet-5-5",
    "at": "2026-12-01T20:15:02.095Z"
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.609Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
   }
  ],
  "audit": {

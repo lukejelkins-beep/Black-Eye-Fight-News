@@ -3,16 +3,18 @@
  "scope": "ufc-external-credentials",
  "nonproduction": true,
  "slug": "jose-ochoa",
- "name": "Jose Alberto Ochoa Oblitas",
+ "name": "Jose Ochoa",
  "identity": {
   "status": "confirmed",
   "note": "Jose Alberto Ochoa Oblitas, 'Kalzifer', b. 31 Dec 2000 in Moyobamba, San Martin, Peru; flyweight, Chute Boxe Diego Lima."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-05",
+  "pass": 2
  },
- "flags": [],
+ "flags": [
+  "thin_sources"
+ ],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -60,11 +62,11 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-05",
      "url": "https://www.ufc.com/athlete/jose-ochoa"
     }
    ],
-   "note": "No kickboxing credential filed. Chute Boxe Muay Thai background is training only; Muay Thai is not mapped into kickboxing."
+   "note": "No kickboxing, Muay Thai or Taekwondo result, title or rank found; the UFC page (re-opened 2026-12-05) mentions none. Training with Chute Boxe is training only under Ruling 3."
   },
   "boxing": {
    "status": "unknown",
@@ -116,15 +118,35 @@
      "url": "https://www.ufc.com/athlete/jose-ochoa"
     }
    ],
-   "note": "No sambo credential found. UFC lists 9 amateur MMA wins, which are not filed (amateur MMA has no slot)."
+   "note": "No sambo credential found."
   }
  },
+ "other_titles": [
+  {
+   "title": "Won nine amateur MMA fights before turning pro",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/jose-ochoa",
+   "source_name": "UFC",
+   "retrieved": "2026-12-05",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
    "model": "muse-spark",
    "effort": "medium",
    "at": "2026-11-29T09:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.612Z",
    "requests": 0,
    "input_tokens": 0,
    "output_tokens": 0,

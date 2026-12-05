@@ -9,8 +9,8 @@
   "note": "UFC, Sherdog and Tapology agree: born 10 Jan 1997, Rio de Janeiro, Brazil; UFC light heavyweight, 15-3-0."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "thin_sources"
@@ -141,14 +141,20 @@
      "level": "other",
      "level_note": "Black belt in kickboxing",
      "display": "sourced"
+    },
+    {
+     "text": "Holds a black grade in Muay Thai, per his UFC Q&A (Muay Thai filed as kickboxing).",
+     "source_url": "https://www.ufc.com/athlete/lucas-fernando",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai black grade",
+     "display": "sourced"
     }
    ],
    "sources_checked": [
-    {
-     "name": "UFC athlete page",
-     "checked": "2026-11-29",
-     "url": "https://www.ufc.com/athlete/lucas-fernando"
-    },
     {
      "name": "Cageside Press",
      "checked": "2026-11-29",
@@ -158,9 +164,14 @@
      "name": "Sherdog",
      "checked": "2026-11-29",
      "url": "https://www.sherdog.com/fighter/Lucas-Fernando-227719"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-05",
+     "url": "https://www.ufc.com/athlete/lucas-fernando"
     }
    ],
-   "note": "National-team membership is verified by UFC plus Cageside Press (2022). Titles and belt are UFC Q&A only. Muay Thai black grade has no slot here."
+   "note": "National-team membership is verified by UFC plus Cageside Press (2022). Titles and belts, including the Muay Thai black grade (filed here under Ruling 2, re-read on the UFC page 2026-12-05), are UFC Q&A only. Started kickboxing at age 8 (training only, not a claim)."
   },
   "boxing": {
    "status": "unknown",
@@ -226,6 +237,16 @@
    "model": "muse-spark",
    "effort": "medium",
    "at": "2026-11-29T10:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.613Z",
    "requests": 0,
    "input_tokens": 0,
    "output_tokens": 0,

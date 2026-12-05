@@ -9,8 +9,8 @@
   "note": "UFC athlete page: Petr Yan, bantamweight, Krasnoyarsk Krai, Russia, age 33, 21-5-0. Sovsport, AiF, Sherdog and ESPN profiles match by name, hometown and fight record."
  },
  "researched": {
-  "date": "2026-12-02",
-  "pass": "rulings-retrofix"
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "conflict",
@@ -247,6 +247,16 @@
    "model": "claude-sonnet-5-5",
    "at": "2026-12-01T20:05:48Z",
    "date": "2026-12-02"
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.616Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
   }
  ],
  "validation": {

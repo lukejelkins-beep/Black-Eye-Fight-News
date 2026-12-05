@@ -9,8 +9,8 @@
   "note": "UFC, Sherdog and Tapology agree: born 17 Jan 1995, Sao Jose dos Campos, Brazil; UFC middleweight, 18-6-0."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "thin_sources"
@@ -61,17 +61,31 @@
    "note": "No judo credential found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "Lists a black belt in Muay Thai among his striking ranks in his UFC Q&A (Muay Thai filed as kickboxing).",
+     "source_url": "https://www.ufc.com/athlete/luis-felipe-dias",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "other",
+     "level_note": "Muay Thai black belt",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-05",
      "url": "https://www.ufc.com/athlete/luis-felipe-dias"
     }
    ],
-   "note": "No kickboxing credential found; Muay Thai black belt has no slot here."
+   "note": "Muay Thai black belt filed here under Ruling 2 after re-reading the UFC Q&A on 2026-12-05; it rests on that single page, so claimed. No kickboxing title or bout record found. Shooto Brasil and Cidade da Luta titles are pro MMA and out of scope."
   },
   "boxing": {
    "status": "unknown",
@@ -147,6 +161,16 @@
    "model": "muse-spark",
    "effort": "medium",
    "at": "2026-11-29T10:05:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.614Z",
    "requests": 0,
    "input_tokens": 0,
    "output_tokens": 0,

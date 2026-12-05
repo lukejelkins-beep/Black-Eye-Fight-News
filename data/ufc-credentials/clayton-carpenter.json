@@ -9,8 +9,8 @@
   "note": "American flyweight, born 9 June 1996 in Tualatin, Oregon; UFC, Tapology and Sherdog agree on identity. Combat Edge gives 4 June; UFC and Tapology give 9 June."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "conflict",
@@ -51,7 +51,7 @@
      "source_url": "https://www.ufc.com/athlete/clayton-carpenter",
      "source_name": "UFC",
      "tier": "B",
-     "retrieved": "2026-11-29",
+     "retrieved": "2026-12-05",
      "year": null,
      "level": "world_medal",
      "display": "sourced"
@@ -61,7 +61,7 @@
      "source_url": "https://www.ufc.com/athlete/clayton-carpenter",
      "source_name": "UFC",
      "tier": "B",
-     "retrieved": "2026-11-29",
+     "retrieved": "2026-12-05",
      "year": null,
      "level": "world_medal",
      "display": "sourced"
@@ -87,9 +87,14 @@
      "name": "Cageside Press",
      "checked": "2026-11-29",
      "url": "https://cagesidepress.com/2021/05/21/fighter-spotlight-damir-ismagulov-and-clayton-carpenter/"
+    },
+    {
+     "name": "UFC",
+     "checked": "2026-12-05",
+     "url": "https://www.ufc.com/athlete/clayton-carpenter"
     }
    ],
-   "note": "FILA and IMMAF grappling world titles per UFC Q&A; Cageside Press (2021) calls him a world junior grappling medallist. UFC's IBJJF grappling lines are the no-gi BJJ results filed under bjj."
+   "note": "Re-checked the UFC page 2026-12-05: it lists FILA (Hungary) and IMMAF (Croatia) world titles in grappling and, separately, in Pankration. The grappling titles stay here; the Pankration titles are in other_titles under Ruling 1. Cageside Press (2021) also calls him a world junior grappling medallist."
   },
   "judo": {
    "status": "claimed",
@@ -124,9 +129,65 @@
    "note": "Only source is a Tapology forum post quoting his amateur highlights list; no USA Judo or JudoInside profile found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
+   "status": "claimed",
+   "levels": [
+    "national_champion",
+    "other"
+   ],
+   "claims": [
+    {
+     "text": "UFC profile says he won four national Muay Thai championships.",
+     "source_url": "https://www.ufc.com/athlete/clayton-carpenter",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Cageside Press describes him as a four-time Muay Thai national champion.",
+     "source_url": "https://cagesidepress.com/2021/05/21/fighter-spotlight-damir-ismagulov-and-clayton-carpenter/",
+     "source_name": "Cageside Press",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Cageside Press says he was the USA junior national Muay Thai champion.",
+     "source_url": "https://cagesidepress.com/2021/05/21/fighter-spotlight-damir-ismagulov-and-clayton-carpenter/",
+     "source_name": "Cageside Press",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "UFC profile lists three North American Muay Thai championships among his amateur titles.",
+     "source_url": "https://www.ufc.com/athlete/clayton-carpenter",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "other",
+     "level_note": "North American Muay Thai champion, three times",
+     "display": "sourced"
+    },
+    {
+     "text": "UFC profile lists two Southwest regional Muay Thai championships among his amateur titles.",
+     "source_url": "https://www.ufc.com/athlete/clayton-carpenter",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "other",
+     "level_note": "Southwest regional Muay Thai champion, twice",
+     "display": "sourced"
+    }
+   ],
    "sources_checked": [
     {
      "name": "UFC",
@@ -137,9 +198,19 @@
      "name": "Cageside Press",
      "checked": "2026-11-29",
      "url": "https://cagesidepress.com/2021/05/21/fighter-spotlight-damir-ismagulov-and-clayton-carpenter/"
+    },
+    {
+     "name": "UFC",
+     "checked": "2026-12-05",
+     "url": "https://www.ufc.com/athlete/clayton-carpenter"
+    },
+    {
+     "name": "Cageside Press",
+     "checked": "2026-12-05",
+     "url": "https://cagesidepress.com/2021/05/21/fighter-spotlight-damir-ismagulov-and-clayton-carpenter/"
     }
    ],
-   "note": "No kickboxing titles found. His striking titles are Muay Thai (no slot); the UFC lists no kickboxing rank or title."
+   "note": "Muay Thai titles filed as kickboxing under Ruling 2 after re-opening the UFC page and Cageside Press on 2026-12-05. Four-time Muay Thai national champion stated by both (UFC Q&A and Cageside); junior national, North American and SW regional Muay Thai titles rest on one source each. No years given an"
   },
   "boxing": {
    "status": "verified",
@@ -349,12 +420,48 @@
    "note": "No sambo record found."
   }
  },
+ "other_titles": [
+  {
+   "title": "FILA Pankration world champion, won in Hungary",
+   "body": "pankration",
+   "source_url": "https://www.ufc.com/athlete/clayton-carpenter",
+   "source_name": "UFC",
+   "retrieved": "2026-12-05",
+   "year": null
+  },
+  {
+   "title": "IMMAF Pankration world champion, won in Croatia",
+   "body": "pankration",
+   "source_url": "https://www.ufc.com/athlete/clayton-carpenter",
+   "source_name": "UFC",
+   "retrieved": "2026-12-05",
+   "year": null
+  },
+  {
+   "title": "US national Pankration champion five times",
+   "body": "pankration",
+   "source_url": "https://www.ufc.com/athlete/clayton-carpenter",
+   "source_name": "UFC",
+   "retrieved": "2026-12-05",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
    "model": "muse-spark",
    "effort": "medium",
    "at": "2026-11-29T10:40:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.603Z",
    "requests": 0,
    "input_tokens": 0,
    "output_tokens": 0,
