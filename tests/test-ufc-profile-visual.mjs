@@ -536,7 +536,12 @@ try{
    // Losing records (owner, 4 Dec 2026): five more total boards in their own optgroup, so 14 in all, then times taken
    // down (5 Dec), so 15; a deployment from before then has 9 or 14.
    assert.ok(totals===0||totals===9||totals===14||totals===15,"UFC Totals choices incomplete: "+totals);
-   if(totals>=14)assert.equal(await page.locator('#befn-board-metric optgroup[data-totals][label="Losing records"] option').count(),totals-9,"Losing records choices incomplete");
+   // Time controlled by opponents moved from Grappling to Losing records (owner, 5 Dec 2026: "Keep Losing records only"),
+   // so 15 totals split 8 + 7; a deployment from before then has 9 + 6.
+   if(totals>=14){
+    const losing=await page.locator('#befn-board-metric optgroup[data-totals][label="Losing records"] option').count();
+    assert.ok(losing===totals-9||(totals===15&&losing===7),"Losing records choices incomplete: "+losing+" of "+totals);
+   }
    // Default view is "Top 10s" (owner, 28 Nov 2026): one card per board, each with 1-10 qualified rows.
    // Owner, 1 Dec 2026: no view switch; a card's "All N ›" opens that board's full table. A deployment from before then
    // has the switch, and one from before 28 Nov has neither and goes straight to the table checks.
