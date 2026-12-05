@@ -158,7 +158,7 @@
       {
        "durability": {
         "band": "gold",
-        "score": 58
+        "score": 59
        },
        "grappling": {
         "band": "green",
@@ -174,13 +174,13 @@
        },
        "wrestling": {
         "band": "gold",
-        "score": 56
+        "score": 57
        }
       },
       {
        "durability": {
         "band": "gold",
-        "score": 68
+        "score": 69
        },
        "grappling": {
         "band": "green",
@@ -188,7 +188,7 @@
        },
        "power": {
         "band": "green",
-        "score": 79
+        "score": 77
        },
        "striking": {
         "band": "green",
@@ -729,11 +729,11 @@
     },
     {
      "basis": {
-      "durability": "contracted",
-      "grappling": "contracted",
-      "power": "contracted",
-      "striking": "contracted",
-      "wrestling": "contracted"
+      "durability": "division",
+      "grappling": "division",
+      "power": "division",
+      "striking": "division",
+      "wrestling": "division"
      },
      "division": "Heavyweight",
      "fighters": [
@@ -753,11 +753,11 @@
        },
        "power": {
         "band": "green",
-        "score": 88
+        "score": 87
        },
        "striking": {
         "band": "green",
-        "score": 88
+        "score": 87
        },
        "wrestling": {
         "band": "orange",
@@ -767,23 +767,23 @@
       {
        "durability": {
         "band": "orange",
-        "score": 46
+        "score": 45
        },
        "grappling": {
         "band": "gold",
-        "score": 64
+        "score": 65
        },
        "power": {
         "band": "orange",
-        "score": 50
+        "score": 49
        },
        "striking": {
         "band": "orange",
-        "score": 48
+        "score": 47
        },
        "wrestling": {
         "band": "gold",
-        "score": 70
+        "score": 71
        }
       }
      ]
@@ -1649,23 +1649,23 @@
       {
        "durability": {
         "band": "gold",
-        "score": 61
+        "score": 60
        },
        "grappling": {
         "band": "green",
-        "score": 88
+        "score": 87
        },
        "power": {
-        "band": "gold",
-        "score": 74
+        "band": "green",
+        "score": 75
        },
        "striking": {
         "band": "green",
-        "score": 76
+        "score": 77
        },
        "wrestling": {
         "band": "red",
-        "score": 18
+        "score": 19
        }
       },
       {
@@ -1675,19 +1675,19 @@
        },
        "grappling": {
         "band": "red",
-        "score": 14
+        "score": 15
        },
        "power": {
         "band": "gold",
-        "score": 70
+        "score": 71
        },
        "striking": {
         "band": "green",
-        "score": 84
+        "score": 85
        },
        "wrestling": {
         "band": "red",
-        "score": 14
+        "score": 15
        }
       }
      ]
@@ -1971,13 +1971,13 @@
    "status": "none"
   },
   "alexpereira": {
-   "division": "Light Heavyweight",
-   "divisionSlug": "light-heavyweight",
-   "divisionSource": "official-roster",
+   "division": "Heavyweight",
+   "divisionSlug": "heavyweight",
+   "divisionSource": "moved",
    "latestBoutDivision": "Heavyweight",
    "name": "Alex Pereira",
-   "newToDivision": false,
-   "previousDivision": null,
+   "newToDivision": true,
+   "previousDivision": "Light Heavyweight",
    "slug": "alex-pereira",
    "statFights": 5,
    "status": "scored"
