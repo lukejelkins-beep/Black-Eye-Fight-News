@@ -655,6 +655,29 @@ def weight_class_divisions(path: Path | None = None) -> dict[str, dict]:
         return {}
 
 
+def next_booked_divisions(as_of: dt.date, path: Path | None = None) -> dict[str, str]:
+    """fighter slug -> division label of their next booked UFC bout on or after as_of (data/upcoming-cards.json).
+    Only a named division counts: a catch weight or a bout with no division says nothing about where they compete."""
+    path = path or DATA / "upcoming-cards.json"
+    try:
+        events = json.loads(path.read_text(encoding="utf-8")).get("events") or []
+    except (OSError, ValueError):
+        return {}
+    out: dict[str, str] = {}
+    for event in sorted((e for e in events if isinstance(e, dict)), key=lambda e: str(e.get("date") or "")):
+        if event.get("sport") != "mma" or not re.match(r"ufc", str(event.get("promotion") or ""), re.I):
+            continue
+        if (parse_date(event.get("date")) or dt.date.min) < as_of:
+            continue
+        for bout in event.get("bouts") or []:
+            label = (bout or {}).get("division")
+            for name in (bout or {}).get("fighters") or []:
+                slug = slugify(name)
+                if slug and slug not in out:
+                    out[slug] = label if label in KNOWN_DIVISION_LABELS else ""
+    return {slug: label for slug, label in out.items() if label}
+
+
 def division_slug(label: str | None) -> str | None:
     """'Women's Strawweight' -> 'womens-strawweight', matching the official division slugs.
     Moved to scripts/ufc_snapshot_scores.py (22 Nov) so the card scores build reads the same slugging; this name
@@ -662,18 +685,27 @@ def division_slug(label: str | None) -> str | None:
     return sc.division_slug(label)
 
 
-def resolve_division(slug: str, name: str, official: dict, weight: dict, reviewed: dict) -> dict:
+def resolve_division(slug: str, name: str, official: dict, weight: dict, reviewed: dict,
+                     booked: dict | None = None) -> dict:
     """Division for profiles, ratings and leaderboards, most authoritative first:
-    1. the official UFC division roster (data/ufc-divisions.json), unless that division is dormant,
+    1. the official UFC division roster (data/ufc-divisions.json), unless that division is dormant, or the fighter
+       has moved: their latest labelled bout AND their next booked UFC bout are both in another division (owner,
+       5 Dec 2026: Pereira read Light Heavyweight #4 while fighting at heavyweight). One fight up or down with
+       nothing booked there (Holloway at welterweight, Zhang at flyweight) is not a move. A moved fighter gets
+       source "moved", and the caller keeps their official ranking apart, labelled with its own division,
     2. the division of the fighter's latest labelled UFC bout (free UFCStats export),
     3. a reviewed profile's division (label only).
     One resolved division per fighter is the single source of truth: the card attribute scores read it
     back from the files written here, so no second rule can disagree with this one.
     Nothing is guessed: catch weights and unknown wording are never divisions upstream."""
     listed = official.get(slug) or {}
-    if listed.get("division") and not listed.get("dormant"):
-        return {"label": listed.get("label"), "slug": listed["division"], "source": "official-roster"}
     latest = (weight.get(slug) or {}).get("division")
+    if listed.get("division") and not listed.get("dormant"):
+        moved = (latest and division_slug(latest) and division_slug(latest) != listed["division"]
+                 and not listed.get("champion") and (booked or {}).get(slug) == latest)
+        if moved:
+            return {"label": latest, "slug": division_slug(latest), "source": "moved"}
+        return {"label": listed.get("label"), "slug": listed["division"], "source": "official-roster"}
     if latest:
         return {"label": latest, "slug": division_slug(latest), "source": "latest-bout"}
     if listed.get("division"):   # dormant, and no labelled bout to fall back to
@@ -1232,6 +1264,8 @@ def build(as_of: dt.date, out_dir: Path | None, parity_out: Path | None = None, 
     official = official_divisions()
     weight = weight_class_divisions()
     weight_labels = bout_weight_labels()
+    # Where a fighter is booked next: only for today's build, not a historical or research rebuild.
+    booked = next_booked_divisions(as_of) if before is None and not historical else {}
     if before is not None:   # research only (R4 calibration): the stats as they stood on this day, fights from it on left out
         fights = [f for f in fights if (parse_date(f["date"]) or before) < before]
 
@@ -1253,9 +1287,16 @@ def build(as_of: dt.date, out_dir: Path | None, parity_out: Path | None = None, 
         if not last or last < active_cutoff:
             continue
         listed = official.get(slug) or {}
-        division = resolve_division(slug, entry["name"], official, weight, divisions)
+        division = resolve_division(slug, entry["name"], official, weight, divisions, booked)
+        ranking = None
+        if division["source"] == "moved":
+            # Unranked in the division they fight in now: no "UFC #4" beside heavyweights. The official ranking
+            # stays on the profile under its own division ("Ranked #4 · UFC light heavyweight ranking").
+            if listed.get("rank"):
+                ranking = {"rank": listed["rank"], "division": listed.get("label")}
+            listed = {}
         computed[slug] = {"entry": entry, "history": history, "windows": windows_for(history, as_of),
-                          "listed": listed, "division": division["label"],
+                          "listed": listed, "officialRanking": ranking, "division": division["label"],
                           "divisionSlug": division["slug"], "divisionSource": division["source"]}
     # A certified result-only win/loss/draw feeds the rating once its measured rounds are linked.
     rate_inputs = {}
@@ -1311,6 +1352,7 @@ def build(as_of: dt.date, out_dir: Path | None, parity_out: Path | None = None, 
         profile = {"schema": SCHEMA, "asOf": as_of.isoformat(), "slug": slug, "name": entry["name"],
                    "division": division, "divisionSlug": c["divisionSlug"], "divisionSource": c["divisionSource"],
                    "officialRank": listed.get("rank"), "champion": bool(listed.get("champion")),
+                   **({"officialRanking": c["officialRanking"]} if c.get("officialRanking") else {}),
                    "lastFight": history[0]["date"], "roundFields": list(COUNTS),
                    "ratings": rating,
                    "ratingHistory": rating_timeline(slug, (rating or {}).get("pool"), history,
