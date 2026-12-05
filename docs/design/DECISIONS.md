@@ -2,6 +2,10 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-05 — UFC credentials: rulings 5 to 7
+
+Owner, 5 Dec 2026, answering the three questions left by round 2: combat sambo counts as sambo and is labelled as combat sambo in the claim (Ruling 5); amateur MMA titles and medals go in `other_titles` but a bare amateur record does not (Ruling 6); high-school wrestling is a claim only with a result such as a state placing, title, qualification or record (Ruling 7). Ruling 5 changed no record, because every combat sambo claim already sat under sambo and named it. Ruling 6 removed the amateur records of José Ochoa and Levi Rodrigues Jr. Ruling 7 removed 27 no-result high-school claims from 21 fighters; 14 wrestling sections fell to unknown, and Hyder Amil and Jean-Paul Lebosnoyani fell from verified to claimed because one Tier B source was left. The runner's `RULINGS` prompt carries all three.
+
 ## 2026-12-05 — UFC credentials: rulings retro-fix, round 2
 
 Owner, 5 Dec 2026: round 2 "free, here". The 39 fighters left after round 1 were researched by Claude Code subagents from fresh `--emit-prompts` files, each source page opened again, no IFMA, WKF or Cloudflare-protected pages. Replies were imported with `--from-dir --model-label claude-code-subagents` (run log `data/ufc-credentials/_runs/rulings-retrofix-2-claude/`): 39 ok, 0 invalid. New kickboxing claims are mostly Muay Thai, Sanda and Taekwondo facts from the fighters' own UFC.com answers (single source, no year); training-only claims were removed (Evan Elder loses his only line). One agent error was corrected by hand: Clayton Carpenter's UFC page lists FILA and IMMAF world titles in both grappling and Pankration, so his grappling claims stay and the Pankration titles go to `other_titles`. The worklist still matches 15 fighters by wording; each was read and needs no change.

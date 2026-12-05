@@ -211,7 +211,8 @@ test('RunLog survives a restart and counts it', () => {
 
 test('the prompt carries the three 30 Nov rulings and asks for other_titles; records and pass 2 keep them', () => {
   const s = systemPrompt(1);
-  assert.equal(RULINGS.length, 4); assert.ok(systemPrompt(1).includes("Taekwondo"));
+  assert.equal(RULINGS.length, 7); assert.ok(systemPrompt(1).includes("Taekwondo"));
+  assert.ok(/combat sambo counts as sambo/.test(s) && /bare amateur MMA win-loss record is not a title/.test(s) && /high-school wrestling counts only with a result/.test(s));
   for (const r of RULINGS) assert.ok(s.includes(r));
   assert.ok(/Muay Thai/.test(s) && /Sanda/.test(s) && s.includes('other_titles'));
   const t = {title: 'Amateur MMA champion.', source_url: 'https://www.ufc.com/athlete/x', source_name: 'UFC', retrieved: today, year: 2014};
