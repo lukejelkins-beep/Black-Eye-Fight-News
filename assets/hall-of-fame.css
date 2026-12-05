@@ -1,0 +1,76 @@
+/* UFC Hall of Fame (MMA), route #hall-of-fame. Built on the Fighters hub (.fh) band, toggle and dropdown.
+   Tokens from docs/design/DIRECTION.md "Blood and steel": page #eef0f2, white cards, gunmetal #14181c bands,
+   blood red #b3001b for the active state only, steel #c5ccd3. Oswald headings and numbers, Inter body.
+   Nothing under 12 px; 44 px tap targets; standard cut-outs at 96x120 and 224x280 only. */
+.hof .hof-pad{padding:16px}
+.hof .hof-controls{flex-wrap:wrap}
+.hof .hof-tabs{width:auto;flex:0 0 auto;grid-template-columns:repeat(2,auto)}
+.hof .hof-tabs button{min-height:44px;padding:0 14px}
+.hof .hof-tabs button[aria-selected="true"]{background:var(--fh-red);color:#fff}
+.hof .befn-ex-champ{width:19px;height:12px;margin-left:6px;vertical-align:middle;display:inline-block}
+
+/* Top five: standing cut-outs on a dark band, the UFC-site athlete strip. */
+.hof-band{background:var(--fh-ink);color:#fff;margin:16px 0 0;padding:20px 16px 8px;
+ box-shadow:0 0 0 100vmax var(--fh-ink);clip-path:inset(0 -100vmax)}
+.hof-hero{list-style:none;margin:0;padding:0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.hof-hero li{flex:0 0 72%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.hof-hero-pic{display:block}
+.hof-hero .hof-hero-face{width:224px;height:280px}
+.hof-hero-body{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-8px;position:relative}
+.hof-rank{font:700 44px/1 Oswald,sans-serif;color:var(--fh-gold)}
+.hof-hero li:first-child .hof-rank{color:var(--fh-red)}
+.hof-hero-name{font:700 20px/1.15 Oswald,sans-serif;color:#fff;min-height:44px;display:flex;align-items:center}
+.hof-hero-meta{font-size:12px;color:#bec5cc}
+.hof-hero-score{font-size:12px;color:#bec5cc}
+.hof-hero-score b{font:700 22px/1 Oswald,sans-serif;color:#fff;margin-right:4px}
+@media(min-width:900px){
+ .hof-band{padding:28px 24px 8px}
+ .hof-hero{overflow:visible;justify-content:space-between}
+ .hof-hero li{flex:1 1 0}
+}
+
+.hof-sec{padding:24px 16px 0}
+.hof-sec h2{margin:0 0 4px}
+.hof-sec .fh-note{margin:0 0 12px}
+.hof-count{font:700 14px/1 Inter,sans-serif;color:var(--fh-soft);margin-left:6px}
+@media(min-width:900px){.hof-sec{padding:32px 24px 0}}
+
+/* Class cards: white, 12 px corners, one shadow level. */
+.hof-grid{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.hof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.hof-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hof-card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(20,24,28,.08);display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 12px 0 0;overflow:hidden}
+.hof-card .hof-card-face{width:96px;height:120px}
+.hof-noface{background:none}
+.hof-card-body{display:flex;flex-direction:column;gap:4px;min-width:0;padding-bottom:12px}
+.hof-card-rank{font:700 14px/1 Oswald,sans-serif;color:var(--fh-soft)}
+.hof-card-name{font:700 17px/1.2 Oswald,sans-serif;min-height:24px}
+.hof-titles{font-size:12px;font-weight:700;color:var(--fh-ink)}
+.hof-card-score{display:flex;flex-direction:column;align-items:flex-end;padding-top:2px}
+.hof-card-score b{font:700 24px/1 Oswald,sans-serif}
+.hof-card-score small{font-size:12px;color:var(--fh-mute)}
+.hof-chip{align-self:flex-start;display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--fh-sand);color:var(--fh-ink)}
+.hof-chip.is-befn{background:var(--fh-ink);color:#fff}
+.hof-why{font-size:12px;color:var(--fh-mute)}
+.hof-why summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--fh-ink)}
+.hof-why dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0 0 4px}
+.hof-why dt,.hof-why dd{margin:0}
+.hof-why dt small{display:block;font-size:12px;color:var(--fh-soft)}
+.hof-why dd{text-align:right;font-weight:700;color:var(--fh-ink)}
+
+/* UFC Hall of Fame wings */
+.hof-official{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.hof-official{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.hof-official{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hof-official li>a,.hof-official li>div{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(20,24,28,.08);display:flex;align-items:flex-end;gap:8px;padding:8px 8px 0 0;min-height:120px;overflow:hidden}
+.hof-official .hof-off-face{width:96px;height:120px;flex:0 0 96px}
+.hof-official .hof-noface{width:12px;flex:0 0 12px}
+.hof-off-body{display:flex;flex-direction:column;gap:4px;padding-bottom:12px;min-width:0}
+.hof-off-body b{font:700 15px/1.2 Oswald,sans-serif}
+.hof-fights,.hof-people{list-style:none;margin:0;padding:0;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(20,24,28,.08)}
+.hof-fights li,.hof-people li{display:flex;gap:12px;align-items:baseline;padding:12px;border-top:1px solid #e1e6ec;min-height:44px;box-sizing:border-box}
+.hof-fights li:first-child,.hof-people li:first-child{border-top:0}
+.hof-year{font:700 14px/1.2 Oswald,sans-serif;color:var(--fh-soft);flex:0 0 40px}
+.hof-fight-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hof-fight-body a{font-weight:inherit}
+@media(min-width:900px){.hof-people{display:grid;grid-template-columns:repeat(3,1fr)}.hof-people li:nth-child(-n+3){border-top:0}}

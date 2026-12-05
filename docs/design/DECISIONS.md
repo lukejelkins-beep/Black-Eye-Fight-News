@@ -9,6 +9,7 @@ Owner, 5 Dec 2026, on selectors in the planning thread: the Hall of Fame shows *
 - Official list: hand-curated from Wikipedia's "UFC Hall of Fame" (facts only) into `data/ufc-hall-of-fame-official.json`; the 2026 class is flagged until a second source agrees.
 - BEFN Greats: `scripts/build-ufc-hall-of-fame.py` writes `data/ufc-hall-of-fame.json` from saved data only (titles, career-high score, wins over champions, UFC wins and finishes, bonuses since 2006); retired or 24 months inactive; stats era (UFC 28 on). The first class is the top 30, a draft for the owner's review.
 - Pages follow the current DIRECTION.md tokens ("Blood and steel"), not the older cream palette.
+- Owner, 5 Dec 2026: first BEFN Greats class "Approve as is". Page at `#hall-of-fame` (Fighters area; "Hall of Fame ›" link in the Fighters hub band): two tabs, BEFN Greats (top five as standing cut-outs on a dark band, then cards 6–30 with a "Why … is in" breakdown) and UFC Hall of Fame (Modern, Pioneer, Fight and Contributors wings). `assets/hall-of-fame.js`, `assets/hall-of-fame.css`.
 
 ## 2026-12-05 — UFC credentials: rulings 5 to 7
 

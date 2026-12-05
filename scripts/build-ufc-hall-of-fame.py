@@ -186,7 +186,7 @@ def build(official: dict, files: dict[str, dict], champions: dict, bonuses: dict
                     "titles": str(CHAMPIONS.relative_to(ROOT)), "bonuses": str(BONUSES.relative_to(ROOT))},
         "official": inductees,
         "befnGreats": {
-            "status": "draft for owner review",
+            "status": "first class approved by the owner, 5 Dec 2026",
             "points": POINTS,
             "eligibility": f"Departed, or no UFC fight since {cutoff} ({INACTIVE_MONTHS} months before {as_of}). "
                            "Stats era only: UFC 28 (Nov 2000) onward.",
