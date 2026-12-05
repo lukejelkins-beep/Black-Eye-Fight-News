@@ -9,8 +9,8 @@
   "note": "UFC athlete page and Wikipedia agree: Kyrgyz welterweight, born 10 Feb 1998 in Kara-Suu, Osh Region; first fully Kyrgyz-born UFC fighter."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [],
  "disciplines": {
@@ -141,12 +141,32 @@
    "note": "No sambo title, medal or result found; one prospect blog calls his style combat sambo/pankration, which is a style label, not a credential."
   }
  },
+ "other_titles": [
+  {
+   "title": "Says he is a former amateur world MMA champion (no event or year given).",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/myktybek-orolbai",
+   "source_name": "UFC",
+   "retrieved": "2026-12-05",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
    "model": "muse-spark",
    "effort": "medium",
    "at": "2026-11-29T10:50:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.615Z",
    "requests": 0,
    "input_tokens": 0,
    "output_tokens": 0,

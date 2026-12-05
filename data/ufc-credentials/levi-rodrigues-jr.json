@@ -3,14 +3,14 @@
  "scope": "ufc-external-credentials",
  "nonproduction": true,
  "slug": "levi-rodrigues-jr",
- "name": "Levi Rodrigues Jr",
+ "name": "Levi Rodrigues Jr.",
  "identity": {
   "status": "confirmed",
   "note": "Levi 'Baby Monster' Rodrigues Jr., Brazilian UFC light heavyweight from Sao Paulo state; trains at Inside Muay Thai; pro MMA since 2021; UFC debut July 2026."
  },
  "researched": {
-  "date": "2026-12-02",
-  "pass": "rulings-retrofix"
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "thin_sources"
@@ -198,6 +198,16 @@
    "model": "claude-sonnet-5-5",
    "at": "2026-12-01T20:06:47Z",
    "date": "2026-12-02"
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.613Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
   }
  ],
  "validation": {

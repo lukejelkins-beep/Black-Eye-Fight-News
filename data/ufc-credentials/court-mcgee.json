@@ -9,8 +9,8 @@
   "note": "Court 'The Crusher' McGee, born 12 December 1984 in Ogden, Utah; former UFC welterweight, TUF 11 winner. Retired after UFC 332 in October 2026."
  },
  "researched": {
-  "date": "2026-12-02",
-  "pass": "rulings-retrofix"
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "conflict",
@@ -34,7 +34,7 @@
      "display": "claimed"
     },
     {
-     "text": "McGee wrestled at Layton High, placing 6th and 3rd in the 5A State Division, and later returned as an assistant wrestling coach.",
+     "text": "The McGee Project bio says he wrestled at Layton High, placing 6th and then 3rd in the 5A State Division.",
      "source_url": "https://www.mcgeeproject.org/who-is-court-mcgee.htm",
      "source_name": "The McGee Project",
      "tier": "C",
@@ -239,6 +239,16 @@
    "model": "claude-sonnet-5-5",
    "at": "2026-12-01T20:05:48Z",
    "date": "2026-12-02"
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.605Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
   }
  ],
  "validation": {

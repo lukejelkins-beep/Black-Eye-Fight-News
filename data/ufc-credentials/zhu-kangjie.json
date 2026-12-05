@@ -9,10 +9,12 @@
   "note": "UFC athlete page confirms Zhu Kangjie, Chinese featherweight; also listed as Kangjie Zhu on some databases, same person."
  },
  "researched": {
-  "date": "2026-11-30",
-  "pass": 1
+  "date": "2026-12-05",
+  "pass": 2
  },
- "flags": [],
+ "flags": [
+  "thin_sources"
+ ],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -57,7 +59,8 @@
    "status": "claimed",
    "levels": [
     "national_champion",
-    "pro"
+    "pro",
+    "other"
    ],
    "claims": [
     {
@@ -79,16 +82,57 @@
      "year": null,
      "level": "pro",
      "display": "sourced"
+    },
+    {
+     "text": "Lists himself as a national Muay Thai champion in China (Muay Thai filed as kickboxing).",
+     "source_url": "https://www.ufc.com/athlete/zhu-kangjie",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Lists himself as a national Sanda champion in China (Sanda filed as kickboxing).",
+     "source_url": "https://www.ufc.com/athlete/zhu-kangjie",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    },
+    {
+     "text": "Champion and belt holder of the National Professional Muay Thai League in China (Muay Thai filed as kickboxing).",
+     "source_url": "https://www.ufc.com/athlete/zhu-kangjie",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "pro",
+     "display": "sourced"
+    },
+    {
+     "text": "Lists a National University Sanda Games title among his accomplishments (Sanda filed as kickboxing).",
+     "source_url": "https://www.ufc.com/athlete/zhu-kangjie",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "other",
+     "level_note": "National university Sanda games champion",
+     "display": "sourced"
     }
    ],
    "sources_checked": [
     {
-     "name": "UFC",
-     "checked": "2026-11-30",
+     "name": "UFC athlete page",
+     "checked": "2026-12-05",
      "url": "https://www.ufc.com/athlete/zhu-kangjie"
     }
    ],
-   "note": "Two UFC Tier B claims on one host; Muay Thai and Sanda titles are no-slot and were not mapped into kickboxing."
+   "note": "All six claims come from the one UFC Q&A page (re-read 2026-12-05); Muay Thai and Sanda titles filed under Ruling 2. No year, weight or federation given and no second source found. He also lists China National First-Class Athlete without naming the sport, so it is not filed. Started Sanda in 2010 an"
   },
   "boxing": {
    "status": "unknown",
@@ -136,6 +180,16 @@
    "model": "muse-spark",
    "effort": "medium",
    "at": "2026-11-29T21:30:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.619Z",
    "requests": 0,
    "input_tokens": 0,
    "output_tokens": 0,

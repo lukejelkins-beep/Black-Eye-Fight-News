@@ -9,8 +9,8 @@
   "note": "Brazilian middleweight from Salvador, Bahia; UFC profile matches; no Wikipedia page found."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "thin_sources"
@@ -80,9 +80,14 @@
     {
      "name": "Wikipedia",
      "checked": "2026-11-29"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-05",
+     "url": "https://www.ufc.com/athlete/antonio-trocoli"
     }
    ],
-   "note": "No competitive kickboxing record or result found. UFC lists his fighting style as Muay Thai; per owner ruling Muay Thai is not mapped to kickboxing - see escalation."
+   "note": "No kickboxing, Muay Thai, Sanda or Taekwondo result, title or record found. Re-checked the UFC page 2026-12-05: it lists Muay Thai only as his fighting style, which is not a result, so nothing is filed under Rulings 2-3. The UFC Q&A names a JF Fights light heavyweight title, a pro MMA belt, out of s"
   },
   "boxing": {
    "status": "unknown",
@@ -155,6 +160,16 @@
    "model": "muse-spark",
    "effort": "medium",
    "at": "2026-11-29T06:55:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.602Z",
    "requests": 0,
    "input_tokens": 0,
    "output_tokens": 0,

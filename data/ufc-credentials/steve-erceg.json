@@ -9,8 +9,8 @@
   "note": "Full name Stephen Vincenzo Erceg; UFC flyweight and former Eternal MMA flyweight champion."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "thin_sources"
@@ -94,22 +94,36 @@
    "note": "No credential found."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
-   "sources_checked": [
+   "status": "claimed",
+   "levels": [
+    "other"
+   ],
+   "claims": [
     {
-     "name": "UFC athlete page",
-     "checked": "2026-11-29",
-     "url": "https://www.ufc.com/athlete/steve-erceg"
-    },
+     "text": "UFC profile lists a Muay Thai state title among his pro accomplishments (Muay Thai filed as kickboxing).",
+     "source_url": "https://www.ufc.com/athlete/steve-erceg",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "other",
+     "level_note": "State-level Muay Thai title",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
     {
      "name": "Wikipedia",
      "checked": "2026-11-29",
      "url": "https://en.wikipedia.org/wiki/Steve_Erceg"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-05",
+     "url": "https://www.ufc.com/athlete/steve-erceg"
     }
    ],
-   "note": "UFC profile also lists a Muay Thai state title; Muay Thai is not mapped to kickboxing pending owner decision."
+   "note": "Muay Thai state title filed under Ruling 2 after re-reading the UFC Q&A on 2026-12-05; single source, no state, year or sanctioning body named. Wikipedia says he has competed in Muay Thai, citing Smoothcomp (not opened)."
   },
   "boxing": {
    "status": "unknown",
@@ -179,12 +193,32 @@
    "note": "No credential found."
   }
  },
+ "other_titles": [
+  {
+   "title": "State amateur MMA title, per his UFC Q&A (state and year not given).",
+   "body": "amateur MMA",
+   "source_url": "https://www.ufc.com/athlete/steve-erceg",
+   "source_name": "UFC",
+   "retrieved": "2026-12-05",
+   "year": null
+  }
+ ],
  "history": [
   {
    "pass": 1,
    "model": "muse-spark",
    "effort": "medium",
    "at": "2026-11-29T05:57:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.616Z",
    "requests": 0,
    "input_tokens": 0,
    "output_tokens": 0,

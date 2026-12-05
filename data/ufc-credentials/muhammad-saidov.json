@@ -9,10 +9,12 @@
   "note": "Muhammad 'Kubik' Saidov, b. 10 Jan 1996, Moscow, 10-0, GOR MMA; Sherdog/Tapology/UFC coverage agree. UFC athlete page is at muhammad-said, not muhammad-saidov."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-05",
+  "pass": 2
  },
- "flags": [],
+ "flags": [
+  "thin_sources"
+ ],
  "disciplines": {
   "wrestling": {
    "status": "unknown",
@@ -84,15 +86,23 @@
    "note": "No judo rank or title found. Prospect Vault calls his judo game 'respectable' with inside trips; style description only, not filed."
   },
   "kickboxing": {
-   "status": "unknown",
-   "levels": [],
-   "claims": [],
-   "sources_checked": [
+   "status": "claimed",
+   "levels": [
+    "national_champion"
+   ],
+   "claims": [
     {
-     "name": "UFC",
-     "checked": "2026-11-29",
-     "url": "https://www.ufc.com/athlete/muhammad-said"
-    },
+     "text": "Lists being Russian Muay Thai champion among his pro accomplishments in his UFC Q&A (Muay Thai filed as kickboxing).",
+     "source_url": "https://www.ufc.com/athlete/muhammad-said",
+     "source_name": "UFC",
+     "tier": "B",
+     "retrieved": "2026-12-05",
+     "year": null,
+     "level": "national_champion",
+     "display": "sourced"
+    }
+   ],
+   "sources_checked": [
     {
      "name": "MMA Prospect Vault",
      "checked": "2026-11-29",
@@ -102,9 +112,14 @@
      "name": "Sherdog",
      "checked": "2026-11-29",
      "url": "https://www.sherdog.com/fighter/Muhammad-Said-319053"
+    },
+    {
+     "name": "UFC athlete page",
+     "checked": "2026-12-05",
+     "url": "https://www.ufc.com/athlete/muhammad-said"
     }
    ],
-   "note": "No kickboxing rank, title or bout record found despite a striking-heavy style. UFC Q&A lists a Russian Muay Thai championship; Muay Thai has no slot."
+   "note": "Russian Muay Thai championship filed under Ruling 2 after re-reading the UFC Q&A on 2026-12-05; no year, weight or federation given and no second source found, so claimed. His MMA world title in the same answer is pro MMA and out of scope."
   },
   "boxing": {
    "status": "unknown",
@@ -182,6 +197,16 @@
    "model": "muse-spark",
    "effort": "medium",
    "at": "2026-11-29T10:50:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.614Z",
    "requests": 0,
    "input_tokens": 0,
    "output_tokens": 0,

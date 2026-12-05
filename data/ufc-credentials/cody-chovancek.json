@@ -9,15 +9,15 @@
   "note": "Canadian UFC bantamweight, 'The Best Fisherman in MMA', born 24 Jul 1998 in London, Ontario; fights out of Niagara Top Team."
  },
  "researched": {
-  "date": "2026-12-02",
-  "pass": "rulings-retrofix"
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "thin_sources"
  ],
  "disciplines": {
   "wrestling": {
-   "status": "verified",
+   "status": "claimed",
    "levels": [
     "high_school"
    ],
@@ -26,16 +26,6 @@
      "text": "Combat Edge bio says Chovancek wrestled in high school before adding kickboxing at 16.",
      "source_url": "https://combat-edge.com/fighter/cody-chovancek-6790/",
      "source_name": "Combat Edge",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "high_school",
-     "display": "sourced"
-    },
-    {
-     "text": "MN2S bio says Chovancek began wrestling in high school.",
-     "source_url": "https://mn2s.com/booking-agency/talent-roster/cody-chovancek/",
-     "source_name": "MN2S",
      "tier": "B",
      "retrieved": "2026-11-29",
      "year": null,
@@ -64,7 +54,7 @@
      "url": "https://mn2s.com/booking-agency/talent-roster/cody-chovancek/"
     }
    ],
-   "note": "Wrestled in high school; no college, tournament or national result found."
+   "note": "Wrestled in high school per Combat Edge; no college, tournament or national result found. Ruling 3: the MN2S line only says he began wrestling in high school, which is a start-of-training statement, so that claim was removed and status drops to claimed on a single Tier B source."
   },
   "grappling": {
    "status": "unknown",
@@ -244,6 +234,16 @@
    "model": "claude-sonnet-5-5",
    "at": "2026-12-01T20:07:31Z",
    "date": "2026-12-02"
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.604Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
   }
  ],
  "validation": {

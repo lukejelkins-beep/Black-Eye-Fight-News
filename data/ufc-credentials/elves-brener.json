@@ -9,8 +9,8 @@
   "note": "Elves Brener Oliveira dos Santos, Brazilian UFC lightweight from Maues, Amazonas; trains at Chute Boxe Diego Lima in Sao Paulo; UFC debut February 2023."
  },
  "researched": {
-  "date": "2026-11-29",
-  "pass": 1
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "thin_sources"
@@ -90,9 +90,14 @@
      "name": "UFC",
      "checked": "2026-11-29",
      "url": "https://www.ufc.com/news/brazilian-breakdown-ufc-sao-paulo-almeida-bonfim-santos-brener"
+    },
+    {
+     "name": "UFC",
+     "checked": "2026-12-05",
+     "url": "https://www.ufc.com/news/brazilian-breakdown-ufc-sao-paulo-almeida-bonfim-santos-brener"
     }
    ],
-   "note": "No kickboxing bout, record or title found. UFC coverage describes Muay Thai skill, but Muay Thai is not mapped into kickboxing."
+   "note": "No kickboxing, Muay Thai or Taekwondo bout, record, title or rank found. The UFC Brazilian Breakdown (re-opened 2026-12-05) only calls him equally skilled at Muay Thai and jiu-jitsu, which is a skill description, so nothing is filed under Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -182,6 +187,16 @@
    "model": "muse-spark",
    "effort": "medium",
    "at": "2026-11-29T08:08:00Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.609Z",
    "requests": 0,
    "input_tokens": 0,
    "output_tokens": 0,

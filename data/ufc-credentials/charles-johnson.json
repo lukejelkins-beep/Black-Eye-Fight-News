@@ -9,8 +9,8 @@
   "note": "UFC athlete page: flyweight, St Louis, Missouri. Wikipedia: born 10 January 1991 in Topeka, Kansas; former LFA flyweight champion, blue belt in BJJ."
  },
  "researched": {
-  "date": "2026-12-02",
-  "pass": "rulings-retrofix"
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "thin_sources"
@@ -23,7 +23,7 @@
    ],
    "claims": [
     {
-     "text": "He was an All-State wrestler in high school, and the UFC page also notes he later coached high school wrestling for five years.",
+     "text": "The UFC page says he was an All-State wrestler in high school.",
      "source_url": "https://www.ufc.com/athlete/charles-johnson",
      "source_name": "UFC",
      "tier": "B",
@@ -55,7 +55,7 @@
      "url": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)"
     }
    ],
-   "note": "UFC and Wikipedia agree on All-State high school wrestling; no college or national wrestling result was found on either page. Ruling 3 check: All-State honours are a competition result, so the claim is kept."
+   "note": "UFC and Wikipedia agree on All-State high school wrestling; no college or national wrestling result was found on either page. Ruling 3 check: All-State honours are a competition result, so the claim is kept; the UFC page also says he coached high school wrestling for five years, which is coaching on"
   },
   "grappling": {
    "status": "unknown",
@@ -232,6 +232,16 @@
    "model": "claude-sonnet-5-5",
    "at": "2026-12-01T20:05:48Z",
    "date": "2026-12-02"
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.603Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
   }
  ],
  "validation": {

@@ -3,14 +3,14 @@
  "scope": "ufc-external-credentials",
  "nonproduction": true,
  "slug": "gigi-canuto",
- "name": "Gigi Canuto",
+ "name": "GiGi Canuto",
  "identity": {
   "status": "confirmed",
   "note": "Giovanna 'Gigi' Canuto, 'Diamond', Brazilian UFC strawweight from Manaus; began jiu-jitsu at seven, turned pro in MMA in 2021, UFC debut August 2026 against Carol Foro."
  },
  "researched": {
-  "date": "2026-12-02",
-  "pass": "rulings-retrofix"
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "thin_sources"
@@ -197,6 +197,16 @@
    "model": "claude-sonnet-5-5",
    "at": "2026-12-01T20:04:53Z",
    "date": "2026-12-02"
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.610Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
   }
  ],
  "validation": {

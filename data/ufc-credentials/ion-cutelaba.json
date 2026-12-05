@@ -3,14 +3,14 @@
  "scope": "ufc-external-credentials",
  "nonproduction": true,
  "slug": "ion-cutelaba",
- "name": "Ion Cutelaba",
+ "name": "Ion Cuțelaba",
  "identity": {
   "status": "confirmed",
   "note": "Ion Cutelaba, 'The Hulk', Moldovan UFC light heavyweight born 14 December 1993 in Chisinau; trains at Timoshkov Sport Club and CSA Moldova; pro MMA since 2012, UFC debut June 2016."
  },
  "researched": {
-  "date": "2026-12-02",
-  "pass": "rulings-retrofix"
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "thin_sources",
@@ -18,38 +18,13 @@
  ],
  "disciplines": {
   "wrestling": {
-   "status": "verified",
-   "levels": [
-    "other"
-   ],
-   "claims": [
-    {
-     "text": "UFC Q&A says Cutelaba started with 12 years of Greco-Roman wrestling.",
-     "source_url": "https://www.ufc.com/athlete/ion-cutelaba",
-     "source_name": "UFC",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": null,
-     "level": "other",
-     "level_note": "12 years of Greco-Roman wrestling from childhood; no competition result stated",
-     "display": "sourced"
-    },
-    {
-     "text": "A 2022 preview lists Cutelaba's background as including Greco-Roman wrestling, alongside sambo, judo and kickboxing.",
-     "source_url": "https://thebodylockmma.com/ufc/ufc-on-espn-36/",
-     "source_name": "The Body Lock",
-     "tier": "B",
-     "retrieved": "2026-11-29",
-     "year": 2022,
-     "level": "other",
-     "level_note": "12 years of Greco-Roman wrestling from childhood; no competition result stated",
-     "display": "sourced"
-    }
-   ],
+   "status": "unknown",
+   "levels": [],
+   "claims": [],
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-12-02",
+     "checked": "2026-12-05",
      "url": "https://www.ufc.com/athlete/ion-cutelaba"
     },
     {
@@ -63,7 +38,7 @@
      "url": "https://thebodylockmma.com/ufc/ufc-on-espn-36/"
     }
    ],
-   "note": "Trained and competed in Greco-Roman wrestling from childhood, 12 years per UFC; no specific wrestling titles found."
+   "note": "Ruling 3: both earlier claims (UFC Q&A saying he started with 12 years of Greco-Roman wrestling, and The Body Lock listing Greco-Roman wrestling in his background) describe training only, with no result, title or rank, so they were removed. UFC page re-opened 2026-12-05 states no wrestling result. N"
   },
   "grappling": {
    "status": "unknown",
@@ -150,7 +125,7 @@
      "url": "https://thebodylockmma.com/ufc/ufc-on-espn-36/"
     }
    ],
-   "note": "The Body Lock lists a kickboxing background, but with no bout, record or title it is not filed; Luke to rule whether a listed background alone counts."
+   "note": "The Body Lock lists a kickboxing background, but with no bout, record or title; under Ruling 3 a listed background alone is training only and earns no status."
   },
   "boxing": {
    "status": "unknown",
@@ -263,6 +238,16 @@
    "model": "claude-sonnet-5-5",
    "at": "2026-12-01T20:07:31Z",
    "date": "2026-12-02"
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.611Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
   }
  ],
  "validation": {

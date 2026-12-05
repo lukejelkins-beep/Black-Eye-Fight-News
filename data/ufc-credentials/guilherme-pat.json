@@ -9,8 +9,8 @@
   "note": "Guilherme 'Kong' Pat, Brazilian UFC heavyweight from Sao Jose dos Campos, born 20 April 1994; trains at Lotus MMA; UFC debut December 2025 with a win over Allen Frye."
  },
  "researched": {
-  "date": "2026-12-02",
-  "pass": "rulings-retrofix"
+  "date": "2026-12-05",
+  "pass": 2
  },
  "flags": [
   "thin_sources"
@@ -75,7 +75,7 @@
    "sources_checked": [
     {
      "name": "UFC athlete page",
-     "checked": "2026-11-29",
+     "checked": "2026-12-05",
      "url": "https://www.ufc.com/athlete/guilherme-pat"
     },
     {
@@ -83,7 +83,7 @@
      "checked": "2026-11-29"
     }
    ],
-   "note": "His UFC Q&A says he worked as a Muay Thai instructor. Teaching Muay Thai is not a kickboxing bout or title, and Muay Thai is not mapped into kickboxing."
+   "note": "His UFC Q&A (re-opened 2026-12-05) says he worked as a Muay Thai instructor. Teaching Muay Thai is training only under Ruling 3, and no Muay Thai or kickboxing bout, title or rank was found to file under Ruling 2."
   },
   "boxing": {
    "status": "unknown",
@@ -167,6 +167,16 @@
    "model": "claude-sonnet-5-5",
    "at": "2026-12-01T20:12:49Z",
    "date": "2026-12-02"
+  },
+  {
+   "pass": 2,
+   "model": "claude-code-subagents",
+   "effort": "external",
+   "at": "2026-12-05T06:21:42.611Z",
+   "requests": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "web_searches": 0
   }
  ],
  "validation": {

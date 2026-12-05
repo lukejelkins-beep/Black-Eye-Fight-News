@@ -86,3 +86,10 @@ Guards: `--max-calls` is mandatory and counts every HTTP request including `paus
 
 ## Boxerbook MCP (checked 22 Nov 2026)
 Professional boxing only, looked up by name, one fighter at a time, not for bulk copying. Of four names tried: Holly Holm returned a full record (34-4-3), Valentina Shevchenko a 2-0 professional record, Alex Pereira an entry with no record, and Petr Yan nothing. It cannot answer amateur boxing, which is most of what a UFC fighter's "boxing" credential is, and a name match can be the wrong person. Decision: boxing stays in the model prompt; Boxerbook is for cross-checking professional records by hand in the pilot review. The runner cannot call an MCP server.
+
+## Round 2 — 5 Dec 2026
+- 39 fighters, researched by Claude Code subagents from `--emit-prompts` files and imported with `--from-dir --model-label claude-code-subagents`; run log in `data/ufc-credentials/_runs/rulings-retrofix-2-claude/` (39 ok, 0 invalid, no API calls).
+- Clayton Carpenter corrected by hand after import (grappling world titles kept; Pankration titles in `other_titles`).
+- The worklist still lists 15 fighters, all read and left unchanged: team selections, places, ranks and Muay Thai facts already filed (wording matches only).
+- Open owner questions: whether combat sambo counts as sambo (Ion Cutelaba); whether an amateur MMA record (not a title) belongs in `other_titles` (José Ochoa, Levi Rodrigues Jr.); whether "wrestled in high school" with no result is a claim (Daniel Pineda, Payton Talbott).
+
