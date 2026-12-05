@@ -117,12 +117,15 @@ const TEMPLATE = {
   other_titles: [{title: 'optional: a title with no discipline slot, in your own words', body: 'the art, e.g. amateur MMA or karate',
     source_url: 'https page that states it', source_name: 'publisher or database', retrieved: 'YYYY-MM-DD', year: 2015}],
 };
-/** The owner's rulings of 30 Nov and 2 Dec 2026 (docs/ufc-credentials-pipeline.md, "Rulings applied"). */
+/** The owner's rulings of 30 Nov, 2 Dec and 5 Dec 2026 (docs/ufc-credentials-pipeline.md, "Rulings applied"). */
 export const RULINGS = [
   'Ruling 1: a title with no discipline slot (amateur MMA, pankration, karate, kung fu, Tang Soo Do, hand-to-hand combat, Kudo) goes in other_titles with its own source, not in a discipline note or claim. Omit other_titles when there are none.',
   'Ruling 2: Muay Thai and Sanda (Sanshou, Wushu Sanda) results, titles and ranks count as kickboxing. File them as kickboxing claims with the usual tiers and levels, and say in the claim text that it was Muay Thai or Sanda.',
   'Ruling 4 (2 Dec 2026): Taekwondo results, titles and belts count as kickboxing too, filed the same way as Ruling 2 and naming Taekwondo in the claim text. Professional MMA titles (for example Invicta, LFA, BAMMA, C3) are out of scope: leave them out of claims and other_titles; a note may mention them.',
   'Ruling 3: training alone (started at age N, trained under a coach, trains at a gym, teaches the art) is never a claim. Mention it in the discipline note only; it earns no status.',
+  'Ruling 5 (5 Dec 2026): combat sambo counts as sambo. File it under sambo with the usual tiers and levels, and say "combat sambo" in the claim text so it reads apart from sport sambo.',
+  'Ruling 6 (5 Dec 2026): amateur MMA titles and medals (for example IMMAF, GAMMA or a promotion\'s amateur belt) go in other_titles. A bare amateur MMA win-loss record is not a title: leave it out.',
+  'Ruling 7 (5 Dec 2026): high-school wrestling counts only with a result: a state or national placing, a state title, a state qualification or a stated record. Wrestled, lettered or was on the team, with no result, is not a claim; mention it in the note only.',
 ];
 export function systemPrompt(pass) {
   return [

@@ -91,5 +91,10 @@ Professional boxing only, looked up by name, one fighter at a time, not for bulk
 - 39 fighters, researched by Claude Code subagents from `--emit-prompts` files and imported with `--from-dir --model-label claude-code-subagents`; run log in `data/ufc-credentials/_runs/rulings-retrofix-2-claude/` (39 ok, 0 invalid, no API calls).
 - Clayton Carpenter corrected by hand after import (grappling world titles kept; Pankration titles in `other_titles`).
 - The worklist still lists 15 fighters, all read and left unchanged: team selections, places, ranks and Muay Thai facts already filed (wording matches only).
-- Open owner questions: whether combat sambo counts as sambo (Ion Cutelaba); whether an amateur MMA record (not a title) belongs in `other_titles` (José Ochoa, Levi Rodrigues Jr.); whether "wrestled in high school" with no result is a claim (Daniel Pineda, Payton Talbott).
+- The three open owner questions were answered the same day; see "Rulings — 5 Dec 2026".
 
+## Rulings — 5 Dec 2026
+- Ruling 5: combat sambo counts as sambo, filed under sambo with "combat sambo" named in the claim text. All 49 combat sambo claims already followed this, so no record changed.
+- Ruling 6: amateur MMA titles and medals (IMMAF, GAMMA, a promotion's amateur belt) go in `other_titles`; a bare amateur win-loss record does not. Removed from José Ochoa (nine amateur wins) and Levi Rodrigues Jr. (7-0 record).
+- Ruling 7: high-school wrestling is a claim only with a result (state or national placing, state title, state qualification or a stated record). 27 claims with no result were removed from 21 fighters, including Daniel Pineda and Payton Talbott; 14 wrestling sections fell to unknown and two (Hyder Amil, Jean-Paul Lebosnoyani) from verified to claimed.
+- All three are in the runner's `RULINGS`, so new research follows them.
