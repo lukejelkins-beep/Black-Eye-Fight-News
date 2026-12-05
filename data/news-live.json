@@ -1,6 +1,6 @@
 {
-  "attemptedAt": "2026-12-05T09:57:47.197819+00:00",
-  "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00",
+  "attemptedAt": "2026-12-05T10:58:19.051618+00:00",
+  "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00",
   "sources": [
     {
       "name": "World Boxing News",
@@ -8,7 +8,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.worldboxingnews.com/feed/",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "MMA Fighting",
@@ -16,7 +16,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmafighting.com/rss/index.xml",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "MMA Junkie",
@@ -24,7 +24,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Ammajunkie.usatoday.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "Sherdog",
@@ -32,7 +32,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.sherdog.com/rss/news.xml",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "UFC",
@@ -40,7 +40,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.ufc.com/rss/news",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "ONE MMA",
@@ -48,7 +48,7 @@
       "ok": true,
       "items": 4,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "ONE Submission Grappling",
@@ -56,23 +56,21 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "Cage Warriors",
       "sport": "mma",
-      "ok": true,
-      "items": 9,
-      "feedUrl": "https://www.bing.com/news/search?q=site%3Acagewarriors.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "ok": false,
+      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00",
+      "error": "cagewarriors.com: HTTP Error 403: Forbidden | www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "RIZIN",
       "sport": "mma",
-      "ok": true,
-      "items": 3,
-      "feedUrl": "https://www.bing.com/news/search?q=site%3Ajp.rizinff.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "ok": false,
+      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00",
+      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "KSW",
@@ -80,7 +78,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Akswmma.com%2Fen&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "ADCC",
@@ -95,14 +93,14 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.ncaa.com/news/wrestling-men/d1/rss.xml",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "NCAA Division II Wrestling",
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.ncaa.com: No recent, source-verified articles | www.bing.com: No recent, source-verified articles"
+      "error": "www.ncaa.com: No recent, source-verified articles | www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "NCAA Division III Wrestling",
@@ -137,7 +135,7 @@
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.bing.com: No recent, source-verified articles"
+      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "United World Wrestling",
@@ -152,7 +150,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.onefc.com/category/live-results/feed/",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "Bloody Elbow",
@@ -160,7 +158,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bloodyelbow.com/feed",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "MMA Weekly",
@@ -168,7 +166,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmaweekly.com/feed",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "GracieMag",
@@ -176,15 +174,14 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.graciemag.com/feed/",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "D3 Wrestle",
       "sport": "grappling",
-      "ok": true,
-      "items": 7,
-      "feedUrl": "https://d3wrestle.com/feed",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "ok": false,
+      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00",
+      "error": "d3wrestle.com: <urlopen error timed out>"
     },
     {
       "name": "BoxingScene",
@@ -192,7 +189,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingscene.com/feed",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "BBC Sport Boxing",
@@ -200,7 +197,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://feeds.bbci.co.uk/sport/boxing/rss.xml",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "Boxing News 24",
@@ -208,7 +205,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingnews24.com/feed/",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "Boxing Insider",
@@ -216,7 +213,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxinginsider.com/feed/",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "The Guardian Boxing",
@@ -224,7 +221,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.theguardian.com/sport/boxing/rss",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "BBC Sport MMA",
@@ -232,7 +229,7 @@
       "ok": true,
       "items": 5,
       "feedUrl": "https://www.bbc.co.uk/sport/mixed-martial-arts/rss.xml",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "MMA News",
@@ -240,7 +237,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmanews.com/feed",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     },
     {
       "name": "Cageside Press",
@@ -248,10 +245,61 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.cagesidepress.com/feed/",
-      "lastSuccessfulAt": "2026-12-05T09:57:47.197819+00:00"
+      "lastSuccessfulAt": "2026-12-05T10:58:19.051618+00:00"
     }
   ],
   "articles": [
+    {
+      "id": "5844c7c131f103dee9af",
+      "title": "UFC title fight confirmed by coach following Dana White’s leaks and Denise Gomes’ prior comments",
+      "url": "https://bloodyelbow.com/2026/12/05/ufc-title-fight-confirmed-by-coach-following-dana-whites-leaks-and-denise-gomes-prior-comments/",
+      "source": "Bloody Elbow",
+      "sport": "mma",
+      "publishedAt": "2026-12-05T10:45:07+00:00",
+      "score": 8,
+      "image": null,
+      "summaryCheckedAt": "2026-12-05T10:58:19.051618+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Ray Sefo told Bloody Elbow that a title shot is next for Denise Gomes and she’s already in preparations.",
+        "On December 4, it appeared that Dana White leaked several big upcoming fights due to them being seen in the background of a recent interview.",
+        "Fans noticed that UFC 338 on March 13 looks to have two title fights topping the card."
+      ],
+      "firstSeenAt": "2026-12-05T10:58:19.051618+00:00",
+      "coverage": 1,
+      "fighterImage": {
+        "url": "assets/img/ufc/denise-gomes-card.webp",
+        "name": "Denise Gomes",
+        "kind": "cached-fighter",
+        "credit": "File photo of Denise Gomes (owner-cleared)"
+      }
+    },
+    {
+      "id": "6d4b5d3953925ffc9648",
+      "title": "Bare-Knuckle Heavyweight Dies After One-Punch KO, Event Canceled",
+      "url": "https://www.worldboxingnews.com/janusz-magdon-heavyweight-dies/",
+      "source": "World Boxing News",
+      "sport": "boxing",
+      "publishedAt": "2026-12-05T10:07:59+00:00",
+      "score": 4,
+      "image": {
+        "url": "https://www.worldboxingnews.com/wp-content/uploads/2026/12/Janusz-Magdon-Memorial-Portrait.jpg",
+        "alt": "Bare-Knuckle Heavyweight Dies After One-Punch KO, Event Canceled",
+        "credit": "",
+        "sourceUrl": "https://www.worldboxingnews.com/janusz-magdon-heavyweight-dies/",
+        "kind": "publisher",
+        "checkedAt": "2026-12-05T10:58:19.051618+00:00"
+      },
+      "summaryCheckedAt": "2026-12-05T10:58:19.051618+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Heavyweight bare-knuckle boxer Janusz Magdon lost his life on Friday night after suffering a first-round knockout defeat in Poland, with organizers canceling the remainder of the event following his collapse.",
+        "Bare-knuckle heavyweight Janusz Magdon dies following a 97-second knockout defeat in Poland as his Grimsby gym pays an emotional tribute.",
+        "Magdon, who began his professional bare-knuckle career in England, faced Jordy Famboum in the opening contest of GROMDA 27 at the GROMDA Fight Club in Pionki."
+      ],
+      "firstSeenAt": "2026-12-05T10:58:19.051618+00:00",
+      "coverage": 1
+    },
     {
       "id": "3ef0836742af2d339e63",
       "title": "Charles Martin Tried To Bite His Way Out Of A Beatdown Against Vladyslav Sirenko",
@@ -271,12 +319,7 @@
       "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-05T09:57:47.197819+00:00",
-      "coverage": 4,
-      "alsoCoveredBy": [
-        "Bloody Elbow",
-        "BoxingScene",
-        "MMA Junkie"
-      ]
+      "coverage": 1
     },
     {
       "id": "0e446874852f9a94379e",
@@ -690,11 +733,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-04T22:57:50.265528+00:00"
       },
+      "summaryCheckedAt": "2026-12-05T10:58:19.051618+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Vladyslav Sirenko says he was bitten by former heavyweight champion Charles Martin during their fight in Riyadh, while Ireland's Aaron McKenna defends his middleweight title."
       ],
-      "summaryCheckedAt": "2026-12-04T22:57:50.265528+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T22:57:50.265528+00:00",
       "coverage": 1
     },
@@ -739,12 +782,12 @@
         "kind": "publisher",
         "checkedAt": "2026-12-04T21:55:54.622271+00:00"
       },
-      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Aaron McKenna spent all week telling fans he is the best fighter in the 160 pound division.",
         "Well, he looked nothing like the best in Aaron McKenna Fails to Stop One Armed Aleksejevs @ Boxing News 24"
       ],
+      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T21:55:54.622271+00:00",
       "coverage": 2,
       "alsoCoveredBy": [
@@ -793,12 +836,12 @@
         "kind": "publisher",
         "checkedAt": "2026-12-04T21:55:54.622271+00:00"
       },
-      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "By: Sean Crose According to Mike Coppinger, Shakur Stevenson, WBO super lightweight champion and highly regarded hot commodity, has teamed up with Eddie Hearn’s Matchroom Boxing.",
         "The undefeated 25-0 New Jersey native has spent a considerable amount of time fighting under the Top Rank Promotions banner."
       ],
+      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T21:55:54.622271+00:00",
       "coverage": 1
     },
@@ -1053,6 +1096,20 @@
       "coverage": 1
     },
     {
+      "id": "7823009f493cd689f87f",
+      "title": "Charles Martin bites Vladyslav Sirenko during one-sided defeat",
+      "url": "https://www.boxingscene.com/articles/charles-martin-bites-vladyslav-sirenko-during-one-sided-defeat",
+      "source": "BoxingScene",
+      "sport": "boxing",
+      "publishedAt": "2026-12-04T18:08:33+00:00",
+      "score": 0,
+      "image": null,
+      "summaryCheckedAt": "2026-12-05T10:58:19.051618+00:00",
+      "summaryQualityVersion": 3,
+      "firstSeenAt": "2026-12-05T10:58:19.051618+00:00",
+      "coverage": 1
+    },
+    {
       "id": "b81ae4d3b91bb8029f59",
       "title": "Sean Sharaf weighs possibly retiring after massive upset win over Gable Steveson",
       "url": "https://www.mmafighting.com/ufc/524421/sean-sharaf-weighs-possibly-retiring-after-massive-upset-win-over-gable-steveson",
@@ -1094,11 +1151,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-04T20:58:47.622274+00:00"
       },
-      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Ty Flores has traveled far and wide throughout his MMA career, but his next fight has taken him on the trip of a lifetime."
       ],
+      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T20:58:47.622274+00:00",
       "coverage": 1
     },
@@ -1547,11 +1604,11 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "7, but Brady withdrew due to a knee infection."
       ],
+      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T20:58:47.622274+00:00",
       "coverage": 1,
       "fighterImage": {
@@ -1642,7 +1699,7 @@
         "credit": "",
         "sourceUrl": "https://www.worldboxingnews.com/next-deontay-wilder-vanhouter/",
         "kind": "publisher",
-        "checkedAt": "2026-12-04T10:43:53.861830+00:00"
+        "checkedAt": "2026-12-05T10:58:19.051618+00:00"
       },
       "summaryPoints": [
         "Deontay Wilder has seen several heavyweight prospects tipped to follow in his footsteps since losing the WBC world title in 2020.",
@@ -1682,11 +1739,11 @@
       "publishedAt": "2026-12-04T08:00:40+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Have you followed the big stories in football, rugby union, tennis, cricket, NFL, darts, boxing, motor sport?"
       ],
+      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T08:20:03.981366+00:00",
       "coverage": 1
     },
@@ -3374,7 +3431,10 @@
       "summaryCheckedAt": "2026-12-03T05:42:10.509617+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-03T05:42:10.509617+00:00",
-      "coverage": 1
+      "coverage": 2,
+      "alsoCoveredBy": [
+        "MMA Junkie"
+      ]
     },
     {
       "id": "9a7195e33047c2e188d9",
@@ -3626,12 +3686,12 @@
       "publishedAt": "2026-12-02T23:06:28+00:00",
       "score": 1,
       "image": null,
-      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "The fight will be broadcast globally on Dazn with New York and Las Vegas said to be under consideration as host cities.",
         "The person also said a press conference formally launching the promotion will likely take place next week in Los Angeles."
       ],
+      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-03T19:32:54.777415+00:00",
       "coverage": 1
     },
@@ -4338,11 +4398,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-04T19:55:33.514100+00:00"
       },
-      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Former world heavyweight champion Joseph Parker says he thought his career was over after he was suspended following a positive test for cocaine."
       ],
+      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-02T18:33:11.620013+00:00",
       "coverage": 1
     },
@@ -4866,7 +4926,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-04T21:55:54.622271+00:00",
+      "summaryCheckedAt": "2026-12-05T10:58:19.051618+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-02T18:33:11.620013+00:00",
       "coverage": 1
@@ -5034,7 +5094,7 @@
         "kind": "publisher",
         "checkedAt": "2026-12-02T04:50:13.891676+00:00"
       },
-      "summaryCheckedAt": "2026-12-04T21:55:54.622271+00:00",
+      "summaryCheckedAt": "2026-12-05T10:58:19.051618+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-02T04:50:13.891676+00:00",
       "coverage": 1,
@@ -5084,7 +5144,7 @@
         "kind": "publisher",
         "checkedAt": "2026-12-02T04:50:13.891676+00:00"
       },
-      "summaryCheckedAt": "2026-12-04T21:55:54.622271+00:00",
+      "summaryCheckedAt": "2026-12-05T10:58:19.051618+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-02T04:50:13.891676+00:00",
       "coverage": 1,
@@ -5800,7 +5860,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-04T21:55:54.622271+00:00",
+      "summaryCheckedAt": "2026-12-05T10:58:19.051618+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-02T04:50:13.891676+00:00",
       "coverage": 1,
@@ -5926,7 +5986,7 @@
       "publishedAt": "2026-12-01T14:17:24+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-04T21:55:54.622271+00:00",
+      "summaryCheckedAt": "2026-12-05T10:58:19.051618+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T16:24:58.426362+00:00",
       "coverage": 1,
@@ -6279,11 +6339,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-04T18:46:57.711402+00:00"
       },
-      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Israel Adesanya is a -162 favorite over Shara Magomedov at UFC Saudi Arabia despite four straight losses, and Ian Machado Garry is favored over Yaroslav Amosov."
       ],
+      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T16:24:58.426362+00:00",
       "coverage": 1
     },
@@ -6303,11 +6363,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-04T18:46:57.711402+00:00"
       },
-      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Magomedov remains on track for December 5."
       ],
+      "summaryCheckedAt": "2026-12-05T09:57:47.197819+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T16:24:58.426362+00:00",
       "coverage": 1
     },
@@ -6747,82 +6807,6 @@
       "summaryCheckedAt": "2026-12-01T02:24:23.107622+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T02:24:23.107622+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "58fbb0d0608866d780ad",
-      "title": "The House Passed the Ali Revival Act by Voice Vote. Here Is What Changes in All 50 States",
-      "url": "https://www.boxinginsider.com/headlines/the-house-passed-the-ali-revival-act-by-voice-vote-here-is-what-changes-in-all-50-states/",
-      "source": "Boxing Insider",
-      "sport": "boxing",
-      "publishedAt": "2026-12-01T00:22:40+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://www.boxinginsider.com/wp-content/uploads/2026/07/IMG_8477.jpeg",
-        "alt": "Article image: The House Passed the Ali Revival Act by Voice Vote. Here Is What Changes in All 50 States",
-        "credit": "",
-        "sourceUrl": "https://www.boxinginsider.com/headlines/the-house-passed-the-ali-revival-act-by-voice-vote-here-is-what-changes-in-all-50-states/",
-        "kind": "publisher",
-        "checkedAt": "2026-12-04T15:40:49.944400+00:00"
-      },
-      "summaryPoints": [
-        "By Larry Goldberg The House of Representatives concurred in the Senate amendment to H.R.",
-        "4624 by voice vote on Monday afternoon, shortly before 4:45 p.m., after up to 40 minutes of debate under suspension of the rules.",
-        "The House Press Gallery posted the result at 4:41 p.m."
-      ],
-      "summaryCheckedAt": "2026-12-01T14:08:29.562348+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T14:08:29.562348+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "c96657c65594d75f85a6",
-      "title": "Eddie Hearn Admits Turki Alalshikh Is Stepping Back From Boxing",
-      "url": "https://www.boxingnews24.com/2026/11/eddie-hearn-admits-turki-alalshikh-is-stepping-back-from-boxing/",
-      "source": "Boxing News 24",
-      "sport": "boxing",
-      "publishedAt": "2026-12-01T00:15:41+00:00",
-      "score": 1,
-      "image": {
-        "url": "https://www.boxingnews24.com/wp-content/uploads/2026/07/Hearn-and-Turki-1.jpg",
-        "alt": "Article image: Eddie Hearn Admits Turki Alalshikh Is Stepping Back From Boxing",
-        "credit": "",
-        "sourceUrl": "https://www.boxingnews24.com/2026/11/eddie-hearn-admits-turki-alalshikh-is-stepping-back-from-boxing/",
-        "kind": "publisher",
-        "checkedAt": "2026-12-02T11:56:03.697879+00:00"
-      },
-      "summaryCheckedAt": "2026-12-04T21:55:54.622271+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T02:24:23.107622+00:00",
-      "coverage": 1,
-      "summaryPoints": [
-        "Anthony Joshua, and Eddie Hearn finally confirmed what fans have suspected Eddie Hearn Admits Turki Alalshikh Is Stepping Back From Boxing @ Boxing News 24"
-      ]
-    },
-    {
-      "id": "10093c3e1143d1a43068",
-      "title": "Senator-elect Abdul El-Sayed praises Khabib Nurmagomedov for beating ‘truly terrible human being’ Conor McGregor",
-      "url": "https://www.mmafighting.com/ufc/524007/senator-elect-abdul-el-sayed-praises-khabib-nurmagomedov-for-beating-truly-terrible-human-being-conor-mcgregor",
-      "source": "MMA Fighting",
-      "sport": "mma",
-      "publishedAt": "2026-12-01T00:00:00+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://platform.mmafighting.com/wp-content/uploads/sites/109/2026/11/gettyimages-1046917650.jpg?quality=90&strip=all&crop=0,0,100,100&w=640",
-        "alt": "Khabib Nurmagomedov and Conor McGregor at UFC 229",
-        "credit": "Brandon Magnus/Zuffa LLC/Getty Images",
-        "sourceUrl": "https://www.mmafighting.com/ufc/524007/senator-elect-abdul-el-sayed-praises-khabib-nurmagomedov-for-beating-truly-terrible-human-being-conor-mcgregor",
-        "kind": "publisher",
-        "checkedAt": "2026-12-02T00:13:00.765560+00:00"
-      },
-      "summaryPoints": [
-        "“Khabib was like the O.G.,” El-Sayed told Vic Mensa on YouTube.",
-        "“Honestly, what he did to Conor, for that moment alone.",
-        "I didn’t love [him jumping over the cage], like bro, you beat him."
-      ],
-      "summaryCheckedAt": "2026-12-01T00:11:14.305582+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T00:11:14.305582+00:00",
       "coverage": 1
     }
   ],
@@ -7412,13 +7396,13 @@
     }
   ],
   "leads": {
-    "newest": "https://www.boxingnews24.com/2026/12/charles-martin-tried-to-bite-his-way-out-of-a-beatdown-against-vladyslav-sirenko/",
+    "newest": "https://bloodyelbow.com/2026/12/05/ufc-title-fight-confirmed-by-coach-following-dana-whites-leaks-and-denise-gomes-prior-comments/",
     "mostCovered": "https://www.mmafighting.com/ufc/524579/ufc-saudi-arabia-preview-show-can-israel-adesanya-stop-the-slide-against-a-short-notice-roman-kopylov"
   },
   "deduplication": {
-    "checkedAt": "2026-12-05T09:57:47.197819+00:00",
-    "removedArticles": 28,
-    "removedResultReports": 5,
+    "checkedAt": "2026-12-05T10:58:19.051618+00:00",
+    "removedArticles": 27,
+    "removedResultReports": 4,
     "examples": [
       {
         "url": "https://www.mmaweekly.com/news/shara-magomedov-out-of-ufc-saudi-arabia-israel-adesanya-gets-new-opponent",
@@ -7541,14 +7525,6 @@
         "reason": "same story"
       },
       {
-        "url": "https://bloodyelbow.com/2026/12/04/anthony-joshuas-former-opponent-leaves-foe-with-bite-marks-in-second-consecutive-zuffa-boxing-loss/",
-        "title": "Anthony Joshua’s former opponent bites Zuffa Boxing foe and leaves marks but doesn’t get disqualified",
-        "source": "Bloody Elbow",
-        "keptUrl": "https://www.boxingnews24.com/2026/12/charles-martin-tried-to-bite-his-way-out-of-a-beatdown-against-vladyslav-sirenko/",
-        "keptTitle": "Charles Martin Tried To Bite His Way Out Of A Beatdown Against Vladyslav Sirenko",
-        "reason": "same story"
-      },
-      {
         "url": "https://bloodyelbow.com/2026/12/04/jan-blachowicz-takes-aim-at-jiri-prochazkas-ko-losses-after-having-his-callout-rejected/",
         "title": "Jan Blachowicz takes aim at Jiri Prochazka’s KO losses after having his callout rejected",
         "source": "Bloody Elbow",
@@ -7562,6 +7538,14 @@
         "source": "MMA Junkie",
         "keptUrl": "https://www.sherdog.com/news/news/UFC-Saudi-Arabia-odds-reveal-one-massive-favorite-on-the-main-card-203857",
         "keptTitle": "UFC Saudi Arabia odds reveal one massive favorite on the main card",
+        "reason": "same story"
+      },
+      {
+        "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/04/israel-adesanya-vs-roman-kopylov-prediction-pick-start-time/93088105007/",
+        "title": "Israel Adesanya vs. Roman Kopylov prediction, pick: Is short-notice upset looming?",
+        "source": "MMA Junkie",
+        "keptUrl": "https://www.mmafighting.com/ufc/524579/ufc-saudi-arabia-preview-show-can-israel-adesanya-stop-the-slide-against-a-short-notice-roman-kopylov",
+        "keptTitle": "UFC Saudi Arabia Preview Show: Can Israel Adesanya stop the slide against a short-notice Roman Kopylov?",
         "reason": "same story"
       },
       {
@@ -7621,27 +7605,19 @@
         "reason": "same story"
       },
       {
+        "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/04/ufc-335-curtis-blaydes-prediction-alex-pereira-vs-sergei-pavlovich-heavyweight/93064850007/",
+        "title": "Curtis Blaydes: Sergei Pavlovich 'is very beatable,' movement key for Alex Pereira",
+        "source": "MMA Junkie",
+        "keptUrl": "https://www.mmaweekly.com/news/alex-pereira-i-dont-need-to-worry-about-sergei-pavlovich",
+        "keptTitle": "Alex Pereira: 'I don't need to worry about Sergei Pavlovich'",
+        "reason": "same story"
+      },
+      {
         "url": "https://www.boxingscene.com/articles/zak-chelli-escapes-with-contentious-split-decision-over-jesse-hart",
         "title": "Zak Chelli escapes with contentious split decision over Jesse Hart",
         "source": "BoxingScene",
         "keptUrl": "https://www.boxingnews24.com/2026/12/zak-chelli-barely-scrapes-past-jesse-hart-in-riyadh/",
         "keptTitle": "Zak Chelli Barely Scrapes Past Jesse Hart in Riyadh",
-        "reason": "same story"
-      },
-      {
-        "url": "https://www.boxingscene.com/articles/charles-martin-bites-vladyslav-sirenko-during-one-sided-defeat",
-        "title": "Charles Martin bites Vladyslav Sirenko during one-sided defeat",
-        "source": "BoxingScene",
-        "keptUrl": "https://www.boxingnews24.com/2026/12/charles-martin-tried-to-bite-his-way-out-of-a-beatdown-against-vladyslav-sirenko/",
-        "keptTitle": "Charles Martin Tried To Bite His Way Out Of A Beatdown Against Vladyslav Sirenko",
-        "reason": "same story"
-      },
-      {
-        "url": "https://mmajunkie.usatoday.com/story/sports/boxing/2026/12/04/zuffa-boxing-14-video-charles-martin-vs-vladyslav-sirenko-bite/93092463007/",
-        "title": "Zuffa Boxing 14 video: Charles Martin leaves nasty bite mark after chomping Vladyslav Sirenko",
-        "source": "MMA Junkie",
-        "keptUrl": "https://www.boxingnews24.com/2026/12/charles-martin-tried-to-bite-his-way-out-of-a-beatdown-against-vladyslav-sirenko/",
-        "keptTitle": "Charles Martin Tried To Bite His Way Out Of A Beatdown Against Vladyslav Sirenko",
         "reason": "same story"
       },
       {
@@ -7675,24 +7651,11 @@
         "keptUrl": "https://www.mmafighting.com/ufc/524574/ufc-saudi-arabia-results-adesanya-vs-kopylov",
         "keptTitle": "UFC Saudi Arabia Results: Adesanya vs. Kopylov",
         "reason": "same story"
-      },
-      {
-        "url": "https://cagewarriors.com/cw-amateur-academy-2-fight-results/",
-        "title": "CW Amateur Academy 2 Fight Results",
-        "source": "Cage Warriors",
-        "keptUrl": "https://cagewarriors.com/cw-amateur-academy-weigh-in-results/",
-        "keptTitle": "CW Amateur Academy 2 Weigh-in Results",
-        "reason": "same story"
       }
     ],
     "audit": {
       "checked": 280,
       "possibleDuplicates": [
-        {
-          "sport": "boxing",
-          "a": "BKB Bare Knuckle Boxing closes out biggest year yet with three title fights at BKB 63 at Foxwoods",
-          "b": "Aaron Chalmers eyes BKB title after bare-knuckle boxing revitalizes career"
-        },
         {
           "sport": "mma",
           "a": "Josh Hokit responds to Alex Pereira’s calls for an end to their bitter feud",
@@ -7787,9 +7750,14 @@
           "sport": "mma",
           "a": "52-year-old Mirko Cro Cop books MMA return after suffering stroke in 2019",
           "b": "52-year-old UFC legend announces MMA return seven years on from stroke that ended 10-fight win streak"
+        },
+        {
+          "sport": "boxing",
+          "a": "Charles Martin Tried To Bite His Way Out Of A Beatdown Against Vladyslav Sirenko",
+          "b": "Charles Martin bites Vladyslav Sirenko during one-sided defeat"
         }
       ],
-      "possibleDuplicateCount": 20
+      "possibleDuplicateCount": 21
     }
   }
 }
