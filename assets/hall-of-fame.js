@@ -67,8 +67,37 @@
    (t?'<span class="hof-titles">'+t+'</span>':"")+officialChip(e)+why(e)+'</div>'+
    '<span class="hof-card-score"><b>'+n1(e.score)+'</b><small>score</small></span></li>';
  }
+ // Record wall (owner, 6 Dec 2026: "have some of the impressive records on display").
+ function recordsHTML(list){
+  if(!Array.isArray(list)||!list.length)return "";
+  return '<section class="hof-sec"><h2>Record wall</h2><p class="fh-note">UFC records from BEFN data: fights since UFC 28 (November 2000), titles from every era.</p>'+
+   '<ul class="hof-records">'+list.map(r=>'<li class="hof-record'+(has(r.slug)?"":" is-nopic")+'"><div class="hof-record-body">'+
+    '<span class="fh-kicker">'+esc(r.label)+'</span><b class="hof-record-num">'+fmt(r.value)+'</b>'+
+    '<a class="hof-record-name" href="'+url(r.slug)+'">'+esc(r.name)+'</a><span class="hof-record-note">'+esc(r.unit)+" · "+esc(r.note)+'</span></div>'+
+    (has(r.slug)?'<a class="hof-record-pic" href="'+url(r.slug)+'" tabindex="-1" aria-hidden="true">'+face(r.slug,r.name,"s","hof-record-face")+"</a>":"")+"</li>").join("")+"</ul></section>";
+ }
+ // On course (owner, 6 Dec 2026: "Own section: On course"): active fighters past the class line, with a meter.
+ function onCourseHTML(list,line){
+  if(!Array.isArray(list)||!list.length)return "";
+  const max=Math.max(...list.map(e=>e.score),line*2);
+  return '<section class="hof-sec"><h2>On course for the Hall of Fame <span class="hof-count">'+list.length+'</span></h2>'+
+   '<p class="fh-note">Active UFC fighters whose career score already passes the class line ('+n1(line)+'). They join the class when they retire.</p>'+
+   courseList(list.slice(0,9),max,line)+(list.length>9?'<details class="hof-more"><summary>Show all '+list.length+'</summary>'+courseList(list.slice(9),max,line,10)+"</details>":"")+"</section>";
+ }
+ function courseList(list,max,line,start){
+  const pct=v=>Math.max(2,Math.min(100,v/max*100)).toFixed(1)+"%";
+  return '<ol class="hof-course"'+(start?' start="'+start+'"':"")+'>'+list.map(e=>'<li class="hof-course-card'+(has(e.slug)?"":" is-nopic")+'">'+
+    (has(e.slug)?'<a class="hof-course-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"s","hof-course-face")+"</a>":"")+
+    '<div class="hof-course-body"><a class="hof-card-name" href="'+url(e.slug)+'">'+esc(e.name)+belt(e)+'</a>'+
+    '<span class="fh-meta">'+esc(e.division||"")+' · <span class="hof-rec">'+esc(e.facts.ufcRecord.replace("-","–"))+" UFC</span></span>"+
+    (e.official?'<span class="hof-chip">UFC Hall of Fame</span>':"")+
+    '<span class="hof-meter" role="img" aria-label="Career score '+n1(e.score)+', class line '+n1(line)+'"><i style="width:'+pct(e.score)+'"></i><s style="left:'+pct(line)+'"></s></span>'+
+    '<span class="hof-course-score"><b>'+n1(e.score)+'</b> career score</span></div></li>').join("")+"</ol>";
+ }
  function befnHTML(g){
-  return '<section class="hof-band">'+heroHTML(g.class.slice(0,5))+'</section>'+
+  const d=st.data;
+  return '<section class="hof-band">'+heroHTML(g.class.slice(0,5))+'</section>'+recordsHTML(d.records)+
+   onCourseHTML(d.onCourse,g.line??(g.class[g.class.length-1]||{}).score??0)+
    '<section class="hof-sec"><h2>The rest of the class</h2><ol class="hof-grid" start="6">'+g.class.slice(5).map(cardHTML).join("")+"</ol></section>";
  }
 
@@ -102,6 +131,8 @@
    item("Wins over champions",p.championWin+" points for each UFC win over a fighter who held an undisputed UFC title at any time.")+
    item("UFC wins and finishes",p.win+" per UFC win and "+p.finish+" more for each knockout or submission.")+
    item("Bonuses",p.bonus+" per fight-night bonus since 2006.")+
+   item("On course","Fighters still active in the UFC whose career score, worked out the same way, is already at or above the 30th place in the class.")+
+   item("Record wall","The best mark in BEFN’s data for each record. Wins and finishes count fights since UFC 28 (November 2000); title reigns count every era; bonuses count from 2006.")+
    item("UFC Hall of Fame","The UFC’s own Hall of Fame, from the Modern, Pioneer, Fight and Contributors wings.")+
    "</dl><p>BEFN data of "+esc(dateText(d.asOf))+".</p></details>";
  }

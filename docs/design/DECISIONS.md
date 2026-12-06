@@ -2,6 +2,14 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-06 — Hall of Fame: more visual (record wall, On course, action shots)
+
+Owner, 6 Dec 2026: "I do think it could be a bit more visual"; wants action shots, "some of the impressive records on display", and current fighters featured "if they have a high enuf score". Mock-up agreed in the planning thread; on selectors: action shots and missing portraits from UFC.com, a 5-photo pilot on the owner's Mac with a contact sheet for his OK; current fighters in their own **On course** section, not in the class.
+
+- Record wall: seven records from saved data (`records` in `data/ufc-hall-of-fame.json`), dark tiles with big Oswald numbers and the holder's standard cut-out.
+- On course: active fighters whose career score is at or above the class line (30th place), with a meter marking the line; nine shown, "Show all" for the rest.
+- Featured legend band with a full-width action photo: after the owner approves the pilot photos.
+
 ## 2026-12-05 — UFC Hall of Fame: two tiers; Year in Review: 2025 and 2026 first
 
 Owner, 5 Dec 2026, on selectors in the planning thread: the Hall of Fame shows **both** the official UFC Hall of Fame and a **BEFN Greats** tier ranked by BEFN's own career score; the Year in Review starts with a **2025 and 2026 pilot** and then works backwards; Fight, KO and Submission of the Year are **BEFN picks by a set rule that the owner approves** before they go live; build **Hall of Fame data first**, as a data-only PR, no public page yet.

@@ -65,6 +65,17 @@ class HallOfFameTests(unittest.TestCase):
         fight = next(r for r in self.out['official'] if r['wing'] == 'fight')
         self.assertEqual(fight['boutId'], 'b-beta-two')  # a day apart still matches
 
+    def test_on_course_and_records(self):
+        # The active fighter beat Beta Two and passes the (tiny) class line, so is on course, never in the class.
+        slugs = [e['slug'] for e in self.out['onCourse']]
+        self.assertIn('active', slugs)
+        self.assertNotIn('active', [e['slug'] for e in self.out['befnGreats']['class']])
+        recs = {r['id']: r for r in self.out['records']}
+        self.assertEqual(recs['longestReign']['slug'], 'alpha-one')
+        self.assertEqual(recs['longestReign']['value'], 500)
+        self.assertEqual(recs['mostDaysChampion']['value'], 600)
+        self.assertEqual(recs['mostWins']['value'], 2)
+
     def test_bonus_counts(self):
         bouts = [{'bonuses': ['fight_of_the_night', 'performance_of_the_night'],
                   'fighters': [{'name': 'A B', 'result': 'W'}, {'name': 'C D', 'result': 'L'}]}]

@@ -178,6 +178,21 @@ def build(official: dict, files: dict[str, dict], champions: dict, bonuses: dict
     ranked.sort(key=lambda e: (-e["score"], e["name"]))
     for n, e in enumerate(ranked, 1):
         e["rank"] = n
+    line = ranked[CLASS_SIZE - 1]["score"] if len(ranked) >= CLASS_SIZE else 0.0
+
+    # On course (owner, 6 Dec 2026: "Own section: On course"): active fighters whose career score already passes the
+    # class line. They are not in the class; they join the ranking when they retire.
+    on_course = []
+    for slug, f in files.items():
+        if eligible(f, cutoff):
+            continue
+        peak = ((career_highs.get(slug) or {}).get("score") or [None])[0]
+        entry = career_score(f, champions.get(slug), champion_slugs, bonuses.get(fold(f["name"]), 0), peak)
+        if entry["score"] >= line:
+            entry["official"] = slug in official_slugs
+            entry["champion"] = bool(f.get("champion"))
+            on_course.append(entry)
+    on_course.sort(key=lambda e: (-e["score"], e["name"]))
 
     return {
         "schema": 1,
@@ -194,8 +209,43 @@ def build(official: dict, files: dict[str, dict], champions: dict, bonuses: dict
             "class": ranked[:CLASS_SIZE],
             "nextUp": ranked[CLASS_SIZE:CLASS_SIZE + NEXT_UP],
             "rated": len(ranked),
+            "line": line,
         },
+        "onCourse": on_course,
+        "records": records(files, champions, bonuses),
     }
+
+
+def records(files: dict[str, dict], champions: dict, bonuses: dict[str, int]) -> list[dict]:
+    """The record wall (owner, 6 Dec 2026: "have some of the impressive records on display"). Stats era for fight
+    counts (UFC 28 on); title reigns from the champions list (all eras); bonuses since 2006."""
+    out = []
+    reigns = [(r.get("days") or 0, int(r.get("defences") or 0), slug, c["name"], r)
+              for slug, c in champions.items() for r in c.get("undisputed") or []]
+    if reigns:
+        d, _, slug, name, r = max(reigns, key=lambda x: x[0])
+        out.append({"id": "longestReign", "label": "Longest title reign", "value": d, "unit": "days",
+                    "slug": slug, "name": name, "note": f"{r.get('label', '')}, from {str(r.get('won', ''))[:4]}"})
+        _, n, slug, name, r = max(reigns, key=lambda x: (x[1], x[0]))
+        out.append({"id": "mostDefences", "label": "Most title defences in one reign", "value": n, "unit": "defences",
+                    "slug": slug, "name": name, "note": f"{r.get('label', '')}, from {str(r.get('won', ''))[:4]}"})
+        tot = max(((sum(int(x.get("days") or 0) for x in c.get("undisputed") or []), slug, c["name"])
+                   for slug, c in champions.items()))
+        out.append({"id": "mostDaysChampion", "label": "Most days as champion", "value": tot[0], "unit": "days",
+                    "slug": tot[1], "name": tot[2], "note": "all undisputed reigns"})
+
+    def top(count, label, rid, unit, note):
+        best = max(files.values(), key=lambda f: (count(f), f["name"]))
+        out.append({"id": rid, "label": label, "value": count(best), "unit": unit, "slug": best["slug"],
+                    "name": best["name"], "note": note})
+    wins = lambda f: [x for x in f.get("fights") or [] if x.get("outcome") == "W"]
+    top(lambda f: sum(1 for x in wins(f) if x.get("titleFight")), "Most title-fight wins", "mostTitleWins", "wins",
+        "UFC title fights since 2000")
+    top(lambda f: len(wins(f)), "Most UFC wins", "mostWins", "wins", "since UFC 28 (Nov 2000)")
+    top(lambda f: sum(1 for x in wins(f) if x.get("method") in FINISHES), "Most finishes", "mostFinishes",
+        "finishes", "knockouts and submissions")
+    top(lambda f: bonuses.get(fold(f["name"]), 0), "Most fight-night bonuses", "mostBonuses", "bonuses", "since 2006")
+    return out
 
 
 def main() -> None:
@@ -205,7 +255,8 @@ def main() -> None:
                 load(CAREER_HIGHS)["fighters"], as_of)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     g = out["befnGreats"]
-    print(f"official {len(out['official'])}, rated {g['rated']}, class {len(g['class'])} -> {OUT.relative_to(ROOT)}")
+    print(f"official {len(out['official'])}, rated {g['rated']}, class {len(g['class'])}, on course "
+          f"{len(out['onCourse'])}, records {len(out['records'])} -> {OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
