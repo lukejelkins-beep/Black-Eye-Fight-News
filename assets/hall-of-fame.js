@@ -19,7 +19,9 @@
  const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const url=slug=>"#fighter/ufc--"+encodeURIComponent(slug);
  const yr=d=>d?String(d).slice(0,4):"";
- const era=e=>{const a=yr(e.since),b=yr(e.lastFight);return a&&b?(a===b?a:a+"–"+b):a||b;};
+ // The site's retired marker, as on the boards and search: "r. 2020" = last UFC fight in 2020. The stats window opens at
+ // UFC 28 (Nov 2000), so a first-fight year would be wrong for anyone who debuted before it.
+ const era=e=>yr(e.lastFight)?"r. "+yr(e.lastFight):"";
  const n1=v=>Number(v).toFixed(1);
  const fmt=v=>Number(v).toLocaleString("en-AU");
  const dateText=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}):"";
@@ -29,6 +31,7 @@
   return u?'<img class="befn-std fh-face '+cls+'" src="'+esc(u)+'" alt="'+esc(name)+'" loading="lazy" decoding="async">'
    :'<span class="fh-face '+cls+' hof-noface" aria-hidden="true"></span>';
  }
+ const has=slug=>{const S=window.BEFNCutoutStd;return !!(slug&&S&&(S.first?S.first(["ufc","champion"],slug,"s"):S.url("ufc",slug,"s")));};
  const belt=e=>e.facts.reigns?'<img class="befn-ex-champ" src="assets/img/honours/ufc-belt.webp" width="19" height="12" alt="Former UFC champion" title="Former UFC champion">':"";
  function titles(f){
   if(!f.reigns)return f.interimOnly?"Interim UFC champion":"";
@@ -56,7 +59,8 @@
  }
  function cardHTML(e){
   const t=titles(e.facts);
-  return '<li class="hof-card"><a class="hof-card-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"s","hof-card-face")+'</a>'+
+  const pic=has(e.slug);
+  return '<li class="hof-card'+(pic?"":" is-nopic")+'">'+(pic?'<a class="hof-card-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"s","hof-card-face")+'</a>':"")+
    '<div class="hof-card-body"><span class="hof-card-rank">'+e.rank+'</span>'+
    '<a class="hof-card-name" href="'+url(e.slug)+'">'+esc(e.name)+belt(e)+'</a>'+
    '<span class="fh-meta">'+esc(e.division||"")+" · "+esc(era(e))+" · "+esc(e.facts.ufcRecord)+' UFC</span>'+
@@ -77,13 +81,13 @@
    h+='<section class="hof-sec"><h2>'+title+' <span class="hof-count">'+rows.length+'</span></h2><p class="fh-note">'+line+'</p>';
    if(w==="fight")h+='<ul class="hof-fights">'+rows.map(r=>{
      const name=(s,n)=>s?'<a href="'+url(s)+'">'+esc(n)+"</a>":esc(n);
-     return '<li><span class="hof-year">'+r.inducted+'</span><span class="hof-fight-body"><b>'+name(r.winnerSlug,r.winner)+'</b> def. '+name(r.loserSlug,r.loser)+
+     return '<li><span class="hof-year">'+r.inducted+'</span><span class="hof-fight-body"><span class="hof-matchup"><b>'+name(r.winnerSlug,r.winner)+'</b> def. '+name(r.loserSlug,r.loser)+"</span>"+
       '<span class="fh-meta">'+esc(r.event)+" · "+esc(dateText(r.date))+"</span></span></li>";}).join("")+"</ul>";
    else if(w==="contributor")h+='<ul class="hof-people">'+rows.map(r=>'<li><span class="hof-year">'+r.inducted+'</span><b>'+esc(r.name)+"</b></li>").join("")+"</ul>";
    else h+='<ul class="hof-official">'+rows.map(r=>{
      const rank=r.slug&&greats.has(r.slug)&&greats.get(r.slug)<=d.befnGreats.classSize?'<span class="hof-chip is-befn">BEFN Greats #'+greats.get(r.slug)+"</span>":"";
-     const inner=face(r.slug,r.name,"s","hof-off-face")+'<span class="hof-off-body"><b>'+esc(r.name)+'</b><span class="fh-meta">Inducted '+r.inducted+"</span>"+rank+"</span>";
-     return "<li>"+(r.slug?'<a href="'+url(r.slug)+'">'+inner+"</a>":"<div>"+inner+"</div>")+"</li>";}).join("")+"</ul>";
+     const inner=(has(r.slug)?face(r.slug,r.name,"s","hof-off-face"):"")+'<span class="hof-off-body"><b>'+esc(r.name)+'</b><span class="fh-meta">Inducted '+r.inducted+"</span>"+rank+"</span>";
+     return '<li'+(has(r.slug)?"":' class="is-nopic"')+">"+(r.slug?'<a href="'+url(r.slug)+'">'+inner+"</a>":"<div>"+inner+"</div>")+"</li>";}).join("")+"</ul>";
    h+="</section>";
   }
   return h;

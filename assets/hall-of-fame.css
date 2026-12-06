@@ -74,3 +74,12 @@
 .hof-fight-body{display:flex;flex-direction:column;gap:2px;min-width:0}
 .hof-fight-body a{font-weight:inherit}
 @media(min-width:900px){.hof-people{display:grid;grid-template-columns:repeat(3,1fr)}.hof-people li:nth-child(-n+3){border-top:0}}
+
+/* Browser check, 6 Dec 2026 (390 and 1280 px): no empty photo column, whole names on phones, one-line fight rows. */
+.hof-card.is-nopic{grid-template-columns:minmax(0,1fr) auto;padding-left:12px}
+.hof-official li.is-nopic>a,.hof-official li.is-nopic>div{padding-left:12px;align-items:center}
+.hof-off-body b{overflow-wrap:anywhere}
+@media(max-width:519px){.hof-official{grid-template-columns:1fr}.hof-official li>a,.hof-official li>div{min-height:0}.hof-official li.is-nopic>a,.hof-official li.is-nopic>div{min-height:56px}}
+.hof-matchup{line-height:1.4}
+.hof-matchup a{display:inline-block;padding:12px 0;margin:-12px 0}
+@media(min-width:900px){.hof-fights{display:grid;grid-template-columns:repeat(2,1fr)}.hof-fights li:nth-child(2){border-top:0}.hof-fights li:nth-child(odd){border-right:1px solid #e1e6ec}}
