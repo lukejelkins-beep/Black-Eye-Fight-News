@@ -504,6 +504,7 @@
     return '<div class="sov fa fa-mma"><a class="fp-teaser" href="#predictions"><span><b>Fight predictions</b><small>Who wins, whether it ends in a finish and how, for the announced UFC cards</small></span><span class="fp-teaser-go">Open</span></a>' +
       '<a class="fp-teaser" href="analysis-ufc-gyms.html"><span><b>Do UFC gyms decide fights?</b><small>UFC fights in 2025 and 2026: gym records against what was expected</small></span><span class="fp-teaser-go">Read</span></a>' + 
       '<div class="fa-two">' + endedHTML(H, withClips(ended(recent(ctx.results, 'MMA', now)), ctx, 'mma'), 'mma') + fightsHTML(H, titleFights(ctx.events, 'mma', now), 'UFC title fights coming up') + '</div>' +
+      '<div data-ko-techniques></div>' +
       titleRecordsHTML(H, titleRecords(ctx.champs, now, 10)) + '</div>';
   }
 
@@ -578,6 +579,8 @@
     const ctx = Object.assign({ data: root.COMBAT_DATA, now: Date.now() }, st);
     m.innerHTML = kind === 'mma' ? mmaTop(ctx) : boxingPage(ctx);
     m.querySelectorAll('[data-fa-cs]').forEach(wire);
+    /* Classic knockouts by technique (assets/ko-clips.js, owner 6 Dec 2026). */
+    if (root.BEFNKoClips) root.BEFNKoClips.fillTechniques(m);
   }
   /* The UFC champions tiles for the Fighters hub: resolves to {men, women} tile lists (HTML), from the same data and code
      the Analysis page used. */
