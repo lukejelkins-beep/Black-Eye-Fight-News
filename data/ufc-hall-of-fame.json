@@ -1,0 +1,2319 @@
+{
+ "schema": 1,
+ "asOf": "2026-11-21",
+ "sources": {
+  "official": "data/ufc-hall-of-fame-official.json",
+  "stats": "data/ufc-stats",
+  "titles": "data/ufc-former-champions.json",
+  "bonuses": "data/ufc-bonus-fights.json"
+ },
+ "official": [
+  {
+   "wing": "pioneer",
+   "inducted": 2003,
+   "ceremony": "UFC 45",
+   "name": "Royce Gracie",
+   "secondSourceChecked": true,
+   "slug": "royce-gracie"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2003,
+   "ceremony": "UFC 45",
+   "name": "Ken Shamrock",
+   "secondSourceChecked": true,
+   "slug": "ken-shamrock"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2005,
+   "ceremony": "UFC 52",
+   "name": "Dan Severn",
+   "secondSourceChecked": true,
+   "slug": null
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2006,
+   "ceremony": "The Ultimate Fighter 3 Finale",
+   "name": "Randy Couture",
+   "secondSourceChecked": true,
+   "slug": "randy-couture"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2008,
+   "ceremony": "UFC 82",
+   "name": "Mark Coleman",
+   "secondSourceChecked": true,
+   "slug": "mark-coleman"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2009,
+   "ceremony": "UFC 100",
+   "name": "Chuck Liddell",
+   "secondSourceChecked": true,
+   "slug": "chuck-liddell"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2010,
+   "ceremony": "UFC 114",
+   "name": "Matt Hughes",
+   "secondSourceChecked": true,
+   "slug": "matt-hughes"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2012,
+   "ceremony": "UFC 148",
+   "name": "Tito Ortiz",
+   "secondSourceChecked": true,
+   "slug": "tito-ortiz"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2014,
+   "ceremony": "UFC 175",
+   "name": "Pat Miletich",
+   "secondSourceChecked": true,
+   "slug": "pat-miletich"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2015,
+   "ceremony": "UFC 189",
+   "name": "Bas Rutten",
+   "secondSourceChecked": true,
+   "slug": null
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2016,
+   "ceremony": "UFC Fan Expo",
+   "name": "Antônio Rodrigo Nogueira",
+   "secondSourceChecked": true,
+   "slug": "antonio-rodrigo-nogueira"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2016,
+   "ceremony": "UFC Fan Expo",
+   "name": "Don Frye",
+   "secondSourceChecked": true,
+   "slug": null
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2017,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Maurice Smith",
+   "secondSourceChecked": true,
+   "slug": "maurice-smith"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2017,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Kazushi Sakuraba",
+   "secondSourceChecked": true,
+   "slug": null
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2018,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Matt Serra",
+   "secondSourceChecked": true,
+   "slug": "matt-serra"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2019,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Rich Franklin",
+   "secondSourceChecked": true,
+   "slug": "rich-franklin"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2021,
+   "ceremony": "UFC Hall of Fame Ceremony (class of 2020)",
+   "name": "Kevin Randleman",
+   "secondSourceChecked": true,
+   "slug": "kevin-randleman"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2023,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Jens Pulver",
+   "secondSourceChecked": true,
+   "slug": "jens-pulver"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2023,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Anderson Silva",
+   "secondSourceChecked": true,
+   "slug": "anderson-silva"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2024,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Wanderlei Silva",
+   "secondSourceChecked": true,
+   "slug": "wanderlei-silva"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2025,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Vitor Belfort",
+   "secondSourceChecked": true,
+   "slug": "vitor-belfort"
+  },
+  {
+   "wing": "pioneer",
+   "inducted": 2025,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Mark Kerr",
+   "secondSourceChecked": true,
+   "slug": null
+  },
+  {
+   "wing": "modern",
+   "inducted": 2013,
+   "ceremony": "UFC 162",
+   "name": "Forrest Griffin",
+   "secondSourceChecked": true,
+   "slug": "forrest-griffin"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2015,
+   "ceremony": "UFC 189",
+   "name": "B.J. Penn",
+   "secondSourceChecked": true,
+   "slug": "bj-penn"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2017,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Urijah Faber",
+   "secondSourceChecked": true,
+   "slug": "urijah-faber"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2018,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Ronda Rousey",
+   "secondSourceChecked": true,
+   "slug": "ronda-rousey"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2019,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Rashad Evans",
+   "secondSourceChecked": true,
+   "slug": "rashad-evans"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2019,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Michael Bisping",
+   "secondSourceChecked": true,
+   "slug": "michael-bisping"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2021,
+   "ceremony": "UFC Hall of Fame Ceremony (class of 2020)",
+   "name": "Georges St-Pierre",
+   "secondSourceChecked": true,
+   "slug": "georges-st-pierre"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2022,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Daniel Cormier",
+   "secondSourceChecked": true,
+   "slug": "daniel-cormier"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2022,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Khabib Nurmagomedov",
+   "secondSourceChecked": true,
+   "slug": "khabib-nurmagomedov"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2023,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Donald Cerrone",
+   "secondSourceChecked": true,
+   "slug": "donald-cerrone"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2023,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "José Aldo",
+   "secondSourceChecked": true,
+   "slug": "jose-aldo"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2024,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Maurício Rua",
+   "secondSourceChecked": true,
+   "slug": "mauricio-rua"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2024,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Joanna Jędrzejczyk",
+   "secondSourceChecked": true,
+   "slug": "joanna-jedrzejczyk"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2024,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Frankie Edgar",
+   "secondSourceChecked": true,
+   "slug": "frankie-edgar"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2025,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Robbie Lawler",
+   "secondSourceChecked": true,
+   "slug": "robbie-lawler"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2025,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Amanda Nunes",
+   "secondSourceChecked": true,
+   "slug": "amanda-nunes"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2026,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Dominick Cruz",
+   "secondSourceChecked": false,
+   "slug": "dominick-cruz"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2026,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Demetrious Johnson",
+   "secondSourceChecked": false,
+   "slug": "demetrious-johnson"
+  },
+  {
+   "wing": "modern",
+   "inducted": 2026,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Chris Weidman",
+   "secondSourceChecked": false,
+   "slug": "chris-weidman"
+  },
+  {
+   "wing": "contributor",
+   "inducted": 2009,
+   "ceremony": "UFC 100",
+   "name": "Charles Lewis Jr.",
+   "secondSourceChecked": true
+  },
+  {
+   "wing": "contributor",
+   "inducted": 2015,
+   "ceremony": "UFC 189",
+   "name": "Jeff Blatnick",
+   "secondSourceChecked": true
+  },
+  {
+   "wing": "contributor",
+   "inducted": 2016,
+   "ceremony": "UFC Fan Expo",
+   "name": "Bob Meyrowitz",
+   "secondSourceChecked": true
+  },
+  {
+   "wing": "contributor",
+   "inducted": 2017,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Joe Silva",
+   "secondSourceChecked": true
+  },
+  {
+   "wing": "contributor",
+   "inducted": 2018,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Bruce Connal",
+   "secondSourceChecked": true
+  },
+  {
+   "wing": "contributor",
+   "inducted": 2018,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Art Davie",
+   "secondSourceChecked": true
+  },
+  {
+   "wing": "contributor",
+   "inducted": 2021,
+   "ceremony": "UFC Hall of Fame Ceremony (class of 2020)",
+   "name": "Marc Ratner",
+   "secondSourceChecked": true
+  },
+  {
+   "wing": "contributor",
+   "inducted": 2025,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Craig Piligian",
+   "secondSourceChecked": true
+  },
+  {
+   "wing": "contributor",
+   "inducted": 2026,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "name": "Thomas Gerbasi",
+   "secondSourceChecked": false
+  },
+  {
+   "wing": "fight",
+   "inducted": 2013,
+   "ceremony": "UFC 162",
+   "winner": "Forrest Griffin",
+   "loser": "Stephan Bonnar",
+   "event": "The Ultimate Fighter 1 Finale",
+   "date": "2005-04-09",
+   "secondSourceChecked": true,
+   "winnerSlug": "forrest-griffin",
+   "loserSlug": "stephan-bonnar",
+   "boutId": "ufcstats-4705a4db0bf1edcd"
+  },
+  {
+   "wing": "fight",
+   "inducted": 2015,
+   "ceremony": "UFC 189",
+   "winner": "Matt Hughes",
+   "loser": "Frank Trigg",
+   "event": "UFC 52",
+   "date": "2005-04-16",
+   "secondSourceChecked": true,
+   "winnerSlug": "matt-hughes",
+   "loserSlug": "frank-trigg",
+   "boutId": "ufcstats-b1b66441acc5e8df"
+  },
+  {
+   "wing": "fight",
+   "inducted": 2016,
+   "ceremony": "UFC Fan Expo",
+   "winner": "Pete Williams",
+   "loser": "Mark Coleman",
+   "event": "UFC 17",
+   "date": "1998-05-15",
+   "secondSourceChecked": true,
+   "winnerSlug": "pete-williams",
+   "loserSlug": "mark-coleman",
+   "boutId": null
+  },
+  {
+   "wing": "fight",
+   "inducted": 2018,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "winner": "Dan Henderson",
+   "loser": "Maurício Rua",
+   "event": "UFC 139",
+   "date": "2011-11-19",
+   "secondSourceChecked": true,
+   "winnerSlug": "dan-henderson",
+   "loserSlug": "mauricio-rua",
+   "boutId": "ufcstats-206db35805bb83dc"
+  },
+  {
+   "wing": "fight",
+   "inducted": 2019,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "winner": "Diego Sanchez",
+   "loser": "Clay Guida",
+   "event": "The Ultimate Fighter 9 Finale",
+   "date": "2009-06-20",
+   "secondSourceChecked": true,
+   "winnerSlug": "diego-sanchez",
+   "loserSlug": "clay-guida",
+   "boutId": "ufcstats-468d6da7f097e449"
+  },
+  {
+   "wing": "fight",
+   "inducted": 2021,
+   "ceremony": "UFC Hall of Fame Ceremony (class of 2020)",
+   "winner": "Jon Jones",
+   "loser": "Alexander Gustafsson",
+   "event": "UFC 165",
+   "date": "2013-09-21",
+   "secondSourceChecked": true,
+   "winnerSlug": "jon-jones",
+   "loserSlug": "alexander-gustafsson",
+   "boutId": "65052"
+  },
+  {
+   "wing": "fight",
+   "inducted": 2022,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "winner": "Cub Swanson",
+   "loser": "Doo Ho Choi",
+   "event": "UFC 206",
+   "date": "2016-12-10",
+   "secondSourceChecked": true,
+   "winnerSlug": "cub-swanson",
+   "loserSlug": "dooho-choi",
+   "boutId": "62606"
+  },
+  {
+   "wing": "fight",
+   "inducted": 2023,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "winner": "Robbie Lawler",
+   "loser": "Rory MacDonald",
+   "event": "UFC 189",
+   "date": "2015-07-11",
+   "secondSourceChecked": true,
+   "winnerSlug": "robbie-lawler",
+   "loserSlug": "rory-macdonald",
+   "boutId": "ufcstats-ecb4534c0066c5f3"
+  },
+  {
+   "wing": "fight",
+   "inducted": 2024,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "winner": "Anderson Silva",
+   "loser": "Chael Sonnen",
+   "event": "UFC 117",
+   "date": "2010-08-07",
+   "secondSourceChecked": true,
+   "winnerSlug": "anderson-silva",
+   "loserSlug": "chael-sonnen",
+   "boutId": "ufcstats-bcab3ebdc21b0b64"
+  },
+  {
+   "wing": "fight",
+   "inducted": 2025,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "winner": "Israel Adesanya",
+   "loser": "Kelvin Gastelum",
+   "event": "UFC 236",
+   "date": "2019-04-13",
+   "secondSourceChecked": true,
+   "winnerSlug": "israel-adesanya",
+   "loserSlug": "kelvin-gastelum",
+   "boutId": "59079"
+  },
+  {
+   "wing": "fight",
+   "inducted": 2026,
+   "ceremony": "UFC Hall of Fame Ceremony",
+   "winner": "Zhang Weili",
+   "loser": "Joanna Jędrzejczyk",
+   "event": "UFC 248",
+   "date": "2020-03-07",
+   "secondSourceChecked": false,
+   "winnerSlug": "zhang-weili",
+   "loserSlug": "joanna-jedrzejczyk",
+   "boutId": "59154"
+  }
+ ],
+ "befnGreats": {
+  "status": "first class approved by the owner, 5 Dec 2026",
+  "points": {
+   "reign": 10.0,
+   "defence": 4.0,
+   "per100Days": 1.0,
+   "interimOnly": 3.0,
+   "multiDivision": 5.0,
+   "peakFactor": 0.3,
+   "championWin": 3.0,
+   "win": 0.5,
+   "finish": 0.25,
+   "bonus": 0.5
+  },
+  "eligibility": "Departed, or no UFC fight since 2024-11-21 (24 months before 2026-11-21). Stats era only: UFC 28 (Nov 2000) onward.",
+  "classSize": 30,
+  "class": [
+   {
+    "slug": "jon-jones",
+    "name": "Jon Jones",
+    "division": "Heavyweight",
+    "since": null,
+    "lastFight": "2024-11-16",
+    "score": 186.62,
+    "breakdown": {
+     "title": 112.38,
+     "peak": 28.74,
+     "champWins": 27.0,
+     "wins": 14.0,
+     "bonuses": 4.5
+    },
+    "facts": {
+     "ufcRecord": "22-1",
+     "finishes": 12,
+     "peakScore": 95.8,
+     "championWins": [
+      "ciryl-gane",
+      "daniel-cormier",
+      "glover-teixeira",
+      "lyoto-machida",
+      "mauricio-rua",
+      "quinton-jackson",
+      "rashad-evans",
+      "stipe-miocic",
+      "vitor-belfort"
+     ],
+     "bonuses": 9,
+     "reigns": 3,
+     "defences": 12,
+     "days": 2938,
+     "interimOnly": 0,
+     "divisions": [
+      "heavyweight",
+      "light-heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 1
+   },
+   {
+    "slug": "georges-st-pierre",
+    "name": "Georges St-Pierre",
+    "division": "Middleweight",
+    "since": "2000-11-17",
+    "lastFight": "2017-11-04",
+    "score": 158.49,
+    "breakdown": {
+     "title": 93.37,
+     "peak": 28.62,
+     "champWins": 21.0,
+     "wins": 12.0,
+     "bonuses": 3.5
+    },
+    "facts": {
+     "ufcRecord": "20-2",
+     "finishes": 8,
+     "peakScore": 95.4,
+     "championWins": [
+      "bj-penn",
+      "carlos-condit",
+      "johny-hendricks",
+      "matt-hughes",
+      "matt-serra",
+      "michael-bisping",
+      "sean-sherk"
+     ],
+     "bonuses": 7,
+     "reigns": 3,
+     "defences": 9,
+     "days": 2237,
+     "interimOnly": 0,
+     "divisions": [
+      "middleweight",
+      "welterweight"
+     ]
+    },
+    "official": true,
+    "rank": 2
+   },
+   {
+    "slug": "randy-couture",
+    "name": "Randy Couture",
+    "division": "Light Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2011-04-30",
+    "score": 132.9,
+    "breakdown": {
+     "title": 81.78,
+     "peak": 24.12,
+     "champWins": 18.0,
+     "wins": 8.0,
+     "bonuses": 1.0
+    },
+    "facts": {
+     "ufcRecord": "12-8",
+     "finishes": 8,
+     "peakScore": 80.4,
+     "championWins": [
+      "chuck-liddell",
+      "kevin-randleman",
+      "mark-coleman",
+      "tim-sylvia",
+      "tito-ortiz",
+      "vitor-belfort"
+     ],
+     "bonuses": 2,
+     "reigns": 5,
+     "defences": 3,
+     "days": 1478,
+     "interimOnly": 0,
+     "divisions": [
+      "heavyweight",
+      "light-heavyweight"
+     ]
+    },
+    "official": true,
+    "rank": 3
+   },
+   {
+    "slug": "anderson-silva",
+    "name": "Anderson Silva",
+    "division": "Middleweight",
+    "since": "2000-11-17",
+    "lastFight": "2020-10-31",
+    "score": 130.5,
+    "breakdown": {
+     "title": 74.57,
+     "peak": 27.93,
+     "champWins": 9.0,
+     "wins": 12.0,
+     "bonuses": 7.0
+    },
+    "facts": {
+     "ufcRecord": "17-7",
+     "finishes": 14,
+     "peakScore": 93.1,
+     "championWins": [
+      "forrest-griffin",
+      "rich-franklin",
+      "vitor-belfort"
+     ],
+     "bonuses": 14,
+     "reigns": 1,
+     "defences": 10,
+     "days": 2457,
+     "interimOnly": 0,
+     "divisions": [
+      "middleweight"
+     ]
+    },
+    "official": true,
+    "rank": 4
+   },
+   {
+    "slug": "demetrious-johnson",
+    "name": "Demetrious Johnson",
+    "division": "Flyweight",
+    "since": "2000-11-17",
+    "lastFight": "2018-08-04",
+    "score": 120.13,
+    "breakdown": {
+     "title": 75.42,
+     "peak": 27.96,
+     "champWins": 3.0,
+     "wins": 9.25,
+     "bonuses": 4.5
+    },
+    "facts": {
+     "ufcRecord": "15-2",
+     "finishes": 7,
+     "peakScore": 93.2,
+     "championWins": [
+      "henry-cejudo"
+     ],
+     "bonuses": 9,
+     "reigns": 1,
+     "defences": 11,
+     "days": 2142,
+     "interimOnly": 0,
+     "divisions": [
+      "flyweight"
+     ]
+    },
+    "official": true,
+    "rank": 5
+   },
+   {
+    "slug": "matt-hughes",
+    "name": "Matt Hughes",
+    "division": "Welterweight",
+    "since": "2000-11-17",
+    "lastFight": "2011-09-24",
+    "score": 117.64,
+    "breakdown": {
+     "title": 63.77,
+     "peak": 26.37,
+     "champWins": 15.0,
+     "wins": 11.0,
+     "bonuses": 1.5
+    },
+    "facts": {
+     "ufcRecord": "16-7",
+     "finishes": 12,
+     "peakScore": 87.9,
+     "championWins": [
+      "bj-penn",
+      "carlos-newton",
+      "georges-st-pierre",
+      "matt-serra",
+      "sean-sherk"
+     ],
+     "bonuses": 3,
+     "reigns": 2,
+     "defences": 7,
+     "days": 1577,
+     "interimOnly": 0,
+     "divisions": [
+      "welterweight"
+     ]
+    },
+    "official": true,
+    "rank": 6
+   },
+   {
+    "slug": "stipe-miocic",
+    "name": "Stipe Miocic",
+    "division": "Heavyweight",
+    "since": null,
+    "lastFight": "2024-11-16",
+    "score": 105.98,
+    "breakdown": {
+     "title": 49.72,
+     "peak": 27.51,
+     "champWins": 15.0,
+     "wins": 9.25,
+     "bonuses": 4.5
+    },
+    "facts": {
+     "ufcRecord": "14-5",
+     "finishes": 9,
+     "peakScore": 91.7,
+     "championWins": [
+      "andrei-arlovski",
+      "daniel-cormier",
+      "fabricio-werdum",
+      "francis-ngannou",
+      "junior-dos-santos"
+     ],
+     "bonuses": 9,
+     "reigns": 2,
+     "defences": 4,
+     "days": 1372,
+     "interimOnly": 0,
+     "divisions": [
+      "heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 7
+   },
+   {
+    "slug": "daniel-cormier",
+    "name": "Daniel Cormier",
+    "division": "Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2020-08-16",
+    "score": 105.16,
+    "breakdown": {
+     "title": 58.21,
+     "peak": 28.2,
+     "champWins": 9.0,
+     "wins": 7.25,
+     "bonuses": 2.5
+    },
+    "facts": {
+     "ufcRecord": "11-3",
+     "finishes": 7,
+     "peakScore": 94.0,
+     "championWins": [
+      "anderson-silva",
+      "frank-mir",
+      "stipe-miocic"
+     ],
+     "bonuses": 5,
+     "reigns": 2,
+     "defences": 4,
+     "days": 1721,
+     "interimOnly": 0,
+     "divisions": [
+      "heavyweight",
+      "light-heavyweight"
+     ]
+    },
+    "official": true,
+    "rank": 8
+   },
+   {
+    "slug": "bj-penn",
+    "name": "BJ Penn",
+    "division": "Lightweight",
+    "since": "2000-11-17",
+    "lastFight": "2019-05-11",
+    "score": 95.48,
+    "breakdown": {
+     "title": 46.19,
+     "peak": 26.04,
+     "champWins": 12.0,
+     "wins": 8.75,
+     "bonuses": 2.5
+    },
+    "facts": {
+     "ufcRecord": "12-13",
+     "finishes": 11,
+     "peakScore": 86.8,
+     "championWins": [
+      "jens-pulver",
+      "matt-hughes",
+      "matt-serra",
+      "sean-sherk"
+     ],
+     "bonuses": 5,
+     "reigns": 2,
+     "defences": 3,
+     "days": 919,
+     "interimOnly": 0,
+     "divisions": [
+      "lightweight",
+      "welterweight"
+     ]
+    },
+    "official": true,
+    "rank": 9
+   },
+   {
+    "slug": "tj-dillashaw",
+    "name": "TJ Dillashaw",
+    "division": "Bantamweight",
+    "since": "2000-11-17",
+    "lastFight": "2022-10-22",
+    "score": 88.42,
+    "breakdown": {
+     "title": 43.04,
+     "peak": 26.88,
+     "champWins": 6.0,
+     "wins": 8.5,
+     "bonuses": 4.0
+    },
+    "facts": {
+     "ufcRecord": "13-5",
+     "finishes": 8,
+     "peakScore": 89.6,
+     "championWins": [
+      "cody-garbrandt",
+      "renan-barao"
+     ],
+     "bonuses": 8,
+     "reigns": 2,
+     "defences": 3,
+     "days": 1104,
+     "interimOnly": 0,
+     "divisions": [
+      "bantamweight"
+     ]
+    },
+    "official": false,
+    "rank": 10
+   },
+   {
+    "slug": "cain-velasquez",
+    "name": "Cain Velasquez",
+    "division": "Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2019-02-17",
+    "score": 87.7,
+    "breakdown": {
+     "title": 40.81,
+     "peak": 27.39,
+     "champWins": 9.0,
+     "wins": 8.5,
+     "bonuses": 2.0
+    },
+    "facts": {
+     "ufcRecord": "12-3",
+     "finishes": 10,
+     "peakScore": 91.3,
+     "championWins": [
+      "antonio-rodrigo-nogueira",
+      "brock-lesnar",
+      "junior-dos-santos"
+     ],
+     "bonuses": 4,
+     "reigns": 2,
+     "defences": 2,
+     "days": 1281,
+     "interimOnly": 0,
+     "divisions": [
+      "heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 11
+   },
+   {
+    "slug": "tito-ortiz",
+    "name": "Tito Ortiz",
+    "division": "Light Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2012-07-07",
+    "score": 87.56,
+    "breakdown": {
+     "title": 42.6,
+     "peak": 25.71,
+     "champWins": 9.0,
+     "wins": 7.25,
+     "bonuses": 3.0
+    },
+    "facts": {
+     "ufcRecord": "11-9",
+     "finishes": 7,
+     "peakScore": 85.7,
+     "championWins": [
+      "evan-tanner",
+      "forrest-griffin",
+      "vitor-belfort"
+     ],
+     "bonuses": 6,
+     "reigns": 1,
+     "defences": 5,
+     "days": 1260,
+     "interimOnly": 0,
+     "divisions": [
+      "light-heavyweight"
+     ]
+    },
+    "official": true,
+    "rank": 12
+   },
+   {
+    "slug": "chuck-liddell",
+    "name": "Chuck Liddell",
+    "division": "Light Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2010-06-12",
+    "score": 85.52,
+    "breakdown": {
+     "title": 33.7,
+     "peak": 26.07,
+     "champWins": 15.0,
+     "wins": 9.25,
+     "bonuses": 1.5
+    },
+    "facts": {
+     "ufcRecord": "14-6",
+     "finishes": 9,
+     "peakScore": 86.9,
+     "championWins": [
+      "kevin-randleman",
+      "murilo-bustamante",
+      "randy-couture",
+      "tito-ortiz",
+      "vitor-belfort"
+     ],
+     "bonuses": 3,
+     "reigns": 1,
+     "defences": 4,
+     "days": 770,
+     "interimOnly": 0,
+     "divisions": [
+      "light-heavyweight"
+     ]
+    },
+    "official": true,
+    "rank": 13
+   },
+   {
+    "slug": "dominick-cruz",
+    "name": "Dominick Cruz",
+    "division": "Bantamweight",
+    "since": "2000-11-17",
+    "lastFight": "2022-08-13",
+    "score": 84.31,
+    "breakdown": {
+     "title": 46.65,
+     "peak": 25.41,
+     "champWins": 6.0,
+     "wins": 3.75,
+     "bonuses": 2.5
+    },
+    "facts": {
+     "ufcRecord": "7-3",
+     "finishes": 1,
+     "peakScore": 84.7,
+     "championWins": [
+      "demetrious-johnson",
+      "tj-dillashaw"
+     ],
+     "bonuses": 5,
+     "reigns": 2,
+     "defences": 3,
+     "days": 1465,
+     "interimOnly": 0,
+     "divisions": [
+      "bantamweight"
+     ]
+    },
+    "official": true,
+    "rank": 14
+   },
+   {
+    "slug": "ronda-rousey",
+    "name": "Ronda Rousey",
+    "division": "Women's Bantamweight",
+    "since": "2000-11-17",
+    "lastFight": "2016-12-31",
+    "score": 83.64,
+    "breakdown": {
+     "title": 44.74,
+     "peak": 27.9,
+     "champWins": 3.0,
+     "wins": 4.5,
+     "bonuses": 3.5
+    },
+    "facts": {
+     "ufcRecord": "6-2",
+     "finishes": 6,
+     "peakScore": 93.0,
+     "championWins": [
+      "miesha-tate"
+     ],
+     "bonuses": 7,
+     "reigns": 1,
+     "defences": 6,
+     "days": 1074,
+     "interimOnly": 0,
+     "divisions": [
+      "womens-bantamweight"
+     ]
+    },
+    "official": true,
+    "rank": 15
+   },
+   {
+    "slug": "khabib-nurmagomedov",
+    "name": "Khabib Nurmagomedov",
+    "division": "Lightweight",
+    "since": "2000-11-17",
+    "lastFight": "2020-10-24",
+    "score": 82.42,
+    "breakdown": {
+     "title": 32.77,
+     "peak": 27.9,
+     "champWins": 12.0,
+     "wins": 8.25,
+     "bonuses": 1.5
+    },
+    "facts": {
+     "ufcRecord": "13-0",
+     "finishes": 7,
+     "peakScore": 93.0,
+     "championWins": [
+      "conor-mcgregor",
+      "dustin-poirier",
+      "justin-gaethje",
+      "rafael-dos-anjos"
+     ],
+     "bonuses": 3,
+     "reigns": 1,
+     "defences": 3,
+     "days": 1077,
+     "interimOnly": 0,
+     "divisions": [
+      "lightweight"
+     ]
+    },
+    "official": true,
+    "rank": 16
+   },
+   {
+    "slug": "frankie-edgar",
+    "name": "Frankie Edgar",
+    "division": "Bantamweight",
+    "since": "2000-11-17",
+    "lastFight": "2022-11-12",
+    "score": 79.79,
+    "breakdown": {
+     "title": 24.87,
+     "peak": 26.67,
+     "champWins": 12.0,
+     "wins": 10.75,
+     "bonuses": 5.5
+    },
+    "facts": {
+     "ufcRecord": "18-11",
+     "finishes": 7,
+     "peakScore": 88.9,
+     "championWins": [
+      "bj-penn",
+      "charles-oliveira",
+      "sean-sherk",
+      "yair-rodriguez"
+     ],
+     "bonuses": 11,
+     "reigns": 1,
+     "defences": 2,
+     "days": 687,
+     "interimOnly": 0,
+     "divisions": [
+      "lightweight"
+     ]
+    },
+    "official": true,
+    "rank": 17
+   },
+   {
+    "slug": "joanna-jedrzejczyk",
+    "name": "Joanna Jedrzejczyk",
+    "division": "Women's Strawweight",
+    "since": "2000-11-17",
+    "lastFight": "2022-06-11",
+    "score": 79.68,
+    "breakdown": {
+     "title": 39.66,
+     "peak": 26.52,
+     "champWins": 6.0,
+     "wins": 5.5,
+     "bonuses": 2.0
+    },
+    "facts": {
+     "ufcRecord": "10-5",
+     "finishes": 2,
+     "peakScore": 88.4,
+     "championWins": [
+      "carla-esparza",
+      "jessica-andrade"
+     ],
+     "bonuses": 4,
+     "reigns": 1,
+     "defences": 5,
+     "days": 966,
+     "interimOnly": 0,
+     "divisions": [
+      "womens-strawweight"
+     ]
+    },
+    "official": true,
+    "rank": 18
+   },
+   {
+    "slug": "francis-ngannou",
+    "name": "Francis Ngannou",
+    "division": "Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2022-01-23",
+    "score": 74.82,
+    "breakdown": {
+     "title": 20.59,
+     "peak": 27.48,
+     "champWins": 15.0,
+     "wins": 8.75,
+     "bonuses": 3.0
+    },
+    "facts": {
+     "ufcRecord": "12-2",
+     "finishes": 11,
+     "peakScore": 91.6,
+     "championWins": [
+      "andrei-arlovski",
+      "cain-velasquez",
+      "ciryl-gane",
+      "junior-dos-santos",
+      "stipe-miocic"
+     ],
+     "bonuses": 6,
+     "reigns": 1,
+     "defences": 1,
+     "days": 659,
+     "interimOnly": 0,
+     "divisions": [
+      "heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 19
+   },
+   {
+    "slug": "tyron-woodley",
+    "name": "Tyron Woodley",
+    "division": "Welterweight",
+    "since": "2000-11-17",
+    "lastFight": "2021-03-27",
+    "score": 73.3,
+    "breakdown": {
+     "title": 31.45,
+     "peak": 26.85,
+     "champWins": 6.0,
+     "wins": 6.0,
+     "bonuses": 3.0
+    },
+    "facts": {
+     "ufcRecord": "9-6",
+     "finishes": 6,
+     "peakScore": 89.5,
+     "championWins": [
+      "carlos-condit",
+      "robbie-lawler"
+     ],
+     "bonuses": 6,
+     "reigns": 1,
+     "defences": 3,
+     "days": 945,
+     "interimOnly": 0,
+     "divisions": [
+      "welterweight"
+     ]
+    },
+    "official": false,
+    "rank": 20
+   },
+   {
+    "slug": "lyoto-machida",
+    "name": "Lyoto Machida",
+    "division": "Middleweight",
+    "since": "2000-11-17",
+    "lastFight": "2018-05-12",
+    "score": 73.25,
+    "breakdown": {
+     "title": 17.5,
+     "peak": 26.25,
+     "champWins": 15.0,
+     "wins": 10.0,
+     "bonuses": 4.5
+    },
+    "facts": {
+     "ufcRecord": "16-8",
+     "finishes": 8,
+     "peakScore": 87.5,
+     "championWins": [
+      "mauricio-rua",
+      "randy-couture",
+      "rashad-evans",
+      "tito-ortiz",
+      "vitor-belfort"
+     ],
+     "bonuses": 9,
+     "reigns": 1,
+     "defences": 1,
+     "days": 350,
+     "interimOnly": 0,
+     "divisions": [
+      "light-heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 21
+   },
+   {
+    "slug": "tim-sylvia",
+    "name": "Tim Sylvia",
+    "division": "Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2008-02-02",
+    "score": 73.1,
+    "breakdown": {
+     "title": 37.51,
+     "peak": 23.34,
+     "champWins": 6.0,
+     "wins": 5.75,
+     "bonuses": 0.5
+    },
+    "facts": {
+     "ufcRecord": "9-4",
+     "finishes": 5,
+     "peakScore": 77.8,
+     "championWins": [
+      "andrei-arlovski",
+      "ricco-rodriguez"
+     ],
+     "bonuses": 1,
+     "reigns": 2,
+     "defences": 3,
+     "days": 551,
+     "interimOnly": 0,
+     "divisions": [
+      "heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 22
+   },
+   {
+    "slug": "junior-dos-santos",
+    "name": "Junior Dos Santos",
+    "division": "Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2020-12-13",
+    "score": 72.47,
+    "breakdown": {
+     "title": 18.13,
+     "peak": 26.34,
+     "champWins": 15.0,
+     "wins": 10.0,
+     "bonuses": 3.0
+    },
+    "facts": {
+     "ufcRecord": "15-8",
+     "finishes": 10,
+     "peakScore": 87.8,
+     "championWins": [
+      "cain-velasquez",
+      "fabricio-werdum",
+      "frank-mir",
+      "shane-carwin",
+      "stipe-miocic"
+     ],
+     "bonuses": 6,
+     "reigns": 1,
+     "defences": 1,
+     "days": 413,
+     "interimOnly": 0,
+     "divisions": [
+      "heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 23
+   },
+   {
+    "slug": "robbie-lawler",
+    "name": "Robbie Lawler",
+    "division": "Welterweight",
+    "since": "2000-11-17",
+    "lastFight": "2023-07-08",
+    "score": 68.02,
+    "breakdown": {
+     "title": 24.02,
+     "peak": 25.5,
+     "champWins": 6.0,
+     "wins": 9.5,
+     "bonuses": 3.0
+    },
+    "facts": {
+     "ufcRecord": "15-10",
+     "finishes": 8,
+     "peakScore": 85.0,
+     "championWins": [
+      "carlos-condit",
+      "johny-hendricks"
+     ],
+     "bonuses": 6,
+     "reigns": 1,
+     "defences": 2,
+     "days": 602,
+     "interimOnly": 0,
+     "divisions": [
+      "welterweight"
+     ]
+    },
+    "official": true,
+    "rank": 24
+   },
+   {
+    "slug": "rich-franklin",
+    "name": "Rich Franklin",
+    "division": "Middleweight",
+    "since": "2000-11-17",
+    "lastFight": "2012-11-10",
+    "score": 66.07,
+    "breakdown": {
+     "title": 22.97,
+     "peak": 26.1,
+     "champWins": 6.0,
+     "wins": 9.5,
+     "bonuses": 1.5
+    },
+    "facts": {
+     "ufcRecord": "14-6",
+     "finishes": 10,
+     "peakScore": 87.0,
+     "championWins": [
+      "chuck-liddell",
+      "evan-tanner"
+     ],
+     "bonuses": 3,
+     "reigns": 1,
+     "defences": 2,
+     "days": 497,
+     "interimOnly": 0,
+     "divisions": [
+      "middleweight"
+     ]
+    },
+    "official": true,
+    "rank": 25
+   },
+   {
+    "slug": "michael-bisping",
+    "name": "Michael Bisping",
+    "division": "Middleweight",
+    "since": "2000-11-17",
+    "lastFight": "2017-11-25",
+    "score": 65.51,
+    "breakdown": {
+     "title": 19.18,
+     "peak": 24.33,
+     "champWins": 6.0,
+     "wins": 12.5,
+     "bonuses": 3.5
+    },
+    "facts": {
+     "ufcRecord": "20-9",
+     "finishes": 10,
+     "peakScore": 81.1,
+     "championWins": [
+      "anderson-silva",
+      "luke-rockhold"
+     ],
+     "bonuses": 7,
+     "reigns": 1,
+     "defences": 1,
+     "days": 518,
+     "interimOnly": 0,
+     "divisions": [
+      "middleweight"
+     ]
+    },
+    "official": true,
+    "rank": 26
+   },
+   {
+    "slug": "andrei-arlovski",
+    "name": "Andrei Arlovski",
+    "division": "Heavyweight",
+    "since": null,
+    "lastFight": "2024-06-29",
+    "score": 64.94,
+    "breakdown": {
+     "title": 16.46,
+     "peak": 23.73,
+     "champWins": 9.0,
+     "wins": 14.25,
+     "bonuses": 1.5
+    },
+    "facts": {
+     "ufcRecord": "23-18",
+     "finishes": 11,
+     "peakScore": 79.1,
+     "championWins": [
+      "fabricio-werdum",
+      "frank-mir",
+      "tim-sylvia"
+     ],
+     "bonuses": 3,
+     "reigns": 1,
+     "defences": 1,
+     "days": 246,
+     "interimOnly": 0,
+     "divisions": [
+      "heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 27
+   },
+   {
+    "slug": "benson-henderson",
+    "name": "Benson Henderson",
+    "division": "Welterweight",
+    "since": "2000-11-17",
+    "lastFight": "2015-11-28",
+    "score": 64.77,
+    "breakdown": {
+     "title": 27.52,
+     "peak": 26.25,
+     "champWins": 3.0,
+     "wins": 6.0,
+     "bonuses": 2.0
+    },
+    "facts": {
+     "ufcRecord": "11-3",
+     "finishes": 2,
+     "peakScore": 87.5,
+     "championWins": [
+      "frankie-edgar"
+     ],
+     "bonuses": 4,
+     "reigns": 1,
+     "defences": 3,
+     "days": 552,
+     "interimOnly": 0,
+     "divisions": [
+      "lightweight"
+     ]
+    },
+    "official": false,
+    "rank": 28
+   },
+   {
+    "slug": "glover-teixeira",
+    "name": "Glover Teixeira",
+    "division": "Light Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2023-01-21",
+    "score": 63.72,
+    "breakdown": {
+     "title": 12.25,
+     "peak": 26.22,
+     "champWins": 9.0,
+     "wins": 11.25,
+     "bonuses": 5.0
+    },
+    "facts": {
+     "ufcRecord": "16-7",
+     "finishes": 13,
+     "peakScore": 87.4,
+     "championWins": [
+      "jan-blachowicz",
+      "quinton-jackson",
+      "rashad-evans"
+     ],
+     "bonuses": 10,
+     "reigns": 1,
+     "defences": 0,
+     "days": 225,
+     "interimOnly": 0,
+     "divisions": [
+      "light-heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 29
+   },
+   {
+    "slug": "rashad-evans",
+    "name": "Rashad Evans",
+    "division": "Light Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2018-06-09",
+    "score": 62.86,
+    "breakdown": {
+     "title": 11.47,
+     "peak": 25.89,
+     "champWins": 15.0,
+     "wins": 8.5,
+     "bonuses": 2.0
+    },
+    "facts": {
+     "ufcRecord": "14-8",
+     "finishes": 6,
+     "peakScore": 86.3,
+     "championWins": [
+      "chuck-liddell",
+      "forrest-griffin",
+      "michael-bisping",
+      "quinton-jackson",
+      "tito-ortiz"
+     ],
+     "bonuses": 4,
+     "reigns": 1,
+     "defences": 0,
+     "days": 147,
+     "interimOnly": 0,
+     "divisions": [
+      "light-heavyweight"
+     ]
+    },
+    "official": true,
+    "rank": 30
+   }
+  ],
+  "nextUp": [
+   {
+    "slug": "brock-lesnar",
+    "name": "Brock Lesnar",
+    "division": "Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2016-07-09",
+    "score": 62.67,
+    "breakdown": {
+     "title": 25.07,
+     "peak": 25.35,
+     "champWins": 9.0,
+     "wins": 2.75,
+     "bonuses": 0.5
+    },
+    "facts": {
+     "ufcRecord": "4-3",
+     "finishes": 3,
+     "peakScore": 84.5,
+     "championWins": [
+      "frank-mir",
+      "randy-couture",
+      "shane-carwin"
+     ],
+     "bonuses": 1,
+     "reigns": 1,
+     "defences": 2,
+     "days": 707,
+     "interimOnly": 0,
+     "divisions": [
+      "heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 31
+   },
+   {
+    "slug": "anthony-pettis",
+    "name": "Anthony Pettis",
+    "division": "Welterweight",
+    "since": "2000-11-17",
+    "lastFight": "2020-12-19",
+    "score": 61.06,
+    "breakdown": {
+     "title": 19.6,
+     "peak": 24.21,
+     "champWins": 6.0,
+     "wins": 7.25,
+     "bonuses": 4.0
+    },
+    "facts": {
+     "ufcRecord": "11-9",
+     "finishes": 7,
+     "peakScore": 80.7,
+     "championWins": [
+      "benson-henderson",
+      "charles-oliveira"
+     ],
+     "bonuses": 8,
+     "reigns": 1,
+     "defences": 1,
+     "days": 560,
+     "interimOnly": 0,
+     "divisions": [
+      "lightweight"
+     ]
+    },
+    "official": false,
+    "rank": 32
+   },
+   {
+    "slug": "frank-mir",
+    "name": "Frank Mir",
+    "division": "Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2016-03-19",
+    "score": 60.74,
+    "breakdown": {
+     "title": 14.19,
+     "peak": 24.3,
+     "champWins": 9.0,
+     "wins": 11.25,
+     "bonuses": 2.0
+    },
+    "facts": {
+     "ufcRecord": "16-11",
+     "finishes": 13,
+     "peakScore": 81.0,
+     "championWins": [
+      "antonio-rodrigo-nogueira",
+      "brock-lesnar",
+      "tim-sylvia"
+     ],
+     "bonuses": 4,
+     "reigns": 1,
+     "defences": 0,
+     "days": 419,
+     "interimOnly": 0,
+     "divisions": [
+      "heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 33
+   },
+   {
+    "slug": "donald-cerrone",
+    "name": "Donald Cerrone",
+    "division": "Welterweight",
+    "since": "2000-11-17",
+    "lastFight": "2022-07-02",
+    "score": 60.41,
+    "breakdown": {
+     "title": 0.0,
+     "peak": 26.91,
+     "champWins": 9.0,
+     "wins": 15.5,
+     "bonuses": 9.0
+    },
+    "facts": {
+     "ufcRecord": "23-14",
+     "finishes": 16,
+     "peakScore": 89.7,
+     "championWins": [
+      "benson-henderson",
+      "charles-oliveira",
+      "eddie-alvarez"
+     ],
+     "bonuses": 18,
+     "reigns": 0,
+     "defences": 0,
+     "days": 0,
+     "interimOnly": 0,
+     "divisions": []
+    },
+    "official": true,
+    "rank": 34
+   },
+   {
+    "slug": "carla-esparza",
+    "name": "Carla Esparza",
+    "division": "Women's Strawweight",
+    "since": null,
+    "lastFight": "2024-10-05",
+    "score": 59.43,
+    "breakdown": {
+     "title": 22.82,
+     "peak": 23.61,
+     "champWins": 6.0,
+     "wins": 5.5,
+     "bonuses": 1.5
+    },
+    "facts": {
+     "ufcRecord": "10-6",
+     "finishes": 2,
+     "peakScore": 78.7,
+     "championWins": [
+      "alexa-grasso",
+      "rose-namajunas"
+     ],
+     "bonuses": 3,
+     "reigns": 2,
+     "defences": 0,
+     "days": 282,
+     "interimOnly": 0,
+     "divisions": [
+      "womens-strawweight"
+     ]
+    },
+    "official": false,
+    "rank": 35
+   },
+   {
+    "slug": "mauricio-rua",
+    "name": "Mauricio Rua",
+    "division": "Light Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2023-01-21",
+    "score": 58.25,
+    "breakdown": {
+     "title": 13.15,
+     "peak": 21.6,
+     "champWins": 12.0,
+     "wins": 7.5,
+     "bonuses": 4.0
+    },
+    "facts": {
+     "ufcRecord": "11-12",
+     "finishes": 8,
+     "peakScore": 72.0,
+     "championWins": [
+      "chuck-liddell",
+      "forrest-griffin",
+      "lyoto-machida",
+      "mark-coleman"
+     ],
+     "bonuses": 8,
+     "reigns": 1,
+     "defences": 0,
+     "days": 315,
+     "interimOnly": 0,
+     "divisions": [
+      "light-heavyweight"
+     ]
+    },
+    "official": true,
+    "rank": 36
+   },
+   {
+    "slug": "cristiane-justino",
+    "name": "Cristiane Justino",
+    "division": "Women's Featherweight",
+    "since": "2000-11-17",
+    "lastFight": "2019-07-27",
+    "score": 56.05,
+    "breakdown": {
+     "title": 23.17,
+     "peak": 25.38,
+     "champWins": 3.0,
+     "wins": 4.0,
+     "bonuses": 0.5
+    },
+    "facts": {
+     "ufcRecord": "6-1",
+     "finishes": 4,
+     "peakScore": 84.6,
+     "championWins": [
+      "holly-holm"
+     ],
+     "bonuses": 1,
+     "reigns": 1,
+     "defences": 2,
+     "days": 517,
+     "interimOnly": 0,
+     "divisions": [
+      "womens-featherweight"
+     ]
+    },
+    "official": false,
+    "rank": 37
+   },
+   {
+    "slug": "johny-hendricks",
+    "name": "Johny Hendricks",
+    "division": "Middleweight",
+    "since": "2000-11-17",
+    "lastFight": "2017-11-04",
+    "score": 55.9,
+    "breakdown": {
+     "title": 12.66,
+     "peak": 26.49,
+     "champWins": 6.0,
+     "wins": 7.75,
+     "bonuses": 3.0
+    },
+    "facts": {
+     "ufcRecord": "13-8",
+     "finishes": 5,
+     "peakScore": 88.3,
+     "championWins": [
+      "carlos-condit",
+      "robbie-lawler"
+     ],
+     "bonuses": 6,
+     "reigns": 1,
+     "defences": 0,
+     "days": 266,
+     "interimOnly": 0,
+     "divisions": [
+      "welterweight"
+     ]
+    },
+    "official": false,
+    "rank": 38
+   },
+   {
+    "slug": "vitor-belfort",
+    "name": "Vitor Belfort",
+    "division": "Middleweight",
+    "since": "2000-11-17",
+    "lastFight": "2018-05-12",
+    "score": 55.82,
+    "breakdown": {
+     "title": 12.03,
+     "peak": 21.54,
+     "champWins": 12.0,
+     "wins": 7.25,
+     "bonuses": 3.0
+    },
+    "facts": {
+     "ufcRecord": "10-9",
+     "finishes": 9,
+     "peakScore": 71.8,
+     "championWins": [
+      "luke-rockhold",
+      "michael-bisping",
+      "randy-couture",
+      "rich-franklin"
+     ],
+     "bonuses": 6,
+     "reigns": 1,
+     "defences": 0,
+     "days": 203,
+     "interimOnly": 0,
+     "divisions": [
+      "light-heavyweight"
+     ]
+    },
+    "official": true,
+    "rank": 39
+   },
+   {
+    "slug": "fabricio-werdum",
+    "name": "Fabricio Werdum",
+    "division": "Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2020-07-25",
+    "score": 55.28,
+    "breakdown": {
+     "title": 13.36,
+     "peak": 25.92,
+     "champWins": 6.0,
+     "wins": 8.0,
+     "bonuses": 2.0
+    },
+    "facts": {
+     "ufcRecord": "12-6",
+     "finishes": 8,
+     "peakScore": 86.4,
+     "championWins": [
+      "antonio-rodrigo-nogueira",
+      "cain-velasquez"
+     ],
+     "bonuses": 4,
+     "reigns": 1,
+     "defences": 0,
+     "days": 336,
+     "interimOnly": 0,
+     "divisions": [
+      "heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 40
+   },
+   {
+    "slug": "forrest-griffin",
+    "name": "Forrest Griffin",
+    "division": "Light Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2012-07-07",
+    "score": 54.52,
+    "breakdown": {
+     "title": 11.75,
+     "peak": 22.02,
+     "champWins": 12.0,
+     "wins": 5.75,
+     "bonuses": 3.0
+    },
+    "facts": {
+     "ufcRecord": "10-5",
+     "finishes": 3,
+     "peakScore": 73.4,
+     "championWins": [
+      "mauricio-rua",
+      "quinton-jackson",
+      "rich-franklin",
+      "tito-ortiz"
+     ],
+     "bonuses": 6,
+     "reigns": 1,
+     "defences": 0,
+     "days": 175,
+     "interimOnly": 0,
+     "divisions": [
+      "light-heavyweight"
+     ]
+    },
+    "official": true,
+    "rank": 41
+   },
+   {
+    "slug": "quinton-jackson",
+    "name": "Quinton Jackson",
+    "division": "Light Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2015-04-25",
+    "score": 54.17,
+    "breakdown": {
+     "title": 18.06,
+     "peak": 22.86,
+     "champWins": 6.0,
+     "wins": 4.75,
+     "bonuses": 2.5
+    },
+    "facts": {
+     "ufcRecord": "8-5",
+     "finishes": 3,
+     "peakScore": 76.2,
+     "championWins": [
+      "chuck-liddell",
+      "lyoto-machida"
+     ],
+     "bonuses": 5,
+     "reigns": 1,
+     "defences": 1,
+     "days": 406,
+     "interimOnly": 0,
+     "divisions": [
+      "light-heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 42
+   },
+   {
+    "slug": "luke-rockhold",
+    "name": "Luke Rockhold",
+    "division": "Middleweight",
+    "since": "2000-11-17",
+    "lastFight": "2022-08-20",
+    "score": 53.4,
+    "breakdown": {
+     "title": 11.75,
+     "peak": 25.65,
+     "champWins": 9.0,
+     "wins": 4.5,
+     "bonuses": 2.5
+    },
+    "facts": {
+     "ufcRecord": "6-5",
+     "finishes": 6,
+     "peakScore": 85.5,
+     "championWins": [
+      "chris-weidman",
+      "lyoto-machida",
+      "michael-bisping"
+     ],
+     "bonuses": 5,
+     "reigns": 1,
+     "defences": 0,
+     "days": 175,
+     "interimOnly": 0,
+     "divisions": [
+      "middleweight"
+     ]
+    },
+    "official": false,
+    "rank": 43
+   },
+   {
+    "slug": "nate-diaz",
+    "name": "Nate Diaz",
+    "division": "Welterweight",
+    "since": "2000-11-17",
+    "lastFight": "2022-09-10",
+    "score": 51.16,
+    "breakdown": {
+     "title": 0.0,
+     "peak": 23.16,
+     "champWins": 9.0,
+     "wins": 11.0,
+     "bonuses": 8.0
+    },
+    "facts": {
+     "ufcRecord": "16-11",
+     "finishes": 12,
+     "peakScore": 77.2,
+     "championWins": [
+      "anthony-pettis",
+      "conor-mcgregor",
+      "tony-ferguson"
+     ],
+     "bonuses": 16,
+     "reigns": 0,
+     "defences": 0,
+     "days": 0,
+     "interimOnly": 0,
+     "divisions": []
+    },
+    "official": false,
+    "rank": 44
+   },
+   {
+    "slug": "tony-ferguson",
+    "name": "Tony Ferguson",
+    "division": "Welterweight",
+    "since": null,
+    "lastFight": "2024-08-03",
+    "score": 51.12,
+    "breakdown": {
+     "title": 3.0,
+     "peak": 26.37,
+     "champWins": 6.0,
+     "wins": 10.25,
+     "bonuses": 5.5
+    },
+    "facts": {
+     "ufcRecord": "15-9",
+     "finishes": 11,
+     "peakScore": 87.9,
+     "championWins": [
+      "anthony-pettis",
+      "rafael-dos-anjos"
+     ],
+     "bonuses": 11,
+     "reigns": 0,
+     "defences": 0,
+     "days": 0,
+     "interimOnly": 1,
+     "divisions": []
+    },
+    "official": false,
+    "rank": 45
+   },
+   {
+    "slug": "pat-miletich",
+    "name": "Pat Miletich",
+    "division": "Middleweight",
+    "since": "2000-11-17",
+    "lastFight": "2002-03-22",
+    "score": 51.0,
+    "breakdown": {
+     "title": 35.31,
+     "peak": 14.19,
+     "champWins": 0.0,
+     "wins": 1.5,
+     "bonuses": 0.0
+    },
+    "facts": {
+     "ufcRecord": "2-2",
+     "finishes": 2,
+     "peakScore": 47.3,
+     "championWins": [],
+     "bonuses": 0,
+     "reigns": 1,
+     "defences": 4,
+     "days": 931,
+     "interimOnly": 0,
+     "divisions": [
+      "welterweight"
+     ]
+    },
+    "official": true,
+    "rank": 46
+   },
+   {
+    "slug": "raquel-pennington",
+    "name": "Raquel Pennington",
+    "division": "Women's Bantamweight",
+    "since": null,
+    "lastFight": "2024-10-05",
+    "score": 50.24,
+    "breakdown": {
+     "title": 12.55,
+     "peak": 23.94,
+     "champWins": 6.0,
+     "wins": 7.25,
+     "bonuses": 0.5
+    },
+    "facts": {
+     "ufcRecord": "13-6",
+     "finishes": 3,
+     "peakScore": 79.8,
+     "championWins": [
+      "jessica-andrade",
+      "miesha-tate"
+     ],
+     "bonuses": 1,
+     "reigns": 1,
+     "defences": 0,
+     "days": 255,
+     "interimOnly": 0,
+     "divisions": [
+      "womens-bantamweight"
+     ]
+    },
+    "official": false,
+    "rank": 47
+   },
+   {
+    "slug": "josh-barnett",
+    "name": "Josh Barnett",
+    "division": "Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2016-09-03",
+    "score": 50.04,
+    "breakdown": {
+     "title": 11.26,
+     "peak": 23.28,
+     "champWins": 9.0,
+     "wins": 5.0,
+     "bonuses": 1.5
+    },
+    "facts": {
+     "ufcRecord": "7-3",
+     "finishes": 6,
+     "peakScore": 77.6,
+     "championWins": [
+      "andrei-arlovski",
+      "frank-mir",
+      "randy-couture"
+     ],
+     "bonuses": 3,
+     "reigns": 1,
+     "defences": 0,
+     "days": 126,
+     "interimOnly": 0,
+     "divisions": [
+      "heavyweight"
+     ]
+    },
+    "official": false,
+    "rank": 48
+   },
+   {
+    "slug": "renan-barao",
+    "name": "Renan Barao",
+    "division": "Featherweight",
+    "since": "2000-11-17",
+    "lastFight": "2019-11-16",
+    "score": 49.96,
+    "breakdown": {
+     "title": 15.38,
+     "peak": 25.83,
+     "champWins": 0.0,
+     "wins": 5.75,
+     "bonuses": 3.0
+    },
+    "facts": {
+     "ufcRecord": "9-8",
+     "finishes": 5,
+     "peakScore": 86.1,
+     "championWins": [],
+     "bonuses": 6,
+     "reigns": 1,
+     "defences": 1,
+     "days": 138,
+     "interimOnly": 0,
+     "divisions": [
+      "bantamweight"
+     ]
+    },
+    "official": false,
+    "rank": 49
+   },
+   {
+    "slug": "alistair-overeem",
+    "name": "Alistair Overeem",
+    "division": "Heavyweight",
+    "since": "2000-11-17",
+    "lastFight": "2021-02-06",
+    "score": 48.16,
+    "breakdown": {
+     "title": 0.0,
+     "peak": 23.91,
+     "champWins": 15.0,
+     "wins": 8.25,
+     "bonuses": 1.0
+    },
+    "facts": {
+     "ufcRecord": "12-8",
+     "finishes": 9,
+     "peakScore": 79.7,
+     "championWins": [
+      "andrei-arlovski",
+      "brock-lesnar",
+      "fabricio-werdum",
+      "frank-mir",
+      "junior-dos-santos"
+     ],
+     "bonuses": 2,
+     "reigns": 0,
+     "defences": 0,
+     "days": 0,
+     "interimOnly": 0,
+     "divisions": []
+    },
+    "official": false,
+    "rank": 50
+   }
+  ],
+  "rated": 1794
+ }
+}

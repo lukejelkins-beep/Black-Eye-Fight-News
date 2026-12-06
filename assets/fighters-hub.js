@@ -318,7 +318,7 @@
   // A division opened from elsewhere (a tile, a link on Analysis) sets Men / Women to match, so the menu shows it.
   if(st.view!=="overall")st.sex=st.view.startsWith("womens")?"women":"men";
   const pills=[["overall","Score"],...DIVS.filter(([s])=>Object.values(d.fighters).some(f=>f.division===s&&(f.champion||f.rank)))];
-  let h='<div class="fh-top"><h2>Fighters hub</h2><span class="fh-links"><a class="fh-find" href="#analysis" data-board-division="'+(st.view==="overall"?st.sex:esc(st.view))+'">Leaderboards&nbsp;›</a>'+
+  let h='<div class="fh-top"><h2>Fighters hub</h2><span class="fh-links"><a class="fh-find" href="#hall-of-fame">Hall of Fame&nbsp;›</a><a class="fh-find" href="#analysis" data-board-division="'+(st.view==="overall"?st.sex:esc(st.view))+'">Leaderboards&nbsp;›</a>'+
    '</span></div>'+
    '<label class="fh-search"><span class="fh-sr">Find a UFC fighter</span><input type="search" data-fh-q autocomplete="off" placeholder="Find any UFC fighter since 2000" value="'+esc(st.q)+'"></label>'+
    '<div class="fh-results" data-fh-results aria-live="polite">'+resultsHTML()+'</div>'+

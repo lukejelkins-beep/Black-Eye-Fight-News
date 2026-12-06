@@ -2,6 +2,15 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-05 — UFC Hall of Fame: two tiers; Year in Review: 2025 and 2026 first
+
+Owner, 5 Dec 2026, on selectors in the planning thread: the Hall of Fame shows **both** the official UFC Hall of Fame and a **BEFN Greats** tier ranked by BEFN's own career score; the Year in Review starts with a **2025 and 2026 pilot** and then works backwards; Fight, KO and Submission of the Year are **BEFN picks by a set rule that the owner approves** before they go live; build **Hall of Fame data first**, as a data-only PR, no public page yet.
+
+- Official list: hand-curated from Wikipedia's "UFC Hall of Fame" (facts only) into `data/ufc-hall-of-fame-official.json`; the 2026 class is flagged until a second source agrees.
+- BEFN Greats: `scripts/build-ufc-hall-of-fame.py` writes `data/ufc-hall-of-fame.json` from saved data only (titles, career-high score, wins over champions, UFC wins and finishes, bonuses since 2006); retired or 24 months inactive; stats era (UFC 28 on). The first class is the top 30, a draft for the owner's review.
+- Pages follow the current DIRECTION.md tokens ("Blood and steel"), not the older cream palette.
+- Owner, 5 Dec 2026: first BEFN Greats class "Approve as is". Page at `#hall-of-fame` (Fighters area; "Hall of Fame ›" link in the Fighters hub band): two tabs, BEFN Greats (top five as standing cut-outs on a dark band, then cards 6–30 with a "Why … is in" breakdown) and UFC Hall of Fame (Modern, Pioneer, Fight and Contributors wings). `assets/hall-of-fame.js`, `assets/hall-of-fame.css`.
+
 ## 2026-12-05 — UFC credentials: rulings 5 to 7
 
 Owner, 5 Dec 2026, answering the three questions left by round 2: combat sambo counts as sambo and is labelled as combat sambo in the claim (Ruling 5); amateur MMA titles and medals go in `other_titles` but a bare amateur record does not (Ruling 6); high-school wrestling is a claim only with a result such as a state placing, title, qualification or record (Ruling 7). Ruling 5 changed no record, because every combat sambo claim already sat under sambo and named it. Ruling 6 removed the amateur records of José Ochoa and Levi Rodrigues Jr. Ruling 7 removed 27 no-result high-school claims from 21 fighters; 14 wrestling sections fell to unknown, and Hyder Amil and Jean-Paul Lebosnoyani fell from verified to claimed because one Tier B source was left. The runner's `RULINGS` prompt carries all three.
