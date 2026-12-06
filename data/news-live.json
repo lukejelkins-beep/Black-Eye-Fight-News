@@ -1,6 +1,6 @@
 {
-  "attemptedAt": "2026-12-06T18:21:22.411895+00:00",
-  "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00",
+  "attemptedAt": "2026-12-06T19:25:42.064824+00:00",
+  "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00",
   "sources": [
     {
       "name": "World Boxing News",
@@ -8,7 +8,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.worldboxingnews.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "MMA Fighting",
@@ -16,7 +16,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmafighting.com/rss/index.xml",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "MMA Junkie",
@@ -24,7 +24,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Ammajunkie.usatoday.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "Sherdog",
@@ -32,7 +32,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.sherdog.com/rss/news.xml",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "UFC",
@@ -40,7 +40,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.ufc.com/rss/news",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "ONE MMA",
@@ -48,7 +48,7 @@
       "ok": true,
       "items": 6,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "ONE Submission Grappling",
@@ -56,15 +56,14 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "Cage Warriors",
       "sport": "mma",
-      "ok": true,
-      "items": 10,
-      "feedUrl": "https://www.bing.com/news/search?q=site%3Acagewarriors.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "ok": false,
+      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00",
+      "error": "cagewarriors.com: HTTP Error 403: Forbidden | www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "RIZIN",
@@ -72,7 +71,7 @@
       "ok": true,
       "items": 2,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Ajp.rizinff.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "KSW",
@@ -114,7 +113,7 @@
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.bing.com: No recent, source-verified articles"
+      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "IBJJF",
@@ -126,9 +125,10 @@
     {
       "name": "FloGrappling",
       "sport": "grappling",
-      "ok": false,
-      "lastSuccessfulAt": "2026-12-06T17:26:23.900519+00:00",
-      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
+      "ok": true,
+      "items": 3,
+      "feedUrl": "https://www.bing.com/news/search?q=site%3Aflograppling.com%2Farticles&format=rss",
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "Real American Freestyle",
@@ -150,7 +150,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.onefc.com/category/live-results/feed/",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "Bloody Elbow",
@@ -158,7 +158,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bloodyelbow.com/feed",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "MMA Weekly",
@@ -166,7 +166,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmaweekly.com/feed",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "GracieMag",
@@ -174,7 +174,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.graciemag.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "D3 Wrestle",
@@ -182,7 +182,7 @@
       "ok": true,
       "items": 7,
       "feedUrl": "https://d3wrestle.com/feed",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "BoxingScene",
@@ -190,7 +190,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingscene.com/feed",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "BBC Sport Boxing",
@@ -198,7 +198,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://feeds.bbci.co.uk/sport/boxing/rss.xml",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "Boxing News 24",
@@ -206,7 +206,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingnews24.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "Boxing Insider",
@@ -214,7 +214,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxinginsider.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "The Guardian Boxing",
@@ -222,7 +222,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.theguardian.com/sport/boxing/rss",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "BBC Sport MMA",
@@ -230,7 +230,7 @@
       "ok": true,
       "items": 4,
       "feedUrl": "https://www.bbc.co.uk/sport/mixed-martial-arts/rss.xml",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "MMA News",
@@ -238,7 +238,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmanews.com/feed",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     },
     {
       "name": "Cageside Press",
@@ -246,10 +246,35 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.cagesidepress.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T18:21:22.411895+00:00"
+      "lastSuccessfulAt": "2026-12-06T19:25:42.064824+00:00"
     }
   ],
   "articles": [
+    {
+      "id": "859ff088ef171ef4223b",
+      "title": "Charles Oliveira breaks down in tears as he discusses teammate’s death ahead of UFC 335",
+      "url": "https://bloodyelbow.com/2026/12/06/charles-oliveira-breaks-down-in-tears-as-he-discusses-teammates-death-ahead-of-ufc-335/",
+      "source": "Bloody Elbow",
+      "sport": "mma",
+      "publishedAt": "2026-12-06T19:00:00+00:00",
+      "score": 1,
+      "image": null,
+      "summaryCheckedAt": "2026-12-06T19:25:42.064824+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Charles Oliveira is set to fight for the first time since the death of his teammate Allan Nascimento.",
+        "The former lightweight champion will defend his BMF belt against Diego Lopes at UFC 335 in Las Vegas on Saturday night.",
+        "The 37-year-old opened up about the impact Nascimento’s death had on everyone at Chute Boxe before revealing that his late teammate was the reason he joined the team."
+      ],
+      "firstSeenAt": "2026-12-06T19:25:42.064824+00:00",
+      "coverage": 1,
+      "fighterImage": {
+        "url": "assets/img/ufc/charles-oliveira-card.webp",
+        "name": "Charles Oliveira",
+        "kind": "cached-fighter",
+        "credit": "File photo of Charles Oliveira (owner-cleared)"
+      }
+    },
     {
       "id": "43189c6d5e181aaddd2f",
       "title": "Eddie Hearn Accuses Zuffa And Ring Of Leaking Shakur Stevenson News",
@@ -266,12 +291,12 @@
         "kind": "publisher",
         "checkedAt": "2026-12-06T18:21:22.411895+00:00"
       },
-      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Eddie Hearn is denying reports that Matchroom has already signed Shakur Stevenson.",
         "He says nothing is finalized with the four-division world champion Shakur, but he Eddie Hearn Accuses Zuffa And Ring Of Leaking Shakur Stevenson News @ Boxing News 24"
       ],
+      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T18:21:22.411895+00:00",
       "coverage": 2,
       "alsoCoveredBy": [
@@ -294,13 +319,13 @@
         "kind": "publisher",
         "checkedAt": "2026-12-06T18:21:22.411895+00:00"
       },
-      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Benavidez destroyed Michal Cieslak in the main event of the 12-fight boxing card at Desert Diamond Arena in Glendale, Ariz., and needed less than three rounds to get the job done.",
         "Check out video of the entrance below.",
         "Benavidez kept landing, frustrating and breaking down Cieslak — who hadn’t competed in 18 months — before a body shot in the third round sent Cieslak to a knee."
       ],
+      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T18:21:22.411895+00:00",
       "coverage": 2,
       "alsoCoveredBy": [
@@ -316,13 +341,13 @@
       "publishedAt": "2026-12-06T18:00:00+00:00",
       "score": 1,
       "image": null,
-      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Mateusz Rebecki once again exited the Octagon much worse for wear on Saturday.",
         "The Polish lightweight was among the notable names competing on the undercard of former champion Israel Adesanya’s decision loss to Roman Kopylov at UFC Saudi Arabia.",
         "Since his arrival in 2023, Rebecki has rarely failed to entertain inside the Octagon, but his brawling style has come at a cost."
       ],
+      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T18:21:22.411895+00:00",
       "coverage": 1
     },
@@ -342,13 +367,13 @@
         "kind": "publisher",
         "checkedAt": "2026-12-06T18:21:22.411895+00:00"
       },
-      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Stephanie Piñeiro picked up three of the four world titles vacated by Katie Taylor with a unanimous decision victory over previously unbeaten Litzy Vázquez in Puerto Rico.",
         "Piñeiro claimed the WBC, WBA, and WBO super lightweight championships after an entertaining ten-round contest at the Coliseo Rubén Rodríguez in Bayamón.",
         "Stephanie Piñeiro claims three world titles in Puerto Rico as Joshua Pagan calls out Abdullah Mason and Curmel Moton returns with a knockout."
       ],
+      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T18:21:22.411895+00:00",
       "coverage": 1
     },
@@ -490,13 +515,13 @@
       "publishedAt": "2026-12-06T16:00:00+00:00",
       "score": 1,
       "image": null,
-      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Ian Machado Garry wants to see Jason Jackson competing inside the Octagon.",
         "The Irishman got the better of Yaroslav Amosov in Saturday’s UFC Saudi Arabia co-main event, but he is not the first man to beat the Ukrainian.",
         "Years before Garry stopped Amosov with strikes on December 5, the former Bellator champion was dethroned in violent fashion by Jackson."
       ],
+      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T18:21:22.411895+00:00",
       "coverage": 1,
       "fighterImage": {
@@ -617,13 +642,13 @@
       "publishedAt": "2026-12-06T12:00:00+00:00",
       "score": 1,
       "image": null,
-      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Chimaev has kicked Amosov while he's down.",
         "This past Saturday in the UFC Saudi Arabia co-main event, Yaroslav Amosov suffered just his second defeat in 32 fights when Ian Machado Garry finished him in round four.",
         "‘Borz’ has taken a dig at the former Bellator welterweight champion by sharing a video of the pair training together in the past."
       ],
+      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T18:21:22.411895+00:00",
       "coverage": 1,
       "fighterImage": {
@@ -657,6 +682,31 @@
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T11:53:15.424381+00:00",
       "coverage": 1
+    },
+    {
+      "id": "29de81b0cc398bb07a9b",
+      "title": "UFC champ Joshua Van honored with day in his name in Houston",
+      "url": "https://mmajunkie.usatoday.com/story/sports/mma/blue-corner/2026/12/06/joshua-van-day-houston-dec-6-harris-county/93116234007/",
+      "source": "MMA Junkie",
+      "sport": "mma",
+      "publishedAt": "2026-12-06T10:50:00+00:00",
+      "score": 1,
+      "sourceMethod": "Bing News indexed MMA Junkie original",
+      "timeBasis": "Bing News feed timestamp",
+      "image": null,
+      "summaryCheckedAt": "2026-12-06T19:25:42.064824+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "UFC men's flyweight champion Joshua Van has been honored with a day in his name in Houston."
+      ],
+      "firstSeenAt": "2026-12-06T19:25:42.064824+00:00",
+      "coverage": 1,
+      "fighterImage": {
+        "url": "assets/img/ufc/joshua-van-card.webp",
+        "name": "Joshua Van",
+        "kind": "cached-fighter",
+        "credit": "File photo of Joshua Van (owner-cleared)"
+      }
     },
     {
       "id": "225fbe965447eb03d9fe",
@@ -694,11 +744,11 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Life hasn't been easy on Paul Hughes since his second PFL title loss to Usman Nurmagomedov in October 2025."
       ],
+      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T18:21:22.411895+00:00",
       "coverage": 1
     },
@@ -853,7 +903,7 @@
         "kind": "publisher",
         "checkedAt": "2026-12-06T08:55:52.586313+00:00"
       },
-      "summaryCheckedAt": "2026-12-06T06:46:04.402238+00:00",
+      "summaryCheckedAt": "2026-12-06T19:25:42.064824+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T06:46:04.402238+00:00",
       "coverage": 2,
@@ -1135,13 +1185,13 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryPoints": [
-        "David Benavidez showed off his signature power and speed while defeating Michal Cieslak by third-round TKO Saturday night in a cruiserweight bout."
-      ],
-      "summaryCheckedAt": "2026-12-06T06:46:04.402238+00:00",
+      "summaryCheckedAt": "2026-12-06T19:25:42.064824+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T06:46:04.402238+00:00",
-      "coverage": 1
+      "coverage": 1,
+      "summaryPoints": [
+        "David Benavidez showed off his signature power and speed while defeating Michal Cieslak by third-round TKO Saturday night in a cruiserweight bout."
+      ]
     },
     {
       "id": "b22fb5594433e704e8aa",
@@ -1378,7 +1428,7 @@
         "credit": "",
         "sourceUrl": "https://cagesidepress.com/2026/12/05/ufc-saudi-arabia-uran-satybaldiev-returns-from-layoff-stops-ivan-gnizditskiy/",
         "kind": "publisher",
-        "checkedAt": "2026-12-05T18:24:33.904608+00:00"
+        "checkedAt": "2026-12-06T19:25:42.064824+00:00"
       },
       "summaryPoints": [
         "A “Gorilla” and a “Samurai” clashed at UFC Saudi Arabia, when Uran Satybaldiev faced off against Ivan Gnizditskiy.",
@@ -1429,7 +1479,7 @@
         "credit": "",
         "sourceUrl": "https://cagesidepress.com/2026/12/05/ufc-saudi-arabia-abdul-hussein-improves-to-2-0-in-ufc-tops-hecher-sosa/",
         "kind": "publisher",
-        "checkedAt": "2026-12-05T18:24:33.904608+00:00"
+        "checkedAt": "2026-12-06T19:25:42.064824+00:00"
       },
       "summaryPoints": [
         "Bantamweights Abdul Hussein of Finland and Hecher Sosa of Spain faced off on the UFC Saudi Arabia preliminary card on Saturday.",
@@ -1455,7 +1505,7 @@
         "credit": "",
         "sourceUrl": "https://cagesidepress.com/2026/12/05/ufc-saudi-arabia-elves-brener-flips-momentum-on-mateusz-rebecki-to-snag-second-straight-tko/",
         "kind": "publisher",
-        "checkedAt": "2026-12-05T18:24:33.904608+00:00"
+        "checkedAt": "2026-12-06T19:25:42.064824+00:00"
       },
       "summaryPoints": [
         "As the prelims moved on, a matchup of lightweight finishers, Elves Brener and Mateusz Rebecki, looked exciting on paper.",
@@ -1805,11 +1855,11 @@
       "score": 4,
       "image": {
         "url": "https://media.mmanews.com/uploads/2026/12/Elvis-Brener-UFC-Saudi-Arabia.png",
-        "alt": "Article image: Elvis Brener Wins Position Battle, Finishes with Ground-and-Pound",
+        "alt": "Article image: Elves Brener Wins Position Battle, Finishes with Ground-and-Pound",
         "credit": "",
         "sourceUrl": "https://www.mmanews.com/article/elvis-brener-wins-battle-finishes-ground-pound",
         "kind": "publisher",
-        "checkedAt": "2026-12-05T18:24:33.904608+00:00"
+        "checkedAt": "2026-12-06T19:25:42.064824+00:00"
       },
       "summaryPoints": [
         "Elves Brener faced some adversity with Mateusz Rebecki’s takedown and wrestling attempts, but he turned things around for a finish at UFC Saudi Arabia."
@@ -2641,7 +2691,7 @@
         "credit": "",
         "sourceUrl": "https://www.ufc.com/news/gabriel-santos-powered-positivity-ufc-saudi-arabia",
         "kind": "publisher",
-        "checkedAt": "2026-12-05T18:24:33.904608+00:00"
+        "checkedAt": "2026-12-06T19:25:42.064824+00:00"
       },
       "summaryPoints": [
         "After Bouncing Back From ACL Surgery, Brazilian Featherweight Gabriel Santos Is Ready To Pick Up Where He Left Off.",
@@ -3502,12 +3552,12 @@
         "kind": "publisher",
         "checkedAt": "2026-12-06T05:44:26.142115+00:00"
       },
-      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Johnny Walker is eager to fight Josh Hokit .",
         "Let’s make some fun entertainment for the mma fans @Josh_HokitUFC I promise I won’t poke you in the eyes, I don’t need it"
       ],
+      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T04:44:18.619753+00:00",
       "coverage": 1
     },
@@ -3604,12 +3654,12 @@
         "kind": "publisher",
         "checkedAt": "2026-12-06T05:44:26.142115+00:00"
       },
-      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "By: Sean Crose There are those who take the fast track to super stardom and there are those who grind their way to the top.",
         "Cruiserweight titlist David Benavidez is one of those fighters who has had to grind his way to the top."
       ],
+      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T04:44:18.619753+00:00",
       "coverage": 1
     },
@@ -6285,11 +6335,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-06T05:44:26.142115+00:00"
       },
-      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Former UFC star Mirko Cro Cop will return to MMA at the age of 52."
       ],
+      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T05:44:26.142115+00:00",
       "coverage": 1
     },
@@ -6309,11 +6359,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-06T16:34:42.251872+00:00"
       },
-      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "“Look, I encourage President Trump not to sign it."
       ],
+      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-02T14:11:44.051391+00:00",
       "coverage": 1
     },
@@ -6751,54 +6801,6 @@
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-02T02:43:57.122537+00:00",
       "coverage": 1
-    },
-    {
-      "id": "6ea72b4a4e240f2ad61f",
-      "title": "Jason Jackson slams UFC snub after Mike Perry re-signs",
-      "url": "https://www.sherdog.com/news/news/Jason-Jackson-slams-UFC-snub-after-Mike-Perry-resigns-203819",
-      "source": "Sherdog",
-      "sport": "mma",
-      "publishedAt": "2026-12-02T02:18:17+00:00",
-      "score": 1,
-      "image": {
-        "url": "https://www1-cdn.sherdog.com/_images/headers/20261202021818_jason_jackson_ufc_snub_perry_amosov.JPG",
-        "alt": "Article image: Jason Jackson slams UFC snub after Mike Perry re-signs",
-        "credit": "",
-        "sourceUrl": "https://www.sherdog.com/news/news/Jason-Jackson-slams-UFC-snub-after-Mike-Perry-resigns-203819",
-        "kind": "publisher",
-        "checkedAt": "2026-12-02T02:43:57.122537+00:00"
-      },
-      "summaryCheckedAt": "2026-12-06T08:55:52.586313+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-02T02:43:57.122537+00:00",
-      "coverage": 1,
-      "summaryPoints": [
-        "Jason Jackson is frustrated that the Ultimate Fighting Championship hasn’t reached out."
-      ]
-    },
-    {
-      "id": "991a460b7404f75f1608",
-      "title": "WBO Orders Yoenli Hernandez vs. Michael Zerafa Purse Bid",
-      "url": "https://www.boxingnews24.com/2026/12/wbo-orders-yoenli-hernandez-vs-michael-zerafa-purse-bid/",
-      "source": "Boxing News 24",
-      "sport": "boxing",
-      "publishedAt": "2026-12-02T01:14:32+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://www.boxingnews24.com/wp-content/uploads/2026/08/Yoenli-Hernandez-vs-Francisco-Veron100-1.jpg",
-        "alt": "Article image: WBO Orders Yoenli Hernandez vs. Michael Zerafa Purse Bid",
-        "credit": "",
-        "sourceUrl": "https://www.boxingnews24.com/2026/12/wbo-orders-yoenli-hernandez-vs-michael-zerafa-purse-bid/",
-        "kind": "publisher",
-        "checkedAt": "2026-12-03T03:13:30.654211+00:00"
-      },
-      "summaryCheckedAt": "2026-12-06T08:55:52.586313+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-02T02:43:57.122537+00:00",
-      "coverage": 1,
-      "summaryPoints": [
-        "Yoenli Hernandez and Michael Zerafa failed to reach a deal for the vacant WBO middleweight title, sending the fight to a December 9 purse bid."
-      ]
     }
   ],
   "resultReports": [
@@ -7320,13 +7322,13 @@
     }
   ],
   "leads": {
-    "newest": "https://www.boxingnews24.com/2026/12/eddie-hearn-accuses-zuffa-and-ring-of-leaking-shakur-stevenson-news/",
+    "newest": "https://bloodyelbow.com/2026/12/06/charles-oliveira-breaks-down-in-tears-as-he-discusses-teammates-death-ahead-of-ufc-335/",
     "mostCovered": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia"
   },
   "deduplication": {
-    "checkedAt": "2026-12-06T18:21:22.411895+00:00",
-    "removedArticles": 51,
-    "removedResultReports": 6,
+    "checkedAt": "2026-12-06T19:25:42.064824+00:00",
+    "removedArticles": 49,
+    "removedResultReports": 5,
     "examples": [
       {
         "url": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
@@ -7609,14 +7611,6 @@
         "reason": "same story"
       },
       {
-        "url": "https://bloodyelbow.com/2026/12/05/three-times-cristiano-ronaldo-stole-the-show-during-ufc-saudi-arabia/",
-        "title": "Three times Cristiano Ronaldo stole the show during UFC Saudi Arabia",
-        "source": "Bloody Elbow",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
-        "reason": "same story"
-      },
-      {
         "url": "https://bloodyelbow.com/2026/12/06/navajo-stirling-praises-roman-kopylov-in-reaction-to-his-late-notice-win-over-israel-adesanya/",
         "title": "Navajo Stirling praises Roman Kopylov in reaction to his late-notice win over Israel Adesanya",
         "source": "Bloody Elbow",
@@ -7729,14 +7723,6 @@
         "reason": "same story"
       },
       {
-        "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/05/ufc-saudi-arabia-reactions-ian-machado-garry-yaroslav-amosov-social-media-fighters/93086344007/",
-        "title": "'Early stoppage': Fighters react to Ian Machado Garry's TKO of Yaroslav Amosov at UFC Saudi Arabia",
-        "source": "MMA Junkie",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
-        "reason": "same story"
-      },
-      {
         "url": "https://www.mmaweekly.com/news/ufc-saudi-arabia-adesanya-vs-kopylov-results",
         "title": "UFC Saudi Arabia: Adesanya vs. Kopylov results",
         "source": "MMA Weekly",
@@ -7775,24 +7761,11 @@
         "keptUrl": "https://www.sherdog.com/news/news/UFC-Saudi-Arabia-Adesanya-vs-Kopylov-playbyplay-results-round-scoring-203863",
         "keptTitle": "UFC Saudi Arabia ‘Adesanya vs. Kopylov’ play-by-play, results & round scoring",
         "reason": "same story"
-      },
-      {
-        "url": "https://cagewarriors.com/cw-amateur-academy-2-fight-results/",
-        "title": "CW Amateur Academy 2 Fight Results",
-        "source": "Cage Warriors",
-        "keptUrl": "https://cagewarriors.com/cw-amateur-academy-weigh-in-results/",
-        "keptTitle": "CW Amateur Academy 2 Weigh-in Results",
-        "reason": "same story"
       }
     ],
     "audit": {
       "checked": 280,
       "possibleDuplicates": [
-        {
-          "sport": "boxing",
-          "a": "BKB Bare Knuckle Boxing closes out biggest year yet with three title fights at BKB 63 at Foxwoods",
-          "b": "Aaron Chalmers eyes BKB title after bare-knuckle boxing revitalizes career"
-        },
         {
           "sport": "mma",
           "a": "UFC Saudi Arabia star hospitalized after TKO loss as fans tell him to retire due to years of damage",
@@ -7887,6 +7860,11 @@
           "sport": "mma",
           "a": "Israel Adesanya reacts to last-minute UFC Saudi Arabia opponent change",
           "b": "Between the Links: UFC Saudi Arabia, Israel Adesanya, Arman Tsarukyan vs. Henry Cejudo, more"
+        },
+        {
+          "sport": "mma",
+          "a": "Demetrious Johnson angers Josh Hokit after favouring controversial fight over UFC 334 title clash",
+          "b": "Alex Pereira finally reveals why he buried the hatchet with Josh Hokit backstage at UFC 334"
         }
       ],
       "possibleDuplicateCount": 23
