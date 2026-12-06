@@ -205,4 +205,16 @@ class VideoDisciplineScopeTests(unittest.TestCase):
   self.assertEqual([q for _,q in seen['search']],['John Mitchell knockout']*4)
   self.assertEqual([v for v in film['videos'] if v['id']=='yt-DSGCMCD7cEM'][0]['auVerifiedAt'],'2026-11-25T00:00:00Z')
 
+ def test_channel_searches_only_when_due(self):
+  # Every-10-minute runs (owner, 6 Dec 2026) read the search pages only in the first 10 minutes of each half hour.
+  self.assertTrue(m.searches_due(dt.datetime(2026,12,6,9,3)))
+  self.assertTrue(m.searches_due(dt.datetime(2026,12,6,9,33)))
+  self.assertFalse(m.searches_due(dt.datetime(2026,12,6,9,13)))
+  self.assertFalse(m.searches_due(dt.datetime(2026,12,6,9,53)))
+  seen=[]
+  res={'results':[{'sport':'MMA','date':'2026-11-21','event':'UFC Fight Night: A vs B','winner':0,'method':'KO/TKO (knee)','fighters':[{'name':'John Mitchell'},{'name':'Loser'}]}]}
+  def fetch(channel):raise ValueError('offline')
+  m.refresh({'videos':[]},res,fetch=fetch,today=dt.date(2026,11,25),verify=lambda v:None,check_shorts=False,search=lambda c,q:seen.append(q) or '',searches=False)
+  self.assertEqual(seen,[])
+
 if __name__=='__main__': unittest.main()

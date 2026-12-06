@@ -45,7 +45,27 @@ window.ResultsDesk=(()=>{
 }
  function record(f){if(!f.record){if(f.preRecord)return `<span class="result-record">${f.preRecordSource?link(f.preRecordSource,f.preRecord):esc(f.preRecord)} <small>before this fight</small></span>`;return '<span class="result-record is-unverified">Record not yet confirmed</span>';}return `<span class="result-record">${link(f.recordSource,f.record+(f.noContests?` · ${f.noContests} NC`:""))} <small>${esc(f.recordContext==='event-listing'?'as listed for event':f.recordVerifiedAt?'as of '+f.recordVerifiedAt:'after this fight')}</small></span>`}
  function fighter(f,label){return `<div class="result-fighter">${photo(f)}<div><span class="result-outcome ${label==='WIN'?'win':''}">${label}</span><strong>${esc(f.name)}</strong>${record(f)}</div></div>`}
+ /* The film feed's clip for this bout (owner, 6 Dec 2026; FightFilm.clipForResult has the rule): plays in place on tap,
+    through youtube-nocookie, created only then. Falls back to the clip the refresh job linked, if any. */
+ let filmAsked=false;
+ function filmPool(){
+  const F=window.FightFilm;if(!F||!F.data)return null;
+  const d=F.data();
+  if(!d){if(!filmAsked&&F.load){filmAsked=true;F.load().then(()=>{if(F.data()&&document.getElementById('results-content'))update()}).catch(()=>{})}return null}
+  return F.pool(d,'all',Date.now(),{shorts:true}).concat(F.pool(d,'grappling',Date.now(),{shorts:true}));
+ }
+ const FILM_LABEL={finish:'▶ Watch the finish',highlights:'▶ Watch highlights',full:'▶ Watch the full fight'};
+ function filmClip(r){
+  if(r.status&&String(r.status).toLowerCase()!=='completed')return null;
+  const list=filmPool();
+  return list?window.FightFilm.clipForResult(r,list):null;
+ }
+ function filmButton(c){
+  return `<button type="button" class="result-watch result-film-play" data-rf-play="${esc(c.id)}"${c.short?' data-rf-short="1"':''} aria-label="${esc(FILM_LABEL[c.kind].slice(2))}: ${esc(c.video.title)}">${FILM_LABEL[c.kind]}</button><small class="result-clip-publisher">${esc(c.publisher||'Original publisher')}</small>`;
+ }
  function clip(r){
+  const c=filmClip(r);
+  if(c)return filmButton(c);
   if(!r.highlights?.url||r.highlights.auAvailable!==true||!r.highlights.thumbnail)return '<span class="result-unavailable">AU video not yet verified</span>';
   const finished=/\b(ko|tko|knockout|stoppage|submission|tapout)\b/i.test(r.method||'');
   const label=finished?'▶ Watch finish':'▶ Watch highlights';
@@ -181,14 +201,14 @@ window.ResultsDesk=(()=>{
     ${rich.lead}${rich.division?`<span class="rr-division" aria-hidden="true">${esc(rich.division)}${extra}</span>`:''}<span class="result-bout-division${rich.division?' rr-sr':''}">${esc(r.division||'Weight class not confirmed')}${extra}</span>
     ${roundText}${rich.tail}
    </div>
-   <div class="result-bout-secondary">${r.highlights?clip(r):''}</div>
+   <div class="result-bout-secondary">${r.highlights||filmClip(r)?clip(r):''}</div>
   </article>`;
  }
  function selected(){
   const sport=window.BEFNSport?.get()||'all',query=String(window.BEFNFightsUI?.query??filters.query).toLowerCase();
   return (data?.results||[]).filter(r=>
    (sport==='all'||(sport==='mma'?(r.sport==='MMA'||(selectedPromotion()==='one'&&belongsToPromotion(r))):r.sport===(sport==='boxing'?'Boxing':'Grappling')))&&
-   promotionMatch(r)&&(!filters.clips||r.highlights)&&
+   promotionMatch(r)&&(!filters.clips||r.highlights||filmClip(r))&&
    JSON.stringify([r.event,r.division,...r.fighters.map(f=>f.name)]).toLowerCase().includes(query)
   ).sort((a,b)=>b.date.localeCompare(a.date)||(a.order||0)-(b.order||0));
  }
@@ -547,6 +567,28 @@ function hydrateResultPhotos(){
   }
   if(e.target.closest('#results-retry'))load();
   if(e.target.closest('#results-reset')){filters.query='';filters.clips=false;document.getElementById('main').innerHTML=render()}
+ });
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-rf-play]');
+  if(!b)return;
+  const id=b.getAttribute('data-rf-play');
+  if(!/^[\w-]{11}$/.test(id||''))return;
+  e.preventDefault();
+  const host=b.closest('article')||b.parentElement;
+  host.querySelector(':scope > .result-film-player')?.remove();
+  const box=document.createElement('div');
+  box.className='result-film-player'+(b.hasAttribute('data-rf-short')?' is-short':'');
+  const frame=document.createElement('iframe');
+  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+  frame.title=(b.getAttribute('aria-label')||'Fight video');
+  frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');
+  frame.setAttribute('allowfullscreen','');
+  frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+  box.appendChild(frame);
+  const sec=b.closest('.result-bout-secondary');
+  if(sec&&sec.parentElement===host)sec.after(box);else host.appendChild(box);
+  b.hidden=true;
+  frame.focus();
  });
  // Tapping a result row anywhere opens or closes its fight snapshot (links and buttons keep their own action).
  document.addEventListener('click',e=>{
