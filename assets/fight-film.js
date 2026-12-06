@@ -226,10 +226,13 @@
   const since=new Date(now-CARD_DAYS*86400000).toISOString().slice(0,10);
   return list.filter(v=>isFinishTile(v)&&(v.date||'')>=since).slice(0,TILES);
  }
- function tile(v){
+ /* opts.name / opts.meta replace the tidied title and the "publisher · date" line (Analysis names the bout). */
+ function tile(v,opts){
   const t=tidyTitle(v.title),yt=youtubeId(v.url);
+  const name=opts&&opts.name?opts.name:t.main;
+  const meta=opts&&opts.meta?opts.meta:`${v.publisher||''}${v.publisher&&v.date?' · ':''}${shortDay(v.date)}`;
   const src=String(v.thumbnail||'').replace(/\/(maxresdefault|sddefault)\.jpg$/,'/hqdefault.jpg');
-  const inner=`<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${safe(src)}" alt=""><span class="ff-tile-shade" aria-hidden="true"></span><b class="ff-tag ff-tag-finish">Finish</b><span class="ff-tile-text"><span class="ff-tile-name">${esc(t.main)}</span><span class="ff-tile-meta">${esc(v.publisher||'')}${v.publisher&&v.date?' · ':''}${esc(shortDay(v.date))}</span></span>`;
+  const inner=`<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${safe(src)}" alt=""><span class="ff-tile-shade" aria-hidden="true"></span><b class="ff-tag ff-tag-finish">Finish</b><span class="ff-tile-text"><span class="ff-tile-name">${esc(name)}</span><span class="ff-tile-meta">${esc(meta)}</span></span>`;
   const thumb=yt
    ?`<button type="button" class="ff-thumb" data-ff-play="${esc(yt)}" data-ff-title="${esc(t.main)}" aria-label="Play ${esc(t.original)}" title="${esc(t.original)}">${inner}</button>`
    :`<a class="ff-thumb" href="${safe(v.url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${esc(t.original)} (opens in a new tab)" title="${esc(t.original)}">${inner}</a>`;
@@ -421,7 +424,7 @@
   setInterval(()=>{if(!doc.hidden&&root.location?.hash.startsWith('#highlights'))load()},300000);
   doc.addEventListener('visibilitychange',()=>{if(!doc.hidden&&root.location?.hash.startsWith('#highlights')&&Date.now()-lastAttempt>300000)load()});
  }
- const api={render,load,data:()=>data,clipForResult,tidyTitle,isShort,tagOf,youtubeId,pool,pickTop,publishers,filterList,cardOf,ufcCards,recentFinishes,content:(d,sport,now)=>content(d,sport,now,freshState(sport))};
+ const api={render,load,data:()=>data,clipForResult,tile,tidyTitle,isShort,tagOf,youtubeId,pool,pickTop,publishers,filterList,cardOf,ufcCards,recentFinishes,content:(d,sport,now)=>content(d,sport,now,freshState(sport))};
  root.FightFilm=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -2,6 +2,15 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-06 — Analysis "How fights ended": latest finishes as Fight film tiles
+
+Owner, 6 Dec 2026 (screenshot of MMA Analysis): "this how fights ended area could be way more modern looking like the fight film area with recent shorts of the finishes".
+
+- Under the bar and legend, "Latest finishes" shows up to 6 tall tiles, the same tiles as Fight film (`FightFilm.tile`), playing in place. The stoppages from the results that have their finish clip lead, captioned with the winner and "Stopped <loser> · round N". The feed's other recent finishes follow (`FightFilm.recentFinishes`: the finish itself, Shorts included, last two weeks), newest first. "All fight film" links to the Fight film tab.
+- Stoppages with no clip stay as plain lines under "Other stoppages", without the small round photos.
+- Same on MMA and boxing. Three tiles a row in the half-width block on desktop; one swipeable row on phones. Tile names are cut at three lines.
+- The old 16:9 stoppage video rows and their player in `fight-analysis.js` are gone; the matching rule (`stoppageClips`) is unchanged.
+- Code: `assets/fight-analysis.js`, `assets/fight-analysis.css`, `assets/fight-film.js`, `assets/fight-film.css`.
 ## 2026-12-06 — Hall of Fame: more visual (record wall, On course, action shots)
 
 Owner, 6 Dec 2026: "I do think it could be a bit more visual"; wants action shots, "some of the impressive records on display", and current fighters featured "if they have a high enuf score". Mock-up agreed in the planning thread; on selectors: action shots and missing portraits from UFC.com, a 5-photo pilot on the owner's Mac with a contact sheet for his OK; current fighters in their own **On course** section, not in the class.
