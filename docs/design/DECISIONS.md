@@ -2,6 +2,9 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-06 — Vintage UFC knockouts join the knockout clips
+
+Owner, 6 Dec 2026: "I have added another video in the same folder which has classic vintage ko's - please do the same". 35 clips from the UFC's "1 HR OF VINTAGE UFC KNOCKOUTS" (UFC 1 to 2013) join the 100 in `data/ufc-ko-clips.json` (3 bouts already clipped were skipped). Same player and placements; the Analysis subtitle now reads "From the UFC's knockout reels, UFC 1 to today". Clips keep the full frame (no broadcaster bug in this video), with side bars on 4:3 footage. About 18 MB more; the build stays under the 540 MB line. The submissions video the owner mentioned had not arrived in `SUB-VIDEOS/` when this was built.
 ## 2026-12-06 — Sumo Overview: arena hero and photo tiles (option A)
 
 Owner, 6 Dec 2026: the Sumo Overview "looks a little silly" (small full-length cut-out with a badge, tiny stacked heads on the brief cards); asked for more visual options closer to MMA. Mock-up with three options: https://claude.ai/artifact/BU5UF8VXqec4YAMoKXMY8y. On the decision card the owner picked "A. Arena hero".
