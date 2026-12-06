@@ -1,4 +1,4 @@
-/* UFC knockout clips (owner, 6 Dec 2026). 100 silent MP4 clips with WebP stills in assets/img/ufc-ko/, listed in
+/* UFC knockout clips (owner, 6 Dec 2026). 135 silent MP4 clips (100 from "BEST UFC KNOCKOUTS", 35 vintage) with WebP stills in assets/img/ufc-ko/, listed in
  * data/ufc-ko-clips.json (rights and method: docs/design/IMAGE-GUIDE.md, "UFC knockout clips").
  *
  * Playback, the owner's words: "Or can it autoplay once then stop and play if tapped again". A clip plays once, silent,
@@ -17,7 +17,7 @@
  * Placements: the fighter profile's Overview ("Knockouts", into [data-befn-ko-slot], from fighter-profile-a.js) and the
  * UFC Analysis page ("Classic knockouts" by finishing technique, into [data-ko-techniques], from fight-analysis.js). */
 (function(root){
- const URL_='data/ufc-ko-clips.json?v=20261206-ko1';
+ const URL_='data/ufc-ko-clips.json?v=20261206-ko2';
  const fold=s=>String(s==null?'':s).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
  const key=s=>fold(s).replace(/-/g,'');
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -120,7 +120,7 @@
   slot.dataset.koFor=k;
   const list=forFighter(name);
   slot.innerHTML=list.length?'<section class="befn-pa-sec befn-ko-sec" aria-label="Knockouts"><h3>'+(list.length===1?'Knockout':'Knockouts')+
-   ' <small>from the UFC\'s 100 best</small></h3><div class="befn-ko-grid'+(list.length===1?' is-one':'')+'">'+
+   ' <small>from the UFC\'s knockout reels</small></h3><div class="befn-ko-grid'+(list.length===1?' is-one':'')+'">'+
    list.map(c=>html(c,{who:'opponent',credit:false})).join('')+'</div><p class="befn-ko-foot">Footage: UFC</p></section>':'';
  }
  /* UFC Analysis: "Classic knockouts" by finishing technique. */
@@ -130,7 +130,7 @@
   const g=groups.find(x=>x.id===active)||groups[0];
   const list=more?g.clips:g.clips.slice(0,SHOW);
   return '<section class="sov-blk befn-ko-tech" aria-label="Classic knockouts">'+
-   '<div class="sov-hd"><h2>Classic knockouts</h2></div><p class="sov-sub">The UFC\'s 100 best knockouts, by how they ended</p>'+
+   '<div class="sov-hd"><h2>Classic knockouts</h2></div><p class="sov-sub">From the UFC\'s knockout reels, UFC 1 to today, by how they ended</p>'+
    '<div class="befn-ko-chips" role="group" aria-label="Finishing technique">'+groups.map(x=>'<button type="button" data-ko-tech="'+x.id+'" aria-pressed="'+(x.id===g.id)+'"'+
     (x.id===g.id?' class="is-on"':'')+'>'+esc(x.label)+' <span>'+x.clips.length+'</span></button>').join('')+'</div>'+
    '<div class="befn-ko-grid">'+list.map(c=>html(c,{credit:false})).join('')+'</div>'+

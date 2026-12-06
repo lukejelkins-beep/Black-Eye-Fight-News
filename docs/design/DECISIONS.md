@@ -2,6 +2,10 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-06 — Vintage UFC knockouts join the knockout clips
+
+Owner, 6 Dec 2026: "I have added another video in the same folder which has classic vintage ko's - please do the same". 35 clips from the UFC's "1 HR OF VINTAGE UFC KNOCKOUTS" (UFC 1 to 2013) join the 100 in `data/ufc-ko-clips.json` (3 bouts already clipped were skipped). Same player and placements; the Analysis subtitle now reads "From the UFC's knockout reels, UFC 1 to today". Clips keep the full frame (no broadcaster bug in this video), with side bars on 4:3 footage. About 18 MB more; the build stays under the 540 MB line. The submissions video the owner mentioned had not arrived in `SUB-VIDEOS/` when this was built.
+
 ## 2026-12-06 — Analysis "How fights ended": latest finishes as Fight film tiles
 
 Owner, 6 Dec 2026 (screenshot of MMA Analysis): "this how fights ended area could be way more modern looking like the fight film area with recent shorts of the finishes".
