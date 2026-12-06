@@ -1,15 +1,24 @@
 {
   "schemaVersion": 1,
   "month": "2026-12",
-  "reservedMicroUsd": 272000,
+  "reservedMicroUsd": 275400,
   "verifiedEstimateMicroUsd": 107250,
-  "attempts": 80,
+  "attempts": 81,
   "completed": 76,
-  "lastReservedAt": "2026-12-06T02:40:29.193Z",
+  "lastReservedAt": "2026-12-06T04:14:01.335Z",
   "lastCompletedAt": "2026-12-05T21:59:38.206Z",
   "nextGroupIndex": 12,
   "paused": false,
-  "pending": null,
-  "error": "TwitterAPI.io returned HTTP 503",
-  "nextPriorityIndex": 1
+  "pending": {
+    "id": "2026-12-0081",
+    "groupIndex": 1,
+    "priority": true,
+    "handles": [
+      "VergilOrtiz"
+    ],
+    "reservedAt": "2026-12-06T04:14:01.335Z",
+    "maxReservedMicroUsd": 3400
+  },
+  "error": null,
+  "nextPriorityIndex": 0
 }
