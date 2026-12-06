@@ -107,7 +107,13 @@ function watchBlock(h, d) {
 function factBlock(h, d) {
   const f = d.fact;
   if (!f) return '<section class="shome-block"><a class="shome-fact" href="sumo-stories.html"><div><div class="shome-kicker">Sumo stories</div><h3>Fact of the day</h3><p>Sourced facts and records about this banzuke.</p></div></a></section>';
-  return '<section class="shome-block"><div class="shome-fact"><div class="shome-pair">' + f.ids.map(id => face(h, id, 'shome-face is-big')).join('') + '</div><div><div class="shome-kicker">Fact of the basho</div><h3>' + h.e(f.title) + '</h3><p>' + h.e(f.text) + '</p>' +
+  /* Full-length cut-outs standing in the dark band when every wrestler has one (owner, 6 Dec 2026: fewer
+     headshots); otherwise the round heads as before. */
+  const cuts = f.ids.map(id => h.cutout(id));
+  const pair = cuts.length && cuts.every(Boolean)
+    ? '<div class="shome-pair is-cut">' + cuts.map(src => '<img src="' + h.e(src) + '" alt="" loading="lazy" decoding="async">').join('') + '</div>'
+    : '<div class="shome-pair">' + f.ids.map(id => face(h, id, 'shome-face is-big')).join('') + '</div>';
+  return '<section class="shome-block"><div class="shome-fact' + (pair.includes('is-cut') ? ' has-cut' : '') + '">' + pair + '<div><div class="shome-kicker">Fact of the basho</div><h3>' + h.e(f.title) + '</h3><p>' + h.e(f.text) + '</p>' +
     (f.sourceUrl ? '<small>Family link: <a href="' + h.e(f.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + h.e(f.source) + ' ↗</a></small>' : '') + '</div></div></section>';
 }
 

@@ -5,6 +5,15 @@ Format: date — decision — who — where it shows up.
 ## 2026-12-06 — Vintage UFC knockouts join the knockout clips
 
 Owner, 6 Dec 2026: "I have added another video in the same folder which has classic vintage ko's - please do the same". 35 clips from the UFC's "1 HR OF VINTAGE UFC KNOCKOUTS" (UFC 1 to 2013) join the 100 in `data/ufc-ko-clips.json` (3 bouts already clipped were skipped). Same player and placements; the Analysis subtitle now reads "From the UFC's knockout reels, UFC 1 to today". Clips keep the full frame (no broadcaster bug in this video), with side bars on 4:3 footage. About 18 MB more; the build stays under the 540 MB line. The submissions video the owner mentioned had not arrived in `SUB-VIDEOS/` when this was built.
+## 2026-12-06 — Sumo Overview: arena tiles carried down the page
+
+Owner, 6 Dec 2026, on the live arena hero (phone screenshot): "Photo is a bit cut off and as you scroll down the design changes and doesnt continue in this way".
+
+- **The basho in brief:** all four photo tiles are the same tall 3:4 shape (2 by 2 on phones, 4 across on desktop). The full-width phone tiles cropped full-body photos to a torso with no head and blew up small photos.
+- **Rising stars and Insights:** dark gunmetal tiles with the wrestler standing as a seamless cut-out and the text over the foot of the tile, like the photo tiles. No more blue picture strip on a white card.
+- **Fact of the basho:** full-length cut-outs in the dark card instead of round heads, when every wrestler named has one.
+- Left as they were: the January watch lists and Explore links (text, no pictures).
+
 ## 2026-12-06 — Sumo Overview: arena hero and photo tiles (option A)
 
 Owner, 6 Dec 2026: the Sumo Overview "looks a little silly" (small full-length cut-out with a badge, tiny stacked heads on the brief cards); asked for more visual options closer to MMA. Mock-up with three options: https://claude.ai/artifact/BU5UF8VXqec4YAMoKXMY8y. On the decision card the owner picked "A. Arena hero".
