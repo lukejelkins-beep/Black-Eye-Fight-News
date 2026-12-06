@@ -63,7 +63,7 @@
   return '<li class="hof-card'+(pic?"":" is-nopic")+'">'+(pic?'<a class="hof-card-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"s","hof-card-face")+'</a>':"")+
    '<div class="hof-card-body"><span class="hof-card-rank">'+e.rank+'</span>'+
    '<a class="hof-card-name" href="'+url(e.slug)+'">'+esc(e.name)+belt(e)+'</a>'+
-   '<span class="fh-meta">'+esc(e.division||"")+" · "+esc(era(e))+" · "+esc(e.facts.ufcRecord)+' UFC</span>'+
+   '<span class="fh-meta">'+esc(e.division||"")+" · "+esc(era(e))+' · <span class="hof-rec">'+esc(e.facts.ufcRecord.replace("-","–"))+' UFC</span></span>'+
    (t?'<span class="hof-titles">'+t+'</span>':"")+officialChip(e)+why(e)+'</div>'+
    '<span class="hof-card-score"><b>'+n1(e.score)+'</b><small>score</small></span></li>';
  }
