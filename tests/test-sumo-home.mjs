@@ -93,3 +93,42 @@ test('during a basho the page does not name a champion', () => {
   assert.doesNotMatch(html, /Champions and prizes/);
   assert.match(html, /If it ended today/);
 });
+
+/* Arena hero and photo tiles (owner, 6 Dec 2026, option A). */
+const actionReg = j('action-photos.json').bySourceId;
+const actionOf = id => { const a = actionReg[String(id)]; return a ? { name: a.name, large: a.large, small: a.small, focus: a.focus, credit: a.credit, license: a.license, sourceUrl: a.sourceUrl } : null; };
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+test('action photos: every entry has both copies on disk, a credit, a licence and a Commons source', () => {
+  for (const [id, a] of Object.entries(actionReg)) {
+    for (const p of [a.large, a.small, a.original]) assert.ok(readFileSync(new URL('../' + p, import.meta.url)).length > 1000, id + ' ' + p);
+    assert.match(a.large, /^assets\/sumo-photos\/action\/[a-z0-9-]+-1280\.webp$/);
+    assert.match(a.small, /^assets\/sumo-photos\/action\/[a-z0-9-]+-640\.webp$/);
+    assert.ok(a.credit && a.license, id);
+    assert.match(a.sourceUrl, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(a.focus, /^\d{1,3}% \d{1,3}%$/);
+  }
+});
+
+test('arena hero: the champion photo fills the band, credited; no cut-out badge', () => {
+  const c = home.headline.champion;
+  const html = renderHome(home, { e: esc, head: () => '', cutout: () => 'assets/x.webp', action: actionOf });
+  if (!actionOf(c.id)) return;
+  assert.match(html, /class="shome-hero is-photo"/);
+  assert.ok(html.includes(actionReg[String(c.id)].small));
+  assert.match(html, /class="shome-credit"[^>]*>Photo: /);
+  assert.doesNotMatch(html, /shome-cup/);
+});
+
+test('brief tiles: one different photo per card, never the hero photo; face cards without photos', () => {
+  const html = renderHome(home, { e: esc, head: () => '', cutout: () => '', action: actionOf });
+  const brief = html.slice(html.indexOf('shome-brief'), html.indexOf('</section>', html.indexOf('shome-brief')));
+  const imgs = [...brief.matchAll(/class="shome-bimg" src="([^"]+)"/g)].map(m => m[1]);
+  if (brief.includes('is-photo')) {
+    assert.equal(new Set(imgs).size, imgs.length);
+    assert.ok(!imgs.includes(actionReg[String(home.headline.champion.id)]?.small));
+    assert.doesNotMatch(brief, /shome-bf/);
+  }
+  const plain = renderHome(home, { e: esc, head: () => '', cutout: () => '' });
+  assert.doesNotMatch(plain, /is-photo/);
+});

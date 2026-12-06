@@ -5,6 +5,15 @@ Format: date — decision — who — where it shows up.
 ## 2026-12-06 — Vintage UFC knockouts join the knockout clips
 
 Owner, 6 Dec 2026: "I have added another video in the same folder which has classic vintage ko's - please do the same". 35 clips from the UFC's "1 HR OF VINTAGE UFC KNOCKOUTS" (UFC 1 to 2013) join the 100 in `data/ufc-ko-clips.json` (3 bouts already clipped were skipped). Same player and placements; the Analysis subtitle now reads "From the UFC's knockout reels, UFC 1 to today". Clips keep the full frame (no broadcaster bug in this video), with side bars on 4:3 footage. About 18 MB more; the build stays under the 540 MB line. The submissions video the owner mentioned had not arrived in `SUB-VIDEOS/` when this was built.
+## 2026-12-06 — Sumo Overview: arena hero and photo tiles (option A)
+
+Owner, 6 Dec 2026: the Sumo Overview "looks a little silly" (small full-length cut-out with a badge, tiny stacked heads on the brief cards); asked for more visual options closer to MMA. Mock-up with three options: https://claude.ai/artifact/BU5UF8VXqec4YAMoKXMY8y. On the decision card the owner picked "A. Arena hero".
+
+- **Hero:** when the champion has a full-body arena photograph, it fills the dark band (right two thirds on desktop, the whole band on phones) and the story sits over it; the "Makuuchi champion" badge and the cut-out go. Credit line on the photo. Without a photograph, the old cut-out layout.
+- **The basho in brief:** photo tiles (4 across on desktop; on phones the first and fourth full width, the middle two side by side). Each tile shows a wrestler from its story, else one from the top ranks, never the hero's photo and never one twice; if any card has no photo, all four stay face cards.
+- **Photos:** only the eight Wikimedia Commons photographs already held in `assets/sumo-photos/` and credited on `sumo-photo-credits.html` (CC BY-SA). Resized WebP copies in `assets/sumo-photos/action/`, listed in `data/sumo/action-photos.json`. The JSA cut-outs are only about 450 px tall, too small for a hero.
+- **Not done (owner's OK needed):** the five new Commons photos and the Japan Sumo Association YouTube bout clips shown in the mock-up.
+
 
 ## 2026-12-06 — Analysis "How fights ended": latest finishes as Fight film tiles
 
@@ -15,6 +24,7 @@ Owner, 6 Dec 2026 (screenshot of MMA Analysis): "this how fights ended area coul
 - Same on MMA and boxing. Three tiles a row in the half-width block on desktop; one swipeable row on phones. Tile names are cut at three lines.
 - The old 16:9 stoppage video rows and their player in `fight-analysis.js` are gone; the matching rule (`stoppageClips`) is unchanged.
 - Code: `assets/fight-analysis.js`, `assets/fight-analysis.css`, `assets/fight-film.js`, `assets/fight-film.css`.
+
 ## 2026-12-06 — Hall of Fame: more visual (record wall, On course, action shots)
 
 Owner, 6 Dec 2026: "I do think it could be a bit more visual"; wants action shots, "some of the impressive records on display", and current fighters featured "if they have a high enuf score". Mock-up agreed in the planning thread; on selectors: action shots and missing portraits from UFC.com, a 5-photo pilot on the owner's Mac with a contact sheet for his OK; current fighters in their own **On course** section, not in the class.
@@ -34,6 +44,14 @@ Owner, 6 Dec 2026: "Yes" to building the player and the first placements after #
 - Fighter profile, Overview: "Knockouts" after the numbers and before Credentials, the knockouts the fighter won, newest first. 76 fighters have at least one.
 - UFC Analysis: "Classic knockouts" after How fights ended and the title fights, by finishing technique (Punches, Head kicks, Knees, Spinning strikes, Elbows, Slams and body shots), 4 at a time with "Show all"; active chip in blood red.
 - Not yet: result and fight-history rows (built on the Fight Film PR 770's results.js, where a register clip wins over a feed clip), Year in Review, Hall of Fame tiles. Other pages mount a clip with `BEFNKoClips.html(clip)`; see the comment at the top of `assets/ko-clips.js`.
+## 2026-12-06 — Fight film: Classic knockouts strip; BEFN's own KO clip leads on result rows
+
+Follows the owner's Fight film choices (mock-up, 6 Dec 2026: keep the Classic knockouts strip) and the KO clip player (#771).
+
+- **Classic knockouts** on MMA and all-sports Fight film, between "More from UFC" and "Other promotions": four of the 100 clips, a different four each day, "More classics" for the next four, and a link to the by-technique section on Analysis. The clips use `assets/ko-clips.js` as they are (play once in view, tap to replay, still only with reduced motion). Footage credit once, under the strip. Not on boxing.
+- **Result rows:** when BEFN holds the knockout clip for a bout (`BEFNKoClips.forBout`, winner, loser and date), its "Watch the knockout" button wins over the film feed's clip and plays the clip under the row. None of the results BEFN holds today is one of the 100 bouts, so nothing changes on screen yet; the rule is there for when one is.
+- Code: `assets/fight-film.js`, `assets/fight-film.css`, `assets/results.js`, `assets/results-rows.css`.
+
 ## 2026-12-06 — Fight film is a live finishes feed, UFC first; feed clips on result rows; checks every 10 minutes
 
 Owner, 6 Dec 2026: "the 'fight film' area needs an uplift and improvement", then "it should be a live feed of finishes/fight highlights from recent events with a focus on UFC and the other orgs should be grouped in 'other'". Mock-up: https://claude.ai/artifact/FmwkhTfrr27T3KjMK7xpHm. On the decision card the owner picked "Yes, as vertical finish tiles" for UFC's finish Shorts.

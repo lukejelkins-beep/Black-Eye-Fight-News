@@ -1,19 +1,19 @@
 {
-  "attemptedAt": "2026-12-06T09:49:03.959Z",
-  "checkedAt": "2026-12-06T09:49:03.959Z",
-  "updatedAt": "2026-12-06T08:47:31Z",
+  "attemptedAt": "2026-12-06T10:11:17.507Z",
+  "checkedAt": "2026-12-06T10:11:17.507Z",
+  "updatedAt": "2026-12-06T09:49:31Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 6,
+  "sourcesChecked": 4,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 6,
+      "checked": 4,
       "failed": 0,
-      "configured": 6,
-      "message": "6 of 6 scheduled sources checked."
+      "configured": 4,
+      "message": "4 of 4 scheduled sources checked."
     },
     {
       "platform": "X",
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 43,
+      "configured": 39,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 0,
+      "configured": 2,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,21 +55,46 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 0,
+    "batchIndex": 3,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 43,
-      "Bluesky": 6,
+      "Threads": 12,
       "X": 27,
-      "Threads": 8
+      "Instagram": 39,
+      "Bluesky": 4,
+      "Reddit": 2
     },
-    "directlyChecked": 6,
+    "directlyChecked": 4,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3yk5e4c2p2i",
+      "cid": "bafyreic32w5o5p6lz4n2vvdvut3kebtfp5pylit2sju353nrcgyldk5ije",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Israel Adesanya reveals injury he suffered in first round of UFC Saudi Arabia main event",
+      "postedAt": "2026-12-06T09:49:31Z",
+      "date": "6 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3yk5e4c2p2i",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3ygoiegae2c",
       "cid": "bafyreigvpo7s25pgkhlc2mdozynmgttluvnzoskpqin7wssmifj7ecb6y4",
@@ -163,7 +188,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -187,7 +212,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -235,7 +260,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -307,7 +332,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -331,7 +356,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -379,7 +404,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -475,7 +500,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -499,7 +524,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -547,7 +572,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -644,30 +669,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-06T09:49:03.959Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3wzc7fspg2i",
-      "cid": "bafyreiasrlbpkoiiiy3enxffr6zr3tvjiywhzi4wiizxdb6shdwbhey24e",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Dana White’s ‘greatest ever’ Contender Series talent brutally KO’d in debut at UFC Saudi Arabia",
-      "postedAt": "2026-12-05T19:15:20Z",
-      "date": "6 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3wzc7fspg2i",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1339,7 +1340,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1819,7 +1820,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1891,7 +1892,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1915,7 +1916,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1939,7 +1940,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1963,7 +1964,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1987,7 +1988,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -2479,7 +2480,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T08:35:52.801Z",
+      "engagementCheckedAt": "2026-12-06T10:11:17.507Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
