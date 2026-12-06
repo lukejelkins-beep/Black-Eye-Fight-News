@@ -57,7 +57,7 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
   assert.ok(await page.locator('.shome-bcard[href^="#review?at="]').count()>=3,'Brief cards link into the Basho review');
   assert.equal(await page.locator('.shome-srow').count(),0,'Sanyaku detail is not repeated on the Overview');
   assert.equal(await page.locator('.shome-ex').count(),11,'Explore links to every Sumo page');
-  assert.ok(await page.locator('.shome-hero-photo img, .shome-face[src]').count()>0,'Overview shows wrestler photographs');
+  assert.ok(await page.locator('.shome-hero-photo img, .shome-hero-bg, .shome-bimg, .shome-rcard .shome-ph img, .shome-pair.is-cut img, .shome-face[src]').count()>0,'Overview shows wrestler photographs');
   {
     const widths=await page.evaluate(()=>({page:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
     assert.ok(widths.page<=widths.viewport+6,'No horizontal overflow on the Overview: '+JSON.stringify(widths));

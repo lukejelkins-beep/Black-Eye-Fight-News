@@ -132,3 +132,12 @@ test('brief tiles: one different photo per card, never the hero photo; face card
   const plain = renderHome(home, { e: esc, head: () => '', cutout: () => '' });
   assert.doesNotMatch(plain, /is-photo/);
 });
+
+test('fact of the basho: full-length cut-outs when every wrestler has one, round heads otherwise', () => {
+  if (!home.fact) return;
+  const cut = renderHome(home, { e: esc, head: () => 'assets/h.webp', cutout: id => 'assets/sumo-photos/cutout/jsa-' + id + '.webp' });
+  assert.match(cut, /shome-fact has-cut"><div class="shome-pair is-cut">/);
+  const partial = renderHome(home, { e: esc, head: () => 'assets/h.webp', cutout: id => id === home.fact.ids[0] ? 'assets/c.webp' : '' });
+  assert.doesNotMatch(partial, /is-cut/);
+  assert.match(partial, /shome-face is-big/);
+});

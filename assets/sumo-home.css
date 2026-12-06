@@ -687,3 +687,43 @@
   .shome-bcard.is-photo strong{font-size:18px}
   .shome-bcard.is-photo>span{padding:12px}
 }
+
+/* Arena tiles carried down the Overview (owner, 6 Dec 2026: "as you scroll down the design changes").
+   Brief tiles are all the same tall shape so a full-body photo keeps its head; Rising stars, Insights
+   and the fact card become dark tiles with the wrestler standing as a seamless cut-out. */
+.shome-bcard.is-photo{min-height:0;aspect-ratio:3/4}
+@media(max-width:600px){
+  .shome-bcard.is-photo,.shome-brief.is-photo>a:first-child,.shome-brief.is-photo>a:nth-child(4):last-child{grid-column:auto;min-height:0;aspect-ratio:3/4}
+  .shome-bcard.is-photo strong{font-size:17px}
+  .shome-bcard.is-photo em{font-size:12.5px}
+}
+.shome-rcard{position:relative;justify-content:flex-end;min-height:340px;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--sh-gold) 16%,var(--sh-band)) 0%,var(--sh-band) 70%);color:#fff;isolation:isolate}
+.shome-rcard .shome-ph{position:absolute;inset:0;z-index:-2;height:auto;background:none;align-items:flex-start;padding-top:16px}
+.shome-rcard .shome-ph img{height:260px;width:auto}
+.shome-rcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,24,28,0) 45%,rgba(20,24,28,.92) 78%)}
+.shome-rcard .shome-bd{padding:14px}
+.shome-rcard .shome-bd strong{font-size:20px;color:#fff}
+.shome-rcard .shome-path .from{background:#303437;color:var(--sh-gold)}
+.shome-rcard .shome-path .to{background:var(--sh-gold);color:var(--sh-ink)}
+.shome-rcard .shome-bd p{color:#dfe3e7}
+.shome-rcard:hover strong{text-decoration:underline}
+.sin-teaser{position:relative;min-height:200px;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--sh-gold) 16%,var(--sh-band)) 0%,var(--sh-band) 75%);color:#fff;align-items:flex-end;isolation:isolate}
+.sin-teaser-ph{position:absolute;right:8px;bottom:0;z-index:-1;width:auto;height:190px;min-height:0;background:none}
+.sin-teaser-ph.is-empty{right:24px;height:auto;bottom:24px;font-size:40px;color:#303437}
+.sin-teaser span{max-width:62%;padding:14px 16px}
+.sin-teaser small{color:var(--sh-gold)}
+.sin-teaser strong{font-size:20px;line-height:1.15;color:#fff}
+.sin-teaser em{color:#dfe3e7}
+.sin-teaser:hover strong{text-decoration:underline}
+.shome-fact.has-cut{grid-template-columns:auto 1fr;padding:18px 18px 0;align-items:end;overflow:hidden}
+.shome-fact.has-cut>div:last-child{padding-bottom:18px}
+.shome-pair.is-cut img{height:190px;width:auto;display:block}
+.shome-pair.is-cut img+img{margin-left:-34px}
+@media(max-width:760px){
+  .shome-rcard{min-height:320px}
+  .shome-rcard .shome-ph img{height:240px}
+  .shome-fact.has-cut{grid-template-columns:1fr}
+  .shome-fact.has-cut .shome-pair{justify-content:center;order:2;margin-top:4px}
+  .shome-fact.has-cut>div:last-child{padding-bottom:0}
+  .shome-pair.is-cut img{height:170px}
+}
