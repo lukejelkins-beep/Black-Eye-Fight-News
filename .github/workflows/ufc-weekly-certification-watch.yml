@@ -1,0 +1,62 @@
+name: Start weekly UFC certification when new UFCStats data lands
+# Owner, 6 Dec 2026: start the weekly certification as soon as the free UFCStats export (Greco1899/scrape_ufc_stats)
+# has a new card, instead of waiting for the Monday 03:37 UTC schedule. This job only looks at the small event list and
+# starts .github/workflows/ufc-weekly-certification.yml once; it certifies nothing and writes nothing. The Monday
+# schedule in that workflow stays as the backup. Results still reach main only through its draft PR and "Merge N".
+on:
+  workflow_dispatch:
+  schedule:
+    # Every 30 minutes on Sunday and Monday UTC: the export usually refreshes on Sunday, about 18:00 UTC.
+    - cron: '7,37 * * * 0,1'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: befn-ufc-weekly-certification-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Start the weekly certification if the export has a card newer than the last evidence cutoff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/events.csv" \
+            "https://raw.githubusercontent.com/Greco1899/scrape_ufc_stats/main/ufc_event_details.csv"
+          latest=$(python3 - "$RUNNER_TEMP/events.csv" <<'PY'
+          import csv, sys, datetime
+          today = datetime.date.today().isoformat()
+          with open(sys.argv[1], newline="", encoding="utf-8") as fh:
+              dates = [datetime.datetime.strptime(r["DATE"].strip(), "%B %d, %Y").date().isoformat() for r in csv.DictReader(fh)]
+          print(max(d for d in dates if d <= today))
+          PY
+          )
+          main_cutoff=$(node -p "require('./data/ufc-rolling-certification.json').evidenceCutoff")
+          # The weekly job's open draft PR may already cover a newer card than main.
+          branch_cutoff=$(gh api "repos/$REPO/contents/data/ufc-rolling-certification.json?ref=auto/ufc-weekly-certification" \
+            --jq '.content' 2>/dev/null | base64 -d 2>/dev/null | node -e \
+            "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{console.log(JSON.parse(s).evidenceCutoff||'')}catch{console.log('')}})" || true)
+          covered=$(printf '%s\n%s\n' "$main_cutoff" "$branch_cutoff" | sort | tail -n1)
+          echo "Latest card in the export: $latest. Covered up to: $covered (main $main_cutoff, weekly branch ${branch_cutoff:-none})." \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+          if [[ ! "$latest" > "$covered" ]]; then
+            echo "No new card yet." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          # Start it once: skip if a weekly run is queued, running, or started in the last 20 hours (for example a
+          # run that found nothing to certify and so left the branch as it was).
+          since=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          recent=$(gh api "repos/$REPO/actions/workflows/ufc-weekly-certification.yml/runs?per_page=20" \
+            --jq "[.workflow_runs[] | select(.status != \"completed\" or .created_at >= \"$since\")] | length")
+          if [ "$recent" -gt 0 ]; then
+            echo "A weekly certification run is already running or ran in the last 20 hours." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          gh workflow run ufc-weekly-certification.yml --repo "$REPO" --ref main
+          echo "Started the weekly certification for the $latest card." | tee -a "$GITHUB_STEP_SUMMARY"
