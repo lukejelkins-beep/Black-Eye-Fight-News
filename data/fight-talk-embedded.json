@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-06T06:42:14.344Z",
-  "checkedAt": "2026-12-06T06:42:14.344Z",
+  "attemptedAt": "2026-12-06T07:59:59.791Z",
+  "checkedAt": "2026-12-06T07:59:59.791Z",
   "windowDays": 28,
   "articlesChecked": 28,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
   "rssArticleCandidates": 39,
-  "publisherSourcesConfigured": 33,
-  "linksFound": 9,
-  "newEmbedsVerified": 0,
+  "publisherSourcesConfigured": 32,
+  "linksFound": 13,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -150,6 +150,27 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/C3-kcNKs7dQ/"
+    },
+    {
+      "type": "post",
+      "platform": "X",
+      "sport": "mma",
+      "name": "UFC",
+      "role": "promoter",
+      "handle": "@ufc",
+      "nativeEmbed": true,
+      "originalDateUnverified": false,
+      "postedAt": "2026-12-03T14:10:59.606Z",
+      "sourceLinkedAt": "2026-12-04T03:14:52+00:00",
+      "discoveredAt": "2026-12-06T07:59:59.791Z",
+      "sourcePublisher": "Sherdog",
+      "evidenceUrl": "https://www.sherdog.com/news/news/Roman-Kopylovs-teammate-predicts-quick-KO-of-Israel-Adesanya-203853",
+      "summary": "Original social post linked in Sherdog coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 55,
+      "url": "https://x.com/ufc/status/2128492195791720865"
     },
     {
       "type": "post",
@@ -2300,25 +2321,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/DgOEs4cyLN6/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-11-27T00:00:00+00:00",
-      "discoveredAt": "2026-11-27T01:45:48.842Z",
-      "sourcePublisher": "MMA Fighting",
-      "evidenceUrl": "https://www.mmafighting.com/ufc/523473/video-valter-walker-enraged-after-being-struck-by-fruit-on-reality-show-accidentally-smacks-jose-aldo",
-      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/p/DgNrveXR7X7/"
     }
   ],
   "seenOriginals": [
@@ -4273,6 +4275,10 @@
     {
       "url": "https://www.instagram.com/reel/DemS1MAgOWi/",
       "firstSeen": "2026-12-06T05:41:19.680Z"
+    },
+    {
+      "url": "https://x.com/ufc/status/2128492195791720865",
+      "firstSeen": "2026-12-06T07:59:59.791Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
