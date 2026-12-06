@@ -205,6 +205,26 @@ class VideoDisciplineScopeTests(unittest.TestCase):
   self.assertEqual([q for _,q in seen['search']],['John Mitchell knockout']*4)
   self.assertEqual([v for v in film['videos'] if v['id']=='yt-DSGCMCD7cEM'][0]['auVerifiedAt'],'2026-11-25T00:00:00Z')
 
+ def test_ufc_finishes_from_postfight_metrics_lead_the_searches(self):
+  # UFC Saudi Arabia (5 Dec 2026) was not in results.json, so Mairon Santos's head-kick KO was never searched for.
+  today=dt.date(2026,12,6)
+  metrics={'fighters':{'mairon-santos':{'name':'Mairon Santos','recentBouts':[{'date':'2026-12-05','event':'UFC Fight Night: Adesanya vs Kopylov','opponent':'Akbar Abdullaev','outcome':'W','finishMethod':'ko_tko'}]},
+   'jafel-filho':{'name':'Jafel Filho','recentBouts':[{'date':'2026-12-05','event':'UFC Fight Night: Adesanya vs Kopylov','opponent':'Bruno Silva','outcome':'W','finishMethod':'submission'}]},
+   'pavel':{'name':'Pavel Andrusca','recentBouts':[{'date':'2026-12-05','event':'UFC Fight Night: Adesanya vs Kopylov','opponent':'X','outcome':'W','finishMethod':'decision_split'}]}}}
+  extra=m.ufc_finish_rows(metrics)
+  self.assertEqual(sorted(r['fighters'][0]['name'] for r in extra),['Jafel Filho','Mairon Santos'])
+  boxing={'results':[{'sport':'Boxing','date':'2026-12-05','event':'Benavidez vs Cieslak','winner':0,'method':'KO','fighters':[{'name':'B%d'%i},{'name':'L'}]} for i in range(20)]}
+  out=m.finish_searches(boxing,today,extra=extra)
+  self.assertEqual(out[0],(m.SEARCH_CHANNELS['UFC'][0],'Mairon Santos knockout') if out[0][1].startswith('Mairon') else (m.SEARCH_CHANNELS['UFC'][0],'Jafel Filho submission'))
+  self.assertEqual({q for c,q in out[:8]},{'Mairon Santos knockout','Jafel Filho submission'},'UFC searches come before the boxing ones use up the cap')
+ def test_finish_search_takes_a_short_that_names_the_winner(self):
+  self.assertTrue(m.names_winner('SANTOS WITH THE HEAD KICK 🦵 #ufcsaudiarabia','Mairon Santos'))
+  self.assertTrue(m.names_winner('Mairon Santos put him away','Mairon Santos'))
+  self.assertFalse(m.names_winner('Thiago Santos career highlights','Mairon Santos'))
+  html='var ytInitialData = '+__import__('json').dumps({'contents':[{'videoRenderer':{'videoId':'AbCdEfGhIjK','title':{'runs':[{'text':'SANTOS WITH THE HEAD KICK 🦵 #ufcsaudiarabia'}]},'publishedTimeText':{'simpleText':'1 day ago'}}}]})+';'
+  got=m.parse_channel_videos(html,'UFC','combat','MMA',dt.date(2026,12,6),winner='Mairon Santos',result_kind='KO / TKO')
+  self.assertEqual([(v['id'],v['kind'],v['isFinish']) for v in got],[('yt-AbCdEfGhIjK','KO / TKO',True)])
+  self.assertEqual(m.parse_channel_videos(html,'UFC','combat','MMA',dt.date(2026,12,6)),[],'without a finish search the keyword rule still applies')
  def test_channel_searches_only_when_due(self):
   # Every-10-minute runs (owner, 6 Dec 2026) read the search pages only in the first 10 minutes of each half hour.
   self.assertTrue(m.searches_due(dt.datetime(2026,12,6,9,3)))
