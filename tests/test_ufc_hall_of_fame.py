@@ -86,6 +86,12 @@ class HallOfFameTests(unittest.TestCase):
         self.assertEqual([(f['slug'], f['onCourse']) for f in got], [('alpha-one', False), ('active', True)])
         self.assertEqual(got[0]['rank'], 1)
 
+    def test_photo_slug_only_for_unmatched_inductees(self):
+        rows = [{'wing': 'pioneer', 'name': 'Dan Severn', 'slug': None}, {'wing': 'pioneer', 'name': 'Bas Rutten', 'slug': None},
+                {'wing': 'modern', 'name': 'Ronda Rousey', 'slug': 'ronda-rousey'}, {'wing': 'contributor', 'name': 'Dan Severn'}]
+        m.photo_slugs(rows, {'ufc': ['dan-severn', 'ronda-rousey']})
+        self.assertEqual([r.get('photoSlug') for r in rows], ['dan-severn', None, None, None])
+
     def test_bonus_counts(self):
         bouts = [{'bonuses': ['fight_of_the_night', 'performance_of_the_night'],
                   'fighters': [{'name': 'A B', 'result': 'W'}, {'name': 'C D', 'result': 'L'}]}]

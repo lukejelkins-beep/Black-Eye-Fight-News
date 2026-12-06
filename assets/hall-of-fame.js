@@ -136,8 +136,10 @@
    else if(w==="contributor")h+='<ul class="hof-people">'+rows.map(r=>'<li><span class="hof-year">'+r.inducted+'</span><b>'+esc(r.name)+"</b></li>").join("")+"</ul>";
    else h+='<ul class="hof-official">'+rows.map(r=>{
      const rank=r.slug&&greats.has(r.slug)&&greats.get(r.slug)<=d.befnGreats.classSize?'<span class="hof-chip is-befn">BEFN Greats #'+greats.get(r.slug)+"</span>":"";
-     const inner=(has(r.slug)?face(r.slug,r.name,"s","hof-off-face"):"")+'<span class="hof-off-body"><b>'+esc(r.name)+'</b><span class="fh-meta">Inducted '+r.inducted+"</span>"+rank+"</span>";
-     return '<li'+(has(r.slug)?"":' class="is-nopic"')+">"+(r.slug?'<a href="'+url(r.slug)+'">'+inner+"</a>":"<div>"+inner+"</div>")+"</li>";}).join("")+"</ul>";
+     // photoSlug: a pre-UFC 28 inductee with no profile but a standard cut-out (build-ufc-hall-of-fame.py).
+     const pic=r.slug||r.photoSlug;
+     const inner=(has(pic)?face(pic,r.name,"s","hof-off-face"):"")+'<span class="hof-off-body"><b>'+esc(r.name)+'</b><span class="fh-meta">Inducted '+r.inducted+"</span>"+rank+"</span>";
+     return '<li'+(has(pic)?"":' class="is-nopic"')+">"+(r.slug?'<a href="'+url(r.slug)+'">'+inner+"</a>":"<div>"+inner+"</div>")+"</li>";}).join("")+"</ul>";
    h+="</section>";
   }
   return h;

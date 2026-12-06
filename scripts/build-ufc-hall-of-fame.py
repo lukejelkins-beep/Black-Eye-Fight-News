@@ -39,6 +39,7 @@ CHAMPIONS = ROOT / "data/ufc-former-champions.json"
 BONUSES = ROOT / "data/ufc-bonus-fights.json"
 CAREER_HIGHS = ROOT / "data/ufc-career-highs.json"
 FEATURES = ROOT / "data/ufc-hall-of-fame-features.json"
+CUTOUT_INDEX = ROOT / "data/cutout-standard-index.json"
 
 CLASS_SIZE = 30
 NEXT_UP = 20
@@ -266,12 +267,30 @@ def features(out: dict, curated: list[dict], root: Path = ROOT) -> list[dict]:
     return kept
 
 
+def photo_slugs(official: list[dict], index: dict) -> None:
+    """An inductee who only fought before UFC 28 has no profile (slug null), but may still have a standard cut-out
+    filed under the slug of their name (owner's Hall of Fame headshots, 6 Dec 2026). Record it as photoSlug: the
+    page shows the face, and the name stays unlinked because there is no profile to link to."""
+    have = set(index.get("ufc") or [])
+    for r in official:
+        r.pop("photoSlug", None)
+        if r.get("wing") in ("modern", "pioneer") and not r.get("slug"):
+            guess = re.sub(r"[^a-z0-9]+", "-", fold_keep_spaces(r.get("name") or "")).strip("-")
+            if guess in have:
+                r["photoSlug"] = guess
+
+
+def fold_keep_spaces(name: str) -> str:
+    return unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+
+
 def main() -> None:
     files = fighter_files(STATS)
     as_of = load(STATS / "alltime.json")["asOf"]
     out = build(load(OFFICIAL), files, load(CHAMPIONS)["champions"], bonus_counts(load(BONUSES)["fights"]),
                 load(CAREER_HIGHS)["fighters"], as_of)
     out["features"] = features(out, load(FEATURES)["features"])
+    photo_slugs(out["official"], load(CUTOUT_INDEX))
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     g = out["befnGreats"]
     print(f"official {len(out['official'])}, rated {g['rated']}, class {len(g['class'])}, on course "
