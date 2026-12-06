@@ -219,7 +219,13 @@ class VideoDisciplineScopeTests(unittest.TestCase):
   self.assertEqual({q for c,q in out[:8]},{'Mairon Santos knockout','Jafel Filho submission'},'UFC searches come before the boxing ones use up the cap')
  def test_finish_search_takes_a_short_that_names_the_winner(self):
   self.assertTrue(m.names_winner('SANTOS WITH THE HEAD KICK 🦵 #ufcsaudiarabia','Mairon Santos'))
-  self.assertTrue(m.names_winner('Mairon Santos put him away','Mairon Santos'))
+  self.assertFalse(m.names_winner('Mairon Santos put him away','Mairon Santos'),'only #ufc card Shorts')
+  self.assertFalse(m.names_winner('"THERE IS NO PRESSURE FOR ME" David Benavidez vs. Michał Cieślak | FINAL WORDS','David Benavidez'))
+  self.assertTrue(m.names_winner('Mairon Santos puts him away #UFCSaudiArabia','Mairon Santos'))
+  stray={'source':'Public publisher channel videos page','discipline':'Boxing','title':'David Benavidez puts these fighters in a tier list 👀'}
+  self.assertTrue(m.stray_search_result(stray))
+  self.assertFalse(m.stray_search_result(dict(stray,title='Will Crolla Stops Billy Stanbury Early To Win English Title | Matchroom Boxing')))
+  self.assertFalse(m.stray_search_result(dict(stray,source='Verified publisher YouTube upload feed')))
   self.assertFalse(m.names_winner('Thiago Santos career highlights','Mairon Santos'))
   html='var ytInitialData = '+__import__('json').dumps({'contents':[{'videoRenderer':{'videoId':'AbCdEfGhIjK','title':{'runs':[{'text':'SANTOS WITH THE HEAD KICK 🦵 #ufcsaudiarabia'}]},'publishedTimeText':{'simpleText':'1 day ago'}}}]})+';'
   got=m.parse_channel_videos(html,'UFC','combat','MMA',dt.date(2026,12,6),winner='Mairon Santos',result_kind='KO / TKO')

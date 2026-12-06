@@ -360,11 +360,11 @@ def last_verified_recent(video,now):
  return 0<=age<6*3600
 
 def names_winner(title,winner):
- """The full name, or the surname on a card Short (#ufc... hashtag), so another fighter of the same surname is not taken."""
- t=' '+normal(title)+' ';full=normal(winner)
- if full and ' '+full+' ' in t:return True
- last=surname(winner)
- return len(last)>=4 and ' '+last+' ' in t and bool(re.search(r'#ufc',str(title),re.I))
+ """A UFC card Short (#ufc... hashtag) naming the winner (full name or surname). Only card Shorts: without the hashtag, a
+ title naming a boxer let in previews and vlogs on 6 Dec 2026 ("FINAL WORDS", "tier list", "in camp")."""
+ if not re.search(r'#ufc',str(title),re.I):return False
+ t=' '+normal(title)+' ';full=normal(winner);last=surname(winner)
+ return bool(full and ' '+full+' ' in t) or (len(last)>=4 and ' '+last+' ' in t)
 def surname(fighter):
  terms=normal(fighter).split()
  return terms[-1] if terms else ''
@@ -401,11 +401,15 @@ def curated_official_video(video):
   return valid and 0<=age<=21
  except (TypeError,ValueError,KeyError):return False
 
+def stray_search_result(v):
+ """A channel-search clip with no finish keyword and no #ufc card hashtag (the 6 Dec 2026 boxing previews and vlogs)."""
+ return v.get('source')=='Public publisher channel videos page' and not qualifies(str(v.get('title','')),v.get('discipline') or 'MMA') and not re.search(r'#ufc',str(v.get('title','')),re.I)
 def merge_video(film,results,fetched):
- existing={v['url']:dict(v,sport=video_sport(v)) for v in film.get('videos',[]) if video_sport(v) and v.get('url') and v.get('thumbnail') and ((v.get('auAvailable') is True and v.get('auVerification') in ('youtube-country-metadata','youtube-api-region-restriction')) or curated_official_video(v))}
+ existing={v['url']:dict(v,sport=video_sport(v)) for v in film.get('videos',[]) if video_sport(v) and v.get('url') and v.get('thumbnail') and ((v.get('auAvailable') is True and v.get('auVerification') in ('youtube-country-metadata','youtube-api-region-restriction')) or curated_official_video(v))
+  and not stray_search_result(v)}
  added=0
  for v in fetched:
-  if v.get('auAvailable') is not True or not v.get('thumbnail') or not video_sport(v):continue
+  if v.get('auAvailable') is not True or not v.get('thumbnail') or not video_sport(v) or stray_search_result(v):continue
   v['sport']=video_sport(v)
   if v['url'] not in existing:
    added+=1
@@ -491,7 +495,9 @@ def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shor
    html=search(channel,query)
    winner,_,word=query.rpartition(' ')
    kind='Submission' if word=='submission' else 'KO / TKO'
-   candidates.extend(parse_channel_videos(html,publisher,category,discipline,today,winner=winner,result_kind=kind)[:3]);searched+=1
+   found=parse_channel_videos(html,publisher,category,discipline,today,winner=winner,result_kind=kind)[:3]
+   candidates.extend(found);searched+=1
+   print('Finish search:',publisher,'|',query,'|',len(html),'bytes |',' / '.join(v['title'][:60] for v in found) or 'none',file=sys.stderr)
   except Exception as exc:
    print('Finish search delayed:',publisher,type(exc).__name__,str(exc)[:80],file=sys.stderr)
  # Clips already in the feed stay playable only while their Australian check is under 48 h old, and they drop out of a channel's newest uploads within hours,
