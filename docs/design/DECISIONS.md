@@ -2,6 +2,16 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-06 — Sumo Overview: arena hero and photo tiles (option A)
+
+Owner, 6 Dec 2026: the Sumo Overview "looks a little silly" (small full-length cut-out with a badge, tiny stacked heads on the brief cards); asked for more visual options closer to MMA. Mock-up with three options: https://claude.ai/artifact/BU5UF8VXqec4YAMoKXMY8y. On the decision card the owner picked "A. Arena hero".
+
+- **Hero:** when the champion has a full-body arena photograph, it fills the dark band (right two thirds on desktop, the whole band on phones) and the story sits over it; the "Makuuchi champion" badge and the cut-out go. Credit line on the photo. Without a photograph, the old cut-out layout.
+- **The basho in brief:** photo tiles (4 across on desktop; on phones the first and fourth full width, the middle two side by side). Each tile shows a wrestler from its story, else one from the top ranks, never the hero's photo and never one twice; if any card has no photo, all four stay face cards.
+- **Photos:** only the eight Wikimedia Commons photographs already held in `assets/sumo-photos/` and credited on `sumo-photo-credits.html` (CC BY-SA). Resized WebP copies in `assets/sumo-photos/action/`, listed in `data/sumo/action-photos.json`. The JSA cut-outs are only about 450 px tall, too small for a hero.
+- **Not done (owner's OK needed):** the five new Commons photos and the Japan Sumo Association YouTube bout clips shown in the mock-up.
+
+
 ## 2026-12-06 — Analysis "How fights ended": latest finishes as Fight film tiles
 
 Owner, 6 Dec 2026 (screenshot of MMA Analysis): "this how fights ended area could be way more modern looking like the fight film area with recent shorts of the finishes".
@@ -11,6 +21,7 @@ Owner, 6 Dec 2026 (screenshot of MMA Analysis): "this how fights ended area coul
 - Same on MMA and boxing. Three tiles a row in the half-width block on desktop; one swipeable row on phones. Tile names are cut at three lines.
 - The old 16:9 stoppage video rows and their player in `fight-analysis.js` are gone; the matching rule (`stoppageClips`) is unchanged.
 - Code: `assets/fight-analysis.js`, `assets/fight-analysis.css`, `assets/fight-film.js`, `assets/fight-film.css`.
+
 ## 2026-12-06 — Hall of Fame: more visual (record wall, On course, action shots)
 
 Owner, 6 Dec 2026: "I do think it could be a bit more visual"; wants action shots, "some of the impressive records on display", and current fighters featured "if they have a high enuf score". Mock-up agreed in the planning thread; on selectors: action shots and missing portraits from UFC.com, a 5-photo pilot on the owner's Mac with a contact sheet for his OK; current fighters in their own **On course** section, not in the class.

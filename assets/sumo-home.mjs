@@ -15,6 +15,9 @@ function face(h, id, cls = 'shome-face') {
 const who = (h, id, name) => h.known && !h.known(id) ? h.e(name) : '<a href="#profile/' + Number(id) + '">' + h.e(name) + '</a>';
 const head = (h, title, link, sub) => '<div class="shome-head"><h2>' + h.e(title) + '</h2>' + (link ? '<a href="' + h.e(link[0]) + '">' + h.e(link[1]) + ' ›</a>' : '') + '</div>' + (sub ? '<p class="shome-sub-line">' + h.e(sub) + '</p>' : '');
 const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+/* An arena photograph (h.action): small and large copies, cropped by CSS around its focus point. */
+const pic = (h, p, cls, alt, sizes, load = 'lazy') => '<img class="' + cls + '" src="' + h.e(p.small) + '" srcset="' + h.e(p.small) + ' 640w, ' + h.e(p.large) + ' 1280w" sizes="' + h.e(sizes) + '" style="object-position:' + h.e(p.focus) + '" alt="' + h.e(alt) + '" loading="' + load + '" decoding="async">';
+const credit = (h, p) => '<a class="shome-credit" href="' + h.e(p.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Photo: ' + h.e(p.credit) + ' · ' + h.e(p.license) + '</a>';
 
 function hero(h, d) {
   const H = d.headline, c = H.champion;
@@ -33,9 +36,14 @@ function hero(h, d) {
     text = 'Results, standings and today’s bouts are on the tournament desk.';
     stats = [[String(kin), 'Kinboshi so far']];
   }
-  return '<section class="shome-hero"><div class="shome-hero-copy"><div class="shome-kicker">' + h.e(H.name.split(' ')[0]) + ' basho ' + h.e(H.bashoId.slice(0, 4)) + ' · ' + h.e(H.venue) + (d.finished ? ' · Final' : '') + '</div>' +
+  const copy = '<div class="shome-hero-copy"><div class="shome-kicker">' + h.e(H.name.split(' ')[0]) + ' basho ' + h.e(H.bashoId.slice(0, 4)) + ' · ' + h.e(H.venue) + (d.finished ? ' · Final' : '') + '</div>' +
     '<h1>' + title + '</h1><p>' + text + '</p><div class="shome-stats">' + stats.map(([b, s]) => '<div class="shome-chip"><b>' + h.e(b) + '</b><span>' + h.e(s) + '</span></div>').join('') + '</div>' +
-    (d.finished ? '<a class="shome-btn" href="#review">Basho review ›</a><a class="shome-btn is-ghost" href="#basho">Full results</a>' : '<a class="shome-btn" href="#basho">Full results ›</a><a class="shome-btn is-ghost" href="#matchups">Today’s bouts</a>') + '</div>' +
+    (d.finished ? '<a class="shome-btn" href="#review">Basho review ›</a><a class="shome-btn is-ghost" href="#basho">Full results</a>' : '<a class="shome-btn" href="#basho">Full results ›</a><a class="shome-btn is-ghost" href="#matchups">Today’s bouts</a>') + '</div>';
+  /* Arena hero (owner, 6 Dec 2026): the champion's full-body arena photograph fills the band and the
+     story sits over it. Without one, the cut-out beside the story as before. */
+  const photo = d.finished && c && h.action ? h.action(c.id) : null;
+  if (photo) return '<section class="shome-hero is-photo">' + pic(h, photo, 'shome-hero-bg', plainRank(c.rank) + ' ' + c.name, '(max-width: 760px) 100vw, 1200px', 'eager') + copy + credit(h, photo) + '</section>';
+  return '<section class="shome-hero">' + copy +
     (c && d.finished && h.cutout(c.id) ? '<div class="shome-hero-photo"><img src="' + h.e(h.cutout(c.id)) + '" alt="' + h.e(c.name) + '"><span class="shome-cup">Makuuchi champion</span></div>' : '') + '</section>';
 }
 
@@ -135,15 +143,30 @@ function briefBlock(h, d) {
   const m = d.movers;
   if (m.up.length || m.down.length) cards.push(['movers', 'On the move', [...m.up, ...m.down].map(x => x.id), (m.up[0] ? m.up[0].name + ' up to ' + plainRank(m.up[0].to) : '') + (m.up[0] && m.down[0] ? ' · ' : '') + (m.down[0] ? m.down[0].name + ' down to ' + plainRank(m.down[0].to) : '')]);
   if (!cards.length) return '';
-  return '<section class="shome-block">' + head(h, 'The basho in brief', ['#review', 'Basho review'], 'The detail is in the Basho review.') + '<div class="shome-brief">' +
-    cards.map(([at, title, ids, line]) => '<a class="shome-card shome-bcard" href="#review?at=' + at + '">' + faces(ids) + '<span><strong>' + h.e(title) + '</strong><em>' + h.e(line) + '</em></span><b aria-hidden="true">›</b></a>').join('') + '</div></section>';
+  /* Photo tiles (owner, 6 Dec 2026, Arena hero): each card shows a full-body arena photograph of a
+     wrestler in its story, else one from the top ranks, never the same photo twice and never the
+     hero's. Only when every card has one; otherwise the face cards as before. */
+  const used = new Set(d.finished && c && h.action && h.action(c.id) ? [c.id] : []);
+  const pool = [...d.sanyaku.map(r => r.id), ...d.champions.map(x => x.id)];
+  const photos = h.action ? cards.map(([, , ids]) => {
+    const id = [...ids, ...pool].find(i => !used.has(i) && h.action(i));
+    if (id === undefined) return null;
+    used.add(id);
+    return h.action(id);
+  }) : [];
+  const tiles = photos.length === cards.length && photos.every(Boolean);
+  const card = ([at, title, ids, line], i) => tiles
+    ? '<a class="shome-bcard is-photo" href="#review?at=' + at + '">' + pic(h, photos[i], 'shome-bimg', photos[i].name, '(max-width: 600px) 100vw, 320px') + '<span><strong>' + h.e(title) + '</strong><em>' + h.e(line) + '</em></span></a>'
+    : '<a class="shome-card shome-bcard" href="#review?at=' + at + '">' + faces(ids) + '<span><strong>' + h.e(title) + '</strong><em>' + h.e(line) + '</em></span><b aria-hidden="true">›</b></a>';
+  return '<section class="shome-block">' + head(h, 'The basho in brief', ['#review', 'Basho review'], 'The detail is in the Basho review.') + '<div class="shome-brief' + (tiles ? ' is-photo' : '') + '">' +
+    cards.map(card).join('') + '</div></section>';
 }
 
 export function renderHome(d, h) {
   /* The next-banzuke card sits under the hero on desktop and above it on phones (CSS order). */
   return '<div class="sumo-home">' + (h.afterHero ? '<div class="shome-next">' + h.afterHero + '</div>' : '') + hero(h, d) + briefBlock(h, d) +
     risingBlock(h, d) + watchBlock(h, d) + (h.extra || '') + factBlock(h, d) + exploreBlock(h) +
-    '<p class="shome-source">Worked out from the Sumo API snapshot of the ' + h.e(d.headline.name) + ' basho and BEFN’s saved rank history. Photographs: Japan Sumo Association.</p></div>';
+    '<p class="shome-source">Worked out from the Sumo API snapshot of the ' + h.e(d.headline.name) + ' basho and BEFN’s saved rank history. Photographs: Japan Sumo Association' + (h.action ? ' and Wikimedia Commons' : '') + ' (<a href="sumo-photo-credits.html">credits</a>).</p></div>';
 }
 
 /* Shared with the Basho review page (sumo-review.mjs). */

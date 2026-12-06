@@ -15,7 +15,7 @@ import { bestMatchupFact, rivalryFacts, profileFacts, techniqueFacts, factText, 
 import { recentBashoIds, boardRecord, recordTone, boardTotals } from './sumo-h2h-board.mjs?v=20261119-h2h-placeholder';
 import { buildHome, bashoStart, bashoFinished, rows as bzRows, position as rankPosition } from './sumo-home-data.mjs?v=20261124-banzuke2';
 import { bashoPredictions } from './sumo-predict.mjs?v=20261128-log1';
-import { renderHome as renderOverview, exploreBlock } from './sumo-home.mjs?v=20261128-brief1';
+import { renderHome as renderOverview, exploreBlock } from './sumo-home.mjs?v=20261206-arena1';
 import { buildReview } from './sumo-review-data.mjs?v=20261124-review1';
 import { renderReview, selector as reviewSelector } from './sumo-review.mjs?v=20261128-brief1';
 import { analysis as bashoAnalysis, picks as dayPicks } from './sumo-analysis-data.mjs?v=20261128-log1';
@@ -1582,9 +1582,16 @@ function verifiedDerivative(map,id,dir){
   const d=map?.[String(id)],photo=STATE.photoIndex?.[String(id)];
   return d&&photo?.approved===true&&d.sourceSha256===photo.sha256&&new RegExp('^assets/sumo-photos/'+dir+'/[a-zA-Z0-9_-]+\\.webp$').test(String(d.path||''))?d.path:'';
 }
+/* A full-body arena photograph for the Overview, from data/sumo/action-photos.json: both copies under
+   assets/sumo-photos/action/, a credit, a licence and a source link, or null. */
+function actionPhoto(id){
+  const a=STATE.action?.[String(id)],ok=p=>/^assets\/sumo-photos\/action\/[a-z0-9-]+\.webp$/.test(String(p||''));
+  return a&&ok(a.large)&&ok(a.small)&&a.credit&&a.license&&/^https:\/\/commons\.wikimedia\.org\//.test(String(a.sourceUrl||''))
+    ?{name:a.name,large:a.large,small:a.small,focus:/^\d{1,3}% \d{1,3}%$/.test(a.focus||'')?a.focus:'50% 20%',credit:a.credit,license:a.license,sourceUrl:a.sourceUrl}:null;
+}
 function homeHelpers(){
   const known=new Set((STATE.roster?.rikishi||[]).map(w=>Number(w.sourceId)));
-  return {e,head:id=>verifiedDerivative(STATE.heads,id,'head'),cutout:id=>verifiedDerivative(STATE.cutouts,id,'cutout'),known:id=>known.has(Number(id))};
+  return {e,head:id=>verifiedDerivative(STATE.heads,id,'head'),cutout:id=>verifiedDerivative(STATE.cutouts,id,'cutout'),action:actionPhoto,known:id=>known.has(Number(id))};
 }
 function renderSumoHome(){
   /* Live basho mode while the basho is on; #home?liveday=N replays a finished basho as of day N (labelled preview). */
@@ -2100,6 +2107,8 @@ async function init(){
     // Optional cut-out derivatives; the page works without them.
     STATE.cutouts=(await loadJson('data/sumo/cutouts.json').catch(()=>null))?.bySourceId||null;
     STATE.heads=(await loadJson('data/sumo/heads.json').catch(()=>null))?.bySourceId||null;
+    // Optional full-body arena photographs for the Overview hero and brief tiles (owner, 6 Dec 2026).
+    STATE.action=(await loadJson('data/sumo/action-photos.json').catch(()=>null))?.bySourceId||null;
     // Optional landmark cut-outs (top-left of the profile hero); the page works without them.
     STATE.landmarks=(await loadJson('data/sumo/landmarks.json').catch(()=>null))?.byCountry||null;
     // Verified family links for the home page's fact of the basho; the page works without them.
