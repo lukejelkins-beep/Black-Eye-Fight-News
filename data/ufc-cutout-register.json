@@ -922,6 +922,11 @@
    "ok": true,
    "reason": "coverage 0.51"
   },
+  "bas-rutten": {
+   "model": "u2net_human_seg",
+   "ok": false,
+   "reason": "lopsided figure (0.21)"
+  },
   "bassil-hafez": {
    "ok": true,
    "reason": "coverage 0.59"
@@ -2758,6 +2763,10 @@
    "ok": true,
    "reason": "coverage 0.64"
   },
+  "don-frye": {
+   "ok": false,
+   "reason": "dropped by eye: PRIDE microphone and gloved hand against the chin fill one side of the frame (6 Dec 2026)"
+  },
   "don-madge": {
    "ok": true,
    "reason": "coverage 0.62"
@@ -4429,8 +4438,9 @@
    "reason": "coverage 0.55"
   },
   "jens-pulver": {
-   "ok": false,
-   "reason": "shoulders missing (bottom band 0.58 filled)"
+   "model": "u2net_human_seg",
+   "ok": true,
+   "reason": "coverage 0.58"
   },
   "jeongyeong-lee": {
    "ok": true,
@@ -5500,6 +5510,10 @@
   "kazula-vargas": {
    "ok": true,
    "reason": "coverage 0.56"
+  },
+  "kazushi-sakuraba": {
+   "ok": false,
+   "reason": "dropped by eye: interview shot, microphone in front and the interviewer kept beside him (6 Dec 2026)"
   },
   "kb-bhullar": {
    "ok": true,
@@ -6748,6 +6762,11 @@
    "ok": true,
    "reason": "coverage 0.73"
   },
+  "maurice-smith": {
+   "model": "u2net_human_seg",
+   "ok": false,
+   "reason": "shoulders missing (bottom band 0.09 filled)"
+  },
   "mauricio-rua": {
    "ok": true,
    "reason": "coverage 0.58"
@@ -7622,8 +7641,9 @@
    "reason": "coverage 0.62"
   },
   "pat-miletich": {
-   "ok": false,
-   "reason": "lopsided figure (0.28)"
+   "model": "u2net_human_seg",
+   "ok": true,
+   "reason": "coverage 0.55"
   },
   "pat-sabatini": {
    "ok": true,
