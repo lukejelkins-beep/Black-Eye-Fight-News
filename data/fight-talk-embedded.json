@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-06T01:12:07.325Z",
-  "checkedAt": "2026-12-06T01:12:07.325Z",
+  "attemptedAt": "2026-12-06T02:24:22.097Z",
+  "checkedAt": "2026-12-06T02:24:22.097Z",
   "windowDays": 28,
   "articlesChecked": 29,
   "publisherFeedsChecked": 3,
-  "publisherFeedsFailed": 0,
-  "rssArticleCandidates": 39,
-  "publisherSourcesConfigured": 33,
-  "linksFound": 12,
-  "newEmbedsVerified": 2,
+  "publisherFeedsFailed": 1,
+  "rssArticleCandidates": 15,
+  "publisherSourcesConfigured": 32,
+  "linksFound": 15,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -226,6 +226,25 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/p/DggU8ICIXLd/"
+    },
+    {
+      "type": "post",
+      "platform": "Instagram",
+      "sport": "mma",
+      "name": "Original Instagram post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-12-04T16:58:03+00:00",
+      "discoveredAt": "2026-12-06T02:24:22.097Z",
+      "sourcePublisher": "UFC",
+      "evidenceUrl": "https://www.ufc.com/news/roman-kopylov-stepping-in-to-steal-the-show-ufc-saudi-arabia",
+      "summary": "Original social post linked in UFC coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://www.instagram.com/reel/DghzCqdANJp/"
     },
     {
       "type": "post",
@@ -2300,25 +2319,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/DgNrveXR7X7/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-11-27T00:00:00+00:00",
-      "discoveredAt": "2026-11-27T01:45:48.842Z",
-      "sourcePublisher": "MMA Fighting",
-      "evidenceUrl": "https://www.mmafighting.com/ufc/523473/video-valter-walker-enraged-after-being-struck-by-fruit-on-reality-show-accidentally-smacks-jose-aldo",
-      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/reel/DgNinWoNSqO/"
     }
   ],
   "seenOriginals": [
@@ -4261,6 +4261,10 @@
     {
       "url": "https://www.instagram.com/reel/DghuPcyuZYD/",
       "firstSeen": "2026-12-06T01:12:07.325Z"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DghzCqdANJp/",
+      "firstSeen": "2026-12-06T02:24:22.097Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
