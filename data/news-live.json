@@ -1,6 +1,6 @@
 {
-  "attemptedAt": "2026-12-06T01:15:46.322315+00:00",
-  "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00",
+  "attemptedAt": "2026-12-06T02:27:02.494172+00:00",
+  "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00",
   "sources": [
     {
       "name": "World Boxing News",
@@ -8,7 +8,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.worldboxingnews.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "MMA Fighting",
@@ -16,7 +16,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmafighting.com/rss/index.xml",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "MMA Junkie",
@@ -24,7 +24,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Ammajunkie.usatoday.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "Sherdog",
@@ -32,7 +32,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.sherdog.com/rss/news.xml",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "UFC",
@@ -40,15 +40,15 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.ufc.com/rss/news",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "ONE MMA",
       "sport": "mma",
       "ok": true,
-      "items": 5,
+      "items": 6,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "ONE Submission Grappling",
@@ -56,15 +56,14 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "Cage Warriors",
       "sport": "mma",
-      "ok": true,
-      "items": 10,
-      "feedUrl": "https://www.bing.com/news/search?q=site%3Acagewarriors.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "ok": false,
+      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00",
+      "error": "cagewarriors.com: HTTP Error 403: Forbidden | www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "RIZIN",
@@ -72,21 +71,21 @@
       "ok": true,
       "items": 3,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Ajp.rizinff.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "KSW",
       "sport": "mma",
       "ok": false,
       "lastSuccessfulAt": "2026-12-05T15:52:27.358721+00:00",
-      "error": "www.bing.com: No recent, source-verified articles"
+      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "ADCC",
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "adcombat.com: No recent, source-verified articles | www.bing.com: No recent, source-verified articles"
+      "error": "adcombat.com: No recent, source-verified articles | www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "NCAA Division I Wrestling",
@@ -94,7 +93,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.ncaa.com/news/wrestling-men/d1/rss.xml",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "NCAA Division II Wrestling",
@@ -130,7 +129,7 @@
       "ok": true,
       "items": 3,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Aflograppling.com%2Farticles&format=rss",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "Real American Freestyle",
@@ -144,7 +143,7 @@
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.bing.com: No recent, source-verified articles"
+      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "ONE Live Results",
@@ -152,7 +151,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.onefc.com/category/live-results/feed/",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "Bloody Elbow",
@@ -160,7 +159,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bloodyelbow.com/feed",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "MMA Weekly",
@@ -168,7 +167,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmaweekly.com/feed",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "GracieMag",
@@ -176,7 +175,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.graciemag.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "D3 Wrestle",
@@ -184,7 +183,7 @@
       "ok": true,
       "items": 7,
       "feedUrl": "https://d3wrestle.com/feed",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "BoxingScene",
@@ -192,7 +191,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingscene.com/feed",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "BBC Sport Boxing",
@@ -200,7 +199,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://feeds.bbci.co.uk/sport/boxing/rss.xml",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "Boxing News 24",
@@ -208,7 +207,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingnews24.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "Boxing Insider",
@@ -216,7 +215,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxinginsider.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "The Guardian Boxing",
@@ -224,7 +223,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.theguardian.com/sport/boxing/rss",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "BBC Sport MMA",
@@ -232,7 +231,7 @@
       "ok": true,
       "items": 4,
       "feedUrl": "https://www.bbc.co.uk/sport/mixed-martial-arts/rss.xml",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "MMA News",
@@ -240,7 +239,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmanews.com/feed",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     },
     {
       "name": "Cageside Press",
@@ -248,10 +247,74 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.cagesidepress.com/feed/",
-      "lastSuccessfulAt": "2026-12-06T01:15:46.322315+00:00"
+      "lastSuccessfulAt": "2026-12-06T02:27:02.494172+00:00"
     }
   ],
   "articles": [
+    {
+      "id": "29e5a06f8203ae3a7ce3",
+      "title": "‘A New Version Is Rising’ – Enkh-Orgil Baatarkhuu Trims His Locks For Tang Kai Clash At The Inner Circle 42",
+      "url": "https://www.onefc.com/features/a-new-version-is-rising-enkh-orgil-baatarkhuu-trims-his-locks-for-tang-kai-clash-at-the-inner-circle-42/",
+      "source": "ONE MMA",
+      "sport": "mma",
+      "publishedAt": "2026-12-06T02:00:00+00:00",
+      "score": 0,
+      "image": {
+        "url": "https://cdn.onefc.com/wp-content/uploads/2025/12/Enkh-Orgil-Baatarkhuu-Fabricio-Andrade-ONE-Fight-Night-38-22-1200x800.jpg",
+        "alt": "Enkh-Orgil Baatarkhuu celebrates his World Title win at ONE Fight Night 38.",
+        "credit": "",
+        "sourceUrl": "https://www.onefc.com/features/a-new-version-is-rising-enkh-orgil-baatarkhuu-trims-his-locks-for-tang-kai-clash-at-the-inner-circle-42/",
+        "kind": "publisher",
+        "checkedAt": "2026-12-06T02:27:02.494172+00:00"
+      },
+      "summaryCheckedAt": "2026-12-06T02:27:02.494172+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "The Mongolian star chases the ONE Featherweight MMA World Title with a new look on December 11.",
+        "The long hair is gone, but the fire behind it has only grown, and “The Tormentor” Enkh-Orgil Baatarkhuu is ready to show it at The Inner Circle 42 .",
+        "View this post on Instagram Getting here took a complete rebuild."
+      ],
+      "firstSeenAt": "2026-12-06T02:27:02.494172+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "47dcc77c704406adbbe6",
+      "title": "Marco Romero powers through Cruse Stewart, toward prospect honors",
+      "url": "https://www.boxingscene.com/articles/marco-romero-powers-through-cruse-stewart-toward-prospect-honors",
+      "source": "BoxingScene",
+      "sport": "boxing",
+      "publishedAt": "2026-12-06T01:54:22+00:00",
+      "score": 0,
+      "image": null,
+      "summaryCheckedAt": "2026-12-06T02:27:02.494172+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Romero hammered Stewart on the forehead with a crushing left to record his fourth consecutive first-round knockout Saturday in Glendale, Arizona"
+      ],
+      "firstSeenAt": "2026-12-06T02:27:02.494172+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "721535d82e39214df2c3",
+      "title": "Eddie Hearn Sees WBA Rejecting Teofimo Lopez Exemption Request",
+      "url": "https://www.boxingnews24.com/2026/12/eddie-hearn-sees-wba-rejecting-teofimo-lopez-exemption-request/",
+      "source": "Boxing News 24",
+      "sport": "boxing",
+      "publishedAt": "2026-12-06T01:38:47+00:00",
+      "score": 0,
+      "image": {
+        "url": "https://www.boxingnews24.com/wp-content/uploads/2026/12/Eddie-Hearn54.jpg",
+        "alt": "Article image: Eddie Hearn Sees WBA Rejecting Teofimo Lopez Exemption Request",
+        "credit": "",
+        "sourceUrl": "https://www.boxingnews24.com/2026/12/eddie-hearn-sees-wba-rejecting-teofimo-lopez-exemption-request/",
+        "kind": "publisher",
+        "checkedAt": "2026-12-06T02:27:02.494172+00:00"
+      },
+      "summaryCheckedAt": "2026-12-06T02:27:02.494172+00:00",
+      "summaryQualityVersion": 3,
+      "firstSeenAt": "2026-12-06T02:27:02.494172+00:00",
+      "coverage": 1
+    },
     {
       "id": "15c5bb5478385fd70f51",
       "title": "David Benavidez Looks To Make A Statement Against Michal Cieslak",
@@ -285,13 +348,13 @@
       "publishedAt": "2026-12-06T01:00:00+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-06T01:15:46.322315+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Ian Machado Garry had a message for Conor McGregor following his recent win.",
         "On Saturday night in Saudi Arabia, Machado Garry stopped Yaroslav Amosov to bounce back from the second defeat of his career.",
         "At the same time that Machado Garry referenced Dana White’s criticism of his last performance, the Irishman praised ‘The Notorious’."
       ],
+      "summaryCheckedAt": "2026-12-06T01:15:46.322315+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T01:15:46.322315+00:00",
       "coverage": 1,
       "fighterImage": {
@@ -636,6 +699,25 @@
       "coverage": 1
     },
     {
+      "id": "336ba2a073ec9e51dc53",
+      "title": "David Benavidez vs. Michael Cieslak: Live results, highlights",
+      "url": "https://mmajunkie.usatoday.com/story/sports/boxing/2026/12/05/david-benavidez-vs-michael-cieslak-live-results-highlights--live/93106328007/",
+      "source": "MMA Junkie",
+      "sport": "mma",
+      "publishedAt": "2026-12-05T17:39:00+00:00",
+      "score": 4,
+      "sourceMethod": "Bing News indexed MMA Junkie original",
+      "timeBasis": "Bing News feed timestamp",
+      "image": null,
+      "summaryPoints": [
+        "In the co-feature, Vergil Ortiz Jr. (24-0, 22 KOs) faces Brian Mendoza (23-5, 17 KOs) in a middleweight contest."
+      ],
+      "summaryCheckedAt": "2026-12-05T23:20:21.818090+00:00",
+      "summaryQualityVersion": 3,
+      "firstSeenAt": "2026-12-05T23:20:21.818090+00:00",
+      "coverage": 1
+    },
+    {
       "id": "a34d39da1500b3aa4388",
       "title": "UFC Saudi Arabia: Elves Brener Flips Momentum on Mateusz Rebecki to Snag Second Straight TKO",
       "url": "https://cagesidepress.com/2026/12/05/ufc-saudi-arabia-elves-brener-flips-momentum-on-mateusz-rebecki-to-snag-second-straight-tko/",
@@ -834,25 +916,6 @@
       "coverage": 1
     },
     {
-      "id": "336ba2a073ec9e51dc53",
-      "title": "David Benavidez vs. Michael Cieslak: Live results, highlights",
-      "url": "https://mmajunkie.usatoday.com/story/sports/boxing/2026/12/05/david-benavidez-vs-michael-cieslak-live-results-highlights--live/93106328007/",
-      "source": "MMA Junkie",
-      "sport": "mma",
-      "publishedAt": "2026-12-05T14:31:00+00:00",
-      "score": 4,
-      "sourceMethod": "Bing News indexed MMA Junkie original",
-      "timeBasis": "Bing News feed timestamp",
-      "image": null,
-      "summaryPoints": [
-        "In the co-feature, Vergil Ortiz Jr. (24-0, 22 KOs) faces Brian Mendoza (23-5, 17 KOs) in a middleweight contest."
-      ],
-      "summaryCheckedAt": "2026-12-05T23:20:21.818090+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-05T23:20:21.818090+00:00",
-      "coverage": 1
-    },
-    {
       "id": "119145e3b81452074af5",
       "title": "Dana White accidentally leaks UFC 337 main and co-main events",
       "url": "https://www.mmaweekly.com/news/dana-white-accidentally-leaks-ufc-337-main-and-co-main-events",
@@ -956,11 +1019,11 @@
       "publishedAt": "2026-12-05T13:24:40+00:00",
       "score": 1,
       "image": null,
+      "summaryCheckedAt": "2026-12-06T02:27:02.494172+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Oleksandr Usyk has not ruled out a return to heavyweight and a third fight with Tyson Fury but insists he has no desire to face Anthony Joshua again"
       ],
-      "summaryCheckedAt": "2026-12-05T14:13:57.452992+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-05T14:13:57.452992+00:00",
       "coverage": 1
     },
@@ -1043,11 +1106,11 @@
       "publishedAt": "2026-12-05T12:40:00+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-06T01:15:46.322315+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Denzel Bentley believes IBF middleweight titleholder Aaron McKenna still has plenty to prove following his one-sided victory over Jevgenijs Aleksejevs."
       ],
+      "summaryCheckedAt": "2026-12-06T01:15:46.322315+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-05T13:04:21.124305+00:00",
       "coverage": 1
     },
@@ -1399,9 +1462,9 @@
         "credit": "",
         "sourceUrl": "https://www.boxingnews24.com/2026/12/adam-azim-drops-gabriel-gollaz-valenzuela-sweeps-cards-in-ibf-eliminator/",
         "kind": "publisher",
-        "checkedAt": "2026-12-05T01:26:42.845272+00:00"
+        "checkedAt": "2026-12-06T02:27:02.494172+00:00"
       },
-      "summaryCheckedAt": "2026-12-05T14:13:57.452992+00:00",
+      "summaryCheckedAt": "2026-12-06T02:27:02.494172+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-05T01:26:42.845272+00:00",
       "coverage": 2,
@@ -1456,11 +1519,11 @@
       "publishedAt": "2026-12-04T22:58:42+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-06T01:15:46.322315+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Vargas is already eyeing 140lbs belt holders, but the 2025 Prospect of the Year first has a consequential matchup with Juarez on Saturday"
       ],
+      "summaryCheckedAt": "2026-12-06T01:15:46.322315+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T23:57:28.160330+00:00",
       "coverage": 1
     },
@@ -5742,11 +5805,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-05T11:55:36.639513+00:00"
       },
-      "summaryCheckedAt": "2026-12-06T01:15:46.322315+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Fran Hennessy will fight unbeaten Johanna Wonyou on Friday at the Copper Box Arena in London."
       ],
+      "summaryCheckedAt": "2026-12-06T01:15:46.322315+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-03T10:45:54.394594+00:00",
       "coverage": 1
     },
@@ -6322,12 +6385,12 @@
       "publishedAt": "2026-12-01T19:08:00+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-06T01:15:46.322315+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Emmanuel (MA) @ Hunter Johns Hopkins @ Elizabethtown Augustana (IL) @ Ill.",
         "Wesleyan Saturday 12/05 UW-Stevens Point and UW-Oshkosh Triangular, WI Elmhurst @ Millikin Luther @ UW-Stevens Point UW-Oshkosh @ UW-Stevens Point Gannon @ CWRU UW-Eau Claire @ UW-Whitewater Blackburn @ Westminster (MO)"
       ],
+      "summaryCheckedAt": "2026-12-06T01:15:46.322315+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
       "coverage": 1
     },
@@ -6393,7 +6456,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-05T13:04:21.124305+00:00",
+      "summaryCheckedAt": "2026-12-06T02:27:02.494172+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-02T09:37:43.757870+00:00",
       "coverage": 1,
@@ -6458,7 +6521,7 @@
       "publishedAt": "2026-12-01T18:09:08+00:00",
       "score": 1,
       "image": null,
-      "summaryCheckedAt": "2026-12-05T14:13:57.452992+00:00",
+      "summaryCheckedAt": "2026-12-06T02:27:02.494172+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T20:37:55.784618+00:00",
       "coverage": 1,
@@ -6508,7 +6571,7 @@
         "kind": "publisher",
         "checkedAt": "2026-12-02T18:33:11.620013+00:00"
       },
-      "summaryCheckedAt": "2026-12-05T14:13:57.452992+00:00",
+      "summaryCheckedAt": "2026-12-06T02:27:02.494172+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T18:31:00.378764+00:00",
       "coverage": 1
@@ -6736,84 +6799,6 @@
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-01T16:24:58.426362+00:00",
       "coverage": 1
-    },
-    {
-      "id": "56215ac7900e04ddd2f4",
-      "title": "In Photos: Aliff Sor Dechapan Sharpens Weapons For ONE World Title Unification Bout Against Prajanchai",
-      "url": "https://www.onefc.com/features/in-photos-aliff-sor-dechapan-sharpens-weapons-for-one-world-title-unification-bout-against-prajanchai/",
-      "source": "ONE MMA",
-      "sport": "mma",
-      "publishedAt": "2026-12-01T13:23:29+00:00",
-      "score": 4,
-      "image": {
-        "url": "https://cdn.onefc.com/wp-content/uploads/2026/07/Aliff-Sor-Dechapan-defeats-Sam-A-Gaiyanghadao-a16t-The-Inner-Circle-23-on-July-24-1200x800.jpg",
-        "alt": "Aliff Sor Dechapan heads into the ring for his clash against Sam-A Gaiyanghadao at The Inner Circle 23.",
-        "credit": "",
-        "sourceUrl": "https://www.onefc.com/features/in-photos-aliff-sor-dechapan-sharpens-weapons-for-one-world-title-unification-bout-against-prajanchai/",
-        "kind": "publisher",
-        "checkedAt": "2026-12-01T14:08:29.562348+00:00"
-      },
-      "summaryPoints": [
-        "The first Malaysian to hold a ONE World Title chases the lineal crown on December 18 in Bangkok.",
-        "He also interacted with media ahead of the biggest fight of his career.",
-        "The five-round bout goes down in Asia primetime inside the historic Lumpinee Stadium, streaming exclusively for members via live.onefc.com ."
-      ],
-      "summaryCheckedAt": "2026-12-01T14:08:29.562348+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T14:08:29.562348+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "d82ec3bb6ef3af49a114",
-      "title": "Ok Rae Yoon vs. Enzo Sanchez Official For ONE Fight Night 50 on Dec 18",
-      "url": "https://cagesidepress.com/2026/12/01/ok-rae-yoon-vs-enzo-sanchez-official-for-one-fight-night-50-on-dec-18/",
-      "source": "Cageside Press",
-      "sport": "mma",
-      "publishedAt": "2026-12-01T13:00:09+00:00",
-      "score": 1,
-      "image": {
-        "url": "https://cagesidepress.com/wp-content/uploads/2026/11/Ok-Rae-Yoon.jpg",
-        "alt": "Article image: Ok Rae Yoon vs. Enzo Sanchez Official For ONE Fight Night 50 on Dec 18",
-        "credit": "",
-        "sourceUrl": "https://cagesidepress.com/2026/12/01/ok-rae-yoon-vs-enzo-sanchez-official-for-one-fight-night-50-on-dec-18/",
-        "kind": "publisher",
-        "checkedAt": "2026-12-04T19:55:33.514100+00:00"
-      },
-      "summaryPoints": [
-        "Former ONE Lightweight World Champion Ok Rae Yoon is back, and he’s got another dangerous opponent standing across from him.",
-        "The South Korean veteran will face Enzo Sanchez at ONE Fight Night 50 on December 18, sources tell Cageside Press.",
-        "For Ok, it’s another chance to remind the lightweight division why he once held the gold."
-      ],
-      "summaryCheckedAt": "2026-12-01T14:08:29.562348+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T14:08:29.562348+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "758d467bd14922cbfa58",
-      "title": "Morning Report | Daniel Cormier cautions Justin Gaethje about risking his ‘fairytale ending’",
-      "url": "https://www.mmafighting.com/ufc/523085/morning-report-daniel-cormier-cautions-justin-gaethje-about-risking-his-fairytale-ending",
-      "source": "MMA Fighting",
-      "sport": "mma",
-      "publishedAt": "2026-12-01T13:00:00+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://platform.mmafighting.com/wp-content/uploads/sites/109/2026/07/gettyimages-2281638351.jpg?quality=90&strip=all&crop=0,0,100,100&w=640",
-        "alt": "Justin Gaethje",
-        "credit": "Chris Unger/Zuffa LLC",
-        "sourceUrl": "https://www.mmafighting.com/ufc/523085/morning-report-daniel-cormier-cautions-justin-gaethje-about-risking-his-fairytale-ending",
-        "kind": "publisher",
-        "checkedAt": "2026-12-01T22:24:29.374809+00:00"
-      },
-      "summaryPoints": [
-        "Daniel Cormier was once in exactly the same spot that Justin Gaethje is in.",
-        "Since then, Gaethje has been out recovering from injuries and enjoying his time as champion, but that’s soon to come to an end.",
-        "And Cormier knows exactly what Gaethje is dealing with right now."
-      ],
-      "summaryCheckedAt": "2026-12-01T22:24:29.374809+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-01T22:24:29.374809+00:00",
-      "coverage": 1
     }
   ],
   "resultReports": [
@@ -6823,7 +6808,7 @@
       "url": "https://www.boxingnews24.com/2026/12/david-benavidez-vs-michal-cieslak-live-results-round-by-round-updates/",
       "source": "Boxing News 24",
       "sport": "boxing",
-      "publishedAt": "2026-12-06T00:10:52+00:00",
+      "publishedAt": "2026-12-06T01:41:52+00:00",
       "score": 4,
       "_summaryText": "<p><img src=\"https://www.boxingnews24.com/wp-content/uploads/2026/12/11bhjvkn8s2b21tczsa484php9imagehero16x9_11bhjvkn8s2b21tczsa484php9_IMAGE_HERO_16x9_src.jpeg\" style=\"display: block; margin: 1em auto\"></p>\n<p>Three cruiserweight belts are on the line in Glendale, with Vergil Ortiz Jr. facing Brian Mendoza on the DAZN PPV undercard. Follow the main event,</p>\n<p><a rel=\"nofollow\" href=\"https://www.boxingnews24.com/2026/12/david-benavidez-vs-michal-cieslak-live-results-round-by-round-updates/\">David Benavidez vs Michal Cieslak Live Results: Tonight’s Round-by-Round Updates</a>  @  <a rel=\"nofollow\" href=\"https://www.boxingnews24.com\">Boxing News 24</a></p>\n",
       "image": {
@@ -7333,13 +7318,13 @@
     }
   ],
   "leads": {
-    "newest": "https://www.boxingnews24.com/2026/12/david-benavidez-looks-to-make-a-statement-against-michal-cieslak/",
+    "newest": "https://www.onefc.com/features/a-new-version-is-rising-enkh-orgil-baatarkhuu-trims-his-locks-for-tang-kai-clash-at-the-inner-circle-42/",
     "mostCovered": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia"
   },
   "deduplication": {
-    "checkedAt": "2026-12-06T01:15:46.322315+00:00",
+    "checkedAt": "2026-12-06T02:27:02.494172+00:00",
     "removedArticles": 48,
-    "removedResultReports": 7,
+    "removedResultReports": 6,
     "examples": [
       {
         "url": "https://www.mmafighting.com/ufc/524658/ufc-saudi-arabia-video-mairon-santos-annihilates-super-prospect-akbar-abdullaev-with-head-kick-knockout",
@@ -7606,6 +7591,14 @@
         "reason": "same story"
       },
       {
+        "url": "https://bloodyelbow.com/2026/12/05/paddy-pimblett-dismisses-fans-criticizing-luke-rileys-win-in-fight-reaction-havent-got-a-clue/",
+        "title": "Paddy Pimblett dismisses fans criticizing Luke Riley’s win in fight reaction: ‘Haven’t got a clue’",
+        "source": "Bloody Elbow",
+        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
+        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "reason": "same story"
+      },
+      {
         "url": "https://bloodyelbow.com/2026/12/05/levels-islam-makhachev-sends-message-to-ian-machado-garry-after-ufc-saudi-arabia-win/",
         "title": "‘Levels’… Islam Makhachev sends message to Ian Machado Garry after UFC Saudi Arabia win",
         "source": "Bloody Elbow",
@@ -7616,14 +7609,6 @@
       {
         "url": "https://bloodyelbow.com/2026/12/05/luke-riley-hits-out-at-booing-fans-after-biggest-win-of-his-career-at-ufc-saudi-arabia/",
         "title": "Luke Riley hits out at booing fans after biggest win of his career at UFC Saudi Arabia",
-        "source": "Bloody Elbow",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
-        "reason": "same story"
-      },
-      {
-        "url": "https://bloodyelbow.com/2026/12/05/ufc-saudi-arabia-briefly-delayed-by-fighter-wearing-his-shorts-backwards/",
-        "title": "UFC Saudi Arabia briefly delayed by fighter wearing his shorts backwards",
         "source": "Bloody Elbow",
         "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
         "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
@@ -7772,24 +7757,11 @@
         "keptUrl": "https://www.sherdog.com/news/news/UFC-Saudi-Arabia-Adesanya-vs-Kopylov-playbyplay-results-round-scoring-203863",
         "keptTitle": "UFC Saudi Arabia ‘Adesanya vs. Kopylov’ play-by-play, results & round scoring",
         "reason": "same story"
-      },
-      {
-        "url": "https://cagewarriors.com/cw-amateur-academy-2-fight-results/",
-        "title": "CW Amateur Academy 2 Fight Results",
-        "source": "Cage Warriors",
-        "keptUrl": "https://cagewarriors.com/cw-amateur-academy-weigh-in-results/",
-        "keptTitle": "CW Amateur Academy 2 Weigh-in Results",
-        "reason": "same story"
       }
     ],
     "audit": {
       "checked": 280,
       "possibleDuplicates": [
-        {
-          "sport": "boxing",
-          "a": "BKB Bare Knuckle Boxing closes out biggest year yet with three title fights at BKB 63 at Foxwoods",
-          "b": "Aaron Chalmers eyes BKB title after bare-knuckle boxing revitalizes career"
-        },
         {
           "sport": "mma",
           "a": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
@@ -7884,6 +7856,11 @@
           "sport": "mma",
           "a": "52-year-old Mirko Cro Cop books MMA return after suffering stroke in 2019",
           "b": "52-year-old UFC legend announces MMA return seven years on from stroke that ended 10-fight win streak"
+        },
+        {
+          "sport": "boxing",
+          "a": "BKB Bare Knuckle Boxing closes out biggest year yet with three title fights at BKB 63 at Foxwoods",
+          "b": "Aaron Chalmers eyes BKB title after bare-knuckle boxing revitalizes career"
         }
       ],
       "possibleDuplicateCount": 20
