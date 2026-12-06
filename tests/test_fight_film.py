@@ -226,11 +226,12 @@ class VideoDisciplineScopeTests(unittest.TestCase):
   self.assertEqual([(v['id'],v['kind'],v['isFinish']) for v in got],[('yt-AbCdEfGhIjK','KO / TKO',True)])
   self.assertEqual(m.parse_channel_videos(html,'UFC','combat','MMA',dt.date(2026,12,6)),[],'without a finish search the keyword rule still applies')
  def test_channel_searches_only_when_due(self):
-  # Every-10-minute runs (owner, 6 Dec 2026) read the search pages only in the first 10 minutes of each half hour.
-  self.assertTrue(m.searches_due(dt.datetime(2026,12,6,9,3)))
-  self.assertTrue(m.searches_due(dt.datetime(2026,12,6,9,33)))
-  self.assertFalse(m.searches_due(dt.datetime(2026,12,6,9,13)))
-  self.assertFalse(m.searches_due(dt.datetime(2026,12,6,9,53)))
+  # Searches run when the last search run is 25+ minutes old, whatever minute GitHub starts the job (it ran hourly at :25).
+  utc=dt.timezone.utc
+  self.assertTrue(m.searches_due(dt.datetime(2026,12,6,21,25,tzinfo=utc),None))
+  self.assertTrue(m.searches_due(dt.datetime(2026,12,6,21,25,tzinfo=utc),'2026-12-06T20:24:52Z'))
+  self.assertFalse(m.searches_due(dt.datetime(2026,12,6,21,25,tzinfo=utc),'2026-12-06T21:05:00Z'))
+  self.assertTrue(m.searches_due(dt.datetime(2026,12,6,21,25,tzinfo=utc),'not a time'))
   seen=[]
   res={'results':[{'sport':'MMA','date':'2026-11-21','event':'UFC Fight Night: A vs B','winner':0,'method':'KO/TKO (knee)','fighters':[{'name':'John Mitchell'},{'name':'Loser'}]}]}
   def fetch(channel):raise ValueError('offline')

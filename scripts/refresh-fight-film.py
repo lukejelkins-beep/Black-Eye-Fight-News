@@ -573,10 +573,14 @@ def refresh_finish_clips(data,now=None,batch=fetch_data_api_batch,verify=verify_
  print('Finish clips: '+str(len(due))+' due, '+str(ok)+' confirmed for Australia')
  return ok
 
-def searches_due(now):
- """The job runs every 10 minutes (owner, 6 Dec 2026). Channel feeds and AU checks run every time; the up-to-48 channel
- searches run in the first 10 minutes of each half hour only, so YouTube's search pages are read no more often than before."""
- return now.minute%30<10
+SEARCH_EVERY=dt.timedelta(minutes=25)
+def searches_due(now,last=None):
+ """The job is scheduled every 10 minutes (owner, 6 Dec 2026). Channel feeds and AU checks run every time; the up-to-48 channel
+ searches run when the last search run (film['searchedAt']) is 25+ minutes old, so YouTube's search pages are read about
+ twice an hour. A clock-minute window did not work: GitHub ran the schedule about hourly at :25, so searches never ran."""
+ try:last=dt.datetime.fromisoformat(str(last).replace('Z','+00:00')) if last else None
+ except ValueError:last=None
+ return last is None or now-last>=SEARCH_EVERY
 
 if __name__=='__main__':
  film=json.loads(FILM.read_text())
@@ -584,7 +588,10 @@ if __name__=='__main__':
  before=json.dumps((film,results),sort_keys=True,ensure_ascii=False)
  try:extra=ufc_finish_rows(json.loads(METRICS.read_text()))
  except (OSError,ValueError):extra=[]
- refresh(film,results,searches=searches_due(dt.datetime.now(dt.timezone.utc)),extra=extra)
+ now=dt.datetime.now(dt.timezone.utc)
+ due=searches_due(now,film.get('searchedAt'))
+ refresh(film,results,searches=due,extra=extra)
+ if due:film['searchedAt']=now.isoformat(timespec='seconds').replace('+00:00','Z')
  if json.dumps((film,results),sort_keys=True,ensure_ascii=False)!=before:
   FILM.write_text(json.dumps(film,ensure_ascii=False,indent=2)+'\n')
   RESULTS.write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')
