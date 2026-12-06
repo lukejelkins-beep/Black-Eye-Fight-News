@@ -84,3 +84,60 @@
 .hof-matchup a{display:inline-block;padding:12px 0;margin:-12px 0}
 @media(min-width:900px){.hof-fights{display:grid;grid-template-columns:repeat(2,1fr)}.hof-fights li:nth-child(2){border-top:0}.hof-fights li:nth-child(odd){border-right:1px solid #e1e6ec}}
 .hof-rec{white-space:nowrap}
+
+/* Record wall and On course (owner, 6 Dec 2026: "more visual"). Dark record tiles, big Oswald numbers, cut-outs. */
+.hof-records{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.hof-records{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.hof-records{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hof-record{background:var(--fh-ink);color:#fff;border-radius:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:16px 8px 0 16px;overflow:hidden;min-height:136px}
+.hof-record.is-nopic{padding-bottom:16px;padding-right:16px}
+.hof-record-body{display:flex;flex-direction:column;gap:4px;min-width:0;padding-bottom:16px}
+.hof-record.is-nopic .hof-record-body{padding-bottom:0}
+.hof-record-num{font:700 48px/1 Oswald,sans-serif}
+.hof-record-name{font:700 17px/1.2 Oswald,sans-serif;color:#fff;min-height:24px}
+.hof-record-note{font-size:12px;color:#bec5cc}
+.hof-record .hof-record-face{width:96px;height:120px;flex:none}
+.hof-course{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.hof-course{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.hof-course{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hof-course-card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(20,24,28,.08);overflow:hidden;display:flex;align-items:flex-end;gap:12px;padding:12px 12px 0 0}
+.hof-course-card.is-nopic{padding-left:12px}
+.hof-course-pic{display:block;flex:none}
+.hof-course .hof-course-face{width:96px;height:120px}
+.hof-course-body{padding-bottom:12px;display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.hof-course-card .hof-card-name{overflow-wrap:anywhere}
+.hof-meter{position:relative;display:block;height:8px;border-radius:4px;background:var(--fh-sand);margin-top:4px}
+.hof-meter i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--fh-red)}
+.hof-meter s{position:absolute;top:-3px;width:2px;height:14px;background:var(--fh-ink)}
+.hof-course-score{font-size:12px;color:var(--fh-mute)}
+.hof-course-score b{font:700 20px/1 Oswald,sans-serif;color:var(--fh-ink);margin-right:2px}
+.hof-more{margin-top:12px}
+.hof-more summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:700;padding:0 14px;border:1px solid #c9ced4;border-radius:8px;background:#fff;margin-bottom:12px}
+
+/* Featured legend band (owner, 6 Dec 2026): one full-width action photo in the dark band, big Oswald numbers.
+   The only gradient is the scrim inside the dark band, to keep white text readable over the photo. */
+.hof-feat{position:relative;margin:16px 0 0;background:var(--fh-ink);color:#fff;overflow:hidden;
+ box-shadow:0 0 0 100vmax var(--fh-ink);clip-path:inset(0 -100vmax)}
+.hof-feat img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hof-feat-body{display:flex;flex-direction:column;gap:6px;padding:16px}
+.hof-feat-tag{font:700 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--fh-red);
+ align-self:flex-start;padding:6px 8px;border-radius:4px}
+.hof-feat-name{font:700 36px/1.05 Oswald,sans-serif;color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.hof-feat-stats{display:flex;flex-wrap:wrap;gap:12px 24px}
+.hof-feat-stat{display:flex;flex-direction:column;font-size:12px;color:#bec5cc}
+.hof-feat-stat b{font:700 32px/1 Oswald,sans-serif;color:#fff}
+.hof-credit{font-size:12px;color:#bec5cc}
+@media(min-width:900px){
+ .hof-feat img{aspect-ratio:21/9}
+ .hof-feat-body{position:absolute;left:0;right:0;bottom:0;padding:48px 24px 20px;
+  background:linear-gradient(to top,rgba(20,24,28,.92),rgba(20,24,28,0))}
+ .hof-feat-name{font-size:56px}
+ .hof-feat-stat b{font-size:44px}
+}
+
+/* Action photo across the top of a class card; the cut-out and numbers sit below it as before. */
+.hof-card.has-action{grid-template-rows:auto auto}
+.hof-card-action{grid-column:1/-1;position:relative;display:block;margin:-12px -12px 0 0;background:var(--fh-ink)}
+.hof-card.is-nopic .hof-card-action{margin-left:-12px}
+.hof-card-action img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hof-card-action .hof-credit{position:absolute;right:8px;bottom:6px;color:#fff;background:rgba(20,24,28,.7);padding:2px 6px;border-radius:4px}
