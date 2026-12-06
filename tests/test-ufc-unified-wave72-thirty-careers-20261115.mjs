@@ -210,7 +210,7 @@ for(const [slug,x] of Object.entries(cases)){
   assert.equal(approved.has(slug),true);
   const proof=register[slug],profile=profiles[slug];
   assert.ok(proof&&profile,'retain canonical source proof and cached fighter');
-  const history=profile.recentHistory.filter(b=>b.promotion==='ufc');
+  const history=profile.recentHistory.filter(b=>b.promotion==='ufc'&&b.date<=approval.rosterAsOf);
   assert.equal(proof.scope,'complete_official_ufc_career');
   assert.equal(proof.sourceCoverageAttested,true);
   assert.equal(proof.verificationMethod,'full_official_ufc_fight_listing_crosscheck');
@@ -254,7 +254,7 @@ for(const [slug,x] of Object.entries(cases)){
 test('wave72: all thirty source histories must fail closed if one fight is removed',()=>{
  for(const slug of Object.keys(cases)){
   const proof=register[slug],profile=profiles[slug];
-  const history=profile.recentHistory.filter(h=>h.promotion==='ufc');
+  const history=profile.recentHistory.filter(h=>h.promotion==='ufc'&&h.date<=approval.rosterAsOf);
   const check=p=>evaluateCareerEvidence(profile,history,
     history.map(h=>h.date).sort().at(-1),'2026-11-15',p,rich.bouts,
     approval.rosterAsOf).independentlyVerified;

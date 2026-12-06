@@ -4,8 +4,9 @@ const read=f=>JSON.parse(readFileSync(new URL('../data/'+f,import.meta.url),'utf
 const source=read('ufc-unified-wave59-santos-brener-prado-source-review-20261115.json');
 const register=read('ufc-independent-full-career-verification.json').fighters,roster=read('ufc-36-month-roster-approval.json'),census=read('ufc-36-month-candidates.json'),profiles=read('ufcalendar-fighter-research.json').profiles,cache=read('ufcalendar-rich-progress.json');
 const normalizeName=s=>String(s||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
-const history=slug=>profiles[slug].recentHistory.filter(h=>h.promotion==='ufc'&&h.boutId&&!/contender series|road to ufc|\\bdwcs\\b/i.test(cache.bouts[h.boutId]?.event||''));
-const gate=(slug,e)=>evaluateCareerEvidence(profiles[slug],history(slug),census.fighters.find(x=>x.slug===slug)?.lastUfcFight,roster.rosterAsOf,e,cache.bouts).independentlyVerified;
+// Certified careers are judged up to the owner-approved roster cutoff; fights after it are rolled forward by the weekly rolling certification, not here.
+const history=slug=>profiles[slug].recentHistory.filter(h=>h.promotion==='ufc'&&h.date<=roster.rosterAsOf&&h.boutId&&!/contender series|road to ufc|\\bdwcs\\b/i.test(cache.bouts[h.boutId]?.event||''));
+const gate=(slug,e)=>evaluateCareerEvidence(profiles[slug],history(slug),history(slug).map(x=>x.date).sort().at(-1),roster.rosterAsOf,e,cache.bouts).independentlyVerified;
 test('wave59 21 complete seven-bout UFC source/native histories: independent athlete ID, opponent/corner/winner/date/round proof',()=>{
  assert.equal(source.certificationGranted,false);assert.equal(Object.keys(source.fighters).length,3);
  assert.equal(new Set(Object.values(source.fighters).flatMap(x=>x.bouts.map(b=>b.nativeBoutId))).size,21);
