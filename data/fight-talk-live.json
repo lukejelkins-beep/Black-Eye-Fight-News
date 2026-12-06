@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-06T19:09:46.637Z",
-  "checkedAt": "2026-12-06T19:09:46.637Z",
-  "updatedAt": "2026-12-06T17:20:41.611Z",
+  "attemptedAt": "2026-12-06T21:02:35.268Z",
+  "checkedAt": "2026-12-06T21:02:35.268Z",
+  "updatedAt": "2026-12-06T20:01:42Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 3,
+  "sourcesChecked": 4,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 3,
+      "checked": 4,
       "failed": 0,
-      "configured": 3,
-      "message": "3 of 3 scheduled sources checked."
+      "configured": 4,
+      "message": "4 of 4 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 18,
+      "configured": 27,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 53,
+      "configured": 39,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 0,
+      "configured": 2,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,21 +55,94 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 1,
+    "batchIndex": 3,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 53,
-      "X": 18,
-      "Bluesky": 3,
-      "Threads": 10
+      "Threads": 12,
+      "X": 27,
+      "Instagram": 39,
+      "Bluesky": 4,
+      "Reddit": 2
     },
-    "directlyChecked": 3,
+    "directlyChecked": 4,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3zmdzg7ob2l",
+      "cid": "bafyreiadqz247aycny5dfl5lmwwium7q363gouxbfacl6qrajxiy5fth2m",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Watch Cristiano Ronaldo’s unhappy reaction to controversial decision at UFC Saudi Arabia",
+      "postedAt": "2026-12-06T20:01:42Z",
+      "date": "7 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3zmdzg7ob2l",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3zj2zbmnu2u",
+      "cid": "bafyreieaco3ckjf5vc7k5qzm6nxqra2wkmygohg7vy3lp27u3st752cmgq",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Charles Oliveira breaks down in tears as he discusses teammate’s death ahead of UFC 335",
+      "postedAt": "2026-12-06T19:02:58Z",
+      "date": "7 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3zj2zbmnu2u",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3zfs7x5w72l",
+      "cid": "bafyreihrbddjmqiif2yydrlgnbguhzfje25phaubjtavloe2amhmiskkw4",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "UFC Saudi Arabia star hospitalized after TKO loss as fans tell him to retire due to years of damage",
+      "postedAt": "2026-12-06T18:04:22Z",
+      "date": "7 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3zfs7x5w72l",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n3zde4bkr22i",
       "cid": "bafyreidvzns5fsdyzgpf4j7ll7exx6cqiclsikrx7kyiankxtoxkzzqff4",
@@ -92,6 +165,54 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-06T17:57:50.756Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3zcats5mp2i",
+      "cid": "bafyreig4wzbfwinzejvdjkmgin3rainbkqzzvza4v5uwnx3t3h3kimcsnm",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Paulo Costa reacts to ‘broken’ ex-rival Israel Adesanya losing to someone he beat in the UFC",
+      "postedAt": "2026-12-06T17:00:58Z",
+      "date": "7 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3zcats5mp2i",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 2,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3z6yanl422l",
+      "cid": "bafyreicyxt7424iodgzsbss2np6f5vk3evayon37o2nu3wchox6kbnqloi",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Ian Machado Garry pleads with UFC to sign the only other fighter to beat Yaroslav Amosov",
+      "postedAt": "2026-12-06T16:02:28Z",
+      "date": "7 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3z6yanl422l",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -164,6 +285,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-06T17:57:50.756Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3z3qhlsdt2l",
+      "cid": "bafyreig7pn3wzy7e2w5magsvqnyzmaqychujstlgjisthjvozg2p6vmo7q",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "UFC Saudi Arabia loser calls out referee with claim that he cost him a win in close fight",
+      "postedAt": "2026-12-06T15:04:25Z",
+      "date": "7 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3z3qhlsdt2l",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -283,7 +428,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -331,7 +476,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -379,7 +524,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -475,31 +620,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3xwukuz242s",
-      "cid": "bafyreialwn5djtrqk7nzwunduxube6fjk4cifeqcoaocrl7kx7p57ka2ze",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Three times Cristiano Ronaldo stole the show during UFC Saudi Arabia",
-      "postedAt": "2026-12-06T04:04:35Z",
-      "date": "6 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3xwukuz242s",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -524,30 +645,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-06T15:59:26.326Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3xq5xsmdt22",
-      "cid": "bafyreigwbdsvdqc7c6hvklsop7rcujqmyozketsf3tvj6mpmwxmqm54pqe",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Paddy Pimblett dismisses fans criticizing Luke Riley’s win in fight reaction: ‘Haven’t got a clue’",
-      "postedAt": "2026-12-06T02:04:34Z",
-      "date": "6 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3xq5xsmdt22",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -599,54 +696,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3xg4obchx2i",
-      "cid": "bafyreice6x4cgtarvterjvqvb4pz4bas3bixkphpunty7mvt3m4bx3smyi",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "‘Levels’… Islam Makhachev sends message to Ian Machado Garry after UFC Saudi Arabia win",
-      "postedAt": "2026-12-05T23:04:53Z",
-      "date": "6 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3xg4obchx2i",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3xcmdbzlj2v",
-      "cid": "bafyreia7mfttre7flnxt5d2awdo5zivcdg3j6663pfrdensog2x5p7xlju",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "20-year-old prodigy Zhulien Rikov wins Fighter of the Year award after going 3-0 in one night",
-      "postedAt": "2026-12-05T22:02:03Z",
-      "date": "6 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3xcmdbzlj2v",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n3xcirb32r2z",
       "cid": "bafyreifzaddhoge2nvkbms6rhwu7jsnx7iz2j5h6fbpofyfvtbvwan4bri",
       "platform": "Bluesky",
@@ -668,30 +717,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-06T15:59:26.326Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3xbuss5s22l",
-      "cid": "bafyreie56vskw46youmski3lu4unazzpeme27k4sikuk2pzwp4uqapydbm",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Israel Adesanya vs. Roman Kopylov result: Legend’s losing streak continues at UFC Saudi Arabia",
-      "postedAt": "2026-12-05T21:48:54Z",
-      "date": "6 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3xbuss5s22l",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -764,30 +789,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-06T15:59:26.326Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3x7drusfr2c",
-      "cid": "bafyreig3z5v22emb2scmtkao23mymcspxrytxikghrph4gl55qzlw6rkra",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Ian Machado Garry vs. Yaroslav Amosov: UFC Saudi Arabia co-main even result",
-      "postedAt": "2026-12-05T21:03:36Z",
-      "date": "6 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3x7drusfr2c",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1411,7 +1412,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1819,7 +1820,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1891,7 +1892,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1915,7 +1916,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1939,7 +1940,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1963,7 +1964,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1987,7 +1988,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -2479,7 +2480,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-06T15:00:37.633Z",
+      "engagementCheckedAt": "2026-12-06T21:02:35.268Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
