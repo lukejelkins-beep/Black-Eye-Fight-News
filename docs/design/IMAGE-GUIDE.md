@@ -38,6 +38,7 @@ The owner stated on 2026-11-22 that **every image held in this repository is app
 | Boxer photos from Getty Images (2026-12-02) | 486 crops (162 boxers × 3) and 115 cut-outs | `assets/img/boxing/`, `assets/img/boxing-cutouts/` | `data/boxing-image-register.json` (`rights: owner-approved Getty`, credit `Getty Images / <photographer>`, owner attestation on each row) | owner, 2026-12-02: owner-approved Getty Images, watermarked comps accepted. Every photo carries the faint Getty watermark. Staged as `getty-boxers-20261202` and `getty-boxers-round2-20261202`, registered by `photo-runner.py approve` |
 | Event posters | 100 (2026-11-24) | `assets/img/posters/` | `data/poster-register.json`, finds in `data/poster-intake.json` | `owner-cleared`, official promotional posters; owner attestation of 2026-11-24 for new finds |
 | Sumo JSA portraits, heads and cutouts | 478 (190 rikishi) | `assets/sumo-photos/` | `data/sumo/approved-photos.json` | `approved: true`, owner's attested JSA permission (2026-11-16) |
+| UFC knockout clips and stills (2026-12-06) | 200 (100 silent MP4 clips, about 41 MB, and 100 WebP stills, about 2.5 MB) | `assets/img/ufc-ko/` | `data/ufc-ko-clips.json` | `owner-cleared`, credit UFC. Cut from the UFC's own YouTube upload "BEST UFC KNOCKOUTS" (ZoddiQyy3BE), which the owner supplied; owner, 2026-12-06, confirmed BEFN may cut and host this footage |
 | Sumo kimarite clips and posters | 31 | `assets/sumo-kimarite/` | `data/sumo/kimarite-media.json` (`clips`) | NHK permission confirmed by the owner |
 | JSA kimarite stills | 82 | `assets/sumo-kimarite/jsa/` | `data/sumo/kimarite-media.json` (`jsaPhotos`) | `owner-cleared` (added 2026-11-22; had no record before) |
 | Sumo country landmarks | 4 | `assets/sumo-landmarks/` (Sumo preview branch) | `data/sumo/landmarks.json` | `approved: true`, owner 2026-11-22 |
@@ -168,3 +169,14 @@ Owner, 2026-12-01: "I have tapology and sherdog rights to all Images on those si
 
 ## Boxing: Wikipedia lead photos (added 2026-12-02)
 Owner, 2026-12-02: "I approve both", extending the 2026-12-01 Wikipedia approval to boxing. `scripts/boxing-wikipedia-photos.py` takes the lead image of the boxer's English Wikipedia article whatever its licence or size (under 400 px marked `lowRes`); the article must be about a boxer. Run from the Mac (`scripts/find-missing-photos-mac.sh`), staged with `photo-runner.py drop --sport boxing`, approved after the owner's look at the contact sheet.
+
+## UFC knockout clips (added 2026-12-06)
+
+The owner supplied the UFC's own YouTube compilation "BEST UFC KNOCKOUTS" (video ZoddiQyy3BE, 100 knockouts, 2 h 28 min) and confirmed on 2026-12-06 that BEFN may cut and host this footage. The source video is never committed.
+
+- Every bout was named from the video's chapter list and checked against `data/ko-tko-classifications.json` or Wikipedia; seven chapters whose names were unclear (rematches, and chapter 95, which is Poirier's 2021 win over McGregor, not their 2014 bout) were confirmed from the frames.
+- Each clip is 5 to 8 seconds around the finish, usually the replay, which is the clearer angle. Crop `1440:810:240:135` from the 1080p source removes the broadcaster bug and the scorebug; 640 px wide, 24 fps, H.264, no sound, `+faststart`. The still is the frame at 60% of the clip, WebP quality 78.
+- Every clip and still was checked by eye on contact sheets; four cuts that missed the finish (chapters 83, 89, 92, 98) were recut.
+- `data/ufc-ko-clips.json` holds one row per clip: bout facts, both slugs, technique, the source chapter and cut, and the planned placements. Every winner slug has a profile under `data/ufc-stats/fighters/` or `departed/`.
+- Playback (owner, 2026-12-06): play once, silent, when the clip scrolls into view, stop on the still, replay on tap. With `prefers-reduced-motion` show the still only, with a play control.
+

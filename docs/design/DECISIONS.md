@@ -2,6 +2,14 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-06 — UFC knockout clips: MP4 with a still, play once then tap to replay
+
+Owner, 6 Dec 2026, on the decision card for the 100-knockout video: "MP4, still + tap to play", which also confirmed that BEFN may cut and host this UFC footage; then, in their own words, "Or can it autoplay once then stop and play if tapped again". So each clip is a silent MP4 with a WebP still: it plays once when it scrolls into view, stops on the still, and replays when tapped. With `prefers-reduced-motion` it shows the still only. This is the one motion the owner has approved for these clips; nothing loops.
+
+- Files: 100 clips and 100 stills in `assets/img/ufc-ko/` (about 44 MB), register `data/ufc-ko-clips.json`, rights row and method in IMAGE-GUIDE.md. GIF was ruled out: about 2 MB each against 0.4 MB for MP4.
+- Planned placements, each still to be built: profile KO reel or signature finish, Analysis finishing techniques, results and fight-history rows, Year in Review KO of the Year, Hall of Fame tiles (with the Hall of Fame work, not separately).
+- The build is about 375 MB on main and 419 MB with these clips, over the 410 MB tripwire, so `tests/test-build-site.mjs` now allows 540 MB (about 30% headroom, as before).
+
 ## 2026-12-05 — UFC Hall of Fame: two tiers; Year in Review: 2025 and 2026 first
 
 Owner, 5 Dec 2026, on selectors in the planning thread: the Hall of Fame shows **both** the official UFC Hall of Fame and a **BEFN Greats** tier ranked by BEFN's own career score; the Year in Review starts with a **2025 and 2026 pilot** and then works backwards; Fight, KO and Submission of the Year are **BEFN picks by a set rule that the owner approves** before they go live; build **Hall of Fame data first**, as a data-only PR, no public page yet.
