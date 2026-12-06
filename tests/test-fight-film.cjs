@@ -172,6 +172,9 @@ assert.deepStrictEqual([rc.kind, rc.video.title], ['highlights', 'HIGHLIGHTS! | 
 assert.strictEqual(F.clipForResult(bout('Tiah Mai Ayton', 'Tori-Ellis Willetts', 'unanimous decision'), rlist).kind, 'full');
 assert.strictEqual(F.clipForResult(bout('Old Name', 'Other Name', 'KO', '2026-11-22'), rlist), null, 'outside the 14-day window');
 assert.strictEqual(F.clipForResult(bout('Someone Else', 'Dan Garber', 'KO'), rlist), null, 'the finish must name the winner');
+// Analysis reuses the tile with the bout as its caption (owner, 6 Dec 2026).
+const named = F.tile(videos[3], { name: 'E Winner', meta: 'Stopped F · round 2' });
+assert(/class="ff-card ff-c-tile"/.test(named) && /ff-tile-name">E Winner</.test(named) && /ff-tile-meta">Stopped F · round 2</.test(named) && /data-ff-play="vid00000004"/.test(named));
 // The player is the privacy-enhanced one and is only built on tap.
 assert(src.includes("'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1"));
 assert(src.includes("'autoplay; encrypted-media; picture-in-picture'") && src.includes("'allowfullscreen'"));

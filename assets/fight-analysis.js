@@ -412,24 +412,25 @@
       return '<section class="sov-blk fa-ended-strip">' + head('How fights ended', e.total + ' MMA results, last two weeks · ' + Math.round(inside / e.total * 100) + '% inside the distance') +
         '<div class="fa-stack" role="img" aria-label="' + esc(parts.map(x => x[1] + ' ' + x[0]).join(', ')) + '">' + parts.map(x => '<i class="' + x[2] + '" style="width:' + (x[0] / e.total * 100).toFixed(1) + '%"></i>').join('') + '</div>' +
         '<ul class="fa-legend">' + parts.map(x => '<li><i class="' + x[2] + '"></i>' + x[1] + ' <b>' + x[0] + '</b></li>').join('') + '</ul>' +
-        (e.stoppages.length ? '<div class="fa-stops"><span class="sov-ev">Latest stoppages</span><div class="fa-stop-grid">' + e.stoppages.map(s => stopHTML(H, s)).join('') + '</div></div>' : '') + '</section>';
+        finishesHTML(H, e) + '</section>';
     }
     const bar = (n, label, cls) => '<div class="fa-bar"><span>' + label + '</span><i class="' + cls + '" style="width:' + (n / e.total * 100).toFixed(1) + '%"></i><b>' + n + '</b></div>';
     return '<section class="sov-blk">' + head('How fights ended', 'All ' + e.total + ' ' + (sport === 'mma' ? 'MMA' : 'boxing') + ' results BEFN holds from the last two weeks') +
       '<div class="fa-bars">' + bar(e.ko, 'KO / TKO', 'is-ko') + (sport === 'mma' ? bar(e.sub, 'Submission', 'is-sub') : '') + bar(e.dec, 'Decision', 'is-dec') + bar(e.other, 'Draw, no contest, other', 'is-oth') +
       '<p class="sov-sub fa-note">' + Math.round(inside / e.total * 100) + '% ended inside the distance.</p></div>' +
-      (e.stoppages.length ? '<div class="fa-stops"><span class="sov-ev">Latest stoppages</span><div class="fa-stop-grid">' + e.stoppages.map(s => stopHTML(H, s)).join('') + '</div></div>' : '') + '</section>';
+      finishesHTML(H, e) + '</section>';
   }
-  function stopHTML(H, s) {
-    const line = '<b class="befn-nm">' + esc(s.winner) + '</b> stopped <span class="befn-nm">' + esc(s.loser) + '</span>' + (s.round ? ' in round ' + s.round : '');
-    const v = s.clip;
-    if (!v) return '<div class="fa-stop">' + H.face(s.winner, 'is-xs') + '<span>' + line + '</span></div>';
-    const id = root.FightFilm && root.FightFilm.youtubeId ? root.FightFilm.youtubeId(v.url) : '';
-    const thumb = '<img src="' + esc(v.thumbnail) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="fa-play" aria-hidden="true">▶</span>';
-    const meta = esc([v.publisher || 'Publisher', fmt(v.date)].filter(Boolean).join(' · '));
-    const media = id ? '<button type="button" class="fa-vid" data-fa-play="' + esc(id) + '" data-fa-title="' + esc(v.title) + '" aria-label="Play: ' + esc(v.title) + '">' + thumb + '</button>'
-      : '<a class="fa-vid" href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer" aria-label="Watch on ' + esc(v.publisher || 'the publisher') + ': ' + esc(v.title) + '">' + thumb + '</a>';
-    return '<div class="fa-stop has-video">' + media + '<span class="fa-stop-cap">' + line + '<small>' + meta + '</small></span></div>';
+  /* Latest finishes as Fight film tiles (tall, the clip's own picture, plays in place), then the stoppages without a clip as plain lines. */
+  function finishesHTML(H, e) {
+    const F = root.FightFilm, tiles = (e.tiles || []).filter(t => t && t.v);
+    const rest = (e.stoppages || []).filter(s => !s.clip);
+    const tileBlock = tiles.length && F && F.tile
+      ? '<div class="fa-fin"><div class="fa-fin-head"><span class="sov-ev">Latest finishes</span><a class="fa-fin-all" href="#highlights">All fight film</a></div>' +
+        '<div class="ff ff-inline"><div class="ff-tiles">' + tiles.map(t => F.tile(t.v, { name: t.name, meta: t.meta })).join('') + '</div></div></div>'
+      : '';
+    const lines = rest.length ? '<div class="fa-stops"><span class="sov-ev">' + (tileBlock ? 'Other stoppages' : 'Latest stoppages') + '</span><ul class="fa-stop-lines">' +
+      rest.map(s => '<li><b class="befn-nm">' + esc(s.winner) + '</b> stopped <span class="befn-nm">' + esc(s.loser) + '</span>' + (s.round ? ' in round ' + s.round : '') + '</li>').join('') + '</ul></div>' : '';
+    return tileBlock + lines;
   }
   function defencesHTML(H, list) {
     if (!list.length) return '';
@@ -468,9 +469,19 @@
   /* Where the local portrait for a name lives ('' when BEFN holds none). */
   const portraitOf = ctx => ctx.portrait || (n => root.BEFNLocalImages ? root.BEFNLocalImages.url(n, 'portrait') : '');
   const regsOf = (ctx, sport) => ({ fullbody: ctx.fullbody && ctx.fullbody.cutouts, cutouts: ((sport === 'boxing' ? ctx.boxingCutouts : ctx.ufcCutouts) || {}).cutouts });
+  const TILE_MAX = 6;
   function withClips(e, ctx, sport) {
     const clips = root.FightFilm && root.FightFilm.pool && ctx.film ? root.FightFilm.pool(ctx.film, sport, ctx.now, { shorts: true }) : [];
-    e.stoppages = stoppageClips(e.stoppages, clips); return e;
+    e.stoppages = stoppageClips(e.stoppages, clips);
+    /* Finish tiles (owner, 6 Dec 2026: "more modern looking like the fight film area with recent shorts of the finishes"): the stoppages
+       that have their finish clip lead, named by the bout, then the film feed's other recent finishes (FightFilm.recentFinishes: the finish
+       itself, Shorts included, last two weeks), newest first. Stoppages with no clip stay as a line of text. */
+    const F = root.FightFilm, own = e.stoppages.filter(s => s.clip);
+    const seen = new Set(own.map(s => s.clip));
+    const more = F && F.recentFinishes ? F.recentFinishes(clips, ctx.now).filter(v => !seen.has(v)) : [];
+    e.tiles = own.map(s => ({ v: s.clip, name: s.winner, meta: 'Stopped ' + surname(s.loser) + (s.round ? ' · round ' + s.round : '') }))
+      .concat(more.map(v => ({ v }))).slice(0, TILE_MAX);
+    return e;
   }
   function boxingPage(ctx) {
     const H = helpers(), D = ctx.data || {}, now = ctx.now;
@@ -587,16 +598,6 @@
       Promise.all(pageNeeds(kind).map(get)).then(() => { if (m.isConnected) render(m); });
     });
   }
-  function play(btn) {
-    const id = btn.getAttribute('data-fa-play'); if (!/^[\w-]{11}$/.test(id || '')) return;
-    const d = root.document, frame = d.createElement('iframe'), box = d.createElement('div');
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-    frame.title = btn.getAttribute('data-fa-title') || 'YouTube video';
-    frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture'); frame.setAttribute('allowfullscreen', '');
-    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    box.className = 'fa-vid fa-player'; box.appendChild(frame); btn.replaceWith(box); frame.focus();
-  }
-  if (typeof document !== 'undefined') document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-fa-play]'); if (t && t.closest('.fa')) { e.preventDefault(); play(t); } });
   const api = { technique, stoppageClips, titleGrid, titleFights, recent, ended, zerosEnded, defences, titleRecords, titleRecordsHTML, boxingPage, mmaTop, methodKind,
     divisionRank, figureFor, nextTitleFight, titleCareer, mmaSlides, boxingSlides, carouselHTML, champStripHTML, mmaChampTiles, resultChip, resultWords };
   if (typeof module === 'object' && module.exports) module.exports = api;
