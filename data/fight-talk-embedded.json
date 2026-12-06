@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-06T11:38:28.874Z",
-  "checkedAt": "2026-12-06T11:38:28.874Z",
+  "attemptedAt": "2026-12-06T12:38:25.751Z",
+  "checkedAt": "2026-12-06T12:38:25.751Z",
   "windowDays": 28,
-  "articlesChecked": 30,
+  "articlesChecked": 29,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
   "rssArticleCandidates": 38,
-  "publisherSourcesConfigured": 33,
-  "linksFound": 10,
-  "newEmbedsVerified": 0,
+  "publisherSourcesConfigured": 32,
+  "linksFound": 15,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -18,6 +18,25 @@
   "curatedRejected": 0,
   "curatedPublisherLinked": 0,
   "posts": [
+    {
+      "type": "post",
+      "platform": "Instagram",
+      "sport": "boxing",
+      "name": "Original Instagram post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-12-06T08:58:11.000Z",
+      "discoveredAt": "2026-12-06T12:38:25.751Z",
+      "sourcePublisher": "Boxing News",
+      "evidenceUrl": "https://boxingnewsonline.net/news/anthony-joshua-on-dubois-power/",
+      "summary": "Original social post linked in Boxing News coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://www.instagram.com/reel/DgiGPMfBsbX/"
+    },
     {
       "type": "post",
       "platform": "Instagram",
@@ -2302,25 +2321,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/DgNhGHQo4-i/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-11-27T01:00:00+00:00",
-      "discoveredAt": "2026-11-27T02:43:47.001Z",
-      "sourcePublisher": "MMA Fighting",
-      "evidenceUrl": "https://www.mmafighting.com/ufc/523451/mma-community-celebrates-thanksgiving-2026",
-      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/reel/DgOEs4cyLN6/"
     }
   ],
   "seenOriginals": [
@@ -4279,6 +4279,10 @@
     {
       "url": "https://x.com/ufc/status/2128492195791720865",
       "firstSeen": "2026-12-06T07:59:59.791Z"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgiGPMfBsbX/",
+      "firstSeen": "2026-12-06T12:38:25.751Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
