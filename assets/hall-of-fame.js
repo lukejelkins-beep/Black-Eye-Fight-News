@@ -15,7 +15,7 @@
   ["pioneer","Pioneer wing","Fighters who built the sport in its early years"],
   ["fight","Fight wing","The greatest fights in UFC history"],
   ["contributor","Contributors","The people behind the scenes"]];
- const st={data:null,loading:false,tab:"befn"};
+ const st={data:null,loading:false,tab:"befn",pick:null};
  const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const url=slug=>"#fighter/ufc--"+encodeURIComponent(slug);
  const yr=d=>d?String(d).slice(0,4):"";
@@ -94,9 +94,22 @@
     '<span class="hof-meter" role="img" aria-label="Career score '+n1(e.score)+', class line '+n1(line)+'"><i style="width:'+pct(e.score)+'"></i><s style="left:'+pct(line)+'"></s></span>'+
     '<span class="hof-course-score"><b>'+n1(e.score)+'</b> career score</span></div></li>').join("")+"</ol>";
  }
+ // Featured legend band (owner, 6 Dec 2026): one large action photo with the fighter's big numbers. A different
+ // feature on each visit, picked once per page load; nothing moves on the page (DIRECTION.md motion rule).
+ function featureHTML(list){
+  if(!list||!list.length)return "";
+  if(st.pick==null)st.pick=Math.floor(Math.random()*list.length);
+  const f=list[st.pick%list.length],stat=(v,t)=>'<span class="hof-feat-stat"><b>'+v+"</b>"+t+"</span>";
+  const tag=f.onCourse?"On course":"BEFN Greats #"+f.rank;
+  return '<figure class="hof-feat"><img src="'+esc(f.src)+'" width="'+(f.width|0)+'" height="'+(f.height|0)+'" alt="'+esc(f.caption||f.name)+'" style="object-position:'+esc(f.focus||"50% 30%")+'" decoding="async" fetchpriority="high">'+
+   '<figcaption class="hof-feat-body"><span class="hof-feat-tag">'+esc(tag)+'</span><a class="hof-feat-name" href="'+url(f.slug)+'">'+esc(f.name)+"</a>"+
+   '<span class="hof-feat-stats">'+stat(n1(f.score),"career score")+(f.reigns?stat(f.defences,f.defences===1?"title defence":"title defences")+stat(fmt(f.days),"days as champion"):"")+
+   stat(esc(String(f.ufcRecord).replace("-","–")),"UFC record")+"</span>"+
+   '<small class="hof-credit">'+esc(f.caption?f.caption+". ":"")+"Photo: "+esc(f.credit||"UFC")+"</small></figcaption></figure>";
+ }
  function befnHTML(g){
   const d=st.data;
-  return '<section class="hof-band">'+heroHTML(g.class.slice(0,5))+'</section>'+recordsHTML(d.records)+
+  return featureHTML(d.features)+'<section class="hof-band">'+heroHTML(g.class.slice(0,5))+'</section>'+recordsHTML(d.records)+
    onCourseHTML(d.onCourse,g.line??(g.class[g.class.length-1]||{}).score??0)+
    '<section class="hof-sec"><h2>The rest of the class</h2><ol class="hof-grid" start="6">'+g.class.slice(5).map(cardHTML).join("")+"</ol></section>";
  }

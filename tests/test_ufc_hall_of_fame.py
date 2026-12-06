@@ -76,6 +76,16 @@ class HallOfFameTests(unittest.TestCase):
         self.assertEqual(recs['mostDaysChampion']['value'], 600)
         self.assertEqual(recs['mostWins']['value'], 2)
 
+    def test_features_need_a_file_and_a_listed_fighter(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'a.webp').write_bytes(b'x')
+            curated = [{'slug': 'alpha-one', 'src': 'a.webp'}, {'slug': 'alpha-one', 'src': 'missing.webp'},
+                       {'slug': 'nobody', 'src': 'a.webp'}, {'slug': 'active', 'src': 'a.webp'}]
+            got = m.features(self.out, curated, Path(tmp))
+        self.assertEqual([(f['slug'], f['onCourse']) for f in got], [('alpha-one', False), ('active', True)])
+        self.assertEqual(got[0]['rank'], 1)
+
     def test_bonus_counts(self):
         bouts = [{'bonuses': ['fight_of_the_night', 'performance_of_the_night'],
                   'fighters': [{'name': 'A B', 'result': 'W'}, {'name': 'C D', 'result': 'L'}]}]
@@ -91,6 +101,10 @@ class RepoDataTests(unittest.TestCase):
         self.assertEqual([e['rank'] for e in g['class']], list(range(1, g['classSize'] + 1)))
         wings = {r['wing'] for r in d['official']}
         self.assertEqual(wings, {'pioneer', 'modern', 'contributor', 'fight'})
+        root = Path(__file__).parents[1]
+        for f in d.get('features', []):
+            self.assertTrue((root / f['src']).is_file(), f['src'])
+            self.assertTrue(f.get('credit') and f.get('sourcePage'), f['slug'])
 
 
 if __name__ == '__main__':

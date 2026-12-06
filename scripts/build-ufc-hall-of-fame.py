@@ -38,6 +38,7 @@ STATS = ROOT / "data/ufc-stats"
 CHAMPIONS = ROOT / "data/ufc-former-champions.json"
 BONUSES = ROOT / "data/ufc-bonus-fights.json"
 CAREER_HIGHS = ROOT / "data/ufc-career-highs.json"
+FEATURES = ROOT / "data/ufc-hall-of-fame-features.json"
 
 CLASS_SIZE = 30
 NEXT_UP = 20
@@ -248,15 +249,33 @@ def records(files: dict[str, dict], champions: dict, bonuses: dict[str, int]) ->
     return out
 
 
+def features(out: dict, curated: list[dict], root: Path = ROOT) -> list[dict]:
+    """The featured legend band (owner, 6 Dec 2026: "The 5 large shots only"). Curated action photos, each tied to a
+    fighter in the class or On course and carrying its source and credit (docs/design/IMAGE-GUIDE.md). A photo whose
+    file is not in the repo, or whose fighter has left both lists, is dropped rather than shown broken."""
+    pool = {e["slug"]: e for e in out["befnGreats"]["class"] + out["onCourse"]}
+    kept = []
+    for c in curated:
+        e = pool.get(c.get("slug"))
+        if not e or not (root / c["src"]).is_file():
+            continue
+        f = e["facts"]
+        kept.append({**c, "name": e["name"], "rank": e.get("rank"), "score": e["score"], "onCourse": "rank" not in e,
+                     "division": e.get("division"), "ufcRecord": f["ufcRecord"], "reigns": f["reigns"],
+                     "defences": f["defences"], "days": f["days"], "championWins": len(f["championWins"])})
+    return kept
+
+
 def main() -> None:
     files = fighter_files(STATS)
     as_of = load(STATS / "alltime.json")["asOf"]
     out = build(load(OFFICIAL), files, load(CHAMPIONS)["champions"], bonus_counts(load(BONUSES)["fights"]),
                 load(CAREER_HIGHS)["fighters"], as_of)
+    out["features"] = features(out, load(FEATURES)["features"])
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     g = out["befnGreats"]
     print(f"official {len(out['official'])}, rated {g['rated']}, class {len(g['class'])}, on course "
-          f"{len(out['onCourse'])}, records {len(out['records'])} -> {OUT.relative_to(ROOT)}")
+          f"{len(out['onCourse'])}, records {len(out['records'])}, features {len(out['features'])} -> {OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

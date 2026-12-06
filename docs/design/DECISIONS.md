@@ -8,7 +8,8 @@ Owner, 6 Dec 2026: "I do think it could be a bit more visual"; wants action shot
 
 - Record wall: seven records from saved data (`records` in `data/ufc-hall-of-fame.json`), dark tiles with big Oswald numbers and the holder's standard cut-out.
 - On course: active fighters whose career score is at or above the class line (30th place), with a meter marking the line; nine shown, "Show all" for the rest.
-- Featured legend band with a full-width action photo: after the owner approves the pilot photos.
+- Featured legend band: the pilot found 12 usable UFC.com action shots for the top five, five of them large enough (1,600 px or more) for a full-width band. Owner chose "The 5 large shots only" (Jon Jones ×2, Georges St-Pierre, Anderson Silva, Demetrious Johnson); Randy Couture's were all too small. One photo per visit, picked at page load, no rotation on screen (motion rule). Curated in `data/ufc-hall-of-fame-features.json` with source and credit; a photo without its file is dropped, never shown broken.
+- Missing portraits: owner chose "Yes, do the headshots" for the 11 fighters with no standard cut-out (Rousey, Randleman, Pulver, Miletich, Sylvia, Maurice Smith, Severn, Rutten, Frye, Sakuraba, Kerr); they go through the cut-out pipeline and its by-eye check before use.
 
 ## 2026-12-05 — UFC Hall of Fame: two tiers; Year in Review: 2025 and 2026 first
 
