@@ -57,10 +57,17 @@
    '<span class="hof-hero-meta">'+esc(e.division||"")+" · "+esc(era(e))+'</span>'+
    '<span class="hof-hero-score"><b>'+n1(e.score)+'</b> career score</span></div></li>').join("")+"</ol>";
  }
+ // Action photo per class card (owner, 6 Dec 2026: "Action tile for all 30 in class"), from the curated list; the
+ // cut-out stays beside the name. A card without an approved photo keeps the plain layout.
+ function actionFor(slug){
+  const l=(st.data&&st.data.features)||[];
+  return l.find(f=>f.slug===slug&&f.use!=="band")||l.find(f=>f.slug===slug)||null;
+ }
  function cardHTML(e){
   const t=titles(e.facts);
-  const pic=has(e.slug);
-  return '<li class="hof-card'+(pic?"":" is-nopic")+'">'+(pic?'<a class="hof-card-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"s","hof-card-face")+'</a>':"")+
+  const pic=has(e.slug),act=actionFor(e.slug);
+  return '<li class="hof-card'+(pic?"":" is-nopic")+(act?" has-action":"")+'">'+
+   (act?'<a class="hof-card-action" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(act.src)+'" width="'+(act.width|0)+'" height="'+(act.height|0)+'" alt="" style="object-position:'+esc(act.focus||"50% 30%")+'" loading="lazy" decoding="async"><small class="hof-credit">Photo: '+esc(act.credit||"UFC")+"</small></a>":"")+(pic?'<a class="hof-card-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"s","hof-card-face")+'</a>':"")+
    '<div class="hof-card-body"><span class="hof-card-rank">'+e.rank+'</span>'+
    '<a class="hof-card-name" href="'+url(e.slug)+'">'+esc(e.name)+belt(e)+'</a>'+
    '<span class="fh-meta">'+esc(e.division||"")+" · "+esc(era(e))+' · <span class="hof-rec">'+esc(e.facts.ufcRecord.replace("-","–"))+' UFC</span></span>'+
@@ -96,16 +103,8 @@
  }
  // Featured legend band (owner, 6 Dec 2026): one large action photo with the fighter's big numbers. A different
  // feature on each visit, picked once per page load; nothing moves on the page (DIRECTION.md motion rule).
- // Iconic moments (owner, 6 Dec 2026: "a mixture of iconic action shots and headshots"): every curated action photo,
- // band-sized or not, as a row of tiles; scrolls sideways on phones, wraps into a grid on wide screens.
- function momentsHTML(list){
-  if(!list||list.length<2)return "";
-  return '<section class="hof-sec"><h2>Iconic moments</h2><ul class="hof-moments">'+list.map(f=>
-   '<li><a href="'+url(f.slug)+'"><img src="'+esc(f.src)+'" width="'+(f.width|0)+'" height="'+(f.height|0)+'" alt="'+esc(f.caption||f.name)+'" style="object-position:'+esc(f.focus||"50% 30%")+'" loading="lazy" decoding="async">'+
-   '<span class="hof-moment-body"><b>'+esc(f.name)+"</b>"+(f.caption?'<span class="fh-meta">'+esc(f.caption)+"</span>":"")+'<small class="hof-credit">Photo: '+esc(f.credit||"UFC")+"</small></span></a></li>").join("")+"</ul></section>";
- }
  function featureHTML(all){
-  const list=(all||[]).filter(f=>(f.width|0)>=1600);
+  const list=(all||[]).filter(f=>f.use==="band"||(!f.use&&(f.width|0)>=1600));
   if(!list.length)return "";
   if(st.pick==null)st.pick=Math.floor(Math.random()*list.length);
   const f=list[st.pick%list.length],stat=(v,t)=>'<span class="hof-feat-stat"><b>'+v+"</b>"+t+"</span>";
@@ -118,7 +117,7 @@
  }
  function befnHTML(g){
   const d=st.data;
-  return featureHTML(d.features)+'<section class="hof-band">'+heroHTML(g.class.slice(0,5))+'</section>'+momentsHTML(d.features)+recordsHTML(d.records)+
+  return featureHTML(d.features)+'<section class="hof-band">'+heroHTML(g.class.slice(0,5))+'</section>'+recordsHTML(d.records)+
    onCourseHTML(d.onCourse,g.line??(g.class[g.class.length-1]||{}).score??0)+
    '<section class="hof-sec"><h2>The rest of the class</h2><ol class="hof-grid" start="6">'+g.class.slice(5).map(cardHTML).join("")+"</ol></section>";
  }

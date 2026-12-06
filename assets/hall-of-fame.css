@@ -135,12 +135,9 @@
  .hof-feat-stat b{font-size:44px}
 }
 
-/* Iconic moments: action-photo tiles, white cards with 12 px corners like the class cards. */
-.hof-moments{list-style:none;margin:12px 0 0;padding:0 0 8px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}
-.hof-moments li{flex:0 0 80%;scroll-snap-align:start;background:#fff;border-radius:12px;overflow:hidden}
-.hof-moments a{display:block;color:inherit;text-decoration:none}
-.hof-moments img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
-.hof-moment-body{display:flex;flex-direction:column;gap:4px;padding:12px}
-.hof-moment-body b{font:700 18px/1.15 Oswald,sans-serif}
-.hof-moments .hof-credit{color:var(--fh-soft)}
-@media(min-width:700px){.hof-moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}}
+/* Action photo across the top of a class card; the cut-out and numbers sit below it as before. */
+.hof-card.has-action{grid-template-rows:auto auto}
+.hof-card-action{grid-column:1/-1;position:relative;display:block;margin:-12px -12px 0 0;background:var(--fh-ink)}
+.hof-card.is-nopic .hof-card-action{margin-left:-12px}
+.hof-card-action img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hof-card-action .hof-credit{position:absolute;right:8px;bottom:6px;color:#fff;background:rgba(20,24,28,.7);padding:2px 6px;border-radius:4px}
