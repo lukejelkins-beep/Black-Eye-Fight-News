@@ -1,15 +1,24 @@
 {
   "schemaVersion": 1,
   "month": "2026-12",
-  "reservedMicroUsd": 285600,
+  "reservedMicroUsd": 289000,
   "verifiedEstimateMicroUsd": 110850,
-  "attempts": 84,
+  "attempts": 85,
   "completed": 78,
-  "lastReservedAt": "2026-12-06T08:37:16.896Z",
+  "lastReservedAt": "2026-12-06T10:06:32.668Z",
   "lastCompletedAt": "2026-12-06T08:37:18.838Z",
   "nextGroupIndex": 14,
   "paused": false,
-  "pending": null,
+  "pending": {
+    "id": "2026-12-0085",
+    "groupIndex": 1,
+    "priority": true,
+    "handles": [
+      "VergilOrtiz"
+    ],
+    "reservedAt": "2026-12-06T10:06:32.668Z",
+    "maxReservedMicroUsd": 3400
+  },
   "error": null,
-  "nextPriorityIndex": 1
+  "nextPriorityIndex": 0
 }
