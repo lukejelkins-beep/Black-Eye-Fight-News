@@ -1,8 +1,10 @@
-/* Fight film: the film wall (owner, design A, 24 Nov 2026).
+/* Fight film: live finishes feed (owner, 6 Dec 2026): a dark band for the latest UFC card (finish tiles, the card's
+   reel, its full fights), then "More from UFC" and every other promotion under "Other promotions". Boxing gets the
+   same band of its recent finishes. Built on the film wall (owner, design A, 24 Nov 2026).
    Big latest clip with a "Latest finishes" column, a type / promotion bar, a 4-column wall
    (2 on phones) with "More film", and a closed "About this film" panel at the foot.
    Scoped under #main .ff so the older site stylesheets that load later cannot reach it. */
-#main .ff{--ff-ink:#14181c;--ff-red:#b3001b;--ff-gold:#c5ccd3;--ff-line:#d8dee5;--ff-mute:#5b565d;--ff-dark:#17191b;
+#main .ff{--ff-ink:#14181c;--ff-red:#b3001b;--ff-gold:#c5ccd3;--ff-line:#d8dee5;--ff-mute:#5b565d;--ff-dark:#14181c;--ff-raised:#303437;--ff-page:#eef0f2;
  --ff-display:'Oswald','Arial Black',system-ui,sans-serif;
  max-width:1120px;margin:0 auto;padding:4px 16px 56px;min-width:0;font-family:'Inter',system-ui,sans-serif;color:var(--ff-ink)}
 #main .ff *{box-sizing:border-box}
@@ -12,6 +14,33 @@
 #main .ff .ff-hero.is-solo{grid-template-columns:minmax(0,1fr)}
 #main .ff .ff-side{display:flex;flex-direction:column;gap:10px;min-width:0}
 #main .ff .ff-side-h{margin:2px 0 0;font:800 18px/1.2 var(--ff-display);letter-spacing:-.01em;color:var(--ff-ink);text-transform:none}
+
+/* live feed: the dark band for the latest card */
+#main .ff .ff-band{background:var(--ff-dark);color:#fff;border-radius:12px;padding:24px;margin:0 0 28px}
+#main .ff .ff-band-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:0 0 20px}
+#main .ff .ff-kicker{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ff-gold)}
+/* site-theme.css sets every `main h2` to 20px/800 with !important, so the two h2 sizes here need it too */
+#main .ff .ff-band-title{margin:0;font-family:var(--ff-display)!important;font-weight:700!important;font-size:clamp(34px,5vw,52px)!important;line-height:1!important;letter-spacing:0!important;color:#fff;text-transform:none}
+#main .ff .ff-band-sub{margin:8px 0 0;font-size:15px;color:var(--ff-gold)}
+#main .ff .ff-cards{display:flex;gap:6px;flex-wrap:wrap}
+#main .ff .ff-cards button{min-height:44px;border:0;border-radius:8px;background:var(--ff-raised);color:#fff;font:700 13px/1 'Inter',system-ui,sans-serif;padding:0 14px;cursor:pointer;white-space:nowrap}
+#main .ff .ff-cards button.is-on{background:var(--ff-red)}
+#main .ff .ff-cards button:focus-visible{outline:3px solid var(--ff-gold);outline-offset:2px}
+#main .ff .ff-band-h{margin:0 0 12px;font:600 22px/1.2 var(--ff-display);color:#fff;text-transform:none}
+#main .ff .ff-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 22px}
+#main .ff .ff-tiles:last-child{margin-bottom:0}
+#main .ff .ff-card.ff-c-tile{background:transparent;border:0;border-radius:12px}
+#main .ff .ff-c-tile .ff-thumb{aspect-ratio:9/16;border-radius:12px;background:var(--ff-raised)}
+#main .ff .ff-c-tile .ff-tag{top:10px;bottom:auto;left:10px}
+#main .ff .ff-tile-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,28,0) 45%,rgba(20,24,28,.92))}
+#main .ff .ff-tile-text{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:3px;text-align:left}
+#main .ff .ff-tile-name{font:600 19px/1.1 var(--ff-display);color:#fff;overflow-wrap:anywhere}
+#main .ff .ff-tile-meta{font-size:12px;color:var(--ff-gold)}
+#main .ff .ff-band .ff-hero{margin:0}
+#main .ff .ff-band .ff-side-h{color:#fff}
+#main .ff .ff-band .ff-card:not(.ff-c-tile){border-color:var(--ff-raised)}
+#main .ff .ff-section-h{margin:0 0 12px;font-family:var(--ff-display)!important;font-weight:700!important;font-size:28px!important;line-height:1.15!important;letter-spacing:0!important;color:var(--ff-ink);text-transform:none}
+#main .ff .ff-more-lead{margin:0 0 28px}
 
 /* cards */
 #main .ff .ff-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--ff-line);border-radius:12px;overflow:hidden}
@@ -73,6 +102,7 @@
 
 @media(max-width:860px){
  #main .ff .ff-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #main .ff .ff-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:760px){
  #main .ff{padding:0 12px 96px}
@@ -84,6 +114,14 @@
  #main .ff .ff-grid .ff-body{padding:8px 10px 2px}
  #main .ff .ff-grid .ff-out{font-size:12px}
  #main .ff .ff-c-big .ff-play{width:60px;height:60px;font-size:22px}
+ #main .ff .ff-band{border-radius:0;margin:0 -12px 24px;padding:18px 12px}
+ #main .ff .ff-band-head{margin-bottom:16px}
+ #main .ff .ff-cards{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+ #main .ff .ff-tiles{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -12px 20px;padding:0 12px}
+ #main .ff .ff-tiles::-webkit-scrollbar,#main .ff .ff-cards::-webkit-scrollbar{display:none}
+ #main .ff .ff-tiles>.ff-c-tile{flex:0 0 44%;scroll-snap-align:start}
+ #main .ff .ff-tile-name{font-size:17px}
+ #main .ff .ff-section-h{font-size:24px!important}
  #main .ff .ff-bar{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
  #main .ff .ff-seg button{flex:1 1 0;min-width:0;padding:0 4px;font-size:13px}
  #main .ff .ff-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}

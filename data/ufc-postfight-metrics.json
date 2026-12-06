@@ -4,7 +4,7 @@
   "source": "Saved UFCalendar-derived UFC research observations with completed bout IDs",
   "note": "Tracked UFC bouts ONLY, not career totals. Per-metric sample counts differ when upstream round fields are absent. Fights with missing rounds, conflicting sources or unverifiable clocks are excluded rather than estimated.",
   "processedCompletedBouts": 4571,
-  "metricBouts": 4525,
+  "metricBouts": 4514,
   "pending": [
     {
       "boutId": "59836",
@@ -234,6 +234,61 @@
     {
       "boutId": "93560",
       "date": "2026-10-31",
+      "reason": "cross_source_metric_conflict"
+    },
+    {
+      "boutId": "93762",
+      "date": "2026-12-05",
+      "reason": "cross_source_metric_conflict"
+    },
+    {
+      "boutId": "93764",
+      "date": "2026-12-05",
+      "reason": "cross_source_metric_conflict"
+    },
+    {
+      "boutId": "93766",
+      "date": "2026-12-05",
+      "reason": "cross_source_metric_conflict"
+    },
+    {
+      "boutId": "93768",
+      "date": "2026-12-05",
+      "reason": "cross_source_metric_conflict"
+    },
+    {
+      "boutId": "93769",
+      "date": "2026-12-05",
+      "reason": "cross_source_metric_conflict"
+    },
+    {
+      "boutId": "93771",
+      "date": "2026-12-05",
+      "reason": "cross_source_metric_conflict"
+    },
+    {
+      "boutId": "93772",
+      "date": "2026-12-05",
+      "reason": "cross_source_metric_conflict"
+    },
+    {
+      "boutId": "94124",
+      "date": "2026-12-05",
+      "reason": "cross_source_metric_conflict"
+    },
+    {
+      "boutId": "94125",
+      "date": "2026-12-05",
+      "reason": "cross_source_metric_conflict"
+    },
+    {
+      "boutId": "94736",
+      "date": "2026-12-05",
+      "reason": "cross_source_metric_conflict"
+    },
+    {
+      "boutId": "95547",
+      "date": "2026-12-05",
       "reason": "cross_source_metric_conflict"
     }
   ],
@@ -682,97 +737,71 @@
       "name": "Abdul Hussein",
       "slug": "abdul-hussein",
       "scope": "ufc-only",
-      "trackedBouts": 2,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 1,
+      "lastFightDate": "2026-07-25",
       "totals": {
         "totalLanded": {
-          "value": 200,
-          "coveredBouts": 2
+          "value": 91,
+          "coveredBouts": 1
         },
         "totalAttempted": {
-          "value": 336,
-          "coveredBouts": 2
+          "value": 133,
+          "coveredBouts": 1
         },
         "sigLanded": {
-          "value": 158,
-          "coveredBouts": 2
+          "value": 65,
+          "coveredBouts": 1
         },
         "sigAttempted": {
-          "value": 282,
-          "coveredBouts": 2
+          "value": 99,
+          "coveredBouts": 1
         },
         "controlSec": {
-          "value": 713,
-          "coveredBouts": 2
+          "value": 467,
+          "coveredBouts": 1
         },
         "knockdowns": {
           "value": 1,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "takedowns": {
-          "value": 7,
-          "coveredBouts": 2
+          "value": 1,
+          "coveredBouts": 1
         },
         "takedownAttempts": {
-          "value": 15,
-          "coveredBouts": 2
+          "value": 2,
+          "coveredBouts": 1
         },
         "subAttempts": {
           "value": 3,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "reversals": {
           "value": 2,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "totalStrikeDifferential": {
-          "value": 64,
-          "coveredBouts": 2
+          "value": 38,
+          "coveredBouts": 1
         },
         "sigStrikeDifferential": {
-          "value": 49,
-          "coveredBouts": 2
+          "value": 21,
+          "coveredBouts": 1
         },
         "controlDifferentialSec": {
-          "value": 620,
-          "coveredBouts": 2
+          "value": 391,
+          "coveredBouts": 1
         },
         "sigAbsorbed": {
-          "value": 109,
-          "coveredBouts": 2
+          "value": 44,
+          "coveredBouts": 1
         },
         "totalAbsorbed": {
-          "value": 136,
-          "coveredBouts": 2
+          "value": 53,
+          "coveredBouts": 1
         }
       },
       "recentBouts": [
-        {
-          "boutId": "93772",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Hecher Sosa",
-          "cageSec": 900,
-          "outcome": "W",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 109,
-            "totalAttempted": 203,
-            "sigLanded": 93,
-            "sigAttempted": 183,
-            "controlSec": 246,
-            "knockdowns": 0,
-            "takedowns": 6,
-            "takedownAttempts": 13,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": 26,
-            "sigStrikeDifferential": 28,
-            "controlDifferentialSec": 229,
-            "sigAbsorbed": 65,
-            "totalAbsorbed": 83
-          }
-        },
         {
           "boutId": "83220",
           "date": "2026-07-25",
@@ -18911,103 +18940,6 @@
             "controlDifferentialSec": -254,
             "sigAbsorbed": 17,
             "totalAbsorbed": 23
-          }
-        }
-      ]
-    },
-    "anvarbek-daniyalbekov": {
-      "name": "Anvarbek Daniyalbekov",
-      "slug": "anvarbek-daniyalbekov",
-      "scope": "ufc-only",
-      "trackedBouts": 1,
-      "lastFightDate": "2026-12-05",
-      "totals": {
-        "totalLanded": {
-          "value": 176,
-          "coveredBouts": 1
-        },
-        "totalAttempted": {
-          "value": 249,
-          "coveredBouts": 1
-        },
-        "sigLanded": {
-          "value": 83,
-          "coveredBouts": 1
-        },
-        "sigAttempted": {
-          "value": 143,
-          "coveredBouts": 1
-        },
-        "controlSec": {
-          "value": 591,
-          "coveredBouts": 1
-        },
-        "knockdowns": {
-          "value": 0,
-          "coveredBouts": 1
-        },
-        "takedowns": {
-          "value": 3,
-          "coveredBouts": 1
-        },
-        "takedownAttempts": {
-          "value": 7,
-          "coveredBouts": 1
-        },
-        "subAttempts": {
-          "value": 0,
-          "coveredBouts": 1
-        },
-        "reversals": {
-          "value": 0,
-          "coveredBouts": 1
-        },
-        "totalStrikeDifferential": {
-          "value": 149,
-          "coveredBouts": 1
-        },
-        "sigStrikeDifferential": {
-          "value": 68,
-          "coveredBouts": 1
-        },
-        "controlDifferentialSec": {
-          "value": 567,
-          "coveredBouts": 1
-        },
-        "sigAbsorbed": {
-          "value": 15,
-          "coveredBouts": 1
-        },
-        "totalAbsorbed": {
-          "value": 27,
-          "coveredBouts": 1
-        }
-      },
-      "recentBouts": [
-        {
-          "boutId": "94736",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Robert Bryczek",
-          "cageSec": 900,
-          "outcome": "W",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 176,
-            "totalAttempted": 249,
-            "sigLanded": 83,
-            "sigAttempted": 143,
-            "controlSec": 591,
-            "knockdowns": 0,
-            "takedowns": 3,
-            "takedownAttempts": 7,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": 149,
-            "sigStrikeDifferential": 68,
-            "controlDifferentialSec": 567,
-            "sigAbsorbed": 15,
-            "totalAbsorbed": 27
           }
         }
       ]
@@ -76295,97 +76227,71 @@
       "name": "Elves Brener",
       "slug": "elves-brener",
       "scope": "ufc-only",
-      "trackedBouts": 8,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 7,
+      "lastFightDate": "2026-09-26",
       "totals": {
         "totalLanded": {
-          "value": 556,
-          "coveredBouts": 8
+          "value": 466,
+          "coveredBouts": 7
         },
         "totalAttempted": {
-          "value": 1013,
-          "coveredBouts": 8
+          "value": 886,
+          "coveredBouts": 7
         },
         "sigLanded": {
-          "value": 435,
-          "coveredBouts": 8
+          "value": 386,
+          "coveredBouts": 7
         },
         "sigAttempted": {
-          "value": 875,
-          "coveredBouts": 8
+          "value": 796,
+          "coveredBouts": 7
         },
         "controlSec": {
-          "value": 488,
-          "coveredBouts": 8
+          "value": 373,
+          "coveredBouts": 7
         },
         "knockdowns": {
           "value": 3,
-          "coveredBouts": 8
+          "coveredBouts": 7
         },
         "takedowns": {
-          "value": 7,
-          "coveredBouts": 8
+          "value": 5,
+          "coveredBouts": 7
         },
         "takedownAttempts": {
-          "value": 32,
-          "coveredBouts": 8
+          "value": 30,
+          "coveredBouts": 7
         },
         "subAttempts": {
-          "value": 1,
-          "coveredBouts": 8
+          "value": 0,
+          "coveredBouts": 7
         },
         "reversals": {
           "value": 2,
-          "coveredBouts": 8
+          "coveredBouts": 7
         },
         "totalStrikeDifferential": {
-          "value": 21,
-          "coveredBouts": 8
+          "value": -43,
+          "coveredBouts": 7
         },
         "sigStrikeDifferential": {
-          "value": -32,
-          "coveredBouts": 8
+          "value": -68,
+          "coveredBouts": 7
         },
         "controlDifferentialSec": {
-          "value": -636,
-          "coveredBouts": 8
+          "value": -479,
+          "coveredBouts": 7
         },
         "sigAbsorbed": {
-          "value": 467,
-          "coveredBouts": 8
+          "value": 454,
+          "coveredBouts": 7
         },
         "totalAbsorbed": {
-          "value": 535,
-          "coveredBouts": 8
+          "value": 509,
+          "coveredBouts": 7
         }
       },
       "recentBouts": [
-        {
-          "boutId": "94125",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Mateusz Rębecki",
-          "cageSec": 541,
-          "outcome": "W",
-          "finishMethod": "ko_tko",
-          "metrics": {
-            "totalLanded": 90,
-            "totalAttempted": 127,
-            "sigLanded": 49,
-            "sigAttempted": 79,
-            "controlSec": 115,
-            "knockdowns": 0,
-            "takedowns": 2,
-            "takedownAttempts": 2,
-            "subAttempts": 1,
-            "reversals": 0,
-            "totalStrikeDifferential": 64,
-            "sigStrikeDifferential": 36,
-            "controlDifferentialSec": -157,
-            "sigAbsorbed": 13,
-            "totalAbsorbed": 26
-          }
-        },
         {
           "boutId": "85945",
           "date": "2026-09-26",
@@ -76488,6 +76394,32 @@
             "controlDifferentialSec": -257,
             "sigAbsorbed": 65,
             "totalAbsorbed": 83
+          }
+        },
+        {
+          "boutId": "59991",
+          "date": "2023-11-04",
+          "event": "UFC Fight Night: Almeida vs Lewis",
+          "opponent": "Kaynan Kruschewsky",
+          "cageSec": 241,
+          "outcome": "W",
+          "finishMethod": "ko_tko",
+          "metrics": {
+            "totalLanded": 16,
+            "totalAttempted": 33,
+            "sigLanded": 16,
+            "sigAttempted": 33,
+            "controlSec": 3,
+            "knockdowns": 1,
+            "takedowns": 0,
+            "takedownAttempts": 0,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": 8,
+            "sigStrikeDifferential": 8,
+            "controlDifferentialSec": 3,
+            "sigAbsorbed": 8,
+            "totalAbsorbed": 8
           }
         }
       ]
@@ -86091,97 +86023,71 @@
       "name": "Gabriel Santos",
       "slug": "gabriel-santos",
       "scope": "ufc-only",
-      "trackedBouts": 5,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 4,
+      "lastFightDate": "2025-02-08",
       "totals": {
         "totalLanded": {
-          "value": 424,
-          "coveredBouts": 5
+          "value": 349,
+          "coveredBouts": 4
         },
         "totalAttempted": {
-          "value": 624,
-          "coveredBouts": 5
+          "value": 504,
+          "coveredBouts": 4
         },
         "sigLanded": {
-          "value": 275,
-          "coveredBouts": 5
+          "value": 223,
+          "coveredBouts": 4
         },
         "sigAttempted": {
-          "value": 465,
-          "coveredBouts": 5
+          "value": 368,
+          "coveredBouts": 4
         },
         "controlSec": {
-          "value": 1367,
-          "coveredBouts": 5
+          "value": 1105,
+          "coveredBouts": 4
         },
         "knockdowns": {
           "value": 1,
-          "coveredBouts": 5
+          "coveredBouts": 4
         },
         "takedowns": {
-          "value": 17,
-          "coveredBouts": 5
+          "value": 13,
+          "coveredBouts": 4
         },
         "takedownAttempts": {
-          "value": 33,
-          "coveredBouts": 5
+          "value": 24,
+          "coveredBouts": 4
         },
         "subAttempts": {
           "value": 4,
-          "coveredBouts": 5
+          "coveredBouts": 4
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 5
+          "coveredBouts": 4
         },
         "totalStrikeDifferential": {
-          "value": 23,
-          "coveredBouts": 5
+          "value": 40,
+          "coveredBouts": 4
         },
         "sigStrikeDifferential": {
-          "value": -33,
-          "coveredBouts": 5
+          "value": 2,
+          "coveredBouts": 4
         },
         "controlDifferentialSec": {
-          "value": 912,
-          "coveredBouts": 5
+          "value": 650,
+          "coveredBouts": 4
         },
         "sigAbsorbed": {
-          "value": 308,
-          "coveredBouts": 5
+          "value": 221,
+          "coveredBouts": 4
         },
         "totalAbsorbed": {
-          "value": 401,
-          "coveredBouts": 5
+          "value": 309,
+          "coveredBouts": 4
         }
       },
       "recentBouts": [
-        {
-          "boutId": "94124",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Luke Riley",
-          "cageSec": 900,
-          "outcome": "L",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 75,
-            "totalAttempted": 120,
-            "sigLanded": 52,
-            "sigAttempted": 97,
-            "controlSec": 262,
-            "knockdowns": 0,
-            "takedowns": 4,
-            "takedownAttempts": 9,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": -17,
-            "sigStrikeDifferential": -35,
-            "controlDifferentialSec": 262,
-            "sigAbsorbed": 87,
-            "totalAbsorbed": 92
-          }
-        },
         {
           "boutId": "60984",
           "date": "2025-02-08",
@@ -94409,97 +94315,71 @@
       "name": "Hecher Sosa",
       "slug": "hecher-sosa",
       "scope": "ufc-only",
-      "trackedBouts": 2,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 1,
+      "lastFightDate": "2026-03-14",
       "totals": {
         "totalLanded": {
-          "value": 220,
-          "coveredBouts": 2
+          "value": 137,
+          "coveredBouts": 1
         },
         "totalAttempted": {
-          "value": 479,
-          "coveredBouts": 2
+          "value": 263,
+          "coveredBouts": 1
         },
         "sigLanded": {
-          "value": 169,
-          "coveredBouts": 2
+          "value": 104,
+          "coveredBouts": 1
         },
         "sigAttempted": {
-          "value": 413,
-          "coveredBouts": 2
+          "value": 221,
+          "coveredBouts": 1
         },
         "controlSec": {
-          "value": 51,
-          "coveredBouts": 2
+          "value": 34,
+          "coveredBouts": 1
         },
         "knockdowns": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "takedowns": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "takedownAttempts": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "totalStrikeDifferential": {
-          "value": 39,
-          "coveredBouts": 2
+          "value": 65,
+          "coveredBouts": 1
         },
         "sigStrikeDifferential": {
-          "value": 14,
-          "coveredBouts": 2
+          "value": 42,
+          "coveredBouts": 1
         },
         "controlDifferentialSec": {
-          "value": -381,
-          "coveredBouts": 2
+          "value": -152,
+          "coveredBouts": 1
         },
         "sigAbsorbed": {
-          "value": 155,
-          "coveredBouts": 2
+          "value": 62,
+          "coveredBouts": 1
         },
         "totalAbsorbed": {
-          "value": 181,
-          "coveredBouts": 2
+          "value": 72,
+          "coveredBouts": 1
         }
       },
       "recentBouts": [
-        {
-          "boutId": "93772",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Abdul Hussein",
-          "cageSec": 900,
-          "outcome": "L",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 83,
-            "totalAttempted": 216,
-            "sigLanded": 65,
-            "sigAttempted": 192,
-            "controlSec": 17,
-            "knockdowns": 0,
-            "takedowns": 0,
-            "takedownAttempts": 0,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": -26,
-            "sigStrikeDifferential": -28,
-            "controlDifferentialSec": -229,
-            "sigAbsorbed": 93,
-            "totalAbsorbed": 109
-          }
-        },
         {
           "boutId": "60723",
           "date": "2026-03-14",
@@ -97472,97 +97352,71 @@
       "name": "Ian Machado Garry",
       "slug": "ian-machado-garry",
       "scope": "ufc-only",
-      "trackedBouts": 13,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 12,
+      "lastFightDate": "2026-08-15",
       "totals": {
         "totalLanded": {
-          "value": 1160,
-          "coveredBouts": 13
+          "value": 1065,
+          "coveredBouts": 12
         },
         "totalAttempted": {
-          "value": 1946,
-          "coveredBouts": 13
+          "value": 1810,
+          "coveredBouts": 12
         },
         "sigLanded": {
-          "value": 854,
-          "coveredBouts": 13
+          "value": 804,
+          "coveredBouts": 12
         },
         "sigAttempted": {
-          "value": 1589,
-          "coveredBouts": 13
+          "value": 1498,
+          "coveredBouts": 12
         },
         "controlSec": {
-          "value": 1184,
-          "coveredBouts": 13
+          "value": 1164,
+          "coveredBouts": 12
         },
         "knockdowns": {
           "value": 4,
-          "coveredBouts": 13
+          "coveredBouts": 12
         },
         "takedowns": {
           "value": 10,
-          "coveredBouts": 13
+          "coveredBouts": 12
         },
         "takedownAttempts": {
           "value": 32,
-          "coveredBouts": 13
+          "coveredBouts": 12
         },
         "subAttempts": {
-          "value": 6,
-          "coveredBouts": 13
+          "value": 4,
+          "coveredBouts": 12
         },
         "reversals": {
-          "value": 1,
-          "coveredBouts": 13
+          "value": 0,
+          "coveredBouts": 12
         },
         "totalStrikeDifferential": {
-          "value": 413,
-          "coveredBouts": 13
+          "value": 347,
+          "coveredBouts": 12
         },
         "sigStrikeDifferential": {
-          "value": 352,
-          "coveredBouts": 13
+          "value": 318,
+          "coveredBouts": 12
         },
         "controlDifferentialSec": {
-          "value": -1836,
-          "coveredBouts": 13
+          "value": -1415,
+          "coveredBouts": 12
         },
         "sigAbsorbed": {
-          "value": 502,
-          "coveredBouts": 13
+          "value": 486,
+          "coveredBouts": 12
         },
         "totalAbsorbed": {
-          "value": 747,
-          "coveredBouts": 13
+          "value": 718,
+          "coveredBouts": 12
         }
       },
       "recentBouts": [
-        {
-          "boutId": "93762",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Yaroslav Amosov",
-          "cageSec": 1128,
-          "outcome": "W",
-          "finishMethod": "ko_tko",
-          "metrics": {
-            "totalLanded": 95,
-            "totalAttempted": 136,
-            "sigLanded": 50,
-            "sigAttempted": 91,
-            "controlSec": 20,
-            "knockdowns": 0,
-            "takedowns": 0,
-            "takedownAttempts": 0,
-            "subAttempts": 2,
-            "reversals": 1,
-            "totalStrikeDifferential": 66,
-            "sigStrikeDifferential": 34,
-            "controlDifferentialSec": -421,
-            "sigAbsorbed": 16,
-            "totalAbsorbed": 29
-          }
-        },
         {
           "boutId": "82861",
           "date": "2026-08-15",
@@ -97665,6 +97519,32 @@
             "controlDifferentialSec": -549,
             "sigAbsorbed": 37,
             "totalAbsorbed": 65
+          }
+        },
+        {
+          "boutId": "61045",
+          "date": "2024-06-29",
+          "event": "UFC 303: Pereira vs Procházka 2",
+          "opponent": "Michael Page",
+          "cageSec": 900,
+          "outcome": "W",
+          "finishMethod": "decision_unanimous",
+          "metrics": {
+            "totalLanded": 65,
+            "totalAttempted": 101,
+            "sigLanded": 19,
+            "sigAttempted": 39,
+            "controlSec": 449,
+            "knockdowns": 0,
+            "takedowns": 2,
+            "takedownAttempts": 5,
+            "subAttempts": 2,
+            "reversals": 0,
+            "totalStrikeDifferential": 13,
+            "sigStrikeDifferential": -2,
+            "controlDifferentialSec": 337,
+            "sigAbsorbed": 21,
+            "totalAbsorbed": 52
           }
         }
       ]
@@ -99811,97 +99691,71 @@
       "name": "Ion Cuțelaba",
       "slug": "ion-cutelaba",
       "scope": "ufc-only",
-      "trackedBouts": 22,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 21,
+      "lastFightDate": "2026-06-20",
       "totals": {
         "totalLanded": {
-          "value": 1125,
-          "coveredBouts": 22
+          "value": 1045,
+          "coveredBouts": 21
         },
         "totalAttempted": {
-          "value": 2186,
-          "coveredBouts": 22
+          "value": 1993,
+          "coveredBouts": 21
         },
         "sigLanded": {
-          "value": 739,
-          "coveredBouts": 22
+          "value": 694,
+          "coveredBouts": 21
         },
         "sigAttempted": {
-          "value": 1748,
-          "coveredBouts": 22
+          "value": 1591,
+          "coveredBouts": 21
         },
         "controlSec": {
-          "value": 2452,
-          "coveredBouts": 22
+          "value": 2338,
+          "coveredBouts": 21
         },
         "knockdowns": {
           "value": 2,
-          "coveredBouts": 22
+          "coveredBouts": 21
         },
         "takedowns": {
           "value": 45,
-          "coveredBouts": 22
+          "coveredBouts": 21
         },
         "takedownAttempts": {
-          "value": 93,
-          "coveredBouts": 22
+          "value": 88,
+          "coveredBouts": 21
         },
         "subAttempts": {
           "value": 3,
-          "coveredBouts": 22
+          "coveredBouts": 21
         },
         "reversals": {
-          "value": 3,
-          "coveredBouts": 22
+          "value": 2,
+          "coveredBouts": 21
         },
         "totalStrikeDifferential": {
-          "value": 317,
-          "coveredBouts": 22
+          "value": 287,
+          "coveredBouts": 21
         },
         "sigStrikeDifferential": {
-          "value": 130,
-          "coveredBouts": 22
+          "value": 119,
+          "coveredBouts": 21
         },
         "controlDifferentialSec": {
-          "value": 499,
-          "coveredBouts": 22
+          "value": 494,
+          "coveredBouts": 21
         },
         "sigAbsorbed": {
-          "value": 609,
-          "coveredBouts": 22
+          "value": 575,
+          "coveredBouts": 21
         },
         "totalAbsorbed": {
-          "value": 808,
-          "coveredBouts": 22
+          "value": 758,
+          "coveredBouts": 21
         }
       },
       "recentBouts": [
-        {
-          "boutId": "93766",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Magomed Tuchalov",
-          "cageSec": 900,
-          "outcome": "L",
-          "finishMethod": "decision_split",
-          "metrics": {
-            "totalLanded": 80,
-            "totalAttempted": 193,
-            "sigLanded": 45,
-            "sigAttempted": 157,
-            "controlSec": 114,
-            "knockdowns": 0,
-            "takedowns": 0,
-            "takedownAttempts": 5,
-            "subAttempts": 0,
-            "reversals": 1,
-            "totalStrikeDifferential": 30,
-            "sigStrikeDifferential": 11,
-            "controlDifferentialSec": 5,
-            "sigAbsorbed": 34,
-            "totalAbsorbed": 50
-          }
-        },
         {
           "boutId": "66001",
           "date": "2026-06-20",
@@ -100004,6 +99858,32 @@
             "controlDifferentialSec": 66,
             "sigAbsorbed": 15,
             "totalAbsorbed": 15
+          }
+        },
+        {
+          "boutId": "38706",
+          "date": "2024-09-28",
+          "event": "UFC Paris: Moicano vs Saint Denis",
+          "opponent": "Ivan Erslan",
+          "cageSec": 900,
+          "outcome": "W",
+          "finishMethod": "decision_split",
+          "metrics": {
+            "totalLanded": 80,
+            "totalAttempted": 161,
+            "sigLanded": 45,
+            "sigAttempted": 120,
+            "controlSec": 119,
+            "knockdowns": 0,
+            "takedowns": 3,
+            "takedownAttempts": 12,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": 17,
+            "sigStrikeDifferential": 6,
+            "controlDifferentialSec": -200,
+            "sigAbsorbed": 39,
+            "totalAbsorbed": 63
           }
         }
       ]
@@ -100757,97 +100637,71 @@
       "name": "Islam Dulatov",
       "slug": "islam-dulatov",
       "scope": "ufc-only",
-      "trackedBouts": 2,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 1,
+      "lastFightDate": "2025-07-20",
       "totals": {
         "totalLanded": {
-          "value": 96,
-          "coveredBouts": 2
+          "value": 23,
+          "coveredBouts": 1
         },
         "totalAttempted": {
-          "value": 197,
-          "coveredBouts": 2
+          "value": 44,
+          "coveredBouts": 1
         },
         "sigLanded": {
-          "value": 61,
-          "coveredBouts": 2
+          "value": 21,
+          "coveredBouts": 1
         },
         "sigAttempted": {
-          "value": 146,
-          "coveredBouts": 2
+          "value": 41,
+          "coveredBouts": 1
         },
         "controlSec": {
-          "value": 19,
-          "coveredBouts": 2
+          "value": 2,
+          "coveredBouts": 1
         },
         "knockdowns": {
           "value": 1,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "takedowns": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "takedownAttempts": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "subAttempts": {
-          "value": 1,
-          "coveredBouts": 2
+          "value": 0,
+          "coveredBouts": 1
         },
         "reversals": {
-          "value": 1,
-          "coveredBouts": 2
+          "value": 0,
+          "coveredBouts": 1
         },
         "totalStrikeDifferential": {
           "value": 7,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "sigStrikeDifferential": {
-          "value": -17,
-          "coveredBouts": 2
+          "value": 7,
+          "coveredBouts": 1
         },
         "controlDifferentialSec": {
-          "value": -250,
-          "coveredBouts": 2
+          "value": -57,
+          "coveredBouts": 1
         },
         "sigAbsorbed": {
-          "value": 78,
-          "coveredBouts": 2
+          "value": 14,
+          "coveredBouts": 1
         },
         "totalAbsorbed": {
-          "value": 89,
-          "coveredBouts": 2
+          "value": 16,
+          "coveredBouts": 1
         }
       },
       "recentBouts": [
-        {
-          "boutId": "93764",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Levan Chokheli",
-          "cageSec": 900,
-          "outcome": "L",
-          "finishMethod": "decision_split",
-          "metrics": {
-            "totalLanded": 73,
-            "totalAttempted": 153,
-            "sigLanded": 40,
-            "sigAttempted": 105,
-            "controlSec": 17,
-            "knockdowns": 0,
-            "takedowns": 0,
-            "takedownAttempts": 0,
-            "subAttempts": 1,
-            "reversals": 1,
-            "totalStrikeDifferential": 0,
-            "sigStrikeDifferential": -24,
-            "controlDifferentialSec": -193,
-            "sigAbsorbed": 64,
-            "totalAbsorbed": 73
-          }
-        },
         {
           "boutId": "60812",
           "date": "2025-07-20",
@@ -101483,97 +101337,71 @@
       "name": "Israel Adesanya",
       "slug": "israel-adesanya",
       "scope": "ufc-only",
-      "trackedBouts": 19,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 18,
+      "lastFightDate": "2026-03-28",
       "totals": {
         "totalLanded": {
-          "value": 1530,
-          "coveredBouts": 19
+          "value": 1410,
+          "coveredBouts": 18
         },
         "totalAttempted": {
-          "value": 2943,
-          "coveredBouts": 19
+          "value": 2733,
+          "coveredBouts": 18
         },
         "sigLanded": {
-          "value": 1308,
-          "coveredBouts": 19
+          "value": 1194,
+          "coveredBouts": 18
         },
         "sigAttempted": {
-          "value": 2701,
-          "coveredBouts": 19
+          "value": 2499,
+          "coveredBouts": 18
         },
         "controlSec": {
           "value": 509,
-          "coveredBouts": 19
+          "coveredBouts": 18
         },
         "knockdowns": {
           "value": 13,
-          "coveredBouts": 19
+          "coveredBouts": 18
         },
         "takedowns": {
           "value": 1,
-          "coveredBouts": 19
+          "coveredBouts": 18
         },
         "takedownAttempts": {
           "value": 9,
-          "coveredBouts": 19
+          "coveredBouts": 18
         },
         "subAttempts": {
           "value": 2,
-          "coveredBouts": 19
+          "coveredBouts": 18
         },
         "reversals": {
           "value": 3,
-          "coveredBouts": 19
+          "coveredBouts": 18
         },
         "totalStrikeDifferential": {
-          "value": 144,
-          "coveredBouts": 19
+          "value": 113,
+          "coveredBouts": 18
         },
         "sigStrikeDifferential": {
-          "value": 223,
-          "coveredBouts": 19
+          "value": 185,
+          "coveredBouts": 18
         },
         "controlDifferentialSec": {
-          "value": -2012,
-          "coveredBouts": 19
+          "value": -1900,
+          "coveredBouts": 18
         },
         "sigAbsorbed": {
-          "value": 1085,
-          "coveredBouts": 19
+          "value": 1009,
+          "coveredBouts": 18
         },
         "totalAbsorbed": {
-          "value": 1386,
-          "coveredBouts": 19
+          "value": 1297,
+          "coveredBouts": 18
         }
       },
       "recentBouts": [
-        {
-          "boutId": "95547",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Roman Kopylov",
-          "cageSec": 1500,
-          "outcome": "L",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 120,
-            "totalAttempted": 210,
-            "sigLanded": 114,
-            "sigAttempted": 202,
-            "controlSec": 0,
-            "knockdowns": 0,
-            "takedowns": 0,
-            "takedownAttempts": 0,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": 31,
-            "sigStrikeDifferential": 38,
-            "controlDifferentialSec": -112,
-            "sigAbsorbed": 76,
-            "totalAbsorbed": 89
-          }
-        },
         {
           "boutId": "60623",
           "date": "2026-03-28",
@@ -101676,6 +101504,32 @@
             "controlDifferentialSec": -14,
             "sigAbsorbed": 137,
             "totalAbsorbed": 137
+          }
+        },
+        {
+          "boutId": "53826",
+          "date": "2023-04-08",
+          "event": "UFC 287: Pereira vs Adesanya 2",
+          "opponent": "Alex Pereira",
+          "cageSec": 561,
+          "outcome": "W",
+          "finishMethod": "ko_tko",
+          "metrics": {
+            "totalLanded": 41,
+            "totalAttempted": 96,
+            "sigLanded": 41,
+            "sigAttempted": 96,
+            "controlSec": 3,
+            "knockdowns": 1,
+            "takedowns": 0,
+            "takedownAttempts": 0,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": -8,
+            "sigStrikeDifferential": -8,
+            "controlDifferentialSec": 3,
+            "sigAbsorbed": 49,
+            "totalAbsorbed": 49
           }
         }
       ]
@@ -102324,103 +102178,6 @@
             "controlDifferentialSec": 200,
             "sigAbsorbed": 45,
             "totalAbsorbed": 80
-          }
-        }
-      ]
-    },
-    "ivan-gnizditskiy": {
-      "name": "Ivan Gnizditskiy",
-      "slug": "ivan-gnizditskiy",
-      "scope": "ufc-only",
-      "trackedBouts": 1,
-      "lastFightDate": "2026-12-05",
-      "totals": {
-        "totalLanded": {
-          "value": 51,
-          "coveredBouts": 1
-        },
-        "totalAttempted": {
-          "value": 76,
-          "coveredBouts": 1
-        },
-        "sigLanded": {
-          "value": 22,
-          "coveredBouts": 1
-        },
-        "sigAttempted": {
-          "value": 41,
-          "coveredBouts": 1
-        },
-        "controlSec": {
-          "value": 116,
-          "coveredBouts": 1
-        },
-        "knockdowns": {
-          "value": 0,
-          "coveredBouts": 1
-        },
-        "takedowns": {
-          "value": 0,
-          "coveredBouts": 1
-        },
-        "takedownAttempts": {
-          "value": 0,
-          "coveredBouts": 1
-        },
-        "subAttempts": {
-          "value": 1,
-          "coveredBouts": 1
-        },
-        "reversals": {
-          "value": 1,
-          "coveredBouts": 1
-        },
-        "totalStrikeDifferential": {
-          "value": -3,
-          "coveredBouts": 1
-        },
-        "sigStrikeDifferential": {
-          "value": -12,
-          "coveredBouts": 1
-        },
-        "controlDifferentialSec": {
-          "value": -142,
-          "coveredBouts": 1
-        },
-        "sigAbsorbed": {
-          "value": 34,
-          "coveredBouts": 1
-        },
-        "totalAbsorbed": {
-          "value": 54,
-          "coveredBouts": 1
-        }
-      },
-      "recentBouts": [
-        {
-          "boutId": "93768",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Uran Satybaldiev",
-          "cageSec": 543,
-          "outcome": "L",
-          "finishMethod": "ko_tko",
-          "metrics": {
-            "totalLanded": 51,
-            "totalAttempted": 76,
-            "sigLanded": 22,
-            "sigAttempted": 41,
-            "controlSec": 116,
-            "knockdowns": 0,
-            "takedowns": 0,
-            "takedownAttempts": 0,
-            "subAttempts": 1,
-            "reversals": 1,
-            "totalStrikeDifferential": -3,
-            "sigStrikeDifferential": -12,
-            "controlDifferentialSec": -142,
-            "sigAbsorbed": 34,
-            "totalAbsorbed": 54
           }
         }
       ]
@@ -133593,97 +133350,71 @@
       "name": "JunYong Park",
       "slug": "junyong-park",
       "scope": "ufc-only",
-      "trackedBouts": 14,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 13,
+      "lastFightDate": "2025-10-25",
       "totals": {
         "totalLanded": {
-          "value": 1270,
-          "coveredBouts": 14
+          "value": 1195,
+          "coveredBouts": 13
         },
         "totalAttempted": {
-          "value": 2187,
-          "coveredBouts": 14
+          "value": 2059,
+          "coveredBouts": 13
         },
         "sigLanded": {
-          "value": 773,
-          "coveredBouts": 14
+          "value": 742,
+          "coveredBouts": 13
         },
         "sigAttempted": {
-          "value": 1508,
-          "coveredBouts": 14
+          "value": 1439,
+          "coveredBouts": 13
         },
         "controlSec": {
-          "value": 3485,
-          "coveredBouts": 14
+          "value": 2864,
+          "coveredBouts": 13
         },
         "knockdowns": {
           "value": 1,
-          "coveredBouts": 14
+          "coveredBouts": 13
         },
         "takedowns": {
-          "value": 24,
-          "coveredBouts": 14
+          "value": 18,
+          "coveredBouts": 13
         },
         "takedownAttempts": {
-          "value": 50,
-          "coveredBouts": 14
+          "value": 42,
+          "coveredBouts": 13
         },
         "subAttempts": {
-          "value": 10,
-          "coveredBouts": 14
+          "value": 9,
+          "coveredBouts": 13
         },
         "reversals": {
           "value": 3,
-          "coveredBouts": 14
+          "coveredBouts": 13
         },
         "totalStrikeDifferential": {
-          "value": 482,
-          "coveredBouts": 14
+          "value": 455,
+          "coveredBouts": 13
         },
         "sigStrikeDifferential": {
-          "value": 135,
-          "coveredBouts": 14
+          "value": 131,
+          "coveredBouts": 13
         },
         "controlDifferentialSec": {
-          "value": 1464,
-          "coveredBouts": 14
+          "value": 884,
+          "coveredBouts": 13
         },
         "sigAbsorbed": {
-          "value": 638,
-          "coveredBouts": 14
+          "value": 611,
+          "coveredBouts": 13
         },
         "totalAbsorbed": {
-          "value": 788,
-          "coveredBouts": 14
+          "value": 740,
+          "coveredBouts": 13
         }
       },
       "recentBouts": [
-        {
-          "boutId": "93769",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Marco Tulio",
-          "cageSec": 900,
-          "outcome": "W",
-          "finishMethod": "decision_split",
-          "metrics": {
-            "totalLanded": 75,
-            "totalAttempted": 128,
-            "sigLanded": 31,
-            "sigAttempted": 69,
-            "controlSec": 621,
-            "knockdowns": 0,
-            "takedowns": 6,
-            "takedownAttempts": 8,
-            "subAttempts": 1,
-            "reversals": 0,
-            "totalStrikeDifferential": 27,
-            "sigStrikeDifferential": 4,
-            "controlDifferentialSec": 580,
-            "sigAbsorbed": 27,
-            "totalAbsorbed": 48
-          }
-        },
         {
           "boutId": "60464",
           "date": "2025-10-25",
@@ -133785,6 +133516,32 @@
             "sigStrikeDifferential": 13,
             "controlDifferentialSec": -396,
             "sigAbsorbed": 14,
+            "totalAbsorbed": 35
+          }
+        },
+        {
+          "boutId": "60118",
+          "date": "2023-07-15",
+          "event": "UFC Fight Night: Holm vs Bueno Silva",
+          "opponent": "Albert Duraev",
+          "cageSec": 585,
+          "outcome": "W",
+          "finishMethod": "submission",
+          "metrics": {
+            "totalLanded": 77,
+            "totalAttempted": 138,
+            "sigLanded": 50,
+            "sigAttempted": 96,
+            "controlSec": 119,
+            "knockdowns": 1,
+            "takedowns": 0,
+            "takedownAttempts": 1,
+            "subAttempts": 3,
+            "reversals": 0,
+            "totalStrikeDifferential": 42,
+            "sigStrikeDifferential": 19,
+            "controlDifferentialSec": 45,
+            "sigAbsorbed": 31,
             "totalAbsorbed": 35
           }
         }
@@ -148533,97 +148290,71 @@
       "name": "Levan Chokheli",
       "slug": "levan-chokheli",
       "scope": "ufc-only",
-      "trackedBouts": 2,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 1,
+      "lastFightDate": "2026-06-20",
       "totals": {
         "totalLanded": {
-          "value": 79,
-          "coveredBouts": 2
+          "value": 6,
+          "coveredBouts": 1
         },
         "totalAttempted": {
-          "value": 147,
-          "coveredBouts": 2
+          "value": 11,
+          "coveredBouts": 1
         },
         "sigLanded": {
-          "value": 70,
-          "coveredBouts": 2
+          "value": 6,
+          "coveredBouts": 1
         },
         "sigAttempted": {
-          "value": 137,
-          "coveredBouts": 2
+          "value": 11,
+          "coveredBouts": 1
         },
         "controlSec": {
-          "value": 211,
-          "coveredBouts": 2
+          "value": 1,
+          "coveredBouts": 1
         },
         "knockdowns": {
-          "value": 2,
-          "coveredBouts": 2
+          "value": 1,
+          "coveredBouts": 1
         },
         "takedowns": {
-          "value": 3,
-          "coveredBouts": 2
+          "value": 0,
+          "coveredBouts": 1
         },
         "takedownAttempts": {
-          "value": 3,
-          "coveredBouts": 2
+          "value": 0,
+          "coveredBouts": 1
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "reversals": {
-          "value": 1,
-          "coveredBouts": 2
+          "value": 0,
+          "coveredBouts": 1
         },
         "totalStrikeDifferential": {
           "value": 6,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "sigStrikeDifferential": {
-          "value": 30,
-          "coveredBouts": 2
+          "value": 6,
+          "coveredBouts": 1
         },
         "controlDifferentialSec": {
-          "value": 194,
-          "coveredBouts": 2
+          "value": 1,
+          "coveredBouts": 1
         },
         "sigAbsorbed": {
-          "value": 40,
-          "coveredBouts": 2
+          "value": 0,
+          "coveredBouts": 1
         },
         "totalAbsorbed": {
-          "value": 73,
-          "coveredBouts": 2
+          "value": 0,
+          "coveredBouts": 1
         }
       },
       "recentBouts": [
-        {
-          "boutId": "93764",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Islam Dulatov",
-          "cageSec": 900,
-          "outcome": "W",
-          "finishMethod": "decision_split",
-          "metrics": {
-            "totalLanded": 73,
-            "totalAttempted": 136,
-            "sigLanded": 64,
-            "sigAttempted": 126,
-            "controlSec": 210,
-            "knockdowns": 1,
-            "takedowns": 3,
-            "takedownAttempts": 3,
-            "subAttempts": 0,
-            "reversals": 1,
-            "totalStrikeDifferential": 0,
-            "sigStrikeDifferential": 24,
-            "controlDifferentialSec": 193,
-            "sigAbsorbed": 40,
-            "totalAbsorbed": 73
-          }
-        },
         {
           "boutId": "82829",
           "date": "2026-06-20",
@@ -154959,97 +154690,71 @@
       "name": "Luke Riley",
       "slug": "luke-riley",
       "scope": "ufc-only",
-      "trackedBouts": 4,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 3,
+      "lastFightDate": "2026-07-11",
       "totals": {
         "totalLanded": {
-          "value": 268,
-          "coveredBouts": 4
+          "value": 176,
+          "coveredBouts": 3
         },
         "totalAttempted": {
-          "value": 465,
-          "coveredBouts": 4
+          "value": 291,
+          "coveredBouts": 3
         },
         "sigLanded": {
-          "value": 244,
-          "coveredBouts": 4
+          "value": 157,
+          "coveredBouts": 3
         },
         "sigAttempted": {
-          "value": 434,
-          "coveredBouts": 4
+          "value": 267,
+          "coveredBouts": 3
         },
         "controlSec": {
           "value": 17,
-          "coveredBouts": 4
+          "coveredBouts": 3
         },
         "knockdowns": {
           "value": 2,
-          "coveredBouts": 4
+          "coveredBouts": 3
         },
         "takedowns": {
           "value": 0,
-          "coveredBouts": 4
+          "coveredBouts": 3
         },
         "takedownAttempts": {
           "value": 0,
-          "coveredBouts": 4
+          "coveredBouts": 3
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 4
+          "coveredBouts": 3
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 4
+          "coveredBouts": 3
         },
         "totalStrikeDifferential": {
-          "value": 46,
-          "coveredBouts": 4
+          "value": 29,
+          "coveredBouts": 3
         },
         "sigStrikeDifferential": {
-          "value": 101,
-          "coveredBouts": 4
+          "value": 66,
+          "coveredBouts": 3
         },
         "controlDifferentialSec": {
-          "value": -649,
-          "coveredBouts": 4
+          "value": -387,
+          "coveredBouts": 3
         },
         "sigAbsorbed": {
-          "value": 143,
-          "coveredBouts": 4
+          "value": 91,
+          "coveredBouts": 3
         },
         "totalAbsorbed": {
-          "value": 222,
-          "coveredBouts": 4
+          "value": 147,
+          "coveredBouts": 3
         }
       },
       "recentBouts": [
-        {
-          "boutId": "94124",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Gabriel Santos",
-          "cageSec": 900,
-          "outcome": "W",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 92,
-            "totalAttempted": 174,
-            "sigLanded": 87,
-            "sigAttempted": 167,
-            "controlSec": 0,
-            "knockdowns": 0,
-            "takedowns": 0,
-            "takedownAttempts": 0,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": 17,
-            "sigStrikeDifferential": 35,
-            "controlDifferentialSec": -262,
-            "sigAbsorbed": 52,
-            "totalAbsorbed": 75
-          }
-        },
         {
           "boutId": "66445",
           "date": "2026-07-11",
@@ -156740,97 +156445,71 @@
       "name": "Magomed Tuchalov",
       "slug": "magomed-tuchalov",
       "scope": "ufc-only",
-      "trackedBouts": 2,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 1,
+      "lastFightDate": "2026-07-25",
       "totals": {
         "totalLanded": {
-          "value": 107,
-          "coveredBouts": 2
+          "value": 57,
+          "coveredBouts": 1
         },
         "totalAttempted": {
-          "value": 202,
-          "coveredBouts": 2
+          "value": 110,
+          "coveredBouts": 1
         },
         "sigLanded": {
-          "value": 69,
-          "coveredBouts": 2
+          "value": 35,
+          "coveredBouts": 1
         },
         "sigAttempted": {
-          "value": 155,
-          "coveredBouts": 2
+          "value": 80,
+          "coveredBouts": 1
         },
         "controlSec": {
-          "value": 369,
-          "coveredBouts": 2
+          "value": 260,
+          "coveredBouts": 1
         },
         "knockdowns": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "takedowns": {
-          "value": 11,
-          "coveredBouts": 2
+          "value": 8,
+          "coveredBouts": 1
         },
         "takedownAttempts": {
-          "value": 20,
-          "coveredBouts": 2
+          "value": 14,
+          "coveredBouts": 1
         },
         "subAttempts": {
           "value": 1,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "totalStrikeDifferential": {
-          "value": -22,
-          "coveredBouts": 2
+          "value": 8,
+          "coveredBouts": 1
         },
         "sigStrikeDifferential": {
-          "value": -15,
-          "coveredBouts": 2
+          "value": -4,
+          "coveredBouts": 1
         },
         "controlDifferentialSec": {
-          "value": 247,
-          "coveredBouts": 2
+          "value": 252,
+          "coveredBouts": 1
         },
         "sigAbsorbed": {
-          "value": 84,
-          "coveredBouts": 2
+          "value": 39,
+          "coveredBouts": 1
         },
         "totalAbsorbed": {
-          "value": 129,
-          "coveredBouts": 2
+          "value": 49,
+          "coveredBouts": 1
         }
       },
       "recentBouts": [
-        {
-          "boutId": "93766",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Ion Cuțelaba",
-          "cageSec": 900,
-          "outcome": "W",
-          "finishMethod": "decision_split",
-          "metrics": {
-            "totalLanded": 50,
-            "totalAttempted": 92,
-            "sigLanded": 34,
-            "sigAttempted": 75,
-            "controlSec": 109,
-            "knockdowns": 0,
-            "takedowns": 3,
-            "takedownAttempts": 6,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": -30,
-            "sigStrikeDifferential": -11,
-            "controlDifferentialSec": -5,
-            "sigAbsorbed": 45,
-            "totalAbsorbed": 80
-          }
-        },
         {
           "boutId": "82603",
           "date": "2026-07-25",
@@ -162577,97 +162256,71 @@
       "name": "Marco Tulio",
       "slug": "marco-tulio",
       "scope": "ufc-only",
-      "trackedBouts": 5,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 4,
+      "lastFightDate": "2026-05-09",
       "totals": {
         "totalLanded": {
-          "value": 344,
-          "coveredBouts": 5
+          "value": 296,
+          "coveredBouts": 4
         },
         "totalAttempted": {
-          "value": 602,
-          "coveredBouts": 5
+          "value": 510,
+          "coveredBouts": 4
         },
         "sigLanded": {
-          "value": 272,
-          "coveredBouts": 5
+          "value": 245,
+          "coveredBouts": 4
         },
         "sigAttempted": {
-          "value": 512,
-          "coveredBouts": 5
+          "value": 446,
+          "coveredBouts": 4
         },
         "controlSec": {
-          "value": 263,
-          "coveredBouts": 5
+          "value": 222,
+          "coveredBouts": 4
         },
         "knockdowns": {
           "value": 3,
-          "coveredBouts": 5
+          "coveredBouts": 4
         },
         "takedowns": {
           "value": 2,
-          "coveredBouts": 5
+          "coveredBouts": 4
         },
         "takedownAttempts": {
           "value": 5,
-          "coveredBouts": 5
+          "coveredBouts": 4
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 5
+          "coveredBouts": 4
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 5
+          "coveredBouts": 4
         },
         "totalStrikeDifferential": {
-          "value": 137,
-          "coveredBouts": 5
+          "value": 164,
+          "coveredBouts": 4
         },
         "sigStrikeDifferential": {
-          "value": 134,
-          "coveredBouts": 5
+          "value": 138,
+          "coveredBouts": 4
         },
         "controlDifferentialSec": {
-          "value": -588,
-          "coveredBouts": 5
+          "value": -8,
+          "coveredBouts": 4
         },
         "sigAbsorbed": {
-          "value": 138,
-          "coveredBouts": 5
+          "value": 107,
+          "coveredBouts": 4
         },
         "totalAbsorbed": {
-          "value": 207,
-          "coveredBouts": 5
+          "value": 132,
+          "coveredBouts": 4
         }
       },
       "recentBouts": [
-        {
-          "boutId": "93769",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "JunYong Park",
-          "cageSec": 900,
-          "outcome": "L",
-          "finishMethod": "decision_split",
-          "metrics": {
-            "totalLanded": 48,
-            "totalAttempted": 92,
-            "sigLanded": 27,
-            "sigAttempted": 66,
-            "controlSec": 41,
-            "knockdowns": 0,
-            "takedowns": 0,
-            "takedownAttempts": 0,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": -27,
-            "sigStrikeDifferential": -4,
-            "controlDifferentialSec": -580,
-            "sigAbsorbed": 31,
-            "totalAbsorbed": 75
-          }
-        },
         {
           "boutId": "66059",
           "date": "2026-05-09",
@@ -168317,97 +167970,71 @@
       "name": "Mateusz Rębecki",
       "slug": "mateusz-rebecki",
       "scope": "ufc-only",
-      "trackedBouts": 9,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 8,
+      "lastFightDate": "2026-08-01",
       "totals": {
         "totalLanded": {
-          "value": 754,
-          "coveredBouts": 9
+          "value": 728,
+          "coveredBouts": 8
         },
         "totalAttempted": {
-          "value": 1372,
-          "coveredBouts": 9
+          "value": 1327,
+          "coveredBouts": 8
         },
         "sigLanded": {
-          "value": 529,
-          "coveredBouts": 9
+          "value": 516,
+          "coveredBouts": 8
         },
         "sigAttempted": {
-          "value": 1086,
-          "coveredBouts": 9
+          "value": 1058,
+          "coveredBouts": 8
         },
         "controlSec": {
-          "value": 1975,
-          "coveredBouts": 9
+          "value": 1703,
+          "coveredBouts": 8
         },
         "knockdowns": {
           "value": 3,
-          "coveredBouts": 9
+          "coveredBouts": 8
         },
         "takedowns": {
-          "value": 21,
-          "coveredBouts": 9
+          "value": 19,
+          "coveredBouts": 8
         },
         "takedownAttempts": {
-          "value": 44,
-          "coveredBouts": 9
+          "value": 39,
+          "coveredBouts": 8
         },
         "subAttempts": {
           "value": 1,
-          "coveredBouts": 9
+          "coveredBouts": 8
         },
         "reversals": {
           "value": 1,
-          "coveredBouts": 9
+          "coveredBouts": 8
         },
         "totalStrikeDifferential": {
-          "value": 103,
-          "coveredBouts": 9
+          "value": 167,
+          "coveredBouts": 8
         },
         "sigStrikeDifferential": {
-          "value": 49,
-          "coveredBouts": 9
+          "value": 85,
+          "coveredBouts": 8
         },
         "controlDifferentialSec": {
-          "value": 1101,
-          "coveredBouts": 9
+          "value": 944,
+          "coveredBouts": 8
         },
         "sigAbsorbed": {
-          "value": 480,
-          "coveredBouts": 9
+          "value": 431,
+          "coveredBouts": 8
         },
         "totalAbsorbed": {
-          "value": 651,
-          "coveredBouts": 9
+          "value": 561,
+          "coveredBouts": 8
         }
       },
       "recentBouts": [
-        {
-          "boutId": "94125",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Elves Brener",
-          "cageSec": 541,
-          "outcome": "L",
-          "finishMethod": "ko_tko",
-          "metrics": {
-            "totalLanded": 26,
-            "totalAttempted": 45,
-            "sigLanded": 13,
-            "sigAttempted": 28,
-            "controlSec": 272,
-            "knockdowns": 0,
-            "takedowns": 2,
-            "takedownAttempts": 5,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": -64,
-            "sigStrikeDifferential": -36,
-            "controlDifferentialSec": 157,
-            "sigAbsorbed": 49,
-            "totalAbsorbed": 90
-          }
-        },
         {
           "boutId": "83051",
           "date": "2026-08-01",
@@ -168510,6 +168137,32 @@
             "controlDifferentialSec": 56,
             "sigAbsorbed": 92,
             "totalAbsorbed": 95
+          }
+        },
+        {
+          "boutId": "60185",
+          "date": "2024-10-26",
+          "event": "UFC 308: Topuria vs Holloway",
+          "opponent": "Myktybek Orolbai",
+          "cageSec": 900,
+          "outcome": "W",
+          "finishMethod": "decision_split",
+          "metrics": {
+            "totalLanded": 93,
+            "totalAttempted": 174,
+            "sigLanded": 71,
+            "sigAttempted": 146,
+            "controlSec": 144,
+            "knockdowns": 1,
+            "takedowns": 3,
+            "takedownAttempts": 4,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": 8,
+            "sigStrikeDifferential": 10,
+            "controlDifferentialSec": 19,
+            "sigAbsorbed": 61,
+            "totalAbsorbed": 85
           }
         }
       ]
@@ -169691,97 +169344,71 @@
       "name": "Matthieu Duclos",
       "slug": "matthieu-duclos",
       "scope": "ufc-only",
-      "trackedBouts": 2,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 1,
+      "lastFightDate": "2026-09-05",
       "totals": {
         "totalLanded": {
-          "value": 161,
-          "coveredBouts": 2
+          "value": 20,
+          "coveredBouts": 1
         },
         "totalAttempted": {
-          "value": 285,
-          "coveredBouts": 2
+          "value": 47,
+          "coveredBouts": 1
         },
         "sigLanded": {
-          "value": 77,
-          "coveredBouts": 2
+          "value": 18,
+          "coveredBouts": 1
         },
         "sigAttempted": {
-          "value": 162,
-          "coveredBouts": 2
+          "value": 43,
+          "coveredBouts": 1
         },
         "controlSec": {
-          "value": 367,
-          "coveredBouts": 2
+          "value": 5,
+          "coveredBouts": 1
         },
         "knockdowns": {
           "value": 1,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "takedowns": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "takedownAttempts": {
-          "value": 3,
-          "coveredBouts": 2
+          "value": 0,
+          "coveredBouts": 1
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 2
+          "coveredBouts": 1
         },
         "totalStrikeDifferential": {
-          "value": 71,
-          "coveredBouts": 2
+          "value": -3,
+          "coveredBouts": 1
         },
         "sigStrikeDifferential": {
-          "value": 17,
-          "coveredBouts": 2
+          "value": -4,
+          "coveredBouts": 1
         },
         "controlDifferentialSec": {
-          "value": 288,
-          "coveredBouts": 2
+          "value": -28,
+          "coveredBouts": 1
         },
         "sigAbsorbed": {
-          "value": 60,
-          "coveredBouts": 2
+          "value": 22,
+          "coveredBouts": 1
         },
         "totalAbsorbed": {
-          "value": 90,
-          "coveredBouts": 2
+          "value": 23,
+          "coveredBouts": 1
         }
       },
       "recentBouts": [
-        {
-          "boutId": "93771",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Modestino Rodrigues",
-          "cageSec": 900,
-          "outcome": "W",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 141,
-            "totalAttempted": 238,
-            "sigLanded": 59,
-            "sigAttempted": 119,
-            "controlSec": 362,
-            "knockdowns": 0,
-            "takedowns": 0,
-            "takedownAttempts": 3,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": 74,
-            "sigStrikeDifferential": 21,
-            "controlDifferentialSec": 316,
-            "sigAbsorbed": 38,
-            "totalAbsorbed": 67
-          }
-        },
         {
           "boutId": "83409",
           "date": "2026-09-05",
@@ -181300,103 +180927,6 @@
             "controlDifferentialSec": -55,
             "sigAbsorbed": 58,
             "totalAbsorbed": 121
-          }
-        }
-      ]
-    },
-    "modestino-rodrigues": {
-      "name": "Modestino Rodrigues",
-      "slug": "modestino-rodrigues",
-      "scope": "ufc-only",
-      "trackedBouts": 1,
-      "lastFightDate": "2026-12-05",
-      "totals": {
-        "totalLanded": {
-          "value": 67,
-          "coveredBouts": 1
-        },
-        "totalAttempted": {
-          "value": 156,
-          "coveredBouts": 1
-        },
-        "sigLanded": {
-          "value": 38,
-          "coveredBouts": 1
-        },
-        "sigAttempted": {
-          "value": 122,
-          "coveredBouts": 1
-        },
-        "controlSec": {
-          "value": 46,
-          "coveredBouts": 1
-        },
-        "knockdowns": {
-          "value": 1,
-          "coveredBouts": 1
-        },
-        "takedowns": {
-          "value": 1,
-          "coveredBouts": 1
-        },
-        "takedownAttempts": {
-          "value": 4,
-          "coveredBouts": 1
-        },
-        "subAttempts": {
-          "value": 3,
-          "coveredBouts": 1
-        },
-        "reversals": {
-          "value": 0,
-          "coveredBouts": 1
-        },
-        "totalStrikeDifferential": {
-          "value": -74,
-          "coveredBouts": 1
-        },
-        "sigStrikeDifferential": {
-          "value": -21,
-          "coveredBouts": 1
-        },
-        "controlDifferentialSec": {
-          "value": -316,
-          "coveredBouts": 1
-        },
-        "sigAbsorbed": {
-          "value": 59,
-          "coveredBouts": 1
-        },
-        "totalAbsorbed": {
-          "value": 141,
-          "coveredBouts": 1
-        }
-      },
-      "recentBouts": [
-        {
-          "boutId": "93771",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Matthieu Duclos",
-          "cageSec": 900,
-          "outcome": "L",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 67,
-            "totalAttempted": 156,
-            "sigLanded": 38,
-            "sigAttempted": 122,
-            "controlSec": 46,
-            "knockdowns": 1,
-            "takedowns": 1,
-            "takedownAttempts": 4,
-            "subAttempts": 3,
-            "reversals": 0,
-            "totalStrikeDifferential": -74,
-            "sigStrikeDifferential": -21,
-            "controlDifferentialSec": -316,
-            "sigAbsorbed": 59,
-            "totalAbsorbed": 141
           }
         }
       ]
@@ -209901,97 +209431,71 @@
       "name": "Robert Bryczek",
       "slug": "robert-bryczek",
       "scope": "ufc-only",
-      "trackedBouts": 5,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 4,
+      "lastFightDate": "2026-09-26",
       "totals": {
         "totalLanded": {
-          "value": 231,
-          "coveredBouts": 5
+          "value": 204,
+          "coveredBouts": 4
         },
         "totalAttempted": {
-          "value": 513,
-          "coveredBouts": 5
+          "value": 443,
+          "coveredBouts": 4
         },
         "sigLanded": {
-          "value": 169,
-          "coveredBouts": 5
+          "value": 154,
+          "coveredBouts": 4
         },
         "sigAttempted": {
-          "value": 436,
-          "coveredBouts": 5
+          "value": 384,
+          "coveredBouts": 4
         },
         "controlSec": {
-          "value": 141,
-          "coveredBouts": 5
+          "value": 117,
+          "coveredBouts": 4
         },
         "knockdowns": {
           "value": 1,
-          "coveredBouts": 5
+          "coveredBouts": 4
         },
         "takedowns": {
-          "value": 2,
-          "coveredBouts": 5
+          "value": 1,
+          "coveredBouts": 4
         },
         "takedownAttempts": {
-          "value": 4,
-          "coveredBouts": 5
+          "value": 1,
+          "coveredBouts": 4
         },
         "subAttempts": {
           "value": 1,
-          "coveredBouts": 5
+          "coveredBouts": 4
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 5
+          "coveredBouts": 4
         },
         "totalStrikeDifferential": {
-          "value": -288,
-          "coveredBouts": 5
+          "value": -139,
+          "coveredBouts": 4
         },
         "sigStrikeDifferential": {
-          "value": -126,
-          "coveredBouts": 5
+          "value": -58,
+          "coveredBouts": 4
         },
         "controlDifferentialSec": {
-          "value": -1951,
-          "coveredBouts": 5
+          "value": -1384,
+          "coveredBouts": 4
         },
         "sigAbsorbed": {
-          "value": 295,
-          "coveredBouts": 5
+          "value": 212,
+          "coveredBouts": 4
         },
         "totalAbsorbed": {
-          "value": 519,
-          "coveredBouts": 5
+          "value": 343,
+          "coveredBouts": 4
         }
       },
       "recentBouts": [
-        {
-          "boutId": "94736",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Anvarbek Daniyalbekov",
-          "cageSec": 900,
-          "outcome": "L",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 27,
-            "totalAttempted": 70,
-            "sigLanded": 15,
-            "sigAttempted": 52,
-            "controlSec": 24,
-            "knockdowns": 0,
-            "takedowns": 1,
-            "takedownAttempts": 3,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": -149,
-            "sigStrikeDifferential": -68,
-            "controlDifferentialSec": -567,
-            "sigAbsorbed": 83,
-            "totalAbsorbed": 176
-          }
-        },
         {
           "boutId": "85942",
           "date": "2026-09-26",
@@ -213120,97 +212624,71 @@
       "name": "Roman Kopylov",
       "slug": "roman-kopylov",
       "scope": "ufc-only",
-      "trackedBouts": 14,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 13,
+      "lastFightDate": "2026-10-03",
       "totals": {
         "totalLanded": {
-          "value": 853,
-          "coveredBouts": 14
+          "value": 764,
+          "coveredBouts": 13
         },
         "totalAttempted": {
-          "value": 1627,
-          "coveredBouts": 14
+          "value": 1451,
+          "coveredBouts": 13
         },
         "sigLanded": {
-          "value": 763,
-          "coveredBouts": 14
+          "value": 687,
+          "coveredBouts": 13
         },
         "sigAttempted": {
-          "value": 1514,
-          "coveredBouts": 14
+          "value": 1355,
+          "coveredBouts": 13
         },
         "controlSec": {
-          "value": 918,
-          "coveredBouts": 14
+          "value": 806,
+          "coveredBouts": 13
         },
         "knockdowns": {
           "value": 10,
-          "coveredBouts": 14
+          "coveredBouts": 13
         },
         "takedowns": {
-          "value": 16,
-          "coveredBouts": 14
+          "value": 11,
+          "coveredBouts": 13
         },
         "takedownAttempts": {
-          "value": 28,
-          "coveredBouts": 14
+          "value": 22,
+          "coveredBouts": 13
         },
         "subAttempts": {
           "value": 0,
-          "coveredBouts": 14
+          "coveredBouts": 13
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 14
+          "coveredBouts": 13
         },
         "totalStrikeDifferential": {
-          "value": -194,
-          "coveredBouts": 14
+          "value": -163,
+          "coveredBouts": 13
         },
         "sigStrikeDifferential": {
-          "value": -105,
-          "coveredBouts": 14
+          "value": -67,
+          "coveredBouts": 13
         },
         "controlDifferentialSec": {
-          "value": 114,
-          "coveredBouts": 14
+          "value": 2,
+          "coveredBouts": 13
         },
         "sigAbsorbed": {
-          "value": 868,
-          "coveredBouts": 14
+          "value": 754,
+          "coveredBouts": 13
         },
         "totalAbsorbed": {
-          "value": 1047,
-          "coveredBouts": 14
+          "value": 927,
+          "coveredBouts": 13
         }
       },
       "recentBouts": [
-        {
-          "boutId": "95547",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Israel Adesanya",
-          "cageSec": 1500,
-          "outcome": "W",
-          "finishMethod": "decision_unanimous",
-          "metrics": {
-            "totalLanded": 89,
-            "totalAttempted": 176,
-            "sigLanded": 76,
-            "sigAttempted": 159,
-            "controlSec": 112,
-            "knockdowns": 0,
-            "takedowns": 5,
-            "takedownAttempts": 6,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": -31,
-            "sigStrikeDifferential": -38,
-            "controlDifferentialSec": 112,
-            "sigAbsorbed": 114,
-            "totalAbsorbed": 120
-          }
-        },
         {
           "boutId": "83725",
           "date": "2026-10-03",
@@ -213313,6 +212791,32 @@
             "controlDifferentialSec": -13,
             "sigAbsorbed": 99,
             "totalAbsorbed": 102
+          }
+        },
+        {
+          "boutId": "60344",
+          "date": "2025-01-11",
+          "event": "UFC Fight Night: Dern vs Ribas 2",
+          "opponent": "Chris Curtis",
+          "cageSec": 899,
+          "outcome": "W",
+          "finishMethod": "ko_tko",
+          "metrics": {
+            "totalLanded": 133,
+            "totalAttempted": 310,
+            "sigLanded": 130,
+            "sigAttempted": 307,
+            "controlSec": 49,
+            "knockdowns": 1,
+            "takedowns": 1,
+            "takedownAttempts": 6,
+            "subAttempts": 0,
+            "reversals": 0,
+            "totalStrikeDifferential": -13,
+            "sigStrikeDifferential": -12,
+            "controlDifferentialSec": 49,
+            "sigAbsorbed": 142,
+            "totalAbsorbed": 146
           }
         }
       ]
@@ -244635,97 +244139,71 @@
       "name": "Uran Satybaldiev",
       "slug": "uran-satybaldiev",
       "scope": "ufc-only",
-      "trackedBouts": 3,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 2,
+      "lastFightDate": "2025-08-23",
       "totals": {
         "totalLanded": {
-          "value": 102,
-          "coveredBouts": 3
+          "value": 48,
+          "coveredBouts": 2
         },
         "totalAttempted": {
-          "value": 265,
-          "coveredBouts": 3
+          "value": 164,
+          "coveredBouts": 2
         },
         "sigLanded": {
-          "value": 72,
-          "coveredBouts": 3
+          "value": 38,
+          "coveredBouts": 2
         },
         "sigAttempted": {
-          "value": 223,
-          "coveredBouts": 3
+          "value": 150,
+          "coveredBouts": 2
         },
         "controlSec": {
-          "value": 348,
-          "coveredBouts": 3
+          "value": 90,
+          "coveredBouts": 2
         },
         "knockdowns": {
           "value": 1,
-          "coveredBouts": 3
+          "coveredBouts": 2
         },
         "takedowns": {
-          "value": 4,
-          "coveredBouts": 3
+          "value": 0,
+          "coveredBouts": 2
         },
         "takedownAttempts": {
-          "value": 6,
-          "coveredBouts": 3
+          "value": 2,
+          "coveredBouts": 2
         },
         "subAttempts": {
           "value": 2,
-          "coveredBouts": 3
+          "coveredBouts": 2
         },
         "reversals": {
-          "value": 2,
-          "coveredBouts": 3
+          "value": 1,
+          "coveredBouts": 2
         },
         "totalStrikeDifferential": {
-          "value": -104,
-          "coveredBouts": 3
+          "value": -107,
+          "coveredBouts": 2
         },
         "sigStrikeDifferential": {
-          "value": -15,
-          "coveredBouts": 3
+          "value": -27,
+          "coveredBouts": 2
         },
         "controlDifferentialSec": {
-          "value": -92,
-          "coveredBouts": 3
+          "value": -234,
+          "coveredBouts": 2
         },
         "sigAbsorbed": {
-          "value": 87,
-          "coveredBouts": 3
+          "value": 65,
+          "coveredBouts": 2
         },
         "totalAbsorbed": {
-          "value": 206,
-          "coveredBouts": 3
+          "value": 155,
+          "coveredBouts": 2
         }
       },
       "recentBouts": [
-        {
-          "boutId": "93768",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Ivan Gnizditskiy",
-          "cageSec": 543,
-          "outcome": "W",
-          "finishMethod": "ko_tko",
-          "metrics": {
-            "totalLanded": 54,
-            "totalAttempted": 101,
-            "sigLanded": 34,
-            "sigAttempted": 73,
-            "controlSec": 258,
-            "knockdowns": 0,
-            "takedowns": 4,
-            "takedownAttempts": 4,
-            "subAttempts": 0,
-            "reversals": 1,
-            "totalStrikeDifferential": 3,
-            "sigStrikeDifferential": 12,
-            "controlDifferentialSec": 142,
-            "sigAbsorbed": 22,
-            "totalAbsorbed": 51
-          }
-        },
         {
           "boutId": "65922",
           "date": "2025-08-23",
@@ -254833,97 +254311,71 @@
       "name": "Yaroslav Amosov",
       "slug": "yaroslav-amosov",
       "scope": "ufc-only",
-      "trackedBouts": 3,
-      "lastFightDate": "2026-12-05",
+      "trackedBouts": 2,
+      "lastFightDate": "2026-05-09",
       "totals": {
         "totalLanded": {
-          "value": 64,
-          "coveredBouts": 3
+          "value": 35,
+          "coveredBouts": 2
         },
         "totalAttempted": {
-          "value": 151,
-          "coveredBouts": 3
+          "value": 61,
+          "coveredBouts": 2
         },
         "sigLanded": {
-          "value": 41,
-          "coveredBouts": 3
+          "value": 25,
+          "coveredBouts": 2
         },
         "sigAttempted": {
-          "value": 117,
-          "coveredBouts": 3
+          "value": 47,
+          "coveredBouts": 2
         },
         "controlSec": {
-          "value": 789,
-          "coveredBouts": 3
+          "value": 348,
+          "coveredBouts": 2
         },
         "knockdowns": {
           "value": 0,
-          "coveredBouts": 3
+          "coveredBouts": 2
         },
         "takedowns": {
-          "value": 15,
-          "coveredBouts": 3
+          "value": 7,
+          "coveredBouts": 2
         },
         "takedownAttempts": {
-          "value": 32,
-          "coveredBouts": 3
+          "value": 13,
+          "coveredBouts": 2
         },
         "subAttempts": {
           "value": 2,
-          "coveredBouts": 3
+          "coveredBouts": 2
         },
         "reversals": {
           "value": 0,
-          "coveredBouts": 3
+          "coveredBouts": 2
         },
         "totalStrikeDifferential": {
-          "value": -55,
-          "coveredBouts": 3
+          "value": 11,
+          "coveredBouts": 2
         },
         "sigStrikeDifferential": {
-          "value": -22,
-          "coveredBouts": 3
+          "value": 12,
+          "coveredBouts": 2
         },
         "controlDifferentialSec": {
-          "value": 769,
-          "coveredBouts": 3
+          "value": 348,
+          "coveredBouts": 2
         },
         "sigAbsorbed": {
-          "value": 63,
-          "coveredBouts": 3
+          "value": 13,
+          "coveredBouts": 2
         },
         "totalAbsorbed": {
-          "value": 119,
-          "coveredBouts": 3
+          "value": 24,
+          "coveredBouts": 2
         }
       },
       "recentBouts": [
-        {
-          "boutId": "93762",
-          "date": "2026-12-05",
-          "event": "UFC Fight Night: Adesanya vs Kopylov",
-          "opponent": "Ian Machado Garry",
-          "cageSec": 1128,
-          "outcome": "L",
-          "finishMethod": "ko_tko",
-          "metrics": {
-            "totalLanded": 29,
-            "totalAttempted": 90,
-            "sigLanded": 16,
-            "sigAttempted": 70,
-            "controlSec": 441,
-            "knockdowns": 0,
-            "takedowns": 8,
-            "takedownAttempts": 19,
-            "subAttempts": 0,
-            "reversals": 0,
-            "totalStrikeDifferential": -66,
-            "sigStrikeDifferential": -34,
-            "controlDifferentialSec": 421,
-            "sigAbsorbed": 50,
-            "totalAbsorbed": 95
-          }
-        },
         {
           "boutId": "66056",
           "date": "2026-05-09",
