@@ -41,6 +41,17 @@
 #main .ff .ff-band .ff-card:not(.ff-c-tile){border-color:var(--ff-raised)}
 #main .ff .ff-section-h{margin:0 0 12px;font-family:var(--ff-display)!important;font-weight:700!important;font-size:28px!important;line-height:1.15!important;letter-spacing:0!important;color:var(--ff-ink);text-transform:none}
 #main .ff .ff-more-lead{margin:0 0 28px}
+/* Classic knockouts strip (owner, 6 Dec 2026); the clip figure itself is styled by assets/ko-clips.css */
+#main .ff .ff-classic{margin:0 0 28px}
+#main .ff .ff-classic-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+#main .ff .ff-classic-head .ff-section-h{margin-bottom:4px}
+#main .ff .ff-classic-all{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--ff-red);text-decoration:none}
+#main .ff .ff-classic-all::after{content:"→";margin-left:6px}
+#main .ff .ff-classic-sub{margin:0 0 12px;font-size:14px;color:var(--ff-mute)}
+#main .ff .ff-classic-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#main .ff .ff-classic-foot{display:flex;align-items:center;gap:16px;margin-top:12px}
+#main .ff .ff-classic-foot .ff-more{margin:0}
+#main .ff .ff-classic-foot small{font-size:12px;color:var(--ff-mute)}
 
 /* cards */
 #main .ff .ff-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--ff-line);border-radius:12px;overflow:hidden}
@@ -122,6 +133,7 @@
  #main .ff .ff-tiles>.ff-c-tile{flex:0 0 44%;scroll-snap-align:start}
  #main .ff .ff-tile-name{font-size:17px}
  #main .ff .ff-section-h{font-size:24px!important}
+ #main .ff .ff-classic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  #main .ff .ff-bar{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
  #main .ff .ff-seg button{flex:1 1 0;min-width:0;padding:0 4px;font-size:13px}
  #main .ff .ff-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}

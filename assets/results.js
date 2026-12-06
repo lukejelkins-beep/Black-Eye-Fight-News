@@ -63,7 +63,17 @@ window.ResultsDesk=(()=>{
  function filmButton(c){
   return `<button type="button" class="result-watch result-film-play" data-rf-play="${esc(c.id)}"${c.short?' data-rf-short="1"':''} aria-label="${esc(FILM_LABEL[c.kind].slice(2))}: ${esc(c.video.title)}">${FILM_LABEL[c.kind]}</button><small class="result-clip-publisher">${esc(c.publisher||'Original publisher')}</small>`;
  }
+ /* BEFN's own knockout clip (assets/ko-clips.js, the UFC's 100 best) wins over a feed clip for the same bout. */
+ let koAsked=false;
+ function koClip(r){
+  const K=window.BEFNKoClips,fs=r?.fighters||[];
+  if(!K||fs.length!==2||!Number.isInteger(r.winner)||!fs[r.winner]||(r.status&&String(r.status).toLowerCase()!=='completed'))return null;
+  if(!K.all().length){if(!koAsked){koAsked=true;K.load().then(list=>{if(list&&list.length&&document.getElementById('results-content'))update()}).catch(()=>{})}return null}
+  return K.forBout({winner:fs[r.winner].name,loser:fs[1-r.winner].name,date:r.date});
+ }
  function clip(r){
+  const k=koClip(r);
+  if(k)return `<button type="button" class="result-watch result-film-play" data-rf-ko="${esc(k.id)}" aria-label="Watch the knockout: ${esc(k.winner)} def. ${esc(k.loser)}">▶ Watch the knockout</button><small class="result-clip-publisher">UFC</small>`;
   const c=filmClip(r);
   if(c)return filmButton(c);
   if(!r.highlights?.url||r.highlights.auAvailable!==true||!r.highlights.thumbnail)return '<span class="result-unavailable">AU video not yet verified</span>';
@@ -201,14 +211,14 @@ window.ResultsDesk=(()=>{
     ${rich.lead}${rich.division?`<span class="rr-division" aria-hidden="true">${esc(rich.division)}${extra}</span>`:''}<span class="result-bout-division${rich.division?' rr-sr':''}">${esc(r.division||'Weight class not confirmed')}${extra}</span>
     ${roundText}${rich.tail}
    </div>
-   <div class="result-bout-secondary">${r.highlights||filmClip(r)?clip(r):''}</div>
+   <div class="result-bout-secondary">${r.highlights||koClip(r)||filmClip(r)?clip(r):''}</div>
   </article>`;
  }
  function selected(){
   const sport=window.BEFNSport?.get()||'all',query=String(window.BEFNFightsUI?.query??filters.query).toLowerCase();
   return (data?.results||[]).filter(r=>
    (sport==='all'||(sport==='mma'?(r.sport==='MMA'||(selectedPromotion()==='one'&&belongsToPromotion(r))):r.sport===(sport==='boxing'?'Boxing':'Grappling')))&&
-   promotionMatch(r)&&(!filters.clips||r.highlights||filmClip(r))&&
+   promotionMatch(r)&&(!filters.clips||r.highlights||koClip(r)||filmClip(r))&&
    JSON.stringify([r.event,r.division,...r.fighters.map(f=>f.name)]).toLowerCase().includes(query)
   ).sort((a,b)=>b.date.localeCompare(a.date)||(a.order||0)-(b.order||0));
  }
@@ -567,6 +577,23 @@ function hydrateResultPhotos(){
   }
   if(e.target.closest('#results-retry'))load();
   if(e.target.closest('#results-reset')){filters.query='';filters.clips=false;document.getElementById('main').innerHTML=render()}
+ });
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-rf-ko]');
+  const K=window.BEFNKoClips;
+  if(!b||!K)return;
+  const c=K.all().find(x=>x.id===b.getAttribute('data-rf-ko'));
+  if(!c)return;
+  e.preventDefault();
+  const host=b.closest('article')||b.parentElement;
+  host.querySelector(':scope > .result-ko-player')?.remove();
+  const box=document.createElement('div');
+  box.className='result-ko-player';
+  box.innerHTML=K.html(c,{caption:false});
+  const sec=b.closest('.result-bout-secondary');
+  if(sec&&sec.parentElement===host)sec.after(box);else host.appendChild(box);
+  b.hidden=true;
+  box.querySelector('.befn-ko-play')?.focus();
  });
  document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('[data-rf-play]');

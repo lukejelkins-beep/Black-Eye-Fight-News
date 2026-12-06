@@ -172,6 +172,12 @@ assert.deepStrictEqual([rc.kind, rc.video.title], ['highlights', 'HIGHLIGHTS! | 
 assert.strictEqual(F.clipForResult(bout('Tiah Mai Ayton', 'Tori-Ellis Willetts', 'unanimous decision'), rlist).kind, 'full');
 assert.strictEqual(F.clipForResult(bout('Old Name', 'Other Name', 'KO', '2026-11-22'), rlist), null, 'outside the 14-day window');
 assert.strictEqual(F.clipForResult(bout('Someone Else', 'Dan Garber', 'KO'), rlist), null, 'the finish must name the winner');
+// Classic knockouts: four a day, rotating through the register; "More classics" moves on four.
+assert.deepStrictEqual(F.classicPick([1, 2, 3, 4, 5, 6, 7, 8, 9], 0, 86400000 * 2), [9, 1, 2, 3]);
+assert.deepStrictEqual(F.classicPick([1, 2, 3, 4, 5, 6, 7, 8, 9], 4, 86400000 * 2), [4, 5, 6, 7]);
+assert.deepStrictEqual(F.classicPick([1, 2], 0, 0), [1, 2]);
+assert.deepStrictEqual(F.classicPick([], 0, 0), []);
+assert(/data-ff-classic/.test(html) && !/data-ff-classic/.test(F.content(data, 'boxing', now)), 'the strip is on MMA, not boxing');
 // The player is the privacy-enhanced one and is only built on tap.
 assert(src.includes("'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1"));
 assert(src.includes("'autoplay; encrypted-media; picture-in-picture'") && src.includes("'allowfullscreen'"));
