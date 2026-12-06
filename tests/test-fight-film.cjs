@@ -95,8 +95,31 @@ assert.deepStrictEqual(F.filterList(mma, 'full', 'all').map(v => v.title), ['New
 assert.deepStrictEqual(F.filterList(mma, 'all', 'pub:Cage Warriors').map(v => v.title), ['Older finish | C vs D']);
 assert.strictEqual(F.publishers(mma, 5)[0], 'UFC');
 
-// Rendered page: no stale hard-coded feature, no staff text outside About, 12 cards then "More film".
-const html = F.content(data, 'mma', now);
+// Live feed (owner, 6 Dec 2026): UFC first, by card, with its finish Shorts as tiles; every other promotion under "Other".
+const ufcShort = (date, title, extra = {}) => yt(date, title, { isShort: true, ...extra });
+const feedVideos = videos.concat([
+  ufcShort('2026-11-23', 'CLEAN FINISH FOR BRENER #ufcsaudiarabia'),
+  ufcShort('2026-11-23', 'Uran Satybaldiev with the finish! #ufcsaudiarabia'),
+  ufcShort('2026-11-23', 'Hooker was losing it reacting to the KNOCKOUT #ufcsaudiarabia', { isFinish: true }),
+  ufcShort('2026-11-23', 'Walkout vibes #ufcsaudiarabia'),
+  yt('2026-11-23', 'Every Knockout & Submission From UFC Saudi Arabia | UFC Highlights', { isFinish: true }),
+  yt('2026-11-20', 'Roman Kopylov vs Ateba Gautier | FULL FIGHT | UFC Saudi Arabia'),
+  ufcShort('2026-11-16', 'this Pereira knockout with no commentary #ufc335', { isFinish: true }),
+  ufcShort('2026-11-01', 'BEAUTIFUL KNEE KNOCKOUT #ufcqatar', { isFinish: true }),
+]);
+const feedData = { ...data, videos: feedVideos };
+assert.deepStrictEqual(F.cardOf({ publisher: 'UFC', title: 'CLEAN FINISH FOR BRENER #ufcsaudiarabia' }), { key: 'ufcsaudiarabia', name: 'UFC Saudiarabia', named: false });
+assert.strictEqual(F.cardOf({ publisher: 'UFC', title: 'Every Knockout & Submission From UFC Saudi Arabia | UFC Highlights' }).name, 'UFC Saudi Arabia');
+assert.strictEqual(F.cardOf({ publisher: 'UFC', title: 'Sergei Pavlovich vs Tallison Teixeira | FULL FIGHT | UFC 335' }).key, 'ufc335');
+assert.strictEqual(F.cardOf({ publisher: 'UFC', title: 'Alex Pereira vs Sean Strickland | FULL FIGHT' }), null, 'no card named, no card');
+assert.strictEqual(F.cardOf({ publisher: 'PFL', title: 'A vs B | UFC 335' }), null, 'only UFC uploads make UFC cards');
+const cards = F.ufcCards(F.pool(feedData, 'mma', now, { shorts: true }), now);
+assert.deepStrictEqual(cards.map(c => c.name), ['UFC Saudi Arabia', 'UFC 335'], 'newest card first; the card title takes the full name; cards older than 14 days drop');
+assert.deepStrictEqual(cards[0].finishes.map(v => v.title), ['CLEAN FINISH FOR BRENER #ufcsaudiarabia', 'Uran Satybaldiev with the finish! #ufcsaudiarabia'], 'reactions and non-finishes are not finish tiles');
+assert.strictEqual(cards[0].reels.length, 1);
+assert.deepStrictEqual(cards[0].full.map(v => v.title), ['Roman Kopylov vs Ateba Gautier | FULL FIGHT | UFC Saudi Arabia']);
+
+const html = F.content(feedData, 'mma', now);
 assert(!/7 NOVEMBER 2026|UFC VEGAS 124|Walker vs Cortes/i.test(html), 'stale hard-coded feature is gone');
 assert(!/Fight film<\/h1>|class="eyebrow"/.test(html), 'no extra Fight film heading or kicker');
 const about = html.match(/<details class="ff-about">[\s\S]*?<\/details>/);
@@ -105,17 +128,50 @@ assert(!/<details class="ff-about" open/.test(html), 'About is closed by default
 const outside = html.replace(about[0], '');
 assert(!/AU playback|Australian|not verified|Publisher clip/i.test(outside), 'staff text only inside About');
 assert(/AU playback/.test(about[0]) && /Updated:/.test(about[0]) && /Sources:/.test(about[0]));
-assert.strictEqual((html.match(/class="ff-card ff-c-big"/g) || []).length, 1);
-assert.strictEqual((html.match(/class="ff-card ff-c-mini"/g) || []).length, 3);
-assert.strictEqual((html.match(/class="ff-card ff-c-grid"/g) || []).length, 12, 'first page is 12 cards');
-assert(/data-ff-more/.test(html), 'More film button when more clips exist');
+assert(/<h2 class="ff-band-title" id="ff-band-h">UFC Saudi Arabia<\/h2>/.test(html), 'the band leads with the latest UFC card');
+assert.strictEqual((html.match(/class="ff-card ff-c-tile"/g) || []).length, 2, 'one tile per finish Short');
+assert(/data-ff-card="ufc335"/.test(html), 'a switch to the earlier card');
+assert.strictEqual((html.match(/class="ff-card ff-c-big"/g) || []).length, 1, 'the card reel');
+assert.strictEqual((html.match(/class="ff-card ff-c-mini"/g) || []).length, 1, 'the card full fight');
+assert(!/reacting|Walkout/.test(html), 'Shorts that are not the finish never show');
+assert(/More from UFC/.test(html) && /Other promotions/.test(html));
+const other = html.slice(html.indexOf('id="ff-other-h"'));
+assert(!/data-ff-chip="pub:UFC"/.test(other), 'UFC is not one of the other promotions');
+assert(/data-ff-chip="pub:Cage Warriors"/.test(other) && /data-ff-type="finish"[^>]*>Finishes/.test(other));
+assert.strictEqual((other.match(/class="ff-card ff-c-grid"/g) || []).length, 2, 'other promotions: the PFL and Cage Warriors clips (the KSW Short stays out)');
 assert(!/#shorts|Reakcja/.test(html));
 assert(/data-ff-play="vid00000003"/.test(html), 'YouTube clips play in the page');
 assert(/aria-label="Play Older finish \| C vs D"/.test(html), 'original title kept in the label');
 assert(/href="https:\/\/www\.youtube\.com\/watch\?v=vid00000003"[^>]*>Watch on YouTube/.test(html), 'visible Watch on YouTube link');
 assert(/<a class="ff-thumb" href="https:\/\/www\.ufc\.com\/video\/161720" target="_blank"/.test(F.content({ ...data, videos: [videos[8]] }, 'mma', now)), 'publisher clips open on the publisher site');
-assert(/data-ff-type="finish"[^>]*>Finishes/.test(html) && /data-ff-chip="pub:UFC"/.test(html));
+// Twelve cards, then "More film", on a wall with enough other-promotion clips.
+const many = { ...data, videos: Array.from({ length: 20 }, (_, i) => yt('2026-11-1' + (i % 9), `PFL ${i} | P${i} vs Q${i} | HIGHLIGHTS`, { publisher: 'PFL' })) };
+const manyHtml = F.content(many, 'mma', now);
+assert.strictEqual((manyHtml.match(/class="ff-card ff-c-grid"/g) || []).length, 12, 'first page is 12 cards');
+assert(/data-ff-more/.test(manyHtml), 'More film button when more clips exist');
 assert(/data-ff-chip="sport:boxing"/.test(F.content(data, 'all', now)), '"all" has a sport chip');
+// Boxing: no lead promotion, so the band is its recent finishes, Shorts included, and the wall is all boxing film.
+const box = { ...data, videos: [yt('2026-11-23', 'Frazer Clarke KNOCKS OUT Dan Garber in the 2nd round!', { sport: 'boxing', publisher: 'DAZN Boxing', isShort: true, isFinish: true }), videos[6]] };
+const boxHtml = F.content(box, 'boxing', now);
+assert(/Boxing finishes/.test(boxHtml) && (boxHtml.match(/ff-c-tile/g) || []).length === 1 && /All film/.test(boxHtml) && !/Other promotions/.test(boxHtml));
+// Result rows (owner, 6 Dec 2026): the finish for a stoppage, else highlights or the full fight naming both; never unrelated.
+const rv = (date, title, extra = {}) => yt(date, title, { sport: 'boxing', category: 'boxing', publisher: 'DAZN Boxing', ...extra });
+const rlist = [
+  rv('2026-11-23', 'Frazer Clarke KNOCKS OUT Dan Garber in the 2nd round!', { isShort: true, isFinish: true }),
+  rv('2026-11-23', 'N3ON was HYPED watching David Benavidez knock out Cieslak!', { isShort: true, isFinish: true }),
+  rv('2026-11-23', 'HIGHLIGHTS! | David Benavidez vs Michał Cieślak'),
+  rv('2026-11-23', 'FULL CARD HIGHLIGHTS | David Benavidez vs. Michał Cieślak'),
+  rv('2026-11-23', 'Tiah-Mai Ayton vs Tori-Ellis Willetts | FULL FIGHT'),
+  rv('2026-10-01', 'HIGHLIGHTS | Old Name vs Other Name'),
+];
+const bout = (a, b, method, date = '2026-11-22') => ({ date, status: 'completed', winner: 0, method, fighters: [{ name: a }, { name: b }] });
+let rc = F.clipForResult(bout('Frazer Clarke', 'Dan Garber', 'KO'), rlist);
+assert.strictEqual(rc.kind, 'finish'); assert.strictEqual(rc.short, true);
+rc = F.clipForResult(bout('David Benavidez', 'Michał Cieślak', 'TKO'), rlist);
+assert.deepStrictEqual([rc.kind, rc.video.title], ['highlights', 'HIGHLIGHTS! | David Benavidez vs Michał Cieślak'], 'a reaction Short is not the finish; full-card reels are not this bout');
+assert.strictEqual(F.clipForResult(bout('Tiah Mai Ayton', 'Tori-Ellis Willetts', 'unanimous decision'), rlist).kind, 'full');
+assert.strictEqual(F.clipForResult(bout('Old Name', 'Other Name', 'KO', '2026-11-22'), rlist), null, 'outside the 14-day window');
+assert.strictEqual(F.clipForResult(bout('Someone Else', 'Dan Garber', 'KO'), rlist), null, 'the finish must name the winner');
 // The player is the privacy-enhanced one and is only built on tap.
 assert(src.includes("'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1"));
 assert(src.includes("'autoplay; encrypted-media; picture-in-picture'") && src.includes("'allowfullscreen'"));

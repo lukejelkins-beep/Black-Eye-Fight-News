@@ -448,7 +448,7 @@ def fetch_search(channel_id,query):
  request=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36','Accept-Language':'en-AU,en;q=0.9'})
  with urllib.request.urlopen(request,timeout=15) as res:return res.read(4500000).decode('utf-8','replace')
 
-def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shorts=True,search=fetch_search):
+def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shorts=True,search=fetch_search,searches=True):
  today=today or dt.datetime.now(dt.timezone.utc).date()
  now=dt.datetime.now(dt.timezone.utc)
  candidates=[];fail=[]
@@ -463,7 +463,7 @@ def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shor
    print('Video source delayed:',publisher,type(exc).__name__,getattr(exc,'code',''),str(exc)[:90],file=sys.stderr)
  # Finish clips for recent stoppages: search the publisher's own channel for each winner (channel upload lists only hold the newest uploads).
  searched=0
- for (publisher,channel,category,discipline),query in finish_searches(results,today):
+ for (publisher,channel,category,discipline),query in (finish_searches(results,today) if searches else []):
   try:
    html=search(channel,query)
    candidates.extend(parse_channel_videos(html,publisher,category,discipline,today)[:3]);searched+=1
@@ -548,11 +548,16 @@ def refresh_finish_clips(data,now=None,batch=fetch_data_api_batch,verify=verify_
  print('Finish clips: '+str(len(due))+' due, '+str(ok)+' confirmed for Australia')
  return ok
 
+def searches_due(now):
+ """The job runs every 10 minutes (owner, 6 Dec 2026). Channel feeds and AU checks run every time; the up-to-48 channel
+ searches run in the first 10 minutes of each half hour only, so YouTube's search pages are read no more often than before."""
+ return now.minute%30<10
+
 if __name__=='__main__':
  film=json.loads(FILM.read_text())
  results=json.loads(RESULTS.read_text())
  before=json.dumps((film,results),sort_keys=True,ensure_ascii=False)
- refresh(film,results)
+ refresh(film,results,searches=searches_due(dt.datetime.now(dt.timezone.utc)))
  if json.dumps((film,results),sort_keys=True,ensure_ascii=False)!=before:
   FILM.write_text(json.dumps(film,ensure_ascii=False,indent=2)+'\n')
   RESULTS.write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')

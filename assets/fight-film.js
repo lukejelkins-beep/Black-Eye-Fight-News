@@ -165,14 +165,114 @@
   return `<div class="ff-bar"><div class="ff-seg" role="group" aria-label="Type of film">${types.map(([k,l])=>`<button type="button" data-ff-type="${k}" aria-pressed="${state.type===k}"${state.type===k?' class="is-on"':''}>${l}</button>`).join('')}</div>`+
    `<div class="ff-chips" role="group" aria-label="${sport==='all'?'Sport and promotion':'Promotion'}">${chips.map(([k,l])=>`<button type="button" data-ff-chip="${esc(k)}" aria-pressed="${state.chip===k}"${state.chip===k?' class="is-on"':''}>${esc(l)}</button>`).join('')}</div></div>`;
  }
- function wall(list,top,sport,state){
-  const shownAbove=new Set([top.feature,...top.finishes]);
+ function wall(list,hide,sport,state){
   let rows=filterList(list,state.type,state.chip);
-  if(state.type==='all'&&state.chip==='all')rows=rows.filter(v=>!shownAbove.has(v));
+  if(state.type==='all'&&state.chip==='all')rows=rows.filter(v=>!hide.has(v));
   const page=rows.slice(0,state.shown);
   const grid=page.length?`<div class="ff-grid">${page.map(v=>card(v,'grid')).join('')}</div>`:`<p class="ff-empty">No clips match these filters right now.</p>`;
   const more=rows.length>page.length?`<button type="button" class="ff-more" data-ff-more>More film</button>`:'';
   return bar(list,sport,state)+grid+more;
+ }
+
+ /* ---------- the live feed: UFC first, by card; every other promotion under "Other" (owner, 6 Dec 2026) ---------- */
+ const LEAD='UFC';
+ const CARD_DAYS=14,TILES=10;
+ /* A finish tile must be the finish itself: not a reaction, a crowd or fan view, a press event or an anniversary post. */
+ const NOT_THE_FINISH=/\b(?:react(?:s|ed|ing|ion)?|hyped|watching|crowd view|media day|press conference|interview|weigh[\s-]?ins?|preview|predictions?|on this day|onthisday|explains?)\b/i;
+ const NOT_A_CARD=/^(?:highlights|bjj|fight pass|fight night|full fight|free fight|on paramount\+?|brasil|espa[nñ]ol|india|europe)\b/i;
+ const cardKey=name=>name.toLowerCase().replace(/[^a-z0-9]/g,'');
+ /* Which UFC card a clip belongs to. UFC tags its finish Shorts "#ufcsaudiarabia" and names the card in full-fight and
+    reel titles ("| UFC Saudi Arabia", "From UFC Qatar"). Returns {key,name,named} or null. */
+ function cardOf(v){
+  if(v?.publisher!==LEAD)return null;
+  const title=String(v.title||'');
+  const named=[];
+  const from=title.match(/\bfrom\s+(UFC\s+[^|#]+?)\s*(?:\||#|$)/i);
+  if(from)named.push(from[1]);
+  title.split('|').forEach(part=>{const m=part.trim().match(/^UFC\s+(.+)$/i);if(m&&!NOT_A_CARD.test(m[1].trim()))named.push('UFC '+m[1].trim())});
+  for(const n of named){
+   const name=n.replace(/\s+/g,' ').trim();
+   if(/^UFC\s+(?:\d{3}|[\p{Lu}][\p{L}]+(?:\s+[\p{Lu}][\p{L}]+){0,3})$/u.test(name))return {key:cardKey(name),name,named:true};
+  }
+  const tag=title.match(/#ufc(\d{3}|[a-z]{3,})\b/i);
+  if(tag&&!/^(?:fightpass|bjj|highlights|shorts?)$/i.test(tag[1])){
+   const tail=tag[1];
+   return {key:'ufc'+tail.toLowerCase(),name:'UFC '+(/^\d+$/.test(tail)?tail:tail.charAt(0).toUpperCase()+tail.slice(1).toLowerCase()),named:false};
+  }
+  return null;
+ }
+ const isFinishTile=v=>tagOf(v)==='finish'&&!isCompilation(v)&&!NOT_THE_FINISH.test(String(v.title||''));
+ const isCardReel=v=>isCompilation(v)&&/\bevery\s+(?:knock\s?out|k\.?o|finish|submission|stoppage)\b/i.test(String(v.title||''));
+ /* UFC cards from the last two weeks that have a finish or the card's reel, newest first. `list` includes Shorts. */
+ function ufcCards(list,now=Date.now()){
+  const since=new Date(now-CARD_DAYS*86400000).toISOString().slice(0,10);
+  const groups=new Map();
+  for(const v of list){
+   const c=cardOf(v);if(!c)continue;
+   const g=groups.get(c.key)||{key:c.key,name:c.name,named:c.named,finishes:[],reels:[],full:[],latest:''};
+   if(c.named&&!g.named){g.name=c.name;g.named=true}
+   if(isCardReel(v)||isFinishTile(v)){
+    (isCardReel(v)?g.reels:g.finishes).push(v);
+    if((v.date||'')>g.latest)g.latest=v.date||'';
+   }else if(tagOf(v)==='full'&&!isShort(v))g.full.push(v);
+   else continue;
+   groups.set(c.key,g);
+  }
+  return [...groups.values()].filter(g=>(g.finishes.length||g.reels.length)&&g.latest>=since)
+   .sort((a,b)=>b.latest.localeCompare(a.latest)).slice(0,3);
+ }
+ /* Recent finishes for a sport with no lead promotion (boxing): the finish itself, Shorts included, last two weeks. */
+ function recentFinishes(list,now=Date.now()){
+  const since=new Date(now-CARD_DAYS*86400000).toISOString().slice(0,10);
+  return list.filter(v=>isFinishTile(v)&&(v.date||'')>=since).slice(0,TILES);
+ }
+ function tile(v){
+  const t=tidyTitle(v.title),yt=youtubeId(v.url);
+  const src=String(v.thumbnail||'').replace(/\/(maxresdefault|sddefault)\.jpg$/,'/hqdefault.jpg');
+  const inner=`<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${safe(src)}" alt=""><span class="ff-tile-shade" aria-hidden="true"></span><b class="ff-tag ff-tag-finish">Finish</b><span class="ff-tile-text"><span class="ff-tile-name">${esc(t.main)}</span><span class="ff-tile-meta">${esc(v.publisher||'')}${v.publisher&&v.date?' · ':''}${esc(shortDay(v.date))}</span></span>`;
+  const thumb=yt
+   ?`<button type="button" class="ff-thumb" data-ff-play="${esc(yt)}" data-ff-title="${esc(t.main)}" aria-label="Play ${esc(t.original)}" title="${esc(t.original)}">${inner}</button>`
+   :`<a class="ff-thumb" href="${safe(v.url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${esc(t.original)} (opens in a new tab)" title="${esc(t.original)}">${inner}</a>`;
+  return `<article class="ff-card ff-c-tile">${thumb}</article>`;
+ }
+ function tiles(list,heading){
+  return list.length?`${heading?`<h3 class="ff-band-h">${heading}</h3>`:''}<div class="ff-tiles">${list.map(tile).join('')}</div>`:'';
+ }
+ function ufcBand(cards,state){
+  if(!cards.length)return '';
+  const c=cards.find(x=>x.key===state.card)||cards[0];
+  const n=c.finishes.length;
+  const switcher=cards.length>1?`<div class="ff-cards" role="group" aria-label="UFC cards">${cards.map(x=>`<button type="button" data-ff-card="${esc(x.key)}" aria-pressed="${x===c}"${x===c?' class="is-on"':''}>${esc(x.name)}</button>`).join('')}</div>`:'';
+  const reel=c.reels[0];
+  const full=c.full.slice(0,3);
+  const lower=reel||full.length
+   ?`<div class="ff-hero${reel&&full.length?'':' is-solo'}">${reel?card(reel,'big'):''}${full.length?`<div class="ff-side"><h3 class="ff-side-h">Full fights for this card</h3>${full.map(v=>card(v,'mini')).join('')}</div>`:''}</div>`:'';
+  return `<section class="ff-band" aria-labelledby="ff-band-h"><div class="ff-band-head"><div><p class="ff-kicker">${c===cards[0]?'Latest UFC card':'UFC card'}</p><h2 class="ff-band-title" id="ff-band-h">${esc(c.name)}</h2>`+
+   `<p class="ff-band-sub">${n?`${n} finish${n===1?'':'es'} so far`:'The card in one reel'} · ${esc(shortDay(c.latest))}</p></div>${switcher}</div>`+
+   tiles(c.finishes.slice(0,TILES),'Every finish, newest first')+lower+`</section>`;
+ }
+ function sportBand(finishes,sport){
+  if(!finishes.length)return '';
+  const name=sport==='boxing'?'Boxing':sport==='grappling'?'Grappling':'Fight';
+  return `<section class="ff-band" aria-labelledby="ff-band-h"><div class="ff-band-head"><div><p class="ff-kicker">Last two weeks</p><h2 class="ff-band-title" id="ff-band-h">${name} finishes</h2></div></div>`+
+   tiles(finishes,'')+`</section>`;
+ }
+ /* Everything the page shows, worked out once so the wall can be redrawn on its own. */
+ function feed(data,sport,now=Date.now(),s=state){
+  const withShorts=pool(data,sport,now,{shorts:true});
+  const list=withShorts.filter(v=>!isShort(v));
+  const leadSport=sport==='mma'||sport==='all';
+  const cards=leadSport?ufcCards(withShorts,now):[];
+  const finishes=leadSport?[]:recentFinishes(withShorts,now);
+  const inBand=new Set(cards.flatMap(c=>[...c.finishes,...c.reels,...c.full]).concat(finishes));
+  const ufcRest=leadSport?list.filter(v=>v.publisher===LEAD&&!inBand.has(v)):[];
+  const others=leadSport?list.filter(v=>v.publisher!==LEAD):list;
+  return {withShorts,cards,finishes,ufcRest,others,inBand};
+ }
+ function otherSection(f,sport,s){
+  if(!f.others.length)return '';
+  const heading=sport==='mma'||sport==='all'?'Other promotions':'All film';
+  return `<section class="ff-other" aria-labelledby="ff-other-h"><h2 class="ff-section-h" id="ff-other-h">${heading}</h2><div id="ff-wall" class="ff-wall">${wall(f.others,f.inBand,sport,s)}</div></section>`;
  }
  function about(data,now){
   const updated=data?.updatedAt&&Number.isFinite(Date.parse(data.updatedAt))
@@ -180,21 +280,48 @@
   const sources=Array.isArray(data?.sources)?data.sources:[];
   return `<details class="ff-about"><summary>About this film</summary><div class="ff-about-body">
    <p>Every clip is the publisher's own upload. BEFN does not host or re-upload fight footage. YouTube clips play through YouTube's privacy-enhanced player, which loads only when you tap play.</p>
-   <p>YouTube clips are listed only after a check that they can be played in Australia (YouTube region data) and that the thumbnail is the video's own. Clips on publisher sites, such as UFC.com and MMA Fighting, open on that site; AU playback for those has not been independently verified. YouTube Shorts are left out.</p>
+   <p>YouTube clips are listed only after a check that they can be played in Australia (YouTube region data) and that the thumbnail is the video's own. Clips on publisher sites, such as UFC.com and MMA Fighting, open on that site; AU playback for those has not been independently verified. YouTube Shorts appear only as finish tiles, when the Short is the finish itself.</p>
    ${sources.length?`<p><strong>Sources:</strong> ${sources.map(esc).join('; ')}.</p>`:''}
    ${updated?`<p><strong>Updated:</strong> ${esc(updated)}</p>`:''}
   </div></details>`;
  }
- function freshState(sport){return {sport,type:'all',chip:'all',shown:FIRST_PAGE}}
+ function freshState(sport){return {sport,type:'all',chip:'all',shown:FIRST_PAGE,card:''}}
  let state=freshState('all');
  function content(data,sport,now=Date.now(),st=null){
   const s=st||state;
-  const list=pool(data,sport,now);
-  if(!list.length)return `<p class="ff-empty">No clips to show right now. Check back after the next card.</p>`+about(data,now);
-  const top=pickTop(list,now);
-  const side=top.finishes.length?`<div class="ff-side"><h2 class="ff-side-h">Latest finishes</h2>${top.finishes.map(v=>card(v,'mini')).join('')}</div>`:'';
-  return `<section class="ff-hero${side?'':' is-solo'}" aria-label="Latest film">${card(top.feature,'big')}${side}</section>`+
-   `<div id="ff-wall" class="ff-wall">${wall(list,top,sport,s)}</div>`+about(data,now);
+  const f=feed(data,sport,now,s);
+  if(!f.withShorts.length)return `<p class="ff-empty">No clips to show right now. Check back after the next card.</p>`+about(data,now);
+  const band=f.cards.length?ufcBand(f.cards,s):sportBand(f.finishes,sport);
+  const more=f.ufcRest.length?`<section class="ff-more-lead" aria-labelledby="ff-lead-h"><h2 class="ff-section-h" id="ff-lead-h">More from UFC</h2><div class="ff-grid">${f.ufcRest.slice(0,4).map(v=>card(v,'grid')).join('')}</div></section>`:'';
+  return `<div id="ff-band">${band}</div>`+more+otherSection(f,sport,s)+about(data,now);
+ }
+
+ /* ---------- the film feed on result rows (owner, 6 Dec 2026: "utilise the relevant videos in the feed for the results card") ----------
+    One clip per completed bout, from the same gated pool (Australian playback, the video's own thumbnail; Shorts allowed):
+    for a KO, TKO or submission, the finish itself (a clip whose title names the winner, not a reaction or a reel); otherwise,
+    or if there is none, highlights and then the full fight, both naming the two fighters. Published from the day before the
+    fight to 14 days after. No match, no clip: never an unrelated video. */
+ const foldName=x=>String(x??'').normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[łŁ]/g,'l').replace(/[øØ]/g,'o').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ function names(title,name){
+  const t=' '+foldName(title)+' ',n=foldName(name);
+  if(!n)return false;
+  if(t.includes(' '+n+' '))return true;
+  const last=n.split(' ').pop();
+  return last.length>=4&&t.includes(' '+last+' ');
+ }
+ function clipForResult(r,list){
+  const fs=r?.fighters||[];
+  if(fs.length!==2||!/^\d{4}-\d{2}-\d{2}$/.test(String(r.date||''))||!Array.isArray(list))return null;
+  const fight=Date.parse(r.date+'T12:00:00Z');
+  const near=list.filter(v=>{const d=Date.parse((v.date||'')+'T12:00:00Z');return Number.isFinite(d)&&d>=fight-86400000&&d<=fight+14*86400000&&youtubeId(v.url)});
+  const both=v=>names(v.title,fs[0].name)&&names(v.title,fs[1].name);
+  const won=Number.isInteger(r.winner)&&fs[r.winner]?fs[r.winner].name:'';
+  const finished=/\b(?:ko|tko|knockout|submission|stoppage)\b/i.test(String(r.method||''));
+  const byNearest=(a,b)=>Math.abs(Date.parse(a.date)-fight)-Math.abs(Date.parse(b.date)-fight);
+  const pick=(kind,test)=>{const v=near.filter(test).sort(byNearest)[0];return v?{video:v,id:youtubeId(v.url),kind,short:isShort(v),publisher:v.publisher||''}:null};
+  return (finished&&won?pick('finish',v=>isFinishTile(v)&&names(v.title,won)):null)||
+   pick('highlights',v=>!isShort(v)&&!isCompilation(v)&&tagOf(v)!=='full'&&both(v)&&!NOT_THE_FINISH.test(String(v.title||''))&&!/\bfull\s+card\b/i.test(String(v.title||'')))||
+   pick('full',v=>!isShort(v)&&tagOf(v)==='full'&&both(v)&&!isCompilation(v));
  }
 
  /* ---------- browser runtime ---------- */
@@ -214,8 +341,8 @@
   const el=root.document?.getElementById('ff-wall');
   if(!el||!data)return update();
   const sport=currentSport();
-  const list=pool(data,sport);
-  el.innerHTML=wall(list,pickTop(list),sport,state);
+  const f=feed(data,sport);
+  el.innerHTML=wall(f.others,f.inBand,sport,state);
   if(focusSel){const f=el.querySelector(focusSel);if(f)f.focus()}
  }
  async function load(){
@@ -263,9 +390,15 @@
  if(root.document){
   const doc=root.document;
   doc.addEventListener('click',e=>{
-   const t=e.target.closest?.('[data-ff-play],[data-ff-type],[data-ff-chip],[data-ff-more]');
+   const t=e.target.closest?.('[data-ff-play],[data-ff-card],[data-ff-type],[data-ff-chip],[data-ff-more]');
    if(!t||!t.closest('.ff'))return;
    if(t.hasAttribute('data-ff-play')){e.preventDefault();play(t);return}
+   if(t.hasAttribute('data-ff-card')){
+    state.card=t.getAttribute('data-ff-card');
+    const band=doc.getElementById('ff-band');
+    if(band&&data){const f=feed(data,currentSport());band.innerHTML=f.cards.length?ufcBand(f.cards,state):'';band.querySelector(`[data-ff-card="${CSS.escape(state.card)}"]`)?.focus()}
+    return;
+   }
    if(t.hasAttribute('data-ff-type')){state.type=t.getAttribute('data-ff-type');state.shown=FIRST_PAGE;updateWall(`[data-ff-type="${state.type}"]`);return}
    if(t.hasAttribute('data-ff-chip')){state.chip=t.getAttribute('data-ff-chip');state.shown=FIRST_PAGE;updateWall(`[data-ff-chip="${CSS.escape(state.chip)}"]`);return}
    if(t.hasAttribute('data-ff-more')){
@@ -288,7 +421,7 @@
   setInterval(()=>{if(!doc.hidden&&root.location?.hash.startsWith('#highlights'))load()},300000);
   doc.addEventListener('visibilitychange',()=>{if(!doc.hidden&&root.location?.hash.startsWith('#highlights')&&Date.now()-lastAttempt>300000)load()});
  }
- const api={render,load,tidyTitle,isShort,tagOf,youtubeId,pool,pickTop,publishers,filterList,content:(d,sport,now)=>content(d,sport,now,freshState(sport))};
+ const api={render,load,data:()=>data,clipForResult,tidyTitle,isShort,tagOf,youtubeId,pool,pickTop,publishers,filterList,cardOf,ufcCards,recentFinishes,content:(d,sport,now)=>content(d,sport,now,freshState(sport))};
  root.FightFilm=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
