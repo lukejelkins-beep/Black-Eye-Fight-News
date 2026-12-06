@@ -13,6 +13,34 @@ Owner, 6 Dec 2026: "I do think it could be a bit more visual"; wants action shot
 - Class-card photos: owner chose "All 22 with a shot" (6 Dec 2026). One UFC.com action photo per fighter, the largest with the face clearly visible, at most 960 px wide; Tito Ortiz and Chuck Liddell get different Ortiz vs Liddell photos (UFC 66 and UFC 47). Glover Teixeira is left out (face hidden in his only shot); Lyoto Machida and Junior dos Santos had no action shot. The five band photos are in `assets/img/hof/` too, 27 in all.
 - Missing portraits: owner chose "Yes, do the headshots" for the 11 fighters with no standard cut-out (Rousey, Randleman, Pulver, Miletich, Sylvia, Maurice Smith, Severn, Rutten, Frye, Sakuraba, Kerr); they go through the cut-out pipeline and its by-eye check before use.
 
+## 2026-12-06 — Knockout clips on fighter profiles and UFC Analysis
+
+Owner, 6 Dec 2026: "Yes" to building the player and the first placements after #769.
+
+- Player: `assets/ko-clips.js` and `assets/ko-clips.css`. A clip plays once when 60% of it is on screen, returns to its still and replays on tap (play button bottom left, 44 px, 8 px radius); reduced motion: still only. Captions "Winner def. Loser" with method, round, event and month; "Footage: UFC" once per section.
+- Fighter profile, Overview: "Knockouts" after the numbers and before Credentials, the knockouts the fighter won, newest first. 76 fighters have at least one.
+- UFC Analysis: "Classic knockouts" after How fights ended and the title fights, by finishing technique (Punches, Head kicks, Knees, Spinning strikes, Elbows, Slams and body shots), 4 at a time with "Show all"; active chip in blood red.
+- Not yet: result and fight-history rows (built on the Fight Film PR 770's results.js, where a register clip wins over a feed clip), Year in Review, Hall of Fame tiles. Other pages mount a clip with `BEFNKoClips.html(clip)`; see the comment at the top of `assets/ko-clips.js`.
+## 2026-12-06 — Fight film is a live finishes feed, UFC first; feed clips on result rows; checks every 10 minutes
+
+Owner, 6 Dec 2026: "the 'fight film' area needs an uplift and improvement", then "it should be a live feed of finishes/fight highlights from recent events with a focus on UFC and the other orgs should be grouped in 'other'". Mock-up: https://claude.ai/artifact/FmwkhTfrr27T3KjMK7xpHm. On the decision card the owner picked "Yes, as vertical finish tiles" for UFC's finish Shorts.
+
+- **Fight film (MMA and all sports):** a dark band for the latest UFC card, with a switch to the cards before it (up to 3, from the last 14 days). It shows each finish as a tall tile (UFC posts single finishes as Shorts, tagged `#ufc<card>`), then the card's "Every Knockout & Submission" reel and the full fights UFC posted for that card. A card is recognised from the card name in the title or the `#ufc…` tag; no card named, no card. Then "More from UFC" (other UFC uploads, 4 cards) and "Other promotions", the old wall with type filters and promotion chips, without UFC.
+- **Shorts:** shown only as finish tiles, and only when the Short is the finish itself. Reactions, crowd or fan views, "hyped watching", press events, anniversary posts and compilations are left out. The wall still has no Shorts. The Australian-playback and thumbnail gates are unchanged.
+- **Boxing:** no lead promotion, so the band is "Boxing finishes" from the last two weeks (same tile rule, Shorts included) and the wall below is all boxing film. Grouping boxing by card was not possible: the feed carries no event for boxing clips.
+- **Result rows** (owner: "can we utilise the relevant videos in the feed for the results card"): each completed bout on Fights › Results gets one clip from the feed when there is one, playing in place under the row through youtube-nocookie. For a KO, TKO or submission, the finish that names the winner; otherwise, or if there is none, highlights and then the full fight naming both fighters; published from the day before to 14 days after the fight. Full-card reels and reactions are not used. The clip the refresh job already links stays as the fallback. On today's data 17 of the 82 results since 20 Nov get a clip.
+- **Refresh every 10 minutes** (owner: "Checked every 10 minutes is better", was every 30). Channel feeds and Australian checks run every time; the up to 48 channel search pages still run only in the first 10 minutes of each half hour. GitHub can delay or skip scheduled runs: at 30 minutes the job actually ran about hourly.
+- **Not in this change:** the "Classic knockouts" strip from the 100 KO clips waits for the play-once player.
+- Code: `assets/fight-film.js`, `assets/fight-film.css`, `assets/results.js`, `assets/results-rows.css`, `scripts/refresh-fight-film.py`, `.github/workflows/refresh-fight-film.yml`; tests in `tests/test-fight-film.cjs` and `tests/test_fight_film.py`.
+
+## 2026-12-06 — UFC knockout clips: MP4 with a still, play once then tap to replay
+
+Owner, 6 Dec 2026, on the decision card for the 100-knockout video: "MP4, still + tap to play", which also confirmed that BEFN may cut and host this UFC footage; then, in their own words, "Or can it autoplay once then stop and play if tapped again". So each clip is a silent MP4 with a WebP still: it plays once when it scrolls into view, stops on the still, and replays when tapped. With `prefers-reduced-motion` it shows the still only. This is the one motion the owner has approved for these clips; nothing loops.
+
+- Files: 100 clips and 100 stills in `assets/img/ufc-ko/` (about 44 MB), register `data/ufc-ko-clips.json`, rights row and method in IMAGE-GUIDE.md. GIF was ruled out: about 2 MB each against 0.4 MB for MP4.
+- Planned placements, each still to be built: profile KO reel or signature finish, Analysis finishing techniques, results and fight-history rows, Year in Review KO of the Year, Hall of Fame tiles (with the Hall of Fame work, not separately).
+- The build is about 375 MB on main and 419 MB with these clips, over the 410 MB tripwire, so `tests/test-build-site.mjs` now allows 540 MB (about 30% headroom, as before).
+
 ## 2026-12-05 — UFC Hall of Fame: two tiers; Year in Review: 2025 and 2026 first
 
 Owner, 5 Dec 2026, on selectors in the planning thread: the Hall of Fame shows **both** the official UFC Hall of Fame and a **BEFN Greats** tier ranked by BEFN's own career score; the Year in Review starts with a **2025 and 2026 pilot** and then works backwards; Fight, KO and Submission of the Year are **BEFN picks by a set rule that the owner approves** before they go live; build **Hall of Fame data first**, as a data-only PR, no public page yet.
