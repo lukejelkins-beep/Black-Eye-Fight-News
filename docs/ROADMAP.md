@@ -12,7 +12,6 @@ this file only says where each thing is. Last updated 2026-12-05.
 | #759 | "Time controlled by opponents" shown once, under Losing records (owner: "Keep Losing records only") | Values unchanged; Totals keeps 8 boards. |
 | #760 | This roadmap update | Docs only. |
 | #770 | Fight film as a live finishes feed, UFC first (finish Shorts as tiles, card reel, full fights), other promotions grouped; feed clips play on result rows; film check every 10 minutes | Checked at 390 and 1280 px with stand-in thumbnails. |
-| #774 | Sumo Overview: champion's arena photo fills the hero, the basho in brief as photo tiles (owner picked option A of the mock-up) | Checked at 390 and 1280 px; uses only photos already credited. New Commons photos and JSA YouTube clips wait for the owner's OK. |
 
 Merged 4-5 Dec 2026: #739 spec for the Country and GOAT leaderboards; #740 Country leaderboards on MMA Analysis (the All-time greats boards were dropped as repeats of Career highs); #745 one more losing record, times taken down; #750 live UFC profile check fixed, and an unrated fighter shows a reviewed "Prospect" or "Contender" when "Established" is hidden (Lucas Fernando); #752 Michael McDonald as US in the country registry; #754 fighter profile: fewer repeats, leaderboard placings and all-time records, bigger desktop photo; #755 UFC market-odds blend fitted, so Past predictions has its file; #756 champion tiles count total days over every reign; #757 a fighter who has moved division shows where he fights now (Pereira). #748 (Mac photo run, review only) was closed after #751.
 
