@@ -134,3 +134,13 @@
  .hof-feat-name{font-size:56px}
  .hof-feat-stat b{font-size:44px}
 }
+
+/* Iconic moments: action-photo tiles, white cards with 12 px corners like the class cards. */
+.hof-moments{list-style:none;margin:12px 0 0;padding:0 0 8px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}
+.hof-moments li{flex:0 0 80%;scroll-snap-align:start;background:#fff;border-radius:12px;overflow:hidden}
+.hof-moments a{display:block;color:inherit;text-decoration:none}
+.hof-moments img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.hof-moment-body{display:flex;flex-direction:column;gap:4px;padding:12px}
+.hof-moment-body b{font:700 18px/1.15 Oswald,sans-serif}
+.hof-moments .hof-credit{color:var(--fh-soft)}
+@media(min-width:700px){.hof-moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}}

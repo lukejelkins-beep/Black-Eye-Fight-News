@@ -96,8 +96,17 @@
  }
  // Featured legend band (owner, 6 Dec 2026): one large action photo with the fighter's big numbers. A different
  // feature on each visit, picked once per page load; nothing moves on the page (DIRECTION.md motion rule).
- function featureHTML(list){
-  if(!list||!list.length)return "";
+ // Iconic moments (owner, 6 Dec 2026: "a mixture of iconic action shots and headshots"): every curated action photo,
+ // band-sized or not, as a row of tiles; scrolls sideways on phones, wraps into a grid on wide screens.
+ function momentsHTML(list){
+  if(!list||list.length<2)return "";
+  return '<section class="hof-sec"><h2>Iconic moments</h2><ul class="hof-moments">'+list.map(f=>
+   '<li><a href="'+url(f.slug)+'"><img src="'+esc(f.src)+'" width="'+(f.width|0)+'" height="'+(f.height|0)+'" alt="'+esc(f.caption||f.name)+'" style="object-position:'+esc(f.focus||"50% 30%")+'" loading="lazy" decoding="async">'+
+   '<span class="hof-moment-body"><b>'+esc(f.name)+"</b>"+(f.caption?'<span class="fh-meta">'+esc(f.caption)+"</span>":"")+'<small class="hof-credit">Photo: '+esc(f.credit||"UFC")+"</small></span></a></li>").join("")+"</ul></section>";
+ }
+ function featureHTML(all){
+  const list=(all||[]).filter(f=>(f.width|0)>=1600);
+  if(!list.length)return "";
   if(st.pick==null)st.pick=Math.floor(Math.random()*list.length);
   const f=list[st.pick%list.length],stat=(v,t)=>'<span class="hof-feat-stat"><b>'+v+"</b>"+t+"</span>";
   const tag=f.onCourse?"On course":"BEFN Greats #"+f.rank;
@@ -109,7 +118,7 @@
  }
  function befnHTML(g){
   const d=st.data;
-  return featureHTML(d.features)+'<section class="hof-band">'+heroHTML(g.class.slice(0,5))+'</section>'+recordsHTML(d.records)+
+  return featureHTML(d.features)+'<section class="hof-band">'+heroHTML(g.class.slice(0,5))+'</section>'+momentsHTML(d.features)+recordsHTML(d.records)+
    onCourseHTML(d.onCourse,g.line??(g.class[g.class.length-1]||{}).score??0)+
    '<section class="hof-sec"><h2>The rest of the class</h2><ol class="hof-grid" start="6">'+g.class.slice(5).map(cardHTML).join("")+"</ol></section>";
  }
