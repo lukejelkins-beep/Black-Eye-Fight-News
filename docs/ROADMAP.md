@@ -11,9 +11,9 @@ this file only says where each thing is. Last updated 2026-12-05.
 | #758 | UFC cards: Spivac vs Pinto off UFC Riyadh (5 Dec); Christopher Ewert replaces the injured Baisangur Susurkaev against Damian Pinas at UFC 335 (12 Dec) | Time-sensitive: Riyadh is 5 Dec. |
 | #759 | "Time controlled by opponents" shown once, under Losing records (owner: "Keep Losing records only") | Values unchanged; Totals keeps 8 boards. |
 | #760 | This roadmap update | Docs only. |
-| #772 | Analysis "How fights ended": latest finishes as Fight film tiles | Checked at 390 and 1280 px with stand-in thumbnails. |
+| #773 | Fight film: Classic knockouts strip (4 of the 100 KO clips a day); a BEFN KO clip leads on its result row | Checked at 390 and 1280 px. |
 
-Merged 6 Dec 2026: #770 Fight film as a live finishes feed, UFC first; feed clips on result rows; film check every 10 minutes (owner: "Merge 770").
+Merged 6 Dec 2026: #770 Fight film as a live finishes feed, UFC first; feed clips on result rows; film check every 10 minutes (owner: "Merge 770"); #772 Analysis "How fights ended" latest finishes as Fight film tiles (owner: "Merge 772").
 
 Merged 4-5 Dec 2026: #739 spec for the Country and GOAT leaderboards; #740 Country leaderboards on MMA Analysis (the All-time greats boards were dropped as repeats of Career highs); #745 one more losing record, times taken down; #750 live UFC profile check fixed, and an unrated fighter shows a reviewed "Prospect" or "Contender" when "Established" is hidden (Lucas Fernando); #752 Michael McDonald as US in the country registry; #754 fighter profile: fewer repeats, leaderboard placings and all-time records, bigger desktop photo; #755 UFC market-odds blend fitted, so Past predictions has its file; #756 champion tiles count total days over every reign; #757 a fighter who has moved division shows where he fights now (Pereira). #748 (Mac photo run, review only) was closed after #751.
 
@@ -68,7 +68,7 @@ Merged 1 Dec 2026: #666 photos for 1,118 retired fighters (ESPN headshots, owner
 Merged 1 Dec 2026 (owner: "Merge 656", then "Merge all five"): #656 retired fighters' ratings and career highs; #661 this roadmap; #665 rounds-won tile needs 27 judge-rounds; #662 percentage boards need attempts; #664 belt for former champions; #660 "(r. YYYY)" on the all-time boards.
 
 ## 2. Agreed, being built
-- **Fight film: Classic knockouts strip** (owner, 6 Dec): the 100 KO clips from #769 on Fight film, once the play-once player is built.
+- **UFC Hall of Fame** (owner, 5 Dec): official list plus BEFN Greats; class approved; data and page in #765. Then **Year in Review**, 2025 and 2026 first (DECISIONS, 5 Dec).
 - **UFC Hall of Fame, more visual** (owner, 6 Dec): record wall, On course, featured action band and class-card action photos in #768. Still wanted: clean headshots for Severn, Rousey, Randleman, Pulver, Miletich, Maurice Smith, Rutten, Frye, Sakuraba; action shots for Machida, Teixeira, Couture. Then **Year in Review**, 2025 and 2026 first (DECISIONS, 5 Dec).
 - **Photos for the 49 active UFC fighters without one**: the owner looks up ESPN ids on the Mac (`~/Desktop/BEFN-espn-ids-active.csv`), then `photo-runner.py espn-ids`, contact sheet, owner OK.
 - **Fighter photos** (owner, 1 Dec): Sherdog added (owner holds Sherdog and Tapology rights); #703 adds 306 Sherdog photos. Still without a photo: 266 boxers (not on Sherdog; need more promoter press kits or the Wikipedia approval extended to boxing), 92 retired UFC, 52 other MMA, 26 active UFC (ESPN ids from the Mac or Tapology by hand). Tapology is never fetched automatically: its robots.txt blocks Claude and Anthropic crawlers.

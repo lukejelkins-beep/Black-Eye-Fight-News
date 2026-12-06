@@ -151,3 +151,5 @@
 #main #results-content .result-film-player{position:relative;aspect-ratio:16/9;background:#14181c;border-radius:8px;overflow:hidden;margin:0 10px 10px}
 #main #results-content .result-film-player.is-short{aspect-ratio:9/16;width:min(320px,calc(100% - 20px));margin:0 auto 10px}
 #main #results-content .result-film-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+/* BEFN's own knockout clip under a result row (assets/ko-clips.js plays it once, then tap to replay). */
+#main #results-content .result-ko-player{margin:0 10px 10px}

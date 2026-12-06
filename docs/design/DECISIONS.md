@@ -30,6 +30,14 @@ Owner, 6 Dec 2026: "Yes" to building the player and the first placements after #
 - Fighter profile, Overview: "Knockouts" after the numbers and before Credentials, the knockouts the fighter won, newest first. 76 fighters have at least one.
 - UFC Analysis: "Classic knockouts" after How fights ended and the title fights, by finishing technique (Punches, Head kicks, Knees, Spinning strikes, Elbows, Slams and body shots), 4 at a time with "Show all"; active chip in blood red.
 - Not yet: result and fight-history rows (built on the Fight Film PR 770's results.js, where a register clip wins over a feed clip), Year in Review, Hall of Fame tiles. Other pages mount a clip with `BEFNKoClips.html(clip)`; see the comment at the top of `assets/ko-clips.js`.
+## 2026-12-06 — Fight film: Classic knockouts strip; BEFN's own KO clip leads on result rows
+
+Follows the owner's Fight film choices (mock-up, 6 Dec 2026: keep the Classic knockouts strip) and the KO clip player (#771).
+
+- **Classic knockouts** on MMA and all-sports Fight film, between "More from UFC" and "Other promotions": four of the 100 clips, a different four each day, "More classics" for the next four, and a link to the by-technique section on Analysis. The clips use `assets/ko-clips.js` as they are (play once in view, tap to replay, still only with reduced motion). Footage credit once, under the strip. Not on boxing.
+- **Result rows:** when BEFN holds the knockout clip for a bout (`BEFNKoClips.forBout`, winner, loser and date), its "Watch the knockout" button wins over the film feed's clip and plays the clip under the row. None of the results BEFN holds today is one of the 100 bouts, so nothing changes on screen yet; the rule is there for when one is.
+- Code: `assets/fight-film.js`, `assets/fight-film.css`, `assets/results.js`, `assets/results-rows.css`.
+
 ## 2026-12-06 — Fight film is a live finishes feed, UFC first; feed clips on result rows; checks every 10 minutes
 
 Owner, 6 Dec 2026: "the 'fight film' area needs an uplift and improvement", then "it should be a live feed of finishes/fight highlights from recent events with a focus on UFC and the other orgs should be grouped in 'other'". Mock-up: https://claude.ai/artifact/FmwkhTfrr27T3KjMK7xpHm. On the decision card the owner picked "Yes, as vertical finish tiles" for UFC's finish Shorts.
