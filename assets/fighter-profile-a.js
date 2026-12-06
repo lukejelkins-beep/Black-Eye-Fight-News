@@ -532,8 +532,9 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
  const overviewNewsHTML=h=>h.newsOne?'<div class="befn-pa-news1">'+h.newsOne+(h.news&&h.news!==h.newsOne?'<button type="button" class="befn-pa-more" data-pa-tab="news">All news â€º</button>':"")+'</div>':"";
  // The Overview is redrawn as data arrives, so the credentials (assets/fighter-credentials.js, owner 30 Nov 2026: on the
  // Overview) get their own slot between the fighter's numbers and the news, which a redraw leaves alone.
+ // Knockout clips (assets/ko-clips.js, owner 6 Dec 2026) have their own slot too, after the numbers.
  const overviewPanelHTML=(m,h)=>'<div class="befn-pa-ov" data-pa-ov>'+overviewHTML(m,h)+'</div>'+
-  '<div class="befn-pa-creds" data-befn-credentials-slot></div><div class="befn-pa-ov" data-pa-ov-news>'+overviewNewsHTML(h)+'</div>';
+  '<div class="befn-pa-ov befn-pa-ko" data-befn-ko-slot></div><div class="befn-pa-creds" data-befn-credentials-slot></div><div class="befn-pa-ov" data-pa-ov-news>'+overviewNewsHTML(h)+'</div>';
  function fightsPanelHTML(m,h){
   if(m.ufc)return (h.reign||"")+'<div class="befn-pa-deep" data-pa-deep="fights"></div>';
   // A non-UFC Fights tab only when it holds more than the one fight on the Overview.
@@ -740,6 +741,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   distribute(pa,m);
   absorb(dialog,m.about);
   if(root.BEFNFinishClips)root.BEFNFinishClips.decorate(dialog);
+  if(root.BEFNKoClips)root.BEFNKoClips.decorateProfile(dialog);
   tabsVisible(pa);
   select(pa,dialog.dataset.paTab||"overview",false);
  }
