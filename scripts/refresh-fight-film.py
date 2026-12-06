@@ -22,6 +22,7 @@ ROOT=Path(__file__).resolve().parents[1]
 FILM=ROOT/'data/fight-film.json'
 RESULTS=ROOT/'data/results.json'
 CLIPS=ROOT/'data/ufc-finish-clips.json'
+METRICS=ROOT/'data/ufc-postfight-metrics.json'
 ATOM={'a':'http://www.w3.org/2005/Atom','yt':'http://www.youtube.com/xml/schemas/2015'}
 CHANNELS=[
  ('DAZN Boxing','UCurvRE5fGcdUgCYWgh-BDsg','boxing','Boxing'),
@@ -129,8 +130,10 @@ def fetch_feed(channel_id):
   raise ValueError('YouTube channel page has no public video listing ('+str(len(html))+' bytes)')
  return html
 
-def parse_channel_videos(html,publisher,category,discipline,today=None):
- """Read YouTube's 2026 lockupViewModel videos, with old renderer fallback."""
+def parse_channel_videos(html,publisher,category,discipline,today=None,winner=None,result_kind=None):
+ """Read YouTube's 2026 lockupViewModel videos, with old renderer fallback.
+ With winner (a finish search), a title that names the winner's surname counts even without a finish keyword:
+ UFC Shorts are often titled like 'SANTOS WITH THE HEAD KICK #ufc...'. result_kind is then the known result."""
  today=today or dt.datetime.now(dt.timezone.utc).date()
  match=re.search(r'ytInitialData\s*=\s*',html)
  if not match:return []
@@ -183,13 +186,14 @@ def parse_channel_videos(html,publisher,category,discipline,today=None):
    title=get_text(v.get('title'))
    date=recent_date(get_text(v.get('publishedTimeText')))
   if not re.fullmatch(r'[A-Za-z0-9_-]{11}',vid) or vid in seen:continue
-  if not date or not qualifies(title,discipline):continue
+  named=bool(winner) and not NEGATIVE.search(title) and names_winner(title,winner)
+  if not date or not (qualifies(title,discipline) or named):continue
   seen.add(vid)
   results.append({'id':'yt-'+vid,'category':category,'discipline':discipline,
    'title':title,'url':'https://www.youtube.com/watch?v='+vid,
    'thumbnail':'https://i.ytimg.com/vi/'+vid+'/mqdefault.jpg',
-   'publisher':publisher,'date':date,'verified':True,'kind':video_kind(title),
-   'isFinish':bool(re.search(r'\b(ko|tko|knock(?:s|ed)?\s*out|knockout|stoppage|submission|submits|tapout|pin|tech fall)\b',title,re.I)),
+   'publisher':publisher,'date':date,'verified':True,'kind':(result_kind if named and result_kind and video_kind(title)=='Highlights' else video_kind(title)),
+   'isFinish':named or bool(re.search(r'\b(ko|tko|knock(?:s|ed)?\s*out|knockout|stoppage|submission|submits|tapout|pin|tech fall)\b',title,re.I)),
    'source':'Public publisher channel videos page'})
  return [dict(video,sport=sport) for video in results if (sport:=video_sport(video))]
 
@@ -355,6 +359,12 @@ def last_verified_recent(video,now):
  except (TypeError,ValueError):return False
  return 0<=age<6*3600
 
+def names_winner(title,winner):
+ """The full name, or the surname on a card Short (#ufc... hashtag), so another fighter of the same surname is not taken."""
+ t=' '+normal(title)+' ';full=normal(winner)
+ if full and ' '+full+' ' in t:return True
+ last=surname(winner)
+ return len(last)>=4 and ' '+last+' ' in t and bool(re.search(r'#ufc',str(title),re.I))
 def surname(fighter):
  terms=normal(fighter).split()
  return terms[-1] if terms else ''
@@ -421,13 +431,26 @@ SEARCH_CHANNELS={'UFC':[('UFC','UCvgfXK4nTYKudb0rFR6noLA','combat','MMA'),('ESPN
  'Boxing':[('DAZN Boxing','UCurvRE5fGcdUgCYWgh-BDsg','boxing','Boxing'),('Top Rank Boxing','UCbzRzJNHx7ZLlJML9BjZQVQ','boxing','Boxing'),
   ('Sky Sports Boxing','@skysportsboxing','boxing','Boxing'),('Matchroom Boxing','UC7LReVje9aPB4B6XAsXX8WQ','boxing','Boxing')]}
 MAX_SEARCHES=48
-def finish_searches(results,today,days=14):
- """Channel searches for recent stoppages: one per winner and publisher channel, newest fights first, capped.
+def ufc_finish_rows(metrics):
+ """UFC finishes from the post-fight metrics (a winner's recentBouts), as result rows. A UFC card can reach these
+ before data/results.json has it (UFC Saudi Arabia, 5 Dec 2026), and Fight film puts UFC first (owner, 6 Dec 2026)."""
+ rows=[]
+ for f in ((metrics or {}).get('fighters') or {}).values():
+  for b in (f.get('recentBouts') or []) if isinstance(f,dict) else []:
+   method={'ko_tko':'KO/TKO','submission':'Submission'}.get(b.get('finishMethod'))
+   if b.get('outcome')!='W' or not method or not re.match(r'ufc',str(b.get('event','')),re.I):continue
+   rows.append({'sport':'MMA','date':b.get('date',''),'event':b['event'],'winner':0,'method':method,
+    'fighters':[{'name':f.get('name','')},{'name':b.get('opponent','')}]})
+ return rows
+def finish_searches(results,today,days=14,extra=()):
+ """Channel searches for recent stoppages and submissions: one per winner and publisher channel, capped.
+ UFC first (owner, 6 Dec 2026: Fight film focuses on UFC), then newest fights first.
  The channel's own upload list holds only its newest uploads, and a card has a dozen finishes."""
  out=[];seen=set()
- rows=[r for r in (results or {}).get('results',[]) if isinstance(r,dict) and r.get('sport') in ('MMA','Boxing') and isinstance(r.get('winner'),int)
-  and re.search(r'\b(ko|tko)\b',str(r.get('method','')),re.I) and len(r.get('fighters') or [])==2]
- for r in sorted(rows,key=lambda r:r.get('date',''),reverse=True):
+ rows=[r for r in list((results or {}).get('results',[]))+list(extra) if isinstance(r,dict) and r.get('sport') in ('MMA','Boxing') and isinstance(r.get('winner'),int)
+  and re.search(r'\b(ko|tko|submission)\b',str(r.get('method','')),re.I) and len(r.get('fighters') or [])==2]
+ rows=sorted(rows,key=lambda r:r.get('date',''),reverse=True)
+ for r in sorted(rows,key=lambda r:not re.match(r'ufc',str(r.get('event','')),re.I)):
   try:age=(today-dt.date.fromisoformat(r['date'])).days
   except (KeyError,ValueError):continue
   if age<0 or age>days:continue
@@ -438,7 +461,7 @@ def finish_searches(results,today,days=14):
   for channel in SEARCH_CHANNELS[group]:
    key=(channel[0],normal(name))
    if key in seen:continue
-   seen.add(key);out.append((channel,name+' knockout'))
+   seen.add(key);out.append((channel,name+(' submission' if re.search(r'submission',str(r.get('method','')),re.I) and not re.search(r'\b(ko|tko)\b',str(r.get('method','')),re.I) else ' knockout')))
    if len(out)>=MAX_SEARCHES:return out
  return out
 def fetch_search(channel_id,query):
@@ -448,7 +471,7 @@ def fetch_search(channel_id,query):
  request=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36','Accept-Language':'en-AU,en;q=0.9'})
  with urllib.request.urlopen(request,timeout=15) as res:return res.read(4500000).decode('utf-8','replace')
 
-def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shorts=True,search=fetch_search,searches=True):
+def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shorts=True,search=fetch_search,searches=True,extra=()):
  today=today or dt.datetime.now(dt.timezone.utc).date()
  now=dt.datetime.now(dt.timezone.utc)
  candidates=[];fail=[]
@@ -463,10 +486,12 @@ def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shor
    print('Video source delayed:',publisher,type(exc).__name__,getattr(exc,'code',''),str(exc)[:90],file=sys.stderr)
  # Finish clips for recent stoppages: search the publisher's own channel for each winner (channel upload lists only hold the newest uploads).
  searched=0
- for (publisher,channel,category,discipline),query in (finish_searches(results,today) if searches else []):
+ for (publisher,channel,category,discipline),query in (finish_searches(results,today,extra=extra) if searches else []):
   try:
    html=search(channel,query)
-   candidates.extend(parse_channel_videos(html,publisher,category,discipline,today)[:3]);searched+=1
+   winner,_,word=query.rpartition(' ')
+   kind='Submission' if word=='submission' else 'KO / TKO'
+   candidates.extend(parse_channel_videos(html,publisher,category,discipline,today,winner=winner,result_kind=kind)[:3]);searched+=1
   except Exception as exc:
    print('Finish search delayed:',publisher,type(exc).__name__,str(exc)[:80],file=sys.stderr)
  # Clips already in the feed stay playable only while their Australian check is under 48 h old, and they drop out of a channel's newest uploads within hours,
@@ -557,7 +582,9 @@ if __name__=='__main__':
  film=json.loads(FILM.read_text())
  results=json.loads(RESULTS.read_text())
  before=json.dumps((film,results),sort_keys=True,ensure_ascii=False)
- refresh(film,results,searches=searches_due(dt.datetime.now(dt.timezone.utc)))
+ try:extra=ufc_finish_rows(json.loads(METRICS.read_text()))
+ except (OSError,ValueError):extra=[]
+ refresh(film,results,searches=searches_due(dt.datetime.now(dt.timezone.utc)),extra=extra)
  if json.dumps((film,results),sort_keys=True,ensure_ascii=False)!=before:
   FILM.write_text(json.dumps(film,ensure_ascii=False,indent=2)+'\n')
   RESULTS.write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')
