@@ -15,7 +15,7 @@ import { bestMatchupFact, rivalryFacts, profileFacts, techniqueFacts, factText, 
 import { recentBashoIds, boardRecord, recordTone, boardTotals } from './sumo-h2h-board.mjs?v=20261119-h2h-placeholder';
 import { buildHome, bashoStart, bashoFinished, rows as bzRows, position as rankPosition } from './sumo-home-data.mjs?v=20261124-banzuke2';
 import { bashoPredictions } from './sumo-predict.mjs?v=20261128-log1';
-import { renderHome as renderOverview, exploreBlock } from './sumo-home.mjs?v=20261206-arena1';
+import { renderHome as renderOverview, exploreBlock } from './sumo-home.mjs?v=20261206-arena2';
 import { buildReview } from './sumo-review-data.mjs?v=20261124-review1';
 import { renderReview, selector as reviewSelector } from './sumo-review.mjs?v=20261128-brief1';
 import { analysis as bashoAnalysis, picks as dayPicks } from './sumo-analysis-data.mjs?v=20261128-log1';
