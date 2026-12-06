@@ -22,6 +22,7 @@ node tests/test-snapshot-tiles.cjs
 node tests/test-sport-overview.cjs
 node tests/test-mma-overview-layers.cjs
 node tests/test-fight-analysis.cjs
+node --test tests/test-ko-clips.mjs
 node tests/test-fight-predictions.cjs
 node tests/test-result-chip.cjs
 node tests/test-fight-film.cjs

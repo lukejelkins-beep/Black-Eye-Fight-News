@@ -2,6 +2,15 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-06 — Knockout clips on fighter profiles and UFC Analysis
+
+Owner, 6 Dec 2026: "Yes" to building the player and the first placements after #769.
+
+- Player: `assets/ko-clips.js` and `assets/ko-clips.css`. A clip plays once when 60% of it is on screen, returns to its still and replays on tap (play button bottom left, 44 px, 8 px radius); reduced motion: still only. Captions "Winner def. Loser" with method, round, event and month; "Footage: UFC" once per section.
+- Fighter profile, Overview: "Knockouts" after the numbers and before Credentials, the knockouts the fighter won, newest first. 76 fighters have at least one.
+- UFC Analysis: "Classic knockouts" after How fights ended and the title fights, by finishing technique (Punches, Head kicks, Knees, Spinning strikes, Elbows, Slams and body shots), 4 at a time with "Show all"; active chip in blood red.
+- Not yet: result and fight-history rows (built on the Fight Film PR 770's results.js, where a register clip wins over a feed clip), Year in Review, Hall of Fame tiles. Other pages mount a clip with `BEFNKoClips.html(clip)`; see the comment at the top of `assets/ko-clips.js`.
+
 ## 2026-12-06 — UFC knockout clips: MP4 with a still, play once then tap to replay
 
 Owner, 6 Dec 2026, on the decision card for the 100-knockout video: "MP4, still + tap to play", which also confirmed that BEFN may cut and host this UFC footage; then, in their own words, "Or can it autoplay once then stop and play if tapped again". So each clip is a silent MP4 with a WebP still: it plays once when it scrolls into view, stops on the still, and replays when tapped. With `prefers-reduced-motion` it shows the still only. This is the one motion the owner has approved for these clips; nothing loops.
