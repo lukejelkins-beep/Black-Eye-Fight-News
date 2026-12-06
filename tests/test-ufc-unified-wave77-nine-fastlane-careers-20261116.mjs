@@ -82,8 +82,9 @@ const cases={
     "noContests": 0
   }
 };
+// Certified careers are judged up to the owner-approved roster cutoff; fights after it are rolled forward by the weekly rolling certification, not here.
 const history=slug=>(profiles[slug]?.recentHistory||[]).filter(h=>
- h.promotion==='ufc'&&h.source==='native'&&rich.bouts[h.boutId]?.org==='ufc');
+ h.promotion==='ufc'&&h.date<=approval.rosterAsOf&&h.source==='native'&&rich.bouts[h.boutId]?.org==='ufc');
 const gate=(slug,proof)=>{
  const h=history(slug);
  return evaluateCareerEvidence(profiles[slug],h,h.map(x=>x.date).sort().at(-1),

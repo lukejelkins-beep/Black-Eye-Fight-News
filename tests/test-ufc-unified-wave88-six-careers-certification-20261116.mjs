@@ -18,13 +18,14 @@ const cases={
   'bo-nickal':{count:7,numeric:'109',feeder:'83978'}
 };
 const excludedNative=slug=>new Set((registry[slug]?.sourceVerifiedExcludedFeederBouts||[]).map(x=>String(x.nativeBoutId)));
+// Certified careers are judged up to the owner-approved roster cutoff; fights after it are rolled forward by the weekly rolling certification, not here.
 const history=slug=>profiles[slug].recentHistory.filter(r=>
- r.source==='native'&&r.promotion==='ufc'&&r.boutId&&
+ r.source==='native'&&r.date<=approval.rosterAsOf&&r.promotion==='ufc'&&r.boutId&&
  !excludedNative(slug).has(String(r.boutId))&&
  !/contender series|road to ufc|\bdwcs\b/i.test(native.bouts[r.boutId]?.event||''));
 const check=(slug,proof)=>evaluateCareerEvidence(
  profiles[slug],history(slug),
- census.fighters.find(f=>f.slug===slug).lastUfcFight,
+ history(slug).map(r=>r.date).sort().at(-1),
  approval.rosterAsOf,proof,native.bouts).independentlyVerified;
 test('wave88: six exact independent UFCStats career sources and original two-corner native histories are complete and strictly certified',()=>{
  assert.equal(approval.approvedFighters.length,783);

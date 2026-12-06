@@ -8,6 +8,7 @@ const registry=read('ufc-independent-full-career-verification.json').fighters;
 const profiles=read('ufcalendar-fighter-research.json').profiles;
 const rich=read('ufcalendar-rich-progress.json');
 const approval=read('ufc-36-month-roster-approval.json');
+// Certified careers are judged up to the owner-approved roster cutoff; fights after it are rolled forward by the weekly rolling certification, not here.
 const cohort=new Set(approval.approvedFighters);
 const cases={
  'rongzhu': {n:7,own:'280',stats:'a13d755965a4ec9f',latest:'2026-09-12',w:4,l:3,roadToUfcExcluded:true},
@@ -22,7 +23,7 @@ for(const [slug,expect] of Object.entries(cases)){
  test('source-attested complete UFC career with original paired numeric native identities: '+slug,()=>{
   assert.equal(cohort.has(slug),true,'must preserve approved 783-person roster');
   assert.equal(cohort.size,783);
-  const source=registry[slug],profile=profiles[slug],history=profile.recentHistory.filter(h=>h.promotion==='ufc');
+  const source=registry[slug],profile=profiles[slug],history=profile.recentHistory.filter(h=>h.promotion==='ufc'&&h.date<=approval.rosterAsOf);
   assert.ok(source&&profile);
   assert.equal(source.scope,'complete_official_ufc_career');
   assert.equal(source.sourceCoverageAttested,true);
@@ -61,7 +62,7 @@ for(const [slug,expect] of Object.entries(cases)){
 
 test('wave70 fail-closed source identity regressions',()=>{
  const slug='ian-machado-garry',source=registry[slug],profile=profiles[slug];
- const history=profile.recentHistory.filter(h=>h.promotion==='ufc');
+ const history=profile.recentHistory.filter(h=>h.promotion==='ufc'&&h.date<=approval.rosterAsOf);
  const check=proof=>evaluateCareerEvidence(profile,history,
   history.map(x=>x.date).sort().at(-1),'2026-11-15',proof,rich.bouts,approval.rosterAsOf).independentlyVerified;
  assert.equal(check(source),true);
