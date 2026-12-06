@@ -313,3 +313,14 @@
 #main .fp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #main .fp-past-more{display:block;width:100%;max-width:420px;min-height:48px;margin:4px auto 0;border-radius:12px;border:1px solid var(--line,#d2dae2);background:#fff;color:var(--ink,#14181c);font:800 14px 'Inter',sans-serif;cursor:pointer}
 #main .fp-past-more:focus-visible{outline:3px solid var(--ac,#b3001b);outline-offset:2px}
+/* Latest finishes as Fight film tiles (owner, 6 Dec 2026): assets/fight-film.css draws the tiles; this places them in the How fights ended block. */
+#main .fa-fin{margin-top:16px}
+#main .fa-fin-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 8px}
+#main .fa-fin-all{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:#b3001b;text-decoration:none}
+#main .fa-fin-all::after{content:"→";margin-left:6px}
+#main .fa-fin-all:hover{text-decoration:underline;text-underline-offset:3px}
+#main .fa .ff.ff-inline{max-width:none;margin:0;padding:0}
+#main .fa .ff.ff-inline .ff-tiles{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+#main .fa-stop-lines{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
+#main .fa-stop-lines li{margin:0;padding:0}
+@media(max-width:760px){#main .fa .ff.ff-inline .ff-tiles{display:flex;margin:0 -12px;padding:0 12px}}

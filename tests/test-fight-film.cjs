@@ -178,6 +178,9 @@ assert.deepStrictEqual(F.classicPick([1, 2, 3, 4, 5, 6, 7, 8, 9], 4, 86400000 * 
 assert.deepStrictEqual(F.classicPick([1, 2], 0, 0), [1, 2]);
 assert.deepStrictEqual(F.classicPick([], 0, 0), []);
 assert(/data-ff-classic/.test(html) && !/data-ff-classic/.test(F.content(data, 'boxing', now)), 'the strip is on MMA, not boxing');
+// Analysis reuses the tile with the bout as its caption (owner, 6 Dec 2026).
+const named = F.tile(videos[3], { name: 'E Winner', meta: 'Stopped F · round 2' });
+assert(/class="ff-card ff-c-tile"/.test(named) && /ff-tile-name">E Winner</.test(named) && /ff-tile-meta">Stopped F · round 2</.test(named) && /data-ff-play="vid00000004"/.test(named));
 // The player is the privacy-enhanced one and is only built on tap.
 assert(src.includes("'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1"));
 assert(src.includes("'autoplay; encrypted-media; picture-in-picture'") && src.includes("'allowfullscreen'"));

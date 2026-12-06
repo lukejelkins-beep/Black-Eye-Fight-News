@@ -15,7 +15,7 @@
   ["pioneer","Pioneer wing","Fighters who built the sport in its early years"],
   ["fight","Fight wing","The greatest fights in UFC history"],
   ["contributor","Contributors","The people behind the scenes"]];
- const st={data:null,loading:false,tab:"befn"};
+ const st={data:null,loading:false,tab:"befn",pick:null};
  const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const url=slug=>"#fighter/ufc--"+encodeURIComponent(slug);
  const yr=d=>d?String(d).slice(0,4):"";
@@ -57,18 +57,68 @@
    '<span class="hof-hero-meta">'+esc(e.division||"")+" · "+esc(era(e))+'</span>'+
    '<span class="hof-hero-score"><b>'+n1(e.score)+'</b> career score</span></div></li>').join("")+"</ol>";
  }
+ // Action photo per class card (owner, 6 Dec 2026: "Action tile for all 30 in class"), from the curated list; the
+ // cut-out stays beside the name. A card without an approved photo keeps the plain layout.
+ function actionFor(slug){
+  const l=(st.data&&st.data.features)||[];
+  return l.find(f=>f.slug===slug&&f.use!=="band")||l.find(f=>f.slug===slug)||null;
+ }
  function cardHTML(e){
   const t=titles(e.facts);
-  const pic=has(e.slug);
-  return '<li class="hof-card'+(pic?"":" is-nopic")+'">'+(pic?'<a class="hof-card-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"s","hof-card-face")+'</a>':"")+
+  const pic=has(e.slug),act=actionFor(e.slug);
+  return '<li class="hof-card'+(pic?"":" is-nopic")+(act?" has-action":"")+'">'+
+   (act?'<a class="hof-card-action" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(act.src)+'" width="'+(act.width|0)+'" height="'+(act.height|0)+'" alt="" style="object-position:'+esc(act.focus||"50% 30%")+'" loading="lazy" decoding="async"><small class="hof-credit">Photo: '+esc(act.credit||"UFC")+"</small></a>":"")+(pic?'<a class="hof-card-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"s","hof-card-face")+'</a>':"")+
    '<div class="hof-card-body"><span class="hof-card-rank">'+e.rank+'</span>'+
    '<a class="hof-card-name" href="'+url(e.slug)+'">'+esc(e.name)+belt(e)+'</a>'+
    '<span class="fh-meta">'+esc(e.division||"")+" · "+esc(era(e))+' · <span class="hof-rec">'+esc(e.facts.ufcRecord.replace("-","–"))+' UFC</span></span>'+
    (t?'<span class="hof-titles">'+t+'</span>':"")+officialChip(e)+why(e)+'</div>'+
    '<span class="hof-card-score"><b>'+n1(e.score)+'</b><small>score</small></span></li>';
  }
+ // Record wall (owner, 6 Dec 2026: "have some of the impressive records on display").
+ function recordsHTML(list){
+  if(!Array.isArray(list)||!list.length)return "";
+  return '<section class="hof-sec"><h2>Record wall</h2><p class="fh-note">UFC records from BEFN data: fights since UFC 28 (November 2000), titles from every era.</p>'+
+   '<ul class="hof-records">'+list.map(r=>'<li class="hof-record'+(has(r.slug)?"":" is-nopic")+'"><div class="hof-record-body">'+
+    '<span class="fh-kicker">'+esc(r.label)+'</span><b class="hof-record-num">'+fmt(r.value)+'</b>'+
+    '<a class="hof-record-name" href="'+url(r.slug)+'">'+esc(r.name)+'</a><span class="hof-record-note">'+esc(r.unit)+" · "+esc(r.note)+'</span></div>'+
+    (has(r.slug)?'<a class="hof-record-pic" href="'+url(r.slug)+'" tabindex="-1" aria-hidden="true">'+face(r.slug,r.name,"s","hof-record-face")+"</a>":"")+"</li>").join("")+"</ul></section>";
+ }
+ // On course (owner, 6 Dec 2026: "Own section: On course"): active fighters past the class line, with a meter.
+ function onCourseHTML(list,line){
+  if(!Array.isArray(list)||!list.length)return "";
+  const max=Math.max(...list.map(e=>e.score),line*2);
+  return '<section class="hof-sec"><h2>On course for the Hall of Fame <span class="hof-count">'+list.length+'</span></h2>'+
+   '<p class="fh-note">Active UFC fighters whose career score already passes the class line ('+n1(line)+'). They join the class when they retire.</p>'+
+   courseList(list.slice(0,9),max,line)+(list.length>9?'<details class="hof-more"><summary>Show all '+list.length+'</summary>'+courseList(list.slice(9),max,line,10)+"</details>":"")+"</section>";
+ }
+ function courseList(list,max,line,start){
+  const pct=v=>Math.max(2,Math.min(100,v/max*100)).toFixed(1)+"%";
+  return '<ol class="hof-course"'+(start?' start="'+start+'"':"")+'>'+list.map(e=>'<li class="hof-course-card'+(has(e.slug)?"":" is-nopic")+'">'+
+    (has(e.slug)?'<a class="hof-course-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"s","hof-course-face")+"</a>":"")+
+    '<div class="hof-course-body"><a class="hof-card-name" href="'+url(e.slug)+'">'+esc(e.name)+belt(e)+'</a>'+
+    '<span class="fh-meta">'+esc(e.division||"")+' · <span class="hof-rec">'+esc(e.facts.ufcRecord.replace("-","–"))+" UFC</span></span>"+
+    (e.official?'<span class="hof-chip">UFC Hall of Fame</span>':"")+
+    '<span class="hof-meter" role="img" aria-label="Career score '+n1(e.score)+', class line '+n1(line)+'"><i style="width:'+pct(e.score)+'"></i><s style="left:'+pct(line)+'"></s></span>'+
+    '<span class="hof-course-score"><b>'+n1(e.score)+'</b> career score</span></div></li>').join("")+"</ol>";
+ }
+ // Featured legend band (owner, 6 Dec 2026): one large action photo with the fighter's big numbers. A different
+ // feature on each visit, picked once per page load; nothing moves on the page (DIRECTION.md motion rule).
+ function featureHTML(all){
+  const list=(all||[]).filter(f=>f.use==="band"||(!f.use&&(f.width|0)>=1600));
+  if(!list.length)return "";
+  if(st.pick==null)st.pick=Math.floor(Math.random()*list.length);
+  const f=list[st.pick%list.length],stat=(v,t)=>'<span class="hof-feat-stat"><b>'+v+"</b>"+t+"</span>";
+  const tag=f.onCourse?"On course":"BEFN Greats #"+f.rank;
+  return '<figure class="hof-feat"><img src="'+esc(f.src)+'" width="'+(f.width|0)+'" height="'+(f.height|0)+'" alt="'+esc(f.caption||f.name)+'" style="object-position:'+esc(f.focus||"50% 30%")+'" decoding="async" fetchpriority="high">'+
+   '<figcaption class="hof-feat-body"><span class="hof-feat-tag">'+esc(tag)+'</span><a class="hof-feat-name" href="'+url(f.slug)+'">'+esc(f.name)+"</a>"+
+   '<span class="hof-feat-stats">'+stat(n1(f.score),"career score")+(f.reigns?stat(f.defences,f.defences===1?"title defence":"title defences")+stat(fmt(f.days),"days as champion"):"")+
+   stat(esc(String(f.ufcRecord).replace("-","–")),"UFC record")+"</span>"+
+   '<small class="hof-credit">'+esc(f.caption?f.caption+". ":"")+"Photo: "+esc(f.credit||"UFC")+"</small></figcaption></figure>";
+ }
  function befnHTML(g){
-  return '<section class="hof-band">'+heroHTML(g.class.slice(0,5))+'</section>'+
+  const d=st.data;
+  return featureHTML(d.features)+'<section class="hof-band">'+heroHTML(g.class.slice(0,5))+'</section>'+recordsHTML(d.records)+
+   onCourseHTML(d.onCourse,g.line??(g.class[g.class.length-1]||{}).score??0)+
    '<section class="hof-sec"><h2>The rest of the class</h2><ol class="hof-grid" start="6">'+g.class.slice(5).map(cardHTML).join("")+"</ol></section>";
  }
 
@@ -86,8 +136,10 @@
    else if(w==="contributor")h+='<ul class="hof-people">'+rows.map(r=>'<li><span class="hof-year">'+r.inducted+'</span><b>'+esc(r.name)+"</b></li>").join("")+"</ul>";
    else h+='<ul class="hof-official">'+rows.map(r=>{
      const rank=r.slug&&greats.has(r.slug)&&greats.get(r.slug)<=d.befnGreats.classSize?'<span class="hof-chip is-befn">BEFN Greats #'+greats.get(r.slug)+"</span>":"";
-     const inner=(has(r.slug)?face(r.slug,r.name,"s","hof-off-face"):"")+'<span class="hof-off-body"><b>'+esc(r.name)+'</b><span class="fh-meta">Inducted '+r.inducted+"</span>"+rank+"</span>";
-     return '<li'+(has(r.slug)?"":' class="is-nopic"')+">"+(r.slug?'<a href="'+url(r.slug)+'">'+inner+"</a>":"<div>"+inner+"</div>")+"</li>";}).join("")+"</ul>";
+     // photoSlug: a pre-UFC 28 inductee with no profile but a standard cut-out (build-ufc-hall-of-fame.py).
+     const pic=r.slug||r.photoSlug;
+     const inner=(has(pic)?face(pic,r.name,"s","hof-off-face"):"")+'<span class="hof-off-body"><b>'+esc(r.name)+'</b><span class="fh-meta">Inducted '+r.inducted+"</span>"+rank+"</span>";
+     return '<li'+(has(pic)?"":' class="is-nopic"')+">"+(r.slug?'<a href="'+url(r.slug)+'">'+inner+"</a>":"<div>"+inner+"</div>")+"</li>";}).join("")+"</ul>";
    h+="</section>";
   }
   return h;
@@ -102,6 +154,8 @@
    item("Wins over champions",p.championWin+" points for each UFC win over a fighter who held an undisputed UFC title at any time.")+
    item("UFC wins and finishes",p.win+" per UFC win and "+p.finish+" more for each knockout or submission.")+
    item("Bonuses",p.bonus+" per fight-night bonus since 2006.")+
+   item("On course","Fighters still active in the UFC whose career score, worked out the same way, is already at or above the 30th place in the class.")+
+   item("Record wall","The best mark in BEFN’s data for each record. Wins and finishes count fights since UFC 28 (November 2000); title reigns count every era; bonuses count from 2006.")+
    item("UFC Hall of Fame","The UFC’s own Hall of Fame, from the Modern, Pioneer, Fight and Contributors wings.")+
    "</dl><p>BEFN data of "+esc(dateText(d.asOf))+".</p></details>";
  }
