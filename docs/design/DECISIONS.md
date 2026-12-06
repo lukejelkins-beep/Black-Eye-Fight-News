@@ -2,6 +2,15 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-06 — Sumo Overview: arena hero and photo tiles (option A)
+
+Owner, 6 Dec 2026: the Sumo Overview "looks a little silly" (small full-length cut-out with a badge, tiny stacked heads on the brief cards); asked for more visual options closer to MMA. Mock-up with three options: https://claude.ai/artifact/BU5UF8VXqec4YAMoKXMY8y. On the decision card the owner picked "A. Arena hero".
+
+- **Hero:** when the champion has a full-body arena photograph, it fills the dark band (right two thirds on desktop, the whole band on phones) and the story sits over it; the "Makuuchi champion" badge and the cut-out go. Credit line on the photo. Without a photograph, the old cut-out layout.
+- **The basho in brief:** photo tiles (4 across on desktop; on phones the first and fourth full width, the middle two side by side). Each tile shows a wrestler from its story, else one from the top ranks, never the hero's photo and never one twice; if any card has no photo, all four stay face cards.
+- **Photos:** only the eight Wikimedia Commons photographs already held in `assets/sumo-photos/` and credited on `sumo-photo-credits.html` (CC BY-SA). Resized WebP copies in `assets/sumo-photos/action/`, listed in `data/sumo/action-photos.json`. The JSA cut-outs are only about 450 px tall, too small for a hero.
+- **Not done (owner's OK needed):** the five new Commons photos and the Japan Sumo Association YouTube bout clips shown in the mock-up.
+
 ## 2026-12-06 — Knockout clips on fighter profiles and UFC Analysis
 
 Owner, 6 Dec 2026: "Yes" to building the player and the first placements after #769.

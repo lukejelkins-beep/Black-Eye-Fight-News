@@ -653,3 +653,37 @@
 .spr-live-day em.is-hit{color:var(--sh-up)}
 .spr-live-day em.is-miss{color:var(--sh-down)}
 @media(max-width:600px){.spr-live-basho li{grid-template-columns:minmax(0,1fr) 52px}.spr-live-basho small{grid-column:1/-1}}
+
+/* Arena hero and photo tiles (owner, 6 Dec 2026, option A): a full-body arena photograph fills the dark
+   band with the story over it; the basho in brief becomes photo tiles. Light surfaces stay flat. */
+.shome-hero.is-photo{position:relative;display:flex;align-items:flex-end;min-height:520px;padding:0 32px;isolation:isolate}
+.shome-hero-bg{position:absolute;top:0;right:0;bottom:0;width:68%;height:100%;object-fit:cover;z-index:-2}
+.shome-hero.is-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--sh-band) 32%,rgba(20,24,28,.55) 46%,rgba(20,24,28,0) 62%),linear-gradient(0deg,rgba(20,24,28,.55) 0%,rgba(20,24,28,0) 35%)}
+.shome-hero.is-photo .shome-hero-copy{max-width:560px;padding:40px 0 34px}
+.shome-hero.is-photo h1{font-size:clamp(30px,4vw,48px);line-height:1.04}
+.shome-hero.is-photo .shome-chip{background:rgba(20,24,28,.72)}
+.shome-credit{position:absolute;right:12px;bottom:8px;font-size:12px;color:#c5ccd3!important;text-decoration:none;text-shadow:0 1px 4px #000;min-height:24px;display:flex;align-items:flex-end}
+.shome-brief.is-photo{gap:12px}
+.shome-bcard.is-photo{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:0;border-radius:12px;overflow:hidden;background:var(--sh-band);color:#fff;text-decoration:none;isolation:isolate}
+.shome-bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.shome-bcard.is-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,24,28,0) 38%,rgba(20,24,28,.9) 100%)}
+.shome-bcard.is-photo>span{padding:14px}
+.shome-bcard.is-photo strong{font:700 20px/1.1 Oswald,sans-serif;padding:0;color:#fff}
+.shome-bcard.is-photo em{color:#dfe3e7;font-size:13.5px;line-height:1.35}
+.shome-bcard.is-photo:hover strong{text-decoration:underline}
+@media(max-width:900px){.shome-brief.is-photo{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+  .shome-hero.is-photo{min-height:600px;padding:0 16px}
+  .shome-hero-bg{width:100%}
+  .shome-hero.is-photo::before{background:linear-gradient(180deg,rgba(20,24,28,0) 28%,rgba(20,24,28,.8) 58%,var(--sh-band) 88%)}
+  .shome-hero.is-photo .shome-hero-copy{padding:0 0 30px}
+  .shome-hero.is-photo h1{font-size:32px}
+  .shome-credit{top:8px;bottom:auto}
+}
+@media(max-width:600px){
+  .shome-brief.is-photo{grid-template-columns:1fr 1fr;gap:10px}
+  .shome-bcard.is-photo{min-height:220px}
+  .shome-brief.is-photo>a:first-child,.shome-brief.is-photo>a:nth-child(4):last-child{grid-column:1/-1;min-height:200px}
+  .shome-bcard.is-photo strong{font-size:18px}
+  .shome-bcard.is-photo>span{padding:12px}
+}

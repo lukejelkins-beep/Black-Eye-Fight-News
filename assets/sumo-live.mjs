@@ -1,6 +1,6 @@
 /* BEFN Sumo live basho mode: the Sumo home during a basho, and the day-by-day recap on the Basho
    review. Renders sumo-live-data.mjs. h = { e, head(id), cutout(id), known(id) }. */
-import { face, who, head } from './sumo-home.mjs?v=20261128-brief1';
+import { face, who, head } from './sumo-home.mjs?v=20261206-arena1';
 import { shortRank, plainRank, bashoName, bashoStart } from './sumo-home-data.mjs?v=20261124-live1';
 
 const photo = (h, id, cls) => { const s = h.cutout(id); return s ? '<img class="' + cls + '" src="' + h.e(s) + '" alt="" loading="lazy">' : ''; };
