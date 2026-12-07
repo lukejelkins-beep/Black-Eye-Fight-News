@@ -1,19 +1,19 @@
 {
-  "attemptedAt": "2026-12-07T10:56:55.101Z",
-  "checkedAt": "2026-12-07T10:56:55.101Z",
-  "updatedAt": "2026-12-07T06:01:47Z",
+  "attemptedAt": "2026-12-07T14:06:19.681Z",
+  "checkedAt": "2026-12-07T14:06:19.681Z",
+  "updatedAt": "2026-12-07T12:03:29Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 6,
+  "sourcesChecked": 4,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 6,
+      "checked": 4,
       "failed": 0,
-      "configured": 6,
-      "message": "6 of 6 scheduled sources checked."
+      "configured": 4,
+      "message": "4 of 4 scheduled sources checked."
     },
     {
       "platform": "X",
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 43,
+      "configured": 39,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 0,
+      "configured": 2,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,21 +55,46 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 0,
+    "batchIndex": 3,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 43,
-      "Bluesky": 6,
+      "Threads": 12,
       "X": 27,
-      "Threads": 8
+      "Instagram": 39,
+      "Bluesky": 4,
+      "Reddit": 2
     },
-    "directlyChecked": 6,
+    "directlyChecked": 4,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n43c3sz4fg2u",
+      "cid": "bafyreiaub7jnorsv4nad66rw5zmyh33sgu4eketlleiejt7uxgj4yzxg5i",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Greg Hardy launches $4,000 search for training partner ahead of Jairzinho Rozenstruik fight",
+      "postedAt": "2026-12-07T12:03:29Z",
+      "date": "7 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n43c3sz4fg2u",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n42nv2rquz2q",
       "cid": "bafyreihynkdocposkmpbpjre7opxldrfetm5qimj7clgwuhi4odiujli5i",
@@ -91,7 +116,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -139,7 +164,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -163,7 +188,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -211,7 +236,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -331,7 +356,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -379,7 +404,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -451,7 +476,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -499,7 +524,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -619,7 +644,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -692,30 +717,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-07T03:47:32.283Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3zcats5mp2i",
-      "cid": "bafyreig4wzbfwinzejvdjkmgin3rainbkqzzvza4v5uwnx3t3h3kimcsnm",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Paulo Costa reacts to ‘broken’ ex-rival Israel Adesanya losing to someone he beat in the UFC",
-      "postedAt": "2026-12-06T17:00:58Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3zcats5mp2i",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 2,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1459,7 +1460,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1771,7 +1772,7 @@
         "comments": 5,
         "shares": 10
       },
-      "engagementCheckedAt": "2026-12-07T02:45:51.342Z",
+      "engagementCheckedAt": "2026-12-07T12:18:43.233Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1819,7 +1820,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1891,7 +1892,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1915,7 +1916,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1939,7 +1940,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1963,7 +1964,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -2479,7 +2480,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T08:14:39.617Z",
+      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -4511,7 +4512,7 @@
         "comments": 0,
         "shares": 3
       },
-      "engagementCheckedAt": "2026-12-07T02:45:51.342Z",
+      "engagementCheckedAt": "2026-12-07T12:18:43.233Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -5503,111 +5504,6 @@
       "postedAt": "2026-11-09T14:59:57+0000",
       "url": "https://www.instagram.com/p/Dfhmk8gAGYK/",
       "photo": "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-15/633030500_18556859986065307_1893560379882373397_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=FlSZTqtS8C0Q7kNvwEcFu3v&_nc_oc=AdoHqHnjnD6ty-XwZKKfMgHV6kQstmoT6DbJKvz9g_B3JajqKmNV4XLBdkkXGWo-ibY&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&edm=AL-3X8kEAAAA&_nc_gid=FeTBWtMXWiIdWvScf6mpmA&oh=00_AQTxvqSTQywFcYIBG-MtGp6TMPpl1m5IvFXGfht4fwZhlA&oe=6AFAB1B8",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bryce Mitchell",
-      "handle": "@thugnasty_ufc",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18125611612940165",
-      "quote": "im tired of seein poor whites and blacks hatin eachother while politicians get to live rich",
-      "postedAt": "2026-11-09T13:35:50+0000",
-      "url": "https://www.instagram.com/reel/Dfhc0uivbR4/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/707678529_18179077696397906_1237422916361142366_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=XxCV1pSmDZ4Q7kNvwHN9Rqq&_nc_oc=Adq3wTb39uP9vGDmtDGV14OfEnWhvLR4Q5sFdAD9vG2jbozld6afMpYL_20tMoN2Eqo&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=uJ5lUJqPNexF3C7HWploTA&oh=00_AQQUfecSoYsKL52GY_pIwP1bDVoMsEkGLBLN-ElNHw38wA&oe=6AFABAC2",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Paradigm Sports",
-      "handle": "@paradigmsports",
-      "role": "manager",
-      "source": "Instagram original author API",
-      "id": "18129166223480897",
-      "quote": "IT’S FIGHT WEEK ‼️🏆 \n\nTheIncredible_Hok | #UFC334",
-      "postedAt": "2026-11-09T12:57:31+0000",
-      "url": "https://www.instagram.com/p/DfhYYqjMi5x/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/610563429_18553704550010465_5053341856201599502_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=Q-D8nmjicAgQ7kNvwEUiWL3&_nc_oc=Adrq-J6115r9ujcUF0UAjUQjecSlBcGrHe2LQ60I8Jn--Pa5givnLkxSBkFS6dHR0Mo&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=F7-kw1xpTICNyyLnWFmNAw&oh=00_AQSGEGGEqGd13BxCFCfisMbIZBbvvGY3Uwtq9ywVOfdSNQ&oe=6AFABB90",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Paradigm Sports",
-      "handle": "@paradigmsports",
-      "role": "manager",
-      "source": "Instagram original author API",
-      "id": "17870846004659517",
-      "quote": "14 years after his UFC debut, Wonderboy steps into the Octagon for the 23rd and final time this Saturday.\n\nNew York, make it loud for Wonderboy. 🗽\n\n#UFC334",
-      "postedAt": "2026-11-09T12:53:02+0000",
-      "url": "https://www.instagram.com/reel/DfhXmM2s0qh/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/610563429_18553704550010465_5053341856201599502_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=Q-D8nmjicAgQ7kNvwEUiWL3&_nc_oc=Adrq-J6115r9ujcUF0UAjUQjecSlBcGrHe2LQ60I8Jn--Pa5givnLkxSBkFS6dHR0Mo&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=F7-kw1xpTICNyyLnWFmNAw&oh=00_AQSGEGGEqGd13BxCFCfisMbIZBbvvGY3Uwtq9ywVOfdSNQ&oe=6AFABB90",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Phil De Fries",
-      "handle": "@phildefriesmma",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18116475560035991",
-      "quote": "Were fat but were back 💪 . Can't wait to get back in there 😀 #mma #ksw",
-      "postedAt": "2026-11-09T12:35:16+0000",
-      "url": "https://www.instagram.com/p/DfhWA99toOH/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/405233468_1719516008528885_2610818053193051726_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=0N6ryMmmK6AQ7kNvwGdZ7zv&_nc_oc=AdpSig0CsHMV27tWtuuCuSGpg6dnZjWm6CrGpfvrmwYbWGIN_6snTWtTqVc2H1NnV9U&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQS1i3HWLuBv12PUxHKZ3NW0Qbtw-Mx3dm85VCcBk7jTSA&oe=6AFACBF2",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Valentina Shevchenko",
-      "handle": "@bulletvalentina",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "17988566028115823",
-      "quote": "Cape Hedo. The Northest point in Okinawa. Japan 😍🇯🇵\n\nОкинава. Япония. \n\n#Japan #Okinawa #Bullet #Travel #CapeHedo",
-      "postedAt": "2026-11-09T11:47:24+0000",
-      "url": "https://www.instagram.com/p/DfhQiqIGcXc/",
-      "photo": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.82787-15/658880614_18581573713040484_1143507505193568169_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=aHAD_fl2gg0Q7kNvwHvZ3bd&_nc_oc=AdqLk5kL0RSIbR1bWoNGFG7PW70uYyLZaSebs651En9G4_JJcRJHtzcFuoQtHgr8WF8&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AL-3X8kEAAAA&_nc_gid=O776ep0GShzfPsT_KnkW6Q&oh=00_AQT2F9PloJa5_bFprEFSEsh8SVmjJOuEgol7_A45qeJwRw&oe=6AFAC529",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Khamzat Chimaev",
-      "handle": "@khamzat_chimaev",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18093412199215883",
-      "quote": "k13energy 🦾",
-      "postedAt": "2026-11-09T11:29:58+0000",
-      "url": "https://www.instagram.com/reel/DfhOXifxrFt/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/550847220_18529997524061432_7639919139123151396_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=5ZkUNGcyEgYQ7kNvwH9bcSw&_nc_oc=AdrGslhZKmlDgqRazLbgW8SFADxC_mwCCj1-HA7BlM9bYYPKQ8eqTz9i41t0ufVQMqM&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=zojCS5YXpp5K-9U16_O7PQ&oh=00_AQQRgCAlaMJR7L_3SAJHm6tuJooBIchz0I9TO5vwPGtkOg&oe=6AFAE72E",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Boxing News",
-      "handle": "@boxingnewsonline",
-      "role": "media",
-      "source": "Instagram original author API",
-      "id": "17971137089964779",
-      "quote": "Willy Hutchinson joins the 175lb title picture 👑\n\nNext stop: #BivolSmith on December 12…",
-      "postedAt": "2026-11-09T11:23:31+0000",
-      "url": "https://www.instagram.com/p/DfhNzK-olYS/",
-      "photo": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.2885-15/181852546_470313574254434_6784845400798626488_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=XyKoECc8WXAQ7kNvwHxVjmI&_nc_oc=AdrHP6wwJ_9_gc2bnHyaV-B25w26OCI5WaYoCKmrLB96nXY7u61ztkCpbKKK8ACrIDw&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQNoqoG0K5ZFp-YffUxMWEQSfMgGAPbvtSLdgP-PlqhzQ&oe=6AFAB6B8",
       "topic": "Original source post · claims may need confirmation"
     }
   ],
