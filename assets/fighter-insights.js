@@ -2361,6 +2361,8 @@
    }
    // Form is a 2-decimal score (25 Nov 2026), so it prints as "94.74", never "94.74th pct".
    if(formShown(e))skills.push({label:"Form",score:e.form,percentile:false});
+   // Owner, 7 Dec 2026 (Nunes, one UFC fight in 3 years): a certified record whose Form is limited says why instead of a gap.
+   else if(e&&e.certified===true)skills.push({label:"Form",note:"Needs 3 UFC fights in 3 years"});
   }
   const pills=[];
   const champion=stats?.champion===true||(isReviewedUfc(f)&&f.category==="Champion");

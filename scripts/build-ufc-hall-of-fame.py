@@ -76,12 +76,35 @@ def months_before(date: str, months: int) -> str:
     return dt.date(d.year + y, m + 1, min(d.day, 28)).isoformat()
 
 
+def champion_days(reigns: list[dict]) -> int:
+    """Calendar days as undisputed champion: two belts held at once (Nunes, Cormier, McGregor) count once, as in
+    assets/fight-analysis.js (owner, 7 Dec 2026: "nunes is doubling days as she held both at once")."""
+    spans = []
+    for r in reigns:
+        try:
+            a = dt.date.fromisoformat(str(r.get("won"))[:10])
+        except ValueError:
+            spans.append(None)
+            continue
+        spans.append((a, a + dt.timedelta(days=int(r.get("days") or 0))))
+    total = sum(int(r.get("days") or 0) for r, sp in zip(reigns, spans) if sp is None)
+    end = None
+    for a, b in sorted(sp for sp in spans if sp):
+        if end is None or a >= end:
+            total += (b - a).days
+            end = b
+        elif b > end:
+            total += (b - end).days
+            end = b
+    return total
+
+
 def title_points(champ: dict | None) -> tuple[float, dict]:
     if not champ:
         return 0.0, {"reigns": 0, "defences": 0, "days": 0, "interimOnly": 0, "divisions": []}
     reigns = champ.get("undisputed") or []
     defences = sum(int(r.get("defences") or 0) for r in reigns)
-    days = sum(int(r.get("days") or 0) for r in reigns)
+    days = champion_days(reigns)
     divisions = sorted({r["division"] for r in reigns})
     undisputed_divs = set(divisions)
     interim_only = sum(1 for r in champ.get("interim") or [] if r.get("division") not in undisputed_divs)
@@ -231,7 +254,7 @@ def records(files: dict[str, dict], champions: dict, bonuses: dict[str, int]) ->
         _, n, slug, name, r = max(reigns, key=lambda x: (x[1], x[0]))
         out.append({"id": "mostDefences", "label": "Most title defences in one reign", "value": n, "unit": "defences",
                     "slug": slug, "name": name, "note": f"{r.get('label', '')}, from {str(r.get('won', ''))[:4]}"})
-        tot = max(((sum(int(x.get("days") or 0) for x in c.get("undisputed") or []), slug, c["name"])
+        tot = max(((champion_days(c.get("undisputed") or []), slug, c["name"])
                    for slug, c in champions.items()))
         out.append({"id": "mostDaysChampion", "label": "Most days as champion", "value": tot[0], "unit": "days",
                     "slug": tot[1], "name": tot[2], "note": "all undisputed reigns"})
