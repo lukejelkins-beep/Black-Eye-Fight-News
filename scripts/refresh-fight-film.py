@@ -148,6 +148,11 @@ def parse_channel_videos(html,publisher,category,discipline,today=None,winner=No
     yield 'lockup',value['lockupViewModel']
    if isinstance(value.get('videoRenderer'),dict):
     yield 'legacy',value['videoRenderer']
+   # Shorts in channel search results carry no upload date; a finish search dates them from the AU check (publishedAt).
+   if isinstance(value.get('shortsLockupViewModel'),dict):
+    yield 'short',value['shortsLockupViewModel']
+   if isinstance(value.get('reelItemRenderer'),dict):
+    yield 'reel',value['reelItemRenderer']
    for v in value.values():
     if isinstance(v,(dict,list)):yield from walk(v)
  def get_text(value):
@@ -181,20 +186,29 @@ def parse_channel_videos(html,publisher,category,discipline,today=None,winner=No
       if key!='content' and isinstance(value,(dict,list)):collect_text(value)
    collect_text(metadata.get('metadata') or {})
    date=next((parsed for field in fields if (parsed:=recent_date(field))),None)
+  elif kind=='short':
+   if not winner:continue
+   vid=str((((v.get('onTap') or {}).get('innertubeCommand') or {}).get('reelWatchEndpoint') or {}).get('videoId') or '')
+   title=get_text((v.get('overlayMetadata') or {}).get('primaryText')) or str(v.get('accessibilityText') or '').split(',')[0]
+   date=''
+  elif kind=='reel':
+   if not winner:continue
+   vid=v.get('videoId','');title=get_text(v.get('headline'));date=''
   else:
    vid=v.get('videoId','')
    title=get_text(v.get('title'))
    date=recent_date(get_text(v.get('publishedTimeText')))
   if not re.fullmatch(r'[A-Za-z0-9_-]{11}',vid) or vid in seen:continue
   named=bool(winner) and not NEGATIVE.search(title) and names_winner(title,winner)
-  if not date or not (qualifies(title,discipline) or named):continue
+  if date=='' and not named:continue  # an undated Short only through a finish search that names the winner
+  if date is None or not (qualifies(title,discipline) or named):continue
   seen.add(vid)
   results.append({'id':'yt-'+vid,'category':category,'discipline':discipline,
    'title':title,'url':'https://www.youtube.com/watch?v='+vid,
    'thumbnail':'https://i.ytimg.com/vi/'+vid+'/mqdefault.jpg',
    'publisher':publisher,'date':date,'verified':True,'kind':(result_kind if named and result_kind and video_kind(title)=='Highlights' else video_kind(title)),
    'isFinish':named or bool(re.search(r'\b(ko|tko|knock(?:s|ed)?\s*out|knockout|stoppage|submission|submits|tapout|pin|tech fall)\b',title,re.I)),
-   'source':'Public publisher channel videos page'})
+   'source':'Public publisher channel videos page',**({'needsDate':True} if date=='' else {})})
  return [dict(video,sport=sport) for video in results if (sport:=video_sport(video))]
 
 
@@ -213,7 +227,9 @@ def parse_youtube_data_api(payload,video_id):
    entry=choices.get(quality) or {}
    url=entry.get('url','')
    if re.match(r'^https://(?:i\.ytimg\.com|img\.youtube\.com)/vi/'+re.escape(video_id)+r'/[^?#]+',url):
-    return {'thumbnail':url,'auAvailable':True,'auVerification':'youtube-api-region-restriction'}
+    out={'thumbnail':url,'auAvailable':True,'auVerification':'youtube-api-region-restriction'}
+    if snippet.get('publishedAt'):out['publishedAt']=str(snippet['publishedAt'])[:10]
+    return out
  return None
 
 def fetch_data_api(video_id):
@@ -279,8 +295,10 @@ def parse_australian_player(html,video_id):
   re.match(r'^https://(?:i\.ytimg\.com|img\.youtube\.com)/vi/'+re.escape(video_id)+r'/[^/?#]+\.(?:jpg|webp)',thumb.get('url',''))]
  if not candidates:return None
  preferred=max(candidates,key=lambda t:(t.get('width',0)*t.get('height',0)))
- return {'thumbnail':preferred['url'],'auAvailable':True,
-         'auVerification':'youtube-country-metadata'}
+ out={'thumbnail':preferred['url'],'auAvailable':True,'auVerification':'youtube-country-metadata'}
+ published=str(micro.get('publishDate') or micro.get('uploadDate') or '')[:10]
+ if re.fullmatch(r'\d{4}-\d{2}-\d{2}',published):out['publishedAt']=published
+ return out
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**k):return None
@@ -360,11 +378,11 @@ def last_verified_recent(video,now):
  return 0<=age<6*3600
 
 def names_winner(title,winner):
- """The full name, or the surname on a card Short (#ufc... hashtag), so another fighter of the same surname is not taken."""
- t=' '+normal(title)+' ';full=normal(winner)
- if full and ' '+full+' ' in t:return True
- last=surname(winner)
- return len(last)>=4 and ' '+last+' ' in t and bool(re.search(r'#ufc',str(title),re.I))
+ """A UFC card Short (#ufc... hashtag) naming the winner (full name or surname). Only card Shorts: without the hashtag, a
+ title naming a boxer let in previews and vlogs on 6 Dec 2026 ("FINAL WORDS", "tier list", "in camp")."""
+ if not re.search(r'#ufc',str(title),re.I):return False
+ t=' '+normal(title)+' ';full=normal(winner);last=surname(winner)
+ return bool(full and ' '+full+' ' in t) or (len(last)>=4 and ' '+last+' ' in t)
 def surname(fighter):
  terms=normal(fighter).split()
  return terms[-1] if terms else ''
@@ -401,11 +419,23 @@ def curated_official_video(video):
   return valid and 0<=age<=21
  except (TypeError,ValueError,KeyError):return False
 
+def date_from_check(v,today):
+ """An undated search Short takes its date from the AU check; without one, or older than 21 days, it is dropped."""
+ if not v.get('needsDate'):return v
+ out={k:val for k,val in v.items() if k!='needsDate'}
+ try:published=dt.date.fromisoformat(str(v.get('publishedAt',''))[:10])
+ except ValueError:return None
+ if not 0<=(today-published).days<=21:return None
+ out['date']=published.isoformat();return out
+def stray_search_result(v):
+ """A channel-search clip with no finish keyword and no #ufc card hashtag (the 6 Dec 2026 boxing previews and vlogs)."""
+ return v.get('source')=='Public publisher channel videos page' and not qualifies(str(v.get('title','')),v.get('discipline') or 'MMA') and not re.search(r'#ufc',str(v.get('title','')),re.I)
 def merge_video(film,results,fetched):
- existing={v['url']:dict(v,sport=video_sport(v)) for v in film.get('videos',[]) if video_sport(v) and v.get('url') and v.get('thumbnail') and ((v.get('auAvailable') is True and v.get('auVerification') in ('youtube-country-metadata','youtube-api-region-restriction')) or curated_official_video(v))}
+ existing={v['url']:dict(v,sport=video_sport(v)) for v in film.get('videos',[]) if video_sport(v) and v.get('url') and v.get('thumbnail') and ((v.get('auAvailable') is True and v.get('auVerification') in ('youtube-country-metadata','youtube-api-region-restriction')) or curated_official_video(v))
+  and not stray_search_result(v)}
  added=0
  for v in fetched:
-  if v.get('auAvailable') is not True or not v.get('thumbnail') or not video_sport(v):continue
+  if v.get('auAvailable') is not True or not v.get('thumbnail') or not video_sport(v) or stray_search_result(v):continue
   v['sport']=video_sport(v)
   if v['url'] not in existing:
    added+=1
@@ -491,7 +521,10 @@ def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shor
    html=search(channel,query)
    winner,_,word=query.rpartition(' ')
    kind='Submission' if word=='submission' else 'KO / TKO'
-   candidates.extend(parse_channel_videos(html,publisher,category,discipline,today,winner=winner,result_kind=kind)[:3]);searched+=1
+   found=parse_channel_videos(html,publisher,category,discipline,today,winner=winner,result_kind=kind)[:3]
+   candidates.extend(found);searched+=1
+   shapes=' '.join(k+'='+str(html.count('"'+k+'"')) for k in ('videoRenderer','lockupViewModel','shortsLockupViewModel','reelItemRenderer'))
+   print('Finish search:',publisher,'|',query,'|',len(html),'bytes',shapes,'|',' / '.join(v['title'][:60] for v in found) or 'none',file=sys.stderr)
   except Exception as exc:
    print('Finish search delayed:',publisher,type(exc).__name__,str(exc)[:80],file=sys.stderr)
  # Clips already in the feed stay playable only while their Australian check is under 48 h old, and they drop out of a channel's newest uploads within hours,
@@ -514,6 +547,7 @@ def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shor
   with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
    for v in pool.map(verify,to_check):
     if v:verified.append(v)
+ verified=[dated for v in verified if (dated:=date_from_check(v,today))]
  added,matched=merge_video(film,results,verified)
  if check_shorts:mark_shorts(film.get('videos',[]))
  if added or matched or any(known.get(v['id'])!=v for v in verified):
@@ -573,10 +607,14 @@ def refresh_finish_clips(data,now=None,batch=fetch_data_api_batch,verify=verify_
  print('Finish clips: '+str(len(due))+' due, '+str(ok)+' confirmed for Australia')
  return ok
 
-def searches_due(now):
- """The job runs every 10 minutes (owner, 6 Dec 2026). Channel feeds and AU checks run every time; the up-to-48 channel
- searches run in the first 10 minutes of each half hour only, so YouTube's search pages are read no more often than before."""
- return now.minute%30<10
+SEARCH_EVERY=dt.timedelta(minutes=25)
+def searches_due(now,last=None):
+ """The job is scheduled every 10 minutes (owner, 6 Dec 2026). Channel feeds and AU checks run every time; the up-to-48 channel
+ searches run when the last search run (film['searchedAt']) is 25+ minutes old, so YouTube's search pages are read about
+ twice an hour. A clock-minute window did not work: GitHub ran the schedule about hourly at :25, so searches never ran."""
+ try:last=dt.datetime.fromisoformat(str(last).replace('Z','+00:00')) if last else None
+ except ValueError:last=None
+ return last is None or now-last>=SEARCH_EVERY
 
 if __name__=='__main__':
  film=json.loads(FILM.read_text())
@@ -584,7 +622,10 @@ if __name__=='__main__':
  before=json.dumps((film,results),sort_keys=True,ensure_ascii=False)
  try:extra=ufc_finish_rows(json.loads(METRICS.read_text()))
  except (OSError,ValueError):extra=[]
- refresh(film,results,searches=searches_due(dt.datetime.now(dt.timezone.utc)),extra=extra)
+ now=dt.datetime.now(dt.timezone.utc)
+ due=searches_due(now,film.get('searchedAt'))
+ refresh(film,results,searches=due,extra=extra)
+ if due:film['searchedAt']=now.isoformat(timespec='seconds').replace('+00:00','Z')
  if json.dumps((film,results),sort_keys=True,ensure_ascii=False)!=before:
   FILM.write_text(json.dumps(film,ensure_ascii=False,indent=2)+'\n')
   RESULTS.write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')

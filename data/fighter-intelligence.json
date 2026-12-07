@@ -33,7 +33,7 @@
         "3 victories by stoppage"
       ],
       "stats": {
-        "observedOn": "2026-12-01",
+        "observedOn": "2026-12-07",
         "record": "12-0-0",
         "sapm": 2.53,
         "slpm": 6.27,
@@ -45,6 +45,33 @@
         "tdAvg": 0.73,
         "tdDef": 0.71
       }
+    },
+    {
+      "division": "Bantamweight",
+      "id": "taigaorii",
+      "lastFight": {
+        "date": "2026-12-02",
+        "method": "TKO (punches)",
+        "opponent": "Ryo Hirayama",
+        "result": "W",
+        "source": "https://en.wikipedia.org/wiki/2026_in_ONE_Championship#ONE_Samurai_6"
+      },
+      "name": "Taiga Orii",
+      "organisation": "ONE",
+      "ranking": null,
+      "recent": {
+        "fights": 2,
+        "losses": 0,
+        "stoppages": 2,
+        "wins": 2
+      },
+      "recommendation": "Monitor",
+      "reviewPriority": "medium",
+      "signals": [
+        "2 victories in 2 verified appearances",
+        "2 victories by stoppage"
+      ],
+      "stats": null
     },
     {
       "division": "Light Heavyweight",
@@ -557,7 +584,7 @@
         "2 victories by stoppage"
       ],
       "stats": {
-        "observedOn": "2026-12-01",
+        "observedOn": "2026-12-07",
         "record": "24-10-0",
         "sapm": 3.01,
         "slpm": 3.99,
@@ -1404,36 +1431,9 @@
         "1 victories by stoppage"
       ],
       "stats": null
-    },
-    {
-      "division": "Lightweight",
-      "id": "yliesdjiroun",
-      "lastFight": {
-        "date": "2026-10-02",
-        "method": "TKO (punches)",
-        "opponent": "Assem Ghanem",
-        "result": "W",
-        "source": "https://pflmma.com/news/complete-pfl-mena-11-last-man-standing-results"
-      },
-      "name": "Ylies Djiroun",
-      "organisation": "PFL",
-      "ranking": null,
-      "recent": {
-        "fights": 2,
-        "losses": 0,
-        "stoppages": 2,
-        "wins": 2
-      },
-      "recommendation": "Monitor",
-      "reviewPriority": "medium",
-      "signals": [
-        "2 victories in 2 verified appearances",
-        "2 victories by stoppage"
-      ],
-      "stats": null
     }
   ],
-  "generatedOn": "2026-12-01",
+  "generatedOn": "2026-12-07",
   "note": "Editorial reassessment signals, not official rankings or automatic designations.",
   "schema": 1,
   "scope": "UFC, PFL and ONE MMA",
@@ -1444,9 +1444,9 @@
       "status": "connected"
     },
     {
-      "detail": "Budgeted scouting: 47/30000 account requests consumed; {'rounds': 12, 'comparisons': 3, 'histories': 3, 'divisions': 2, 'events': 1, 'discovery': 1, 'reserve': 1}.",
+      "detail": "Budgeted scouting: 422/30000 account requests consumed; {'comparisons': 3, 'discovery': 1, 'divisions': 2, 'events': 1, 'histories': 3, 'reserve': 2, 'rounds': 12}.",
       "provider": "UFCalendar",
-      "status": "connected"
+      "status": "budget_exhausted"
     },
     {
       "detail": "Enable only when data reuse terms are confirmed.",
