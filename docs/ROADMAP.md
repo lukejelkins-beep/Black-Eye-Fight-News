@@ -71,6 +71,7 @@ Merged 1 Dec 2026 (owner: "Merge 656", then "Merge all five"): #656 retired figh
 ## 2. Agreed, being built
 - **UFC Hall of Fame** (owner, 5 Dec): official list plus BEFN Greats; class approved; data and page in #765. Then **Year in Review**, 2025 and 2026 first (DECISIONS, 5 Dec).
 - **UFC Hall of Fame, more visual** (owner, 6 Dec): record wall, On course, featured action band and class-card action photos in #768. Still wanted: clean headshots for Severn, Rousey, Randleman, Pulver, Miletich, Maurice Smith, Rutten, Frye, Sakuraba; action shots for Machida, Teixeira, Couture. Then **Year in Review**, 2025 and 2026 first (DECISIONS, 5 Dec).
+- **UFC Hall of Fame, Legends wall** (owner, 7 Dec): swipeable top 5, KO moments row, photo wall for 6 to 30 (DECISIONS, 7 Dec).
 - **Photos for the 49 active UFC fighters without one**: the owner looks up ESPN ids on the Mac (`~/Desktop/BEFN-espn-ids-active.csv`), then `photo-runner.py espn-ids`, contact sheet, owner OK.
 - **Fighter photos** (owner, 1 Dec): Sherdog added (owner holds Sherdog and Tapology rights); #703 adds 306 Sherdog photos. Still without a photo: 266 boxers (not on Sherdog; need more promoter press kits or the Wikipedia approval extended to boxing), 92 retired UFC, 52 other MMA, 26 active UFC (ESPN ids from the Mac or Tapology by hand). Tapology is never fetched automatically: its robots.txt blocks Claude and Anthropic crawlers.
 
