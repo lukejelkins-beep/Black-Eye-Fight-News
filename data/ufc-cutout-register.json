@@ -924,8 +924,8 @@
   },
   "bas-rutten": {
    "model": "u2net_human_seg",
-   "ok": false,
-   "reason": "lopsided figure (0.21)"
+   "ok": true,
+   "reason": "coverage 0.61"
   },
   "bassil-hafez": {
    "ok": true,
@@ -2764,8 +2764,9 @@
    "reason": "coverage 0.64"
   },
   "don-frye": {
-   "ok": false,
-   "reason": "dropped by eye: PRIDE microphone and gloved hand against the chin fill one side of the frame (6 Dec 2026)"
+   "model": "u2net_human_seg",
+   "ok": true,
+   "reason": "coverage 0.72"
   },
   "don-madge": {
    "ok": true,
@@ -5513,7 +5514,7 @@
   },
   "kazushi-sakuraba": {
    "ok": false,
-   "reason": "dropped by eye: interview shot, microphone in front and the interviewer kept beside him (6 Dec 2026)"
+   "reason": "dropped by eye: replacement photo ends at mid-chest: the cut-out stops in a hard flat edge with the shoulders cut square (7 Dec 2026)"
   },
   "kb-bhullar": {
    "ok": true,
@@ -6764,8 +6765,8 @@
   },
   "maurice-smith": {
    "model": "u2net_human_seg",
-   "ok": false,
-   "reason": "shoulders missing (bottom band 0.09 filled)"
+   "ok": true,
+   "reason": "coverage 0.70"
   },
   "mauricio-rua": {
    "ok": true,
@@ -8403,8 +8404,9 @@
    "reason": "coverage 0.51"
   },
   "ronda-rousey": {
-   "ok": false,
-   "reason": "dropped by eye: busy-background remnant at the left edge and ragged hair halo (candid fan photo, 6 Dec 2026)"
+   "model": "u2net_human_seg",
+   "ok": true,
+   "reason": "coverage 0.44 \u00b7 cut from the full owner photo (the 4:5 portrait is filled edge to edge, coverage over 0.75), 7 Dec 2026"
   },
   "rongzhu": {
    "ok": true,
