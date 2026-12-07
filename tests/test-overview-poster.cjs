@@ -10,7 +10,7 @@ const posters = { 'fury-joshua-2026-12-11': { portrait: { url: 'assets/img/poste
 const base = { esc, safeURL: x => /^https:|^assets\/|^#/.test(x) ? esc(x) : '#', localImage: () => '' };
 const hero = html => (html.match(/<section class="sov-hero[\s\S]*?<\/section>/) || [''])[0];
 
-// With a held poster: the poster leads, whole, with its credit; no cut-outs.
+// With a held poster: the poster leads, whole; no cut-outs.
 let h = hero(O.build(ctx, { ...base, poster: id => posters[id] || null }));
 assert.ok(h.startsWith('<section class="sov-hero has-poster"><figure class="sov-poster is-portrait">'), 'poster comes first, details below: ' + h.slice(0, 120));
 assert.ok(h.indexOf('sov-poster') < h.indexOf('sov-hero-copy'), 'details below the poster');
@@ -18,7 +18,8 @@ assert.ok(h.includes('<img class="sov-poster-img" src="assets/img/posters/fury-j
 assert.ok(h.includes('<img class="sov-poster-bg" src="assets/img/posters/fury-joshua-2026-12-11-portrait.webp" alt="" aria-hidden="true">'), 'blurred copy fills the sides, hidden from screen readers');
 assert.ok(h.includes('alt="Fury vs Joshua official event poster"'));
 assert.ok(h.includes('width="900" height="1123"'), 'intrinsic size given so the layout does not jump');
-assert.ok(h.includes('<figcaption>Event promotional artwork via www.netflix.com</figcaption>'), 'credit shown');
+// Owner, 7 Dec 2026: no visible source line on images; the credit stays in the poster register.
+assert.ok(!h.includes('<figcaption>') && !h.includes('netflix'), 'no visible credit');
 assert.ok(!h.includes('sov-cast'), 'cut-outs not shown when the poster is');
 assert.ok(!h.includes('is-flat'));
 assert.strictEqual((h.match(/official event poster/g) || []).length, 1, 'only the real poster has alt text');

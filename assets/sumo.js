@@ -1390,7 +1390,7 @@ function headlineBout(match,label) {
     '<dl class="stage-stats">'+rows.map(([k,l,r])=>'<div><dd class="l">'+e(l)+'</dd><dt>'+e(k)+'</dt><dd class="r">'+e(r)+'</dd></div>').join('')+'</dl>'+
     photo(b,right,'right',winR,winL)+'</div>'+matchupFactMarkup(match)+
     '<p class="stage-foot">'+(finished?'<span>'+e(winL?left:winR?right:'Result recorded')+' won · '+techniqueMarkup(match.kimarite,techniqueText(match.kimarite))+'</span>':'<span>Result pending</span>')+
-    ' <span class="stage-credit">Photos © Japan Sumo Association</span> <a href="'+headToHeadUrl(match.rikishiId,match.opponentId)+'">Full head-to-head ›</a></p></article>';
+    ' <a href="'+headToHeadUrl(match.rikishiId,match.opponentId)+'">Full head-to-head ›</a></p></article>';
 }
 function boutSections(pairings,rowFn) {
   if(!pairings.length)return '';

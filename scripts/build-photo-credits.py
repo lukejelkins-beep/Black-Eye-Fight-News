@@ -22,6 +22,8 @@ PAGES = [  # register, page, sport label, attestation wording for press-kit phot
      "Published under the BEFN operator's permissions"),
 ]
 FULLBODY = ROOT / "data/fullbody-cutout-register.json"
+HOF_FEATURES = ROOT / "data/ufc-hall-of-fame-features.json"
+ACTION = ROOT / "data/ufc-action-photo-register.json"
 FULLBODY_ON = {"Boxing": "boxing", "MMA": "ufc"}  # which page lists which sport's full-body cut-outs
 e = html.escape
 
@@ -33,7 +35,7 @@ STYLE = ("body{max-width:850px;margin:3rem auto;padding:0 1rem;font:16px/1.6 'In
          "a{color:#b3001b}li{margin:1rem 0}")
 
 
-def page(reg, sport, who, press_wording, fullbody=None):
+def page(reg, sport, who, press_wording, fullbody=None, extra=None):
     images = sorted(reg["images"], key=lambda r: r["name"])
     commons = [r for r in images if r.get("rights") == "wikimedia-cc"]
     press = [r for r in images if r.get("rights") == "promoter-press-kit"]
@@ -96,16 +98,40 @@ def page(reg, sport, who, press_wording, fullbody=None):
                          "Changes: background removed, trimmed to the figure and converted to WebP.</li>")
         parts.append("</ul>")
 
+    # Owner, 7 Dec 2026: no source line on the photo itself, so UFC action and Hall of Fame photos are credited here.
+    for title, intro, rows in (extra or []):
+        if not rows:
+            continue
+        parts.append(f"<h2>{e(title)}</h2><p>{e(intro)}</p><ul>")
+        for name, credit, src in rows:
+            link = f" · <a href=\"{e(src)}\">Source page</a>" if src else ""
+            parts.append(f"<li><strong>{e(name)}</strong> — {e(credit)}{link}</li>")
+        parts.append("</ul>")
+
     parts.append(f"<p>{len(images)} photographs in all. A {who} with no photograph here is shown by name alone, "
                  "or by their initials; BEFN does not use a photograph it cannot account for.</p></body></html>")
     return "\n".join(parts) + "\n", len(commons), len(press), len(owner), len(images)
+
+
+def ufc_extra():
+    """Hall of Fame feature photos and profile action photos, which no longer carry a visible credit."""
+    load = lambda f, k: json.loads(f.read_text(encoding="utf-8")).get(k, {}) if f.exists() else {}
+    title = lambda slug: slug.replace("-", " ").title()
+    hof = sorted((f.get("caption") or f.get("name") or title(f["slug"]),
+                  f.get("credit") or "UFC", f.get("sourcePage", "")) for f in load(HOF_FEATURES, "features") if f.get("slug"))
+    action = sorted((v.get("name") or title(k), v.get("credit") or "UFC", v.get("sourcePage", ""))
+                    for k, v in load(ACTION, "photos").items())
+    return [("Hall of Fame photographs", "Action photographs on the Hall of Fame page, with their credit and licence "
+             "where they have one. Cropped and converted to WebP.", hof),
+            ("Action photographs", "Action photographs on UFC fighter profiles, published under the BEFN operator's "
+             "permissions. Cropped and converted to WebP.", action)]
 
 
 def main():
     fullbody = json.loads(FULLBODY.read_text(encoding="utf-8")).get("cutouts", {}) if FULLBODY.exists() else {}
     for register, out, sport, who, wording in PAGES:
         reg = json.loads(register.read_text(encoding="utf-8")) if register.exists() else {"images": []}
-        text, commons, press, owner, total = page(reg, sport, who, wording, fullbody)
+        text, commons, press, owner, total = page(reg, sport, who, wording, fullbody, ufc_extra() if sport == "UFC" else None)
         out.write_text(text, encoding="utf-8")
         print(f"{out.name}: {commons} Commons, {press} press-kit, {owner} owner-supplied, {total} in all")
 

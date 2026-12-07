@@ -352,7 +352,7 @@
    if(!list.length){host.closest('.ff-classic')?.remove();return}
    host.innerHTML=classicPick(list,classicOffset).map(c=>K.html(c,{credit:false})).join('');
    const sec=host.closest('.ff-classic');
-   if(sec&&!sec.querySelector('[data-ff-classic-more]'))host.insertAdjacentHTML('afterend','<div class="ff-classic-foot"><button type="button" class="ff-more" data-ff-classic-more>More classics</button><small>Footage: UFC</small></div>');
+   if(sec&&!sec.querySelector('[data-ff-classic-more]'))host.insertAdjacentHTML('afterend','<div class="ff-classic-foot"><button type="button" class="ff-more" data-ff-classic-more>More classics</button></div>');
   });
  }
 

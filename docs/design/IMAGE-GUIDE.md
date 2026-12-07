@@ -1,5 +1,7 @@
 # Images
 
+**Captions (owner, 2026-12-07):** images carry no visible source or photographer line. Record the source, credit, licence and attestation in the register as before, and make sure the photo appears on the matching footer credits page (`boxing-`, `mma-`, `ufc-` or `sumo-photo-credits.html`), which is where licence attribution is given.
+
 ## Where we are (measured 2026-11-17)
 - `data/results.json` holds 884 fighter photo references. **None are hosted by BEFN.** 570 point at ESPN's CDN, 235 at PFL's S3 buckets, 70 at ONE's CDN. News thumbnails come straight from publishers (MMA Fighting, Sherdog, World Boxing News, Wikimedia).
 - The repository holds about nine images. The Sumo preview is the exception: 190 official JSA portraits in `assets/sumo-photos/`, with a rights record per photo in `data/sumo/approved-photos.json`.

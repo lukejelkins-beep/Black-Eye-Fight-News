@@ -348,8 +348,7 @@
         (view === 'sumo' ? (Number.isFinite(upd) ? '<span class="nwa-dot" aria-hidden="true">·</span>' : '') + '<span>From Japan, headlines translated' + (provider ? ' by ' + h.esc(provider) : '') + '</span>' : '') + '</p>' : '') + '</header>';
     const sumo = view === 'all' ? sumoBoxHTML(m.sumo, o, h) : view === 'mma' && promo === 'main' ? elsewhereBoxHTML(m.elsewhere, o, h) : '';
     const empty = m.loading ? 'Checking the latest fight news…' : view === 'sumo' ? 'No sumo headlines right now.' : 'No stories for this sport right now.';
-    const sumoLink = view === 'sumo' ? '<p class="nwa-more-link"><a class="nwa-pill" href="sumo.html#home">Basho results, banzuke and rikishi</a></p>' +
-      (top.length || rows.some(c => sumoHead(c.story)) ? '<p class="nwa-credit">Rikishi photos © Japan Sumo Association · <a href="sumo-photo-credits.html">Photo credits</a></p>' : '') : '';
+    const sumoLink = view === 'sumo' ? '<p class="nwa-more-link"><a class="nwa-pill" href="sumo.html#home">Basho results, banzuke and rikishi</a></p>' : '';
     return '<div class="nwa" data-portrait-ignore>' + head + chipsHTML(view, o.sort, h, promo) + topHTML(top, o, h) + sumo +
       '<section id="news-feed" aria-label="' + (o.sort === 'covered' ? 'News, most covered first' : 'Latest news by day') + '">' + timelineHTML(rows, Object.assign({}, o, { emptyText: top.length || sumo ? '' : empty }), h) + '</section>' + sumoLink + '</div>';
   }

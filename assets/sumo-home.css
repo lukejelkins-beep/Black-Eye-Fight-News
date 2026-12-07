@@ -662,7 +662,6 @@
 .shome-hero.is-photo .shome-hero-copy{max-width:560px;padding:40px 0 34px}
 .shome-hero.is-photo h1{font-size:clamp(30px,4vw,48px);line-height:1.04}
 .shome-hero.is-photo .shome-chip{background:rgba(20,24,28,.72)}
-.shome-credit{position:absolute;right:12px;bottom:8px;font-size:12px;color:#c5ccd3!important;text-decoration:none;text-shadow:0 1px 4px #000;min-height:24px;display:flex;align-items:flex-end}
 .shome-brief.is-photo{gap:12px}
 .shome-bcard.is-photo{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:0;border-radius:12px;overflow:hidden;background:var(--sh-band);color:#fff;text-decoration:none;isolation:isolate}
 .shome-bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
@@ -678,7 +677,6 @@
   .shome-hero.is-photo::before{background:linear-gradient(180deg,rgba(20,24,28,0) 28%,rgba(20,24,28,.8) 58%,var(--sh-band) 88%)}
   .shome-hero.is-photo .shome-hero-copy{padding:0 0 30px}
   .shome-hero.is-photo h1{font-size:32px}
-  .shome-credit{top:8px;bottom:auto}
 }
 @media(max-width:600px){
   .shome-brief.is-photo{grid-template-columns:1fr 1fr;gap:10px}

@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-07T05:44:34.632Z",
-  "checkedAt": "2026-12-07T05:44:34.632Z",
+  "attemptedAt": "2026-12-07T07:02:19.071Z",
+  "checkedAt": "2026-12-07T07:02:19.071Z",
   "windowDays": 28,
   "articlesChecked": 29,
   "publisherFeedsChecked": 3,
-  "publisherFeedsFailed": 1,
-  "rssArticleCandidates": 24,
-  "publisherSourcesConfigured": 32,
-  "linksFound": 22,
-  "newEmbedsVerified": 0,
+  "publisherFeedsFailed": 0,
+  "rssArticleCandidates": 39,
+  "publisherSourcesConfigured": 33,
+  "linksFound": 20,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -192,6 +192,25 @@
       "embedVerified": true,
       "linkPriority": 12,
       "url": "https://www.threads.com/t/DglNNkDD1YH/"
+    },
+    {
+      "type": "post",
+      "platform": "Instagram",
+      "sport": "mma",
+      "name": "Original Instagram post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-12-06T22:46:44+00:00",
+      "discoveredAt": "2026-12-07T07:02:19.071Z",
+      "sourcePublisher": "ONE Championship",
+      "evidenceUrl": "https://www.onefc.com/news/my-skill-level-is-above-his-tang-kai-promises-brilliant-knockout-of-enkh-orgil-baatarkhuu-at-the-inner-circle-42/",
+      "summary": "Original social post linked in ONE Championship coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://www.instagram.com/reel/DYYv724uDFz/"
     },
     {
       "type": "post",
@@ -2308,25 +2327,6 @@
       "embedVerified": true,
       "linkPriority": 55,
       "url": "https://x.com/ufc/status/2126073513895428327"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-11-27T21:00:00+00:00",
-      "discoveredAt": "2026-11-27T22:33:28.673Z",
-      "sourcePublisher": "MMA Fighting",
-      "evidenceUrl": "https://www.mmafighting.com/ufc/523624/former-city-kickboxing-fighter-slams-team-for-wanting-to-talk-sht-and-lie-compares-coach-to-pig",
-      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/reel/DgMaa3pN9kc/"
     }
   ],
   "seenOriginals": [
@@ -4353,6 +4353,10 @@
     {
       "url": "https://www.instagram.com/p/DgnG_8HoSWT/",
       "firstSeen": "2026-12-07T04:18:25.203Z"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DYYv724uDFz/",
+      "firstSeen": "2026-12-07T07:02:19.071Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
