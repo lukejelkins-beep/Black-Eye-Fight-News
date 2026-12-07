@@ -245,6 +245,23 @@ class VideoDisciplineScopeTests(unittest.TestCase):
   self.assertNotIn('needsDate',m.date_from_check(dict(got[0],publishedAt='2026-12-05'),today))
   self.assertIsNone(m.date_from_check(dict(got[0],publishedAt='2025-12-07'),today),'an old Santos Short is not this card')
   self.assertIsNone(m.date_from_check(got[0],today),'no date from the AU check, no entry')
+ def test_owner_pinned_clip_goes_through_the_au_check(self):
+  import json as _j
+  pinned=_j.loads((m.ROOT/'data/fight-film-pinned.json').read_text())
+  today=dt.date(2026,12,7)
+  got=m.pinned_videos(pinned,today)
+  self.assertEqual([v['id'] for v in got],['yt-2YSGIg1bh8U'])
+  self.assertEqual(m.pinned_videos(pinned,dt.date(2026,12,30)),[],'a pin lasts 21 days after the fight')
+  self.assertIsNone(m.publisher_from_check(got[0]),'no channel from the AU check, no entry')
+  self.assertEqual(m.publisher_from_check(dict(got[0],channel='UFC'))['publisher'],'UFC')
+  film={'videos':[]}
+  def verify(v):return dict(v,auAvailable=True,auVerification='youtube-country-metadata',auVerifiedAt='2026-12-07T03:40:00Z',channel='UFC',thumbnail='https://i.ytimg.com/vi/2YSGIg1bh8U/hqdefault.jpg')
+  def fetch(channel):raise ValueError('offline')
+  m.refresh(film,{'results':[]},fetch=fetch,today=today,verify=verify,check_shorts=False,searches=False,pinned=pinned)
+  v=[x for x in film['videos'] if x['id']=='yt-2YSGIg1bh8U'][0]
+  self.assertEqual((v['publisher'],v['date'],v['isFinish'],v['sport']),('UFC','2026-12-05',True,'mma'))
+  m.refresh(film,{'results':[]},fetch=fetch,today=today,verify=lambda v:None,check_shorts=False,searches=False,pinned=pinned)
+  self.assertFalse([x for x in film['videos'] if x['id']=='yt-2YSGIg1bh8U' and x.get('auVerifiedAt')!='2026-12-07T03:40:00Z'])
  def test_channel_searches_only_when_due(self):
   # Searches run when the last search run is 25+ minutes old, whatever minute GitHub starts the job (it ran hourly at :25).
   utc=dt.timezone.utc
