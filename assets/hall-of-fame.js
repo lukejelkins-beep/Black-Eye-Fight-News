@@ -83,7 +83,7 @@
   return '<section class="hof-swipe" aria-label="BEFN Greats, top five" aria-roledescription="carousel">'+
    '<div class="hof-swipe-track" data-hof-track tabindex="0">'+list.map((e,i)=>{
     const f=e.facts,ph=bandFor(e.slug);
-    const pic=ph?'<img class="hof-swipe-img" src="'+esc(ph.src)+'" width="'+(ph.width|0)+'" height="'+(ph.height|0)+'" alt="'+esc(ph.caption||e.name)+'" style="object-position:'+esc(ph.focus||"50% 30%")+'"'+(i?' loading="lazy"':' fetchpriority="high"')+' decoding="async">'
+    const pic=ph?'<img class="hof-swipe-img" src="'+esc(ph.src)+'" width="'+(ph.width|0)+'" height="'+(ph.height|0)+'" alt="'+esc(ph.caption||e.name)+'" style="--hof-pos:'+esc(ph.focus||"50% 30%")+(ph.focusPhone?";--hof-pos-m:"+esc(ph.focusPhone):"")+'"'+(i?' loading="lazy"':' fetchpriority="high"')+' decoding="async">'
      :'<span class="hof-swipe-cut">'+face(e.slug,e.name,"l","hof-swipe-face")+"</span>";
     return '<article class="hof-slide'+(ph?"":" is-cutout")+'" aria-roledescription="slide" aria-label="'+(i+1)+" of "+list.length+'">'+pic+
      '<div class="hof-slide-body"><span class="hof-slide-rank">'+e.rank+'</span><a class="hof-feat-name" href="'+url(e.slug)+'">'+esc(e.name)+"</a>"+

@@ -84,9 +84,10 @@
 .hof-swipe-track::-webkit-scrollbar{display:none}
 .hof-swipe-track:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 .hof-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;position:relative;display:flex;flex-direction:column}
-.hof-swipe-img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.hof-slide.is-cutout .hof-swipe-cut{display:flex;justify-content:center;align-items:flex-end;aspect-ratio:4/5;background:var(--hof-raised)}
-.hof-swipe-face{width:224px;height:280px}
+.hof-swipe-img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:var(--hof-pos-m,var(--hof-pos,50% 30%))}
+.hof-slide.is-cutout .hof-swipe-cut{display:flex;justify-content:center;align-items:flex-start;padding-top:24px;aspect-ratio:4/5;background:var(--hof-raised)}
+/* The large standard cut-out (cutout-std.css); fighters-hub.css pins every .fh-face.befn-std to the small size. */
+.hof-swipe-cut .fh-face.befn-std{width:224px!important;height:280px!important}
 .hof-slide-body{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:72px 16px 16px;
  background:linear-gradient(to top,rgba(20,24,28,.95) 35%,rgba(20,24,28,0))}
 .hof-slide-rank{font:700 64px/.9 Oswald,sans-serif;color:var(--fh-red)}
@@ -100,6 +101,8 @@
 .hof-swipe-count{font:700 14px/1 Inter,sans-serif;color:#bec5cc}
 @media(min-width:900px){
  .hof-swipe-img,.hof-slide.is-cutout .hof-swipe-cut{aspect-ratio:21/9}
+ .hof-swipe-img{object-position:var(--hof-pos,50% 30%)}
+ .hof-slide.is-cutout .hof-swipe-cut{justify-content:flex-end;padding:24px 12% 0 0}
  .hof-slide-body{padding:96px 24px 24px}
  .hof-slide-rank{font-size:88px}
  .hof-feat-name{font-size:56px}
