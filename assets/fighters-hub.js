@@ -17,7 +17,7 @@
  const STAGE={"Champion":"is-champion","Title contender":"is-title","Contender":"is-contender","Slipping":"is-slipping",
   "Rising star":"is-rising","Prospect":"is-prospect","Breakout":"is-breakout","Established":"is-established",
   "Inactive":"is-inactive"};
- const st={data:null,cuts:null,champs:null,view:"overall",sex:"men",loading:false,sort:{key:"rank",dir:1},q:"",former:null,formerLoading:false};
+ const st={data:null,cuts:null,champs:null,view:"overall",sex:"men",loading:false,sort:{key:"rank",dir:1},q:"",former:null,formerLoading:false,fb:null,open:new Set()};
  // Search inside the hub (owner, 28 Nov 2026): every fighter in the Form file, matched as you type; no page change.
  // Owner, 2 Dec 2026: search also finds every former UFC fighter since UFC 28 (Nov 2000), e.g. Quinton Jackson. They come
  // from data/ufc-stats/alltime.json (rows: slug, name, divisionSlug, active, lastYear, [W,L,D,NC]), loaded on the first
@@ -107,6 +107,19 @@
   s.innerHTML='<svg viewBox="0 0 90 120"><circle cx="45" cy="38" r="22"/><path d="M4 120c0-30 18-50 41-50s41 20 41 50z"/></svg>';
   return s;
  }
+ // Full-body cut-outs (owner, 7 Dec 2026: "less headshot heavy"; mixed layout A + C): the swipe rails show the
+ // fighter's full-body cut-out from data/fullbody-cutout-register.json, else the standard head cut-out.
+ function fbImg(f){
+  if(!(st.fb&&st.fb.has(f.slug)))return img(f,"fh-fb-head");
+  return '<img class="fh-fb" src="assets/img/fullbody-cutouts/'+esc(f.slug)+'.webp" alt="'+esc(f.name)+'" loading="lazy" decoding="async">';
+ }
+ // Long lists show their first few and fold the rest behind one button; the choice survives a redraw.
+ function foldList(key,items,n,word){
+  if(items.length<=n)return items.join("");
+  const open=st.open.has(key);
+  return items.slice(0,n).join("")+'<div class="fh-more"'+(open?"":" hidden")+' data-fh-more-box="'+key+'">'+items.slice(n).join("")+"</div>"+
+   '<button type="button" class="fh-morebtn" data-fh-more="'+key+'" data-fh-label="'+esc("Show all "+items.length+(word?" "+word:""))+'" aria-expanded="'+open+'">'+(open?"Show fewer":"Show all "+items.length+(word?" "+word:""))+"</button>";
+ }
  // Result chips (owner, 1 Dec 2026): colour gives the result, the chip says how it ended (KO, TKO, SUB, DEC...).
  const L5M={ko:"KO",tko:"TKO",ko_tko:"KO/TKO",sub:"SUB",dec:"DEC",dq:"DQ",draw:"DRAW",nc:"NC"};
  const L5W={KO:"KO",TKO:"TKO","KO/TKO":"KO or TKO",SUB:"submission",DEC:"decision",DQ:"disqualification"};
@@ -147,7 +160,7 @@
  function podiumHTML(list){
   if(!list.length)return "";
   const order=list.length===3?[list[1],list[0],list[2]]:list;
-  return '<section class="fh-panel fh-podium"><span class="fh-kicker">Hottest right now</span><div class="fh-podium-row">'+
+  return '<section class="fh-panel fh-podium" id="fh-s-hot"><span class="fh-kicker">Hottest right now</span><div class="fh-podium-row">'+
    order.map(f=>'<a class="fh-pod'+(f===list[0]?" is-top":"")+'" href="'+url(f)+'">'+
     '<span class="fh-big">'+form(f)+'</span><span class="fh-soft">form · score '+ovr(f)+"</span>"+
     '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-soft">'+esc(SHORT(f.division))+" · "+(f.rank?"#"+f.rank:"unranked")+"</span>"+
@@ -158,13 +171,25 @@
 
  function fireHTML(list){
   if(!list.length)return "";
-  return '<section class="fh-sec">'+head("On fire","",FLAME)+'<div class="fh-rail fh-fire">'+
-   list.map(f=>'<a class="fh-card" href="'+url(f)+'"><span class="fh-pic">'+img(f)+'</span><span class="fh-body">'+
-    '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta">'+esc(SHORT(f.division))+" · "+(f.rank?"#"+f.rank:"Unranked")+"</span>"+
-    '<span class="fh-mid"><b class="fh-red">'+form(f)+'</b> <small>form</small></span><span class="fh-meta">Rating '+ovr(f)+"</span></span></a>").join("")+
+  return '<section class="fh-sec" id="fh-s-fire">'+head("On fire","",FLAME)+'<div class="fh-rail fh-fbrail">'+
+   list.map(f=>fbCard(f,'<b>'+form(f)+'</b><small>form</small>',esc(SHORT(f.division))+" · "+(f.rank?"#"+f.rank:"Unranked"))).join("")+
    "</div></section>";
  }
 
+ // One tall dark card: full-body cut-out, a number top right, name and one line under it.
+ function fbCard(f,num,line,extra){
+  return '<a class="fh-fbcard'+(extra?" "+extra:"")+'" href="'+url(f)+'"><span class="fh-fbpic">'+fbImg(f)+"</span>"+
+   (num?'<span class="fh-fbnum">'+num+"</span>":"")+'<span class="fh-fbbody"><span class="fh-name">'+esc(f.name)+'</span><span class="fh-fbline">'+line+"</span></span></a>";
+ }
+ // UFC champions as a swipe rail of full-body cut-outs, heaviest division first (replaces the head-and-shoulders tiles).
+ function champsHTML(){
+  const order=DIVS.map(d=>d[0]).reverse();
+  const list=Object.values(st.data.fighters).filter(f=>f.champion&&f.women===(st.sex==="women"))
+   .sort((a,b)=>order.indexOf(a.division)-order.indexOf(b.division));
+  if(!list.length)return "";
+  return '<section class="fh-sec fh-champrail" id="fh-s-champs">'+head("UFC champions")+'<div class="fh-rail fh-fbrail">'+
+   list.map(f=>fbCard(f,"",'<b class="fh-fbdiv">'+esc(LABEL[f.division]||"")+"</b> · "+esc(rec(f)),"is-champ")).join("")+"</div></section>";
+ }
  function dumb(f,up){
   const pos=r=>((r-1)/14*100).toFixed(2)+"%";
   const lo=Math.min(f.rank,f.formRank),gap=Math.abs(f.rank-f.formRank);
@@ -176,43 +201,41 @@
  }
  function rankVsFormHTML(ahead,behind){
   if(!ahead.length&&!behind.length)return "";
-  return '<section class="fh-panel fh-rvf"><div class="fh-head is-dark"><h2>Rank vs form</h2>'+
+  return '<section class="fh-panel fh-rvf" id="fh-s-rvf"><div class="fh-head is-dark"><h2>Rank vs form</h2>'+
 
    '<span class="fh-key"><span><i class="fh-ring"></i>UFC rank</span><span><i class="fh-dot"></i>Form rank</span></span></div>'+
    '<div class="fh-rv-groups">'+
-   (ahead.length?'<div class="fh-rv-group"><span class="fh-kicker is-green">Fighting above their rank</span>'+ahead.map(f=>dumb(f,true)).join("")+"</div>":"")+
-   (behind.length?'<div class="fh-rv-group"><span class="fh-kicker is-blue">Ranked above their form</span>'+behind.map(f=>dumb(f,false)).join("")+"</div>":"")+
+   (ahead.length?'<div class="fh-rv-group"><span class="fh-kicker is-green">Fighting above their rank</span>'+foldList("rvf-up",ahead.map(f=>dumb(f,true)),2)+"</div>":"")+
+   (behind.length?'<div class="fh-rv-group"><span class="fh-kicker is-blue">Ranked above their form</span>'+foldList("rvf-down",behind.map(f=>dumb(f,false)),2)+"</div>":"")+
    "</div></section>";
  }
 
  function risingHTML(list){
   if(!list.length)return "";
-  return '<section class="fh-sec">'+head("Rising stars")+'<div class="fh-rail fh-rising">'+
+  return '<section class="fh-sec" id="fh-s-rising">'+head("Rising stars")+'<div class="fh-rail fh-rising">'+
    list.map(f=>'<a class="fh-rise" href="'+url(f)+'">'+img(f)+'<span class="fh-name">'+esc(f.name)+"</span>"+
     '<span class="fh-meta">'+esc(SHORT(f.division))+" · "+rec(f)+"</span>"+nums(f)+last5(f)+"</a>").join("")+"</div></section>";
  }
  function breakoutHTML(list){
   if(!list.length)return "";
-  return '<section class="fh-sec fh-padded">'+head("Breakout")+'<div class="fh-list">'+
-   list.map(f=>'<a class="fh-row" href="'+url(f)+'"><span class="fh-row-pic">'+img(f)+'</span><span class="fh-row-body"><span>'+
+  return '<section class="fh-sec fh-padded" id="fh-s-breakout">'+head("Breakout")+'<div class="fh-list">'+
+   foldList("breakout",list.map(f=>'<a class="fh-row" href="'+url(f)+'"><span class="fh-row-pic">'+img(f)+'</span><span class="fh-row-body"><span>'+
     '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta">'+esc(SHORT(f.division))+" · "+rec(f)+"</span>"+last5(f)+"</span>"+
-    '<span class="fh-row-score"><b class="fh-red">'+form(f)+'</b><small>form</small><span class="fh-meta">Rating '+ovr(f)+"</span></span></span></a>").join("")+
+    '<span class="fh-row-score"><b class="fh-red">'+form(f)+'</b><small>form</small><span class="fh-meta">Rating '+ovr(f)+"</span></span></span></a>"),3)+
    "</div></section>";
  }
  function slippingHTML(list){
   if(!list.length)return "";
-  return '<section class="fh-sec">'+head("Slipping")+'<div class="fh-rail fh-slip">'+
-   list.map(f=>'<a class="fh-card is-slip" href="'+url(f)+'"><span class="fh-pic">'+img(f)+'</span><span class="fh-body">'+
-    '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta is-blue">'+esc(SHORT(f.division))+" · UFC #"+f.rank+"</span>"+
-    '<span class="fh-meta">'+esc(f.why?.[0]||"")+'</span><span class="fh-meta">Form '+form(f)+" · Rating "+ovr(f)+"</span></span></a>").join("")+
+  return '<section class="fh-sec" id="fh-s-slip">'+head("Slipping")+'<div class="fh-rail fh-fbrail">'+
+   list.map(f=>fbCard(f,'<b>'+form(f)+'</b><small>form</small>',esc(SHORT(f.division))+" · UFC #"+f.rank+(f.why?.[0]?'<span class="fh-fbwhy">'+esc(f.why[0])+"</span>":""),"is-slip")).join("")+
    "</div></section>";
  }
  function pulseHTML(list){
   if(!list.length)return "";
   const d=list.map(p=>p.top5Form),lo=Math.min(...d),hi=Math.max(...d);
   const mix=t=>{const a=[42,30,34],b=[179,0,27];return "rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")+")";};
-  return '<section class="fh-sec fh-padded">'+head("Division pulse")+'<div class="fh-pulse">'+
-   list.map((p,i)=>{
+  return '<section class="fh-sec fh-padded" id="fh-s-pulse">'+head("Division pulse")+'<div class="fh-pulse">'+
+   foldList("pulse",list.map((p,i)=>{
     const t=hi===lo?1:(p.top5Form-lo)/(hi-lo),h=p.hottest,f=h&&st.data.fighters[h.slug];
     return '<div class="fh-tile'+(i===0?" is-top":"")+'" style="background:linear-gradient(135deg,'+mix(t)+" 0%,"+mix(Math.max(0,t-.35))+' 100%)">'+
      (f?'<a class="fh-tile-pic is-fit" href="'+url(f)+'" aria-label="'+esc(f.name)+' profile">'+fitImg(f,"fighter",{head:62,crown:12})+"</a>":"")+
@@ -221,7 +244,7 @@
      '<span class="fh-depth">'+dec2(p.top5Form)+'</span><span class="fh-soft">Top-5 form</span>'+
      '<span class="fh-counts"><span>'+p.onFire+" on fire</span><span>▲ "+p.rising+" rising</span><span>▼ "+p.slipping+" slipping</span></span>"+
      (f?'<a class="fh-tile-name" href="'+url(f)+'">'+esc(f.name)+" · "+form(f)+"</a>":"")+"</div></div>";
-   }).join("")+'</div></section>';
+   }),4,"divisions")+'</div></section>';
  }
 
  // ---- division tab
@@ -332,15 +355,34 @@
     "</select></label></div>";
   if(st.view==="overall"){
    const o=overall();
-   // The UFC champions (owner, 3 Dec 2026: moved here from Analysis), the same tiles, for the chosen sex.
-   const champs=st.champs&&st.champs[st.sex];
-   if(champs&&champs.indexOf("<li")>=0)h+='<section class="fh-sec fh-padded fh-champs">'+head("UFC champions")+champs+"</section>";
+   // Pinned jump row (owner, 7 Dec 2026, mixed layout A + C): one tap to any section; it stays under the top bar.
+   const jumps=[["champs","Champions",1],["hot","Hottest",o.podium.length],["rvf","Rank vs form",o.ahead.length+o.behind.length],["fire","On fire",o.fire.length],
+    ["rising","Rising",o.rising.length],["breakout","Breakout",o.breakout.length],["slip","Slipping",o.slipping.length],["pulse","Divisions",o.pulse.length]].filter(j=>j[2]);
+   h+='<nav class="fh-jump" aria-label="Jump to a section"><div class="fh-jumprow">'+jumps.map((j,i)=>'<button type="button" data-fh-jump="'+j[0]+'"'+(i?"":' aria-current="true"')+">"+j[1]+"</button>").join("")+"</div></nav>";
+   // The UFC champions (owner, 3 Dec 2026: moved here from Analysis), now a rail of full-body cut-outs.
+   h+=champsHTML();
    h+='<div class="fh-grid-a">'+podiumHTML(o.podium)+rankVsFormHTML(o.ahead,o.behind)+"</div>"+
     fireHTML(o.fire)+'<div class="fh-grid-b">'+risingHTML(o.rising)+breakoutHTML(o.breakout)+"</div>"+
     slippingHTML(o.slipping)+pulseHTML(o.pulse);
   }else h+=divisionHTML(st.view);
   h+=howHTML(d);
   mount.innerHTML=h;
+  watchJumps(mount);
+ }
+ // Marks the jump chip of the section in view.
+ let jumpObs=null;
+ function watchJumps(mount){
+  if(jumpObs){jumpObs.disconnect();jumpObs=null;}
+  const row=mount.querySelector(".fh-jumprow");
+  if(!row||typeof IntersectionObserver==="undefined")return;
+  jumpObs=new IntersectionObserver(es=>{
+   const hit=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];
+   if(!hit)return;
+   const k=hit.target.id.replace("fh-s-","");
+   row.querySelectorAll("[data-fh-jump]").forEach(b=>{const on=b.dataset.fhJump===k;b.toggleAttribute("aria-current",on);if(on)b.setAttribute("aria-current","true");});
+   const b=row.querySelector('[data-fh-jump="'+k+'"]');if(b)row.scrollTo({left:b.offsetLeft-16,behavior:"auto"});
+  },{rootMargin:"-120px 0px -60% 0px"});
+  mount.querySelectorAll('[id^="fh-s-"]').forEach(s=>jumpObs.observe(s));
  }
 
  function bind(mount){
@@ -358,6 +400,15 @@
    const box=mount.querySelector("[data-fh-results]");if(box)box.innerHTML=resultsHTML();
   });
   mount.addEventListener("click",e=>{
+   const jump=e.target.closest("[data-fh-jump]"),more=e.target.closest("[data-fh-more]");
+   if(jump){mount.querySelector("#fh-s-"+jump.dataset.fhJump)?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return;}
+   if(more){
+    const k=more.dataset.fhMore,box=mount.querySelector('[data-fh-more-box="'+k+'"]'),open=!st.open.has(k);
+    if(open)st.open.add(k);else st.open.delete(k);
+    if(box)box.hidden=!open;more.setAttribute("aria-expanded",open);
+    more.textContent=open?"Show fewer":more.dataset.fhLabel;
+    return;
+   }
    const div=e.target.closest("[data-fh-div]"),sex=e.target.closest("[data-fh-sex]"),sort=e.target.closest("[data-fh-sort]");
    if(sort){
     const k=sort.dataset.fhSort,inPhoneRow=!!sort.closest(".fh-sortrow");
@@ -376,17 +427,13 @@
   Promise.all([fetch("data/ufc-fighter-form.json").then(r=>r.ok?r.json():null).catch(()=>null),
    fetch("data/ufc-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null),
    fetch("data/ufc-champion-photo-register.json").then(r=>r.ok?r.json():null).catch(()=>null),
-   window.BEFNCutoutFit?window.BEFNCutoutFit.load():null,window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([f,c,b])=>{
+   window.BEFNCutoutFit?window.BEFNCutoutFit.load():null,window.BEFNCutoutStd?window.BEFNCutoutStd.load():null,
+   fetch("data/fullbody-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([f,c,b,,,fb])=>{
+   st.fb=new Set(Object.entries(fb?.cutouts||{}).filter(([k,v])=>v&&v.ok!==false&&/^[a-z0-9-]+$/.test(k)).map(([k])=>k));
    st.loading=false;st.data=f&&f.fighters?f:null;st.cuts=c?.cutouts||{};
    st.belts={};for(const p of b?.photos||[]){const file=p?.cutout?.file;if(p?.slug&&/^assets\/img\/ufc-champions\/cutout\/[a-z0-9-]+\.webp$/.test(file||""))st.belts[p.slug]=file;}
    document.querySelectorAll("[data-befn-fighters-hub]").forEach(render);
   });
-  // fight-analysis.js is deferred after this file, so the champions are asked for once the page's scripts have run.
-  if(document.readyState==="complete")loadChamps();else window.addEventListener("load",loadChamps,{once:true});
- }
- function loadChamps(){
-  if(st.champs||!window.BEFNFightAnalysis?.mmaChampTiles)return;
-  window.BEFNFightAnalysis.mmaChampTiles().then(t=>{st.champs=t;if(st.data)document.querySelectorAll("[data-befn-fighters-hub]").forEach(render);}).catch(()=>{});
  }
  function scan(){
   document.querySelectorAll("[data-befn-fighters-hub]").forEach(m=>{
