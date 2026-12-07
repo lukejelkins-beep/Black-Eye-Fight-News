@@ -63,7 +63,7 @@ window.ResultsDesk=(()=>{
  function filmButton(c){
   return `<button type="button" class="result-watch result-film-play" data-rf-play="${esc(c.id)}"${c.short?' data-rf-short="1"':''} aria-label="${esc(FILM_LABEL[c.kind].slice(2))}: ${esc(c.video.title)}">${FILM_LABEL[c.kind]}</button><small class="result-clip-publisher">${esc(c.publisher||'Original publisher')}</small>`;
  }
- /* BEFN's own knockout clip (assets/ko-clips.js, the UFC's 100 best) wins over a feed clip for the same bout. */
+ /* BEFN's own finish clip (assets/ko-clips.js: knockouts and submissions) wins over a feed clip for the same bout. */
  let koAsked=false;
  function koClip(r){
   const K=window.BEFNKoClips,fs=r?.fighters||[];
@@ -73,7 +73,7 @@ window.ResultsDesk=(()=>{
  }
  function clip(r){
   const k=koClip(r);
-  if(k)return `<button type="button" class="result-watch result-film-play" data-rf-ko="${esc(k.id)}" aria-label="Watch the knockout: ${esc(k.winner)} def. ${esc(k.loser)}">▶ Watch the knockout</button><small class="result-clip-publisher">UFC</small>`;
+  if(k){const what=k.finish==='sub'?'submission':'knockout';return `<button type="button" class="result-watch result-film-play" data-rf-ko="${esc(k.id)}" aria-label="Watch the ${what}: ${esc(k.winner)} def. ${esc(k.loser)}">▶ Watch the ${what}</button><small class="result-clip-publisher">UFC</small>`;}
   const c=filmClip(r);
   if(c)return filmButton(c);
   if(!r.highlights?.url||r.highlights.auAvailable!==true||!r.highlights.thumbnail)return '<span class="result-unavailable">AU video not yet verified</span>';

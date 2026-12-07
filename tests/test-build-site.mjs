@@ -119,6 +119,8 @@ test('derived per-fighter statistics are published, JSON only', () => {
 // per-sport cut-out folders became source-only (about 69 MB off). The 410 MB line stays.
 // 2026-12-06: 375 MB on main, 419 MB with the 100 UFC knockout clips and stills the owner cleared that day
 // (assets/img/ufc-ko, about 44 MB). 540 MB keeps about 30% headroom.
+// 2026-12-07: about 470 MB with the 35 vintage knockouts (#775) and 42 submission clips (assets/img/ufc-sub, about 30 MB).
+// Still under the 540 MB line.
 test('the build does not grow unexpectedly', () => {
   assert.ok(report.megabytes < 540,`dist is ${report.megabytes} MB; if this growth is intended, raise the limit deliberately`);
 });

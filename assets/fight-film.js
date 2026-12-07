@@ -328,7 +328,7 @@
    pick('full',v=>!isShort(v)&&tagOf(v)==='full'&&both(v)&&!isCompilation(v));
  }
 
- /* ---------- Classic knockouts (owner, 6 Dec 2026): four of BEFN's 100 KO clips (assets/ko-clips.js), a different four each
+ /* ---------- Classic knockouts (owner, 6 Dec 2026): four of BEFN's knockout clips (assets/ko-clips.js, knockouts only), a different four each
     day, with "More classics" for the next four. The clips play once in view and replay on tap (ko-clips.js wires them). ---------- */
  const CLASSIC=4;
  function classicPick(list,offset,now=Date.now()){
@@ -343,7 +343,7 @@
   if(!host||!K)return;
   K.load().then(()=>{
    if(!host.isConnected)return;
-   const list=K.all();
+   const list=K.knockouts?K.knockouts():K.all();
    if(!list.length){host.closest('.ff-classic')?.remove();return}
    host.innerHTML=classicPick(list,classicOffset).map(c=>K.html(c,{credit:false})).join('');
    const sec=host.closest('.ff-classic');
