@@ -1,8 +1,8 @@
 {
   "platform": "X",
-  "status": "connected",
+  "status": "unavailable",
   "type": "original-source-posts",
-  "attemptedAt": "2026-12-07T02:46:05.656Z",
+  "attemptedAt": "2026-12-07T04:32:52.412Z",
   "checkedAt": "2026-12-07T02:46:05.656Z",
   "updatedAt": "2026-12-07T02:46:05.656Z",
   "trackedAccounts": 141,
@@ -22,9 +22,9 @@
   "returnedCount": 20,
   "matchedOriginalPosts": 20,
   "postCount": 180,
-  "paidXApiCalls": 379,
+  "paidXApiCalls": 380,
   "budgetMonth": "2026-12",
-  "estimatedReservedUsd": 0.3264,
+  "estimatedReservedUsd": 0.3298,
   "monthlyBudgetUsd": 2,
   "billingNote": "Pessimistic request reservations, not confirmed provider charges. Provider prepaid balance and disabled auto top-ups remain necessary.",
   "posts": [
@@ -4061,5 +4061,7 @@
       "verifiedHandle": "Zuffa_Boxing",
       "sourceProvider": "twitterapi.io"
     }
-  ]
+  ],
+  "message": "X API temporarily unavailable; existing public posts retained.",
+  "lastErrorCode": "TwitterAPI.io returned HTTP 503"
 }
