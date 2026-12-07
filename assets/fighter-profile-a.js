@@ -540,7 +540,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   if(!a||!/^[a-z0-9-]+$/.test(m.slug))return "";
   const base="assets/img/action/"+m.slug;
   return '<figure class="befn-pa-action"><img src="'+base+'.webp" srcset="'+base+'-sm.webp 800w, '+base+'.webp '+Math.min(1600,+a.sourceWidth||1600)+'w" sizes="(max-width: 760px) calc(100vw - 32px), 760px" alt="'+esc(m.name)+' in action" loading="lazy" decoding="async">'+
-   '<figcaption>Photo: '+esc(a.credit||"UFC")+'</figcaption></figure>';
+   '<figcaption>'+(/^via /.test(a.credit||"")?'Photo '+esc(a.credit):'Photo: '+esc(a.credit||"UFC"))+'</figcaption></figure>';
  }
  const overviewPanelHTML=(m,h)=>'<div data-pa-action>'+actionHTML(m)+'</div><div class="befn-pa-ov" data-pa-ov>'+overviewHTML(m,h)+'</div>'+
   '<div class="befn-pa-ov befn-pa-ko" data-befn-ko-slot></div><div class="befn-pa-creds" data-befn-credentials-slot></div><div class="befn-pa-ov" data-pa-ov-news>'+overviewNewsHTML(h)+'</div>';
