@@ -2,6 +2,7 @@
    Tokens from docs/design/DIRECTION.md "Blood and steel": page #eef0f2, white cards, gunmetal #14181c bands,
    blood red #b3001b for the active state only, steel #c5ccd3. Oswald headings and numbers, Inter body.
    Nothing under 12 px; 44 px tap targets; standard cut-outs at 96x120 and 224x280 only. */
+.hof{--hof-raised:#303437}
 .hof .hof-pad{padding:16px}
 .hof .hof-controls{flex-wrap:wrap}
 .hof .hof-tabs{width:auto;flex:0 0 auto;grid-template-columns:repeat(2,auto)}
@@ -9,54 +10,16 @@
 .hof .hof-tabs button[aria-selected="true"]{background:var(--fh-red);color:#fff}
 .hof .befn-ex-champ{width:19px;height:12px;margin-left:6px;vertical-align:middle;display:inline-block}
 
-/* Top five: standing cut-outs on a dark band, the UFC-site athlete strip. */
-.hof-band{background:var(--fh-ink);color:#fff;margin:16px 0 0;padding:20px 16px 8px;
- box-shadow:0 0 0 100vmax var(--fh-ink);clip-path:inset(0 -100vmax)}
-.hof-hero{list-style:none;margin:0;padding:0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
-.hof-hero li{flex:0 0 72%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
-.hof-hero-pic{display:block}
-.hof-hero .hof-hero-face{width:224px;height:280px}
-.hof-hero-body{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-8px;position:relative}
-.hof-rank{font:700 44px/1 Oswald,sans-serif;color:var(--fh-gold)}
-.hof-hero li:first-child .hof-rank{color:var(--fh-red)}
-.hof-hero-name{font:700 20px/1.15 Oswald,sans-serif;color:#fff;min-height:44px;display:flex;align-items:center}
-.hof-hero-meta{font-size:12px;color:#bec5cc}
-.hof-hero-score{font-size:12px;color:#bec5cc}
-.hof-hero-score b{font:700 22px/1 Oswald,sans-serif;color:#fff;margin-right:4px}
-@media(min-width:900px){
- .hof-band{padding:28px 24px 8px}
- .hof-hero{overflow:visible;justify-content:space-between}
- .hof-hero li{flex:1 1 0}
-}
-
 .hof-sec{padding:24px 16px 0}
 .hof-sec h2{margin:0 0 4px}
 .hof-sec .fh-note{margin:0 0 12px}
 .hof-count{font:700 14px/1 Inter,sans-serif;color:var(--fh-soft);margin-left:6px}
 @media(min-width:900px){.hof-sec{padding:32px 24px 0}}
 
-/* Class cards: white, 12 px corners, one shadow level. */
-.hof-grid{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:700px){.hof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1100px){.hof-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.hof-card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(20,24,28,.08);display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 12px 0 0;overflow:hidden}
-.hof-card .hof-card-face{width:96px;height:120px}
 .hof-noface{background:none}
-.hof-card-body{display:flex;flex-direction:column;gap:4px;min-width:0;padding-bottom:12px}
-.hof-card-rank{font:700 14px/1 Oswald,sans-serif;color:var(--fh-soft)}
 .hof-card-name{font:700 17px/1.2 Oswald,sans-serif;min-height:24px}
-.hof-titles{font-size:12px;font-weight:700;color:var(--fh-ink)}
-.hof-card-score{display:flex;flex-direction:column;align-items:flex-end;padding-top:2px}
-.hof-card-score b{font:700 24px/1 Oswald,sans-serif}
-.hof-card-score small{font-size:12px;color:var(--fh-mute)}
 .hof-chip{align-self:flex-start;display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--fh-sand);color:var(--fh-ink)}
 .hof-chip.is-befn{background:var(--fh-ink);color:#fff}
-.hof-why{font-size:12px;color:var(--fh-mute)}
-.hof-why summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--fh-ink)}
-.hof-why dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0 0 4px}
-.hof-why dt,.hof-why dd{margin:0}
-.hof-why dt small{display:block;font-size:12px;color:var(--fh-soft)}
-.hof-why dd{text-align:right;font-weight:700;color:var(--fh-ink)}
 
 /* UFC Hall of Fame wings */
 .hof-official{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -76,7 +39,6 @@
 @media(min-width:900px){.hof-people{display:grid;grid-template-columns:repeat(3,1fr)}.hof-people li:nth-child(-n+3){border-top:0}}
 
 /* Browser check, 6 Dec 2026 (390 and 1280 px): no empty photo column, whole names on phones, one-line fight rows. */
-.hof-card.is-nopic{grid-template-columns:minmax(0,1fr) auto;padding-left:12px}
 .hof-official li.is-nopic>a,.hof-official li.is-nopic>div{padding-left:12px;align-items:center}
 .hof-off-body b{overflow-wrap:anywhere}
 @media(max-width:519px){.hof-official{grid-template-columns:1fr}.hof-official li>a,.hof-official li>div{min-height:0}.hof-official li.is-nopic>a,.hof-official li.is-nopic>div{min-height:56px}}
@@ -114,29 +76,58 @@
 .hof-more{margin-top:12px}
 .hof-more summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:700;padding:0 14px;border:1px solid #c9ced4;border-radius:8px;background:#fff;margin-bottom:12px}
 
-/* Featured legend band (owner, 6 Dec 2026): one full-width action photo in the dark band, big Oswald numbers.
-   The only gradient is the scrim inside the dark band, to keep white text readable over the photo. */
-.hof-feat{position:relative;margin:16px 0 0;background:var(--fh-ink);color:#fff;overflow:hidden;
+/* Legends wall (owner, 7 Dec 2026: "A with B's KO row"). The top five swipe full width in the dark band; the only
+   gradient is the scrim inside the dark band that keeps white text readable over the photo. */
+.hof-swipe{position:relative;margin:16px 0 0;background:var(--fh-ink);color:#fff;
  box-shadow:0 0 0 100vmax var(--fh-ink);clip-path:inset(0 -100vmax)}
-.hof-feat img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.hof-feat-body{display:flex;flex-direction:column;gap:6px;padding:16px}
-.hof-feat-tag{font:700 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--fh-red);
- align-self:flex-start;padding:6px 8px;border-radius:4px}
+.hof-swipe-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hof-swipe-track::-webkit-scrollbar{display:none}
+.hof-swipe-track:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.hof-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;position:relative;display:flex;flex-direction:column}
+.hof-swipe-img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.hof-slide.is-cutout .hof-swipe-cut{display:flex;justify-content:center;align-items:flex-end;aspect-ratio:4/5;background:var(--hof-raised)}
+.hof-swipe-face{width:224px;height:280px}
+.hof-slide-body{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:72px 16px 16px;
+ background:linear-gradient(to top,rgba(20,24,28,.95) 35%,rgba(20,24,28,0))}
+.hof-slide-rank{font:700 64px/.9 Oswald,sans-serif;color:var(--fh-red)}
 .hof-feat-name{font:700 36px/1.05 Oswald,sans-serif;color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .hof-feat-stats{display:flex;flex-wrap:wrap;gap:12px 24px}
 .hof-feat-stat{display:flex;flex-direction:column;font-size:12px;color:#bec5cc}
-.hof-feat-stat b{font:700 32px/1 Oswald,sans-serif;color:#fff}
-.hof-caption{font-size:12px;color:#bec5cc}
+.hof-feat-stat b{font:700 28px/1 Oswald,sans-serif;color:#fff}
+.hof-swipe-nav{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 12px}
+.hof-swipe-nav button{min-width:44px;min-height:44px;border:0;border-radius:8px;background:var(--hof-raised);color:#fff;font:700 24px/1 Oswald,sans-serif;cursor:pointer}
+.hof-swipe-nav button:focus-visible{outline:2px solid #fff}
+.hof-swipe-count{font:700 14px/1 Inter,sans-serif;color:#bec5cc}
 @media(min-width:900px){
- .hof-feat img{aspect-ratio:21/9}
- .hof-feat-body{position:absolute;left:0;right:0;bottom:0;padding:48px 24px 20px;
-  background:linear-gradient(to top,rgba(20,24,28,.92),rgba(20,24,28,0))}
+ .hof-swipe-img,.hof-slide.is-cutout .hof-swipe-cut{aspect-ratio:21/9}
+ .hof-slide-body{padding:96px 24px 24px}
+ .hof-slide-rank{font-size:88px}
  .hof-feat-name{font-size:56px}
- .hof-feat-stat b{font-size:44px}
+ .hof-feat-stat b{font-size:40px}
 }
 
-/* Action photo across the top of a class card; the cut-out and numbers sit below it as before. */
-.hof-card.has-action{grid-template-rows:auto auto}
-.hof-card-action{grid-column:1/-1;position:relative;display:block;margin:-12px -12px 0 0;background:var(--fh-ink)}
-.hof-card.is-nopic .hof-card-action{margin-left:-12px}
-.hof-card-action img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+/* Moments that made them: Hall of Famers' finish clips (assets/ko-clips.js), one per fighter, in a sideways row. */
+.hof-moments-band{background:var(--fh-ink);color:#fff;box-shadow:0 0 0 100vmax var(--fh-ink);clip-path:inset(0 -100vmax);padding-bottom:16px}
+.hof-moments-band h2{color:#fff}
+.hof-moments-band .fh-note{color:#bec5cc}
+.hof-moments{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 4px;scrollbar-width:none}
+.hof-moments::-webkit-scrollbar{display:none}
+.hof-moment{flex:0 0 80%;min-width:0;scroll-snap-align:start}
+@media(min-width:700px){.hof-moment{flex-basis:44%}}
+@media(min-width:1100px){.hof-moment{flex-basis:31%}.hof-moments{padding:0 24px 4px}}
+
+/* The class, 6 to 30: a wall of action-photo tiles; name and score sit on the photo's dark scrim. */
+.hof-wall{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:700px){.hof-wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.hof-wall{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}
+.hof-tile a{position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--fh-ink);color:#fff;text-decoration:none}
+.hof-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.hof-tile.is-cutout a{display:flex;align-items:flex-end;justify-content:center;background:var(--hof-raised)}
+.hof-tile .hof-tile-face{width:100%;height:auto;max-height:86%;object-fit:contain;object-position:bottom}
+.hof-tile-rank{position:absolute;top:8px;left:10px;font:700 24px/1 Oswald,sans-serif;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.hof-tile-body{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:40px 10px 10px;
+ background:linear-gradient(to top,rgba(20,24,28,.95),rgba(20,24,28,0))}
+.hof-tile-body b{font:700 18px/1.1 Oswald,sans-serif}
+.hof-tile-body>span{font-size:12px;color:#bec5cc}
+.hof-tile-body .hof-chip{margin-top:4px}
+.hof-tile a:focus-visible{outline:2px solid var(--fh-red);outline-offset:2px}
