@@ -33,46 +33,12 @@
  }
  const has=slug=>{const S=window.BEFNCutoutStd;return !!(slug&&S&&(S.first?S.first(["ufc","champion"],slug,"s"):S.url("ufc",slug,"s")));};
  const belt=e=>e.facts.reigns?'<img class="befn-ex-champ" src="assets/img/honours/ufc-belt.webp" width="19" height="12" alt="Former UFC champion" title="Former UFC champion">':"";
- function titles(f){
-  if(!f.reigns)return f.interimOnly?"Interim UFC champion":"";
-  const divs=f.divisions.map(s=>DIV[s]||s).join(" and ");
-  return (f.reigns===1?"UFC champion":f.reigns+"× UFC champion")+" · "+esc(divs)+
-   (f.defences?" · "+f.defences+(f.defences===1?" defence":" defences"):"")+" · "+fmt(f.days)+" days";
- }
- const officialChip=e=>e.official?'<span class="hof-chip">UFC Hall of Fame</span>':"";
- const PARTS=[["title","Titles"],["peak","Peak BEFN score"],["champWins","Wins over champions"],["wins","UFC wins and finishes"],["bonuses","Bonuses"]];
- function why(e){
-  const f=e.facts,note={title:f.reigns?f.reigns+(f.reigns===1?" reign, ":" reigns, ")+f.defences+" def., "+fmt(f.days)+" days":(f.interimOnly?"interim only":"none"),
-   peak:f.peakScore!=null?n1(f.peakScore)+" at best":"not rated",champWins:f.championWins.length+(f.championWins.length===1?" champion":" champions"),
-   wins:e.facts.ufcRecord+" UFC, "+f.finishes+" finishes",bonuses:f.bonuses+" since 2006"};
-  return '<details class="hof-why"><summary>Why '+esc(e.name.split(" ").slice(-1)[0])+' is in</summary><dl>'+
-   PARTS.map(([k,t])=>"<dt>"+t+" <small>"+esc(note[k])+"</small></dt><dd>"+n1(e.breakdown[k])+"</dd>").join("")+
-   "<dt><b>Career score</b></dt><dd><b>"+n1(e.score)+"</b></dd></dl></details>";
- }
 
- function heroHTML(list){
-  return '<ol class="hof-hero" aria-label="BEFN Greats, top five">'+list.map(e=>
-   '<li><a class="hof-hero-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"l","hof-hero-face")+'</a>'+
-   '<div class="hof-hero-body"><span class="hof-rank">'+e.rank+'</span><a class="hof-hero-name" href="'+url(e.slug)+'">'+esc(e.name)+belt(e)+'</a>'+
-   '<span class="hof-hero-meta">'+esc(e.division||"")+" · "+esc(era(e))+'</span>'+
-   '<span class="hof-hero-score"><b>'+n1(e.score)+'</b> career score</span></div></li>').join("")+"</ol>";
- }
  // Action photo per class card (owner, 6 Dec 2026: "Action tile for all 30 in class"), from the curated list; the
  // cut-out stays beside the name. A card without an approved photo keeps the plain layout.
  function actionFor(slug){
   const l=(st.data&&st.data.features)||[];
   return l.find(f=>f.slug===slug&&f.use!=="band")||l.find(f=>f.slug===slug)||null;
- }
- function cardHTML(e){
-  const t=titles(e.facts);
-  const pic=has(e.slug),act=actionFor(e.slug);
-  return '<li class="hof-card'+(pic?"":" is-nopic")+(act?" has-action":"")+'">'+
-   (act?'<a class="hof-card-action" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(act.src)+'" width="'+(act.width|0)+'" height="'+(act.height|0)+'" alt="" style="object-position:'+esc(act.focus||"50% 30%")+'" loading="lazy" decoding="async"></a>':"")+(pic?'<a class="hof-card-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"s","hof-card-face")+'</a>':"")+
-   '<div class="hof-card-body"><span class="hof-card-rank">'+e.rank+'</span>'+
-   '<a class="hof-card-name" href="'+url(e.slug)+'">'+esc(e.name)+belt(e)+'</a>'+
-   '<span class="fh-meta">'+esc(e.division||"")+" · "+esc(era(e))+' · <span class="hof-rec">'+esc(e.facts.ufcRecord.replace("-","–"))+' UFC</span></span>'+
-   (t?'<span class="hof-titles">'+t+'</span>':"")+officialChip(e)+why(e)+'</div>'+
-   '<span class="hof-card-score"><b>'+n1(e.score)+'</b><small>score</small></span></li>';
  }
  // Record wall (owner, 6 Dec 2026: "have some of the impressive records on display").
  function recordsHTML(list){
@@ -103,23 +69,52 @@
  }
  // Featured legend band (owner, 6 Dec 2026): one large action photo with the fighter's big numbers. A different
  // feature on each visit, picked once per page load; nothing moves on the page (DIRECTION.md motion rule).
- function featureHTML(all){
-  const list=(all||[]).filter(f=>f.use==="band"||(!f.use&&(f.width|0)>=1600));
-  if(!list.length)return "";
-  if(st.pick==null)st.pick=Math.floor(Math.random()*list.length);
-  const f=list[st.pick%list.length],stat=(v,t)=>'<span class="hof-feat-stat"><b>'+v+"</b>"+t+"</span>";
-  const tag=f.onCourse?"On course":"BEFN Greats #"+f.rank;
-  return '<figure class="hof-feat"><img src="'+esc(f.src)+'" width="'+(f.width|0)+'" height="'+(f.height|0)+'" alt="'+esc(f.caption||f.name)+'" style="object-position:'+esc(f.focus||"50% 30%")+'" decoding="async" fetchpriority="high">'+
-   '<figcaption class="hof-feat-body"><span class="hof-feat-tag">'+esc(tag)+'</span><a class="hof-feat-name" href="'+url(f.slug)+'">'+esc(f.name)+"</a>"+
-   '<span class="hof-feat-stats">'+stat(n1(f.score),"career score")+(f.reigns?stat(f.defences,f.defences===1?"title defence":"title defences")+stat(fmt(f.days),"days as champion"):"")+
-   stat(esc(String(f.ufcRecord).replace("-","–")),"UFC record")+"</span>"+
-   (f.caption?'<small class="hof-caption">'+esc(f.caption)+"</small>":"")+"</figcaption></figure>";
+ // Legends wall (owner, 7 Dec 2026: "looks really basic and headshotty"; picked "A with B's KO row" from the mock-ups):
+ // the top five as a full-width swipe of action photos with big numbers, a row of Hall of Famers' finishes from the
+ // knockout and submission clips, the record wall, On course, then 6 to 30 as a wall of action-photo tiles. A fighter
+ // without an approved action photo gets a dark tile with their standard cut-out instead. Nothing moves by itself: the
+ // swipe is a native scroller with Previous/Next buttons (DIRECTION.md motion rule); clips follow assets/ko-clips.js.
+ function bandFor(slug){
+  const l=(st.data&&st.data.features)||[];
+  return l.find(f=>f.slug===slug&&f.use==="band")||null;
+ }
+ function swipeHTML(list){
+  const stat=(v,t)=>'<span class="hof-feat-stat"><b>'+v+"</b>"+t+"</span>";
+  return '<section class="hof-swipe" aria-label="BEFN Greats, top five" aria-roledescription="carousel">'+
+   '<div class="hof-swipe-track" data-hof-track tabindex="0">'+list.map((e,i)=>{
+    const f=e.facts,ph=bandFor(e.slug);
+    const pic=ph?'<img class="hof-swipe-img" src="'+esc(ph.src)+'" width="'+(ph.width|0)+'" height="'+(ph.height|0)+'" alt="'+esc(ph.caption||e.name)+'" style="--hof-pos:'+esc(ph.focus||"50% 30%")+(ph.focusPhone?";--hof-pos-m:"+esc(ph.focusPhone):"")+'"'+(i?' loading="lazy"':' fetchpriority="high"')+' decoding="async">'
+     :'<span class="hof-swipe-cut">'+face(e.slug,e.name,"l","hof-swipe-face")+"</span>";
+    return '<article class="hof-slide'+(ph?"":" is-cutout")+'" aria-roledescription="slide" aria-label="'+(i+1)+" of "+list.length+'">'+pic+
+     '<div class="hof-slide-body"><span class="hof-slide-rank">'+e.rank+'</span><a class="hof-feat-name" href="'+url(e.slug)+'">'+esc(e.name)+"</a>"+
+     '<span class="hof-feat-stats">'+stat(n1(e.score),"career score")+(f.reigns?stat(fmt(f.days),"days as champion")+stat(f.defences,f.defences===1?"title defence":"title defences"):"")+
+     stat(esc(String(f.ufcRecord).replace("-","–")),"UFC record")+"</span></div></article>";}).join("")+"</div>"+
+   '<div class="hof-swipe-nav"><button type="button" data-hof-step="-1" aria-label="Previous legend">‹</button>'+
+   '<span class="hof-swipe-count" data-hof-count aria-live="polite">1 / '+list.length+'</span><button type="button" data-hof-step="1" aria-label="Next legend">›</button></div></section>';
+ }
+ function momentsHTML(d){
+  const K=window.BEFNKoClips;if(!K||!K.all().length)return "";
+  const rank=new Map(d.befnGreats.class.map(e=>[e.slug,e.rank]));
+  d.official.forEach(r=>{if(r.slug&&!rank.has(r.slug))rank.set(r.slug,100);});
+  const clips=K.all().filter(c=>rank.has(c.winnerSlug)).sort((a,b)=>rank.get(a.winnerSlug)-rank.get(b.winnerSlug)||String(b.date).localeCompare(String(a.date)));
+  const seen=new Set(),pick=[];
+  for(const c of clips){if(seen.has(c.winnerSlug))continue;seen.add(c.winnerSlug);pick.push(c);}
+  if(!pick.length)return "";
+  return '<section class="hof-moments-band"><div class="hof-sec"><h2>Moments that made them</h2><p class="fh-note">Hall of Famers’ finishes from BEFN’s clip library.</p></div>'+
+   '<div class="hof-moments">'+pick.map(c=>'<div class="hof-moment">'+K.html(c)+"</div>").join("")+"</div></section>";
+ }
+ function tileHTML(e){
+  const act=actionFor(e.slug),pic=act?'<img src="'+esc(act.src)+'" width="'+(act.width|0)+'" height="'+(act.height|0)+'" alt="" style="object-position:'+esc(act.focus||"50% 30%")+'" loading="lazy" decoding="async">'
+   :face(e.slug,e.name,"m","hof-tile-face");
+  return '<li class="hof-tile'+(act?"":" is-cutout")+'"><a href="'+url(e.slug)+'">'+pic+'<span class="hof-tile-rank">'+e.rank+"</span>"+
+   '<span class="hof-tile-body"><b>'+esc(e.name)+"</b><span>"+esc(e.division||"")+' · <span class="hof-rec">'+n1(e.score)+"</span></span>"+
+   (e.official?'<span class="hof-chip">UFC Hall of Fame</span>':"")+"</span></a></li>";
  }
  function befnHTML(g){
   const d=st.data;
-  return featureHTML(d.features)+'<section class="hof-band">'+heroHTML(g.class.slice(0,5))+'</section>'+recordsHTML(d.records)+
+  return swipeHTML(g.class.slice(0,5))+momentsHTML(d)+recordsHTML(d.records)+
    onCourseHTML(d.onCourse,g.line??(g.class[g.class.length-1]||{}).score??0)+
-   '<section class="hof-sec"><h2>The rest of the class</h2><ol class="hof-grid" start="6">'+g.class.slice(5).map(cardHTML).join("")+"</ol></section>";
+   '<section class="hof-sec"><h2>The class, 6 to 30</h2><p class="fh-note">Tap a fighter for their profile. “How it’s calculated” below explains the score.</p><ol class="hof-wall" start="6">'+g.class.slice(5).map(tileHTML).join("")+"</ol></section>";
  }
 
  function officialHTML(d){
@@ -171,21 +166,34 @@
   h+=st.tab==="befn"?befnHTML(g):officialHTML(d);
   h+=howHTML(d);
   mount.innerHTML=h;
+  wireSwipe(mount);
  }
  function load(){
   if(st.data||st.loading)return;
   st.loading=true;
   Promise.all([fetch("data/ufc-hall-of-fame.json").then(r=>r.ok?r.json():null).catch(()=>null),
-   window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([d])=>{
+   window.BEFNCutoutStd?window.BEFNCutoutStd.load():null,window.BEFNKoClips?window.BEFNKoClips.load():null]).then(([d])=>{
    st.loading=false;st.data=d&&d.befnGreats&&Array.isArray(d.official)?d:null;
    document.querySelectorAll("[data-befn-hall-of-fame]").forEach(render);
   });
+ }
+ function step(m,dir){
+  const t=m.querySelector("[data-hof-track]");if(!t)return;
+  const w=t.clientWidth||1,i=Math.round(t.scrollLeft/w),n=t.children.length,j=Math.max(0,Math.min(n-1,i+dir));
+  t.children[j]&&t.scrollTo({left:j*w,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+ }
+ function wireSwipe(m){
+  const t=m.querySelector("[data-hof-track]"),c=m.querySelector("[data-hof-count]");if(!t||!c)return;
+  t.addEventListener("scroll",()=>{c.textContent=(Math.round(t.scrollLeft/(t.clientWidth||1))+1)+" / "+t.children.length;},{passive:true});
+  t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();step(m,e.key==="ArrowRight"?1:-1);}});
  }
  function scan(){
   document.querySelectorAll("[data-befn-hall-of-fame]").forEach(m=>{
    if(m.dataset.hofDone)return;
    m.dataset.hofDone="1";
    m.addEventListener("click",e=>{
+    const b=e.target.closest("[data-hof-step]");
+    if(b){step(m,+b.dataset.hofStep);return;}
     const t=e.target.closest("[data-hof-tab]");
     if(!t||st.tab===t.dataset.hofTab)return;
     st.tab=t.dataset.hofTab;render(m);m.querySelector('[data-hof-tab="'+st.tab+'"]')?.focus({preventScroll:true});
