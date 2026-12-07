@@ -216,3 +216,13 @@ console.log('result chip tests passed');
   assert(nunes.days < 1981 + 1634 && nunes.reigns === 2 && nunes.defences === 7, 'two belts at once count once');
   console.log('champion total days tests passed');
 }
+
+// PR #786: the hub strip keeps the 96x120 head-and-shoulders cut-out even when a full-body cut-out exists.
+{
+  const saved = global.BEFNCutoutStd;
+  (global.window || global).BEFNCutoutStd = global.BEFNCutoutStd = { first: (sets, k) => 'assets/img/cutouts-std/ufc/' + k + '.webp', url: () => '' };
+  const html = A.champStripHTML([{ name: 'Petr Yan', division: 'Bantamweight', figure: { kind: 'full', url: 'assets/img/fullbody-cutouts/petr-yan.webp' }, stats: [] }], { bare: true });
+  assert.ok(html.includes('assets/img/cutouts-std/ufc/petr-yan-sm.webp') && !html.includes('fullbody-cutouts'), 'strip uses the standard cut-out');
+  global.BEFNCutoutStd = saved;
+  console.log('strip keeps standard cut-outs');
+}

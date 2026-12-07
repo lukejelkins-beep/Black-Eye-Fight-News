@@ -539,7 +539,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   const a=m&&m.ufc&&m.slug&&data.action?data.action[m.slug]:null;
   if(!a||!/^[a-z0-9-]+$/.test(m.slug))return "";
   const base="assets/img/action/"+m.slug;
-  return '<figure class="befn-pa-action"><img src="'+base+'.webp" srcset="'+base+'-sm.webp 800w, '+base+'.webp 1600w" sizes="(max-width: 760px) 100vw, 760px" alt="'+esc(m.name)+' in action" loading="lazy" decoding="async">'+
+  return '<figure class="befn-pa-action"><img src="'+base+'.webp" srcset="'+base+'-sm.webp 800w, '+base+'.webp '+Math.min(1600,+a.sourceWidth||1600)+'w" sizes="(max-width: 760px) calc(100vw - 32px), 760px" alt="'+esc(m.name)+' in action" loading="lazy" decoding="async">'+
    '<figcaption>Photo: '+esc(a.credit||"UFC")+'</figcaption></figure>';
  }
  const overviewPanelHTML=(m,h)=>'<div data-pa-action>'+actionHTML(m)+'</div><div class="befn-pa-ov" data-pa-ov>'+overviewHTML(m,h)+'</div>'+
