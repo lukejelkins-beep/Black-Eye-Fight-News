@@ -18,7 +18,7 @@
  *
  * Placements: the fighter profile's Overview ("Knockouts" and "Submissions", into [data-befn-ko-slot], from fighter-profile-a.js)
  * and the UFC Analysis page ("Classic knockouts" and "Classic submissions" by technique, into [data-ko-techniques], from
- * fight-analysis.js). Fight Film's "Classic knockouts" strip uses knockouts() only. */
+ * fight-analysis.js). Fight Film's "Classic stoppages" strip uses all(). */
 (function(root){
  const URL_='data/ufc-ko-clips.json?v=20261207-sub1';
  const fold=s=>String(s==null?'':s).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');

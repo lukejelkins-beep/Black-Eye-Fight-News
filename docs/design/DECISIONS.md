@@ -10,7 +10,7 @@ Owner, 7 Dec 2026: "i added a video in another folder called SUB-VIDEOS - with s
 - **Fighter profile:** a "Submissions" section after "Knockouts", same layout, for the 36 fighters with one.
 - **UFC Analysis:** "Classic submissions" under "Classic knockouts", with chips by hold (rear-naked chokes, guillotines, triangles, other chokes, armbars and kimuras, leg locks and twisters).
 - **Results:** a bout with a submission clip shows "Watch the submission".
-- **Fight Film:** the "Classic knockouts" strip stays knockouts only.
+- **Fight Film:** the strip is renamed "Classic stoppages" and mixes knockouts and submissions (owner, 7 Dec: "maybe it should be titles 'Stoppages' not knockouts").
 - Same playback as the knockouts: once in view, then the still, replay on tap; still only with reduced motion.
 
 ## 2026-12-06 — Vintage UFC knockouts join the knockout clips
