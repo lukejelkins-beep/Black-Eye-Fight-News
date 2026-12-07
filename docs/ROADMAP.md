@@ -12,6 +12,7 @@ this file only says where each thing is. Last updated 2026-12-05.
 | #759 | "Time controlled by opponents" shown once, under Losing records (owner: "Keep Losing records only") | Values unchanged; Totals keeps 8 boards. |
 | #760 | This roadmap update | Docs only. |
 | #773 | Fight film: Classic knockouts strip (4 of the 100 KO clips a day); a BEFN KO clip leads on its result row | Checked at 390 and 1280 px. |
+| #798 | MMA Fighters hub: pinned jump row, full-body cut-out rails (champions, On fire, Slipping), long lists folded; pilot for Overview and Analysis | Checked at 390 and 1280 px in headless Chrome. |
 | #777 | Sumo Overview: brief tiles all 3:4 so heads stay in; Rising stars, Insights and Fact of the basho as dark cut-out tiles like the photo tiles | Checked at 390 and 1280 px in headless Chrome. January watch and Explore unchanged. |
 
 Merged 6 Dec 2026: #770 Fight film as a live finishes feed, UFC first; feed clips on result rows; film check every 10 minutes (owner: "Merge 770"); #772 Analysis "How fights ended" latest finishes as Fight film tiles (owner: "Merge 772").

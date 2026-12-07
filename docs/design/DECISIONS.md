@@ -2,6 +2,14 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-07 — MMA area: jump row, full-body cut-out rails, folded lists (Fighters hub first)
+
+Owner, 7 Dec 2026: "there is opportunity to be even less headshot heavy ... a lot of scrolling. Very long/large pages". Shown three phone mock-ups (jump tabs + folded lists, hub of photo tiles, swipe rails of cut-outs), the owner picked "Mix: A with C's cut-out rails". Piloted on the Fighters hub; Overview and Analysis follow once the owner has seen it.
+
+- **Jump row:** a pinned row of section buttons (Champions, Hottest, Rank vs form, On fire, Rising, Breakout, Slipping, Divisions) under the top bar; the section in view is marked red.
+- **Full-body rails:** UFC champions, On fire and Slipping are sideways rows of tall dark cards with the fighter's full-body cut-out (`data/fullbody-cutout-register.json`), else the standard head cut-out. This replaces the head-and-shoulders champion tiles (and their days and defences line) on the hub.
+- **Folded lists:** Rank vs form shows 2 per group, Breakout 3, Division pulse 2 on a phone and 4 on desktop, each with one "Show all N" button.
+- Fighters hub at 390 px: 5,666 px → 4,055 px tall; head cut-outs 56 → 34, full-body 0 → 22.
 
 ## 2026-12-07 — Hall of Fame: days as champion count two belts once
 
