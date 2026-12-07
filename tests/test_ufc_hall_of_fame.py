@@ -92,6 +92,13 @@ class HallOfFameTests(unittest.TestCase):
         m.photo_slugs(rows, {'ufc': ['dan-severn', 'ronda-rousey']})
         self.assertEqual([r.get('photoSlug') for r in rows], ['dan-severn', None, None, None])
 
+    def test_two_belts_at_once_count_once(self):
+        reigns = [{'won': '2016-07-09', 'days': 1981}, {'won': '2018-12-29', 'days': 1634},
+                  {'won': '2022-07-30', 'days': 325}]
+        # 2016-07-09 .. 2023-03-23 except the gap after the first bantamweight reign is covered by featherweight.
+        self.assertEqual(m.champion_days(reigns), 2537)
+        self.assertEqual(m.champion_days([{'won': '2020-01-01', 'days': 10}, {'won': '2020-02-01', 'days': 5}]), 15)
+
     def test_bonus_counts(self):
         bouts = [{'bonuses': ['fight_of_the_night', 'performance_of_the_night'],
                   'fighters': [{'name': 'A B', 'result': 'W'}, {'name': 'C D', 'result': 'L'}]}]

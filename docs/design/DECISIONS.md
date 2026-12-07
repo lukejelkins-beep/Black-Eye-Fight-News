@@ -2,6 +2,11 @@
 
 Format: date — decision — who — where it shows up.
 
+
+## 2026-12-07 — Hall of Fame: days as champion count two belts once
+
+Owner, 7 Dec 2026: "nunes is doubling days as she held both at once". The Hall of Fame builder now counts calendar days as undisputed champion (union of reigns), as UFC Analysis already did. Nunes 3,940 → 2,537, Cormier 1,721 → 1,547, Cejudo 926 → 660, McGregor 861 → 847. The "Most days as champion" record moves to Jon Jones (2,938). The BEFN Greats class order is unchanged.
+
 ## 2026-12-07 — UFC submission clips join the finish clips
 
 Owner, 7 Dec 2026: "i added a video in another folder called SUB-VIDEOS - with submission highlights please clip and create mp4s for these as well" (rights as for the knockout clips, confirmed 6 Dec). 42 clips from the UFC's "1 HOUR of the GREATEST SUBMISSIONS", 9 to 12 seconds each, from the hold to the referee's stop.
