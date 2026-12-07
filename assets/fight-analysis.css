@@ -324,3 +324,14 @@
 #main .fa-stop-lines{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
 #main .fa-stop-lines li{margin:0;padding:0}
 @media(max-width:760px){#main .fa .ff.ff-inline .ff-tiles{display:flex;margin:0 -12px;padding:0 12px}}
+
+/* UFC title records as one tabbed list (owner, 7 Dec 2026, mixed layout A + C). */
+#main .fa-tr-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px}
+#main .fa-tr-tabs::-webkit-scrollbar{display:none}
+#main .fa-tr-tabs button{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid #c5ccd3;border-radius:8px;background:#fff;color:#14181c;font:700 13px/1 'Inter',system-ui,sans-serif;cursor:pointer}
+#main .fa-tr-tabs button[aria-selected="true"]{background:#14181c;border-color:#14181c;color:#fff}
+#main .fa-tr-tabs button:focus-visible{outline:3px solid #b3001b;outline-offset:2px}
+#main .fa-tr-panel>.fa-def+.fa-def{margin-top:8px}
+#main .fa-titles>.sov-sub{margin-top:12px}
+#main .fa-titles,#main .fa-tf-sec,#main .fa-ended-strip,#main [data-ko-techniques],#main .befn-boards-unified,#main .befn-compare{scroll-margin-top:120px}
+@media (min-width:900px){#main .fa-titles{max-width:760px}}

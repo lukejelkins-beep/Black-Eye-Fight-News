@@ -45,3 +45,12 @@ test("title records: names with a profile link to it",()=>{
  const r=FA.titleRecords(doc,Date.parse("2026-12-04T12:00:00Z"),10);
  assert.match(FA.titleRecordsHTML({face:()=>""},r),/<a href="#fighter\/ufc--anderson-silva">Anderson Silva<\/a>/);
 });
+
+test("title records: one tabbed section, top 5 shown, the rest folded",()=>{
+ const r=FA.titleRecords(doc,Date.parse("2026-12-04T12:00:00Z"),10);
+ const html=FA.titleRecordsHTML({face:()=>""},r);
+ assert.match(html,/role="tablist"/);
+ assert.equal((html.match(/data-tr-tab=/g)||[]).length,r.reigns.length?4:3);
+ assert.equal((html.match(/data-tr-panel="\d" hidden/g)||[]).length,(r.reigns.length?4:3)-1);
+ if(r.days.length>5)assert.match(html,/data-fold-btn="fa-tr-0"/);
+});

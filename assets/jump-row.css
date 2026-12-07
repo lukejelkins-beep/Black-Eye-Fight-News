@@ -1,0 +1,14 @@
+/* Pinned jump rows and folded lists (owner, 7 Dec 2026; assets/jump-row.js). Same look as the Fighters hub row. */
+.befn-jump{position:sticky;top:0;z-index:30;background:#eef0f2;border-bottom:1px solid #d4dce4;margin:12px 0 0;transition:top .22s ease}
+html:has(.sh:not(.is-away)) .befn-jump{top:52px}
+@media (prefers-reduced-motion:reduce){.befn-jump{transition:none}}
+.befn-jumprow{display:flex;gap:8px;overflow-x:auto;padding:8px 0;scrollbar-width:none;max-width:1200px;margin:0 auto}
+.befn-jumprow::-webkit-scrollbar{display:none}
+.befn-jumprow>*{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #c5ccd3;border-radius:8px;background:#fff;color:#14181c;font:700 13px/1 'Inter',system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.befn-jumprow>[aria-current]{background:#b3001b;border-color:#b3001b;color:#fff}
+.befn-jumprow>a{border-color:transparent;background:none;color:#b3001b}
+.befn-jumprow>*:focus-visible,.befn-foldbtn:focus-visible{outline:3px solid #14181c;outline-offset:2px}
+.befn-fold-more{display:contents}
+.befn-fold-more[hidden]{display:none}
+.befn-foldbtn{display:block;width:100%;grid-column:1/-1;min-height:44px;margin-top:10px;border:1px solid #c5ccd3;border-radius:8px;background:#fff;color:#14181c;font:700 13px 'Inter',system-ui,sans-serif;cursor:pointer}
+@media (min-width:761px){.befn-jump,html:has(.sh:not(.is-away)) .befn-jump{top:56px}}

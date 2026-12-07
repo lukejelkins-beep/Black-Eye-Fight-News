@@ -403,7 +403,7 @@
   }
   function fightsHTML(H, list, title) {
     if (!list.length) return '';
-    return '<section class="sov-blk">' + head(title, list.length + (list.length === 1 ? ' title fight' : ' title fights') + ' in the next four weeks') + '<div class="fa-tf">' + list.map(f => {
+    return '<section class="sov-blk fa-tf-sec">' + head(title, list.length + (list.length === 1 ? ' title fight' : ' title fights') + ' in the next four weeks') + '<div class="fa-tf">' + list.map(f => {
       const p = H.poster(f.id);
       return '<a class="fa-tf-card" href="#fights">' + (p ? '<img class="fa-tf-p" src="' + esc(p) + '" alt="" loading="lazy">' : '<span class="fa-tf-p is-pair">' + H.face(f.fighters[0]) + H.face(f.fighters[1], 'is-l') + '</span>') +
         '<span class="fa-tf-body"><span class="sov-ev">' + esc(fmt(f.date) + (f.division ? ' · ' + f.division : '')) + '</span><strong>' + esc(f.fighters.join(' vs ')) + '</strong>' +
@@ -445,23 +445,35 @@
     return '<section class="sov-blk">' + head('Most title defences') + '<ol class="fa-def">' + list.map((r, i) =>
       '<li><span class="fa-rank">' + (i + 1) + '</span>' + H.face(r.name) + '<span class="fa-def-n"><b>' + esc(r.name) + '</b><small>' + esc(r.division + ' · ' + r.belts.join(', ')) + '</small></span><em>' + r.defences + '</em></li>').join('') + '</ol></section>';
   }
-  /* The four UFC title-record lists, in the "Most title defences" list style. Names open the fighter's profile. */
+  /* The four UFC title-record lists as one section with tabs (owner, 7 Dec 2026, mixed layout A + C: "a lot of scrolling";
+     was four lists of ten, about 3,400 px on a phone). Each list shows its top 5; the rest open with "Show all". Names open
+     the fighter's profile. Tabs switch in the browser (wireTitleTabs below). */
   function titleRecordsHTML(H, rec) {
     if (!rec || !rec.days.length) return '';
     const yr = d => String(d || '').slice(0, 4);
     const who = r => r.slug ? '<a href="#fighter/ufc--' + encodeURIComponent(r.slug) + '">' + esc(r.name) + '</a>' : esc(r.name);
     const num = v => v.toLocaleString('en-AU');
-    const list = (title, rows, sub, big) => '<section class="sov-blk">' + head(title) + '<ol class="fa-def">' + rows.map((r, i) =>
-      '<li><span class="fa-rank">' + (i + 1) + '</span>' + H.face(r.name) + '<span class="fa-def-n"><b>' + who(r) + '</b><small>' + esc(sub(r)) + '</small></span><em>' + big(r) + '</em></li>').join('') + '</ol></section>';
+    const row = (sub, big) => (r, i) => '<li><span class="fa-rank">' + (i + 1) + '</span>' + H.face(r.name) + '<span class="fa-def-n"><b>' + who(r) + '</b><small>' + esc(sub(r)) + '</small></span><em>' + big(r) + '</em></li>';
     const divs = r => r.divisions.join(', ') + (r.current ? ' · champion now' : '');
-    return '<div class="fa-titles">' +
-      '<div class="fa-two">' +
-      list('Most days as UFC champion', rec.days, r => divs(r) + ' · ' + r.reigns + (r.reigns === 1 ? ' reign' : ' reigns'), r => num(r.days) + (r.more ? '+' : '')) +
-      list('Most UFC title defences', rec.defences, r => divs(r) + ' · ' + num(r.days) + (r.more ? '+' : '') + ' days', r => String(r.defences)) +
-      '</div><div class="fa-two">' +
-      list('Longest single title reign', rec.longest, r => r.label + ' · from ' + yr(r.won) + (r.current ? ' · champion now' : ''), r => num(r.days)) +
-      (rec.reigns.length ? list('Most UFC title reigns', rec.reigns, r => divs(r), r => String(r.reigns)) : '') +
-      '</div><p class="sov-sub">Undisputed UFC titles only; days held up to today for a current champion. Source: the list of UFC champions on English Wikipedia (facts only).</p></div>';
+    const tabs = [
+      ['Days as champion', rec.days, r => divs(r) + ' · ' + r.reigns + (r.reigns === 1 ? ' reign' : ' reigns'), r => num(r.days) + (r.more ? '+' : '')],
+      ['Defences', rec.defences, r => divs(r) + ' · ' + num(r.days) + (r.more ? '+' : '') + ' days', r => String(r.defences)],
+      ['Longest reign', rec.longest, r => r.label + ' · from ' + yr(r.won) + (r.current ? ' · champion now' : ''), r => num(r.days)],
+      ['Reigns', rec.reigns, r => divs(r), r => String(r.reigns)]].filter(t => t[1].length);
+    const SHOW = 5;
+    const panel = (t, k) => {
+      const items = t[1].map(row(t[2], t[3]));
+      const label = 'Show all ' + items.length;
+      return '<div class="fa-tr-panel" role="tabpanel" id="fa-tr-p' + k + '" aria-labelledby="fa-tr-t' + k + '" data-tr-panel="' + k + '"' + (k ? ' hidden' : '') + '>' +
+        '<ol class="fa-def">' + items.slice(0, SHOW).join('') + '</ol>' +
+        (items.length > SHOW ? '<ol class="fa-def befn-fold-more" start="' + (SHOW + 1) + '" hidden data-fold="fa-tr-' + k + '">' + items.slice(SHOW).join('') + '</ol>' +
+          '<button type="button" class="befn-foldbtn" data-fold-btn="fa-tr-' + k + '" data-fold-label="' + label + '" aria-expanded="false">' + label + '</button>' : '') + '</div>';
+    };
+    return '<section class="sov-blk fa-titles">' + head('UFC title records') +
+      '<div class="fa-tr-tabs" role="tablist" aria-label="UFC title records">' + tabs.map((t, k) =>
+        '<button type="button" role="tab" id="fa-tr-t' + k + '" aria-controls="fa-tr-p' + k + '" aria-selected="' + (k ? 'false' : 'true') + '"' + (k ? ' tabindex="-1"' : '') + ' data-tr-tab="' + k + '">' + t[0] + '</button>').join('') + '</div>' +
+      tabs.map(panel).join('') +
+      '<p class="sov-sub">Undisputed UFC titles only; days held up to today for a current champion. Source: the list of UFC champions on English Wikipedia (facts only).</p></section>';
   }
   function zerosHTML(H, list) {
     if (!list.length) return '';
@@ -517,6 +529,22 @@
   }
 
   /* ---------- browser ---------- */
+  /* Title-record tabs: a tap or the arrow keys switch the list. */
+  if (typeof document !== 'undefined') {
+    const pick = btn => {
+      const list = btn.closest('.fa-tr-tabs'), sec = btn.closest('.fa-titles');
+      if (!list || !sec) return;
+      list.querySelectorAll('[data-tr-tab]').forEach(b => { const on = b === btn; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+      sec.querySelectorAll('[data-tr-panel]').forEach(p => { p.hidden = p.dataset.trPanel !== btn.dataset.trTab; });
+    };
+    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tr-tab]'); if (b) pick(b); });
+    document.addEventListener('keydown', e => {
+      const b = e.target.closest && e.target.closest('[data-tr-tab]');
+      if (!b || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      const all = [...b.parentNode.querySelectorAll('[data-tr-tab]')], n = all[(all.indexOf(b) + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length];
+      pick(n); n.focus(); e.preventDefault();
+    });
+  }
   /* Keeps one carousel's counter, chips, dots and arrow labels in step with the track's scroll position. */
   function wire(sec) {
     if (!sec || sec.dataset.csWired) return;

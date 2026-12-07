@@ -189,3 +189,22 @@
    slot to the card's normal edge and to no height, so a row with no pictures is as tall as its text. */
 #main .sov-res.is-std{grid-template-columns:auto minmax(0,1fr) auto}
 #main .sov-res.is-std .befn-std-slot:empty{width:4px;height:0}
+
+/* MMA Overview, mixed layout A + C (owner, 7 Dec 2026): folded lists and a full-body champions rail. */
+#main .sov-blk[id]{scroll-margin-top:120px}
+#main .sov-fbrail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px}
+#main .sov-fbrail::-webkit-scrollbar{display:none}
+#main .sov-fbcard{flex:0 0 150px;height:300px;border-radius:12px;overflow:hidden;background:#14181c;color:#fff;display:flex;flex-direction:column;text-decoration:none;scroll-snap-align:start}
+#main .sov-fbpic{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-end;background:linear-gradient(180deg,#303437 0%,#14181c 100%)}
+#main .sov-fbpic .sov-fb{height:100%;width:auto;max-width:none;display:block}
+#main .sov-fbpic .sov-fb-head{width:140px;height:160px;object-fit:cover;object-position:top}
+#main .sov-fbbody{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px}
+#main .sov-fbbody b{color:#fff;font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main .sov-fbbody span{font-size:12px;line-height:1.3;color:#c5ccd3}
+#main .sov-fbbody i{font-style:normal;color:#fff;font-weight:700}
+#main .sov-fbcard:focus-visible{outline:3px solid #14181c;outline-offset:2px}
+@media (min-width:900px){#main .sov-fbcard{flex-basis:170px;height:330px}}
+@media (max-width:760px){
+ #main .sov-ups:has(>.befn-fold-more[hidden])>.sov-up:nth-child(3){display:none}
+ #main .sov-grid2:has(>.befn-fold-more[hidden])>.sov-res:nth-child(4){display:none}
+}
