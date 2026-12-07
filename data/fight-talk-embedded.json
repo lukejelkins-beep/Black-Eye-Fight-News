@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-07T10:05:56.640Z",
-  "checkedAt": "2026-12-07T10:05:56.640Z",
+  "attemptedAt": "2026-12-07T11:18:14.861Z",
+  "checkedAt": "2026-12-07T11:18:14.861Z",
   "windowDays": 28,
-  "articlesChecked": 28,
+  "articlesChecked": 29,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
   "rssArticleCandidates": 39,
   "publisherSourcesConfigured": 32,
-  "linksFound": 15,
-  "newEmbedsVerified": 0,
+  "linksFound": 12,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -365,6 +365,25 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/p/Dgl85_bldj3/"
+    },
+    {
+      "type": "post",
+      "platform": "Instagram",
+      "sport": "mma",
+      "name": "Original Instagram post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-12-06T09:10:00+00:00",
+      "discoveredAt": "2026-12-07T11:18:14.861Z",
+      "sourcePublisher": "MMA Junkie",
+      "evidenceUrl": "https://mmajunkie.usatoday.com/story/sports/pfl/2026/12/06/pfl-standout-paul-hughes-third-knee-surgery-setback/93114881007/",
+      "summary": "Original social post linked in MMA Junkie coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://www.instagram.com/p/Dgj_ClDIWWI/"
     },
     {
       "type": "post",
@@ -2306,27 +2325,6 @@
       "embedVerified": true,
       "linkPriority": 60,
       "url": "https://x.com/jakepaul/status/2125956208850817342"
-    },
-    {
-      "type": "post",
-      "platform": "X",
-      "sport": "mma",
-      "name": "UFC",
-      "role": "promoter",
-      "handle": "@ufc",
-      "nativeEmbed": true,
-      "originalDateUnverified": false,
-      "postedAt": "2026-11-26T22:00:00.905Z",
-      "sourceLinkedAt": "2026-11-27T01:00:00+00:00",
-      "discoveredAt": "2026-11-27T02:43:47.001Z",
-      "sourcePublisher": "MMA Fighting",
-      "evidenceUrl": "https://www.mmafighting.com/ufc/523451/mma-community-celebrates-thanksgiving-2026",
-      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 55,
-      "url": "https://x.com/ufc/status/2126073513895428327"
     }
   ],
   "seenOriginals": [
@@ -4357,6 +4355,10 @@
     {
       "url": "https://www.instagram.com/reel/DYYv724uDFz/",
       "firstSeen": "2026-12-07T07:02:19.071Z"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgj_ClDIWWI/",
+      "firstSeen": "2026-12-07T11:18:14.861Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
