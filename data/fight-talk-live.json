@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-07T11:23:45.627Z",
-  "checkedAt": "2026-12-07T11:23:45.627Z",
+  "attemptedAt": "2026-12-07T12:18:43.233Z",
+  "checkedAt": "2026-12-07T12:18:43.233Z",
   "updatedAt": "2026-12-07T06:01:47Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 3,
+  "sourcesChecked": 4,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 3,
+      "checked": 4,
       "failed": 0,
-      "configured": 3,
-      "message": "3 of 3 scheduled sources checked."
+      "configured": 4,
+      "message": "4 of 4 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 18,
+      "configured": 26,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 53,
+      "configured": 43,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 0,
+      "configured": 2,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,18 +55,19 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 1,
+    "batchIndex": 2,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 53,
-      "X": 18,
-      "Bluesky": 3,
-      "Threads": 10
+      "Instagram": 43,
+      "X": 26,
+      "Bluesky": 4,
+      "Threads": 9,
+      "Reddit": 2
     },
-    "directlyChecked": 3,
+    "directlyChecked": 4,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
@@ -1771,7 +1772,7 @@
         "comments": 5,
         "shares": 10
       },
-      "engagementCheckedAt": "2026-12-07T02:45:51.342Z",
+      "engagementCheckedAt": "2026-12-07T12:18:43.233Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -4511,7 +4512,7 @@
         "comments": 0,
         "shares": 3
       },
-      "engagementCheckedAt": "2026-12-07T02:45:51.342Z",
+      "engagementCheckedAt": "2026-12-07T12:18:43.233Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -5563,36 +5564,6 @@
       "postedAt": "2026-11-09T12:35:16+0000",
       "url": "https://www.instagram.com/p/DfhWA99toOH/",
       "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/405233468_1719516008528885_2610818053193051726_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=0N6ryMmmK6AQ7kNvwGdZ7zv&_nc_oc=AdpSig0CsHMV27tWtuuCuSGpg6dnZjWm6CrGpfvrmwYbWGIN_6snTWtTqVc2H1NnV9U&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQS1i3HWLuBv12PUxHKZ3NW0Qbtw-Mx3dm85VCcBk7jTSA&oe=6AFACBF2",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Valentina Shevchenko",
-      "handle": "@bulletvalentina",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "17988566028115823",
-      "quote": "Cape Hedo. The Northest point in Okinawa. Japan 😍🇯🇵\n\nОкинава. Япония. \n\n#Japan #Okinawa #Bullet #Travel #CapeHedo",
-      "postedAt": "2026-11-09T11:47:24+0000",
-      "url": "https://www.instagram.com/p/DfhQiqIGcXc/",
-      "photo": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.82787-15/658880614_18581573713040484_1143507505193568169_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=aHAD_fl2gg0Q7kNvwHvZ3bd&_nc_oc=AdqLk5kL0RSIbR1bWoNGFG7PW70uYyLZaSebs651En9G4_JJcRJHtzcFuoQtHgr8WF8&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AL-3X8kEAAAA&_nc_gid=O776ep0GShzfPsT_KnkW6Q&oh=00_AQT2F9PloJa5_bFprEFSEsh8SVmjJOuEgol7_A45qeJwRw&oe=6AFAC529",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Khamzat Chimaev",
-      "handle": "@khamzat_chimaev",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18093412199215883",
-      "quote": "k13energy 🦾",
-      "postedAt": "2026-11-09T11:29:58+0000",
-      "url": "https://www.instagram.com/reel/DfhOXifxrFt/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/550847220_18529997524061432_7639919139123151396_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=5ZkUNGcyEgYQ7kNvwH9bcSw&_nc_oc=AdrGslhZKmlDgqRazLbgW8SFADxC_mwCCj1-HA7BlM9bYYPKQ8eqTz9i41t0ufVQMqM&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=zojCS5YXpp5K-9U16_O7PQ&oh=00_AQQRgCAlaMJR7L_3SAJHm6tuJooBIchz0I9TO5vwPGtkOg&oe=6AFAE72E",
       "topic": "Original source post · claims may need confirmation"
     }
   ],
