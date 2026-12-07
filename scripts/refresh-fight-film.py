@@ -148,6 +148,11 @@ def parse_channel_videos(html,publisher,category,discipline,today=None,winner=No
     yield 'lockup',value['lockupViewModel']
    if isinstance(value.get('videoRenderer'),dict):
     yield 'legacy',value['videoRenderer']
+   # Shorts in channel search results carry no upload date; a finish search dates them from the AU check (publishedAt).
+   if isinstance(value.get('shortsLockupViewModel'),dict):
+    yield 'short',value['shortsLockupViewModel']
+   if isinstance(value.get('reelItemRenderer'),dict):
+    yield 'reel',value['reelItemRenderer']
    for v in value.values():
     if isinstance(v,(dict,list)):yield from walk(v)
  def get_text(value):
@@ -181,20 +186,29 @@ def parse_channel_videos(html,publisher,category,discipline,today=None,winner=No
       if key!='content' and isinstance(value,(dict,list)):collect_text(value)
    collect_text(metadata.get('metadata') or {})
    date=next((parsed for field in fields if (parsed:=recent_date(field))),None)
+  elif kind=='short':
+   if not winner:continue
+   vid=str((((v.get('onTap') or {}).get('innertubeCommand') or {}).get('reelWatchEndpoint') or {}).get('videoId') or '')
+   title=get_text((v.get('overlayMetadata') or {}).get('primaryText')) or str(v.get('accessibilityText') or '').split(',')[0]
+   date=''
+  elif kind=='reel':
+   if not winner:continue
+   vid=v.get('videoId','');title=get_text(v.get('headline'));date=''
   else:
    vid=v.get('videoId','')
    title=get_text(v.get('title'))
    date=recent_date(get_text(v.get('publishedTimeText')))
   if not re.fullmatch(r'[A-Za-z0-9_-]{11}',vid) or vid in seen:continue
   named=bool(winner) and not NEGATIVE.search(title) and names_winner(title,winner)
-  if not date or not (qualifies(title,discipline) or named):continue
+  if date=='' and not named:continue  # an undated Short only through a finish search that names the winner
+  if date is None or not (qualifies(title,discipline) or named):continue
   seen.add(vid)
   results.append({'id':'yt-'+vid,'category':category,'discipline':discipline,
    'title':title,'url':'https://www.youtube.com/watch?v='+vid,
    'thumbnail':'https://i.ytimg.com/vi/'+vid+'/mqdefault.jpg',
    'publisher':publisher,'date':date,'verified':True,'kind':(result_kind if named and result_kind and video_kind(title)=='Highlights' else video_kind(title)),
    'isFinish':named or bool(re.search(r'\b(ko|tko|knock(?:s|ed)?\s*out|knockout|stoppage|submission|submits|tapout|pin|tech fall)\b',title,re.I)),
-   'source':'Public publisher channel videos page'})
+   'source':'Public publisher channel videos page',**({'needsDate':True} if date=='' else {})})
  return [dict(video,sport=sport) for video in results if (sport:=video_sport(video))]
 
 
@@ -213,7 +227,9 @@ def parse_youtube_data_api(payload,video_id):
    entry=choices.get(quality) or {}
    url=entry.get('url','')
    if re.match(r'^https://(?:i\.ytimg\.com|img\.youtube\.com)/vi/'+re.escape(video_id)+r'/[^?#]+',url):
-    return {'thumbnail':url,'auAvailable':True,'auVerification':'youtube-api-region-restriction'}
+    out={'thumbnail':url,'auAvailable':True,'auVerification':'youtube-api-region-restriction'}
+    if snippet.get('publishedAt'):out['publishedAt']=str(snippet['publishedAt'])[:10]
+    return out
  return None
 
 def fetch_data_api(video_id):
@@ -279,8 +295,10 @@ def parse_australian_player(html,video_id):
   re.match(r'^https://(?:i\.ytimg\.com|img\.youtube\.com)/vi/'+re.escape(video_id)+r'/[^/?#]+\.(?:jpg|webp)',thumb.get('url',''))]
  if not candidates:return None
  preferred=max(candidates,key=lambda t:(t.get('width',0)*t.get('height',0)))
- return {'thumbnail':preferred['url'],'auAvailable':True,
-         'auVerification':'youtube-country-metadata'}
+ out={'thumbnail':preferred['url'],'auAvailable':True,'auVerification':'youtube-country-metadata'}
+ published=str(micro.get('publishDate') or micro.get('uploadDate') or '')[:10]
+ if re.fullmatch(r'\d{4}-\d{2}-\d{2}',published):out['publishedAt']=published
+ return out
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**k):return None
@@ -401,6 +419,14 @@ def curated_official_video(video):
   return valid and 0<=age<=21
  except (TypeError,ValueError,KeyError):return False
 
+def date_from_check(v,today):
+ """An undated search Short takes its date from the AU check; without one, or older than 21 days, it is dropped."""
+ if not v.get('needsDate'):return v
+ out={k:val for k,val in v.items() if k!='needsDate'}
+ try:published=dt.date.fromisoformat(str(v.get('publishedAt',''))[:10])
+ except ValueError:return None
+ if not 0<=(today-published).days<=21:return None
+ out['date']=published.isoformat();return out
 def stray_search_result(v):
  """A channel-search clip with no finish keyword and no #ufc card hashtag (the 6 Dec 2026 boxing previews and vlogs)."""
  return v.get('source')=='Public publisher channel videos page' and not qualifies(str(v.get('title','')),v.get('discipline') or 'MMA') and not re.search(r'#ufc',str(v.get('title','')),re.I)
@@ -497,7 +523,8 @@ def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shor
    kind='Submission' if word=='submission' else 'KO / TKO'
    found=parse_channel_videos(html,publisher,category,discipline,today,winner=winner,result_kind=kind)[:3]
    candidates.extend(found);searched+=1
-   print('Finish search:',publisher,'|',query,'|',len(html),'bytes |',' / '.join(v['title'][:60] for v in found) or 'none',file=sys.stderr)
+   shapes=' '.join(k+'='+str(html.count('"'+k+'"')) for k in ('videoRenderer','lockupViewModel','shortsLockupViewModel','reelItemRenderer'))
+   print('Finish search:',publisher,'|',query,'|',len(html),'bytes',shapes,'|',' / '.join(v['title'][:60] for v in found) or 'none',file=sys.stderr)
   except Exception as exc:
    print('Finish search delayed:',publisher,type(exc).__name__,str(exc)[:80],file=sys.stderr)
  # Clips already in the feed stay playable only while their Australian check is under 48 h old, and they drop out of a channel's newest uploads within hours,
@@ -520,6 +547,7 @@ def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shor
   with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
    for v in pool.map(verify,to_check):
     if v:verified.append(v)
+ verified=[dated for v in verified if (dated:=date_from_check(v,today))]
  added,matched=merge_video(film,results,verified)
  if check_shorts:mark_shorts(film.get('videos',[]))
  if added or matched or any(known.get(v['id'])!=v for v in verified):

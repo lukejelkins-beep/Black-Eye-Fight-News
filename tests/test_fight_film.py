@@ -231,6 +231,20 @@ class VideoDisciplineScopeTests(unittest.TestCase):
   got=m.parse_channel_videos(html,'UFC','combat','MMA',dt.date(2026,12,6),winner='Mairon Santos',result_kind='KO / TKO')
   self.assertEqual([(v['id'],v['kind'],v['isFinish']) for v in got],[('yt-AbCdEfGhIjK','KO / TKO',True)])
   self.assertEqual(m.parse_channel_videos(html,'UFC','combat','MMA',dt.date(2026,12,6)),[],'without a finish search the keyword rule still applies')
+ def test_finish_search_takes_undated_shorts_dated_by_the_au_check(self):
+  import json as _j
+  short={'shortsLockupViewModel':{'entityId':'shorts-shelf-item-ShOrTiD0001','accessibilityText':'SANTOS HEAD KICK #ufcsaudiarabia, 2M views - play Short',
+   'onTap':{'innertubeCommand':{'reelWatchEndpoint':{'videoId':'ShOrTiD0001'}}},'overlayMetadata':{'primaryText':{'content':'SANTOS HEAD KICK 🦵 #ufcsaudiarabia'}}}}
+  other={'shortsLockupViewModel':{'onTap':{'innertubeCommand':{'reelWatchEndpoint':{'videoId':'ShOrTiD0002'}}},'overlayMetadata':{'primaryText':{'content':'Fight week vibes #ufcsaudiarabia'}}}}
+  html='var ytInitialData = '+_j.dumps({'contents':[short,other]})+';'
+  today=dt.date(2026,12,7)
+  got=m.parse_channel_videos(html,'UFC','combat','MMA',today,winner='Mairon Santos',result_kind='KO / TKO')
+  self.assertEqual([(v['id'],v['needsDate'],v['isFinish']) for v in got],[('yt-ShOrTiD0001',True,True)])
+  self.assertEqual(m.parse_channel_videos(html,'UFC','combat','MMA',today),[],'undated Shorts only through a finish search')
+  self.assertEqual(m.date_from_check(dict(got[0],publishedAt='2026-12-05'),today)['date'],'2026-12-05')
+  self.assertNotIn('needsDate',m.date_from_check(dict(got[0],publishedAt='2026-12-05'),today))
+  self.assertIsNone(m.date_from_check(dict(got[0],publishedAt='2025-12-07'),today),'an old Santos Short is not this card')
+  self.assertIsNone(m.date_from_check(got[0],today),'no date from the AU check, no entry')
  def test_channel_searches_only_when_due(self):
   # Searches run when the last search run is 25+ minutes old, whatever minute GitHub starts the job (it ran hourly at :25).
   utc=dt.timezone.utc
