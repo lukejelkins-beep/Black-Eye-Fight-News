@@ -2,6 +2,17 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-07 — UFC submission clips join the finish clips
+
+Owner, 7 Dec 2026: "i added a video in another folder called SUB-VIDEOS - with submission highlights please clip and create mp4s for these as well" (rights as for the knockout clips, confirmed 6 Dec). 42 clips from the UFC's "1 HOUR of the GREATEST SUBMISSIONS", 9 to 12 seconds each, from the hold to the referee's stop.
+
+- **One register:** the clips sit in `data/ufc-ko-clips.json` with `finish: "sub"` and files in `assets/img/ufc-sub/`, so the same player, lookups and result-row button serve both. No new data file.
+- **Fighter profile:** a "Submissions" section after "Knockouts", same layout, for the 36 fighters with one.
+- **UFC Analysis:** "Classic submissions" under "Classic knockouts", with chips by hold (rear-naked chokes, guillotines, triangles, other chokes, armbars and kimuras, leg locks and twisters).
+- **Results:** a bout with a submission clip shows "Watch the submission".
+- **Fight Film:** the strip is renamed "Classic stoppages" and mixes knockouts and submissions (owner, 7 Dec: "maybe it should be titles 'Stoppages' not knockouts").
+- Same playback as the knockouts: once in view, then the still, replay on tap; still only with reduced motion.
+
 ## 2026-12-06 — Vintage UFC knockouts join the knockout clips
 
 Owner, 6 Dec 2026: "I have added another video in the same folder which has classic vintage ko's - please do the same". 35 clips from the UFC's "1 HR OF VINTAGE UFC KNOCKOUTS" (UFC 1 to 2013) join the 100 in `data/ufc-ko-clips.json` (3 bouts already clipped were skipped). Same player and placements; the Analysis subtitle now reads "From the UFC's knockout reels, UFC 1 to today". Clips keep the full frame (no broadcaster bug in this video), with side bars on 4:3 footage. About 18 MB more; the build stays under the 540 MB line. The submissions video the owner mentioned had not arrived in `SUB-VIDEOS/` when this was built.

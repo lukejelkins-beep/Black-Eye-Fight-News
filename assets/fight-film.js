@@ -296,7 +296,7 @@
   if(!f.withShorts.length)return `<p class="ff-empty">No clips to show right now. Check back after the next card.</p>`+about(data,now);
   const band=f.cards.length?ufcBand(f.cards,s):sportBand(f.finishes,sport);
   const more=f.ufcRest.length?`<section class="ff-more-lead" aria-labelledby="ff-lead-h"><h2 class="ff-section-h" id="ff-lead-h">More from UFC</h2><div class="ff-grid">${f.ufcRest.slice(0,4).map(v=>card(v,'grid')).join('')}</div></section>`:'';
-  const classic=sport==='mma'||sport==='all'?`<section class="ff-classic" aria-labelledby="ff-classic-h"><div class="ff-classic-head"><h2 class="ff-section-h" id="ff-classic-h">Classic knockouts</h2><a class="ff-classic-all" href="#analysis">By technique on Analysis</a></div><p class="ff-classic-sub">From the UFC's 100 best. Each plays once as it comes into view; tap to replay.</p><div class="befn-ko-grid ff-classic-grid" data-ff-classic></div></section>`:'';
+  const classic=sport==='mma'||sport==='all'?`<section class="ff-classic" aria-labelledby="ff-classic-h"><div class="ff-classic-head"><h2 class="ff-section-h" id="ff-classic-h">Classic stoppages</h2><a class="ff-classic-all" href="#analysis">By technique on Analysis</a></div><p class="ff-classic-sub">Knockouts and submissions from the UFC's highlight reels. Each plays once as it comes into view; tap to replay.</p><div class="befn-ko-grid ff-classic-grid" data-ff-classic></div></section>`:'';
   return `<div id="ff-band">${band}</div>`+more+classic+otherSection(f,sport,s)+about(data,now);
  }
 
@@ -328,7 +328,8 @@
    pick('full',v=>!isShort(v)&&tagOf(v)==='full'&&both(v)&&!isCompilation(v));
  }
 
- /* ---------- Classic knockouts (owner, 6 Dec 2026): four of BEFN's 100 KO clips (assets/ko-clips.js), a different four each
+ /* ---------- Classic stoppages (owner, 6-7 Dec 2026, renamed from "Classic knockouts" on 7 Dec): four of BEFN's finish clips
+    (assets/ko-clips.js, knockouts and submissions, newest first), a different four each
     day, with "More classics" for the next four. The clips play once in view and replay on tap (ko-clips.js wires them). ---------- */
  const CLASSIC=4;
  function classicPick(list,offset,now=Date.now()){
