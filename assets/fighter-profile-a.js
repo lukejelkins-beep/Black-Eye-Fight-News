@@ -445,7 +445,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   const then=m.rating&&m.rating.retired,peakAt=then&&m.atPeak&&m.atPeak.date;
   const when=peakAt?'at their peak, '+monthYear(peakAt)+', better than this many in 100 rated UFC '+group+' then':then?'at their last UFC fight, better than this many in 100 rated UFC '+group+' then':'better than this many in 100 rated UFC '+group;
   return '<section class="befn-pa-sec befn-pa-skills"><h3>'+(pct?'Percentiles <small>'+esc(when)+'</small>':'BEFN ratings')+'</h3>'+
-   m.skills.map(s=>'<div class="befn-pa-meter"><div><span>'+esc(s.label)+'</span><b>'+(pct?esc(Math.max(1,Math.min(99,Math.round(+s.score)))):esc(s.score)+' / 100')+'</b></div>'+
+   m.skills.map(s=>s.note?'<div class="befn-pa-meter is-note"><div><span>'+esc(s.label)+'</span><b>â€”</b></div><small>'+esc(s.note)+'</small></div>':'<div class="befn-pa-meter"><div><span>'+esc(s.label)+'</span><b>'+(pct?esc(Math.max(1,Math.min(99,Math.round(+s.score)))):esc(s.score)+' / 100')+'</b></div>'+
     '<i role="meter" aria-label="'+esc(s.label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+esc(s.score)+'"><s style="width:'+Math.max(2,Math.min(100,+s.score))+'%"></s></i></div>').join("")+
    (pct?'<p class="befn-pa-note"><button type="button" class="befn-pa-link" data-pa-tab="stats" data-pa-open-how>How the rating works</button></p>':'')+'</section>';
  }
