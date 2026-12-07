@@ -533,7 +533,16 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
  // The Overview is redrawn as data arrives, so the credentials (assets/fighter-credentials.js, owner 30 Nov 2026: on the
  // Overview) get their own slot between the fighter's numbers and the news, which a redraw leaves alone.
  // Knockout clips (assets/ko-clips.js, owner 6 Dec 2026) have their own slot too, after the numbers.
- const overviewPanelHTML=(m,h)=>'<div class="befn-pa-ov" data-pa-ov>'+overviewHTML(m,h)+'</div>'+
+ // Action photo (owner, 7 Dec 2026: the site was "too headshot heavy"): one landscape UFC.com photo of the fighter in
+ // the cage, from data/ufc-action-photo-register.json, at the top of the Overview. No photo held: nothing is drawn.
+ function actionHTML(m){
+  const a=m&&m.ufc&&m.slug&&data.action?data.action[m.slug]:null;
+  if(!a||!/^[a-z0-9-]+$/.test(m.slug))return "";
+  const base="assets/img/action/"+m.slug;
+  return '<figure class="befn-pa-action"><img src="'+base+'.webp" srcset="'+base+'-sm.webp 800w, '+base+'.webp 1600w" sizes="(max-width: 760px) 100vw, 760px" alt="'+esc(m.name)+' in action" loading="lazy" decoding="async">'+
+   '<figcaption>Photo: '+esc(a.credit||"UFC")+'</figcaption></figure>';
+ }
+ const overviewPanelHTML=(m,h)=>'<div data-pa-action>'+actionHTML(m)+'</div><div class="befn-pa-ov" data-pa-ov>'+overviewHTML(m,h)+'</div>'+
   '<div class="befn-pa-ov befn-pa-ko" data-befn-ko-slot></div><div class="befn-pa-creds" data-befn-credentials-slot></div><div class="befn-pa-ov" data-pa-ov-news>'+overviewNewsHTML(h)+'</div>';
  function fightsPanelHTML(m,h){
   if(m.ufc)return (h.reign||"")+'<div class="befn-pa-deep" data-pa-deep="fights"></div>';
@@ -634,7 +643,8 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   if(data.loading||typeof fetch!=="function")return data.loading||Promise.resolve();
   const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
   data.loading=Promise.all([get("data/results.json"),get("data/upcoming-cards.json"),get("data/ufc-cutout-register.json"),
-   get("data/boxing-cutout-register.json"),get("data/mma-cutout-register.json"),get("data/ufc-fighter-countries.json"),get("data/ufc-fighter-gyms.json"),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null]).then(([r,u,c1,c2,c3,cc,gg])=>{
+   get("data/boxing-cutout-register.json"),get("data/mma-cutout-register.json"),get("data/ufc-fighter-countries.json"),get("data/ufc-fighter-gyms.json"),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null,get("data/ufc-action-photo-register.json")]).then(([r,u,c1,c2,c3,cc,gg,,ap])=>{
+   data.action=ap&&ap.schema===1&&ap.photos||null;
    data.countries=cc&&cc.schema===1&&cc.fighters||null;
    data.gyms=gg&&gg.schema===1&&gg.fighters||null;
    data.results=r&&Array.isArray(r.results)?r:null;data.upcoming=u&&Array.isArray(u.events)?u:null;
@@ -732,7 +742,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   heroFlag(hero,f,m,pic);
   pa.dataset.paCrumb=m.crumb;pa.querySelector(".befn-pa-crumb").textContent=m.crumb;
   // Overview and the plain Fights list follow the model too.
-  for(const [sel,html] of [['[data-pa-ov]',overviewHTML(m,h)],['[data-pa-ov-news]',overviewNewsHTML(h)],['[data-pa-build]',buildHTML(m)]]){
+  for(const [sel,html] of [['[data-pa-action]',actionHTML(m)],['[data-pa-ov]',overviewHTML(m,h)],['[data-pa-ov-news]',overviewNewsHTML(h)],['[data-pa-build]',buildHTML(m)]]){
    const ov=pa.querySelector(sel);
    if(ov&&ov.dataset.paHtml!==html){ov.innerHTML=html;ov.dataset.paHtml=html;}
   }
