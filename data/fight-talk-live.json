@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-07T08:14:39.617Z",
+  "attemptedAt": "2026-12-07T09:42:09.708Z",
   "checkedAt": "2026-12-07T08:14:39.617Z",
   "updatedAt": "2026-12-07T06:01:47Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 4,
+  "sourcesChecked": 0,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
-      "state": "connected",
-      "checked": 4,
+      "state": "not-scheduled",
+      "checked": 0,
       "failed": 0,
-      "configured": 4,
-      "message": "4 of 4 scheduled sources checked."
+      "configured": 0,
+      "message": "0 of 0 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 27,
+      "configured": 9,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 39,
+      "configured": 17,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 2,
+      "configured": 0,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -54,20 +54,18 @@
   "failures": [],
   "rollingScan": {
     "directoryEntries": 449,
-    "scheduledEntries": 84,
-    "batchIndex": 3,
+    "scheduledEntries": 29,
+    "batchIndex": 5,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Threads": 12,
-      "X": 27,
-      "Instagram": 39,
-      "Bluesky": 4,
-      "Reddit": 2
+      "Instagram": 17,
+      "X": 9,
+      "Threads": 3
     },
-    "directlyChecked": 4,
+    "directlyChecked": 0,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
@@ -5609,22 +5607,6 @@
       "postedAt": "2026-11-09T11:23:31+0000",
       "url": "https://www.instagram.com/p/DfhNzK-olYS/",
       "photo": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.2885-15/181852546_470313574254434_6784845400798626488_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=XyKoECc8WXAQ7kNvwHxVjmI&_nc_oc=AdrHP6wwJ_9_gc2bnHyaV-B25w26OCI5WaYoCKmrLB96nXY7u61ztkCpbKKK8ACrIDw&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQNoqoG0K5ZFp-YffUxMWEQSfMgGAPbvtSLdgP-PlqhzQ&oe=6AFAB6B8",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Jason Moloney",
-      "handle": "@jasonmoloney",
-      "role": "fighter",
-      "fighterTier": "contender",
-      "source": "Instagram original author API",
-      "id": "18098929451396576",
-      "quote": "IT’S FIGHT WEEK! 💪🏼🔥\n\n🎥 anasiou",
-      "postedAt": "2026-11-09T08:31:10+0000",
-      "url": "https://www.instagram.com/reel/Dfg5nMPocCJ/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/730294629_18610102981023261_2758076596362415474_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=9Qi41spYSDQQ7kNvwHeTKC_&_nc_oc=Adro2Tcj_5slFEqiqQi4DIE_z18cw-cFR6Epazg7zKA-vTFEVkXa2z7l7lF02K3yb_8&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=xpULOMWZWUV3ezQg97j-kg&oh=00_AQSJGJ9P7vmvpvWEpvN_c8Gor-NRxRUMBJFEJ-pjU8HJIg&oe=6AFABE22",
       "topic": "Original source post · claims may need confirmation"
     }
   ],
