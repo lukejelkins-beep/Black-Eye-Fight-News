@@ -220,7 +220,7 @@
    else continue;
    groups.set(c.key,g);
   }
-  // An owner-pinned finish (data/fight-film-pinned.json) leads its card's row: the owner picked it as the one to see.
+  // An owner-pinned finish (the refresh job's pinned list) leads its card's row: the owner picked it as the one to see.
   for(const g of groups.values())g.finishes.sort((a,b)=>(b.pinned===true)-(a.pinned===true));
   return [...groups.values()].filter(g=>(g.finishes.length||g.reels.length)&&g.latest>=since)
    .sort((a,b)=>b.latest.localeCompare(a.latest)).slice(0,3);
