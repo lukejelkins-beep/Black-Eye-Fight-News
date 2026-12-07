@@ -1,6 +1,6 @@
 {
-  "attemptedAt": "2026-12-07T03:02:22.303027+00:00",
-  "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00",
+  "attemptedAt": "2026-12-07T04:16:36.813864+00:00",
+  "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00",
   "sources": [
     {
       "name": "World Boxing News",
@@ -8,7 +8,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.worldboxingnews.com/feed/",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "MMA Fighting",
@@ -16,15 +16,14 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmafighting.com/rss/index.xml",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "MMA Junkie",
       "sport": "mma",
-      "ok": true,
-      "items": 10,
-      "feedUrl": "https://www.bing.com/news/search?q=site%3Ammajunkie.usatoday.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "ok": false,
+      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00",
+      "error": "mmajunkie.usatoday.com: HTTP Error 402: Payment Required | mmajunkie.com: HTTP Error 402: Payment Required | api.gdeltproject.org: HTTP Error 429: Too Many Requ"
     },
     {
       "name": "Sherdog",
@@ -32,7 +31,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.sherdog.com/rss/news.xml",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "UFC",
@@ -40,15 +39,15 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.ufc.com/rss/news",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "ONE MMA",
       "sport": "mma",
       "ok": true,
-      "items": 7,
+      "items": 8,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "ONE Submission Grappling",
@@ -56,7 +55,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.onefc.com/feed/",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "Cage Warriors",
@@ -64,7 +63,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Acagewarriors.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "RIZIN",
@@ -72,7 +71,7 @@
       "ok": true,
       "items": 2,
       "feedUrl": "https://www.bing.com/news/search?q=site%3Ajp.rizinff.com&format=rss&setmkt=en-US",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "KSW",
@@ -94,7 +93,7 @@
       "ok": true,
       "items": 2,
       "feedUrl": "https://www.ncaa.com/news/wrestling-men/d1/rss.xml",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "NCAA Division II Wrestling",
@@ -127,10 +126,9 @@
     {
       "name": "FloGrappling",
       "sport": "grappling",
-      "ok": true,
-      "items": 3,
-      "feedUrl": "https://www.bing.com/news/search?q=site%3Aflograppling.com%2Farticles&format=rss",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "ok": false,
+      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00",
+      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "Real American Freestyle",
@@ -144,7 +142,7 @@
       "sport": "grappling",
       "ok": false,
       "lastSuccessfulAt": null,
-      "error": "www.bing.com: No recent, source-verified articles"
+      "error": "www.bing.com: not well-formed (invalid token): line 1, column 41"
     },
     {
       "name": "ONE Live Results",
@@ -152,7 +150,7 @@
       "ok": true,
       "items": 1,
       "feedUrl": "https://www.onefc.com/category/live-results/feed/",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "Bloody Elbow",
@@ -160,7 +158,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.bloodyelbow.com/feed",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "MMA Weekly",
@@ -168,7 +166,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmaweekly.com/feed",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "GracieMag",
@@ -176,7 +174,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.graciemag.com/feed/",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "D3 Wrestle",
@@ -184,7 +182,7 @@
       "ok": true,
       "items": 7,
       "feedUrl": "https://d3wrestle.com/feed",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "BoxingScene",
@@ -192,7 +190,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingscene.com/feed",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "BBC Sport Boxing",
@@ -200,7 +198,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://feeds.bbci.co.uk/sport/boxing/rss.xml",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "Boxing News 24",
@@ -208,7 +206,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxingnews24.com/feed/",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "Boxing Insider",
@@ -216,7 +214,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.boxinginsider.com/feed/",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "The Guardian Boxing",
@@ -224,7 +222,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.theguardian.com/sport/boxing/rss",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "BBC Sport MMA",
@@ -232,7 +230,7 @@
       "ok": true,
       "items": 4,
       "feedUrl": "https://www.bbc.co.uk/sport/mixed-martial-arts/rss.xml",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "MMA News",
@@ -240,7 +238,7 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.mmanews.com/feed",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     },
     {
       "name": "Cageside Press",
@@ -248,10 +246,84 @@
       "ok": true,
       "items": 10,
       "feedUrl": "https://www.cagesidepress.com/feed/",
-      "lastSuccessfulAt": "2026-12-07T03:02:22.303027+00:00"
+      "lastSuccessfulAt": "2026-12-07T04:16:36.813864+00:00"
     }
   ],
   "articles": [
+    {
+      "id": "e000bd5acec6440ebcad",
+      "title": "Sean O'Malley makes massive claim about Ian Garry",
+      "url": "https://www.sherdog.com/news/news/Sean-OMalley-makes-massive-claim-about-Ian-Garry-203888",
+      "source": "Sherdog",
+      "sport": "mma",
+      "publishedAt": "2026-12-07T03:48:46+00:00",
+      "score": 0,
+      "image": {
+        "url": "https://www1-cdn.sherdog.com/_images/headers/20261207034846_suga_praises_garry.JPG",
+        "alt": "Article image: Sean O'Malley makes massive claim about Ian Garry",
+        "credit": "",
+        "sourceUrl": "https://www.sherdog.com/news/news/Sean-OMalley-makes-massive-claim-about-Ian-Garry-203888",
+        "kind": "publisher",
+        "checkedAt": "2026-12-07T04:16:36.813864+00:00"
+      },
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Ian Garry is earning high praise for his win at UFC Saudi Arabia ."
+      ],
+      "firstSeenAt": "2026-12-07T04:16:36.813864+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "dc7c91ef8cce393d4e35",
+      "title": "Sergei Pavlovich points to Khabib as a model for Russia’s next UFC stars",
+      "url": "https://www.sherdog.com/news/news/Sergei-Pavlovich-points-to-Khabib-as-a-model-for-Russias-next-UFC-stars-203887",
+      "source": "Sherdog",
+      "sport": "mma",
+      "publishedAt": "2026-12-07T03:23:45+00:00",
+      "score": 1,
+      "image": {
+        "url": "https://www1-cdn.sherdog.com/_images/headers/20261207032345_pavlovich_on_ruissian_ufc_champs.JPG",
+        "alt": "Article image: Sergei Pavlovich points to Khabib as a model for Russia’s next UFC stars",
+        "credit": "",
+        "sourceUrl": "https://www.sherdog.com/news/news/Sergei-Pavlovich-points-to-Khabib-as-a-model-for-Russias-next-UFC-stars-203887",
+        "kind": "publisher",
+        "checkedAt": "2026-12-07T04:16:36.813864+00:00"
+      },
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Sergei Pavlovich believes Russian Ultimate Fighting Championship titleholders have set the right example for the future generations."
+      ],
+      "firstSeenAt": "2026-12-07T04:16:36.813864+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "929d6cd12717e2ed729c",
+      "title": "3 Massive Reasons To Watch The Inner Circle 42 On December 11",
+      "url": "https://www.onefc.com/features/3-massive-reasons-to-watch-the-inner-circle-42-on-december-11/",
+      "source": "ONE MMA",
+      "sport": "mma",
+      "publishedAt": "2026-12-07T03:12:31+00:00",
+      "score": 0,
+      "image": {
+        "url": "https://cdn.onefc.com/wp-content/uploads/2026/11/Rifdean-and-Songchainoi-restart-their-road-back-to-gold-1200x750.png",
+        "alt": "Rifdean and Songchainoi restart their road back to gold",
+        "credit": "",
+        "sourceUrl": "https://www.onefc.com/features/3-massive-reasons-to-watch-the-inner-circle-42-on-december-11/",
+        "kind": "publisher",
+        "checkedAt": "2026-12-07T04:16:36.813864+00:00"
+      },
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Two World Title bouts, former challengers colliding, and a big rematch headline the action in Bangkok.",
+        "ONE Championship’s weekly series has delivered a steady run of must-watch Fridays all year.",
+        "Now, The Inner Circle 42 rolls in with one of its most stacked lineups yet, setting the stage for an unforgettable night in Bangkok."
+      ],
+      "firstSeenAt": "2026-12-07T04:16:36.813864+00:00",
+      "coverage": 1
+    },
     {
       "id": "c65a7d9e1cd43ebc4822",
       "title": "Demetrious Johnson casts doubt on Israel Adesanya retiring by revealing off-camera conversation",
@@ -261,24 +333,46 @@
       "publishedAt": "2026-12-07T03:00:00+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-07T03:02:22.303027+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Israel Adesanya suffered his fifth loss in a row at UFC Saudi Arabia on Saturday night.",
         "UFC flyweight legend Demetrious Johnson addressed the mounting calls for ‘Stylebender’ to retire in a 16-minute post-fight reaction video titled ‘I’m sad’ on YouTube.",
         "The former UFC flyweight champion is well placed to offer an insight into Adesanya’s mindset as questions continue to be asked about his fighting future."
       ],
+      "summaryCheckedAt": "2026-12-07T03:02:22.303027+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-07T03:02:22.303027+00:00",
-      "coverage": 2,
-      "alsoCoveredBy": [
-        "MMA Junkie"
-      ],
+      "coverage": 1,
       "fighterImage": {
         "url": "assets/img/ufc/israel-adesanya-card.webp",
         "name": "Israel Adesanya",
         "kind": "cached-fighter",
         "credit": "File photo of Israel Adesanya (owner-cleared)"
       }
+    },
+    {
+      "id": "02cb57b2b7cac6c8e213",
+      "title": "Diego Lopes wants to ‘make the BMF great again’",
+      "url": "https://www.sherdog.com/news/news/Diego-Lopes-wants-to-make-the-BMF-great-again-203886",
+      "source": "Sherdog",
+      "sport": "mma",
+      "publishedAt": "2026-12-07T02:59:31+00:00",
+      "score": 0,
+      "image": {
+        "url": "https://www1-cdn.sherdog.com/_images/headers/20261207025931_oli_lopes_bmf_comp.JPG",
+        "alt": "Article image: Diego Lopes wants to ‘make the BMF great again’",
+        "credit": "",
+        "sourceUrl": "https://www.sherdog.com/news/news/Diego-Lopes-wants-to-make-the-BMF-great-again-203886",
+        "kind": "publisher",
+        "checkedAt": "2026-12-07T04:16:36.813864+00:00"
+      },
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Diego Lopes predicts an action-packed bout against Charles Oliveira .",
+        "Diego Lopes reacts to Charles Oliveira ’s cut and dental surgery reports before #UFC335, and vows to make “BMF great again.” 🏆 (via @MikeBohn) https://t.co/vzCcl80TN9"
+      ],
+      "firstSeenAt": "2026-12-07T04:16:36.813864+00:00",
+      "coverage": 1
     },
     {
       "id": "15cf145da238d4114e77",
@@ -296,13 +390,13 @@
         "kind": "publisher",
         "checkedAt": "2026-12-07T03:02:22.303027+00:00"
       },
-      "summaryCheckedAt": "2026-12-07T03:02:22.303027+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Mehemmedali Osmanli believes referee Kerry Hatley has been unfair to him twice now.",
         "I ve lost my last two fights due to bad luck, but one thing is certain i will never stop until I have three belts around my waist!!!",
         "Every fight, every setback, and every loss makes me stronger, hungrier, and more determined to work harder."
       ],
+      "summaryCheckedAt": "2026-12-07T03:02:22.303027+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-07T03:02:22.303027+00:00",
       "coverage": 1
     },
@@ -372,12 +466,12 @@
         "kind": "publisher",
         "checkedAt": "2026-12-07T03:02:22.303027+00:00"
       },
-      "summaryCheckedAt": "2026-12-07T03:02:22.303027+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Islam Dulatov believes he proved himself as a top-level fighter at UFC Saudi Arabia .",
         "A post shared by 𝕿𝖍𝖊 𝕽𝖎𝖕𝖕𝖊𝖗🥷 (@islamdulatov)"
       ],
+      "summaryCheckedAt": "2026-12-07T03:02:22.303027+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-07T03:02:22.303027+00:00",
       "coverage": 1
     },
@@ -507,10 +601,7 @@
       "summaryCheckedAt": "2026-12-06T22:26:04.859995+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T22:26:04.859995+00:00",
-      "coverage": 2,
-      "alsoCoveredBy": [
-        "MMA Junkie"
-      ]
+      "coverage": 1
     },
     {
       "id": "0caf61409bc1f350cc30",
@@ -965,6 +1056,39 @@
       "coverage": 1
     },
     {
+      "id": "6357f81f84321ea61777",
+      "title": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
+      "url": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+      "source": "MMA Fighting",
+      "sport": "mma",
+      "publishedAt": "2026-12-06T15:00:00+00:00",
+      "score": 4,
+      "image": {
+        "url": "https://platform.mmafighting.com/wp-content/uploads/sites/109/2026/12/gettyimages-2308447265.jpg?quality=90&strip=all&crop=0,0,100,100&w=640",
+        "alt": "Article image: Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
+        "credit": "",
+        "sourceUrl": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+        "kind": "publisher",
+        "checkedAt": "2026-12-07T04:16:36.813864+00:00"
+      },
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "Roman Kopylov had a very good 2026 and he wants to build on that in 2027.",
+        "“Thankfully this was a very successful year,” Kopylov said at the UFC Saudi Arabia post-fight press conference.",
+        "“A huge thank you to my team, to my coaches, with God’s help, everything went exactly as planned."
+      ],
+      "firstSeenAt": "2026-12-07T04:16:36.813864+00:00",
+      "coverage": 6,
+      "alsoCoveredBy": [
+        "BBC Sport MMA",
+        "Bloody Elbow",
+        "Cageside Press",
+        "MMA News",
+        "MMA Weekly"
+      ]
+    },
+    {
       "id": "fe1ce0088e42355d3689",
       "title": "UFC Saudi Arabia loser calls out referee with claim that he cost him a win in close fight",
       "url": "https://bloodyelbow.com/2026/12/06/ufc-saudi-arabia-loser-calls-out-referee-with-claim-that-he-cost-him-a-win-in-close-fight/",
@@ -1306,13 +1430,13 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryPoints": [
-        "Mairon Santos proved that he's a level above another fellow hot prospect."
-      ],
-      "summaryCheckedAt": "2026-12-06T15:51:05.041029+00:00",
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T15:51:05.041029+00:00",
-      "coverage": 1
+      "coverage": 1,
+      "summaryPoints": [
+        "Mairon Santos proved that he's a level above another fellow hot prospect."
+      ]
     },
     {
       "id": "41d654f5c642de65c85b",
@@ -1389,11 +1513,11 @@
       "publishedAt": "2026-12-06T03:23:13+00:00",
       "score": 0,
       "image": null,
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Anthony Joshua promoter Eddie Hearn has claimed that Fury’s preparations for their long-awaited matchup Friday in Cardiff, Wales, haven’t gone to plan"
       ],
-      "summaryCheckedAt": "2026-12-06T15:51:05.041029+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T03:33:39.759412+00:00",
       "coverage": 1
     },
@@ -1450,11 +1574,11 @@
       "publishedAt": "2026-12-06T01:54:22+00:00",
       "score": 0,
       "image": null,
-      "summaryCheckedAt": "2026-12-07T03:02:22.303027+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "Romero hammered Stewart on the forehead with a crushing left to record his fourth consecutive first-round knockout Saturday in Glendale, Arizona"
       ],
+      "summaryCheckedAt": "2026-12-07T03:02:22.303027+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T02:27:02.494172+00:00",
       "coverage": 1
     },
@@ -1652,12 +1776,10 @@
       "summaryCheckedAt": "2026-12-05T21:26:17.472719+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-05T21:26:17.472719+00:00",
-      "coverage": 8,
+      "coverage": 6,
       "alsoCoveredBy": [
-        "BBC Sport MMA",
         "Bloody Elbow",
         "Cageside Press",
-        "MMA Junkie",
         "MMA News",
         "MMA Weekly",
         "Sherdog"
@@ -1696,7 +1818,7 @@
         "credit": "",
         "sourceUrl": "https://cagesidepress.com/2026/12/05/ufc-saudi-arabia-crowd-doesnt-love-it-but-luke-riley-stays-unbeaten-against-gabriel-santos/",
         "kind": "publisher",
-        "checkedAt": "2026-12-06T03:33:39.759412+00:00"
+        "checkedAt": "2026-12-07T04:16:36.813864+00:00"
       },
       "summaryPoints": [
         "Luke Riley put his 14-0 record on the line when he took on Gabriel Santos in featherweight action on the UFC Saudi Arabia main card on Saturday.",
@@ -1738,6 +1860,37 @@
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-05T22:22:58.306859+00:00",
       "coverage": 1
+    },
+    {
+      "id": "755494f16e4cf67e54b5",
+      "title": "UFC Saudi Arabia: Mairon Santos Snatches Akbar Abdullaev’s 0 With Devastating Head Kick KO",
+      "url": "https://cagesidepress.com/2026/12/05/ufc-saudi-arabia-mairon-santos-snatches-akbar-abdullaevs-0-with-devastating-head-kick-ko/",
+      "source": "Cageside Press",
+      "sport": "mma",
+      "publishedAt": "2026-12-05T19:18:22+00:00",
+      "score": 1,
+      "image": {
+        "url": "https://cagesidepress.com/wp-content/uploads/2026/12/SantosAbdullaev.jpg",
+        "alt": "Article image: UFC Saudi Arabia: Mairon Santos Snatches Akbar Abdullaev’s 0 With Devastating Head Kick KO",
+        "credit": "",
+        "sourceUrl": "https://cagesidepress.com/2026/12/05/ufc-saudi-arabia-mairon-santos-snatches-akbar-abdullaevs-0-with-devastating-head-kick-ko/",
+        "kind": "publisher",
+        "checkedAt": "2026-12-07T04:16:36.813864+00:00"
+      },
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
+      "summaryQualityVersion": 3,
+      "summaryPoints": [
+        "A massive fight between rising lightweights Mairon Santos (17-1) and Akbar Abdullaev (14-0) built respectable hype leading into UFC Saudi Arabia.",
+        "Santos had won three straight since winning Season 32 of The Ultimate Fighter, including a big KO over Muhammad Naimov in his last fight.",
+        "Immediately labeled by Dana White as “one of the best prospects ever” on the Contender Series, Abdullaev’s hype is real."
+      ],
+      "firstSeenAt": "2026-12-07T04:16:36.813864+00:00",
+      "coverage": 4,
+      "alsoCoveredBy": [
+        "Bloody Elbow",
+        "MMA News",
+        "Sherdog"
+      ]
     },
     {
       "id": "0e59bcba9a40b9fbae4a",
@@ -2003,11 +2156,11 @@
       "sourceMethod": "Original official domain indexed by Bing News",
       "score": 1,
       "image": null,
-      "summaryCheckedAt": "2026-12-07T03:02:22.303027+00:00",
-      "summaryQualityVersion": 3,
       "summaryPoints": [
         "George Hardwick remains undefeated in Cage Warriors Newcastle main events after a highlight-reel body-kick knockout to close out CW 2026 on a high."
       ],
+      "summaryCheckedAt": "2026-12-07T03:02:22.303027+00:00",
+      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T01:15:46.322315+00:00",
       "coverage": 1
     },
@@ -2533,7 +2686,7 @@
         "kind": "publisher",
         "checkedAt": "2026-12-06T03:33:39.759412+00:00"
       },
-      "summaryCheckedAt": "2026-12-06T15:51:05.041029+00:00",
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-05T02:44:03.459092+00:00",
       "coverage": 1
@@ -2578,7 +2731,7 @@
         "credit": "",
         "sourceUrl": "https://www.onefc.com/features/it-gave-me-more-motivation-the-journey-that-led-tang-kai-to-became-chinas-first-male-mma-world-champion/",
         "kind": "publisher",
-        "checkedAt": "2026-12-06T03:33:39.759412+00:00"
+        "checkedAt": "2026-12-07T04:16:36.813864+00:00"
       },
       "summaryPoints": [
         "The Chinese warrior returns on the subscriber-only card this December 11.",
@@ -3013,7 +3166,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-06T15:51:05.041029+00:00",
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-05T02:44:03.459092+00:00",
       "coverage": 1,
@@ -3419,11 +3572,11 @@
         "kind": "publisher",
         "checkedAt": "2026-12-06T15:51:05.041029+00:00"
       },
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
+      "summaryQualityVersion": 3,
       "summaryPoints": [
         "The Atlantic City Boxing Hall of Fame announced his passing."
       ],
-      "summaryCheckedAt": "2026-12-06T15:51:05.041029+00:00",
-      "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T14:24:15.508488+00:00",
       "coverage": 1
     },
@@ -3443,7 +3596,7 @@
         "kind": "publisher",
         "checkedAt": "2026-12-04T14:24:15.508488+00:00"
       },
-      "summaryCheckedAt": "2026-12-06T15:51:05.041029+00:00",
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T14:24:15.508488+00:00",
       "coverage": 1,
@@ -3811,13 +3964,13 @@
         "kind": "publisher",
         "checkedAt": "2026-12-06T03:33:39.759412+00:00"
       },
-      "summaryPoints": [
-        "The UFC Saudi Arabia main card is full of competitive matchups, per the betting odds, bar one."
-      ],
-      "summaryCheckedAt": "2026-12-06T15:51:05.041029+00:00",
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-06T03:33:39.759412+00:00",
-      "coverage": 1
+      "coverage": 1,
+      "summaryPoints": [
+        "The UFC Saudi Arabia main card is full of competitive matchups, per the betting odds, bar one."
+      ]
     },
     {
       "id": "7ec3bb1494f2206ecf68",
@@ -3851,7 +4004,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-06T15:51:05.041029+00:00",
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T14:24:15.508488+00:00",
       "coverage": 1,
@@ -4235,7 +4388,7 @@
         "kind": "publisher",
         "checkedAt": "2026-12-04T01:32:15.252334+00:00"
       },
-      "summaryCheckedAt": "2026-12-06T15:51:05.041029+00:00",
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T01:32:15.252334+00:00",
       "coverage": 1
@@ -4779,7 +4932,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-06T15:51:05.041029+00:00",
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T01:32:15.252334+00:00",
       "coverage": 1,
@@ -4828,7 +4981,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-06T15:51:05.041029+00:00",
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-04T01:32:15.252334+00:00",
       "coverage": 1,
@@ -6482,7 +6635,7 @@
       "sourceMethod": "Bing News indexed MMA Junkie original",
       "timeBasis": "Bing News feed timestamp",
       "image": null,
-      "summaryCheckedAt": "2026-12-06T15:51:05.041029+00:00",
+      "summaryCheckedAt": "2026-12-07T04:16:36.813864+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-03T00:35:07.253674+00:00",
       "coverage": 1
@@ -6660,150 +6813,6 @@
       "summaryCheckedAt": "2026-12-02T14:11:44.051391+00:00",
       "summaryQualityVersion": 3,
       "firstSeenAt": "2026-12-02T14:11:44.051391+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "dd57ea32bc4db2759846",
-      "title": "Morning Report | Alex Pereira expects light heavyweight title shot if he drops back down: ‘That’s actually in my contract’",
-      "url": "https://www.mmafighting.com/ufc/524088/morning-report-alex-pereira-expects-light-heavyweight-title-shot-if-he-drops-back-down-thats-actually-in-my-contract",
-      "source": "MMA Fighting",
-      "sport": "mma",
-      "publishedAt": "2026-12-02T13:00:00+00:00",
-      "score": 3,
-      "image": {
-        "url": "https://platform.mmafighting.com/wp-content/uploads/sites/109/2026/12/gettyimages-2280660446.jpg?quality=90&strip=all&crop=0,0,100,100&w=640",
-        "alt": "Alex Pereira",
-        "credit": "Nathan Posner, Anadolu via Getty Images",
-        "sourceUrl": "https://www.mmafighting.com/ufc/524088/morning-report-alex-pereira-expects-light-heavyweight-title-shot-if-he-drops-back-down-thats-actually-in-my-contract",
-        "kind": "publisher",
-        "checkedAt": "2026-12-02T14:11:44.051391+00:00"
-      },
-      "summaryPoints": [
-        "Alex Pereira is certain he’s fighting for a UFC title one way or another in the near future.",
-        "At the moment, “Poatan” is focused on becoming the first-ever UFC fighter to become champion in three divisions.",
-        "However, this past June, he fell short of winning an interim heavyweight title when he was knocked out by Ciryl Gane at UFC White House."
-      ],
-      "summaryCheckedAt": "2026-12-02T14:11:44.051391+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-02T14:11:44.051391+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "7781f6536a9a4c71dd08",
-      "title": "Dustin Poirier draws mixed reaction from fans as he returns to sparring amid potential UFC comeback",
-      "url": "https://bloodyelbow.com/2026/12/02/dustin-poirier-draws-mixed-reaction-from-fans-as-he-returns-to-sparring-amid-potential-ufc-comeback/",
-      "source": "Bloody Elbow",
-      "sport": "mma",
-      "publishedAt": "2026-12-02T13:00:00+00:00",
-      "score": 1,
-      "image": null,
-      "summaryPoints": [
-        "Fans have given a mixed reaction to seeing Dustin Poirier back in sparring after his retirement from the UFC last year.",
-        "Last year, Dustin Poirier finally called an end to his UFC career after suffering a unanimous decision loss against Max Holloway in his home state.",
-        "And now, the former UFC interim lightweight champion has returned to sparring at American Top Team, further hinting that a return could be on the way."
-      ],
-      "summaryCheckedAt": "2026-12-02T14:11:44.051391+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-02T14:11:44.051391+00:00",
-      "coverage": 1,
-      "fighterImage": {
-        "url": "assets/img/ufc/dustin-poirier-card.webp",
-        "name": "Dustin Poirier",
-        "kind": "cached-fighter",
-        "credit": "File photo of Dustin Poirier (owner-cleared)"
-      }
-    },
-    {
-      "id": "0b16c1f94c23e431f856",
-      "title": "Cro Cop returns to MMA seven years after stroke",
-      "url": "https://www.bbc.co.uk/sport/mixed-martial-arts/articles/c893rnwdd6dro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Sport MMA",
-      "sport": "mma",
-      "publishedAt": "2026-12-02T12:44:34+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5126/live/457a0ae0-ee4b-11f1-af40-b749afbbc855.jpg",
-        "alt": "Article image: Cro Cop returns to MMA seven years after stroke",
-        "credit": "",
-        "sourceUrl": "https://www.bbc.co.uk/sport/mixed-martial-arts/articles/c893rnwdd6dro?at_medium=RSS&at_campaign=rss",
-        "kind": "publisher",
-        "checkedAt": "2026-12-06T05:44:26.142115+00:00"
-      },
-      "summaryPoints": [
-        "Former UFC star Mirko Cro Cop will return to MMA at the age of 52."
-      ],
-      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-06T05:44:26.142115+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "bb60c71c7570252e22c5",
-      "title": "Jake Paul Goes on NewsNation and Asks Trump Not to Sign the Ali Revival Act",
-      "url": "https://www.boxinginsider.com/headlines/jake-paul-asks-trump-not-to-sign-ali-revival-act/",
-      "source": "Boxing Insider",
-      "sport": "boxing",
-      "publishedAt": "2026-12-02T12:44:14+00:00",
-      "score": 0,
-      "image": {
-        "url": "https://www.boxinginsider.com/wp-content/uploads/2026/07/IMG_8455.jpeg",
-        "alt": "Article image: Jake Paul Goes on NewsNation and Asks Trump Not to Sign the Ali Revival Act",
-        "credit": "",
-        "sourceUrl": "https://www.boxinginsider.com/headlines/jake-paul-asks-trump-not-to-sign-ali-revival-act/",
-        "kind": "publisher",
-        "checkedAt": "2026-12-06T16:34:42.251872+00:00"
-      },
-      "summaryPoints": [
-        "“Look, I encourage President Trump not to sign it."
-      ],
-      "summaryCheckedAt": "2026-12-06T18:21:22.411895+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-02T14:11:44.051391+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "8fb7219f8f4298095129",
-      "title": "UFC Saudi Arabia will include rare commentary configuration amid ongoing criticism",
-      "url": "https://bloodyelbow.com/2026/12/02/ufc-saudi-arabia-will-include-rare-commentary-configuration-amid-ongoing-criticism/",
-      "source": "Bloody Elbow",
-      "sport": "mma",
-      "publishedAt": "2026-12-02T12:00:00+00:00",
-      "score": 1,
-      "image": null,
-      "summaryPoints": [
-        "A rare configuration for UFC Saudi Arabia.",
-        "Over the past few months, fans have had ongoing complaints regarding the fight night commentary and fans even signed a petition to have Daniel Cormier removed from commentary .",
-        "Amid continued criticism regarding bias and lack of research, this coming weekend in Saudi Arabia, there will only be two commentators in the booth."
-      ],
-      "summaryCheckedAt": "2026-12-02T14:11:44.051391+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-02T14:11:44.051391+00:00",
-      "coverage": 1
-    },
-    {
-      "id": "8acaa8119b1703545fdf",
-      "title": "Ali’s Grandson Returns Fire as Boxing Bill Heads to Trump’s Desk",
-      "url": "https://www.worldboxingnews.com/nico-ali-walsh-boxing-bill/",
-      "source": "World Boxing News",
-      "sport": "boxing",
-      "publishedAt": "2026-12-02T11:39:48+00:00",
-      "score": 1,
-      "image": {
-        "url": "https://www.worldboxingnews.com/wp-content/uploads/2026/12/Nico-Ali-Walsh-vs-Eduardo-Ayala.jpg",
-        "alt": "Ali’s Grandson Returns Fire as Boxing Bill Heads to Trump’s Desk",
-        "credit": "",
-        "sourceUrl": "https://www.worldboxingnews.com/nico-ali-walsh-boxing-bill/",
-        "kind": "publisher",
-        "checkedAt": "2026-12-04T14:24:15.508488+00:00"
-      },
-      "summaryPoints": [
-        "Muhammad Ali’s grandson has hit back at his critics after legislation that could fundamentally change how professional boxing operates in America cleared Congress and headed to President Donald Trump’s desk.",
-        "Nico Ali Walsh hits back at critics as the boxing bill he once opposed heads to Donald Trump's desk, with fears over fighter pay and promoter control.",
-        "Nico Ali Walsh, who initially fought against changes to the Ali Act, has defended his eventual support for the amended Muhammad Ali American Boxing Revival Act ."
-      ],
-      "summaryCheckedAt": "2026-12-02T11:56:03.697879+00:00",
-      "summaryQualityVersion": 3,
-      "firstSeenAt": "2026-12-02T11:56:03.697879+00:00",
       "coverage": 1
     }
   ],
@@ -7322,28 +7331,20 @@
     }
   ],
   "leads": {
-    "newest": "https://bloodyelbow.com/2026/12/06/demetrious-johnson-casts-doubt-on-israel-adesanya-retiring-by-revealing-off-camera-conversation/",
-    "mostCovered": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia"
+    "newest": "https://www.sherdog.com/news/news/Sean-OMalley-makes-massive-claim-about-Ian-Garry-203888",
+    "mostCovered": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya"
   },
   "deduplication": {
-    "checkedAt": "2026-12-07T03:02:22.303027+00:00",
-    "removedArticles": 55,
+    "checkedAt": "2026-12-07T04:16:36.813864+00:00",
+    "removedArticles": 48,
     "removedResultReports": 2,
     "examples": [
-      {
-        "url": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
-        "title": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
-        "source": "MMA Fighting",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
-        "reason": "same story"
-      },
       {
         "url": "https://www.mmafighting.com/ufc/524828/i-broke-my-foot-israel-adesanya-releases-first-statement-after-losing-fifth-straight-fight-at-ufc-saudi-arabia",
         "title": "‘I broke my foot’: Israel Adesanya releases first statement after losing fifth straight fight at UFC Saudi Arabia",
         "source": "MMA Fighting",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+        "keptTitle": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
         "reason": "same story"
       },
       {
@@ -7358,53 +7359,45 @@
         "url": "https://www.mmaweekly.com/news/ufc-saudi-arabia-bonuses-kopylov-cashes-in-with-main-event-win",
         "title": "UFC Saudi Arabia bonuses: Kopylov cashes in with main event win",
         "source": "MMA Weekly",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+        "keptTitle": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
         "reason": "same story"
       },
       {
         "url": "https://www.mmafighting.com/ufc/524805/ufc-saudi-arabia-post-fight-show-reaction-to-israel-adesanyas-fifth-straight-loss-ian-machado-garrys-big-finish",
         "title": "UFC Saudi Arabia post-fight show: Reaction to Israel Adesanya’s fifth straight loss, Ian Machado Garry’s big finish",
         "source": "MMA Fighting",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+        "keptTitle": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
         "reason": "same story"
       },
       {
         "url": "https://cagesidepress.com/2026/12/05/kopylov-garry-lead-post-fight-bonuses-ufc-saudi-arabia/",
         "title": "Kopylov, Garry Lead Post-Fight Bonuses at UFC Saudi Arabia",
         "source": "Cageside Press",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+        "keptTitle": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
         "reason": "same story"
       },
       {
         "url": "https://www.mmaweekly.com/news/ufc-saudi-arabia-adesanya-vs-kopylov-post-fight-press-conference",
         "title": "UFC Saudi Arabia: Adesanya vs. Kopylov Post-Fight Press Conference",
         "source": "MMA Weekly",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+        "keptTitle": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
         "reason": "same story"
       },
       {
         "url": "https://cagesidepress.com/2026/12/05/ufc-saudi-arabia-roman-kopylov-looks-strong-on-short-notice-beats-ex-champ-adesanya-soundly/",
         "title": "UFC Saudi Arabia: Roman Kopylov Looks Strong on Short Notice, Beats Ex-Champ Adesanya Soundly",
         "source": "Cageside Press",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+        "keptTitle": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
         "reason": "same story"
       },
       {
         "url": "https://cagesidepress.com/2026/12/05/ufc-saudi-arabia-ian-machado-garry-overcomes-stifling-wrestling-puts-away-yaroslav-amosov/",
         "title": "UFC Saudi Arabia: Ian Machado Garry Overcomes Stifling Wrestling, Puts Away Yaroslav Amosov",
-        "source": "Cageside Press",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
-        "reason": "same story"
-      },
-      {
-        "url": "https://cagesidepress.com/2026/12/05/ufc-saudi-arabia-mairon-santos-snatches-akbar-abdullaevs-0-with-devastating-head-kick-ko/",
-        "title": "UFC Saudi Arabia: Mairon Santos Snatches Akbar Abdullaev’s 0 With Devastating Head Kick KO",
         "source": "Cageside Press",
         "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
         "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
@@ -7438,30 +7431,22 @@
         "url": "https://www.mmaweekly.com/news/roman-kopylov-decisions-israel-adesanya-in-saudi-arabia",
         "title": "Roman Kopylov decisions Israel Adesanya in Saudi Arabia",
         "source": "MMA Weekly",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+        "keptTitle": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
         "reason": "same story"
       },
       {
         "url": "https://www.mmaweekly.com/news/ufc-saudi-arabia-highlights-israel-adesanya-vs-roman-kopylov",
         "title": "UFC Saudi Arabia Highlights: Israel Adesanya vs Roman Kopylov",
         "source": "MMA Weekly",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+        "keptTitle": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
         "reason": "same story"
       },
       {
         "url": "https://www.mmaweekly.com/news/ufc-saudi-arabia-highlights-ian-machado-garry-vs-yaroslav-amosov",
         "title": "UFC Saudi Arabia Highlights: Ian Machado Garry vs Yaroslav Amosov",
         "source": "MMA Weekly",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
-        "reason": "same story"
-      },
-      {
-        "url": "https://www.sherdog.com/news/news/UFC-Saudi-Arabia-bonuses-Ian-Garry-3-more-earn-36100000-203867",
-        "title": "UFC Saudi Arabia bonuses: Ian Garry, 3 more earn $100,000",
-        "source": "Sherdog",
         "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
         "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
         "reason": "same story"
@@ -7518,16 +7503,16 @@
         "url": "https://www.mmanews.com/article/israel-adesanya-fifth-straight-loss-retirement-talk",
         "title": "Israel Adesanya Drops Fifth Straight As Retirement Questions Grow After UFC Saudi Arabia",
         "source": "MMA News",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+        "keptTitle": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
         "reason": "same story"
       },
       {
         "url": "https://www.mmanews.com/article/mairon-santos-brutal-head-kick-ko-ufc-saudi-arabia",
         "title": "Mairon Santos Delivers Brutal Head Kick KO at UFC Saudi Arabia",
         "source": "MMA News",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://cagesidepress.com/2026/12/05/ufc-saudi-arabia-mairon-santos-snatches-akbar-abdullaevs-0-with-devastating-head-kick-ko/",
+        "keptTitle": "UFC Saudi Arabia: Mairon Santos Snatches Akbar Abdullaev’s 0 With Devastating Head Kick KO",
         "reason": "same story"
       },
       {
@@ -7542,24 +7527,24 @@
         "url": "https://www.sherdog.com/news/news/Mairon-Santos-drilled-the-head-kick-that-ended-a-prospects-unbeaten-run-203879",
         "title": "Mairon Santos drilled the head kick that ended a prospect's unbeaten run",
         "source": "Sherdog",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://cagesidepress.com/2026/12/05/ufc-saudi-arabia-mairon-santos-snatches-akbar-abdullaevs-0-with-devastating-head-kick-ko/",
+        "keptTitle": "UFC Saudi Arabia: Mairon Santos Snatches Akbar Abdullaev’s 0 With Devastating Head Kick KO",
         "reason": "same story"
       },
       {
         "url": "https://www.bbc.co.uk/sport/mixed-martial-arts/articles/cq99ejkkm1y9o?at_medium=RSS&at_campaign=rss",
         "title": "Stand-in Kopylov beats Adesanya with two days' notice",
         "source": "BBC Sport MMA",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+        "keptTitle": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
         "reason": "same story"
       },
       {
         "url": "https://www.mmanews.com/article/roman-kopylov-short-notice-win-israel-adesanya",
         "title": "Roman Kopylov Gets Short-Notice Win Over Israel Adesanya",
         "source": "MMA News",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+        "keptTitle": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
         "reason": "same story"
       },
       {
@@ -7630,8 +7615,8 @@
         "url": "https://bloodyelbow.com/2026/12/06/ex-ufc-double-champion-who-was-in-the-same-boat-tells-israel-adesanya-to-join-him-in-retirement/",
         "title": "Ex-UFC double champion who was in ‘the same boat’ tells Israel Adesanya to join him in retirement",
         "source": "Bloody Elbow",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://www.mmafighting.com/ufc/524806/roman-kopylov-wants-to-duplicate-2026-success-in-2027-potentially-fight-for-title-soon-after-beating-israel-adesanya",
+        "keptTitle": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya",
         "reason": "same story"
       },
       {
@@ -7646,8 +7631,8 @@
         "url": "https://bloodyelbow.com/2026/12/06/akbar-abdullaev-reveals-plan-after-suffering-brutal-ko-loss-in-ufc-saudi-arabia-debut/",
         "title": "Akbar Abdullaev reveals plan after suffering brutal KO loss in UFC Saudi Arabia debut",
         "source": "Bloody Elbow",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+        "keptUrl": "https://cagesidepress.com/2026/12/05/ufc-saudi-arabia-mairon-santos-snatches-akbar-abdullaevs-0-with-devastating-head-kick-ko/",
+        "keptTitle": "UFC Saudi Arabia: Mairon Santos Snatches Akbar Abdullaev’s 0 With Devastating Head Kick KO",
         "reason": "same story"
       },
       {
@@ -7723,38 +7708,6 @@
         "reason": "same story"
       },
       {
-        "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/06/akbar-abdullaev-considering-featherweight-ufc-saudi-arabia/93115559007/",
-        "title": "Akbar Abdullaev considering featherweight drop after UFC Saudi Arabia KO",
-        "source": "MMA Junkie",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
-        "reason": "same story"
-      },
-      {
-        "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/06/ufc-335-diego-lopes-make-bmf-title-great-again-charles-oliveira/93116623007/",
-        "title": "Diego Lopes reacts to Charles Oliveira's cut before UFC 335, aims to 'make BMF great again'",
-        "source": "MMA Junkie",
-        "keptUrl": "https://www.mmafighting.com/ufc/524627/king-green-vs-jared-gordon-and-another-short-notice-fight-added-to-ufc-335",
-        "keptTitle": "UFC 335: King Green return among late additions to Charles Oliveira vs. Diego Lopes fight card",
-        "reason": "same story"
-      },
-      {
-        "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/06/israel-adesanya-issues-statement-following-fifth-consecutive-ufc-loss/93114631007/",
-        "title": "Israel Adesanya issues statement following fifth consecutive UFC loss",
-        "source": "MMA Junkie",
-        "keptUrl": "https://www.mmafighting.com/ufc/524694/ian-ducks-no-fades-islam-makhachev-pros-react-to-ian-machado-garrys-knockout-win-at-ufc-saudi-arabia",
-        "keptTitle": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
-        "reason": "same story"
-      },
-      {
-        "url": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/06/demetrious-johnson-reacts-israel-adesanya-ufc-saudi-arabia-loss/93117593007/",
-        "title": "Demetrious Johnson: 'Hard to watch' Israel Adesanya get 'beat up' at UFC Saudi Arabia",
-        "source": "MMA Junkie",
-        "keptUrl": "https://bloodyelbow.com/2026/12/06/demetrious-johnson-casts-doubt-on-israel-adesanya-retiring-by-revealing-off-camera-conversation/",
-        "keptTitle": "Demetrious Johnson casts doubt on Israel Adesanya retiring by revealing off-camera conversation",
-        "reason": "same story"
-      },
-      {
         "url": "https://www.theguardian.com/sport/2026/nov/27/tyson-fury-cleared-fight-anthony-joshua-mental-health-concerns-allayed-boxing",
         "title": "Tyson Fury cleared to fight Anthony Joshua after mental health concerns allayed",
         "source": "The Guardian Boxing",
@@ -7807,6 +7760,11 @@
         },
         {
           "sport": "mma",
+          "a": "Paulo Costa reacts to ‘broken’ ex-rival Israel Adesanya losing to someone he beat in the UFC",
+          "b": "Roman Kopylov wants to duplicate 2026 success in 2027, ‘potentially’ fight for title soon after beating Israel Adesanya"
+        },
+        {
+          "sport": "mma",
           "a": "Josh Hokit makes peace with Alex Pereira until after UFC 335 but promises ‘I’m going to take everything from him’",
           "b": "Kamaru Usman doubts Alex Pereira’s backup plan for 2027 if he loses again at UFC 335"
         },
@@ -7833,7 +7791,17 @@
         {
           "sport": "mma",
           "a": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
+          "b": "UFC Saudi Arabia: Mairon Santos Snatches Akbar Abdullaev’s 0 With Devastating Head Kick KO"
+        },
+        {
+          "sport": "mma",
+          "a": "‘Ian ducks no fades’: Islam Makhachev, pros react to Ian Machado Garry’s knockout win at UFC Saudi Arabia",
           "b": "UFC Saudi Arabia: Junyong Park Uses Relentless Wrestling and Pressure to Grab 10th UFC Win"
+        },
+        {
+          "sport": "mma",
+          "a": "UFC Saudi Arabia: Crowd Doesn’t Love It, but Luke Riley Stays Unbeaten Against Gabriel Santos",
+          "b": "UFC Saudi Arabia: Mairon Santos Snatches Akbar Abdullaev’s 0 With Devastating Head Kick KO"
         },
         {
           "sport": "mma",
@@ -7874,24 +7842,9 @@
           "sport": "mma",
           "a": "Israel Adesanya ‘a lot happier’ in his new training camp ahead of UFC Saudi Arabia: ‘I know it’s working’",
           "b": "Between the Links: UFC Saudi Arabia, Israel Adesanya, Arman Tsarukyan vs. Henry Cejudo, more"
-        },
-        {
-          "sport": "mma",
-          "a": "Israel Adesanya reacts to last-minute UFC Saudi Arabia opponent change",
-          "b": "Between the Links: UFC Saudi Arabia, Israel Adesanya, Arman Tsarukyan vs. Henry Cejudo, more"
-        },
-        {
-          "sport": "mma",
-          "a": "Demetrious Johnson angers Josh Hokit after favouring controversial fight over UFC 334 title clash",
-          "b": "Alex Pereira finally reveals why he buried the hatchet with Josh Hokit backstage at UFC 334"
-        },
-        {
-          "sport": "boxing",
-          "a": "BKB Bare Knuckle Boxing closes out biggest year yet with three title fights at BKB 63 at Foxwoods",
-          "b": "Aaron Chalmers eyes BKB title after bare-knuckle boxing revitalizes career"
         }
       ],
-      "possibleDuplicateCount": 20
+      "possibleDuplicateCount": 23
     }
   }
 }

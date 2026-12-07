@@ -113,6 +113,13 @@ assert.strictEqual(F.cardOf({ publisher: 'UFC', title: 'Every Knockout & Submiss
 assert.strictEqual(F.cardOf({ publisher: 'UFC', title: 'Sergei Pavlovich vs Tallison Teixeira | FULL FIGHT | UFC 335' }).key, 'ufc335');
 assert.strictEqual(F.cardOf({ publisher: 'UFC', title: 'Alex Pereira vs Sean Strickland | FULL FIGHT' }), null, 'no card named, no card');
 assert.strictEqual(F.cardOf({ publisher: 'PFL', title: 'A vs B | UFC 335' }), null, 'only UFC uploads make UFC cards');
+assert.strictEqual(F.cardOf({ publisher: 'UFC on Paramount+', title: 'Mairon Santos head kick KO of Akbar Abdullaev | UFC Saudi Arabia' }).name, 'UFC Saudi Arabia', "UFC's broadcaster channel counts as UFC");
+{
+ const sat=[{ publisher: 'UFC', title: 'CLEAN FINISH FOR BRENER #ufcsaudiarabia', kind: 'KO / TKO', isFinish: true, date: '2026-12-05', url: 'https://www.youtube.com/watch?v=aaaaaaaaaaa' },
+  { publisher: 'UFC on Paramount+', title: 'Mairon Santos head kick KO of Akbar Abdullaev | UFC Saudi Arabia', kind: 'KO / TKO', isFinish: true, pinned: true, date: '2026-12-05', url: 'https://www.youtube.com/watch?v=2YSGIg1bh8U' }];
+ const card=F.ufcCards(sat, Date.parse('2026-12-07T00:00:00Z'))[0];
+ assert.strictEqual(card && card.finishes[0].pinned, true, 'an owner-pinned finish leads its card');
+}
 const cards = F.ufcCards(F.pool(feedData, 'mma', now, { shorts: true }), now);
 assert.deepStrictEqual(cards.map(c => c.name), ['UFC Saudi Arabia', 'UFC 335'], 'newest card first; the card title takes the full name; cards older than 14 days drop');
 assert.deepStrictEqual(cards[0].finishes.map(v => v.title), ['CLEAN FINISH FOR BRENER #ufcsaudiarabia', 'Uran Satybaldiev with the finish! #ufcsaudiarabia'], 'reactions and non-finishes are not finish tiles');
