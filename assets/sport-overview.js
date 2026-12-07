@@ -209,7 +209,7 @@
       ? '<figure class="sov-poster is-' + poster.orient + '"><img class="sov-poster-bg" src="' + poster.src + '" alt="" aria-hidden="true"><img class="sov-poster-img" src="' + poster.src + '" alt="' +
         h.esc(poster.alt) + '" loading="eager" decoding="async"' +
         (poster.width && poster.height ? ' width="' + Number(poster.width) + '" height="' + Number(poster.height) + '"' : '') + '>' +
-        (poster.credit ? '<figcaption>' + h.esc(poster.credit) + '</figcaption>' : '') + '</figure>'
+        '</figure>'
       : (pics.length ? '<div class="sov-cast">' + names.filter(n => cutoutURL(n, ctx.cutouts)).map(n => stdPic(h, n, ctx.cutouts, 'l')).join('') + '</div>' : '');
     // With a poster: poster on top, edge to edge, details below (owner, 25 Nov 2026). Otherwise as before.
     const isPoster = art.startsWith('<figure');

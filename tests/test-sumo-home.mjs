@@ -110,13 +110,13 @@ test('action photos: every entry has both copies on disk, a credit, a licence an
   }
 });
 
-test('arena hero: the champion photo fills the band, credited; no cut-out badge', () => {
+test('arena hero: the champion photo fills the band, no visible credit (owner, 7 Dec 2026); no cut-out badge', () => {
   const c = home.headline.champion;
   const html = renderHome(home, { e: esc, head: () => '', cutout: () => 'assets/x.webp', action: actionOf });
   if (!actionOf(c.id)) return;
   assert.match(html, /class="shome-hero is-photo"/);
   assert.ok(html.includes(actionReg[String(c.id)].small));
-  assert.match(html, /class="shome-credit"[^>]*>Photo: /);
+  assert.doesNotMatch(html, /shome-credit|Photo: /);
   assert.doesNotMatch(html, /shome-cup/);
 });
 

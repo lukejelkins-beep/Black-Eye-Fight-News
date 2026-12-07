@@ -25,12 +25,6 @@ window.UpcomingCards=(()=>{
   const src=item?.photo||'';
   return /^https:\/\//.test(src)?src:'';
  }
- function photoAttribution(name){
-  const fighters=registry();
-  const item=fighters[name]||Object.entries(fighters).find(([k])=>k.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()===name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase())?.[1];
-  if(!item?.credit||!item?.source||!item?.license||!item?.licenseUrl)return '';
-  return '<small class="upcoming-photo-credit"><a href="'+href(item.source)+'" target="_blank" rel="noopener noreferrer">Photo: '+esc(item.credit)+'</a> · <a href="'+href(item.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(item.license)+'</a></small>';
- }
  function initials(name){
   return String(name||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0].toUpperCase()).join('')||'?';
  }
@@ -71,7 +65,7 @@ window.UpcomingCards=(()=>{
   const detail=record?'<span class="upcoming-fighter-record" aria-label="Professional record '+esc(record)+'">'+esc(record)+'</span>':
    '<span class="upcoming-fighter-record is-unverified">Record not verified</span>';
   return '<div class="result-contender result-contender-'+(right?'right':'left')+'">'+(!right?stdSlot(name,e):'')+
-   '<div class="result-contender-info"><strong>'+esc(name)+(labels.local?' '+labels.local:'')+(labels.rankLabel?' '+labels.rankLabel:'')+'</strong>'+detail+labels.tier+photoAttribution(name)+'</div>'+(right?stdSlot(name,e):'')+'</div>';
+   '<div class="result-contender-info"><strong>'+esc(name)+(labels.local?' '+labels.local:'')+(labels.rankLabel?' '+labels.rankLabel:'')+'</strong>'+detail+labels.tier+'</div>'+(right?stdSlot(name,e):'')+'</div>';
  }
  function flag(code,side){
   const c=String(code||'').toLowerCase();

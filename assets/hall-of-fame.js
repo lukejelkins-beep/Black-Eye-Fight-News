@@ -67,7 +67,7 @@
   const t=titles(e.facts);
   const pic=has(e.slug),act=actionFor(e.slug);
   return '<li class="hof-card'+(pic?"":" is-nopic")+(act?" has-action":"")+'">'+
-   (act?'<a class="hof-card-action" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(act.src)+'" width="'+(act.width|0)+'" height="'+(act.height|0)+'" alt="" style="object-position:'+esc(act.focus||"50% 30%")+'" loading="lazy" decoding="async"><small class="hof-credit">Photo: '+esc(act.credit||"UFC")+"</small></a>":"")+(pic?'<a class="hof-card-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"s","hof-card-face")+'</a>':"")+
+   (act?'<a class="hof-card-action" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(act.src)+'" width="'+(act.width|0)+'" height="'+(act.height|0)+'" alt="" style="object-position:'+esc(act.focus||"50% 30%")+'" loading="lazy" decoding="async"></a>':"")+(pic?'<a class="hof-card-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"s","hof-card-face")+'</a>':"")+
    '<div class="hof-card-body"><span class="hof-card-rank">'+e.rank+'</span>'+
    '<a class="hof-card-name" href="'+url(e.slug)+'">'+esc(e.name)+belt(e)+'</a>'+
    '<span class="fh-meta">'+esc(e.division||"")+" · "+esc(era(e))+' · <span class="hof-rec">'+esc(e.facts.ufcRecord.replace("-","–"))+' UFC</span></span>'+
@@ -113,7 +113,7 @@
    '<figcaption class="hof-feat-body"><span class="hof-feat-tag">'+esc(tag)+'</span><a class="hof-feat-name" href="'+url(f.slug)+'">'+esc(f.name)+"</a>"+
    '<span class="hof-feat-stats">'+stat(n1(f.score),"career score")+(f.reigns?stat(f.defences,f.defences===1?"title defence":"title defences")+stat(fmt(f.days),"days as champion"):"")+
    stat(esc(String(f.ufcRecord).replace("-","–")),"UFC record")+"</span>"+
-   '<small class="hof-credit">'+esc(f.caption?f.caption+". ":"")+"Photo: "+esc(f.credit||"UFC")+"</small></figcaption></figure>";
+   (f.caption?'<small class="hof-caption">'+esc(f.caption)+"</small>":"")+"</figcaption></figure>";
  }
  function befnHTML(g){
   const d=st.data;

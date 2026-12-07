@@ -70,7 +70,8 @@ assert(/nwa-card-img is-rikishi"><img src="assets\/sumo-photos\/head\/jsa-1\.web
 assert(/<article class="nwa-row" data-sport="sumo" data-url="https:\/\/example\.com\/c">/.test(html), 'a story with no rikishi is a text row');
 assert(html.includes('From Japan, headlines translated by DeepL'), 'translation credited in the head');
 assert.equal((html.match(/class="nwa-translated"/g) || []).length, 3, 'every story says translated');
-assert(html.includes('Rikishi photos © Japan Sumo Association') && html.includes('href="sumo-photo-credits.html"'), 'JSA credit and the credits page');
+// Owner, 7 Dec 2026: no visible photo source line; the credits page is linked from the footer.
+assert(!html.includes('Rikishi photos ©'), 'no visible JSA credit line');
 assert(!html.includes('Sumo news from Japan'), 'no old text box on the Sumo view');
 assert(!/src="#"/.test(html), 'no image without a vetted path');
 

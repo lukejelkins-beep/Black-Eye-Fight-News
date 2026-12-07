@@ -126,7 +126,7 @@
 .hof-feat-stats{display:flex;flex-wrap:wrap;gap:12px 24px}
 .hof-feat-stat{display:flex;flex-direction:column;font-size:12px;color:#bec5cc}
 .hof-feat-stat b{font:700 32px/1 Oswald,sans-serif;color:#fff}
-.hof-credit{font-size:12px;color:#bec5cc}
+.hof-caption{font-size:12px;color:#bec5cc}
 @media(min-width:900px){
  .hof-feat img{aspect-ratio:21/9}
  .hof-feat-body{position:absolute;left:0;right:0;bottom:0;padding:48px 24px 20px;
@@ -140,4 +140,3 @@
 .hof-card-action{grid-column:1/-1;position:relative;display:block;margin:-12px -12px 0 0;background:var(--fh-ink)}
 .hof-card.is-nopic .hof-card-action{margin-left:-12px}
 .hof-card-action img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.hof-card-action .hof-credit{position:absolute;right:8px;bottom:6px;color:#fff;background:rgba(20,24,28,.7);padding:2px 6px;border-radius:4px}

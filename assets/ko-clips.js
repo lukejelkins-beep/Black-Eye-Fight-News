@@ -14,7 +14,7 @@
  * The figure wires itself as soon as it is in the page (a MutationObserver here), so there is nothing else to call.
  * Other lookups: BEFNKoClips.all() (both kinds), knockouts(), submissions(), forFighter(slugOrName) (the finishes they won,
  * newest first), techniques('ko'|'sub'). isSub(clip) tells the two apart.
- * html(clip, {caption:false}) drops the caption, {credit:false} the "Footage: UFC" line when a section credits it once.
+ * html(clip, {caption:false}) drops the caption. Footage sources are kept in the clip register, not shown (owner, 7 Dec 2026).
  *
  * Placements: the fighter profile's Overview ("Knockouts" and "Submissions", into [data-befn-ko-slot], from fighter-profile-a.js)
  * and the UFC Analysis page ("Classic knockouts" and "Classic submissions" by technique, into [data-ko-techniques], from
@@ -78,7 +78,7 @@
      ' aria-label="'+esc(title(c)+', '+c.method+(c.event?', '+eventShort(c.event):''))+'"></video>'+
     '<button type="button" class="befn-ko-play" data-ko-name="'+esc(title(c))+'" data-ko-what="'+what+'" aria-label="Play the '+what+': '+esc(title(c))+'"><i aria-hidden="true"></i></button>'+
    '</div>'+
-   (o.caption===false?'':'<figcaption><b>'+esc(name)+'</b><small>'+esc(detail(c))+'</small>'+(o.credit===false?'':'<small class="befn-ko-credit">Footage: UFC</small>')+'</figcaption>')+
+   (o.caption===false?'':'<figcaption><b>'+esc(name)+'</b><small>'+esc(detail(c))+'</small>'+'</figcaption>')+
    '</figure>';
  }
 
@@ -127,7 +127,7 @@
   if(!list.length)return '';
   return '<section class="befn-pa-sec befn-ko-sec" aria-label="'+label+'"><h3>'+(list.length===1?one:many)+
    ' <small>from the UFC\'s highlight reels</small></h3><div class="befn-ko-grid'+(list.length===1?' is-one':'')+'">'+
-   list.map(c=>html(c,{who:'opponent',credit:false})).join('')+'</div><p class="befn-ko-foot">Footage: UFC</p></section>';
+   list.map(c=>html(c,{who:'opponent',credit:false})).join('')+'</div></section>';
  }
  function decorateProfile(dialog){
   const slot=dialog&&dialog.querySelector('[data-befn-ko-slot]');
@@ -155,7 +155,7 @@
     (x.id===g.id?' class="is-on"':'')+'>'+esc(x.label)+' <span>'+x.clips.length+'</span></button>').join('')+'</div>'+
    '<div class="befn-ko-grid">'+list.map(c=>html(c,{credit:false})).join('')+'</div>'+
    (g.clips.length>SHOW&&!more?'<button type="button" class="befn-ko-more" data-ko-more="'+g.id+'">Show all '+g.clips.length+'</button>':'')+
-   '<p class="befn-ko-foot">Footage: UFC</p></section>';
+   '</section>';
  }
  function fillTechniques(scope){
   const host=scope&&scope.querySelector('[data-ko-techniques]');

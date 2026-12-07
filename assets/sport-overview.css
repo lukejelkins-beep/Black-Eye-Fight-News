@@ -35,7 +35,6 @@
 #main .sov-poster.is-landscape .sov-poster-img{width:100%;max-height:none}
 #main .sov-poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(transparent,var(--dark));pointer-events:none}
 /* The credit sits under the poster, not on it: on top it covered the poster's own logos (MMA panel, 29 Nov 2026). */
-#main .sov-poster figcaption{position:relative;z-index:1;flex:0 0 100%;text-align:right;padding:4px 12px 6px;font-size:11px;line-height:1.3;color:#c6cbcf}
 /* blocks */
 #main .sov-blk{padding-top:32px}
 #main .sov-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
@@ -87,7 +86,7 @@
  #main .sov-next{padding:10px 14px 10px 18px}#main .sov-last{margin-top:8px}#main .sov-hero{margin-top:12px}
  #main .sov-hero{grid-template-columns:1fr;padding:0 16px;min-height:0;gap:0}
  #main .sov-cast{height:200px;margin-top:4px}#main .sov-cast img{margin:0 -16px}
- #main .sov-hero.has-poster{padding:0}#main .sov-hero.has-poster .sov-hero-copy{padding:14px 16px 20px}#main .sov-poster-img{width:100%;max-height:none}#main .sov-poster figcaption{padding:4px 8px 6px}
+ #main .sov-hero.has-poster{padding:0}#main .sov-hero.has-poster .sov-hero-copy{padding:14px 16px 20px}#main .sov-poster-img{width:100%;max-height:none}
  #main .sov-hero-copy{padding:16px 0 8px}#main .sov-hero h1,#main .sov-hero h2.sov-hero-t{font-size:24px}
  #main .sov-grid2,#main .sov-ups,#main .sov-news{grid-template-columns:1fr}
  #main .sov-chs,#main .sov-exp{grid-template-columns:1fr 1fr}
