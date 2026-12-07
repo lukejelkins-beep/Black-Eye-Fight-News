@@ -23,6 +23,7 @@ FILM=ROOT/'data/fight-film.json'
 RESULTS=ROOT/'data/results.json'
 CLIPS=ROOT/'data/ufc-finish-clips.json'
 METRICS=ROOT/'data/ufc-postfight-metrics.json'
+PINNED=ROOT/'data/fight-film-pinned.json'
 ATOM={'a':'http://www.w3.org/2005/Atom','yt':'http://www.youtube.com/xml/schemas/2015'}
 CHANNELS=[
  ('DAZN Boxing','UCurvRE5fGcdUgCYWgh-BDsg','boxing','Boxing'),
@@ -229,6 +230,7 @@ def parse_youtube_data_api(payload,video_id):
    if re.match(r'^https://(?:i\.ytimg\.com|img\.youtube\.com)/vi/'+re.escape(video_id)+r'/[^?#]+',url):
     out={'thumbnail':url,'auAvailable':True,'auVerification':'youtube-api-region-restriction'}
     if snippet.get('publishedAt'):out['publishedAt']=str(snippet['publishedAt'])[:10]
+    if snippet.get('channelTitle'):out['channel']=str(snippet['channelTitle'])
     return out
  return None
 
@@ -298,6 +300,7 @@ def parse_australian_player(html,video_id):
  out={'thumbnail':preferred['url'],'auAvailable':True,'auVerification':'youtube-country-metadata'}
  published=str(micro.get('publishDate') or micro.get('uploadDate') or '')[:10]
  if re.fullmatch(r'\d{4}-\d{2}-\d{2}',published):out['publishedAt']=published
+ if details.get('author'):out['channel']=str(details['author'])
  return out
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -419,6 +422,24 @@ def curated_official_video(video):
   return valid and 0<=age<=21
  except (TypeError,ValueError,KeyError):return False
 
+def pinned_videos(pinned,today):
+ """Owner-supplied links (data/fight-film-pinned.json), as candidates for the AU check, for 21 days after the fight."""
+ out=[]
+ for p in (pinned or {}).get('pinned') or []:
+  m=re.fullmatch(r'https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})',str(p.get('url','')))
+  try:age=(today-dt.date.fromisoformat(str(p.get('date','')))).days
+  except ValueError:continue
+  if not m or not 0<=age<=21 or not p.get('title'):continue
+  kind=p.get('kind') or 'Highlights'
+  out.append({'id':'yt-'+m.group(1),'category':'combat','discipline':'MMA','title':p['title'],'url':p['url'],
+   'thumbnail':'https://i.ytimg.com/vi/'+m.group(1)+'/hqdefault.jpg','publisher':'','date':p['date'],'verified':True,'kind':kind,
+   'isFinish':kind!='Highlights','source':'Owner-supplied link','pinned':True})
+ return out
+def publisher_from_check(v):
+ """A pinned clip shows the channel YouTube reports for it; without one it is dropped."""
+ if not v.get('pinned'):return v
+ if not v.get('channel'):return None
+ return {**v,'publisher':'UFC' if v['channel'] in ('UFC','UFC - Ultimate Fighting Championship') else v['channel']}
 def date_from_check(v,today):
  """An undated search Short takes its date from the AU check; without one, or older than 21 days, it is dropped."""
  if not v.get('needsDate'):return v
@@ -501,7 +522,7 @@ def fetch_search(channel_id,query):
  request=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36','Accept-Language':'en-AU,en;q=0.9'})
  with urllib.request.urlopen(request,timeout=15) as res:return res.read(4500000).decode('utf-8','replace')
 
-def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shorts=True,search=fetch_search,searches=True,extra=()):
+def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shorts=True,search=fetch_search,searches=True,extra=(),pinned=None):
  today=today or dt.datetime.now(dt.timezone.utc).date()
  now=dt.datetime.now(dt.timezone.utc)
  candidates=[];fail=[]
@@ -529,6 +550,7 @@ def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shor
    print('Finish search delayed:',publisher,type(exc).__name__,str(exc)[:80],file=sys.stderr)
  # Clips already in the feed stay playable only while their Australian check is under 48 h old, and they drop out of a channel's newest uploads within hours,
  # so re-check every YouTube clip from the last 21 days (each at most every 6 h).
+ candidates.extend(pinned_videos(pinned,today))
  for v in known.values():
   try:recent=0<=(today-dt.date.fromisoformat(v.get('date',''))).days<=21
   except ValueError:recent=False
@@ -547,7 +569,7 @@ def refresh(film,results,fetch=fetch_feed,today=None,verify=verify_au,check_shor
   with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
    for v in pool.map(verify,to_check):
     if v:verified.append(v)
- verified=[dated for v in verified if (dated:=date_from_check(v,today))]
+ verified=[out for v in verified if (dated:=date_from_check(v,today)) and (out:=publisher_from_check(dated))]
  added,matched=merge_video(film,results,verified)
  if check_shorts:mark_shorts(film.get('videos',[]))
  if added or matched or any(known.get(v['id'])!=v for v in verified):
@@ -624,7 +646,9 @@ if __name__=='__main__':
  except (OSError,ValueError):extra=[]
  now=dt.datetime.now(dt.timezone.utc)
  due=searches_due(now,film.get('searchedAt'))
- refresh(film,results,searches=due,extra=extra)
+ try:pinned=json.loads(PINNED.read_text())
+ except (OSError,ValueError):pinned=None
+ refresh(film,results,searches=due,extra=extra,pinned=pinned)
  if due:film['searchedAt']=now.isoformat(timespec='seconds').replace('+00:00','Z')
  if json.dumps((film,results),sort_keys=True,ensure_ascii=False)!=before:
   FILM.write_text(json.dumps(film,ensure_ascii=False,indent=2)+'\n')
