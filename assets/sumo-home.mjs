@@ -17,7 +17,6 @@ const head = (h, title, link, sub) => '<div class="shome-head"><h2>' + h.e(title
 const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 /* An arena photograph (h.action): small and large copies, cropped by CSS around its focus point. */
 const pic = (h, p, cls, alt, sizes, load = 'lazy') => '<img class="' + cls + '" src="' + h.e(p.small) + '" srcset="' + h.e(p.small) + ' 640w, ' + h.e(p.large) + ' 1280w" sizes="' + h.e(sizes) + '" style="object-position:' + h.e(p.focus) + '" alt="' + h.e(alt) + '" loading="' + load + '" decoding="async">';
-const credit = (h, p) => '<a class="shome-credit" href="' + h.e(p.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Photo: ' + h.e(p.credit) + ' · ' + h.e(p.license) + '</a>';
 
 function hero(h, d) {
   const H = d.headline, c = H.champion;
@@ -42,7 +41,7 @@ function hero(h, d) {
   /* Arena hero (owner, 6 Dec 2026): the champion's full-body arena photograph fills the band and the
      story sits over it. Without one, the cut-out beside the story as before. */
   const photo = d.finished && c && h.action ? h.action(c.id) : null;
-  if (photo) return '<section class="shome-hero is-photo">' + pic(h, photo, 'shome-hero-bg', plainRank(c.rank) + ' ' + c.name, '(max-width: 760px) 100vw, 1200px', 'eager') + copy + credit(h, photo) + '</section>';
+  if (photo) return '<section class="shome-hero is-photo">' + pic(h, photo, 'shome-hero-bg', plainRank(c.rank) + ' ' + c.name, '(max-width: 760px) 100vw, 1200px', 'eager') + copy + '</section>';
   return '<section class="shome-hero">' + copy +
     (c && d.finished && h.cutout(c.id) ? '<div class="shome-hero-photo"><img src="' + h.e(h.cutout(c.id)) + '" alt="' + h.e(c.name) + '"><span class="shome-cup">Makuuchi champion</span></div>' : '') + '</section>';
 }
