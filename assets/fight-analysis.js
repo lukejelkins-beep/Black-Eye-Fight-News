@@ -346,8 +346,16 @@
     const hubDiv = d => String(d || '').toLowerCase().replace(/[\u2019']/g, '').replace(/^women?s\s+/, 'womens-').replace(/\s+/g, '-');
     /* Owner, 1 Dec 2026: every champion's standard head-and-shoulders cut-out at 96x120 (the belt shows in Honours); a
        champion without one leaves the space empty. */
+    /* A full-body cut-out is for the big carousel; at 96x120 it reads as a tiny figure, so the strip keeps the standard
+       head-and-shoulders cut-out (PR #786 browser check, 7 Dec 2026). */
+    const Std = root.BEFNCutoutStd;
+    const stripFigure = s => {
+      if (s.figure.kind !== 'full') return s.figure;
+      const u = Std ? Std.first(['ufc', 'boxing', 'champion'], slug(s.name), 'l') : '';
+      return u ? { kind: 'cut', url: u } : { kind: 'none', url: '' };
+    };
     const tile = (s, i) => {
-      const f = s.figure, pic = f.kind === 'none' ? '' : '<img class="befn-std befn-std-s" src="' + esc(f.kind === 'cut' ? f.url.replace(/\.webp$/, '-sm.webp') : f.url) + '" alt="" width="96" height="120" ' + (i < 4 ? '' : 'loading="lazy" ') + 'decoding="async" onerror="this.remove()">';
+      const f = stripFigure(s), pic = f.kind === 'none' ? '' : '<img class="befn-std befn-std-s" src="' + esc(f.kind === 'cut' ? f.url.replace(/\.webp$/, '-sm.webp') : f.url) + '" alt="" width="96" height="120" ' + (i < 4 ? '' : 'loading="lazy" ') + 'decoding="async" onerror="this.remove()">';
       // Total days and defences over every UFC title reign (owner, 5 Dec 2026), not only the reign held now.
       const cr = s.career, n0c = v => v.toLocaleString('en-AU');
       const days = cr ? n0c(cr.days) + (cr.more ? '+' : '') : stat(s, 'Days as champion'), rec = stat(s, 'UFC record') || stat(s, 'Pro record');
