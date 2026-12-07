@@ -268,11 +268,12 @@
     }
     return out;
   }
-  const PAST_STEP = 6;
+  /* Past cards: 2 at first (owner, 7 Dec 2026, mixed layout A + C: less scrolling), then 6 more per tap. */
+  const PAST_FIRST = 2, PAST_STEP = 6;
   function pastHTML(log, hist, shown) {
     const rows = pastRows(log, hist);
     if (!rows.length) return '';
-    const cards = pastCards(rows), n = Math.min(shown || PAST_STEP, cards.length);
+    const cards = pastCards(rows), n = Math.min(shown || PAST_FIRST, cards.length);
     const rate = xs => xs.length ? Math.round(xs.filter(r => r.right).length / xs.length * 100) + '%' : '';
     const mk = rows.filter(r => r.market), since = rows[rows.length - 1].date;
     const tile = (big, small) => '<div class="fp-stat"><b>' + big + '</b><span>' + small + '</span></div>';
@@ -319,14 +320,22 @@
   function pageHTML(data, model, now, log, hist, pastShown) {
     const floor = dayKey(now - 2 * DAY);
     const events = ((data && data.events) || []).filter(e => e.date >= floor).sort((a, b) => a.date.localeCompare(b.date));
+    /* Each card shows its first 3 picks, the rest behind "Show all" (assets/jump-row.js); a pinned row jumps to each card. */
+    const SHOW = 3, evId = e => 'fp-ev-' + String(e.id || e.date).replace(/[^a-zA-Z0-9_-]/g, '-');
     const body = events.map(e => {
       const ok = e.bouts.filter(b => b.status === 'ok'), skipped = e.bouts.filter(b => b.status !== 'ok');
-      return '<section class="fp-event"><h2>' + esc(e.title) + '</h2><p class="fp-when">' + esc(fmt(e.date)) + '</p><div class="fp-list">' + ok.map((b, i) => boutHTML(e, b, i === 0)).join('') + '</div>' +
+      const items = ok.map((b, i) => boutHTML(e, b, i === 0)), key = evId(e) + '-more', label = 'Show all ' + items.length + ' fights';
+      const list = items.length > SHOW ? items.slice(0, SHOW).join('') + '<div class="befn-fold-more" hidden data-fold="' + key + '">' + items.slice(SHOW).join('') + '</div>' +
+        '<button type="button" class="befn-foldbtn" data-fold-btn="' + key + '" data-fold-label="' + label + '" aria-expanded="false">' + label + '</button>' : items.join('');
+      return '<section class="fp-event" id="' + evId(e) + '"><h2>' + esc(e.title) + '</h2><p class="fp-when">' + esc(fmt(e.date)) + '</p><div class="fp-list">' + list + '</div>' +
         (skipped.length ? '<p class="fp-skip">No estimate for ' + skipped.map(b => esc(b.fighters.map(f => f.name || 'a fighter').join(' vs '))).join('; ') + ': a fighter is new to the UFC or has no UFC record here yet.</p>' : '') + '</section>';
     }).join('');
     const records = liveHTML(log) + recordHTML(model);
+    const short = t => String(t || '').replace(/^.*?:\s*/, '');
+    const jumps = events.map(e => ['#' + evId(e), short(e.title)]).concat(pastRows(log, hist).length ? [['#fp-past', 'Past picks']] : [], records ? [['#fp-how', 'How it did']] : []);
+    const jump = jumps.length > 1 ? '<nav class="befn-jump" aria-label="Jump to a card"><div class="befn-jumprow">' + jumps.map(j => '<button type="button" data-jump-to="' + esc(j[0]) + '">' + esc(j[1]) + '</button>').join('') + '</div></nav>' : '';
     return '<div class="fp"><a class="fp-back" href="#analysis">Analysis</a><h1 class="fa-h1">Fight predictions</h1>' +
-      '<p class="fp-lede"><span class="fp-key">' + badge('high') + ' favourite at 70% or more</span> Not betting advice.</p>' + stripHTML(model, log) +
+      '<p class="fp-lede"><span class="fp-key">' + badge('high') + ' favourite at 70% or more</span> Not betting advice.</p>' + stripHTML(model, log) + jump +
       (body || '<p class="fp-skip">No announced UFC cards to estimate right now.</p>') +
       '<div data-fp-past>' + pastHTML(log, hist, pastShown) + '</div>' +
       (records ? '<details class="fp-more" id="fp-how"><summary>See how it did</summary>' + records + '</details>' : '') + '</div>';
@@ -358,6 +367,9 @@
       const t = sub && root.document.getElementById('fp-' + decodeURIComponent(sub));
       if (t) {
         if (t.tagName === 'DETAILS') t.open = true;
+        /* A deep-linked bout folded behind "Show all": open its card's fold first. */
+        const fold = t.closest('[data-fold][hidden]');
+        if (fold) { fold.hidden = false; const btn = fold.parentNode.querySelector('[data-fold-btn="' + fold.dataset.fold + '"]'); if (btn) { btn.textContent = 'Show fewer'; btn.setAttribute('aria-expanded', 'true'); } }
         /* Photos and the page render land after this, pushing the bout down: aim again once things settle, unless the reader has scrolled. */
         const go = () => t.scrollIntoView({ block: 'start' });
         go(); let y = root.scrollY;
@@ -378,7 +390,7 @@
   if (typeof document !== 'undefined') document.addEventListener('click', e => {
     const b = e.target && e.target.closest && e.target.closest('[data-fp-past-more]');
     if (!b) return;
-    st.pastShown = (st.pastShown || PAST_STEP) + PAST_STEP;
+    st.pastShown = (st.pastShown || PAST_FIRST) + PAST_STEP;
     const box = b.closest('[data-fp-past]');
     if (box) box.innerHTML = pastHTML(st.log, st.hist, st.pastShown);
   });

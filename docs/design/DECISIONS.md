@@ -2,6 +2,14 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-08 — Hall of Fame and Fight predictions get the jump row and folded lists
+
+Owner, 8 Dec 2026: "ok continue" (after #799: Hall of Fame and Predictions were the longest MMA pages). Same pattern, no new look:
+
+- **Hall of Fame (BEFN Greats):** jump row (Top 5, Moments, Records, On course, 6 to 30). Record wall and On course show 3 on a phone and 6 on desktop, and the class wall 6 to 30 shows 6 on a phone and 10 on desktop. Each has "Show all". The UFC Hall of Fame tab gets a jump row to its wings.
+- **Fight predictions:** a jump row with one button per card, then Past picks and How it did. Each card shows its first 3 picks, and Past predictions starts with 2 cards. A deep link to a folded bout opens its card.
+- Measured locally at 390 px: Hall of Fame 7,337 → 3,736 px; Predictions 11,536 → 6,677 px.
+
 ## 2026-12-07 — MMA Overview and Analysis get the jump row and folded lists
 
 Owner, 7 Dec 2026: "Merge 798" (the Fighters hub pilot), then the same layout on Overview and Analysis.
