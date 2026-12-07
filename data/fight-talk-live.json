@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-07T10:56:55.101Z",
-  "checkedAt": "2026-12-07T10:56:55.101Z",
+  "attemptedAt": "2026-12-07T11:23:45.627Z",
+  "checkedAt": "2026-12-07T11:23:45.627Z",
   "updatedAt": "2026-12-07T06:01:47Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 6,
+  "sourcesChecked": 3,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 6,
+      "checked": 3,
       "failed": 0,
-      "configured": 6,
-      "message": "6 of 6 scheduled sources checked."
+      "configured": 3,
+      "message": "3 of 3 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 27,
+      "configured": 18,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 43,
+      "configured": 53,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -55,18 +55,18 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 0,
+    "batchIndex": 1,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 43,
-      "Bluesky": 6,
-      "X": 27,
-      "Threads": 8
+      "Instagram": 53,
+      "X": 18,
+      "Bluesky": 3,
+      "Threads": 10
     },
-    "directlyChecked": 6,
+    "directlyChecked": 3,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
@@ -5593,21 +5593,6 @@
       "postedAt": "2026-11-09T11:29:58+0000",
       "url": "https://www.instagram.com/reel/DfhOXifxrFt/",
       "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/550847220_18529997524061432_7639919139123151396_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=5ZkUNGcyEgYQ7kNvwH9bcSw&_nc_oc=AdrGslhZKmlDgqRazLbgW8SFADxC_mwCCj1-HA7BlM9bYYPKQ8eqTz9i41t0ufVQMqM&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=zojCS5YXpp5K-9U16_O7PQ&oh=00_AQQRgCAlaMJR7L_3SAJHm6tuJooBIchz0I9TO5vwPGtkOg&oe=6AFAE72E",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Boxing News",
-      "handle": "@boxingnewsonline",
-      "role": "media",
-      "source": "Instagram original author API",
-      "id": "17971137089964779",
-      "quote": "Willy Hutchinson joins the 175lb title picture 👑\n\nNext stop: #BivolSmith on December 12…",
-      "postedAt": "2026-11-09T11:23:31+0000",
-      "url": "https://www.instagram.com/p/DfhNzK-olYS/",
-      "photo": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.2885-15/181852546_470313574254434_6784845400798626488_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=XyKoECc8WXAQ7kNvwHxVjmI&_nc_oc=AdrHP6wwJ_9_gc2bnHyaV-B25w26OCI5WaYoCKmrLB96nXY7u61ztkCpbKKK8ACrIDw&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQNoqoG0K5ZFp-YffUxMWEQSfMgGAPbvtSLdgP-PlqhzQ&oe=6AFAB6B8",
       "topic": "Original source post · claims may need confirmation"
     }
   ],
