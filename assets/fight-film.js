@@ -176,6 +176,8 @@
 
  /* ---------- the live feed: UFC first, by card; every other promotion under "Other" (owner, 6 Dec 2026) ---------- */
  const LEAD='UFC';
+ // UFC's own channels: the UFC itself and its 2026 US broadcaster's UFC channel (owner-pinned Santos KO, 7 Dec 2026).
+ const isLead=v=>v?.publisher===LEAD||v?.publisher==='UFC on Paramount+';
  const CARD_DAYS=14,TILES=10;
  /* A finish tile must be the finish itself: not a reaction, a crowd or fan view, a press event or an anniversary post. */
  const NOT_THE_FINISH=/\b(?:react(?:s|ed|ing|ion)?|hyped|watching|crowd view|media day|press conference|interview|weigh[\s-]?ins?|preview|predictions?|on this day|onthisday|explains?)\b/i;
@@ -184,7 +186,7 @@
  /* Which UFC card a clip belongs to. UFC tags its finish Shorts "#ufcsaudiarabia" and names the card in full-fight and
     reel titles ("| UFC Saudi Arabia", "From UFC Qatar"). Returns {key,name,named} or null. */
  function cardOf(v){
-  if(v?.publisher!==LEAD)return null;
+  if(!isLead(v))return null;
   const title=String(v.title||'');
   const named=[];
   const from=title.match(/\bfrom\s+(UFC\s+[^|#]+?)\s*(?:\||#|$)/i);
@@ -218,6 +220,8 @@
    else continue;
    groups.set(c.key,g);
   }
+  // An owner-pinned finish (data/fight-film-pinned.json) leads its card's row: the owner picked it as the one to see.
+  for(const g of groups.values())g.finishes.sort((a,b)=>(b.pinned===true)-(a.pinned===true));
   return [...groups.values()].filter(g=>(g.finishes.length||g.reels.length)&&g.latest>=since)
    .sort((a,b)=>b.latest.localeCompare(a.latest)).slice(0,3);
  }
@@ -268,8 +272,8 @@
   const cards=leadSport?ufcCards(withShorts,now):[];
   const finishes=leadSport?[]:recentFinishes(withShorts,now);
   const inBand=new Set(cards.flatMap(c=>[...c.finishes,...c.reels,...c.full]).concat(finishes));
-  const ufcRest=leadSport?list.filter(v=>v.publisher===LEAD&&!inBand.has(v)):[];
-  const others=leadSport?list.filter(v=>v.publisher!==LEAD):list;
+  const ufcRest=leadSport?list.filter(v=>isLead(v)&&!inBand.has(v)):[];
+  const others=leadSport?list.filter(v=>!isLead(v)):list;
   return {withShorts,cards,finishes,ufcRest,others,inBand};
  }
  function otherSection(f,sport,s){
