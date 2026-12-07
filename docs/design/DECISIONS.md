@@ -2,6 +2,15 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-07 — MMA Overview and Analysis get the jump row and folded lists
+
+Owner, 7 Dec 2026: "Merge 798" (the Fighters hub pilot), then the same layout on Overview and Analysis.
+
+- **Shared:** `assets/jump-row.js` and `.css`: a pinned jump row (`.befn-jump`, the section in view marked red) and "Show all N" folds (`data-fold`, `data-fold-btn`).
+- **MMA Overview:** jump row under the heroes (Results, Coming up, Elsewhere, Champions, News). Latest results show 3 on a phone and 4 on desktop, and Coming up shows 2 on a phone and 3 on desktop. UFC champions are a swipe rail of full-body cut-outs with the division and reign line, in place of the rotating head-and-shoulders spotlight. The spotlight stays as the fallback if the full-body register does not load.
+- **MMA Analysis:** the old "On this page" chips become the pinned row (Finishes, Title fights, Classic stoppages, Title records, Leaderboards, Who wins?). The four title-record lists of 10 become one "UFC title records" section with tabs (Days as champion, Defences, Longest reign, Reigns), each showing its top 5.
+- Measured locally at 390 px: Overview 5,801 → 4,216 px; Analysis 7,330 → 4,556 px.
+
 ## 2026-12-07 — MMA area: jump row, full-body cut-out rails, folded lists (Fighters hub first)
 
 Owner, 7 Dec 2026: "there is opportunity to be even less headshot heavy ... a lot of scrolling. Very long/large pages". Shown three phone mock-ups (jump tabs + folded lists, hub of photo tiles, swipe rails of cut-outs), the owner picked "Mix: A with C's cut-out rails". Piloted on the Fighters hub; Overview and Analysis follow once the owner has seen it.

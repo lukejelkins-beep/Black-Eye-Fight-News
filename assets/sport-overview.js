@@ -219,6 +219,32 @@
       (isPoster ? '' : art) + '</section>';
   }
 
+  /* Folded lists (owner, 7 Dec 2026, mixed layout A + C): the first n items, the rest behind one button that
+     assets/jump-row.js opens. Only on the MMA Overview. */
+  function fold(key, items, n) {
+    if (items.length <= n) return items.join('');
+    const label = 'Show all ' + items.length;
+    return items.slice(0, n).join('') + '<div class="befn-fold-more" hidden data-fold="' + key + '">' + items.slice(n).join('') + '</div>' +
+      '<button type="button" class="befn-foldbtn" data-fold-btn="' + key + '" data-fold-label="' + label + '" aria-expanded="false">' + label + '</button>';
+  }
+  /* The pinned jump row on the MMA Overview: one tap to each section below the heroes. */
+  function jumpRow(ctx) {
+    const items = [['#sov-s-results', 'Results'], ['#sov-s-coming', 'Coming up'], ['#sov-s-else', 'Elsewhere'], ['#sov-s-champs', 'Champions'], ['#sov-s-news', 'News']];
+    return '<nav class="befn-jump" aria-label="Jump to a section"><div class="befn-jumprow">' + items.map(x => '<button type="button" data-jump-to="' + x[0] + '">' + x[1] + '</button>').join('') + '</div></nav>';
+  }
+  /* UFC champions as a swipe rail of full-body cut-outs (owner, 7 Dec 2026: "less headshot heavy"), heaviest first as
+     listed; a champion with no full-body cut-out shows the standard head cut-out. */
+  function championRail(h, ctx, list) {
+    const fb = ctx.fullbody || {};
+    const card = c => {
+      const sl = slug(c.name), ok = fb[sl] && fb[sl].ok !== false;
+      const cut = ok ? 'assets/img/fullbody-cutouts/' + sl + '.webp' : (cutoutURL(c.name, ctx.cutouts) || (root.BEFNCutoutStd ? root.BEFNCutoutStd.url('champion', sl, 'l') : ''));
+      const pic = cut ? '<img class="' + (ok ? 'sov-fb' : 'befn-std sov-fb-head') + '" src="' + ownSrc(h, cut) + '" alt="' + h.esc(c.name + ', UFC ' + c.division + ' champion') + '" loading="lazy" decoding="async">' : '';
+      return '<a class="sov-fbcard" href="' + ownLink(h, '#fighter/ufc--' + sl) + '"><span class="sov-fbpic">' + pic + '</span><span class="sov-fbbody"><b>' + h.esc(c.name) + '</b>' +
+        '<span><i>' + h.esc(c.division) + '</i>' + (reignLine(c) ? ' · ' + h.esc(reignLine(c)) : '') + '</span></span></a>';
+    };
+    return '<section class="sov-blk sov-champrail" id="sov-s-champs">' + head(h, 'UFC champions', ['#champions', 'All divisions']) + '<div class="sov-fbrail">' + list.map(card).join('') + '</div></section>';
+  }
   function resultsBlock(h, ctx, area) {
     const rows = mainEvents(ctx.results, area).slice(0, 6).map(({ event: e, bout: b }) => {
       const o = outcome(b), a = b.fighters[0].name, c = b.fighters[1].name;
@@ -230,7 +256,7 @@
       return '<article class="sov-res is-std">' + go + face(h, first, ctx.cutouts) + '<div><span class="sov-ev">' + h.esc(fmt(e.date) + ' · ' + (e.name || b.event || '')) + '</span>' +
         '<strong>' + line + '</strong><span class="sov-m">' + h.esc(how + (b.division ? ' · ' + b.division : '')) + '</span></div>' + face(h, second, ctx.cutouts) + '</article>';
     });
-    return rows.length ? '<section class="sov-blk">' + head(h, 'Latest results', ['#results', 'All results']) + '<div class="sov-grid2">' + rows.join('') + '</div></section>' : '';
+    return rows.length ? '<section class="sov-blk" id="sov-s-results">' + head(h, 'Latest results', ['#results', 'All results']) + '<div class="sov-grid2">' + (area === 'mma' ? fold('sov-results', rows, 4) : rows.join('')) + '</div></section>' : '';
   }
 
   function upcomingBlock(h, ctx, area) {
@@ -245,7 +271,7 @@
       return '<a class="sov-up" href="#calendar">' + art + '<span class="sov-dd">' + (n <= 0 ? 'Today' : n + 'd') + '</span><span class="sov-ub"><span class="sov-ev">' + h.esc(fmt(evDay(e)) + (e.promotion ? ' · ' + e.promotion : '')) + '</span>' +
         '<strong>' + h.esc(b.fighters.join(' vs ')) + '</strong><span>' + h.esc([b.division, /tbc|pending|awaiting|reported/i.test(note) ? '' : note].filter(Boolean).join(' · ')) + '</span><small>' + h.esc(e.location || '') + '</small></span></a>';
     });
-    return cards.length ? '<section class="sov-blk">' + head(h, 'Coming up', ['#calendar', 'Full schedule']) + '<div class="sov-ups">' + cards.join('') + '</div></section>' : '';
+    return cards.length ? '<section class="sov-blk" id="sov-s-coming">' + head(h, 'Coming up', ['#calendar', 'Full schedule']) + '<div class="sov-ups">' + (area === 'mma' ? fold('sov-coming', cards, 3) : cards.join('')) + '</div></section>' : '';
   }
 
   /* Boxing: in each division, whoever holds the most of the four major belts (regular and
@@ -372,7 +398,7 @@
   function championsBlock(h, ctx, area) {
     if (area === 'mma') {
       const list = ((ctx.champions && ctx.champions.mma) || []).filter(c => c && c.name && !/vacant/i.test(c.name));
-      if (list.length) return championSpotlight(h, ctx, list);
+      if (list.length) return ctx.fullbody ? championRail(h, ctx, list) : championSpotlight(h, ctx, list);
     }
     const rows = area === 'boxing' ? boxingChampions(ctx.champions && ctx.champions.boxing)
       : ((ctx.champions && ctx.champions.mma) || []).filter(c => c && c.name && !/vacant/i.test(c.name)).map(c => ({ division: c.division, name: c.name, belts: [], others: [] }));
@@ -396,7 +422,7 @@
   function newsBlock(h, ctx) {
     const a = (ctx.stories || []).filter(x => x && x.title && x.url).slice(0, 4);
     if (!a.length) return '';
-    return '<section class="sov-blk">' + head(h, 'Latest news', ['#news', 'All news']) + '<div class="sov-news">' + a.map(x =>
+    return '<section class="sov-blk" id="sov-s-news">' + head(h, 'Latest news', ['#news', 'All news']) + '<div class="sov-news">' + a.map(x =>
       '<a href="' + h.safeURL(x.url) + '" target="_blank" rel="noopener"><span class="sov-ev">' + storyLine(h, x) + '</span><strong>' + h.esc(x.title) + '</strong></a>').join('') + '</div></section>';
   }
 
@@ -457,7 +483,7 @@
       const a = x.story;
       return '<a href="' + h.safeURL(a.url) + '" target="_blank" rel="noopener"><span class="sov-ev">' + h.esc([a.source, String(a.publishedAt || '').slice(0, 10)].filter(Boolean).join(' · ')) + '</span><strong>' + h.esc(a.title) + '</strong></a>';
     });
-    return '<section class="sov-blk sov-else"><div class="sov-hd"><h2>' + (cards.length ? 'Big names elsewhere' : 'Other promotions') + '</h2>' + link + '</div>' +
+    return '<section class="sov-blk sov-else" id="sov-s-else"><div class="sov-hd"><h2>' + (cards.length ? 'Big names elsewhere' : 'Other promotions') + '</h2>' + link + '</div>' +
       (cards.length ? '<div class="sov-news">' + cards.join('') + '</div>' : '') + '</section>';
   }
 
@@ -488,7 +514,7 @@
     /* ctx.live: the "Live now" entry while a UFC card is on (assets/live-event.js entryHTML), first on the MMA Overview. */
     const live = area === 'mma' && ctx.live ? '<div class="sov-live">' + ctx.live + '</div>' : '';
     /* ctx.also: the "Also soon" line, a major event in another sport (assets/also-soon.js, owner 2 Dec 2026). */
-    return '<div class="sov sov-' + area + '">' + live + topBlock(h, ctx, area) + (ctx.also || '') +
+    return '<div class="sov sov-' + area + '">' + live + topBlock(h, ctx, area) + (ctx.also || '') + (area === 'mma' ? jumpRow(ctx) : '') +
       resultsBlock(h, ctx, area) + upcomingBlock(h, ctx, area) + (F ? elsewhereBlock(h, ctx) : '') + championsBlock(h, ctx, area) + newsBlock(h, ctx) + exploreBlock(h, area) + '</div>';
   }
 
