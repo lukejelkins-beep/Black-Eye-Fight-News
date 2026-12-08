@@ -1,0 +1,51 @@
+/* Page tops (owner, 8 Dec 2026, option A "Text tabs"; assets/app-inline-2.js subNavHTML).
+   Each section's pages sit in one full-width black bar under the site header: text tabs spread evenly across the
+   width, the current one white with a sport-colour underline, a magnifier at the end that opens the page's search.
+   Pinned jump rows (assets/jump-row.css, the Fighters hub, the Hall of Fame) use the same bar, so the top of
+   every page looks the same while scrolling. Page names the bar already says are kept for screen readers only. */
+html .sh-sub{display:flex;flex-wrap:nowrap;align-items:stretch;gap:0;max-width:none;margin:0;min-height:52px;
+ padding:0 max(4px,calc((100% - 1200px)/2));background:#14181c;border-bottom:3px solid #b3001b;
+ overflow-x:auto;scrollbar-width:none}
+html .sh-sub::-webkit-scrollbar{display:none}
+html .sh-sub a,html[data-befn-area] .sh-sub a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;
+ min-height:49px;margin:0;padding:3px 12px 0;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;
+ color:#c5ccd3;font:600 15px/1 'Inter',system-ui,sans-serif;white-space:nowrap;text-decoration:none}
+html .sh-sub a:hover{color:#fff}
+html .sh-sub a[aria-current="page"],html[data-befn-area] .sh-sub a[aria-current="page"]{background:none;color:#fff;font-weight:700;
+ border-bottom-color:var(--area-on-dark,#c5ccd3)}
+html .sh-sub a:focus-visible,.sh-sub-search:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.sh-sub-search{flex:0 0 48px;display:grid;place-items:center;min-height:49px;border:0;border-radius:0;background:none;color:#fff;cursor:pointer;padding:0}
+html.befn-search-open .sh-sub-search{color:var(--area-on-dark,#c5ccd3)}
+@media(max-width:760px){html .sh-sub{padding:0 0 0 4px}html .sh-sub a,html[data-befn-area] .sh-sub a{padding:3px 8px 0;font-size:14px}}
+
+/* Search boxes stay hidden until the magnifier opens them. */
+html:not(.befn-search-open) :is(.fights-search,.fh-search,.bxh-find,.befn-board-search,.talk-filter-fighter){display:none!important}
+/* The bar replaces the Fights page's own Upcoming / Results / Predictions switch and the hub's black band. */
+#main .fights-view-tabs,#main .fh-top{display:none!important}
+
+/* Obvious page names: screen readers only. */
+#main .section-heading,#main .fa-h1,#main .nwa-head h1,#main .fxc-feature>.upcoming-list-heading{
+ position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+#main .nwa-head{padding-top:0;margin-top:0}
+
+/* Pinned jump rows as full-width black bars. The full-width ground is a clipped box shadow: no sideways scroll. */
+html .befn-jump,html .fh-jump{background:#14181c;border-bottom:0;box-shadow:0 0 0 100vmax #14181c;clip-path:inset(0 -100vmax)}
+html .befn-jumprow,html .fh-jumprow{gap:0;padding:0;max-width:1200px}
+html :is(.befn-jumprow,.fh-jumprow)>*,html .fh-jumprow button{flex:1 0 auto;justify-content:center;min-height:48px;padding:3px 12px 0;border:0;
+ border-bottom:3px solid transparent;border-radius:0;background:none;color:#c5ccd3;font:600 14px/1 'Inter',system-ui,sans-serif;white-space:nowrap}
+html :is(.befn-jumprow,.fh-jumprow)>[aria-current],html .fh-jumprow button[aria-current]{background:none;border-color:transparent;
+ border-bottom-color:var(--area-on-dark,#c5ccd3);color:#fff;font-weight:700}
+html .befn-jumprow>a{color:#fff}
+html :is(.befn-jumprow,.fh-jumprow)>*:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+
+/* One gap under the bar on every page: 16 px. A page that opens with a jump bar and has no section bar (Stats,
+   Watch) puts it straight under the site header. */
+#main>.shell{padding-top:16px}
+#main>.shell>:first-child,#main>.fights-unified:first-child{padding-top:0!important;margin-top:0!important}
+#main .fh-top~.fh-sexrow{padding-top:0}
+#main .section-heading+.befn-jump,#main .fa-h1+.befn-jump,#main>.shell>.befn-jump:first-child{margin-top:0}
+html:not(:has(#sh-sub .sh-sub)) #main>.shell:has(>.befn-jump:first-child,>.fa-h1:first-child+.befn-jump){padding-top:0}
+
+/* Sumo: the page name is the current tab; keep its one line of context (basho, day) on screen. */
+.sumo-page-head h1,.sumo-page-head:not(:has(p)){position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+.sumo-page-head:has(p){padding-top:12px!important;padding-bottom:12px!important}

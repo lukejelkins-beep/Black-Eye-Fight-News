@@ -1331,12 +1331,32 @@ if(Number.isInteger(r.defences))parts.push('<span><b>Defences</b>'+r.defences+'<
 if(Array.isArray(r.previousReigns)&&r.previousReigns.length)parts.push('<span><b>Prior reigns</b>'+r.previousReigns.length+'</span>');
 return parts.length?'<div class="befn-reign"><strong>UFC '+esc(r.division)+' title reign</strong><div>'+parts.join('')+'</div></div>':'';
 }
-const navGroup={highlights:'watch',champions:'fighters',leaderboards:'analysis',predictions:'fights','hall-of-fame':'fighters',social:'news'};
-/* Sub-tab strips under the header (menu B, owner, 8 Dec 2026), the same pattern as Sumo's. Fights keeps its own switch. */
-const subLinks={fighters:['Fighters',[['#fighters','Hub','fighters'],['#hall-of-fame','Hall of Fame','hall-of-fame']]],
- analysis:['Stats',[['#analysis','Stats','analysis'],['#leaderboards','Leaderboards','leaderboards']]],
+const navGroup={highlights:'watch',champions:'fighters',leaderboards:'fighters',predictions:'fights','hall-of-fame':'fighters',social:'news'};
+/* Sub-tab strips under the header (menu B, owner, 8 Dec 2026), the same pattern as Sumo's.
+   Page tops (owner, 8 Dec 2026, option A "Text tabs"): one full-width black bar per section, tabs spread evenly,
+   the current one marked in the sport colour, and a magnifier at the end instead of the bulky search boxes.
+   Fights: Upcoming · Results (· Live) · Predictions. Fighters: Hub · Hall of Fame · Leaderboards. News: News · Fight Talk. */
+const subLinks={fighters:['Fighters',[['#fighters','Hub','fighters'],['#hall-of-fame','Hall of Fame','hall-of-fame'],['#leaderboards','Leaderboards','leaderboards']]],
  news:['News',[['#news','News','news'],['#social','Fight Talk','social']]]};
-function subNavHTML(key){const g=subLinks[navGroup[key]||key];return g?'<nav class="sh-sub" aria-label="'+g[0]+' sections">'+g[1].map(([href,label,k])=>'<a href="'+href+'"'+(k===key?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav>':'';}
+function fightsSubLinks(){const l=[['#fights','Upcoming','upcoming'],['#fights/results','Results','results']];
+ if(liveTab())l.push(['#fights/live','Live','live']);
+ if(['mma','all'].includes(activeSport()))l.push(['#predictions','Predictions','predictions']);return ['Fights',l];}
+const SH_SEARCH_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+function subNavHTML(key){const grp=navGroup[key]||key;const g=grp==='fights'?fightsSubLinks():subLinks[grp];if(!g)return '';
+ const cur=grp==='fights'?(key==='predictions'?'predictions':fightDesk.view):key;
+ return '<nav class="sh-sub" aria-label="'+g[0]+' sections">'+g[1].map(([href,label,k])=>'<a href="'+href+'"'+(k===cur?' aria-current="page"':'')+'>'+label+'</a>').join('')+
+  '<button type="button" class="sh-sub-search" data-sh-search aria-label="Search" aria-expanded="false">'+SH_SEARCH_ICON+'</button></nav>';}
+/* The magnifier opens the page's own search box (hidden until asked for); a page without one opens the Fighters hub's. */
+const SH_SEARCH_INPUTS='#fights-event-search,.fh-search input,.bxh-find input,.befn-board-search input,.talk-filter-fighter input,.talk-filter-fighter select';
+function pageSearchInput(){return main.querySelector(SH_SEARCH_INPUTS);}
+function setSearchOpen(open,focus){document.documentElement.classList.toggle('befn-search-open',open);
+ document.querySelectorAll('[data-sh-search]').forEach(b=>b.setAttribute('aria-expanded',String(open)));
+ const inp=open&&pageSearchInput();if(inp&&focus){inp.scrollIntoView({block:'center',behavior:'instant'});inp.focus({preventScroll:true});}}
+function syncSearchOpen(){const inp=pageSearchInput();setSearchOpen(!!(inp&&inp.value&&inp.tagName==='INPUT'),false);
+ if(sessionStorage.getItem('befn-open-search')){const t0=Date.now();const tick=()=>{if(pageSearchInput()){sessionStorage.removeItem('befn-open-search');setSearchOpen(true,true);}else if(Date.now()-t0<5000)setTimeout(tick,150);else sessionStorage.removeItem('befn-open-search');};tick();}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sh-search]');if(!b)return;
+ if(pageSearchInput()){setSearchOpen(!document.documentElement.classList.contains('befn-search-open'),true);return;}
+ try{sessionStorage.setItem('befn-open-search','1');}catch(_){}location.hash='#fighters';});
 function renderPredictions(){return renderFrame('<section class="fights-unified fights-film-head">'+fightsHeading()+renderFightsControls('pred')+'</section><section class="fa-mount" data-befn-predictions><p class="front-loading" role="status">Loading fight predictions…</p></section>');}
 function renderAnalysis(){if(activeSport()==='mma')return renderLeaderboards(true);if(activeSport()==='boxing')return renderFrame('<section class="fa-mount" data-befn-analysis="boxing"></section>');return renderFrame('<div class="np"><header class="np-head"><h1>Analysis</h1><p>Fight breakdowns for the biggest cards are on the way. Until then, see who is fighting next.</p></header><a class="np-button" href="#fights">See upcoming fights</a></div>');}
 // Related headlines for a profile: exact or close spelling only (assets/related-news.js); drawn in openFighter.
@@ -1380,7 +1400,7 @@ if(location.hash.startsWith('#fighter/')){const fid=decodeURIComponent(location.
  if(pageShown&&main.children.length){openFighter(fid);return;}
  const sp=fighterSport(fid);
  if(sp&&activeSport()!==sp&&window.BEFNSport?.set){window.BEFNSport.set(sp);if(activeSport()===sp)return;}
- key='fighters';pageHash='#fighters';}else if(dialog?.open){/* Back, or a tab, leaves the profile: close it so it does not sit over the new page. */pendingFighter='';shownFighterId='';fighterOpener=null;dialog.close?.();if(dialog.open)dialog.removeAttribute('open');}const fr=window.BEFNFightsRoute&&window.BEFNFightsRoute.parse(location.hash);if(fr){fightDesk.view=fr.view;fightDesk.liveId=fr.view==='live'?fr.id||'':'';fightDesk.resultId=fr.view==='results'?fr.id||'':'';if(location.hash!==fr.canonical)history.replaceState(null,'',fr.canonical);key='fights';}const all=['home','news','champions','fighters','leaderboards','social','fights','highlights','analysis','predictions','hall-of-fame'];if(!all.includes(key))key='fights';const pages={home:renderLanding,news:renderHome,champions:renderChampions,fighters:renderFighters,leaderboards:renderLeaderboards,social:renderSocial,fights:renderFights,highlights:renderHighlights,analysis:renderAnalysis,predictions:renderPredictions,'hall-of-fame':renderHallOfFame};const sub=document.getElementById('sh-sub');if(sub)sub.innerHTML=subNavHTML(key);main.innerHTML=pages[key]();syncFighterPortraits(main);if(key==='highlights')window.FightFilm.load();hydrateTalkEmbeds();document.querySelectorAll('[data-nav]').forEach(x=>{const yes=x.dataset.nav===(navGroup[key]||key);x.classList.toggle('active',yes);if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(location.hash.startsWith('#fighter/')){openFighter(decodeURIComponent(location.hash.slice(9)))}else pageHash=location.hash||'#home';pageShown=true;window.scrollTo({top:0,behavior:'instant'});hydrateMissingPortraits().catch(()=>{});if(key==='social'&&!liveTalk.loading&&Date.now()-liveTalk.lastAttempt>10*60*1000)loadLiveTalk().catch(()=>{});}
+ key='fighters';pageHash='#fighters';}else if(dialog?.open){/* Back, or a tab, leaves the profile: close it so it does not sit over the new page. */pendingFighter='';shownFighterId='';fighterOpener=null;dialog.close?.();if(dialog.open)dialog.removeAttribute('open');}const fr=window.BEFNFightsRoute&&window.BEFNFightsRoute.parse(location.hash);if(fr){fightDesk.view=fr.view;fightDesk.liveId=fr.view==='live'?fr.id||'':'';fightDesk.resultId=fr.view==='results'?fr.id||'':'';if(location.hash!==fr.canonical)history.replaceState(null,'',fr.canonical);key='fights';}const all=['home','news','champions','fighters','leaderboards','social','fights','highlights','analysis','predictions','hall-of-fame'];if(!all.includes(key))key='fights';const pages={home:renderLanding,news:renderHome,champions:renderChampions,fighters:renderFighters,leaderboards:renderLeaderboards,social:renderSocial,fights:renderFights,highlights:renderHighlights,analysis:renderAnalysis,predictions:renderPredictions,'hall-of-fame':renderHallOfFame};const sub=document.getElementById('sh-sub');if(sub)sub.innerHTML=subNavHTML(key);main.innerHTML=pages[key]();syncFighterPortraits(main);if(key==='highlights')window.FightFilm.load();hydrateTalkEmbeds();document.querySelectorAll('[data-nav]').forEach(x=>{const yes=x.dataset.nav===(navGroup[key]||key);x.classList.toggle('active',yes);if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(location.hash.startsWith('#fighter/')){openFighter(decodeURIComponent(location.hash.slice(9)))}else pageHash=location.hash||'#home';pageShown=true;syncSearchOpen();window.scrollTo({top:0,behavior:'instant'});hydrateMissingPortraits().catch(()=>{});if(key==='social'&&!liveTalk.loading&&Date.now()-liveTalk.lastAttempt>10*60*1000)loadLiveTalk().catch(()=>{});}
 document.addEventListener('click',e=>{
  const fightButton=e.target.closest('button[data-fights-view],button[data-fights-promotion]');
  if(fightButton){

@@ -12,7 +12,8 @@ test("dedicated UFC statistics route is navigable with a responsive standalone p
  assert.match(html,/function renderAnalysis\(\)\{if\(activeSport\(\)==='mma'\)return renderLeaderboards\(true\);/);
  // MMA Analysis shows a short top section (champions, finishes, title fights) above the leaderboards (owner, 24 Nov 2026).
  assert.match(html,/data-befn-analysis=\\?"mma\\?"/);
- assert.match(html,/leaderboards:'analysis'/);
+ // Leaderboards sit under Fighters (page tops, owner 8 Dec 2026: Hub · Hall of Fame · Leaderboards).
+ assert.match(html,/leaderboards:'fighters'/);
  assert.match(html,/const all=\[[^\]]*'leaderboards'/);
  assert.match(html,/leaderboards:renderLeaderboards/);
  assert.match(html,/function renderLeaderboards\((withTop)?\)/);
