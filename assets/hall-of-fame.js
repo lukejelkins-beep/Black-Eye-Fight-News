@@ -168,7 +168,7 @@
   const F=window.BEFNFinishClips,y=F&&F.boutVideo?F.boutVideo({fighter:r.winner,opponent:r.loser,date:r.date}):null;
   if(y)return {label:(KIND[y.kind]||"Video")+(y.publisher&&y.publisher!=="UFC"?" · "+y.publisher:""),
    html:'<button type="button" class="hof-yt" data-hof-yt="'+esc(y.id)+'" data-hof-yt-title="'+esc(y.title||r.winner+" vs "+r.loser)+'" aria-label="Play '+esc((KIND[y.kind]||"video").toLowerCase()+": "+r.winner+" vs "+r.loser)+'">'+
-    '<img src="https://i.ytimg.com/vi/'+esc(y.id)+'/maxresdefault.jpg" data-hof-fb="'+esc(y.thumbnail)+'" alt=" width="1280" height="720" loading="lazy" decoding="async"><i aria-hidden="true"></i></button>'};
+    '<img src="https://i.ytimg.com/vi/'+esc(y.id)+'/maxresdefault.jpg" data-hof-fb="'+esc(y.thumbnail)+'" alt="" width="1280" height="720" loading="lazy" decoding="async"><i aria-hidden="true"></i></button>'};
   return null;
  }
  function fightSwipeHTML(rows){
