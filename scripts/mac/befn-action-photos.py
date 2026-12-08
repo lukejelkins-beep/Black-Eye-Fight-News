@@ -289,7 +289,8 @@ def main(argv=None):
     git(repo, "-c", "user.name=befn-mac-photo-runner", "-c", "user.email=befn-mac-photo-runner@users.noreply.github.com",
         "commit", "-q", "-m", f"Action photo intake {run}: {found} photos fetched from UFC.com on the owner's Mac")
     if not a.no_push:
-        git(repo, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
+        # push.negotiate sends only the new photos (the pilot's shallow clone re-sent old history)
+        git(repo, "-c", "push.negotiate=true", "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
         print(f"Pushed {branch}. GitHub checks identity and opens a draft PR.")
     return 0
 

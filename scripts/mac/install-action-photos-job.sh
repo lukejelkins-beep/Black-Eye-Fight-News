@@ -8,13 +8,13 @@ CLONE="$HOME/befn-images/befn-photo-runner"
 LOG="$HOME/befn-images/befn-photo-runner.log"
 PLIST="$HOME/Library/LaunchAgents/com.befn.action-photos.plist"
 WRAP="$HOME/befn-images/run-action-photos.sh"
-[ -d "$CLONE/.git" ] || git clone --depth 50 https://github.com/lukejelkins-beep/Black-Eye-Fight-News.git "$CLONE"
+[ -d "$CLONE/.git" ] || git clone https://github.com/lukejelkins-beep/Black-Eye-Fight-News.git "$CLONE"
 cat > "$WRAP" <<WRAPEOF
 #!/bin/bash
 # Weekly BEFN action photos: newest main, then the fetcher from that checkout.
 export PATH="/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin"
 cd "$CLONE" || exit 1
-git fetch -q --depth 50 origin main && git checkout -q -f --detach origin/main || exit 1
+git fetch -q origin main && git checkout -q -f --detach origin/main || exit 1
 echo "=== \$(date) ==="
 /usr/bin/python3 scripts/mac/befn-action-photos.py --repo "$CLONE" --limit "\${1:-60}"
 WRAPEOF
