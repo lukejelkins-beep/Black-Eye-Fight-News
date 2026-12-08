@@ -245,10 +245,13 @@ function renderFightsContent(){
 }
 /* Automated live view (owner, 1 Dec 2026; assets/live-event.js): a "Live now" tab while a UFC card is on, MMA only. */
 const liveTab=()=>['mma','all'].includes(activeSport())&&(fightDesk.view==='live'||(window.BEFNLiveEvent&&window.BEFNLiveEvent.live().length>0));
-function renderFightsControls(film){
- const on=id=>film?id==='film':fightDesk.view===id;
+/* Menu B (owner, 8 Dec 2026: five tabs, Fights · Watch · Fighters · Stats · News, no Overview): Fight film moved to the
+   Watch tab, so the switch's link beside Upcoming and Results is now Predictions (MMA). page: 'pred' on that page. */
+function renderFightsControls(page){
+ const film=page==='pred';
+ const on=id=>film?false:fightDesk.view===id;
  const views=[['upcoming','Upcoming'],['results','Results']].concat(liveTab()?[['live',window.BEFNLiveEvent?.live().length?'Live now':'Live feed']]:[]).map(([id,label])=>'<button type="button" role="tab" data-fights-view="'+id+'" class="fights-view-tab'+(id==='live'&&label==='Live now'?' lv-tab':'')+(on(id)?' is-active':'')+'" aria-selected="'+String(on(id))+'" tabindex="'+(on(id)||(film&&id==='upcoming')?'0':'-1')+'" aria-controls="fights-active-content">'+label+'</button>').join('');
- const film_link='<a href="#highlights" class="fights-view-tab'+(film?' is-active':'')+'"'+(film?' aria-current="page"':'')+'>Fight film</a>';
+ const film_link=['mma','all'].includes(activeSport())?'<a href="#predictions" class="fights-view-tab'+(film?' is-active':'')+'"'+(film?' aria-current="page"':'')+'>Predictions</a>':'';
  /* MMA: UFC first (owner, 1 Dec 2026, filter B). A two-way switch UFC | Elsewhere (owner, 1 Dec 2026: the
     "Australians" option is removed; local fighters carry an AUS / NZ marker on their bouts instead).
     Elsewhere opens a chip row of All and the single promotions. Every promotion we hold stays reachable. */
@@ -260,7 +263,7 @@ function renderFightsControls(film){
  const promotions=activeSport()==='mma'&&!film?'<div class="fights-promo-switch" role="group" aria-label="MMA promotion">'+[['ufc','UFC'],['else','Other']].map(seg).join('')+'</div>'+
   (elsewhere?'<div class="fights-promotion-chips" role="group" aria-label="Other promotions">'+[['else','All'],['pfl','PFL'],['one','ONE'],['ksw','KSW'],['rizin','RIZIN'],['cw','Cage Warriors']].map(chip).join('')+'</div>':''):'';
  const search=film?'':'<label class="fights-search"><span class="fights-search-icon" aria-hidden="true">⌕</span><input type="search" id="fights-event-search" placeholder="Search events or fighters" aria-label="Search events or fighters" value="'+esc(fightDesk.query)+'"></label>';
- /* Upcoming and Results are ARIA tabs (#fights, #fights/results); Fight film is its own page, so it is a link beside them. */
+ /* Upcoming and Results are ARIA tabs (#fights, #fights/results); Predictions is its own page, so it is a link beside them. */
  return '<div class="fights-controls"><div class="fights-view-tabs"><div class="fights-view-tablist" role="tablist" aria-label="Fight schedule or results">'+views+'</div>'+film_link+'</div>'+promotions+search+'</div>';
 }
 /* The AUS / NZ markers on bouts need the country list (assets/mma-filter.js). It is fetched at start-up, so it is
@@ -1286,7 +1289,7 @@ function fixtureCellText(value){
  });
 }
 function tableHTML(t){return `<section class="calendar-block"><div class="subheader">${esc(t.label==='Upcoming cards'?'Fight cards & event status':t.label)}</div><div class="scroller"><table class="data-table"><thead><tr><th scope="col">Event status</th>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row=>`<tr><td>${window.EventStatus.row(row)}</td>${row.map(v=>`<td>${esc(fixtureCellText(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;}
-function renderHighlights(){return '<section class="fights-unified fights-film-head">'+fightsHeading()+renderFightsControls(true)+'</section>'+window.FightFilm.render()+window.BEFNCoverage.panel(activeSport())}
+function renderHighlights(){return '<section class="fights-unified fights-film-head"><header class="section-heading calendar-photo-heading"><h1>Watch</h1></header></section>'+window.FightFilm.render()+window.BEFNCoverage.panel(activeSport())}
 function befnDivisionKey(s){return String(s||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')}
 // Days held is counted live from the reign's start date ("15 Nov 2025") so it
 // never goes stale between data refreshes; the stored count is the fallback.
@@ -1326,10 +1329,13 @@ if(Number.isInteger(r.defences))parts.push('<span><b>Defences</b>'+r.defences+'<
 if(Array.isArray(r.previousReigns)&&r.previousReigns.length)parts.push('<span><b>Prior reigns</b>'+r.previousReigns.length+'</span>');
 return parts.length?'<div class="befn-reign"><strong>UFC '+esc(r.division)+' title reign</strong><div>'+parts.join('')+'</div></div>':'';
 }
-const navGroup={highlights:'fights',champions:'fighters',leaderboards:'analysis',predictions:'analysis','hall-of-fame':'fighters'};
-const subLinks={};
+const navGroup={highlights:'watch',champions:'fighters',leaderboards:'analysis',predictions:'fights','hall-of-fame':'fighters',social:'news'};
+/* Sub-tab strips under the header (menu B, owner, 8 Dec 2026), the same pattern as Sumo's. Fights keeps its own switch. */
+const subLinks={fighters:['Fighters',[['#fighters','Hub','fighters'],['#hall-of-fame','Hall of Fame','hall-of-fame']]],
+ analysis:['Stats',[['#analysis','Stats','analysis'],['#leaderboards','Leaderboards','leaderboards']]],
+ news:['News',[['#news','News','news'],['#social','Fight Talk','social']]]};
 function subNavHTML(key){const g=subLinks[navGroup[key]||key];return g?'<nav class="sh-sub" aria-label="'+g[0]+' sections">'+g[1].map(([href,label,k])=>'<a href="'+href+'"'+(k===key?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav>':'';}
-function renderPredictions(){return renderFrame('<section class="fa-mount" data-befn-predictions><p class="front-loading" role="status">Loading fight predictions…</p></section>');}
+function renderPredictions(){return renderFrame('<section class="fights-unified fights-film-head">'+fightsHeading()+renderFightsControls('pred')+'</section><section class="fa-mount" data-befn-predictions><p class="front-loading" role="status">Loading fight predictions…</p></section>');}
 function renderAnalysis(){if(activeSport()==='mma')return renderLeaderboards(true);if(activeSport()==='boxing')return renderFrame('<section class="fa-mount" data-befn-analysis="boxing"></section>');return renderFrame('<div class="np"><header class="np-head"><h1>Analysis</h1><p>Fight breakdowns for the biggest cards are on the way. Until then, see who is fighting next.</p></header><a class="np-button" href="#fights">See upcoming fights</a></div>');}
 // Related headlines for a profile: exact or close spelling only (assets/related-news.js); drawn in openFighter.
 let fighterOpener=null,pendingFighter='';
@@ -1364,17 +1370,20 @@ function openFighter(id){shownFighterId=id;if(!dialog.open){const a=document.act
    stayed forever behind a deep link. */
 let pageShown=false,pageHash='#home';
 function fighterSport(id){return window.BEFNProfileA?.sportOfId?.(id)||(String(id).startsWith('boxing')?'boxing':'mma');}
-function navigate(){let key=location.hash.replace('#','').split('/')[0]||'home';
+function navigate(){/* No Overview any more (menu B, owner, 8 Dec 2026): the site opens on Fights. */
+if(!location.hash||location.hash==='#'||location.hash==='#home')history.replaceState(null,'','#fights');
+let key=location.hash.replace('#','').split('/')[0]||'fights';
+if(key==='watch')key='highlights';
 if(location.hash.startsWith('#fighter/')){const fid=decodeURIComponent(location.hash.slice(9));
  if(pageShown&&main.children.length){openFighter(fid);return;}
  const sp=fighterSport(fid);
  if(sp&&activeSport()!==sp&&window.BEFNSport?.set){window.BEFNSport.set(sp);if(activeSport()===sp)return;}
- key='fighters';pageHash='#fighters';}else if(dialog?.open){/* Back, or a tab, leaves the profile: close it so it does not sit over the new page. */pendingFighter='';shownFighterId='';fighterOpener=null;dialog.close?.();if(dialog.open)dialog.removeAttribute('open');}const fr=window.BEFNFightsRoute&&window.BEFNFightsRoute.parse(location.hash);if(fr){fightDesk.view=fr.view;fightDesk.liveId=fr.view==='live'?fr.id||'':'';fightDesk.resultId=fr.view==='results'?fr.id||'':'';if(location.hash!==fr.canonical)history.replaceState(null,'',fr.canonical);key='fights';}const all=['home','news','champions','fighters','leaderboards','social','fights','highlights','analysis','predictions','hall-of-fame'];if(!all.includes(key))key='home';const pages={home:renderLanding,news:renderHome,champions:renderChampions,fighters:renderFighters,leaderboards:renderLeaderboards,social:renderSocial,fights:renderFights,highlights:renderHighlights,analysis:renderAnalysis,predictions:renderPredictions,'hall-of-fame':renderHallOfFame};const sub=document.getElementById('sh-sub');if(sub)sub.innerHTML=subNavHTML(key);main.innerHTML=pages[key]();syncFighterPortraits(main);if(key==='highlights')window.FightFilm.load();hydrateTalkEmbeds();document.querySelectorAll('[data-nav]').forEach(x=>{const yes=x.dataset.nav===(navGroup[key]||key);x.classList.toggle('active',yes);if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(location.hash.startsWith('#fighter/')){openFighter(decodeURIComponent(location.hash.slice(9)))}else pageHash=location.hash||'#home';pageShown=true;window.scrollTo({top:0,behavior:'instant'});hydrateMissingPortraits().catch(()=>{});if(key==='social'&&!liveTalk.loading&&Date.now()-liveTalk.lastAttempt>10*60*1000)loadLiveTalk().catch(()=>{});}
+ key='fighters';pageHash='#fighters';}else if(dialog?.open){/* Back, or a tab, leaves the profile: close it so it does not sit over the new page. */pendingFighter='';shownFighterId='';fighterOpener=null;dialog.close?.();if(dialog.open)dialog.removeAttribute('open');}const fr=window.BEFNFightsRoute&&window.BEFNFightsRoute.parse(location.hash);if(fr){fightDesk.view=fr.view;fightDesk.liveId=fr.view==='live'?fr.id||'':'';fightDesk.resultId=fr.view==='results'?fr.id||'':'';if(location.hash!==fr.canonical)history.replaceState(null,'',fr.canonical);key='fights';}const all=['home','news','champions','fighters','leaderboards','social','fights','highlights','analysis','predictions','hall-of-fame'];if(!all.includes(key))key='fights';const pages={home:renderLanding,news:renderHome,champions:renderChampions,fighters:renderFighters,leaderboards:renderLeaderboards,social:renderSocial,fights:renderFights,highlights:renderHighlights,analysis:renderAnalysis,predictions:renderPredictions,'hall-of-fame':renderHallOfFame};const sub=document.getElementById('sh-sub');if(sub)sub.innerHTML=subNavHTML(key);main.innerHTML=pages[key]();syncFighterPortraits(main);if(key==='highlights')window.FightFilm.load();hydrateTalkEmbeds();document.querySelectorAll('[data-nav]').forEach(x=>{const yes=x.dataset.nav===(navGroup[key]||key);x.classList.toggle('active',yes);if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(location.hash.startsWith('#fighter/')){openFighter(decodeURIComponent(location.hash.slice(9)))}else pageHash=location.hash||'#home';pageShown=true;window.scrollTo({top:0,behavior:'instant'});hydrateMissingPortraits().catch(()=>{});if(key==='social'&&!liveTalk.loading&&Date.now()-liveTalk.lastAttempt>10*60*1000)loadLiveTalk().catch(()=>{});}
 document.addEventListener('click',e=>{
  const fightButton=e.target.closest('button[data-fights-view],button[data-fights-promotion]');
  if(fightButton){
   if(fightButton.dataset.fightsView){fightDesk.view=fightButton.dataset.fightsView;const h=window.BEFNFightsRoute?window.BEFNFightsRoute.hashFor(fightDesk.view):'#fights';
-   /* From the Fight film page, a tab opens the Fights page at that view. */
+   /* From the Predictions page, a tab opens the Fights page at that view. */
    if(!window.BEFNFightsRoute?.parse(location.hash)){location.hash=h;return;}
    if(location.hash!==h)history.replaceState(null,'',h);}
   if(fightButton.dataset.fightsPromotion)fightDesk.promotion=window.BEFNMMAFilter?window.BEFNMMAFilter.mode(fightButton.dataset.fightsPromotion):fightButton.dataset.fightsPromotion;

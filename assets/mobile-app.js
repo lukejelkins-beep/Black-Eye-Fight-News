@@ -6,8 +6,10 @@
  const glyph=k=>window.BEFNNavIcons?window.BEFNNavIcons.svg(k):'';
  /* News is a tab (owner, 29 Nov 2026, after the MMA panel found it hard to reach on a phone): six tabs. */
  /* The first tab is the sport's Overview (the all-sports front page was retired, owner 2 Dec 2026). */
- const items=[['home','Overview','home'],['news','News','news'],['fights','Fights','fights'],['fighters','Fighters','fighters'],['analysis','Analysis','analysis'],['social','Fight Talk','social']];
- const groupOf={calendar:'fights',results:'fights',highlights:'fights',champions:'fighters',leaderboards:'analysis'};
+ /* Menu B (owner, 8 Dec 2026, from the MMA area review): five tabs, Fights · Watch · Fighters · Stats · News. Overview
+    is gone (the site opens on Fights), Fight film is the Watch tab, and Fight Talk sits under News. */
+ const items=[['fights','Fights','fights'],['watch','Watch','watch'],['fighters','Fighters','fighters'],['analysis','Stats','analysis'],['news','News','news']];
+ const groupOf={home:'fights',calendar:'fights',results:'fights',predictions:'fights',highlights:'watch',champions:'fighters','hall-of-fame':'fighters',leaderboards:'analysis',social:'news'};
  /* Sumo News (index.html#news/sumo) shows Sumo's five tabs, the same as on the Sumo pages (assets/sumo-site-nav.js),
     with News current (owner, 3 Dec 2026); leaving it brings the sport's six tabs back. */
  const sumoItems=[['overview','Overview','home','sumo.html#home'],['news','News','news','index.html#news/sumo'],['fights','Fights','fights','sumo.html#basho'],['fighters','Fighters','fighters','sumo.html#rikishi'],['analysis','Analysis','analysis','sumo-stories.html']];
@@ -26,7 +28,7 @@
  }
  function active(){
    const dock=document.querySelector('.befn-mobile-tabs');if(dock)fill(dock);
-   const route=location.hash.slice(1).split('/')[0]||'home';
+   const route=location.hash.slice(1).split('/')[0]||'fights';
    const key=groupOf[route]||route;
    document.querySelectorAll('.befn-mobile-tabs a').forEach(a=>{
      if(a.dataset.key===key)a.setAttribute('aria-current','page');

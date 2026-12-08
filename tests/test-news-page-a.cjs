@@ -198,7 +198,7 @@ for (const tz of [TZ, 'UTC', 'America/New_York']) {
 // --- (a) News in the section bar, the phone menu and the Sumo header; page wiring ---
 {
   const site = readIndex();
-  assert(/<a href="#home" data-nav="home">Overview<\/a><a href="#news" data-nav="news">News<\/a>/.test(site), 'News sits after Overview in the section bar');
+  assert(/<a href="#analysis" data-nav="analysis">Stats<\/a><a href="#news" data-nav="news">News<\/a>/.test(site), 'News is the last tab of the section bar (menu B, owner, 8 Dec 2026)');
   assert(site.includes('assets/news-front.js?v=') && site.includes('assets/news-front.css?v='), 'module and styles load');
   assert(site.includes('pages={home:renderLanding,news:renderHome,'), '#news opens the News page');
   assert(site.includes('BEFNNewsFront.pageHTML(newsFrontModel()'), 'renderHome draws design A');
