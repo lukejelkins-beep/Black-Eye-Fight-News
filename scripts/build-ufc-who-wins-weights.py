@@ -37,11 +37,12 @@ def build():
         if d in MEN + WOMEN:
             date, a, b = key.split("|")
             by_pair[(date, min(a, b), max(a, b))] = d
-    fights, current, as_of = {}, {}, ""
+    fights, current, rounds_fields, as_of = {}, {}, {}, ""
     for path in sorted(glob.glob(str(ROOT / "data/ufc-stats/fighters/*.json")) + glob.glob(str(ROOT / "data/ufc-stats/departed/*.json"))):
         doc = json.loads(Path(path).read_text())
         fights[doc["slug"]] = doc.get("fights") or []
         current[doc["slug"]] = doc.get("divisionSlug")
+        rounds_fields[doc["slug"]] = doc.get("roundFields") or []
         as_of = max(as_of, doc.get("asOf") or "")
 
     def label(slug_, f):
@@ -118,6 +119,27 @@ def build():
             h = home(s)
             if h and h != current.get(s):
                 homes[s] = h
+    # Takedown defence for fighters the stats boards leave blank because opponents tried fewer than 20 takedowns on
+    # them (owner, 9 Dec 2026, on Khabib's blank TD defence): [stopped, attempts faced], from 5 attempts up.
+    alltime = json.loads((ROOT / "data/ufc-stats/alltime.json").read_text())
+    td_col = alltime["rowFields"].index("tdDef")
+    blank = {alltime["fighters"][r[0]][0] for r in alltime["rows"] if r[td_col] is None}
+    td_small = {}
+    for s in sorted(blank):
+        fields = rounds_fields.get(s) or []
+        if "takedowns" not in fields or "takedownAttempts" not in fields:
+            continue
+        t, a = fields.index("takedowns"), fields.index("takedownAttempts")
+        landed = tried = 0
+        for f in fights.get(s, []):
+            if not f.get("statsComplete"):
+                continue
+            for rnd in f.get("rounds") or []:
+                if len(rnd) > 3 and rnd[3]:
+                    landed += rnd[3][t] or 0
+                    tried += rnd[3][a] or 0
+        if tried >= 5:
+            td_small[s] = [tried - landed, tried]
     return {
         "schema": 1,
         "asOf": as_of,
@@ -129,6 +151,7 @@ def build():
         "edgeStdErr": round(1 / math.sqrt(info), 3),
         "fitBouts": len(fit_rows),
         "home": dict(sorted(homes.items())),
+        "tdDefSmall": td_small,
     }
 
 

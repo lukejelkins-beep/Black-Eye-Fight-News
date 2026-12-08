@@ -29,7 +29,7 @@
   const clampP = p => Math.min(99.9, Math.max(0.1, p));
   const ATTRS = [
     ['Power', 'kd15'], ['Volume', 'slpm'], ['Strike D', 'strDef'], ['Takedowns', 'td15'],
-    ['TD defence', 'tdDef'], ['Control', 'ctrlShare'], ['Subs', 'sub15'], ['Cardio', 'paceRetention']
+    ['TD defence', 'tdDef'], ['Control', 'ctrlShare'], ['Subs', 'sub15'], ['Pace held', 'paceRetention']
   ];
   const METHODS = { ko: ['by knockout', 'knockouts', 'a knockout'], sub: ['by submission', 'submissions', 'a submission'], dec: ['on points', 'decisions', 'a decision'] };
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
@@ -106,7 +106,15 @@
       at.rows.forEach(r => { const f = at.fighters[r[0]]; if (f && r[k] != null) sorted[poolOfDiv(f[F.indexOf('divisionSlug')])][key].push(r[k]); });
       for (const p of ['men', 'women']) sorted[p][key].sort((x, y) => x - y);
     }
-    const stat = (i) => { const r = rows.get(i); if (!r) return null; const o = {}; rf.forEach((k, j) => { o[k] = r[j]; }); return o; };
+    const small = (d.weights && d.weights.tdDefSmall) || {};
+    const stat = (i) => {
+      const r = rows.get(i); if (!r) return null;
+      const o = {}; rf.forEach((k, j) => { o[k] = r[j]; });
+      // Fewer than 20 takedown attempts faced: the boards leave TD defence blank; here it is shown from what they faced, marked.
+      const sm = small[at.fighters[i][0]];
+      if (o.tdDef == null && sm && sm[1]) { o.tdDef = sm[0] / sm[1]; o.tdDefSmall = sm; }
+      return o;
+    };
     const total = (i) => { const r = tots.get(i); if (!r) return null; const o = {}; tf.forEach((k, j) => { o[k] = r[j]; }); return { ...o, wins: o.winsTotal, ko: o.koWinsTotal, sub: o.subWinsTotal }; };
     const idx = new Map(at.fighters.map((f, i) => [f[0], i]));
     const add = (slug, name, div, ovr, era, year, record, peak) => {
@@ -114,7 +122,7 @@
       const stats = stat(i), totals = total(i);
       if (!stats || !totals) return;
       const pool = poolOfDiv(div);
-      const attrs = ATTRS.map(([label, key]) => [label, pctl(sorted[pool][key], stats[key])]);
+      const attrs = ATTRS.map(([label, key]) => [label, pctl(sorted[pool][key], stats[key]), key === 'tdDef' && !!stats.tdDefSmall]);
       // Best rating: a past fighter's is their OVR; an active fighter's is their career high (alltime.json totals).
       const best = era === 'peak' ? [ovr, year] : peak && peak[0] != null ? peak : [ovr, null];
       out.set(slug, { slug, name, div, pool, ovr, era, year, record, stats, totals, attrs, nowOvr: era === 'now' ? ovr : null, peakOvr: best[0], peakYear: best[1] });
@@ -178,7 +186,8 @@
       ', with ' + plural(sLead.totals.knockdownsTotal || 0, 'knockdown', 'knockdowns') + ' in ' + plural(sLead.stats.statFights, 'UFC fight', 'UFC fights') + '.']);
     const wLead = (wrestle(fav) >= wrestle(dog)) ? fav : dog, wOther = wLead === fav ? dog : fav;
     out.push(['Wrestling: ' + shortName(wLead.name), plural(wLead.totals.takedownsTotal || 0, 'UFC takedown', 'UFC takedowns') + ' at ' + n1(wLead.stats.td15 || 0) + ' per 15 minutes.' +
-      (wOther.stats.tdDef != null ? ' ' + shortName(wOther.name) + ' has stopped ' + pc(wOther.stats.tdDef) + ' of takedown attempts.' : '')]);
+      (wOther.stats.tdDefSmall ? ' ' + shortName(wOther.name) + ' has stopped ' + wOther.stats.tdDefSmall[0] + ' of the ' + wOther.stats.tdDefSmall[1] + ' takedowns tried on them.' :
+        wOther.stats.tdDef != null ? ' ' + shortName(wOther.name) + ' has stopped ' + pc(wOther.stats.tdDef) + ' of takedown attempts.' : '')]);
     const cLead = (fav.stats.ctrlShare || 0) >= (dog.stats.ctrlShare || 0) ? fav : dog, cOther = cLead === fav ? dog : fav;
     out.push(['Control: ' + shortName(cLead.name), 'On top for ' + pc(cLead.stats.ctrlShare || 0) + ' of cage time (' + dur(cLead.totals.controlTotal).trim() + ' in all). ' +
       shortName(cOther.name) + ' has spent ' + dur(cOther.totals.controlledTotal).trim() + ' under control in the UFC.']);
@@ -214,9 +223,24 @@
   }
 
   /* ---------- pictures ---------- */
+  // Where the fighter stands across each Hall of Fame photo (% from the left), set by eye on a contact sheet
+  // (9 Dec 2026): the stage slot is tall and narrow, so the photo's own focus, set for wide tiles, can miss them.
+  const STAGE_X = { 'jon-jones': 50, 'georges-st-pierre': 45, 'anderson-silva': 25, 'demetrious-johnson': 62, 'matt-hughes': 37,
+    'stipe-miocic': 47, 'daniel-cormier': 30, 'bj-penn': 45, 'tj-dillashaw': 72, 'cain-velasquez': 30, 'ronda-rousey': 78,
+    'khabib-nurmagomedov': 70, 'frankie-edgar': 78, 'joanna-jedrzejczyk': 52, 'francis-ngannou': 75, 'tyron-woodley': 72,
+    'robbie-lawler': 50, 'michael-bisping': 50, 'andrei-arlovski': 47, 'chuck-liddell': 27, 'rich-franklin': 72,
+    'benson-henderson': 60, 'dominick-cruz': 25, 'tito-ortiz': 75 };
   function figure(d, f) {
     const fb = d.fullbody && d.fullbody.cutouts && d.fullbody.cutouts[f.slug];
     if (fb && fb.ok === true && fb.sport === 'ufc' && fb.attestation) return '<img class="ww-fb" src="assets/img/fullbody-cutouts/' + esc(f.slug) + '.webp" alt="" decoding="async">';
+    // No full-body cut-out (most retired fighters): an action photo, faded into the band with no frame (owner, 9 Dec
+    // 2026, on Khabib's head cut-out: "Are we able to get a full body shot or action shot?"). The curated Hall of Fame
+    // photo first, then the profile action photo; the standard head cut-out only when neither exists.
+    const feats = (d.hof && d.hof.features) || [];
+    const hof = feats.find(x => x.slug === f.slug && x.src && x.use !== 'band') || feats.find(x => x.slug === f.slug && x.src);
+    const act = d.action && d.action.photos && d.action.photos[f.slug];
+    const photo = hof ? { src: hof.src, focus: STAGE_X[f.slug] != null ? STAGE_X[f.slug] + '% 20%' : hof.focus } : act && act.file ? { src: act.file, focus: act.focus } : null;
+    if (photo && /^assets\/img\/(hof|action)\/[a-z0-9-]+\.webp$/.test(photo.src)) return '<img class="ww-act" src="' + esc(photo.src) + '" alt="" decoding="async" style="object-position:' + esc(photo.focus || '50% 30%') + '">';
     const Std = root.BEFNCutoutStd, u = Std && Std.ready && Std.ready() ? Std.first(['ufc', 'champion', 'mma'], f.slug, 'l') : '';
     return u ? '<img class="ww-head" src="' + esc(u) + '" alt="" decoding="async">' : '<span class="ww-nofig" aria-hidden="true"></span>';
   }
@@ -227,11 +251,11 @@
     if (st.loading) return st.loading;
     const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
     st.loading = Promise.all([get('data/ufc-stats/alltime.json'), get('data/ufc-stats/former-search.json'), get('data/ufc-who-wins-weights.json'),
-      get('data/fullbody-cutout-register.json'), get('data/ufc-fighter-tape.json'),
+      get('data/fullbody-cutout-register.json'), get('data/ufc-fighter-tape.json'), get('data/ufc-hall-of-fame.json'), get('data/ufc-action-photo-register.json'),
       root.BEFNKoClips ? root.BEFNKoClips.load() : null, root.BEFNCutoutStd ? root.BEFNCutoutStd.load() : null])
-      .then(([alltime, former, weights, fullbody, tape]) => {
+      .then(([alltime, former, weights, fullbody, tape, hof, action]) => {
         if (!alltime || !weights) { st.failed = true; return; }
-        st.data = { alltime, former, weights, fullbody, tape: tape && tape.fighters, board };
+        st.data = { alltime, former, weights, fullbody, tape: tape && tape.fighters, hof, action, board };
         st.pool = buildPool(st.data);
       });
     return st.loading;
@@ -245,9 +269,9 @@
   }
   function lbs(f) { const t = st.data.tape && st.data.tape[f.slug.replace(/-/g, '')]; return t && t.weightLb; }
 
-  function duel(label, a, b) {
+  function duel(label, a, b, sa, sb) {
     const w = a != null && b != null ? (a - b >= 5 ? 'a' : b - a >= 5 ? 'b' : '') : '';
-    const num = (v, me) => '<b' + (w === me ? ' class="is-up"' : '') + '>' + (v == null ? '–' : v) + '</b>';
+    const num = (v, me) => '<b' + (w === me ? ' class="is-up"' : '') + '>' + (v == null ? '–' : v + ((me === 'a' ? sa : sb) ? '*' : '')) + '</b>';
     const bar = (v, me, side) => '<span class="ww-bar ww-bar-' + side + '"><i' + (w === me ? ' class="is-up"' : '') + ' style="width:' + (v || 0) + '%"></i></span>';
     return '<li class="ww-duel">' + num(a, 'a') + bar(a, 'a', 'l') + '<span class="ww-attr">' + esc(label) + '</span>' + bar(b, 'b', 'r') + num(b, 'b') + '</li>';
   }
@@ -278,7 +302,7 @@
     const c = call(a, b, d.weights);
     const head = '<div class="ww-head-row"><h3 id="ww-h">Who wins?</h3><span>Any two rated UFC fighters, past or present</span></div>';
     const allPast = a && b && a.era === 'peak' && b.era === 'peak';
-    const modeBtn = (m, label) => '<button type="button" data-ww-mode="' + m + '" aria-pressed="' + (st.mode === m) + '"' + (m === 'now' && allPast ? ' disabled' : '') + '>' + label + '</button>';
+    const modeBtn = (m, label) => '<button type="button" data-ww-mode="' + m + '" aria-pressed="' + (allPast ? m === 'peak' : st.mode === m) + '"' + (m === 'now' && allPast ? ' disabled' : '') + '>' + label + '</button>';
     const modes = '<div class="ww-modes" role="group" aria-label="Compare ratings">' + modeBtn('now', 'Now') + modeBtn('peak', 'Peak') +
       '<span>' + (st.mode === 'peak' ? 'Both at their best rating' : allPast ? 'Retired fighters are always at their peak' : [a, b].some(f => f && f.era === 'peak') ? 'Retired fighters stay at their peak' : 'Ratings today') + '</span></div>';
     const picks = '<div class="ww-picks">' + pickHTML('a', a) + '<span class="ww-vs" aria-hidden="true">VS</span>' + pickHTML('b', b) + '</div>' + suggHTML() + modes;
@@ -289,8 +313,9 @@
       '<div class="ww-fig">' + figure(d, a) + '</div><div class="ww-fig">' + figure(d, b) + '</div></div>' +
       '<div class="ww-names">' + [a, b].map(f => '<div><h4>' + esc(shortName(f.name)) + '</h4><small>' + esc(recordText(f.record)) + (lbs(f) ? ' · ' + lbs(f) + ' lb' : '') + ' · ' + esc(eraText(f)) + '</small></div>').join('') + '</div>' +
       weightHTML(c, a, b) +
-      '<ul class="ww-attrs">' + ATTRS.map((x, i) => duel(x[0], a.attrs[i][1], b.attrs[i][1])).join('') + '</ul>' +
-      '<p class="ww-key">Attributes 1–99: where each UFC career rate ranks among every rated UFC ' + (a.pool === 'women' ? 'woman' : 'man') + ' since 2000.</p></div>';
+      '<ul class="ww-attrs">' + ATTRS.map((x, i) => duel(x[0], a.attrs[i][1], b.attrs[i][1], a.attrs[i][2], b.attrs[i][2])).join('') + '</ul>' +
+      '<p class="ww-key">Attributes 1–99: where each UFC career rate ranks among every rated UFC ' + (a.pool === 'women' ? 'woman' : 'man') + ' since 2000. Pace held: output after round 1 against round 1, so a fighter who keeps one steady pace sits near the middle.' +
+      ([a, b].some(f => f.attrs[4][2]) ? ' *From fewer than 20 takedowns tried on them.' : '') + '</p></div>';
     const lead = bestLead(c), close = c.label === 'Too close to call';
     const verdict = '<div class="ww-verdict"><span class="ww-edge">' + esc(c.label) + '</span><h4>' + (close ? 'Lean: ' : '') + esc(shortName(c.fav.name)) + ' <em>' + METHODS[c.method][0] + '</em></h4>' +
       '<ul class="ww-why">' + reasons(c).map(r => '<li><strong>' + esc(r[0]) + '</strong>' + esc(r[1]) + '</li>').join('') + '</ul>' +
