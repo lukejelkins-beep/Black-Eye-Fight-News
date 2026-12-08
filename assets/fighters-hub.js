@@ -110,8 +110,20 @@
  // Full-body cut-outs (owner, 7 Dec 2026: "less headshot heavy"; mixed layout A + C): the swipe rails show the
  // fighter's full-body cut-out from data/fullbody-cutout-register.json, else the standard head cut-out.
  function fbImg(f){
-  if(!(st.fb&&st.fb.has(f.slug)))return img(f,"fh-fb-head");
+  if(!(st.fb&&st.fb.has(f.slug)))return actImg(f)||img(f,"fh-fb-head");
   return '<img class="fh-fb" src="assets/img/fullbody-cutouts/'+esc(f.slug)+'.webp" alt="'+esc(f.name)+'" loading="lazy" decoding="async">';
+ }
+ // Action photos (owner, 8 Dec 2026: the hub "is headshot heavy and could use a design uplift"): the profile action
+ // photo from data/ufc-action-photo-register.json fills a tile; sources stay in that register, no caption on the image.
+ function actImg(f){
+  const a=st.act&&st.act[f.slug],src=a&&(a.fileSm||a.file);
+  return src&&/^assets\/img\/action\/[a-z0-9-]+\.webp$/.test(src)?'<img class="fh-act" src="'+esc(src)+'" alt="'+esc(f.name)+'" loading="lazy" decoding="async">':"";
+ }
+ // A photo tile: action photo, else full-body cut-out, else the standard cut-out, on a dark card; text over the foot.
+ function ptile(f,cls,top,line,foot){
+  const a=actImg(f),pic=a||(st.fb&&st.fb.has(f.slug)?'<img class="fh-fb" src="assets/img/fullbody-cutouts/'+esc(f.slug)+'.webp" alt="'+esc(f.name)+'" loading="lazy" decoding="async">':img(f,"fh-pt-head"));
+  return '<a class="fh-pt'+(a?"":" is-cut")+(cls?" "+cls:"")+'" href="'+url(f)+'"><span class="fh-pt-pic">'+pic+"</span>"+
+   (top?'<span class="fh-pt-top">'+top+"</span>":"")+'<span class="fh-pt-body"><span class="fh-name">'+esc(f.name)+'</span><span class="fh-pt-line">'+line+"</span>"+(foot||"")+"</span></a>";
  }
  // Long lists show their first few and fold the rest behind one button; the choice survives a redraw.
  function foldList(key,items,n,word){
@@ -160,11 +172,9 @@
  function podiumHTML(list){
   if(!list.length)return "";
   const order=list.length===3?[list[1],list[0],list[2]]:list;
-  return '<section class="fh-panel fh-podium" id="fh-s-hot"><span class="fh-kicker">Hottest right now</span><div class="fh-podium-row">'+
-   order.map(f=>'<a class="fh-pod'+(f===list[0]?" is-top":"")+'" href="'+url(f)+'">'+
-    '<span class="fh-big">'+form(f)+'</span><span class="fh-soft">form · score '+ovr(f)+"</span>"+
-    '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-soft">'+esc(SHORT(f.division))+" · "+(f.rank?"#"+f.rank:"unranked")+"</span>"+
-    img(f)+"</a>").join("")+"</div></section>";
+  // Hottest three as photo tiles, the leader wide across the top (owner, 8 Dec 2026, menu B review).
+  return '<section class="fh-sec fh-hot" id="fh-s-hot">'+head("Hottest right now")+'<div class="fh-hotgrid">'+
+   list.map((f,i)=>ptile(f,i?"":"is-lead",'<b>'+form(f)+'</b><small>form</small>',esc(SHORT(f.division))+" · "+(f.rank?"#"+f.rank:"unranked")+" · score "+ovr(f))).join("")+"</div></section>";
  }
  const head=(t,sub,icon)=>'<div class="fh-head">'+(icon||"")+'<h2>'+t+"</h2>"+(sub?'<span>'+sub+"</span>":"")+"</div>";
  const FLAME='<svg class="fh-flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>';
@@ -212,17 +222,13 @@
 
  function risingHTML(list){
   if(!list.length)return "";
-  return '<section class="fh-sec" id="fh-s-rising">'+head("Rising stars")+'<div class="fh-rail fh-rising">'+
-   list.map(f=>'<a class="fh-rise" href="'+url(f)+'">'+img(f)+'<span class="fh-name">'+esc(f.name)+"</span>"+
-    '<span class="fh-meta">'+esc(SHORT(f.division))+" · "+rec(f)+"</span>"+nums(f)+last5(f)+"</a>").join("")+"</div></section>";
+  return '<section class="fh-sec fh-padded" id="fh-s-rising">'+head("Rising stars")+'<div class="fh-ptwall">'+
+   foldList("rising",list.map(f=>ptile(f,"",'<b>'+form(f)+'</b><small>form</small>',esc(SHORT(f.division))+" · "+rec(f),last5(f))),4)+"</div></section>";
  }
  function breakoutHTML(list){
   if(!list.length)return "";
-  return '<section class="fh-sec fh-padded" id="fh-s-breakout">'+head("Breakout")+'<div class="fh-list">'+
-   foldList("breakout",list.map(f=>'<a class="fh-row" href="'+url(f)+'"><span class="fh-row-pic">'+img(f)+'</span><span class="fh-row-body"><span>'+
-    '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta">'+esc(SHORT(f.division))+" · "+rec(f)+"</span>"+last5(f)+"</span>"+
-    '<span class="fh-row-score"><b class="fh-red">'+form(f)+'</b><small>form</small><span class="fh-meta">Rating '+ovr(f)+"</span></span></span></a>"),3)+
-   "</div></section>";
+  return '<section class="fh-sec fh-padded" id="fh-s-breakout">'+head("Breakout")+'<div class="fh-ptwall">'+
+   foldList("breakout",list.map(f=>ptile(f,"",'<b>'+form(f)+'</b><small>form</small>',esc(SHORT(f.division))+" · "+rec(f),last5(f))),4)+"</div></section>";
  }
  function slippingHTML(list){
   if(!list.length)return "";
@@ -238,7 +244,7 @@
    foldList("pulse",list.map((p,i)=>{
     const t=hi===lo?1:(p.top5Form-lo)/(hi-lo),h=p.hottest,f=h&&st.data.fighters[h.slug];
     return '<div class="fh-tile'+(i===0?" is-top":"")+'" style="background:linear-gradient(135deg,'+mix(t)+" 0%,"+mix(Math.max(0,t-.35))+' 100%)">'+
-     (f?'<a class="fh-tile-pic is-fit" href="'+url(f)+'" aria-label="'+esc(f.name)+' profile">'+fitImg(f,"fighter",{head:62,crown:12})+"</a>":"")+
+     (f?'<a class="fh-tile-pic is-fit'+(actImg(f)?" is-act":"")+'" href="'+url(f)+'" aria-label="'+esc(f.name)+' profile">'+(actImg(f)||fitImg(f,"fighter",{head:62,crown:12}))+"</a>":"")+
      '<div class="fh-tile-body"><button type="button" data-fh-div="'+esc(p.slug)+'"><span class="fh-tag">'+(i===0?"Hottest division":"#"+(i+1))+
      "</span><span>"+esc(LABEL[p.slug])+"</span></button>"+
      '<span class="fh-depth">'+dec2(p.top5Form)+'</span><span class="fh-soft">Top-5 form</span>'+
@@ -355,13 +361,16 @@
     "</select></label></div>";
   if(st.view==="overall"){
    const o=overall();
+   // Each fighter once on the page (owner, 8 Dec 2026: "duplication in many places"): Hottest, then On fire, Rising,
+   // Breakout skip anyone an earlier section already shows.
+   {const seen=new Set();for(const k of ["podium","fire","rising","breakout"]){o[k]=(o[k]||[]).filter(f=>!seen.has(f.slug));o[k].forEach(f=>seen.add(f.slug));}}
    // Pinned jump row (owner, 7 Dec 2026, mixed layout A + C): one tap to any section; it stays under the top bar.
    const jumps=[["champs","Champions",1],["hot","Hottest",o.podium.length],["rvf","Rank vs form",o.ahead.length+o.behind.length],["fire","On fire",o.fire.length],
     ["rising","Rising",o.rising.length],["breakout","Breakout",o.breakout.length],["slip","Slipping",o.slipping.length],["pulse","Divisions",o.pulse.length]].filter(j=>j[2]);
    h+='<nav class="fh-jump" aria-label="Jump to a section"><div class="fh-jumprow">'+jumps.map((j,i)=>'<button type="button" data-fh-jump="'+j[0]+'"'+(i?"":' aria-current="true"')+">"+j[1]+"</button>").join("")+"</div></nav>";
    // The UFC champions (owner, 3 Dec 2026: moved here from Analysis), now a rail of full-body cut-outs.
    h+=champsHTML();
-   h+='<div class="fh-grid-a">'+podiumHTML(o.podium)+rankVsFormHTML(o.ahead,o.behind)+"</div>"+
+   h+=podiumHTML(o.podium)+'<div class="fh-grid-a">'+rankVsFormHTML(o.ahead,o.behind)+"</div>"+
     fireHTML(o.fire)+'<div class="fh-grid-b">'+risingHTML(o.rising)+breakoutHTML(o.breakout)+"</div>"+
     slippingHTML(o.slipping)+pulseHTML(o.pulse);
   }else h+=divisionHTML(st.view);
@@ -428,7 +437,9 @@
    fetch("data/ufc-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null),
    fetch("data/ufc-champion-photo-register.json").then(r=>r.ok?r.json():null).catch(()=>null),
    window.BEFNCutoutFit?window.BEFNCutoutFit.load():null,window.BEFNCutoutStd?window.BEFNCutoutStd.load():null,
-   fetch("data/fullbody-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([f,c,b,,,fb])=>{
+   fetch("data/fullbody-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null),
+   fetch("data/ufc-action-photo-register.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([f,c,b,,,fb,ap])=>{
+   st.act=(ap&&ap.photos)||{};
    st.fb=new Set(Object.entries(fb?.cutouts||{}).filter(([k,v])=>v&&v.ok!==false&&/^[a-z0-9-]+$/.test(k)).map(([k])=>k));
    st.loading=false;st.data=f&&f.fighters?f:null;st.cuts=c?.cutouts||{};
    st.belts={};for(const p of b?.photos||[]){const file=p?.cutout?.file;if(p?.slug&&/^assets\/img\/ufc-champions\/cutout\/[a-z0-9-]+\.webp$/.test(file||""))st.belts[p.slug]=file;}

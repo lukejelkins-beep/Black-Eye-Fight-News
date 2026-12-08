@@ -1,7 +1,7 @@
 {
-  "attemptedAt": "2026-12-08T06:48:24.026Z",
-  "checkedAt": "2026-12-08T06:48:24.026Z",
-  "updatedAt": "2026-12-07T23:05:01Z",
+  "attemptedAt": "2026-12-08T07:35:34.319Z",
+  "checkedAt": "2026-12-08T07:35:34.319Z",
+  "updatedAt": "2026-12-08T00:04:02Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
   "sourcesChecked": 4,
@@ -18,7 +18,7 @@
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 26,
+      "configured": 27,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 43,
+      "configured": 39,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -55,22 +55,70 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 2,
+    "batchIndex": 3,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 43,
-      "X": 26,
+      "Threads": 12,
+      "X": 27,
+      "Instagram": 39,
       "Bluesky": 4,
-      "Threads": 9,
       "Reddit": 2
     },
     "directlyChecked": 4,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n44kebejby2v",
+      "cid": "bafyreier25mpd2up2xrqiljdfctlz534ms27gqpzy53tsrlljwxg6vwdby",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "UFC 335 preview: Start time, full card and how to watch Charles Oliveira vs. Diego Lopes BMF title fight",
+      "postedAt": "2026-12-08T00:04:02Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n44kebejby2v",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n44im3mcx626",
+      "cid": "bafyreigd7663grn2ouw5l4jcqta3ngqw7gqxwcbwc2dr73vpdtbbiycklu",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "UFC Sydney adds rematch nearly seven years after 121-second KO",
+      "postedAt": "2026-12-07T23:32:37Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n44im3mcx626",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n44h2qz4hq2h",
       "cid": "bafyreifiji6ykk6vthdedko2khpykif4flxqwt5fdqsh7wgrqbfz57n3ae",
@@ -117,6 +165,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n44djz2cv62v",
+      "cid": "bafyreigev53bqg5cml4u2h5wtqrmtxefqzqldakodclgb6lxgztka3azwm",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "7-0 flyweight tells Dana White why signing him for UFC Cleveland is a ‘no-brainer’",
+      "postedAt": "2026-12-07T22:01:58Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n44djz2cv62v",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -189,6 +261,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n44abzjp352f",
+      "cid": "bafyreieohf2nozhkq5psrio5rednl4tgchwpt7cmmioovjtaprgvothfuy",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "‘That’s crazy’: Diego Lopes responds to rumors that Charles Oliveira requires surgery before UFC 335",
+      "postedAt": "2026-12-07T21:03:49Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n44abzjp352f",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -285,6 +381,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n444y4nbfr2l",
+      "cid": "bafyreic7rexf5pubmzx5bpwajwtugedh47xrbvhq6tr3dvlvjapcr5k6ta",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Alex Pereira and coach Plinio Cruz question scorecards of Israel Adesanya’s latest UFC loss",
+      "postedAt": "2026-12-07T20:04:36Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n444y4nbfr2l",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -456,6 +576,54 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:xnqusxspoktnv66raetv2vl2/app.bsky.feed.post/3n43uiskxrf2s",
+      "cid": "bafyreigz4fo47mfxudeolcnlw6reycxhhav3fm5zoncgag65z5rzlmu3ba",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "José Youngs",
+      "handle": "@joseyoungs.bsky.social",
+      "role": "media",
+      "quote": "I'm flying to Las Vegas for UFC 335 fight week.\n\nI will try to do another live episode of Let's Talk Comic Books when I land. I'm aiming for 10 pm ET/7 am PT. Hopefully no delays this time youtube.com/live/rJG7nLa...",
+      "postedAt": "2026-12-07T17:32:51.812Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/joseyoungs.bsky.social/post/3n43uiskxrf2s",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:xnqusxspoktnv66raetv2vl2/bafkreigflx7o7bbgeca66x5ejtdbhurjltbhnzqfzw7eblbqnoykhoxr7u",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:xnqusxspoktnv66raetv2vl2",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n43swzqebm2a",
+      "cid": "bafyreia323lpl5xomaird2mkghabrzl7pnxvy6he6dgb34gispwlf5wdwm",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "5 fights that could win the UFC’s new $150,000 end of year bonus",
+      "postedAt": "2026-12-07T17:05:01Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n43swzqebm2a",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 1,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n43pnk7qvv2s",
       "cid": "bafyreicv6ktkcyaqsmrkmnq3lnrhh7dvm4ixwz4tqosyopbswwdp5xpzsa",
       "platform": "Bluesky",
@@ -620,7 +788,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -665,10 +833,10 @@
       "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
       "engagement": {
         "likes": 0,
-        "comments": 0,
+        "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -716,7 +884,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -740,31 +908,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3zwfhyvpp2q",
-      "cid": "bafyreid4ms246dnzveujrzbgpwr7drlvmxsxhwri7cllus5apfplybgh7m",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Sean O’Malley pitches an idea for Israel Adesanya’s future if he can ‘get out’ of his UFC contract",
-      "postedAt": "2026-12-06T23:01:28Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3zwfhyvpp2q",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -792,102 +936,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3zt55cpl72i",
-      "cid": "bafyreiasrwl2rq3yigmi63m6bay5u6z6o4opseptpifgpwxf4yr6rbwkxm",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Death Sentence wins: Viral star wears signed UFC gloves in rare Street Beefs victory",
-      "postedAt": "2026-12-06T22:03:07Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3zt55cpl72i",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3zptm3hae2y",
-      "cid": "bafyreie3oga7jtihtm75r7xpkf2767se5fizb4o6plxvknex6xiur2qn2u",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Akbar Abdullaev reveals plan after suffering brutal KO loss in UFC Saudi Arabia debut",
-      "postedAt": "2026-12-06T21:04:06Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3zptm3hae2y",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3zmdzg7ob2l",
-      "cid": "bafyreiadqz247aycny5dfl5lmwwium7q363gouxbfacl6qrajxiy5fth2m",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Watch Cristiano Ronaldo’s unhappy reaction to controversial decision at UFC Saudi Arabia",
-      "postedAt": "2026-12-06T20:01:42Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3zmdzg7ob2l",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3zj2zbmnu2u",
-      "cid": "bafyreieaco3ckjf5vc7k5qzm6nxqra2wkmygohg7vy3lp27u3st752cmgq",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Charles Oliveira breaks down in tears as he discusses teammate’s death ahead of UFC 335",
-      "postedAt": "2026-12-06T19:02:58Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3zj2zbmnu2u",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3zgltt5kg2i",
       "cid": "bafyreiddymjgduywvaeflhihk52ehhcg26h6puqmqyifzmpyemjrd2nlgm",
       "platform": "Bluesky",
@@ -909,30 +957,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n3zfs7x5w72l",
-      "cid": "bafyreihrbddjmqiif2yydrlgnbguhzfje25phaubjtavloe2amhmiskkw4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "UFC Saudi Arabia star hospitalized after TKO loss as fans tell him to retire due to years of damage",
-      "postedAt": "2026-12-06T18:04:22Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n3zfs7x5w72l",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1532,7 +1556,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1820,7 +1844,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1892,7 +1916,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1916,7 +1940,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1940,7 +1964,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1964,7 +1988,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -2480,7 +2504,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T14:06:19.681Z",
+      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
