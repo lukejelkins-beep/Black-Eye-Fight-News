@@ -248,10 +248,18 @@ def build_from_wikipedia(card, events, shared):
     for event in events:
         if abs((dt.date.fromisoformat(event['date']) - day).days) > 1:
             continue
-        listed = {pair_key(*b['fighters']) for b in event['bouts'] if len(b.get('fighters', [])) == 2}
-        if pair_key(*announced[0]['fighters']) not in listed:
+        # Wikipedia often spells a name differently from UFC.com (Park Jun-yong for JunYong Park,
+        # Matthieu Letho Duclos, Bruno Gustavo da Silva), so match bouts with the shared parser's
+        # same_bout rule (one name exact, the other sharing its longest part), which shared.build
+        # uses as well. A strict key left the 5 Dec 2026 card stuck at 9 of 13 bouts.
+        listed = [b['fighters'] for b in event['bouts'] if len(b.get('fighters', [])) == 2]
+
+        def on_wiki(bout):
+            return any(shared.same_bout(bout['fighters'], pair) for pair in listed)
+
+        if not on_wiki(announced[0]):
             continue
-        matched = sum(1 for b in announced if pair_key(*b['fighters']) in listed)
+        matched = sum(1 for b in announced if on_wiki(b))
         if matched < MIN_SHARE * len(announced):
             return None, f'only {matched} of {len(announced)} bouts on Wikipedia yet'
         built, why = shared.build(card, event)
