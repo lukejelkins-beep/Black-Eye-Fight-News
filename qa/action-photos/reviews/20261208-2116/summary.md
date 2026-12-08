@@ -20,3 +20,5 @@ Nothing usable on UFC.com:
 - Louis Lee Scott: nothing usable for action on the page (wanted action)
 - Cam Nelson: nothing usable for action on the page (wanted action)
 - Sean Clancy Jr.: nothing usable for action on the page (wanted action)
+
+_Review note (Claude, 9 Dec): this run used the intake job from before PR 818, so the six debutants' action misses are set to retry after 7 days (not 30), and Cam Nelson was held only because his roster slug is cameron-nelson; the next weekly run matches him. Ewert has no BEFN headshot to compare: his file is UFC's EWERT_CHRIS studio PNG._
