@@ -134,6 +134,29 @@
    foldList("hof-class","hof-wall",g.class.slice(5).map(tileHTML),10,6)+"</section>";
  }
 
+ // Official inductees as photo tiles, like the BEFN Greats wall (owner, 8 Dec 2026: "The ufc hof area now looks very
+ // headshotty ... The befn one looks way better"). Picture order: the curated Hall of Fame photo, the profile action
+ // photo (data/ufc-action-photo-register.json), a KO still from BEFN's clip library, then the standard cut-out on a
+ // dark tile. Sources stay in those registers; no caption on the image.
+ function offPic(slug){
+  if(!slug)return null;
+  const f=actionFor(slug);
+  if(f)return {src:f.src,w:f.width,h:f.height,focus:f.focus};
+  const a=st.action&&st.action[slug];
+  if(a&&(a.fileSm||a.file))return {src:a.fileSm||a.file,w:0,h:0,focus:a.focus};
+  const K=window.BEFNKoClips,c=K&&K.forFighter?K.forFighter(slug).find(x=>x.still):null;
+  if(c)return {src:c.still,w:640,h:360,focus:c.focus||"50% 40%"};
+  return null;
+ }
+ function offTileHTML(r,greats,size){
+  const pic=r.slug||r.photoSlug,act=offPic(pic),cut=!act&&has(pic);
+  const img=act?'<img src="'+esc(act.src)+'"'+(act.w?' width="'+(act.w|0)+'" height="'+(act.h|0)+'"':"")+' alt="" style="object-position:'+esc(act.focus||"50% 30%")+'" loading="lazy" decoding="async">'
+   :cut?face(pic,r.name,"m","hof-tile-face"):"";
+  const rank=r.slug&&greats.has(r.slug)&&greats.get(r.slug)<=size?'<span class="hof-chip">BEFN Greats #'+greats.get(r.slug)+"</span>":"";
+  const inner=img+'<span class="hof-tile-rank hof-tile-year">'+r.inducted+"</span>"+
+   '<span class="hof-tile-body"><b>'+esc(r.name)+"</b>"+rank+"</span>";
+  return '<li class="hof-tile'+(act?"":cut?" is-cutout":" is-nopic")+'">'+(r.slug?'<a href="'+url(r.slug)+'">'+inner+"</a>":"<div>"+inner+"</div>")+"</li>";
+ }
  function officialHTML(d){
   const greats=new Map((d.befnGreats.class||[]).concat(d.befnGreats.nextUp||[]).map(e=>[e.slug,e.rank]));
   const by=w=>d.official.filter(r=>r.wing===w).sort((a,b)=>b.inducted-a.inducted||String(a.name||a.winner).localeCompare(String(b.name||b.winner)));
@@ -146,12 +169,7 @@
      return '<li><span class="hof-year">'+r.inducted+'</span><span class="hof-fight-body"><span class="hof-matchup"><b>'+name(r.winnerSlug,r.winner)+'</b> def. '+name(r.loserSlug,r.loser)+"</span>"+
       '<span class="fh-meta">'+esc(r.event)+" · "+esc(dateText(r.date))+"</span></span></li>";}).join("")+"</ul>";
    else if(w==="contributor")h+='<ul class="hof-people">'+rows.map(r=>'<li><span class="hof-year">'+r.inducted+'</span><b>'+esc(r.name)+"</b></li>").join("")+"</ul>";
-   else h+='<ul class="hof-official">'+rows.map(r=>{
-     const rank=r.slug&&greats.has(r.slug)&&greats.get(r.slug)<=d.befnGreats.classSize?'<span class="hof-chip is-befn">BEFN Greats #'+greats.get(r.slug)+"</span>":"";
-     // photoSlug: a pre-UFC 28 inductee with no profile but a standard cut-out (build-ufc-hall-of-fame.py).
-     const pic=r.slug||r.photoSlug;
-     const inner=(has(pic)?face(pic,r.name,"s","hof-off-face"):"")+'<span class="hof-off-body"><b>'+esc(r.name)+'</b><span class="fh-meta">Inducted '+r.inducted+"</span>"+rank+"</span>";
-     return '<li'+(has(pic)?"":' class="is-nopic"')+">"+(r.slug?'<a href="'+url(r.slug)+'">'+inner+"</a>":"<div>"+inner+"</div>")+"</li>";}).join("")+"</ul>";
+   else h+=foldList("hof-off-"+w,"hof-wall hof-offwall",rows.map(r=>offTileHTML(r,greats,d.befnGreats.classSize)),10);
    h+="</section>";
   }
   return h;
@@ -189,8 +207,9 @@
   if(st.data||st.loading)return;
   st.loading=true;
   Promise.all([fetch("data/ufc-hall-of-fame.json").then(r=>r.ok?r.json():null).catch(()=>null),
-   window.BEFNCutoutStd?window.BEFNCutoutStd.load():null,window.BEFNKoClips?window.BEFNKoClips.load():null]).then(([d])=>{
-   st.loading=false;st.data=d&&d.befnGreats&&Array.isArray(d.official)?d:null;
+   window.BEFNCutoutStd?window.BEFNCutoutStd.load():null,window.BEFNKoClips?window.BEFNKoClips.load():null,
+   fetch("data/ufc-action-photo-register.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,,,act])=>{
+   st.loading=false;st.action=(act&&act.photos)||{};st.data=d&&d.befnGreats&&Array.isArray(d.official)?d:null;
    document.querySelectorAll("[data-befn-hall-of-fame]").forEach(render);
   });
  }

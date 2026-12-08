@@ -22,14 +22,6 @@
 .hof-chip.is-befn{background:var(--fh-ink);color:#fff}
 
 /* UFC Hall of Fame wings */
-.hof-official{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:700px){.hof-official{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1100px){.hof-official{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.hof-official li>a,.hof-official li>div{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(20,24,28,.08);display:flex;align-items:flex-end;gap:8px;padding:8px 8px 0 0;min-height:120px;overflow:hidden}
-.hof-official .hof-off-face{width:96px;height:120px;flex:0 0 96px}
-.hof-official .hof-noface{width:12px;flex:0 0 12px}
-.hof-off-body{display:flex;flex-direction:column;gap:4px;padding-bottom:12px;min-width:0}
-.hof-off-body b{font:700 15px/1.2 Oswald,sans-serif}
 .hof-fights,.hof-people{list-style:none;margin:0;padding:0;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(20,24,28,.08)}
 .hof-fights li,.hof-people li{display:flex;gap:12px;align-items:baseline;padding:12px;border-top:1px solid #e1e6ec;min-height:44px;box-sizing:border-box}
 .hof-fights li:first-child,.hof-people li:first-child{border-top:0}
@@ -39,9 +31,6 @@
 @media(min-width:900px){.hof-people{display:grid;grid-template-columns:repeat(3,1fr)}.hof-people li:nth-child(-n+3){border-top:0}}
 
 /* Browser check, 6 Dec 2026 (390 and 1280 px): no empty photo column, whole names on phones, one-line fight rows. */
-.hof-official li.is-nopic>a,.hof-official li.is-nopic>div{padding-left:12px;align-items:center}
-.hof-off-body b{overflow-wrap:anywhere}
-@media(max-width:519px){.hof-official{grid-template-columns:1fr}.hof-official li>a,.hof-official li>div{min-height:0}.hof-official li.is-nopic>a,.hof-official li.is-nopic>div{min-height:56px}}
 .hof-matchup{line-height:1.4}
 .hof-matchup a{display:inline-block;padding:12px 0;margin:-12px 0}
 @media(min-width:900px){.hof-fights{display:grid;grid-template-columns:repeat(2,1fr)}.hof-fights li:nth-child(2){border-top:0}.hof-fights li:nth-child(odd){border-right:1px solid #e1e6ec}}
@@ -133,6 +122,13 @@
 .hof-tile-body b{font:700 18px/1.1 Oswald,sans-serif}
 .hof-tile-body>span{font-size:12px;color:#bec5cc}
 .hof-tile-body .hof-chip{margin-top:4px}
+.hof-tile>div{position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--fh-ink);color:#fff}
+.hof-tile.is-cutout>div{display:flex;align-items:flex-end;justify-content:center;background:var(--hof-raised)}
+.hof-tile.is-nopic>a,.hof-tile.is-nopic>div{background:var(--hof-raised)}
+.hof-tile.is-nopic .hof-tile-year{font-size:48px;color:var(--fh-gold);text-shadow:none;top:12px}
+.hof-offwall{margin-top:12px}
+.hof-offwall .hof-tile img.hof-tile-face{width:100%!important;height:auto!important;max-height:none!important}
+.hof-tile-body .hof-chip{color:var(--fh-ink)}
 .hof-tile a:focus-visible{outline:2px solid var(--fh-red);outline-offset:2px}
 /* Folded lists and jump row (owner, 7 Dec 2026, mixed layout A + C). Phones show fewer before "Show all". */
 .hof-sec[id],.hof-swipe[id],.hof-moments-band[id]{scroll-margin-top:120px}

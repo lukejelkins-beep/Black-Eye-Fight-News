@@ -12,6 +12,7 @@ this file only says where each thing is. Last updated 2026-12-05.
 | #759 | "Time controlled by opponents" shown once, under Losing records (owner: "Keep Losing records only") | Values unchanged; Totals keeps 8 boards. |
 | #760 | This roadmap update | Docs only. |
 | #773 | Fight film: Classic knockouts strip (4 of the 100 KO clips a day); a BEFN KO clip leads on its result row | Checked at 390 and 1280 px. |
+| #802 | UFC Hall of Fame tab: inductees as photo tiles like BEFN Greats (owner: "very headshotty") | Checked at 390 and 1280 px in headless Chrome. |
 | #800 | MMA Hall of Fame and Fight predictions: jump row, folded lists (builds on #799) | Checked at 390 and 1280 px in headless Chrome. |
 | #799 | MMA Overview and Analysis: pinned jump row, folded lists, full-body champions rail, tabbed UFC title records | Checked at 390 and 1280 px in headless Chrome. |
 | #777 | Sumo Overview: brief tiles all 3:4 so heads stay in; Rising stars, Insights and Fact of the basho as dark cut-out tiles like the photo tiles | Checked at 390 and 1280 px in headless Chrome. January watch and Explore unchanged. |
