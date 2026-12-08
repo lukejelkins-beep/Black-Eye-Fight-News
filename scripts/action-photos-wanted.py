@@ -66,6 +66,21 @@ def cohort(root):
     return people
 
 
+def has_file(root, rel):
+    """A register row only counts when its picture is really there (Ikram Aliskerov's full-body cut-out was a
+    0-byte file on main on 8 Dec 2026)."""
+    p = root / rel if rel else None
+    return bool(p and p.is_file() and p.stat().st_size > 0)
+
+
+def has_action(root, action, slug):
+    return slug in action and has_file(root, action[slug].get("file") or f"assets/img/action/{slug}.webp")
+
+
+def has_fullbody(root, full, slug):
+    return bool((full.get(slug) or {}).get("ok")) and has_file(root, f"assets/img/fullbody-cutouts/{slug}.webp")
+
+
 def active_skips(root, today):
     doc = read_json(root / "qa/action-photos/skips.json", {}) or {}
     out = {}
@@ -83,9 +98,9 @@ def compute(root, today=None):
     skips = active_skips(root, today)
     rows, skipped = [], []
     for slug, r in cohort(root).items():
-        has_action = slug in action
-        has_full = bool((full.get(slug) or {}).get("ok"))
-        needs = [k for k, have in (("action", has_action), ("fullbody", has_full)) if not have]
+        has_act = has_action(root, action, slug)
+        has_full = has_fullbody(root, full, slug)
+        needs = [k for k, have in (("action", has_act), ("fullbody", has_full)) if not have]
         s = skips.get(slug) or {}
         needs = [k for k in needs if k not in (s.get("kinds") or ["action", "fullbody"])] if s else needs
         if s and not needs:
@@ -93,7 +108,7 @@ def compute(root, today=None):
             continue
         if not needs:
             continue
-        have = [k for k, h in (("action", has_action), ("full-body", has_full)) if h]
+        have = [k for k, h in (("action", has_act), ("full-body", has_full)) if h]
         rows.append({**r, "sport": "UFC", "needs": "+".join(needs), "have_now": "+".join(have) or "none"})
     rows.sort(key=lambda r: (r["priority"], r["division"], r["fighter"]))
     skipped.sort(key=lambda r: r["fighter"])

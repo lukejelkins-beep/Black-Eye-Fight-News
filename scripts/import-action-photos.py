@@ -202,7 +202,8 @@ def process(root, run, faces=None, today=None):
             why.append("UFC's file name does not name the fighter, or is event art")
         if r.get("sha256") in live_sha and live_sha[r.get("sha256")] != slug:
             why.append(f"same file as {live_sha[r['sha256']]}'s live photo")
-        if (kind == "action" and slug in act) or (kind == "fullbody" and (full.get(slug) or {}).get("ok")):
+        if (kind == "action" and wanted_mod.has_action(root, act, slug)) or \
+                (kind == "fullbody" and wanted_mod.has_fullbody(root, full, slug)):
             why.append("already has one (left as it is)")
         face, score = ("not compared", None)
         if not why:
