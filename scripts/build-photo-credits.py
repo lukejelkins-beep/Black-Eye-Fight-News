@@ -127,11 +127,19 @@ def ufc_extra():
              "permissions. Cropped and converted to WebP.", action)]
 
 
+def boxing_extra():
+    """Boxers' action photos (owner, 8 Dec 2026), which carry no visible credit on the profile."""
+    reg = json.loads(ACTION.read_text(encoding="utf-8")).get("boxing", {}) if ACTION.exists() else {}
+    rows = sorted((v.get("name") or k, v.get("credit") or "", v.get("sourcePage", "")) for k, v in reg.items())
+    return [("Action photographs", "Action photographs on boxer profiles, supplied by the BEFN operator with the "
+             "source of each. Cropped and converted to WebP.", [(n, c, s if s.startswith("http") else "") for n, c, s in rows])]
+
+
 def main():
     fullbody = json.loads(FULLBODY.read_text(encoding="utf-8")).get("cutouts", {}) if FULLBODY.exists() else {}
     for register, out, sport, who, wording in PAGES:
         reg = json.loads(register.read_text(encoding="utf-8")) if register.exists() else {"images": []}
-        text, commons, press, owner, total = page(reg, sport, who, wording, fullbody, ufc_extra() if sport == "UFC" else None)
+        text, commons, press, owner, total = page(reg, sport, who, wording, fullbody, ufc_extra() if sport == "UFC" else boxing_extra() if sport == "Boxing" else None)
         out.write_text(text, encoding="utf-8")
         print(f"{out.name}: {commons} Commons, {press} press-kit, {owner} owner-supplied, {total} in all")
 
