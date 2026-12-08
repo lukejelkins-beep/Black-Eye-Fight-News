@@ -6,9 +6,9 @@ qa/action-intake/<run>/intake.csv and the original files beside it. For each pho
 
   identity   UFC's file name must name the fighter and not be event art (the Mac rule, checked again here);
              the photo must not be a copy of another fighter's live photo (same sha256); and, when OpenCV and
-             its face models are present, a face in the photo must match the fighter's BEFN headshot
-             (YuNet + SFace, cosine >= FACE_MATCH). A photo whose faces all fail to match is held back. One where
-             no face could be compared (turned away, no headshot) is kept but marked "check by eye".
+             its face models are present, a face in it is compared with the fighter's BEFN headshot (YuNet +
+             SFace, FACE_MATCH). A full-body photo that does not match is held back. An action photo that does not
+             match, or any photo where no face could be compared, is kept but marked "check by eye".
   quality    action: landscape, at least 1200 px wide; full body: UFC's transparent studio PNG whose figure
              passes the cut-out builder's full-length checks (judge_fullbody).
   source     every kept photo records the UFC.com page, the image URL, sha256, size, fetch time, credit and
@@ -30,7 +30,12 @@ from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FACE_MATCH = 0.363  # SFace's published cosine threshold for "same person"
+# Face thresholds (SFace cosine), calibrated on GitHub on 8 Dec 2026 against the live photos and BEFN headshots:
+# full-body studio PNGs scored 0.57-0.98 against their own fighter and at most 0.42 against a random other one;
+# action photos scored a median 0.57 against their own fighter but 27 of 188 good ones fell under 0.36 (face turned,
+# two fighters in frame), and random others reached 0.44. So a full-body photo must match, while an action photo
+# under the line is only marked for an eye check.
+FACE_MATCH = {"fullbody": 0.50, "action": 0.45}
 MODELS = Path.home() / ".cache/befn-face"
 DETECTOR = "face_detection_yunet_2023mar.onnx"
 RECOGNISER = "face_recognition_sface_2021dec.onnx"
@@ -99,7 +104,7 @@ class Faces:
             return []
         return [self.rec.feature(self.rec.alignCrop(arr, f)) for f in faces]
 
-    def verdict(self, photo, reference):
+    def verdict(self, photo, reference, threshold=0.45):
         """('match' | 'no match' | 'no face' | 'no reference' | 'not compared', best cosine or None)"""
         if not self.ok:
             return "not compared", None
@@ -112,7 +117,7 @@ class Faces:
         if not got:
             return "no face", None
         best = max(float(self.rec.match(ref[0], g, self.cv2.FaceRecognizerSF_FR_COSINE)) for g in got)
-        return ("match" if best >= FACE_MATCH else "no match"), round(best, 3)
+        return ("match" if best >= threshold else "no match"), round(best, 3)
 
 
 def reference_for(root, slug):
@@ -207,8 +212,8 @@ def process(root, run, faces=None, today=None):
             why.append("already has one (left as it is)")
         face, score = ("not compared", None)
         if not why:
-            face, score = faces.verdict(f, reference_for(root, slug))
-            if face == "no match":
+            face, score = faces.verdict(f, reference_for(root, slug), FACE_MATCH.get(kind, 0.45))
+            if face == "no match" and kind == "fullbody":
                 why.append(f"face does not match the BEFN headshot (cosine {score})")
         if not why and kind == "fullbody":
             arr = np.array(Image.open(f).convert("RGBA"))

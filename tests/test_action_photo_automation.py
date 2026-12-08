@@ -128,7 +128,7 @@ class FakeFaces:
     def __init__(self, verdicts):
         self.verdicts = verdicts
 
-    def verdict(self, photo, reference):
+    def verdict(self, photo, reference, threshold=0.45):
         return self.verdicts.get(Path(photo).name, ("no face", None))
 
 
@@ -164,7 +164,7 @@ class Importer(unittest.TestCase):
                 w.writeheader()
                 w.writerows(rows)
             faces = FakeFaces({"bo-ranked-action.jpg": ("match", 0.61), "bo-ranked-fullbody.png": ("no face", None),
-                               "cy-new-fullbody.png": ("no match", 0.05), "ed-hub-action.jpg": ("match", 0.5),
+                               "cy-new-fullbody.png": ("no match", 0.05), "ed-hub-action.jpg": ("match", 0.5), "bo-ranked-action-x": ("no match", 0.2),
                                "ann-champ-fullbody.png": ("match", 0.7)})
             results, summary = imp.process(root, run, faces=faces, today="2026-12-08")
             st = {(r["slug"], r["kind"]): r for r in results}
@@ -214,6 +214,22 @@ class Importer(unittest.TestCase):
             results, _ = imp.process(root, run, faces=FakeFaces({"bo.jpg": ("match", 0.9)}), today="2026-12-08")
             self.assertEqual(results[0]["status"], "held back")
             self.assertIn("di-done", results[0]["why"])
+
+    def test_action_face_miss_is_kept_for_an_eye_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_root(tmp)
+            b = jpeg(1920, 1080)
+            intake = root / "qa/action-intake/r2"
+            intake.mkdir(parents=True)
+            (intake / "bo.jpg").write_bytes(b)
+            with (intake / "intake.csv").open("w", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=mac.INTAKE_FIELDS)
+                w.writeheader()
+                w.writerow({"slug": "bo-ranked", "name": "Bo Ranked", "kind": "action", "file": "bo.jpg",
+                            "imageUrl": "https://www.ufc.com/images/ranked.jpg", "sha256": hashlib.sha256(b).hexdigest()})
+            results, summary = imp.process(root, "r2", faces=FakeFaces({"bo.jpg": ("no match", 0.2)}), today="2026-12-08")
+            self.assertEqual(results[0]["status"], "kept, check by eye")
+            self.assertIn("check by eye", summary)
 
 
 if __name__ == "__main__":
