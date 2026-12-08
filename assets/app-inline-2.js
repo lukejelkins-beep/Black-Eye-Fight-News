@@ -532,10 +532,27 @@ function newsFrontModel(){
 function renderNewsFeed(){return window.BEFNNewsFront.feedHTML(newsFrontModel(),{esc,safeURL,localImages:window.BEFNLocalImages});}
 /* Data for the Boxing and MMA Overviews. The sumo calendar is only for the "Also soon" line (owner, 2 Dec 2026). */
 const landing={results:null,cutouts:null,featured:null,sumoIndex:null,sumoReleases:null,events:[],started:false};
+/* The Overview's results and cards used to load once per page, so a phone app left open kept showing an
+   old "Latest result" (owner, 8 Dec 2026: Overview still on the 21 Nov card after the 5 Dec card was published).
+   Now they are fetched again when the Overview is shown or the app comes back to the front, at most every 5 min. */
+const LANDING_TTL=5*60*1000;
+function refreshLandingFeeds(){
+ if(!landing.loadedAt||landing.refreshing||Date.now()-landing.loadedAt<LANDING_TTL)return;
+ landing.refreshing=true;
+ Promise.all([deskJSON('data/upcoming-cards.json').catch(()=>null),deskJSON('data/results.json').catch(()=>null)]).then(([u,r])=>{
+  landing.refreshing=false;landing.loadedAt=Date.now();
+  const events=u&&Array.isArray(u.events)?u.events:landing.events,results=r||landing.results;
+  if(JSON.stringify(events)===JSON.stringify(landing.events)&&JSON.stringify(results)===JSON.stringify(landing.results))return;
+  landing.events=events;landing.results=results;
+  const target=document.getElementById('main');
+  if((!location.hash||location.hash==='#home')&&target&&target.querySelector('.sov')){const y=scrollY;target.innerHTML=renderLanding(true);scrollTo(0,y);}
+ });
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!location.hash||location.hash==='#home'))refreshLandingFeeds();});
 function loadLandingExtras(){
- if(landing.started)return;landing.started=true;
+ if(landing.started){refreshLandingFeeds();return;}landing.started=true;
  Promise.all([deskJSON('data/upcoming-cards.json').catch(()=>null),deskJSON('data/results.json').catch(()=>null),fetch('data/ufc-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/boxing-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sport-overview-featured.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sumo/basho-archive/index.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/sumo/banzuke-release-dates.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/mma-cutout-register.json').then(r=>r.ok?r.json():null).catch(()=>null),window.BEFNCutoutFit?window.BEFNCutoutFit.load():null,window.BEFNCutoutStd?window.BEFNCutoutStd.load():null]).then(([u,r,c,bx,ft,si,sr,mm])=>{landing.featured=ft;landing.sumoIndex=si;landing.sumoReleases=sr;
-  landing.events=u&&Array.isArray(u.events)?u.events:[];landing.results=r;landing.cutouts=window.BEFNCutoutStd?window.BEFNCutoutStd.remap(window.BEFNLanding.mergeCutouts([['ufc',c],['boxing',bx],['mma',mm]])):null;
+  landing.events=u&&Array.isArray(u.events)?u.events:[];landing.results=r;landing.loadedAt=Date.now();landing.cutouts=window.BEFNCutoutStd?window.BEFNCutoutStd.remap(window.BEFNLanding.mergeCutouts([['ufc',c],['boxing',bx],['mma',mm]])):null;
   const target=document.getElementById('main');if((!location.hash||location.hash==='#home')&&target)target.innerHTML=renderLanding(true);
  });
 }
