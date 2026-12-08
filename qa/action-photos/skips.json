@@ -1,0 +1,55 @@
+{
+ "note": "Fighters the action-photo automation leaves out of qa/action-photos/wanted.csv until `until` (YYYY-MM-DD). kinds: which of action/fullbody to skip (default both). Added by the importer when UFC.com has nothing, or by hand when the owner refuses a photo on review.",
+ "skips": {
+  "felipe-lima": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "8 Dec 2026 hub run: UFC.com page has no action photo",
+   "until": "2027-01-08"
+  },
+  "iasmin-lucindo": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "8 Dec 2026 hub run: UFC.com page has no action photo",
+   "until": "2027-01-08"
+  },
+  "ismail-naurdiev": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "8 Dec 2026 hub run: UFC.com page has no action photo",
+   "until": "2027-01-08"
+  },
+  "jean-paul-lebosnoyani": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "8 Dec 2026 hub run: UFC.com page has no action photo",
+   "until": "2027-01-08"
+  },
+  "marcos-degli": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-08 automated run: nothing usable for action on the page",
+   "until": "2027-01-07"
+  },
+  "stephanie-luciano": {
+   "kinds": [
+    "action",
+    "fullbody"
+   ],
+   "reason": "8 Dec 2026 hub run: no UFC.com athlete page",
+   "until": "2027-01-08"
+  },
+  "waldo-cortes-acosta-2": {
+   "kinds": [
+    "fullbody"
+   ],
+   "reason": "2026-12-08 automated run: https://www.ufc.com/athlete/waldo-cortes-acosta-2: redirected or not this fighter",
+   "until": "2027-01-07"
+  }
+ }
+}

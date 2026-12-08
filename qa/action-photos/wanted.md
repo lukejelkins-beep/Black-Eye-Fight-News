@@ -1,0 +1,775 @@
+# Fighters without an action photo or full-body cut-out (2026-12-08)
+
+757 fighters: 733 need an action photo, 756 need a full-body cut-out. 3 left out by qa/action-photos/skips.json.
+
+## Champions and ranked (6)
+
+- Sean O'Malley (Bantamweight, 2): needs fullbody
+- Patricio Pitbull (Featherweight, 12): needs fullbody
+- Lone'er Kavanagh (Flyweight, 6): needs fullbody
+- Abdul Rakhman Yakhyaev (Light Heavyweight, 12): needs fullbody
+- Casey O'Neill (Women's Flyweight, 12): needs fullbody
+- Regina Tarin (Women's Flyweight, 14): needs fullbody
+
+## Fighters hub profiles (4)
+
+- Alatengheili (Bantamweight, roster): needs action
+- Lucas Fernando (Light Heavyweight, prospect): needs action and fullbody
+- Jonny Parsons (Welterweight, roster): needs action and fullbody
+- José Souza (Welterweight, prospect): needs action and fullbody
+
+## Rest of the roster (747)
+
+- Alexander Romanov (no division): needs action and fullbody
+- Anvarbek Daniyalbekov (no division): needs action and fullbody
+- Ariane Lipski da Silva (no division): needs action and fullbody
+- Baergeng Jieleyisi (no division): needs action and fullbody
+- Cameron Nelson (no division): needs action and fullbody
+- Feng Xiaocan (no division): needs action and fullbody
+- Ivan Gnizditskiy (no division): needs action and fullbody
+- Josefine Lindgren Knutsson (no division): needs action and fullbody
+- Kiru Sahota (no division): needs action and fullbody
+- Marcus Almeida (no division): needs action and fullbody
+- Sean King (no division): needs action and fullbody
+- Thomas Gantt (no division): needs action and fullbody
+- AJ Cunningham (Bantamweight): needs action and fullbody
+- Abdul Hussein (Bantamweight): needs action and fullbody
+- Adrian Luna Martinetti (Bantamweight): needs action and fullbody
+- Adrian Yanez (Bantamweight): needs action and fullbody
+- Aleksandre Topuria (Bantamweight): needs action and fullbody
+- Angel Pacheco (Bantamweight): needs action and fullbody
+- Aoriqileng (Bantamweight): needs action and fullbody
+- Asaf Chopurov (Bantamweight): needs action and fullbody
+- Bekzat Almakhan (Bantamweight): needs action and fullbody
+- Benardo Sopaj (Bantamweight): needs action and fullbody
+- Borislav Nikolić (Bantamweight): needs action and fullbody
+- Brad Katona (Bantamweight): needs action and fullbody
+- Brady Hiestand (Bantamweight): needs action and fullbody
+- Brian Kelleher (Bantamweight): needs action and fullbody
+- Cameron Saaiman (Bantamweight): needs action and fullbody
+- Cameron Smotherman (Bantamweight): needs action and fullbody
+- Caolan Loughran (Bantamweight): needs action and fullbody
+- Carlos Vera (Bantamweight): needs action and fullbody
+- Chad Anheliger (Bantamweight): needs action and fullbody
+- ChangHo Lee (Bantamweight): needs action and fullbody
+- Charalampos Grigoriou (Bantamweight): needs action and fullbody
+- Charles Jourdain (Bantamweight): needs action and fullbody
+- Chris Gutierrez (Bantamweight): needs action and fullbody
+- Cody Chovancek (Bantamweight): needs action and fullbody
+- Cody Garbrandt (Bantamweight): needs action and fullbody
+- Cody Gibson (Bantamweight): needs action and fullbody
+- Cody Haddon (Bantamweight): needs action and fullbody
+- Cody Stamann (Bantamweight): needs action and fullbody
+- Colby Thicknesse (Bantamweight): needs action and fullbody
+- Cortavious Romious (Bantamweight): needs action and fullbody
+- Cristian Quinonez (Bantamweight): needs action and fullbody
+- Da'Mon Blackshear (Bantamweight): needs action and fullbody
+- Dan Argueta (Bantamweight): needs action and fullbody
+- Daniel Marcos (Bantamweight): needs fullbody
+- Davey Grant (Bantamweight): needs action and fullbody
+- Ethyn Ewing (Bantamweight): needs action and fullbody
+- Farid Basharat (Bantamweight): needs fullbody
+- Fernie Garcia (Bantamweight): needs action and fullbody
+- Francesco Nuzzi (Bantamweight): needs action and fullbody
+- Garrett Armfield (Bantamweight): needs action and fullbody
+- Hecher Sosa (Bantamweight): needs action and fullbody
+- Hector Santiago (Bantamweight): needs action and fullbody
+- Heili Alateng (Bantamweight): needs action and fullbody
+- Henry Cejudo (Bantamweight): needs action and fullbody
+- Ilimbek Akylbek (Bantamweight): needs action and fullbody
+- Ilimbek Akylbek Uulu (Bantamweight): needs action and fullbody
+- Jake Hadley (Bantamweight): needs action and fullbody
+- Jakub Wiklacz (Bantamweight): needs action and fullbody
+- Jamie Siraj (Bantamweight): needs action and fullbody
+- Javid Basharat (Bantamweight): needs action and fullbody
+- Jean Matsumoto (Bantamweight): needs action and fullbody
+- Jesse Butler (Bantamweight): needs action and fullbody
+- John Castaneda (Bantamweight): needs action and fullbody
+- John Garza (Bantamweight): needs action and fullbody
+- John Yannis (Bantamweight): needs action and fullbody
+- Jonathan Martinez (Bantamweight): needs action and fullbody
+- Josias Musasa (Bantamweight): needs action and fullbody
+- Juan Díaz (Bantamweight): needs action and fullbody
+- Kai Asakura (Bantamweight): needs action and fullbody
+- Kleydson Rodrigues (Bantamweight): needs action and fullbody
+- Kris Moutinho (Bantamweight): needs action and fullbody
+- Kyler Phillips (Bantamweight): needs action and fullbody
+- Kyung Ho Kang (Bantamweight): needs action and fullbody
+- Lawrence Lui (Bantamweight): needs action and fullbody
+- Louis Jourdain (Bantamweight): needs action and fullbody
+- Luan Lacerda (Bantamweight): needs action and fullbody
+- Mahammadali Osmanli (Bantamweight): needs action and fullbody
+- Malcolm Wellmaker (Bantamweight): needs action and fullbody
+- Mark Vologdin (Bantamweight): needs action and fullbody
+- Mehemmedeli Osmanli (Bantamweight): needs action and fullbody
+- Montel Jackson (Bantamweight): needs action and fullbody
+- Muin Gafurov (Bantamweight): needs action and fullbody
+- Nathan Fletcher (Bantamweight): needs action and fullbody
+- Otari Tanzilovi (Bantamweight): needs action and fullbody
+- Patchy Mix (Bantamweight): needs action and fullbody
+- Pavel Andrusca (Bantamweight): needs action and fullbody
+- Pedro Falcao (Bantamweight): needs action and fullbody
+- Pedro Munhoz (Bantamweight): needs action and fullbody
+- Quang Le (Bantamweight): needs action and fullbody
+- Rafael Estevam (Bantamweight): needs action and fullbody
+- Rani Yahya (Bantamweight): needs action and fullbody
+- Ricky Simon (Bantamweight): needs action and fullbody
+- Rinya Nakamura (Bantamweight): needs action and fullbody
+- Rob Font (Bantamweight): needs action and fullbody
+- Said Nurmagomedov (Bantamweight): needs action and fullbody
+- Saimon Oliveira (Bantamweight): needs action and fullbody
+- Santiago Luna (Bantamweight): needs action and fullbody
+- Serhiy Sidey (Bantamweight): needs action and fullbody
+- Steven Koslow (Bantamweight): needs action and fullbody
+- SuYoung You (Bantamweight): needs action and fullbody
+- Sulangrangbo (Bantamweight): needs action and fullbody
+- Taylor Lapilus (Bantamweight): needs action and fullbody
+- Timmy Cuamba (Bantamweight): needs action and fullbody
+- Toshiomi Kazama (Bantamweight): needs action and fullbody
+- Victor Henry (Bantamweight): needs action and fullbody
+- Vince Morales (Bantamweight): needs action and fullbody
+- Vinicius Salvador (Bantamweight): needs action and fullbody
+- Xiao Long (Bantamweight): needs action and fullbody
+- Yanis Ghemmouri (Bantamweight): needs action and fullbody
+- Alberto Montes (Featherweight): needs action and fullbody
+- Alex Caceres (Featherweight): needs action and fullbody
+- Andre Fili (Featherweight): needs action and fullbody
+- Anthony Romero (Featherweight): needs action and fullbody
+- Bill Algeo (Featherweight): needs action and fullbody
+- Blake Bilder (Featherweight): needs action and fullbody
+- Bogdan Grad (Featherweight): needs action and fullbody
+- Bolaji Oki (Featherweight): needs action and fullbody
+- Brendon Marotte (Featherweight): needs action and fullbody
+- Brian Ortega (Featherweight): needs action and fullbody
+- Calvin Kattar (Featherweight): needs action and fullbody
+- Carlos Calderon (Featherweight): needs action and fullbody
+- Chepe Mariscal (Featherweight): needs action and fullbody
+- Christian Rodriguez (Featherweight): needs action and fullbody
+- Connor Matthews (Featherweight): needs action and fullbody
+- Cub Swanson (Featherweight): needs action and fullbody
+- Dakota Hope (Featherweight): needs action and fullbody
+- Damien Anderson (Featherweight): needs action and fullbody
+- Dan Ige (Featherweight): needs action and fullbody
+- Daniel Pineda (Featherweight): needs action and fullbody
+- Daniel Santos (Featherweight): needs action and fullbody
+- Danny Silva (Featherweight): needs action and fullbody
+- Darren Elkins (Featherweight): needs action and fullbody
+- Dennis Buzukja (Featherweight): needs action and fullbody
+- Dooho Choi (Featherweight): needs action and fullbody
+- Douglas Silva de Andrade (Featherweight): needs action and fullbody
+- Erik Silva (Featherweight): needs action and fullbody
+- Ezra Elliott (Featherweight): needs action and fullbody
+- Felipe Lima (Featherweight): needs fullbody
+- Fernando Padilla (Featherweight): needs action and fullbody
+- Francis Marshall (Featherweight): needs action and fullbody
+- Gabriel Miranda (Featherweight): needs action and fullbody
+- Gabriel Santos (Featherweight): needs action and fullbody
+- Gaston Bolanos (Featherweight): needs action and fullbody
+- Gianni Vazquez (Featherweight): needs action and fullbody
+- Giga Chikadze (Featherweight): needs action and fullbody
+- Harry Hardwick (Featherweight): needs action and fullbody
+- Herbert Burns (Featherweight): needs action and fullbody
+- Hyder Amil (Featherweight): needs action and fullbody
+- Isaac Dulgarian (Featherweight): needs action and fullbody
+- Isaac Thomson (Featherweight): needs action and fullbody
+- Jack Jenkins (Featherweight): needs action and fullbody
+- Jack Shore (Featherweight): needs action and fullbody
+- Jamall Emmers (Featherweight): needs action and fullbody
+- Jarno Errens (Featherweight): needs action and fullbody
+- Javier Reyes (Featherweight): needs action and fullbody
+- Jeka Saragih (Featherweight): needs action and fullbody
+- JeongYeong Lee (Featherweight): needs action and fullbody
+- Jessie Rosas (Featherweight): needs action and fullbody
+- Joanderson Brito (Featherweight): needs action and fullbody
+- Jonathan Pearce (Featherweight): needs action and fullbody
+- JooSang Yoo (Featherweight): needs action and fullbody
+- Jordan Leavitt (Featherweight): needs action and fullbody
+- Jose Aldo (Featherweight): needs action and fullbody
+- Jose Delano (Featherweight): needs action and fullbody
+- Jose Miguel Delgado (Featherweight): needs action and fullbody
+- Josh Culibao (Featherweight): needs action and fullbody
+- Julian Erosa (Featherweight): needs action and fullbody
+- Julio Arce (Featherweight): needs action and fullbody
+- Kaan Ofli (Featherweight): needs action and fullbody
+- Kai Kamaka III (Featherweight): needs action and fullbody
+- Keiichiro Nakamura (Featherweight): needs action and fullbody
+- Kron Gracie (Featherweight): needs action and fullbody
+- Kurtis Campbell (Featherweight): needs action and fullbody
+- Lerryan Douglas (Featherweight): needs action and fullbody
+- Losene Keita (Featherweight): needs action and fullbody
+- Lucas Alexander (Featherweight): needs action and fullbody
+- Lucas Almeida (Featherweight): needs action and fullbody
+- Luis Pajuelo (Featherweight): needs action and fullbody
+- Luke Riley (Featherweight): needs action and fullbody
+- Mairon Santos (Featherweight): needs action and fullbody
+- Manolo Zecchini (Featherweight): needs action and fullbody
+- Marcio Barbosa (Featherweight): needs action and fullbody
+- Marwan Rahiki (Featherweight): needs action and fullbody
+- Melsik Baghdasaryan (Featherweight): needs action and fullbody
+- Michael Aswell Jr. (Featherweight): needs action and fullbody
+- Miles Johns (Featherweight): needs action and fullbody
+- Mohammad Yahya (Featherweight): needs action and fullbody
+- Morgan Charriere (Featherweight): needs action and fullbody
+- Muhammad Naimov (Featherweight): needs action and fullbody
+- Murtazali Magomedov (Featherweight): needs action and fullbody
+- Nathaniel Wood (Featherweight): needs action and fullbody
+- Ollie Schmid (Featherweight): needs action and fullbody
+- Ramon Taveras (Featherweight): needs action and fullbody
+- Ricardo Ramos (Featherweight): needs action and fullbody
+- Ricky Turcios (Featherweight): needs action and fullbody
+- Robert Ruchala (Featherweight): needs action and fullbody
+- Roberto Romero (Featherweight): needs action and fullbody
+- Rodrigo Vera (Featherweight): needs action and fullbody
+- Ryan Kuse (Featherweight): needs action and fullbody
+- Sean Woodson (Featherweight): needs action and fullbody
+- Sebastian Szalay (Featherweight): needs action and fullbody
+- SeungWoo Choi (Featherweight): needs action and fullbody
+- Shane Collins (Featherweight): needs action and fullbody
+- Shayilan Nuerdanbieke (Featherweight): needs action and fullbody
+- Steven Nguyen (Featherweight): needs action and fullbody
+- Tommy McMillen (Featherweight): needs fullbody
+- Trevor Peek (Featherweight): needs action and fullbody
+- Victor Hugo (Featherweight): needs action and fullbody
+- Vinicius Oliveira (Featherweight): needs fullbody
+- Westin Wilson (Featherweight): needs action and fullbody
+- William Gomis (Featherweight): needs action and fullbody
+- Yadier del Valle (Featherweight): needs fullbody
+- Yizha (Featherweight): needs action and fullbody
+- Zhu Kangjie (Featherweight): needs action and fullbody
+- Zygimantas Ramaska (Featherweight): needs action and fullbody
+- Alden Coria (Flyweight): needs action and fullbody
+- Alessandro Costa (Flyweight): needs action and fullbody
+- Alex Perez (Flyweight): needs action and fullbody
+- Alibi Idiris (Flyweight): needs action and fullbody
+- Allan Nascimento (Flyweight): needs action and fullbody
+- André Lima (Flyweight): needs action and fullbody
+- Azat Maksum (Flyweight): needs action and fullbody
+- Bilal Hasan (Flyweight): needs action and fullbody
+- Bruno Silva (Flyweight): needs action and fullbody
+- CJ Vergara (Flyweight): needs action and fullbody
+- Carlos Hernandez (Flyweight): needs action and fullbody
+- Clayton Carpenter (Flyweight): needs action and fullbody
+- Cody Durden (Flyweight): needs action and fullbody
+- Daniel Barez (Flyweight): needs action and fullbody
+- Daniel Lacerda (Flyweight): needs action and fullbody
+- Denys Bondar (Flyweight): needs action and fullbody
+- DongHun Choi (Flyweight): needs action and fullbody
+- Eduardo Chapolin (Flyweight): needs action and fullbody
+- Fabia Sintes (Flyweight): needs action and fullbody
+- Felipe Bunes (Flyweight): needs action and fullbody
+- Felipe dos Santos (Flyweight): needs action and fullbody
+- HyunSung Park (Flyweight): needs action and fullbody
+- Igor Severino (Flyweight): needs action and fullbody
+- Imanol Rodríguez (Flyweight): needs action and fullbody
+- Jafel Filho (Flyweight): needs action and fullbody
+- Jesus Aguilar (Flyweight): needs action and fullbody
+- Jimmy Flick (Flyweight): needs action and fullbody
+- Jose Johnson (Flyweight): needs action and fullbody
+- Jose Ochoa (Flyweight): needs action and fullbody
+- Joseph Morales (Flyweight): needs action and fullbody
+- Kai Kara-France (Flyweight): needs action and fullbody
+- Kevin Borjas (Flyweight): needs action and fullbody
+- Lucas Rocha (Flyweight): needs action and fullbody
+- Luis Gurule (Flyweight): needs action and fullbody
+- Malcolm Gordon (Flyweight): needs action and fullbody
+- Mateus Mendonca (Flyweight): needs action and fullbody
+- Matheus Nicolau (Flyweight): needs action and fullbody
+- Matt Schnell (Flyweight): needs action and fullbody
+- Michael Aljarouj (Flyweight): needs action and fullbody
+- Muhammad Mokaev (Flyweight): needs action and fullbody
+- Namsrai Batbayar (Flyweight): needs action and fullbody
+- Nate Maness (Flyweight): needs action and fullbody
+- Nilson Rojas (Flyweight): needs action and fullbody
+- Nyamjargal Tumendemberel (Flyweight): needs action and fullbody
+- Ode Osbourne (Flyweight): needs action and fullbody
+- Rei Tsuruya (Flyweight): needs fullbody
+- Ronaldo Rodriguez (Flyweight): needs action and fullbody
+- Shannon Ross (Flyweight): needs action and fullbody
+- Stewart Nicoll (Flyweight): needs action and fullbody
+- Victor Altamirano (Flyweight): needs action and fullbody
+- Édgar Cháirez (Flyweight): needs action and fullbody
+- Alex Pereira (Heavyweight): needs action and fullbody
+- Alexander Poppeck (Heavyweight): needs action and fullbody
+- Allen Frye Jr. (Heavyweight): needs action and fullbody
+- Alvin Hines (Heavyweight): needs action and fullbody
+- Andrei Arlovski (Heavyweight): needs action and fullbody
+- Anthony Wint (Heavyweight): needs action and fullbody
+- Brando Pericic (Heavyweight): needs action and fullbody
+- Chris Barnett (Heavyweight): needs action and fullbody
+- Denzel Freeman (Heavyweight): needs action and fullbody
+- Don'Tale Mayes (Heavyweight): needs action and fullbody
+- Elisha Ellison (Heavyweight): needs action and fullbody
+- Gable Steveson (Heavyweight): needs action and fullbody
+- Gabriel Lorenço (Heavyweight): needs action and fullbody
+- Gokhan Saricam (Heavyweight): needs action and fullbody
+- Guilherme Pat (Heavyweight): needs action and fullbody
+- Hamdy Abdelwahab (Heavyweight): needs action and fullbody
+- Jailton Almeida (Heavyweight): needs action and fullbody
+- Jairzinho Rozenstruik (Heavyweight): needs action and fullbody
+- Jamal Pogues (Heavyweight): needs action and fullbody
+- Javad Mahjoub (Heavyweight): needs action and fullbody
+- Jhonata Diniz (Heavyweight): needs action and fullbody
+- Joel Faglier (Heavyweight): needs action and fullbody
+- Jon Jones (Heavyweight): needs action and fullbody
+- Jose Montanha (Heavyweight): needs action and fullbody
+- Josh Parisian (Heavyweight): needs action and fullbody
+- Jovan Leka (Heavyweight): needs action and fullbody
+- Justin Tafa (Heavyweight): needs action and fullbody
+- Karl Williams (Heavyweight): needs action and fullbody
+- Kennedy Nzechukwu (Heavyweight): needs action and fullbody
+- Louie Sutherland (Heavyweight): needs action and fullbody
+- Lucas Armand (Heavyweight): needs action and fullbody
+- Lukasz Brzeski (Heavyweight): needs action and fullbody
+- Marcin Tybura (Heavyweight): needs action and fullbody
+- Marcos Rogerio de Lima (Heavyweight): needs action and fullbody
+- Marek Bujlo (Heavyweight): needs action and fullbody
+- Mario Pinto (Heavyweight): needs fullbody
+- Martin Buday (Heavyweight): needs action and fullbody
+- Max Gimenis (Heavyweight): needs action and fullbody
+- Mick Parkin (Heavyweight): needs action and fullbody
+- Mohammed Usman (Heavyweight): needs action and fullbody
+- RJ Harris (Heavyweight): needs action and fullbody
+- Robelis Despaigne (Heavyweight): needs action and fullbody
+- Rodrigo Nascimento (Heavyweight): needs action and fullbody
+- Ryan Spann (Heavyweight): needs action and fullbody
+- Sean Sharaf (Heavyweight): needs action and fullbody
+- Shamil Gaziev (Heavyweight): needs action and fullbody
+- Steven Asplund (Heavyweight): needs action and fullbody
+- Stipe Miocic (Heavyweight): needs action and fullbody
+- Tai Tuivasa (Heavyweight): needs action and fullbody
+- Tallison Teixeira (Heavyweight): needs action and fullbody
+- Tanner Boser (Heavyweight): needs action and fullbody
+- Terrance Chatman (Heavyweight): needs action and fullbody
+- Thomas Petersen (Heavyweight): needs action and fullbody
+- Alik Lorenz (Light Heavyweight): needs action and fullbody
+- Anthony Smith (Light Heavyweight): needs action and fullbody
+- Anton Turkalj (Light Heavyweight): needs action and fullbody
+- Austen Lane (Light Heavyweight): needs action and fullbody
+- Billy Elekana (Light Heavyweight): needs action and fullbody
+- Brendson Ribeiro (Light Heavyweight): needs action and fullbody
+- Bruno Lopes (Light Heavyweight): needs action and fullbody
+- Caio Machado (Light Heavyweight): needs action and fullbody
+- Ce Liu (Light Heavyweight): needs action and fullbody
+- Christian Edwards (Light Heavyweight): needs action and fullbody
+- Da Woon Jung (Light Heavyweight): needs action and fullbody
+- Devin Clark (Light Heavyweight): needs action and fullbody
+- Diyar Nurgozhay (Light Heavyweight): needs action and fullbody
+- Dustin Jacoby (Light Heavyweight): needs action and fullbody
+- Felipe Franco (Light Heavyweight): needs action and fullbody
+- Gerald Meerschaert (Light Heavyweight): needs action and fullbody
+- Ibo Aslan (Light Heavyweight): needs action and fullbody
+- Ion Cuțelaba (Light Heavyweight): needs action and fullbody
+- Ivan Erslan (Light Heavyweight): needs action and fullbody
+- Iwo Baraniewski (Light Heavyweight): needs action and fullbody
+- Jamahal Hill (Light Heavyweight): needs action and fullbody
+- Jimmy Crute (Light Heavyweight): needs action and fullbody
+- Julius Walker (Light Heavyweight): needs action and fullbody
+- Junior Tafa (Light Heavyweight): needs action and fullbody
+- Kevin Christian (Light Heavyweight): needs action and fullbody
+- Levi Rodrigues Jr. (Light Heavyweight): needs action and fullbody
+- Luis Hernandez (Light Heavyweight): needs action and fullbody
+- Luke Fernandez (Light Heavyweight): needs action and fullbody
+- Magomed Gadzhiyasulov (Light Heavyweight): needs action and fullbody
+- Magomed Tuchalov (Light Heavyweight): needs action and fullbody
+- Marcin Prachnio (Light Heavyweight): needs action and fullbody
+- Modestas Bukauskas (Light Heavyweight): needs action and fullbody
+- Muhammad Saidov (Light Heavyweight): needs action and fullbody
+- Oumar Sy (Light Heavyweight): needs action and fullbody
+- Ovince Saint Preux (Light Heavyweight): needs action and fullbody
+- Paul Craig (Light Heavyweight): needs action and fullbody
+- Philipe Lins (Light Heavyweight): needs action and fullbody
+- Rafael Cerqueira (Light Heavyweight): needs action and fullbody
+- Rafael Tobias (Light Heavyweight): needs action and fullbody
+- Rodolfo Bellato (Light Heavyweight): needs action and fullbody
+- Roman Dolidze (Light Heavyweight): needs action and fullbody
+- Sedriques Dumas (Light Heavyweight): needs action and fullbody
+- Tuco Tokkos (Light Heavyweight): needs action and fullbody
+- Tyson Pedro (Light Heavyweight): needs action and fullbody
+- Uran Satybaldiev (Light Heavyweight): needs action and fullbody
+- Volkan Oezdemir (Light Heavyweight): needs action and fullbody
+- Zac Pauga (Light Heavyweight): needs action and fullbody
+- Zhang Mingyang (Light Heavyweight): needs action and fullbody
+- Abdul-Kareem Al-Selwady (Lightweight): needs action and fullbody
+- Akbar Abdullaev (Lightweight): needs action and fullbody
+- Alex Reyes (Lightweight): needs action and fullbody
+- Alexander Hernandez (Lightweight): needs action and fullbody
+- Anshul Jubli (Lightweight): needs action and fullbody
+- Artur Minev (Lightweight): needs action and fullbody
+- Austin Hubbard (Lightweight): needs action and fullbody
+- Axel Sola (Lightweight): needs action and fullbody
+- Beneil Dariush (Lightweight): needs action and fullbody
+- Billy Quarantillo (Lightweight): needs action and fullbody
+- Charlie Campbell (Lightweight): needs action and fullbody
+- Chase Hooper (Lightweight): needs action and fullbody
+- Chris Duncan (Lightweight): needs action and fullbody
+- Chris Padilla (Lightweight): needs fullbody
+- Christos Giagos (Lightweight): needs action and fullbody
+- Claudio Puelles (Lightweight): needs action and fullbody
+- Clay Guida (Lightweight): needs action and fullbody
+- Cristian Pérez (Lightweight): needs action and fullbody
+- Damian Rzepecki (Lightweight): needs action and fullbody
+- Damir Hadzovic (Lightweight): needs action and fullbody
+- Damon Jackson (Lightweight): needs action and fullbody
+- Daniel Zellhuber (Lightweight): needs action and fullbody
+- Darrius Flowers (Lightweight): needs action and fullbody
+- Diego Ferreira (Lightweight): needs action and fullbody
+- Dom Mar Fan (Lightweight): needs action and fullbody
+- Drakkar Klose (Lightweight): needs action and fullbody
+- Drew Dober (Lightweight): needs action and fullbody
+- Dustin Poirier (Lightweight): needs action and fullbody
+- Edson Barboza (Lightweight): needs action and fullbody
+- Elves Brener (Lightweight): needs action and fullbody
+- Esteban Ribovics (Lightweight): needs action and fullbody
+- Evan Elder (Lightweight): needs action and fullbody
+- Farès Ziam (Lightweight): needs action and fullbody
+- Francisco Prado (Lightweight): needs action and fullbody
+- Gabe Green (Lightweight): needs action and fullbody
+- Gabriel Benitez (Lightweight): needs action and fullbody
+- Gauge Young (Lightweight): needs action and fullbody
+- Guram Kutateladze (Lightweight): needs action and fullbody
+- Ismael Bonfim (Lightweight): needs action and fullbody
+- Jai Herbert (Lightweight): needs action and fullbody
+- Jalin Turner (Lightweight): needs action and fullbody
+- James Llontop (Lightweight): needs action and fullbody
+- Jamie Mullarkey (Lightweight): needs action and fullbody
+- Jared Gordon (Lightweight): needs action and fullbody
+- Jeremy Stephens (Lightweight): needs action and fullbody
+- Jim Miller (Lightweight): needs action and fullbody
+- Joaquim Silva (Lightweight): needs action and fullbody
+- Joe Solecki (Lightweight): needs action and fullbody
+- John Mitchell (Lightweight): needs action and fullbody
+- Jordan Vucenic (Lightweight): needs action and fullbody
+- Josiah Harrell (Lightweight): needs action and fullbody
+- Kaue Fernandes (Lightweight): needs action and fullbody
+- Kaynan Kruschewsky (Lightweight): needs action and fullbody
+- King Green (Lightweight): needs action and fullbody
+- Kody Steele (Lightweight): needs action and fullbody
+- Kurt Holobaugh (Lightweight): needs action and fullbody
+- Kyle Nelson (Lightweight): needs action and fullbody
+- Kyle Prepolec (Lightweight): needs action and fullbody
+- Lance Gibson Jr. (Lightweight): needs action and fullbody
+- Lando Vannata (Lightweight): needs action and fullbody
+- Landon Quinones (Lightweight): needs action and fullbody
+- Loik Radzhabov (Lightweight): needs action and fullbody
+- Lucas Brennan (Lightweight): needs action and fullbody
+- Ludovit Klein (Lightweight): needs action and fullbody
+- Magomed Zaynukov (Lightweight): needs action and fullbody
+- Maheshate (Lightweight): needs action and fullbody
+- Mandel Nallo (Lightweight): needs action and fullbody
+- Manoel Sousa (Lightweight): needs action and fullbody
+- Manuel Torres (Lightweight): needs action and fullbody
+- MarQuel Mederos (Lightweight): needs action and fullbody
+- Mark Choinski (Lightweight): needs action and fullbody
+- Mason Jones (Lightweight): needs action and fullbody
+- Mateusz Rębecki (Lightweight): needs action and fullbody
+- Matheus Camilo (Lightweight): needs action and fullbody
+- Matt Frevola (Lightweight): needs action and fullbody
+- Melquizael Costa (Lightweight): needs action and fullbody
+- Michael Chandler (Lightweight): needs action and fullbody
+- Michael Johnson (Lightweight): needs action and fullbody
+- Michal Figlak (Lightweight): needs action and fullbody
+- Mike Davis (Lightweight): needs action and fullbody
+- Miloš Janičić (Lightweight): needs action and fullbody
+- Mitch Ramirez (Lightweight): needs action and fullbody
+- Nasrat Haqparast (Lightweight): needs action and fullbody
+- Natan Levy (Lightweight): needs action and fullbody
+- Nate Landwehr (Lightweight): needs action and fullbody
+- Nazim Sadykhov (Lightweight): needs action and fullbody
+- Nikolas Motta (Lightweight): needs action and fullbody
+- Noah Gugnon (Lightweight): needs action and fullbody
+- Nurullo Aliev (Lightweight): needs action and fullbody
+- Ottman Azaitar (Lightweight): needs action and fullbody
+- Rafa Garcia (Lightweight): needs action and fullbody
+- Rafael Dos Anjos (Lightweight): needs action and fullbody
+- Richie Miranda (Lightweight): needs action and fullbody
+- Rolando Bedoya (Lightweight): needs action and fullbody
+- Rongzhu (Lightweight): needs action and fullbody
+- Roosevelt Roberts (Lightweight): needs action and fullbody
+- Samuel Sanches (Lightweight): needs action and fullbody
+- Sangwook Kim (Lightweight): needs action and fullbody
+- Shem Rock (Lightweight): needs action and fullbody
+- Shoaib Yousaf (Lightweight): needs action and fullbody
+- Sodiq Yusuff (Lightweight): needs action and fullbody
+- Stan Dorsainvil (Lightweight): needs action and fullbody
+- Terrance McKinney (Lightweight): needs action and fullbody
+- Thiago Moises (Lightweight): needs action and fullbody
+- Tofiq Musayev (Lightweight): needs action and fullbody
+- Trey Ogden (Lightweight): needs action and fullbody
+- Viacheslav Borshchev (Lightweight): needs action and fullbody
+- Victor Martinez (Lightweight): needs action and fullbody
+- Vinc Pichel (Lightweight): needs action and fullbody
+- Yanal Ashmouz (Lightweight): needs action and fullbody
+- AJ Dobson (Middleweight): needs action and fullbody
+- Abdul Razak Alhassan (Middleweight): needs action and fullbody
+- Abubakar Vagaev (Middleweight): needs action and fullbody
+- Aliaskhab Khizriev (Middleweight): needs action and fullbody
+- Andre Muniz (Middleweight): needs action and fullbody
+- Andre Petroski (Middleweight): needs action and fullbody
+- Andrey Pulyaev (Middleweight): needs action and fullbody
+- Antonio Trocoli (Middleweight): needs action and fullbody
+- Armen Petrosyan (Middleweight): needs action and fullbody
+- Ateba Gautier (Middleweight): needs action and fullbody
+- Azamat Bekoev (Middleweight): needs action and fullbody
+- Baisangur Susurkaev (Middleweight): needs fullbody
+- Ben Johnston (Middleweight): needs action and fullbody
+- Brad Tavares (Middleweight): needs action and fullbody
+- Brunno Ferreira (Middleweight): needs action and fullbody
+- Bruno Silva (Middleweight): needs action and fullbody
+- Bryan Barberena (Middleweight): needs action and fullbody
+- Cam Rowston (Middleweight): needs action and fullbody
+- Cesar Almeida (Middleweight): needs action and fullbody
+- Cezary Oleksiejczuk (Middleweight): needs action and fullbody
+- Chris Weidman (Middleweight): needs action and fullbody
+- Claudio Ribeiro (Middleweight): needs action and fullbody
+- Cody Brundage (Middleweight): needs action and fullbody
+- Damian Pinas (Middleweight): needs action and fullbody
+- Danny Barlow (Middleweight): needs action and fullbody
+- Denis Tiuliulin (Middleweight): needs action and fullbody
+- Djorden Santos (Middleweight): needs action and fullbody
+- Donte Johnson (Middleweight): needs action and fullbody
+- Dusko Todorovic (Middleweight): needs action and fullbody
+- Dustin Stoltzfus (Middleweight): needs action and fullbody
+- Dylan Budka (Middleweight): needs action and fullbody
+- Edmen Shahbazyan (Middleweight): needs action and fullbody
+- Eric McConico (Middleweight): needs action and fullbody
+- Eryk Anders (Middleweight): needs action and fullbody
+- Gilbert Urbina (Middleweight): needs action and fullbody
+- Ihor Potieria (Middleweight): needs action and fullbody
+- Ismail Naurdiev (Middleweight): needs fullbody
+- Jackson McVey (Middleweight): needs action and fullbody
+- Jacob Malkoun (Middleweight): needs action and fullbody
+- Jamie Pickett (Middleweight): needs action and fullbody
+- Jose Daniel Medina (Middleweight): needs action and fullbody
+- Joseph Kropschot (Middleweight): needs action and fullbody
+- Josh Fremd (Middleweight): needs action and fullbody
+- Julian Marquez (Middleweight): needs action and fullbody
+- Julien Leblanc (Middleweight): needs action and fullbody
+- JunYong Park (Middleweight): needs action and fullbody
+- Kelvin Gastelum (Middleweight): needs action and fullbody
+- Kyle Daukaus (Middleweight): needs action and fullbody
+- Luis Felipe Dias (Middleweight): needs action and fullbody
+- Makhmud Muradov (Middleweight): needs action and fullbody
+- Mansur Abdul-Malik (Middleweight): needs action and fullbody
+- Mantas Kondratavicius (Middleweight): needs action and fullbody
+- Marc-Andre Barriault (Middleweight): needs action and fullbody
+- Marco Tulio (Middleweight): needs action and fullbody
+- Marvin Vettori (Middleweight): needs action and fullbody
+- Matthieu Duclos (Middleweight): needs action and fullbody
+- Michael Page (Middleweight): needs action and fullbody
+- Michal Oleksiejczuk (Middleweight): needs action and fullbody
+- Michel Pereira (Middleweight): needs action and fullbody
+- Mickey Gall (Middleweight): needs action and fullbody
+- Modestino Rodrigues (Middleweight): needs action and fullbody
+- Nick Galanti (Middleweight): needs action and fullbody
+- Nick Klein (Middleweight): needs action and fullbody
+- Nursulton Ruziboev (Middleweight): needs action and fullbody
+- Ozzy Diaz (Middleweight): needs action and fullbody
+- Phil Hawes (Middleweight): needs action and fullbody
+- Robert Bryczek (Middleweight): needs action and fullbody
+- Robert Valentin (Middleweight): needs action and fullbody
+- Rodolfo Vieira (Middleweight): needs action and fullbody
+- Roman Kopylov (Middleweight): needs action and fullbody
+- Ryan Gandra (Middleweight): needs fullbody
+- Ryan Loder (Middleweight): needs action and fullbody
+- Torrez Finney (Middleweight): needs action and fullbody
+- Tre'ston Vines (Middleweight): needs action and fullbody
+- Tresean Gore (Middleweight): needs action and fullbody
+- Vicente Luque (Middleweight): needs action and fullbody
+- Vlasto Cepo (Middleweight): needs action and fullbody
+- Warlley Alves (Middleweight): needs action and fullbody
+- Wes Schultz (Middleweight): needs action and fullbody
+- Yi Sak Lee (Middleweight): needs action and fullbody
+- Yousri Belgaroui (Middleweight): needs action and fullbody
+- Zach Reese (Middleweight): needs action and fullbody
+- Adam Fugitt (Welterweight): needs action and fullbody
+- Alex Morono (Welterweight): needs action and fullbody
+- Andreas Gustafsson (Welterweight): needs action and fullbody
+- Ange Loosa (Welterweight): needs action and fullbody
+- Austin Vanderford (Welterweight): needs action and fullbody
+- Bassil Hafez (Welterweight): needs action and fullbody
+- Billy Ray Goff (Welterweight): needs action and fullbody
+- Bruce Whitehead (Welterweight): needs action and fullbody
+- Bryan Battle (Welterweight): needs action and fullbody
+- Carlos Leal (Welterweight): needs action and fullbody
+- Carlston Harris (Welterweight): needs action and fullbody
+- Charles Radtke (Welterweight): needs action and fullbody
+- Chidi Njokuani (Welterweight): needs action and fullbody
+- Chris Curtis (Welterweight): needs action and fullbody
+- Colby Covington (Welterweight): needs action and fullbody
+- Conor McGregor (Welterweight): needs action and fullbody
+- Court McGee (Welterweight): needs action and fullbody
+- Daniel Frunza (Welterweight): needs action and fullbody
+- Daniil Donchenko (Welterweight): needs action and fullbody
+- Ding Meng (Welterweight): needs action and fullbody
+- Elizeu Zaleski dos Santos (Welterweight): needs action and fullbody
+- Eric Nolan (Welterweight): needs action and fullbody
+- Farman Hasanov (Welterweight): needs action and fullbody
+- Geoff Neal (Welterweight): needs action and fullbody
+- Gilbert Burns (Welterweight): needs action and fullbody
+- Gunnar Nelson (Welterweight): needs action and fullbody
+- Ignacio Bahamondes (Welterweight): needs action and fullbody
+- Islam Dulatov (Welterweight): needs action and fullbody
+- Jack Hermansson (Welterweight): needs action and fullbody
+- Jacobe Smith (Welterweight): needs fullbody
+- Jake Matthews (Welterweight): needs action and fullbody
+- Jared Gooden (Welterweight): needs action and fullbody
+- Jean-Paul Lebosnoyani (Welterweight): needs fullbody
+- Jefferson Nascimento (Welterweight): needs action and fullbody
+- Jeremiah Wells (Welterweight): needs action and fullbody
+- Joel Álvarez (Welterweight): needs action and fullbody
+- Jonathan Micallef (Welterweight): needs action and fullbody
+- Jose Henrique (Welterweight): needs action and fullbody
+- Josh Quinlan (Welterweight): needs action and fullbody
+- Kevin Jousset (Welterweight): needs action and fullbody
+- Khaos Williams (Welterweight): needs action and fullbody
+- Kiefer Crosbie (Welterweight): needs action and fullbody
+- Leon Shahbazyan (Welterweight): needs action and fullbody
+- Levan Chokheli (Welterweight): needs action and fullbody
+- Li Jingliang (Welterweight): needs action and fullbody
+- Matthew Semelsberger (Welterweight): needs action and fullbody
+- Max Griffin (Welterweight): needs action and fullbody
+- Michael Chiesa (Welterweight): needs action and fullbody
+- Michael Oliveira (Welterweight): needs action and fullbody
+- Miguel Baeza (Welterweight): needs action and fullbody
+- Muslim Salikhov (Welterweight): needs action and fullbody
+- Myktybek Orolbai (Welterweight): needs action and fullbody
+- Neil Magny (Welterweight): needs action and fullbody
+- Nicolas Dalby (Welterweight): needs action and fullbody
+- Niko Price (Welterweight): needs action and fullbody
+- Nikolay Veretennikov (Welterweight): needs action and fullbody
+- Oban Elliott (Welterweight): needs action and fullbody
+- Pete Rodriguez (Welterweight): needs action and fullbody
+- Phil Rowe (Welterweight): needs action and fullbody
+- Preston Parsons (Welterweight): needs action and fullbody
+- Punahele Soriano (Welterweight): needs action and fullbody
+- Ramiz Brahimaj (Welterweight): needs action and fullbody
+- Randy Brown (Welterweight): needs action and fullbody
+- Rhys McKee (Welterweight): needs action and fullbody
+- Ricky Glenn (Welterweight): needs action and fullbody
+- Rinat Fakhretdinov (Welterweight): needs action and fullbody
+- Roberto Soldic (Welterweight): needs action and fullbody
+- Rodrigo Sezinando (Welterweight): needs action and fullbody
+- Sam Patterson (Welterweight): needs fullbody
+- Santiago Ponzinibbio (Welterweight): needs action and fullbody
+- Saygid Izagakhmaev (Welterweight): needs action and fullbody
+- Seokhyeon Ko (Welterweight): needs fullbody
+- Shavkat Rakhmonov (Welterweight): needs action and fullbody
+- Song Kenan (Welterweight): needs action and fullbody
+- Stephen Thompson (Welterweight): needs action and fullbody
+- Tahir Abdullayev (Welterweight): needs action and fullbody
+- Taiyilake Nueraji (Welterweight): needs action and fullbody
+- Themba Gorimbo (Welterweight): needs action and fullbody
+- Theodor Berggren (Welterweight): needs action and fullbody
+- Tim Means (Welterweight): needs action and fullbody
+- Tony Ferguson (Welterweight): needs action and fullbody
+- Trevin Giles (Welterweight): needs action and fullbody
+- Trey Waters (Welterweight): needs action and fullbody
+- Ty Miller (Welterweight): needs action and fullbody
+- Val Woodburn (Welterweight): needs action and fullbody
+- Victor Valenzuela (Welterweight): needs action and fullbody
+- Wellington Turman (Welterweight): needs action and fullbody
+- Yohan Lainesse (Welterweight): needs action and fullbody
+- Zachary Scroggin (Welterweight): needs action and fullbody
+- Daria Zhelezniakova (Women's Bantamweight): needs action and fullbody
+- Germaine de Randamie (Women's Bantamweight): needs action and fullbody
+- Hailey Cowan (Women's Bantamweight): needs action and fullbody
+- Holly Holm (Women's Bantamweight): needs action and fullbody
+- Irene Aldana (Women's Bantamweight): needs action and fullbody
+- Irina Alekseeva (Women's Bantamweight): needs action and fullbody
+- Josiane Nunes (Women's Bantamweight): needs action and fullbody
+- Julia Avila (Women's Bantamweight): needs action and fullbody
+- Ketlen Vieira (Women's Bantamweight): needs action and fullbody
+- Klaudia Sygula (Women's Bantamweight): needs action and fullbody
+- Luana Carolina (Women's Bantamweight): needs action and fullbody
+- Mayra Bueno Silva (Women's Bantamweight): needs action and fullbody
+- Melissa Croden (Women's Bantamweight): needs action and fullbody
+- Melissa Mullins (Women's Bantamweight): needs action and fullbody
+- Miesha Tate (Women's Bantamweight): needs action and fullbody
+- Montse Rendon (Women's Bantamweight): needs action and fullbody
+- Nina Milošević (Women's Bantamweight): needs action and fullbody
+- Norma Dumont (Women's Bantamweight): needs action and fullbody
+- Pannie Kianzad (Women's Bantamweight): needs action and fullbody
+- Priscila Cachoeira (Women's Bantamweight): needs action and fullbody
+- Stephanie Egger (Women's Bantamweight): needs action and fullbody
+- Tamires Vidal (Women's Bantamweight): needs action and fullbody
+- Andrea Lee (Women's Flyweight): needs action and fullbody
+- Anna Melisano (Women's Flyweight): needs action and fullbody
+- Brogan Walker (Women's Flyweight): needs action and fullbody
+- Carli Judice (Women's Flyweight): needs fullbody
+- Diana Belbita (Women's Flyweight): needs action and fullbody
+- Dione Barbosa (Women's Flyweight): needs action and fullbody
+- Ernesta Kareckaite (Women's Flyweight): needs action and fullbody
+- Ivana Petrovic (Women's Flyweight): needs action and fullbody
+- JJ Aldrich (Women's Flyweight): needs action and fullbody
+- Jamey-Lyn Horth (Women's Flyweight): needs action and fullbody
+- Jeisla Chaves (Women's Flyweight): needs action and fullbody
+- Joanne Wood (Women's Flyweight): needs action and fullbody
+- Juliana Miller (Women's Flyweight): needs action and fullbody
+- Julija Stoliarenko (Women's Flyweight): needs action and fullbody
+- Katlyn Cerminara (Women's Flyweight): needs action and fullbody
+- Lauren Murphy (Women's Flyweight): needs action and fullbody
+- Liang Na (Women's Flyweight): needs action and fullbody
+- Lucia Szabová (Women's Flyweight): needs action and fullbody
+- Lucie Pudilova (Women's Flyweight): needs action and fullbody
+- Mackenzie Stiller (Women's Flyweight): needs action and fullbody
+- Mariya Agapova (Women's Flyweight): needs action and fullbody
+- Maryna Moroz (Women's Flyweight): needs action and fullbody
+- Melissa Gatto (Women's Flyweight): needs action and fullbody
+- Montana De La Rosa (Women's Flyweight): needs action and fullbody
+- Ravena Oliveira (Women's Flyweight): needs action and fullbody
+- Tainara Lisboa (Women's Flyweight): needs action and fullbody
+- Tereza Bleda (Women's Flyweight): needs action and fullbody
+- Veronica Hardy (Women's Flyweight): needs action and fullbody
+- Victoria Leonardo (Women's Flyweight): needs action and fullbody
+- Viviane Araujo (Women's Flyweight): needs action and fullbody
+- Yuneisy Duben (Women's Flyweight): needs action and fullbody
+- Alice Ardelean (Women's Strawweight): needs action and fullbody
+- Ariane Carnelossi (Women's Strawweight): needs action and fullbody
+- Bruna Brasil (Women's Strawweight): needs action and fullbody
+- Carla Esparza (Women's Strawweight): needs action and fullbody
+- Carol Foro (Women's Strawweight): needs action and fullbody
+- Cory McKenna (Women's Strawweight): needs action and fullbody
+- Delphine Benouaich (Women's Strawweight): needs action and fullbody
+- Elise Reed (Women's Strawweight): needs action and fullbody
+- Emily Ducote (Women's Strawweight): needs action and fullbody
+- GiGi Canuto (Women's Strawweight): needs action and fullbody
+- Iasmin Lucindo (Women's Strawweight): needs fullbody
+- Istela Nunes (Women's Strawweight): needs action and fullbody
+- Jaqueline Amorim (Women's Strawweight): needs action and fullbody
+- Jessica Penne (Women's Strawweight): needs action and fullbody
+- Julia Polastri (Women's Strawweight): needs action and fullbody
+- Karolina Kowalkiewicz (Women's Strawweight): needs action and fullbody
+- Ketlen Souza (Women's Strawweight): needs action and fullbody
+- Loma Lookboonmee (Women's Strawweight): needs action and fullbody
+- Luana Pinheiro (Women's Strawweight): needs action and fullbody
+- Marina Rodriguez (Women's Strawweight): needs action and fullbody
+- Marina Spasić (Women's Strawweight): needs action and fullbody
+- Marnic Mann (Women's Strawweight): needs action and fullbody
+- Melissa Amaya (Women's Strawweight): needs action and fullbody
+- Melissa Martinez (Women's Strawweight): needs action and fullbody
+- Michelle Waterson-Gomez (Women's Strawweight): needs action and fullbody
+- Molly McCann (Women's Strawweight): needs action and fullbody
+- Montserrat Conejo Ruiz (Women's Strawweight): needs action and fullbody
+- Nicolle Caliari (Women's Strawweight): needs action and fullbody
+- Polyana Viana (Women's Strawweight): needs action and fullbody
+- Puja Tomar (Women's Strawweight): needs action and fullbody
+- Rayanne dos Santos (Women's Strawweight): needs action and fullbody
+- Sam Hughes (Women's Strawweight): needs action and fullbody
+- Shanelle Dyer (Women's Strawweight): needs action and fullbody
+- Shauna Bannon (Women's Strawweight): needs action and fullbody
+- Shi Ming (Women's Strawweight): needs action and fullbody
+- Sofia Montenegro (Women's Strawweight): needs action and fullbody
+- Talita Alencar (Women's Strawweight): needs action and fullbody
+- Tecia Pennington (Women's Strawweight): needs action and fullbody
+- Valesca Machado (Women's Strawweight): needs action and fullbody
+- Vanessa Demopoulos (Women's Strawweight): needs action and fullbody
+- Viktoriia Dudakova (Women's Strawweight): needs action and fullbody
+- Virna Jandiroba (Women's Strawweight): needs action and fullbody
+- Xiong Jing Nan (Women's Strawweight): needs action and fullbody
+- Yazmin Jauregui (Women's Strawweight): needs action and fullbody
+
+## Left out (skips.json)
+
+- Marcos Degli: 2026-12-08 automated run: nothing usable for action on the page
+- Stephanie Luciano: 8 Dec 2026 hub run: no UFC.com athlete page
+- Waldo Cortes Acosta: 2026-12-08 automated run: https://www.ufc.com/athlete/waldo-cortes-acosta-2: redirected or not this fighter
