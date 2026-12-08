@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-08T02:49:17.104Z",
-  "checkedAt": "2026-12-08T02:49:17.104Z",
+  "attemptedAt": "2026-12-08T03:33:45.710Z",
+  "checkedAt": "2026-12-08T03:33:45.710Z",
   "updatedAt": "2026-12-07T23:05:01Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 6,
+  "sourcesChecked": 3,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 6,
+      "checked": 3,
       "failed": 0,
-      "configured": 6,
-      "message": "6 of 6 scheduled sources checked."
+      "configured": 3,
+      "message": "3 of 3 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 27,
+      "configured": 18,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 43,
+      "configured": 53,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -55,18 +55,18 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 0,
+    "batchIndex": 1,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 43,
-      "Bluesky": 6,
-      "X": 27,
-      "Threads": 8
+      "Instagram": 53,
+      "X": 18,
+      "Bluesky": 3,
+      "Threads": 10
     },
-    "directlyChecked": 6,
+    "directlyChecked": 3,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
@@ -5150,22 +5150,6 @@
       "postedAt": "2026-11-10T03:54:19+0000",
       "url": "https://www.instagram.com/reel/Dfi_FUEMEyC/",
       "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/489308587_554955430954096_8004744003042081242_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=vCz7Q0rblsEQ7kNvwHuw34Y&_nc_oc=Adq-nALr59XRBpHwJyfgo9BzZJ3Gb_lUI-29hp8GGqh5vaRINsJWweBE-fxmJoABEr0&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQSdV88EwDLVRw79IHnVOsQWysPiTyFowHYgnmlErU1q7Q&oe=6AFAA842",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Melquizael Costa",
-      "handle": "@melk_cauthymma",
-      "role": "fighter",
-      "fighterTier": "prospect",
-      "source": "Instagram original author API",
-      "id": "18132517534835890",
-      "quote": "Tenho um propósito \n#Deus #reels God",
-      "postedAt": "2026-11-10T03:10:06+0000",
-      "url": "https://www.instagram.com/reel/Dfi510JNgDL/",
-      "photo": "https://scontent-ord5-2.xx.fbcdn.net/v/t51.75761-15/498757406_18490142596071323_6421710639863775573_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=cN4tcPwUeocQ7kNvwHi0WP8&_nc_oc=AdpRqM6P6V73ig-DINJf8JMX_WU5nA8vRscArBTaISUwMuNQs-diDZOWm0wgpGosbbU&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&edm=AL-3X8kEAAAA&_nc_gid=tVDFHrmGVUkaceP2qc8QMw&oh=00_AQTsYfN--RMOMso9eeHgSNRmeeoXXx9WlTH55mN5ZF5DTA&oe=6AFADDB6",
       "topic": "Original source post · claims may need confirmation"
     }
   ],
