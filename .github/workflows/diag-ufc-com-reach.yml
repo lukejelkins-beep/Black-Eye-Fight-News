@@ -1,0 +1,30 @@
+name: Diag UFC.com reach (temporary)
+on:
+  push:
+    branches: [diag/ufc-com-reach]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        run: |
+          set +e
+          mkdir -p qa/diag; out=qa/diag/ufc-com-reach.txt; : > $out
+          UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15'
+          for u in https://www.ufc.com/robots.txt https://www.ufc.com/athlete/islam-makhachev https://www.ufc.com/athletes/all https://ufc.com/athlete/alex-pereira; do
+            for ua in "$UA" "befn-photo-runner/1.0"; do
+              code=$(curl -sS -L -o /tmp/b -w '%{http_code} %{size_download}' --max-time 30 -A "$ua" -H 'Accept: text/html' -H 'Accept-Language: en-US,en;q=0.9' "$u" 2>&1)
+              imgs=$(grep -o 'https://[^"]*\.\(jpg\|png\|jpeg\)[^" ]*' /tmp/b | grep -c 'styles' )
+              echo "$u | ${ua:0:20} | $code | img-urls=$imgs | $(head -c 120 /tmp/b | tr '\n' ' ')" >> $out
+            done
+          done
+          curl -sS -L -A "$UA" --max-time 30 https://www.ufc.com/athlete/islam-makhachev -o /tmp/p
+          grep -o 'https://[^"]*\.\(jpg\|png\)[^" ]*' /tmp/p | sort -u | head -60 >> $out
+          echo "--- robots" >> $out; curl -sS -A "$UA" --max-time 30 https://www.ufc.com/robots.txt | head -60 >> $out
+          img=$(grep -o 'https://dmxg5wxfqgb4u.cloudfront.net/[^"]*\.png[^" ]*' /tmp/p | head -1)
+          [ -n "$img" ] && echo "img $img -> $(curl -sS -o /dev/null -w '%{http_code} %{size_download}' "$img")" >> $out
+          git config user.name diag; git config user.email diag@users.noreply.github.com
+          git add $out; git commit -qm "diag result"; git push -q
