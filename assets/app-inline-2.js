@@ -1354,7 +1354,7 @@ function setSearchOpen(open,focus){document.documentElement.classList.toggle('be
  const inp=open&&pageSearchInput();if(inp&&focus){inp.scrollIntoView({block:'center',behavior:'instant'});inp.focus({preventScroll:true});}}
 function syncSearchOpen(){const inp=pageSearchInput();setSearchOpen(!!(inp&&inp.value&&inp.tagName==='INPUT'),false);
  if(sessionStorage.getItem('befn-open-search')){const t0=Date.now();const tick=()=>{if(pageSearchInput()){sessionStorage.removeItem('befn-open-search');setSearchOpen(true,true);}else if(Date.now()-t0<5000)setTimeout(tick,150);else sessionStorage.removeItem('befn-open-search');};tick();}}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sh-search]');if(!b)return;
+if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sh-search]');if(!b)return;
  if(pageSearchInput()){setSearchOpen(!document.documentElement.classList.contains('befn-search-open'),true);return;}
  try{sessionStorage.setItem('befn-open-search','1');}catch(_){}location.hash='#fighters';});
 function renderPredictions(){return renderFrame('<section class="fights-unified fights-film-head">'+fightsHeading()+renderFightsControls('pred')+'</section><section class="fa-mount" data-befn-predictions><p class="front-loading" role="status">Loading fight predictions…</p></section>');}
