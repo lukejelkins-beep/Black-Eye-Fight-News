@@ -49,9 +49,11 @@ test("the Top 10s grid leads with ratings and folds Finishing and Pace into one 
  const html=b.boardGridHTML({metric:"overall",window:"l36",division:"all"});
  const heads=[...html.matchAll(/<div class="befn-bgroup-head"><h3>([^<]+)</g)].map(m=>m[1]);
  assert.deepEqual(heads,["Ratings","Striking","Finishing and pace"]);
- // Six rating cards plus "Who wins?" (second, after the BEFN rating) sit in rows of four and three.
- assert.match(html,/--cols:4/,"six rating cards and Who wins? sit in rows of four and three");
- assert.ok(html.indexOf('befn-compare')<html.indexOf('">Form</h4>'),"Who wins? comes before the Form card");
+ // "Who wins?" (owner, 8 Dec 2026) is its own full-width section after the Ratings group, drawn by assets/who-wins.js.
+ const mount=html.indexOf('data-who-wins');
+ assert.ok(mount>html.indexOf('">Form</h4>'),"Who wins? follows the rating cards");
+ assert.ok(mount<html.indexOf('<h3>Striking</h3>'),"and comes before the statistics groups");
+ assert.equal(html.indexOf('befn-compare'),html.indexOf('<section class="befn-compare befn-ww" data-who-wins')+16,"no longer a card in the Ratings grid");
 });
 test("Top 15 rows write the move out: UFC #5 → Form #1, arrow only when it differs by 3 or more",()=>{
  const start=hub.indexOf(" function ladderRow(f){"),end=hub.indexOf(" function render(mount){");
