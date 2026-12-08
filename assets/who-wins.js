@@ -115,7 +115,7 @@
       const pool = poolOfDiv(div);
       // Best rating: a past fighter's is their OVR; an active fighter's is their career high (alltime.json totals).
       const best = era === 'peak' ? [ovr, year] : peak && peak[0] != null ? peak : [ovr, null];
-      out.set(slug, { slug, name, div, pool, ovr, era, year, record, stats, totals, nowSkills: nowSkills || null, peakSkills: bestOf(peaks[slug], nowSkills), nowOvr: era === 'now' ? ovr : null, peakOvr: best[0], peakYear: best[1] });
+      out.set(slug, { slug, name, div, pool, ovr, era, year, record, lastYear: at.fighters[i][F.indexOf('lastYear')], stats, totals, nowSkills: nowSkills || null, peakSkills: bestOf(peaks[slug], nowSkills), nowOvr: era === 'now' ? ovr : null, peakOvr: best[0], peakYear: best[1] });
     };
     const B = d.board;
     if (B) {
@@ -168,7 +168,6 @@
   }
   const divName = (d, div) => (d.alltime.divisions && d.alltime.divisions[div]) || div;
   function recordText(r) { return r ? r[0] + '-' + r[1] + (r[2] ? '-' + r[2] : '') + (r[3] ? ' (' + r[3] + ' NC)' : '') : ''; }
-  function eraText(f) { return f.shown === 'peak' ? 'Best rating' + (f.shownYear ? ', ' + f.shownYear : '') : 'Rating now'; }
 
   /** Four reasons, each led by the fighter the numbers favour. */
   function reasons(c) {
@@ -260,7 +259,10 @@
     const list = now.filter(f => f.div === div);
     if (list.length >= 2) { st.a = list[1].slug; st.b = list[0].slug; }
   }
-  function lbs(f) { const t = st.data.tape && st.data.tape[f.slug.replace(/-/g, '')]; return t && t.weightLb; }
+  // Listed weight (UFCStats), else the division's limit, so every fighter shows one.
+  const LIMIT = { flyweight: 125, bantamweight: 135, featherweight: 145, lightweight: 155, welterweight: 170, middleweight: 185, 'light-heavyweight': 205, heavyweight: 265,
+    'womens-strawweight': 115, 'womens-flyweight': 125, 'womens-bantamweight': 135, 'womens-featherweight': 145 };
+  function lbs(f) { const t = st.data.tape && st.data.tape[f.slug.replace(/-/g, '')]; return (t && t.weightLb) || LIMIT[f.div] || null; }
 
   function duel(label, a, b) {
     const w = a != null && b != null ? (a - b >= 5 ? 'a' : b - a >= 5 ? 'b' : '') : '';
@@ -271,7 +273,7 @@
   function pickHTML(slot, f) {
     return '<label class="ww-pick"><span class="ww-sr">' + (slot === 'a' ? 'Fighter' : 'Opponent') + '</span>' +
       '<input type="search" class="ww-q" data-ww-q="' + slot + '" value="' + esc(f ? shortName(f.name) : '') + '"' + (f ? ' aria-label="' + (slot === 'a' ? 'Fighter: ' : 'Opponent: ') + esc(f.name) + '. Type to change"' : '') + ' placeholder="Search a fighter" autocomplete="off" spellcheck="false" aria-controls="ww-sugg">' +
-      '<small>' + (f ? esc(divName(st.data, f.div)) + ' · ' + (f.era === 'peak' ? 'retired, peak ' + f.year : 'active') : '') + '</small></label>';
+      '</label>';
   }
   function suggHTML() {
     if (!st.open || !st.q.trim()) return '';
@@ -297,14 +299,14 @@
     const allPast = a && b && a.era === 'peak' && b.era === 'peak';
     const modeBtn = (m, label) => '<button type="button" data-ww-mode="' + m + '" aria-pressed="' + (allPast ? m === 'peak' : st.mode === m) + '"' + (m === 'now' && allPast ? ' disabled' : '') + '>' + label + '</button>';
     const modes = '<div class="ww-modes" role="group" aria-label="Compare ratings">' + modeBtn('now', 'Now') + modeBtn('peak', 'Peak') +
-      '<span>' + (st.mode === 'peak' ? 'Both at their best rating' : allPast ? 'Retired fighters are always at their peak' : [a, b].some(f => f && f.era === 'peak') ? 'Retired fighters stay at their peak' : 'Ratings today') + '</span></div>';
+      '</div>';
     const picks = '<div class="ww-picks">' + pickHTML('a', a) + '<span class="ww-vs" aria-hidden="true">VS</span>' + pickHTML('b', b) + '</div>' + suggHTML() + modes;
     if (c.none) return head + '<div class="ww-band">' + picks + '<p class="ww-none-call">' + esc(c.none) + '</p></div>';
     const ovr = (f, v, plus, side) => '<div class="ww-ovr ww-ovr-' + side + '"><b>' + f1(v) + '</b><span>OVR</span>' + (plus > 0.05 ? '<em>' + f1(f.ovr) + ' +' + plus.toFixed(1) + ' weight</em>' : '') + '</div>';
     const band = '<div class="ww-band">' + picks +
       '<div class="ww-stage">' + ovr(a, c.ovrA, c.plusA, 'l') + ovr(b, c.ovrB, c.plusB, 'r') +
       '<div class="ww-fig">' + figure(d, a) + '</div><div class="ww-fig">' + figure(d, b) + '</div></div>' +
-      '<div class="ww-names">' + [a, b].map(f => '<div><h4>' + esc(shortName(f.name)) + '</h4><small>' + esc(recordText(f.record)) + (lbs(f) ? ' · ' + lbs(f) + ' lb' : '') + ' · ' + esc(eraText(f)) + '</small></div>').join('') + '</div>' +
+      '<div class="ww-names">' + [a, b].map(f => '<div><h4>' + esc(shortName(f.name)) + '</h4><small>' + esc(recordText(f.record)) + (lbs(f) ? ' · ' + lbs(f) + ' lb' : '') + (f.era === 'peak' && f.lastYear ? ' · r. ' + f.lastYear : '') + '</small></div>').join('') + '</div>' +
       weightHTML(c, a, b) +
       '<ul class="ww-attrs">' + SKILLS.map((x, i) => duel(x[0], a.attrs[i][1], b.attrs[i][1])).join('') + '</ul>' +
       '</div>';
