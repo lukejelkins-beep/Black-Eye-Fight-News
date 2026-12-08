@@ -39,21 +39,17 @@ test('the way a fighter most often wins, ties going knockout, submission, decisi
   assert.equal(M.methodOf({ wins: 0, ko: 0, sub: 0 }), 'dec');
 });
 
-test('mid-rank percentiles keep ties fair and stay 1 to 99', () => {
-  const s = [0, 0, 0, 0, 1, 2, 3, 4, 5, 6];
-  assert.equal(M.pctl(s, 0), 20, 'four tied at the bottom sit at the middle of their block');
-  assert.equal(M.pctl(s, 99), 99);
-  assert.equal(M.pctl(s, null), null);
-});
-
 test('past fighters at their best, active fighters now', () => {
   const khabib = pool.get('khabib-nurmagomedov'), gsp = pool.get('georges-st-pierre'), islam = pool.get('islam-makhachev');
   assert.equal(khabib.era, 'peak');
   assert.equal(khabib.ovr, data.former.fighters['khabib-nurmagomedov'][0]);
   assert.equal(gsp.div, 'welterweight', 'a past fighter is placed in the division of most of their UFC fights');
   assert.equal(islam.era, 'now');
-  assert.equal(islam.attrs.length, 8);
-  assert.ok(islam.attrs.every(([, v]) => v == null || (v >= 1 && v <= 99)));
+  const now = M.asMode(islam, 'now').attrs, peak = M.asMode(islam, 'peak').attrs;
+  assert.deepEqual(Array.from(now, x => x[0]), ['Striking', 'Grappling', 'Wrestling', 'Results'], 'BEFN skill ratings, not home-made attributes');
+  assert.ok([...now, ...peak].every(([, v]) => v == null || (v >= 1 && v <= 99)));
+  peak.forEach(([, v], i) => assert.ok(v >= now[i][1], 'a peak skill is never below the rating now'));
+  assert.deepEqual(Array.from(M.asMode(khabib, 'now').attrs, x => x[1]), data.weights.peakSkills['khabib-nurmagomedov'], 'retired: peak skills');
   assert.ok(pool.size > 1500, 'active and past fighters are both pickable');
 });
 
@@ -82,7 +78,7 @@ test('the heavier fighter gets the fitted edge per division, two apart flagged, 
 });
 
 test('Makhachev against Topuria: a clear edge by submission, reasons from their UFC numbers', () => {
-  const c = M.call(pool.get('ilia-topuria'), pool.get('islam-makhachev'), weights);
+  const c = M.call(M.asMode(pool.get('ilia-topuria'), 'now'), M.asMode(pool.get('islam-makhachev'), 'now'), weights);
   assert.equal(c.fav.slug, 'islam-makhachev');
   assert.equal(c.method, 'sub');
   assert.equal(c.steps, 1, 'lightweight against welterweight');
