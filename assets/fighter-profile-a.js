@@ -535,10 +535,12 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
  // Knockout clips (assets/ko-clips.js, owner 6 Dec 2026) have their own slot too, after the numbers.
  // Action photo (owner, 7 Dec 2026: the site was "too headshot heavy"): one landscape UFC.com photo of the fighter in
  // the cage, from data/ufc-action-photo-register.json, at the top of the Overview. No photo held: nothing is drawn.
+ // Boxers (owner, 8 Dec 2026) use the same register's "boxing" map and assets/img/action-boxing/.
  function actionHTML(m){
-  const a=m&&m.ufc&&m.slug&&data.action?data.action[m.slug]:null;
+  const box=m&&m.kind==="boxing",reg=box?data.actionBoxing:m&&m.ufc?data.action:null;
+  const a=m&&m.slug&&reg?reg[m.slug]:null;
   if(!a||!/^[a-z0-9-]+$/.test(m.slug))return "";
-  const base="assets/img/action/"+m.slug;
+  const base=(box?"assets/img/action-boxing/":"assets/img/action/")+m.slug;
   return '<figure class="befn-pa-action"><img src="'+base+'.webp" srcset="'+base+'-sm.webp 800w, '+base+'.webp '+Math.min(1600,+a.sourceWidth||1600)+'w" sizes="(max-width: 760px) calc(100vw - 32px), 760px" alt="'+esc(m.name)+' in action" loading="lazy" decoding="async">'+'</figure>';
  }
  const overviewPanelHTML=(m,h)=>'<div data-pa-action>'+actionHTML(m)+'</div><div class="befn-pa-ov" data-pa-ov>'+overviewHTML(m,h)+'</div>'+
@@ -644,6 +646,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   data.loading=Promise.all([get("data/results.json"),get("data/upcoming-cards.json"),get("data/ufc-cutout-register.json"),
    get("data/boxing-cutout-register.json"),get("data/mma-cutout-register.json"),get("data/ufc-fighter-countries.json"),get("data/ufc-fighter-gyms.json"),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null,get("data/ufc-action-photo-register.json")]).then(([r,u,c1,c2,c3,cc,gg,,ap])=>{
    data.action=ap&&ap.schema===1&&ap.photos||null;
+   data.actionBoxing=ap&&ap.schema===1&&ap.boxing||null;
    data.countries=cc&&cc.schema===1&&cc.fighters||null;
    data.gyms=gg&&gg.schema===1&&gg.fighters||null;
    data.results=r&&Array.isArray(r.results)?r:null;data.upcoming=u&&Array.isArray(u.events)?u:null;
