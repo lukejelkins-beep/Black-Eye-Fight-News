@@ -85,6 +85,32 @@ class Wanted(unittest.TestCase):
             with (root / "qa/action-photos/wanted.csv").open() as fh:
                 self.assertTrue(list(csv.DictReader(fh)))
 
+    def test_upcoming_cards_add_newcomers_first_and_skip_them_a_week(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_root(tmp)
+            (root / "data/ufc-stats/names.json").write_text(json.dumps({"names": {"cynewman": "cy-new"}}))
+            (root / "data/upcoming-cards.json").write_text(json.dumps({"events": [
+                {"promotion": "UFC", "date": "2026-12-12", "bouts": [
+                    {"division": "Flyweight", "fighters": ["Cy Newman", "Zé Débutant"]}]},
+                {"promotion": "UFC", "date": "2026-11-01", "bouts": [{"fighters": ["Old Card"]}]},
+                {"promotion": "PFL", "date": "2026-12-20", "bouts": [{"fighters": ["Pfl Guy"]}]}]}))
+            rows, _ = wanted.compute(root, "2026-12-08")
+            by = {r["slug"]: r for r in rows}
+            self.assertEqual(by["ze-debutant"]["priority"], 1)
+            self.assertEqual(by["ze-debutant"]["rank_or_belt"], "upcoming 2026-12-12")
+            self.assertEqual(by["cy-new"]["priority"], 1)  # roster fighter on the card moves up
+            self.assertNotIn("old-card", by)
+            self.assertNotIn("pfl-guy", by)
+            intake = root / "qa/action-intake/r3"
+            intake.mkdir(parents=True)
+            with (intake / "intake.csv").open("w", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=mac.INTAKE_FIELDS)
+                w.writeheader()
+                w.writerow({"slug": "ze-debutant", "name": "Zé Débutant", "kind": "none", "note": "no UFC.com page (wanted action+fullbody)"})
+            imp.process(root, "r3", faces=FakeFaces({}), today="2026-12-08")
+            skips = json.loads((root / "qa/action-photos/skips.json").read_text())["skips"]
+            self.assertEqual(skips["ze-debutant"]["until"], "2026-12-15")
+
 
 class MacRunner(unittest.TestCase):
     def test_file_name_rule(self):

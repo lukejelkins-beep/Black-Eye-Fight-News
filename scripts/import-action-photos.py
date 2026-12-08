@@ -40,6 +40,7 @@ MODELS = Path.home() / ".cache/befn-face"
 DETECTOR = "face_detection_yunet_2023mar.onnx"
 RECOGNISER = "face_recognition_sface_2021dec.onnx"
 SKIP_DAYS = 30
+UPCOMING_SKIP_DAYS = 7  # a debutant's UFC.com page often fills in during fight week, so look again next week
 ATTESTATION = ("owner, 2026-12-06: stated he holds the rights to the UFC.com athlete-page photos; 2026-12-08 asked for "
                "their fetching to be automated (\"Can you automate it please?\"); this photo is approved by the owner's "
                "merge of its intake PR")
@@ -179,7 +180,7 @@ def process(root, run, faces=None, today=None):
         s = (v.get("source") or "").rsplit("sha256 ", 1)
         if len(s) == 2:
             live_sha[s[1].rstrip(")")] = k
-    cohort = wanted_mod.cohort(root)
+    cohort = wanted_mod.cohort(root, today)
     skips_doc = read_json(root / "qa/action-photos/skips.json", {"skips": {}})
     review = root / "qa/action-photos/reviews" / run
     review.mkdir(parents=True, exist_ok=True)
@@ -191,10 +192,11 @@ def process(root, run, faces=None, today=None):
     for r in rows:
         slug, kind, name = r["slug"], r["kind"], r.get("name") or r["slug"]
         if kind == "none":
+            days = UPCOMING_SKIP_DAYS if str((cohort.get(slug) or {}).get("rank_or_belt", "")).startswith("upcoming") else SKIP_DAYS
             kinds = [k for k in (r.get("note") or "").rsplit("(wanted ", 1)[-1].rstrip(")").split("+") if k in ("action", "fullbody")]
             skips_doc["skips"][slug] = {"kinds": kinds or ["action", "fullbody"],
                                         "reason": f"{today} automated run: {(r.get('note') or '').split(' (wanted')[0]}",
-                                        "until": (date.fromisoformat(today) + timedelta(days=SKIP_DAYS)).isoformat()}
+                                        "until": (date.fromisoformat(today) + timedelta(days=days)).isoformat()}
             results.append({"slug": slug, "name": name, "kind": "-", "status": "nothing on UFC.com", "why": r.get("note", "")})
             continue
         f = intake / r["file"]

@@ -10,13 +10,16 @@ Writes qa/action-photos/wanted.csv (the Mac runner's input) and qa/action-photos
 Fighters in qa/action-photos/skips.json (no UFC.com page, refused on review, ...) are left out until the
 skip's `until` date passes, so the same miss is not fetched every week.
 
-Priority: 1 champions and officially ranked fighters, 2 the hub's reviewed cohorts (contenders, prospects,
-roster profiles), 3 everyone else on the current roster.
+Priority: 1 champions, officially ranked fighters and everyone on an upcoming UFC card (data/upcoming-cards.json),
+newcomers included, so photos land before fight week (owner, 9 Dec 2026); 2 the hub's reviewed cohorts (contenders,
+prospects, roster profiles); 3 everyone else on the current roster.
 """
 import argparse
 import csv
 import json
+import re
 import sys
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -39,8 +42,48 @@ def ufc_page_slug(source):
     return source.split(marker, 1)[1].split("?")[0].strip("/") if marker in source else ""
 
 
-def cohort(root):
-    """{slug: row} for the current UFC roster plus the hub's reviewed profiles."""
+def name_key(name):
+    t = unicodedata.normalize("NFKD", name or "")
+    return re.sub(r"[^a-z0-9]", "", "".join(c for c in t if not unicodedata.combining(c)).lower())
+
+
+def slugify(name):
+    t = unicodedata.normalize("NFKD", (name or "").replace("'", "").replace("\u2019", ""))
+    t = "".join(c for c in t if not unicodedata.combining(c)).lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def upcoming_newcomers(root, people, today):
+    """Moves roster fighters on UFC cards from today on to priority 1 and returns the ones not on the roster yet
+    (debuts, returns) as new rows. Matched to the roster
+    through data/ufc-stats/names.json (Benoît Saint Denis is benoit-saint-denis, Cam Nelson is cameron-nelson)."""
+    names = ((read_json(root / "data/ufc-stats/names.json", {}) or {}).get("names")) or {}
+    aliases = (((read_json(root / "data/cutout-standard-index.json", {}) or {}).get("aliases")) or {}).get("ufc") or {}
+    by_alias = {v: k for k, v in aliases.items()}
+    out = {}
+    for ev in (read_json(root / "data/upcoming-cards.json", {}) or {}).get("events") or []:
+        if ev.get("promotion") != "UFC" or (ev.get("date") or "") < today:
+            continue
+        for bout in ev.get("bouts") or []:
+            for name in bout.get("fighters") or []:
+                key = name_key(name)
+                slug = names.get(key) or names.get(re.sub(r"(jr|sr|ii|iii)$", "", key)) or slugify(name)
+                slug = by_alias.get(slug, slug)
+                if not slug or slug in out:
+                    continue
+                if slug in people:
+                    people[slug]["priority"] = 1
+                    people[slug]["rank_or_belt"] = people[slug]["rank_or_belt"] or f"upcoming {ev.get('date')}"
+                    continue
+                out[slug] = {"slug": slug, "fighter": name, "division": bout.get("division") or bout.get("weightClass") or "",
+                             "rank_or_belt": f"upcoming {ev.get('date')}", "priority": 1,
+                             "ufc_page": f"https://www.ufc.com/athlete/{slug}"}
+    return out
+
+
+def cohort(root, today=None):
+    """{slug: row} for the current UFC roster, the hub's reviewed profiles and newcomers on upcoming UFC cards."""
+    today = today or date.today().isoformat()
     people = {}
     for f in sorted((root / "data/ufc-stats/fighters").glob("*.json")):
         d = read_json(f, {}) or {}
@@ -63,6 +106,7 @@ def cohort(root):
             page = ufc_page_slug(v.get("source"))
             if page:  # the hub records the exact UFC.com page (e.g. Alatengheili is heili-alateng)
                 row["ufc_page"] = f"https://www.ufc.com/athlete/{page}"
+    people.update(upcoming_newcomers(root, people, today))
     return people
 
 
@@ -97,7 +141,7 @@ def compute(root, today=None):
     full = (read_json(root / "data/fullbody-cutout-register.json", {}) or {}).get("cutouts") or {}
     skips = active_skips(root, today)
     rows, skipped = [], []
-    for slug, r in cohort(root).items():
+    for slug, r in cohort(root, today).items():
         has_act = has_action(root, action, slug)
         has_full = has_fullbody(root, full, slug)
         needs = [k for k, have in (("action", has_act), ("fullbody", has_full)) if not have]
@@ -122,7 +166,7 @@ def write(root, rows, skipped, today):
         w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    by = {1: "Champions and ranked", 2: "Fighters hub profiles", 3: "Rest of the roster"}
+    by = {1: "Champions, ranked and on upcoming cards", 2: "Fighters hub profiles", 3: "Rest of the roster"}
     lines = [f"# Fighters without an action photo or full-body cut-out ({today})", "",
              f"{len(rows)} fighters: {sum(1 for r in rows if 'action' in r['needs'])} need an action photo, "
              f"{sum(1 for r in rows if 'fullbody' in r['needs'])} need a full-body cut-out. "
@@ -147,7 +191,7 @@ def main(argv=None):
     rows, skipped = compute(root, today)
     write(root, rows, skipped, today)
     p1 = sum(1 for r in rows if r["priority"] == 1)
-    print(f"{len(rows)} fighters need a photo ({p1} champions or ranked); {len(skipped)} skipped.")
+    print(f"{len(rows)} fighters need a photo ({p1} champions, ranked or on upcoming cards); {len(skipped)} skipped.")
     return 0
 
 
