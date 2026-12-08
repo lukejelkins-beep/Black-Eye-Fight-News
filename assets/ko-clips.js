@@ -1,4 +1,4 @@
-/* UFC finish clips (owner, 6-7 Dec 2026). 177 silent MP4 clips with WebP stills, listed in data/ufc-ko-clips.json (rights and
+/* UFC finish clips (owner, 6-7 Dec 2026). 334 silent MP4 clips (8 Dec: +157 from five more UFC uploads) with WebP stills, listed in data/ufc-ko-clips.json (rights and
  * method: docs/design/IMAGE-GUIDE.md, "UFC knockout clips"): 135 knockouts in assets/img/ufc-ko/ (100 from "BEST UFC KNOCKOUTS",
  * 35 vintage) and 42 submissions in assets/img/ufc-sub/ (finish: "sub", from "1 HOUR of the GREATEST SUBMISSIONS").
  *
@@ -20,7 +20,7 @@
  * and the UFC Analysis page ("Classic knockouts" and "Classic submissions" by technique, into [data-ko-techniques], from
  * fight-analysis.js). Fight Film's "Classic stoppages" strip uses all(). */
 (function(root){
- const URL_='data/ufc-ko-clips.json?v=20261207-sub1';
+ const URL_='data/ufc-ko-clips.json?v=20261208-kov1';
  const fold=s=>String(s==null?'':s).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
  const key=s=>fold(s).replace(/-/g,'');
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -28,7 +28,7 @@
  const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
  // Technique groups for the Analysis chips, in this order; anything else is "Other".
  const GROUPS=[['punches','Punches',['Punches']],['head-kick','Head kicks',['Head kick']],['knee','Knees',['Knee','Flying knee']],
-  ['spinning','Spinning strikes',['Spinning strike']],['elbow','Elbows',['Elbow']],['other','Slams and body shots',['Slam','Body shot','Front kick']]];
+  ['spinning','Spinning strikes',['Spinning strike']],['elbow','Elbows',['Elbow']],['other','Kicks, slams and body shots',['Slam','Body shot','Front kick','Leg kick']]];
  const SUB_GROUPS=[['rnc','Rear-naked chokes',['Rear-naked choke']],['guillotine','Guillotines',['Guillotine choke']],
   ['triangle','Triangles',['Triangle choke','Arm-triangle choke']],['choke','Other chokes',["D'Arce choke",'Anaconda choke','Von Flue choke','North-south choke']],
   ['arm','Armbars and kimuras',['Armbar','Triangle armbar','Kimura']],['leg','Leg locks and twisters',['Kneebar','Calf slicer','Twister','Suloev stretch']]];
