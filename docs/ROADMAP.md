@@ -12,6 +12,8 @@ this file only says where each thing is. Last updated 2026-12-05.
 | #759 | "Time controlled by opponents" shown once, under Losing records (owner: "Keep Losing records only") | Values unchanged; Totals keeps 8 boards. |
 | #760 | This roadmap update | Docs only. |
 | #773 | Fight film: Classic knockouts strip (4 of the 100 KO clips a day); a BEFN KO clip leads on its result row | Checked at 390 and 1280 px. |
+| #807 | Watch tab jump row; classic knockouts and submissions by technique moved from Analysis to Watch; Stats drops the Predictions teaser and UFC title fights coming up (repeats) | Checked at 390 and 1280 px in headless Chrome. |
+| #806 | Fighters hub uplift: Hottest, Rising and Breakout as photo tiles (action photo, else full-body, else cut-out); action photos fill rails without a full-body cut-out and the Division pulse tiles; each fighter shown once | Checked at 390 and 1280 px in headless Chrome. |
 | #805 | Menu B: five tabs Fights · Watch · Fighters · Stats · News; no Overview (site opens on Fights); Fight film is Watch; Predictions beside Upcoming/Results; sub-tab strips for Fighters, Stats, News | Checked at 390 and 1280 px in headless Chrome. |
 | #802 | UFC Hall of Fame tab: inductees as photo tiles like BEFN Greats (owner: "very headshotty") | Checked at 390 and 1280 px in headless Chrome. |
 | #800 | MMA Hall of Fame and Fight predictions: jump row, folded lists (builds on #799) | Checked at 390 and 1280 px in headless Chrome. |
