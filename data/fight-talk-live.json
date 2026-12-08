@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-08T03:33:45.710Z",
-  "checkedAt": "2026-12-08T03:33:45.710Z",
+  "attemptedAt": "2026-12-08T06:48:24.026Z",
+  "checkedAt": "2026-12-08T06:48:24.026Z",
   "updatedAt": "2026-12-07T23:05:01Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 3,
+  "sourcesChecked": 4,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 3,
+      "checked": 4,
       "failed": 0,
-      "configured": 3,
-      "message": "3 of 3 scheduled sources checked."
+      "configured": 4,
+      "message": "4 of 4 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 18,
+      "configured": 26,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 53,
+      "configured": 43,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 0,
+      "configured": 2,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,18 +55,19 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 1,
+    "batchIndex": 2,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 53,
-      "X": 18,
-      "Bluesky": 3,
-      "Threads": 10
+      "Instagram": 43,
+      "X": 26,
+      "Bluesky": 4,
+      "Threads": 9,
+      "Reddit": 2
     },
-    "directlyChecked": 3,
+    "directlyChecked": 4,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
@@ -1771,7 +1772,7 @@
         "comments": 5,
         "shares": 10
       },
-      "engagementCheckedAt": "2026-12-07T12:18:43.233Z",
+      "engagementCheckedAt": "2026-12-08T06:48:24.026Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -4511,7 +4512,7 @@
         "comments": 0,
         "shares": 3
       },
-      "engagementCheckedAt": "2026-12-07T12:18:43.233Z",
+      "engagementCheckedAt": "2026-12-08T06:48:24.026Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -5075,81 +5076,6 @@
       "postedAt": "2026-11-10T08:09:00+0000",
       "url": "https://www.instagram.com/p/DfjcV-ogGU4/",
       "photo": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.2885-15/106719362_594288404803462_4184324557942423317_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=BW7djNXyhvcQ7kNvwH3Lnti&_nc_oc=AdpykOlnPsLdlQWtQhDCau8rTABwzmai7Rk39jzQpZx2yC3VCtBAWEwRe4hDUxh3c0Y&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQl7xX76cEi44TG02y5Ga2HjUe2CYPNyZ_lRW7n1r1Umg&oe=6AFADA2C",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Jiří Procházka",
-      "handle": "@jirkaprochazka",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18102393317421690",
-      "quote": "#LETSKEEPTHEPOWERBURNING",
-      "postedAt": "2026-11-10T06:11:19+0000",
-      "url": "https://www.instagram.com/reel/DfjOxyjDM79/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/107451555_580650825986481_5457884377238757129_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=Xm35ywrdBKcQ7kNvwHG0t9N&_nc_oc=AdrNB6UC-VtI5xCudICaAPK--Iym4kjsrwa6p71m22UhCvjwfRzodExxN-7jqpO8wkA&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQAd37pM1HA9lARgE04U5j3M_vBTLjA1S8Cf3F31Mo52w&oe=6AFAE127",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Valentina Shevchenko",
-      "handle": "@bulletvalentina",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18340635484279514",
-      "quote": "Cape Hedo. Okinawa. Japan 🇯🇵\n\n#Bullet #Travel #Okinawa #Japan #CapeHedo",
-      "postedAt": "2026-11-10T06:04:06+0000",
-      "url": "https://www.instagram.com/p/DfjODLHGT_G/",
-      "photo": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.82787-15/658880614_18581573713040484_1143507505193568169_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=aHAD_fl2gg0Q7kNvwHvZ3bd&_nc_oc=AdqLk5kL0RSIbR1bWoNGFG7PW70uYyLZaSebs651En9G4_JJcRJHtzcFuoQtHgr8WF8&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AL-3X8kEAAAA&_nc_gid=O776ep0GShzfPsT_KnkW6Q&oh=00_AQT2F9PloJa5_bFprEFSEsh8SVmjJOuEgol7_A45qeJwRw&oe=6AFAC529",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Navajo Stirling",
-      "handle": "@navajostirling",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18110230477955595",
-      "quote": "Forged through fire 🫀",
-      "postedAt": "2026-11-10T05:00:00+0000",
-      "url": "https://www.instagram.com/p/DfjGtvNI5oV/",
-      "photo": "https://scontent-ord5-1.xx.fbcdn.net/v/t51.82787-15/719490883_18607864759054889_1476418522446670208_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=4Uh6fFpU5ZQQ7kNvwGQD4hN&_nc_oc=AdrkHzAcj4rI9OSZWHPqE5pydWtclxKW7U7j9KyRnqKcAyUGclPNeNK0zc4pj0HF-yo&_nc_zt=23&_nc_ht=scontent-ord5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=zqwSiansGTKQ3JHA5hHM0A&oh=00_AQRTGu6OK0joRGdgwSTF9mNaPaBJi1orlNoL9oRT3fXeBg&oe=6AFAD418",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Premier Boxing Champions",
-      "handle": "@premierboxing",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18162049837506769",
-      "quote": "Ronald Ellis had the chin to survive almost anyone. Almost. Enter Benavidez300. Tough doesn’t beat The Monster. It just lasts longer.\n\n🥊 #BenavidezCieslak |  Dec. 5 | LIVE on PPV | DAZNBoxing & PrimeVideo",
-      "postedAt": "2026-11-10T04:06:14+0000",
-      "url": "https://www.instagram.com/reel/DfjAdWBHHGd/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/272288308_1633526783646217_5727060428479636702_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=AJGh72Jm6j4Q7kNvwHQA8ra&_nc_oc=Adoj1zIP32Z_YIVZjPMXCjdmIxG0kZiz_1d1ZAbFBqO-S5Ib5Ra0UqMY1vAmE9fmifk&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQSPSQUN8eSmPpvSA1XeBMnSWB86NYqeZWqkkENlxa6MJg&oe=6AFACD7D",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Merab Dvalishvili",
-      "handle": "@merab.dvalishvili",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18118630022016192",
-      "quote": "Come on Sean Bro!…",
-      "postedAt": "2026-11-10T03:54:19+0000",
-      "url": "https://www.instagram.com/reel/Dfi_FUEMEyC/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/489308587_554955430954096_8004744003042081242_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=vCz7Q0rblsEQ7kNvwHuw34Y&_nc_oc=Adq-nALr59XRBpHwJyfgo9BzZJ3Gb_lUI-29hp8GGqh5vaRINsJWweBE-fxmJoABEr0&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQSdV88EwDLVRw79IHnVOsQWysPiTyFowHYgnmlErU1q7Q&oe=6AFAA842",
       "topic": "Original source post · claims may need confirmation"
     }
   ],
