@@ -47,7 +47,7 @@ test('past fighters at their best, active fighters now', () => {
   assert.equal(islam.era, 'now');
   const now = M.asMode(islam, 'now').attrs, peak = M.asMode(islam, 'peak').attrs;
   assert.deepEqual(Array.from(now, x => x[0]), ['Striking', 'Grappling', 'Wrestling', 'Results'], 'BEFN skill ratings, not home-made attributes');
-  assert.ok([...now, ...peak].every(([, v]) => v == null || (v >= 1 && v <= 99)));
+  assert.ok([...now, ...peak].every(([, v]) => v == null || (v >= 1 && v <= 99.9)));
   peak.forEach(([, v], i) => assert.ok(v >= now[i][1], 'a peak skill is never below the rating now'));
   assert.deepEqual(Array.from(M.asMode(khabib, 'now').attrs, x => x[1]), data.weights.peakSkills['khabib-nurmagomedov'], 'retired: peak skills');
   assert.ok(pool.size > 1500, 'active and past fighters are both pickable');

@@ -28,7 +28,10 @@
   const inv = l => 100 / (1 + Math.exp(-l));
   const clampP = p => Math.min(99.9, Math.max(0.1, p));
   // BEFN's own skill ratings, 1-99 (owner, 9 Dec 2026: "just have peak ratings for the befn ones striking, grappling etc").
-  const SKILLS = [['Striking', 'striking'], ['Grappling', 'grappling'], ['Wrestling', 'wrestling'], ['Results', 'results']];
+  // Scores to one decimal (owner, 9 Dec 2026), so fighters who all round to 99 still separate.
+  const SKILLS = [['Striking', 'strikingScore'], ['Grappling', 'grapplingScore'], ['Wrestling', 'wrestlingScore'], ['Results', 'resultsScore']];
+  const d1 = v => v == null ? null : Math.round(Math.max(1, Math.min(99.9, v)) * 10) / 10;
+  const f1 = v => v == null ? '\u2013' : d1(v).toFixed(1);
   const METHODS = { ko: ['by knockout', 'knockouts', 'a knockout'], sub: ['by submission', 'submissions', 'a submission'], dec: ['on points', 'decisions', 'a decision'] };
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
   const PARTICLES = new Set(['da', 'de', 'do', 'dos', 'das', 'van', 'von', 'la', 'le', 'del', 'di', 'st', 'st.']);
@@ -80,7 +83,7 @@
     const fav = la >= lb ? a : b, dog = fav === a ? b : a, gap = Math.abs(la - lb);
     return {
       steps, heavier: steps > 0 ? b : steps < 0 ? a : null,
-      ovrA: inv(la), ovrB: inv(lb), plusA: Math.round(inv(la)) - Math.round(a.ovr), plusB: Math.round(inv(lb)) - Math.round(b.ovr),
+      ovrA: inv(la), ovrB: inv(lb), plusA: d1(inv(la)) - d1(a.ovr), plusB: d1(inv(lb)) - d1(b.ovr),
       fav, dog, gap, label: edgeLabel(gap), method: methodOf(fav.totals), dogMethod: methodOf(dog.totals)
     };
   }
@@ -102,6 +105,9 @@
     const total = (i) => { const r = tots.get(i); if (!r) return null; const o = {}; tf.forEach((k, j) => { o[k] = r[j]; }); return { ...o, wins: o.winsTotal, ko: o.koWinsTotal, sub: o.subWinsTotal }; };
     const idx = new Map(at.fighters.map((f, i) => [f[0], i]));
     const peaks = (d.weights && d.weights.peakSkills) || {};
+    // The rating today is itself one the fighter reached, so a peak is never below it (the career-high file is
+    // rebuilt on its own schedule and its pool can differ slightly from today's).
+    const bestOf = (pk, now) => !pk ? now || null : !now ? pk : pk.map((v, i) => v == null ? now[i] : now[i] == null ? v : Math.max(v, now[i]));
     const add = (slug, name, div, ovr, era, year, record, peak, nowSkills) => {
       const i = idx.get(slug); if (i == null || ovr == null) return;
       const stats = stat(i), totals = total(i);
@@ -109,7 +115,7 @@
       const pool = poolOfDiv(div);
       // Best rating: a past fighter's is their OVR; an active fighter's is their career high (alltime.json totals).
       const best = era === 'peak' ? [ovr, year] : peak && peak[0] != null ? peak : [ovr, null];
-      out.set(slug, { slug, name, div, pool, ovr, era, year, record, stats, totals, nowSkills: nowSkills || null, peakSkills: peaks[slug] || nowSkills || null, nowOvr: era === 'now' ? ovr : null, peakOvr: best[0], peakYear: best[1] });
+      out.set(slug, { slug, name, div, pool, ovr, era, year, record, stats, totals, nowSkills: nowSkills || null, peakSkills: bestOf(peaks[slug], nowSkills), nowOvr: era === 'now' ? ovr : null, peakOvr: best[0], peakYear: best[1] });
     };
     const B = d.board;
     if (B) {
@@ -117,7 +123,7 @@
       for (const r of B.ratings) {
         const f = B.fighters[r[0]]; if (!f) continue;
         const i = idx.get(f[0]), t = i == null ? null : tots.get(i), hk = tf.indexOf('scoreHigh'), hy = tf.indexOf('scoreHighYear');
-        const skills = SKILLS.map(([, k]) => { const j = B.ratingFields.indexOf(k); return j >= 0 && r[j] != null ? Math.max(1, Math.min(99, Math.round(r[j]))) : null; });
+        const skills = SKILLS.map(([, k]) => { const j = B.ratingFields.indexOf(k); return j >= 0 && r[j] != null ? d1(r[j]) : null; });
         add(f[0], f[1], f[2], r[ov], 'now', null, f[7], t && hk >= 0 && t[hk] != null && t[hk] >= r[ov] ? [t[hk], t[hy]] : null, skills);
       }
     }
@@ -258,7 +264,7 @@
 
   function duel(label, a, b) {
     const w = a != null && b != null ? (a - b >= 5 ? 'a' : b - a >= 5 ? 'b' : '') : '';
-    const num = (v, me) => '<b' + (w === me ? ' class="is-up"' : '') + '>' + (v == null ? '–' : v) + '</b>';
+    const num = (v, me) => '<b' + (w === me ? ' class="is-up"' : '') + '>' + f1(v) + '</b>';
     const bar = (v, me, side) => '<span class="ww-bar ww-bar-' + side + '"><i' + (w === me ? ' class="is-up"' : '') + ' style="width:' + (v || 0) + '%"></i></span>';
     return '<li class="ww-duel">' + num(a, 'a') + bar(a, 'a', 'l') + '<span class="ww-attr">' + esc(label) + '</span>' + bar(b, 'b', 'r') + num(b, 'b') + '</li>';
   }
@@ -271,7 +277,7 @@
     if (!st.open || !st.q.trim()) return '';
     const hits = search(st.pool, st.q, 8);
     return '<ul class="ww-sugg" id="ww-sugg" role="listbox">' + (hits.length ? hits.map(f => '<li><button type="button" data-ww-pick="' + esc(f.slug) + '"><b>' + esc(f.name) + '</b><span>' +
-      esc(divName(st.data, f.div)) + ' · ' + (f.era === 'peak' ? 'peak ' + f.year : 'now') + '</span><i>' + Math.round(f.ovr) + '</i></button></li>').join('') :
+      esc(divName(st.data, f.div)) + ' · ' + (f.era === 'peak' ? 'peak ' + f.year : 'now') + '</span><i>' + f1(f.ovr) + '</i></button></li>').join('') :
       '<li class="ww-none">No rated UFC fighter matches. A fighter needs three UFC fights with full statistics.</li>') + '</ul>';
   }
   function weightHTML(c, a, b) {
@@ -282,7 +288,7 @@
     const two = (w.evidence[a.pool] && w.evidence[a.pool]['2'] || [0, 0])[1];
     return '<div class="ww-weight"><b>' + esc(big) + '</b><p>' + esc(shortName(H.name)) + ' is ' + (steps === 1 ? 'one division' : 'two divisions') + ' heavier. ' +
       'Between equally rated fighters, the heavier one wins about ' + Math.round(inv(w.edgePerDivision)) + '% of UFC fights a division apart (' + Number(w.fitBouts).toLocaleString('en-AU') + ' fights since 2000): ' +
-      (plus > 0 ? '+' + plus + ' OVR here.' : 'under 1 OVR here.') + (steps === 2 ? ' Only ' + two + ' fights were two divisions apart, so this is an estimate.' : '') + '</p></div>';
+      (plus > 0.05 ? '+' + plus.toFixed(1) + ' OVR here.' : 'under 0.1 OVR here.') + (steps === 2 ? ' Only ' + two + ' fights were two divisions apart, so this is an estimate.' : '') + '</p></div>';
   }
   function html() {
     const d = st.data, a = asMode(st.pool.get(st.a), st.mode), b = asMode(st.pool.get(st.b), st.mode);
@@ -294,7 +300,7 @@
       '<span>' + (st.mode === 'peak' ? 'Both at their best rating' : allPast ? 'Retired fighters are always at their peak' : [a, b].some(f => f && f.era === 'peak') ? 'Retired fighters stay at their peak' : 'Ratings today') + '</span></div>';
     const picks = '<div class="ww-picks">' + pickHTML('a', a) + '<span class="ww-vs" aria-hidden="true">VS</span>' + pickHTML('b', b) + '</div>' + suggHTML() + modes;
     if (c.none) return head + '<div class="ww-band">' + picks + '<p class="ww-none-call">' + esc(c.none) + '</p></div>';
-    const ovr = (f, v, plus, side) => '<div class="ww-ovr ww-ovr-' + side + '"><b>' + Math.round(v) + '</b><span>OVR</span>' + (plus ? '<em>' + Math.round(f.ovr) + ' +' + plus + ' weight</em>' : '') + '</div>';
+    const ovr = (f, v, plus, side) => '<div class="ww-ovr ww-ovr-' + side + '"><b>' + f1(v) + '</b><span>OVR</span>' + (plus > 0.05 ? '<em>' + f1(f.ovr) + ' +' + plus.toFixed(1) + ' weight</em>' : '') + '</div>';
     const band = '<div class="ww-band">' + picks +
       '<div class="ww-stage">' + ovr(a, c.ovrA, c.plusA, 'l') + ovr(b, c.ovrB, c.plusB, 'r') +
       '<div class="ww-fig">' + figure(d, a) + '</div><div class="ww-fig">' + figure(d, b) + '</div></div>' +
@@ -309,7 +315,7 @@
       clipHTML(c.fav, c.method, c.fav.slug + c.dog.slug);
     const dt = c.dog.totals, dm = c.dogMethod, dn = dm === 'ko' ? dt.ko : dm === 'sub' ? dt.sub : Math.max(0, dt.wins - dt.ko - dt.sub);
     const upset = '<div class="ww-upset"><h4>' + (close ? 'The other way it goes: ' : esc(shortName(c.dog.name)) + '’s path: ') + (close ? esc(shortName(c.dog.name)) + ' ' + METHODS[dm][0] : METHODS[dm][2]) + '</h4>' +
-      '<p>' + dn + ' of ' + esc(shortName(c.dog.name)) + '’s ' + dt.wins + ' UFC wins are ' + METHODS[dm][1] + '.' + (lead ? ' Leads on ' + esc(lead[0].toLowerCase()) + ', ' + lead[1] + ' to ' + lead[2] + '.' : '') + '</p>' +
+      '<p>' + dn + ' of ' + esc(shortName(c.dog.name)) + '’s ' + dt.wins + ' UFC wins are ' + METHODS[dm][1] + '.' + (lead ? ' Leads on ' + esc(lead[0].toLowerCase()) + ', ' + f1(lead[1]) + ' to ' + f1(lead[2]) + '.' : '') + '</p>' +
       clipHTML(c.dog, dm, c.dog.slug + c.fav.slug) + '</div>';
     return head + '<div class="ww-grid"><div>' + band + '</div><div>' + verdict + upset + '</div></div>';
   }

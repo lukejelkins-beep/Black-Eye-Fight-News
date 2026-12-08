@@ -142,9 +142,9 @@ def build():
             td_small[s] = [tried - landed, tried]
     # Peak BEFN skill ratings (owner, 9 Dec 2026: "just have peak ratings for the befn ones striking, grappling etc"):
     # each fighter's best Striking, Grappling, Wrestling and Results rating while rated, from data/ufc-career-highs.json
-    # (each skill's own best, so they can come from different fights), as whole numbers 1-99.
+    # (each skill's own best, so they can come from different fights), to one decimal (owner, 9 Dec 2026: "Yes, one decimal").
     highs = json.loads((ROOT / "data/ufc-career-highs.json").read_text())["fighters"]
-    clamp = lambda v: None if v is None else max(1, min(99, round(v)))
+    clamp = lambda v: None if v is None else max(1.0, min(99.9, round(v, 1)))
     peak_skills = {}
     for s, h in highs.items():
         row = [clamp((h.get(k) or [None])[0]) for k in ("striking", "grappling", "wrestling", "results")]
