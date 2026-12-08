@@ -300,7 +300,9 @@
   if(!f.withShorts.length)return `<p class="ff-empty">No clips to show right now. Check back after the next card.</p>`+about(data,now);
   const band=f.cards.length?ufcBand(f.cards,s):sportBand(f.finishes,sport);
   const more=f.ufcRest.length?`<section class="ff-more-lead" aria-labelledby="ff-lead-h"><h2 class="ff-section-h" id="ff-lead-h">More from UFC</h2><div class="ff-grid">${f.ufcRest.slice(0,4).map(v=>card(v,'grid')).join('')}</div></section>`:'';
-  const classic=sport==='mma'||sport==='all'?`<section class="ff-classic" aria-labelledby="ff-classic-h"><div class="ff-classic-head"><h2 class="ff-section-h" id="ff-classic-h">Classic stoppages</h2><a class="ff-classic-all" href="#analysis">By technique on Analysis</a></div><p class="ff-classic-sub">Knockouts and submissions from the UFC's highlight reels. Each plays once as it comes into view; tap to replay.</p><div class="befn-ko-grid ff-classic-grid" data-ff-classic></div></section>`:'';
+  const classic=sport==='mma'||sport==='all'?`<section class="ff-classic" aria-labelledby="ff-classic-h"><div class="ff-classic-head"><h2 class="ff-section-h" id="ff-classic-h">Classic stoppages</h2></div><p class="ff-classic-sub">Knockouts and submissions from the UFC's highlight reels. Each plays once as it comes into view; tap to replay.</p><div class="befn-ko-grid ff-classic-grid" data-ff-classic></div></section>`+
+   /* By technique, moved here from Analysis (menu B, owner, 8 Dec 2026: every clip in the Watch tab). */
+   `<section class="ff-tech" id="ff-tech" aria-label="Knockouts and submissions by technique"><div data-ko-techniques></div></section>`:'';
   return `<div id="ff-band">${band}</div>`+more+classic+otherSection(f,sport,s)+about(data,now);
  }
 
@@ -350,6 +352,7 @@
    if(!host.isConnected)return;
    const list=K.all();
    if(!list.length){host.closest('.ff-classic')?.remove();return}
+  if(K.fillTechniques)K.fillTechniques(host.closest('.ff')||root.document);
    host.innerHTML=classicPick(list,classicOffset).map(c=>K.html(c,{credit:false})).join('');
    const sec=host.closest('.ff-classic');
    if(sec&&!sec.querySelector('[data-ff-classic-more]'))host.insertAdjacentHTML('afterend','<div class="ff-classic-foot"><button type="button" class="ff-more" data-ff-classic-more>More classics</button></div>');
