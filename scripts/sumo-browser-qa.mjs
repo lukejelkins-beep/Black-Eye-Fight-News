@@ -971,7 +971,7 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
   await page.evaluate(()=>{location.hash='#news';});
   await page.waitForFunction(()=>document.documentElement.dataset.befnArea!=='sumo',null,{timeout:10000});
   const mainNewsHead=await header();
-  assert.ok(!mainNewsHead.top.includes('Sumo')&&/Fight Talk/.test(mainNewsHead.row)&&/Fight Talk/.test(mainNewsHead.tabs),'Leaving Sumo News brings the Boxing or MMA header back: '+JSON.stringify(mainNewsHead));
+  assert.ok(!mainNewsHead.top.includes('Sumo')&&mainNewsHead.row==='Fights,Watch,Fighters,Stats,News*'&&mainNewsHead.tabs==='Fights,Watch,Fighters,Stats,News*','Leaving Sumo News brings the Boxing or MMA header back: '+JSON.stringify(mainNewsHead));
   viewportResults.push({width:viewport.width,status:'pass',profiles:checkedIds.size});
   } catch(error) {
     await snap(page,label+'-failure',{fullPage:false}).catch(()=>{});

@@ -24,15 +24,16 @@ html[data-befn-area="sumo"]{--area-on-dark:#8ea6ff}
  /* the big sport buttons are now in the bar */
  .sh-sports{display:none!important}
 
- /* bottom tabs: sport colour on the active one */
- .befn-mobile-tabs{min-height:calc(58px + env(safe-area-inset-bottom))!important;padding:0 4px env(safe-area-inset-bottom)!important;background:#14181c!important;border-top:1px solid #303437!important;box-shadow:0 -6px 20px rgba(10,11,13,.22)!important}
- .befn-mobile-tabs a{position:relative;gap:3px!important;min-height:58px;padding:6px 1px!important;border-radius:0!important;background:transparent!important;color:#b0b4b8!important;font:700 12px/1.1 'Inter',system-ui,sans-serif!important}
- .befn-mobile-tabs a svg{width:22px!important;height:22px!important}
+ /* bottom tabs (owner, 8 Dec 2026: "uneven and odd"): one equal column per tab whatever the count,
+    active tab = raised-dark plate behind a sport-coloured icon, white label; the home-indicator
+    gap is trimmed so the bar doesn't sit on a tall empty strip. --befn-sab only exists for browser checks. */
+ .befn-mobile-tabs{--tab-sab:var(--befn-sab,env(safe-area-inset-bottom));grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;min-height:0!important;padding:4px 4px max(4px,calc(var(--tab-sab) - 14px))!important;background:#14181c!important;border-top:1px solid #303437!important;box-shadow:0 -6px 20px rgba(10,11,13,.22)!important}
+ .befn-mobile-tabs a{position:relative;gap:4px!important;min-height:56px;padding:4px 0!important;border-radius:0!important;background:transparent!important;color:#b0b4b8!important;font:600 11px/1.1 'Inter',system-ui,sans-serif!important;letter-spacing:.01em;justify-content:center}
+ .befn-mobile-tabs a svg{box-sizing:content-box;width:22px!important;height:22px!important;padding:4px 16px;border-radius:8px}
  .befn-mobile-tabs a[aria-current="page"]{background:transparent!important;color:#fff!important}
- .befn-mobile-tabs a[aria-current="page"] svg{color:var(--area-on-dark);stroke:var(--area-on-dark)}
- .befn-mobile-tabs a[aria-current="page"]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--area-on-dark)}
+ .befn-mobile-tabs a[aria-current="page"] svg{background:#303437;color:var(--area-on-dark);stroke:var(--area-on-dark)}
  .befn-mobile-tabs a:hover:not([aria-current="page"]){background:transparent!important;color:#fff!important}
- body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(72px + max(4px,calc(env(safe-area-inset-bottom) - 14px)))}
 
  /* footer actions: Alerts and Install (owner, 1 Dec 2026, replacing the hamburger menu) */
  .befn-footer-actions{display:flex;gap:8px;grid-column:1/-1;padding-top:4px}
@@ -42,5 +43,6 @@ html[data-befn-area="sumo"]{--area-on-dark:#8ea6ff}
 @media(max-width:350px){
  .befn-phonebar-brand{padding:0 6px 0 10px;font-size:14px}
  .befn-phonebar-sports a{font-size:13px}
- .befn-mobile-tabs a{font-size:11px!important}
+ .befn-mobile-tabs a{font-size:10px!important}
+ .befn-mobile-tabs a svg{padding:4px 10px}
 }
