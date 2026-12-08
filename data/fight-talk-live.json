@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-08T09:44:56.440Z",
-  "checkedAt": "2026-12-08T09:44:56.440Z",
+  "attemptedAt": "2026-12-08T14:56:41.277Z",
+  "checkedAt": "2026-12-08T14:56:41.277Z",
   "updatedAt": "2026-12-08T04:39:55Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 3,
+  "sourcesChecked": 4,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 3,
+      "checked": 4,
       "failed": 0,
-      "configured": 3,
-      "message": "3 of 3 scheduled sources checked."
+      "configured": 4,
+      "message": "4 of 4 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 18,
+      "configured": 26,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 53,
+      "configured": 43,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 0,
+      "configured": 2,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,18 +55,19 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 1,
+    "batchIndex": 2,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 53,
-      "X": 18,
-      "Bluesky": 3,
-      "Threads": 10
+      "Instagram": 43,
+      "X": 26,
+      "Bluesky": 4,
+      "Threads": 9,
+      "Reddit": 2
     },
-    "directlyChecked": 3,
+    "directlyChecked": 4,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
@@ -1795,7 +1796,7 @@
         "comments": 5,
         "shares": 10
       },
-      "engagementCheckedAt": "2026-12-08T06:48:24.026Z",
+      "engagementCheckedAt": "2026-12-08T14:56:41.277Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -4535,7 +4536,7 @@
         "comments": 0,
         "shares": 3
       },
-      "engagementCheckedAt": "2026-12-08T06:48:24.026Z",
+      "engagementCheckedAt": "2026-12-08T14:56:41.277Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -4901,173 +4902,6 @@
       "postedAt": "2026-11-10T14:59:44+0000",
       "url": "https://www.instagram.com/p/DfkLWSeiMuV/",
       "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/469511065_1330713977937951_1952084078168902243_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=LnEnK4-YlKkQ7kNvwFw8jyD&_nc_oc=AdqF9vemHuuhmd8umZIYzFAPSHKhuR81mNklvgKaLw0VTTLW5PHai34jzGmzl_vhzo0&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQZd6RkSCDxXzJmI-0_fHdyB_m3GyccOwktMGRJhfn2Dw&oe=6AFAB588",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Dricus du Plessis",
-      "handle": "@dricusduplessis",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18222494206345268",
-      "quote": "Namibia 🇳🇦 I’m coming your way!\n\nI’m excited to be joining the Desert Giants Meet the Stars experience with cayennexza \n\nCan’t wait to experience Namibia, meet the people, and share an unforgettable adventure.\n\nSee you in the desert!\n\n#CayenneXperience #DesertGiants #Namibia #DricusDuPlessis",
-      "postedAt": "2026-11-10T14:42:27+0000",
-      "url": "https://www.instagram.com/p/DfkI-RtIiyj/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/412545566_375395188218268_5610703927324866415_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=3YamsdHopXgQ7kNvwEX1AVG&_nc_oc=Adr4PAq5f_V5ReCPkVgKyt6-mnvZaEfiE5tfoLvN9k-zdCaCCrW_0LNXoN5ddUfr7FE&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQRDfEhaksaM9BgvbT9zugRE-KF592dMNY6mVpacg3z6tg&oe=6AFADEB9",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Gabriel Santos",
-      "handle": "@gabrielsantosufc_",
-      "role": "fighter",
-      "fighterTier": "prospect",
-      "source": "Instagram original author API",
-      "id": "17894653944447832",
-      "quote": "Feliz aniversário meu irmão te amo ❤️",
-      "postedAt": "2026-11-10T14:13:06+0000",
-      "url": "https://www.instagram.com/p/DfkGAvQFSlS/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/476736031_624964740224728_6706769463186035250_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=UhPJr1cZY-8Q7kNvwG9EOvB&_nc_oc=Adpy-noZTdou8QWzpam8gFSuGiAl8wB3gWW7JIgvKFrlhMYnniqAJXO3QMUIpbO95TQ&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQc5Y_sxY-EG1oyLInG9QeqUnaRKx9Egsuj4xjIYpgRoQ&oe=6AFADE7C",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "grappling",
-      "type": "post",
-      "name": "IBJJF",
-      "handle": "@ibjjf",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18173350468478862",
-      "quote": "Happy birthday to World No-Gi Champion, Brasileiro No-Gi Champion and 3X European No-Gi Champion Shay Montague! We wish you all the best.",
-      "postedAt": "2026-11-10T14:01:04+0000",
-      "url": "https://www.instagram.com/p/DfkEnHUF_ip/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/557772767_18531806248047863_7985122856877322675_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=9UYo-wDDa2UQ7kNvwF9safY&_nc_oc=Adq24pEjuuiiPfqkrfT4uOW_G_MDSIOszxGcK1qLaeUC4wGjIbB8G-_gAlL96haVDro&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=jYnRiaHS0B-DTZQAf5qIXg&oh=00_AQQwMg8RuhKxM8k1t3-85VMOyt-Yr149Wo1iscG97GYfhw&oe=6AFAB7B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Boxing News",
-      "handle": "@boxingnewsonline",
-      "role": "media",
-      "source": "Instagram original author API",
-      "id": "17911071477577624",
-      "quote": "Oleksandr Usyk: 25 fights, nine countries and zero losses. 👑\n\nThe Ukrainian has also won eight world title fights on his opponents’ home soil.",
-      "postedAt": "2026-11-10T13:40:04+0000",
-      "url": "https://www.instagram.com/p/DfkCOLyoo3R/",
-      "photo": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.2885-15/181852546_470313574254434_6784845400798626488_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=XyKoECc8WXAQ7kNvwHxVjmI&_nc_oc=AdrHP6wwJ_9_gc2bnHyaV-B25w26OCI5WaYoCKmrLB96nXY7u61ztkCpbKKK8ACrIDw&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQNoqoG0K5ZFp-YffUxMWEQSfMgGAPbvtSLdgP-PlqhzQ&oe=6AFAB6B8",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "The Ring",
-      "handle": "@ringmagazine",
-      "role": "media",
-      "source": "Instagram original author API",
-      "id": "17993259107865385",
-      "quote": "‼️ The December cover of The Ring Magazine highlights Tyson Fury vs Anthony Joshua 🙌\n\nThis issue is your extensive guide to the long-awaited, all-British super fight which will take place on December 11th in Cardiff 🇬🇧",
-      "postedAt": "2026-11-10T13:00:19+0000",
-      "url": "https://www.instagram.com/p/Dfj8-M9oTWe/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/469511065_1330713977937951_1952084078168902243_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=LnEnK4-YlKkQ7kNvwFw8jyD&_nc_oc=AdqF9vemHuuhmd8umZIYzFAPSHKhuR81mNklvgKaLw0VTTLW5PHai34jzGmzl_vhzo0&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQZd6RkSCDxXzJmI-0_fHdyB_m3GyccOwktMGRJhfn2Dw&oe=6AFAB588",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Tim Tszyu",
-      "handle": "@timtszyu",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "17977390293165875",
-      "quote": "#work #boxing",
-      "postedAt": "2026-11-10T12:56:32+0000",
-      "url": "https://www.instagram.com/reel/Dfj9G61yoTH/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/778074004_18621605812031211_8925570489490121189_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=ybGThpjWHIQQ7kNvwE2MpQI&_nc_oc=AdrjN5cdL2_Wxp69DmF_5uLAcFN8lq37pe9Po9Boj6I_j_XxYSkU4I7SU7lTVwhuxWM&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=x_7GoGhJkfkphvGJa8duRQ&oh=00_AQT339TFv53p-4MGPojjxYMdlfGJh4VpKks-0U5km5mQxQ&oe=6AFAD77B",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Tim Tszyu",
-      "handle": "@timtszyu",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18010356119786021",
-      "quote": "#boxing",
-      "postedAt": "2026-11-10T12:53:08+0000",
-      "url": "https://www.instagram.com/reel/Dfj8w6aS_4H/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/778074004_18621605812031211_8925570489490121189_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=ybGThpjWHIQQ7kNvwE2MpQI&_nc_oc=AdrjN5cdL2_Wxp69DmF_5uLAcFN8lq37pe9Po9Boj6I_j_XxYSkU4I7SU7lTVwhuxWM&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=x_7GoGhJkfkphvGJa8duRQ&oh=00_AQT339TFv53p-4MGPojjxYMdlfGJh4VpKks-0U5km5mQxQ&oe=6AFAD77B",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Tim Tszyu",
-      "handle": "@timtszyu",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18131083201877366",
-      "quote": "#boxing",
-      "postedAt": "2026-11-10T12:50:38+0000",
-      "url": "https://www.instagram.com/reel/Dfj8gWrSSay/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/778074004_18621605812031211_8925570489490121189_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=ybGThpjWHIQQ7kNvwE2MpQI&_nc_oc=AdrjN5cdL2_Wxp69DmF_5uLAcFN8lq37pe9Po9Boj6I_j_XxYSkU4I7SU7lTVwhuxWM&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=x_7GoGhJkfkphvGJa8duRQ&oh=00_AQT339TFv53p-4MGPojjxYMdlfGJh4VpKks-0U5km5mQxQ&oe=6AFAD77B",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Tim Tszyu",
-      "handle": "@timtszyu",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18109143185300495",
-      "quote": "#football #boxing",
-      "postedAt": "2026-11-10T12:50:04+0000",
-      "url": "https://www.instagram.com/reel/Dfj8cNASsmR/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/778074004_18621605812031211_8925570489490121189_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=ybGThpjWHIQQ7kNvwE2MpQI&_nc_oc=AdrjN5cdL2_Wxp69DmF_5uLAcFN8lq37pe9Po9Boj6I_j_XxYSkU4I7SU7lTVwhuxWM&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=x_7GoGhJkfkphvGJa8duRQ&oh=00_AQT339TFv53p-4MGPojjxYMdlfGJh4VpKks-0U5km5mQxQ&oe=6AFAD77B",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Tim Tszyu",
-      "handle": "@timtszyu",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "17996933940028303",
-      "quote": "Every round counts #boxing",
-      "postedAt": "2026-11-10T12:47:58+0000",
-      "url": "https://www.instagram.com/reel/Dfj8KHGSHEv/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/778074004_18621605812031211_8925570489490121189_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=ybGThpjWHIQQ7kNvwE2MpQI&_nc_oc=AdrjN5cdL2_Wxp69DmF_5uLAcFN8lq37pe9Po9Boj6I_j_XxYSkU4I7SU7lTVwhuxWM&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=x_7GoGhJkfkphvGJa8duRQ&oh=00_AQT339TFv53p-4MGPojjxYMdlfGJh4VpKks-0U5km5mQxQ&oe=6AFAD77B",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Kevin Vallejos",
-      "handle": "@chino_vallejos19",
-      "role": "fighter",
-      "fighterTier": "contender",
-      "source": "Instagram original author API",
-      "id": "17999683353048574",
-      "quote": "Llegamos a Qatar 🇶🇦🏆🇦🇷",
-      "postedAt": "2026-11-10T09:46:27+0000",
-      "url": "https://www.instagram.com/reel/Dfjmacvs_bP/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/641296015_18106052797846628_4077076195998934276_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=GRZygLe5uTsQ7kNvwHmRYM9&_nc_oc=Adq7W_VudAEdB3zJ0Qakmz70rC4rO_bkFMqJbe7SK6JT8CUUJ55VzD3UYJJGRgtTom0&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=oTPYqrgHbA3oeY7ZJwOCIw&oh=00_AQSRPHuzKXeRZKUpbbCODAege5XK67FgeP9bpNRojxF7tw&oe=6AFAC9E8",
       "topic": "Original source post · claims may need confirmation"
     }
   ],
