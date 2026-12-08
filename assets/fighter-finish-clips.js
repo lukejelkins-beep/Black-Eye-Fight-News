@@ -114,7 +114,18 @@
  /* The clip for a finished bout on the Results snapshot: winner first. Null until the two feeds have loaded (call load()
   and draw again when it resolves), and null for anything that is not a KO/TKO or submission win. */
  function forBout(bout){return data.curated===null&&data.film===null?null:clipFor(bout,data.curated,data.film,Date.now());}
- const api={clipFor,decorate,load,isFinishMethod,forBout,LABEL};
+ /* Any hand-checked official video of one bout {fighter, opponent, date}, finish or not (Hall of Fame Fight wing, owner
+  8 Dec 2026: "embed the fights in the fight wing"). Same Australian-playback gate as the profile button. Null until loaded. */
+ function boutVideo(bout){
+  if(!data.curated||!bout)return null;
+  const f=key(bout.fighter),o=key(bout.opponent),now=Date.now();
+  for(const c of data.curated.clips||[])
+   if(c&&ID.test(c.videoId||'')&&c.date===bout.date&&LABEL[c.kind]&&auOk(c,now)&&
+    ((key(c.fighter)===f&&key(c.opponent)===o)||(key(c.fighter)===o&&key(c.opponent)===f)))
+    return {id:c.videoId,kind:c.kind,title:c.title||'',publisher:c.publisher||'UFC',thumbnail:c.thumbnail};
+  return null;
+ }
+ const api={clipFor,decorate,load,isFinishMethod,forBout,boutVideo,LABEL};
  root.BEFNFinishClips=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
