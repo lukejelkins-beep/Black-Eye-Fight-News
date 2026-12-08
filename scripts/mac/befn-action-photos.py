@@ -210,6 +210,7 @@ def main(argv=None):
     ap.add_argument("--repo", default=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     ap.add_argument("--limit", type=int, default=60, help="fighters per run (champions and ranked first)")
     ap.add_argument("--only", default="", help="comma-separated slugs")
+    ap.add_argument("--base", default="main", help="branch to start from (a pilot can use the PR branch)")
     ap.add_argument("--no-push", action="store_true", help="fetch and commit locally, do not push")
     ap.add_argument("--no-git", action="store_true", help="use the checkout as it is (no fetch, branch or commit)")
     a = ap.parse_args(argv)
@@ -218,8 +219,8 @@ def main(argv=None):
     branch = "intake/action-photos-" + run
     if not a.no_git:
         # This clone is the runner's own (scripts/mac/install-action-photos-job.sh), so local edits are discarded.
-        git(repo, "fetch", "-q", "origin", "main")
-        git(repo, "checkout", "-q", "-f", "-B", branch, "origin/main")
+        git(repo, "fetch", "-q", "origin", f"+refs/heads/{a.base}:refs/remotes/origin/{a.base}")
+        git(repo, "checkout", "-q", "-f", "-B", branch, f"origin/{a.base}")
     subprocess.run([sys.executable, os.path.join(repo, "scripts/action-photos-wanted.py"), "--root", repo], check=True)
     rows = list(csv.DictReader(open(os.path.join(repo, "qa/action-photos/wanted.csv"), encoding="utf-8")))
     if a.only:
