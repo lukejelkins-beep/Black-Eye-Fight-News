@@ -521,10 +521,11 @@
     const H = helpers(), D = ctx.data || {}, now = ctx.now;
     /* The UFC champions strip moved to the Fighters hub (owner, 3 Dec 2026: "the champion selector in analysis area should be
        in the fighters hub"): see mmaChampTiles below. */
-    return '<div class="sov fa fa-mma"><a class="fp-teaser" href="#predictions"><span><b>Fight predictions</b><small>Who wins, whether it ends in a finish and how, for the announced UFC cards</small></span><span class="fp-teaser-go">Open</span></a>' +
+    /* Menu B (owner, 8 Dec 2026: "duplication in many places"): Predictions sits in Fights, title fights coming up are on
+       the Fights cards, and the classic stoppages by technique moved to Watch. Stats keeps the numbers. */
+    return '<div class="sov fa fa-mma">' +
       '<a class="fp-teaser" href="analysis-ufc-gyms.html"><span><b>Do UFC gyms decide fights?</b><small>UFC fights in 2025 and 2026: gym records against what was expected</small></span><span class="fp-teaser-go">Read</span></a>' + 
-      '<div class="fa-two">' + endedHTML(H, withClips(ended(recent(ctx.results, 'MMA', now)), ctx, 'mma'), 'mma') + fightsHTML(H, titleFights(ctx.events, 'mma', now), 'UFC title fights coming up') + '</div>' +
-      '<div data-ko-techniques></div>' +
+      endedHTML(H, withClips(ended(recent(ctx.results, 'MMA', now)), ctx, 'mma'), 'mma') +
       titleRecordsHTML(H, titleRecords(ctx.champs, now, 10)) + '</div>';
   }
 
