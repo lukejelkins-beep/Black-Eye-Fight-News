@@ -17,7 +17,7 @@ for s in sorted(act):
 for s in sorted(full):
     if not full[s].get('ok'): continue
     p = f'assets/img/fullbody-cutouts/{s}.webp'
-    if not Path(p).exists(): continue
+    if not Path(p).exists() or Path(p).stat().st_size == 0: continue
     v, sc = F.verdict(p, m.reference_for(root, s))
     other = random.choice([x for x in slugs if x != s])
     v2, sc2 = F.verdict(p, m.reference_for(root, other))
