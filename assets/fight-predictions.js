@@ -334,7 +334,7 @@
     const short = t => String(t || '').replace(/^.*?:\s*/, '');
     const jumps = events.map(e => ['#' + evId(e), short(e.title)]).concat(pastRows(log, hist).length ? [['#fp-past', 'Past picks']] : [], records ? [['#fp-how', 'How it did']] : []);
     const jump = jumps.length > 1 ? '<nav class="befn-jump" aria-label="Jump to a card"><div class="befn-jumprow">' + jumps.map(j => '<button type="button" data-jump-to="' + esc(j[0]) + '">' + esc(j[1]) + '</button>').join('') + '</div></nav>' : '';
-    return '<div class="fp"><a class="fp-back" href="#analysis">Analysis</a><h1 class="fa-h1">Fight predictions</h1>' +
+    return '<div class="fp"><h1 class="fa-h1">Fight predictions</h1>' +
       '<p class="fp-lede"><span class="fp-key">' + badge('high') + ' favourite at 70% or more</span> Not betting advice.</p>' + stripHTML(model, log) + jump +
       (body || '<p class="fp-skip">No announced UFC cards to estimate right now.</p>') +
       '<div data-fp-past>' + pastHTML(log, hist, pastShown) + '</div>' +
