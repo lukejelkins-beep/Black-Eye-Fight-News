@@ -168,7 +168,7 @@
   const F=window.BEFNFinishClips,y=F&&F.boutVideo?F.boutVideo({fighter:r.winner,opponent:r.loser,date:r.date}):null;
   if(y)return {label:(KIND[y.kind]||"Video")+(y.publisher&&y.publisher!=="UFC"?" · "+y.publisher:""),
    html:'<button type="button" class="hof-yt" data-hof-yt="'+esc(y.id)+'" data-hof-yt-title="'+esc(y.title||r.winner+" vs "+r.loser)+'" aria-label="Play '+esc((KIND[y.kind]||"video").toLowerCase()+": "+r.winner+" vs "+r.loser)+'">'+
-    '<img src="'+esc(y.thumbnail)+'" alt="" width="1280" height="720" loading="lazy" decoding="async"><i aria-hidden="true"></i></button>'};
+    '<img src="https://i.ytimg.com/vi/'+esc(y.id)+'/maxresdefault.jpg" data-hof-fb="'+esc(y.thumbnail)+'" alt=" width="1280" height="720" loading="lazy" decoding="async"><i aria-hidden="true"></i></button>'};
   return null;
  }
  function fightSwipeHTML(rows){
@@ -273,6 +273,9 @@
     if(!t||st.tab===t.dataset.hofTab)return;
     st.tab=t.dataset.hofTab;render(m);m.querySelector('[data-hof-tab="'+st.tab+'"]')?.focus({preventScroll:true});
    });
+   /* YouTube stills: the 1280px frame, else (404, or YouTube's 120px grey stand-in) the checked thumbnail from the data. */
+   const fb=e=>{const i=e.target;if(i.dataset&&i.dataset.hofFb&&(e.type==="error"||i.naturalWidth<=120)){i.src=i.dataset.hofFb;delete i.dataset.hofFb;}};
+   m.addEventListener("load",fb,true);m.addEventListener("error",fb,true);
    render(m);load();
   });
  }
