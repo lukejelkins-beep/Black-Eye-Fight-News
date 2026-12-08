@@ -122,8 +122,10 @@ test('derived per-fighter statistics are published, JSON only', () => {
 // (assets/img/ufc-ko, about 44 MB). 540 MB keeps about 30% headroom.
 // 2026-12-07: about 470 MB with the 35 vintage knockouts (#775) and 42 submission clips (assets/img/ufc-sub, about 30 MB).
 // Still under the 540 MB line.
+// 2026-12-08: about 615 MB with 157 more owner-cleared finish clips from five UFC uploads (about 90 MB,
+// re-encoded at CRF 27 to keep phones light). 800 MB keeps about 30% headroom.
 test('the build does not grow unexpectedly', () => {
-  assert.ok(report.megabytes < 540,`dist is ${report.megabytes} MB; if this growth is intended, raise the limit deliberately`);
+  assert.ok(report.megabytes < 800,`dist is ${report.megabytes} MB; if this growth is intended, raise the limit deliberately`);
 });
 
 test.after(() => rmSync(out, { recursive: true, force: true }));
