@@ -1,0 +1,100 @@
+/* "Who wins?" fight-night card (assets/who-wins.js; owner, 8 Dec 2026): the call, the weight edge, past fighters and
+ * search, checked on the saved data files. */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const { execFileSync } = require('node:child_process');
+
+const ctx = { window: {}, console };
+vm.runInNewContext(fs.readFileSync('assets/who-wins.js', 'utf8'), ctx);
+const M = ctx.window.BEFNWhoWins._model;
+const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+const weights = read('data/ufc-who-wins-weights.json');
+const data = {
+  alltime: read('data/ufc-stats/alltime.json'), former: read('data/ufc-stats/former-search.json'),
+  board: read('data/ufc-stats/leaderboards.json'), weights
+};
+const pool = M.buildPool(data);
+
+test('the weight edge is fitted from the saved UFC bouts and the file is current', () => {
+  assert.ok(weights.edgePerDivision > 0 && weights.edgePerDivision < 0.5, 'a modest edge per division');
+  assert.ok(weights.fitBouts > 1000, 'fitted on more than a thousand bouts');
+  assert.ok(weights.evidence.men['1'][1] > 1000);
+  assert.equal(execFileSync('python3', ['scripts/build-ufc-who-wins-weights.py', '--check']).toString().trim(), 'ok');
+});
+
+test('edge labels, never a percentage', () => {
+  assert.equal(M.edgeLabel(0.1), 'Too close to call');
+  assert.equal(M.edgeLabel(0.4), 'Slight edge');
+  assert.equal(M.edgeLabel(1.0), 'Clear edge');
+  assert.equal(M.edgeLabel(2), 'Big favourite');
+});
+
+test('the way a fighter most often wins, ties going knockout, submission, decision', () => {
+  assert.equal(M.methodOf({ wins: 18, ko: 3, sub: 8 }), 'sub');
+  assert.equal(M.methodOf({ wins: 9, ko: 6, sub: 1 }), 'ko');
+  assert.equal(M.methodOf({ wins: 13, ko: 2, sub: 5 }), 'dec');
+  assert.equal(M.methodOf({ wins: 6, ko: 2, sub: 2 }), 'ko');
+  assert.equal(M.methodOf({ wins: 0, ko: 0, sub: 0 }), 'dec');
+});
+
+test('mid-rank percentiles keep ties fair and stay 1 to 99', () => {
+  const s = [0, 0, 0, 0, 1, 2, 3, 4, 5, 6];
+  assert.equal(M.pctl(s, 0), 20, 'four tied at the bottom sit at the middle of their block');
+  assert.equal(M.pctl(s, 99), 99);
+  assert.equal(M.pctl(s, null), null);
+});
+
+test('past fighters at their best, active fighters now', () => {
+  const khabib = pool.get('khabib-nurmagomedov'), gsp = pool.get('georges-st-pierre'), islam = pool.get('islam-makhachev');
+  assert.equal(khabib.era, 'peak');
+  assert.equal(khabib.ovr, data.former.fighters['khabib-nurmagomedov'][0]);
+  assert.equal(gsp.div, 'welterweight', 'a past fighter is placed in the division of most of their UFC fights');
+  assert.equal(islam.era, 'now');
+  assert.equal(islam.attrs.length, 8);
+  assert.ok(islam.attrs.every(([, v]) => v == null || (v >= 1 && v <= 99)));
+  assert.ok(pool.size > 1500, 'active and past fighters are both pickable');
+});
+
+test('search finds fighters by any part of the name, best rated first', () => {
+  assert.equal(M.search(pool, 'khabib')[0].slug, 'khabib-nurmagomedov');
+  assert.equal(M.search(pool, 'st-pierre')[0].slug, 'georges-st-pierre');
+  assert.equal(M.search(pool, '').length, 0);
+  assert.ok(M.search(pool, 'silva').length <= 8);
+});
+
+test('the heavier fighter gets the fitted edge per division, two apart flagged, three apart no call', () => {
+  const f = (slug, div, ovr, pool_ = 'men') => ({ slug, name: slug, div, ovr, pool: pool_, totals: { wins: 1, ko: 1, sub: 0 } });
+  const same = M.call(f('a', 'lightweight', 80), f('b', 'lightweight', 80), weights);
+  assert.equal(same.steps, 0);
+  assert.equal(same.label, 'Too close to call');
+  const one = M.call(f('a', 'lightweight', 80), f('b', 'welterweight', 80), weights);
+  assert.equal(one.steps, 1);
+  assert.equal(one.fav.slug, 'b');
+  assert.ok(Math.abs(M.lo(one.ovrB) - M.lo(80) - weights.edgePerDivision) < 1e-9);
+  const two = M.call(f('a', 'middleweight', 80), f('b', 'heavyweight', 80), weights);
+  assert.equal(two.steps, 2);
+  assert.ok(two.ovrB > one.ovrB);
+  assert.match(M.call(f('a', 'flyweight', 80), f('b', 'welterweight', 80), weights).none, /4 divisions apart.*no call/);
+  assert.match(M.call(f('a', 'flyweight', 80), f('b', 'womens-flyweight', 80, 'women'), weights).none, /separate pools/);
+  assert.match(M.call(f('a', 'flyweight', 80), f('a', 'flyweight', 80), weights).none, /two different/);
+});
+
+test('Makhachev against Topuria: a clear edge by submission, reasons from their UFC numbers', () => {
+  const c = M.call(pool.get('ilia-topuria'), pool.get('islam-makhachev'), weights);
+  assert.equal(c.fav.slug, 'islam-makhachev');
+  assert.equal(c.method, 'sub');
+  assert.equal(c.steps, 1, 'lightweight against welterweight');
+  const r = M.reasons(c);
+  assert.equal(r.length, 4);
+  assert.equal(r[0][0], 'Striking: Topuria');
+  assert.equal(r[1][0], 'Wrestling: Makhachev');
+  assert.match(r[3][1], /of Makhachev’s 18 UFC wins are submissions/);
+});
+
+test('short names keep particles', () => {
+  assert.equal(M.shortName('Junior dos Santos'), 'dos Santos');
+  assert.equal(M.shortName('Ilia Topuria'), 'Topuria');
+  assert.equal(M.shortName('Georges St-Pierre'), 'St-Pierre');
+});
