@@ -157,6 +157,44 @@
    '<span class="hof-tile-body"><b>'+esc(r.name)+"</b>"+rank+"</span>";
   return '<li class="hof-tile'+(act?"":cut?" is-cutout":" is-nopic")+'">'+(r.slug?'<a href="'+url(r.slug)+'">'+inner+"</a>":"<div>"+inner+"</div>")+"</li>";
  }
+ /* Fight wing as a swiper (owner, 8 Dec 2026: "embed the fights in the fight wing ... maybe make them a swiper").
+  Each slide plays the bout: BEFN's own finish clip when it holds one (play-once MP4, assets/ko-clips.js), else an
+  official YouTube upload from data/ufc-finish-clips.json behind the Australian-playback gate (assets/fighter-finish-clips.js),
+  loaded only when tapped (youtube-nocookie). No video: the winner's photo and a plain line. */
+ const KIND={"full-fight":"Full fight",highlights:"Highlights",finish:"The finish"};
+ function fightVideo(r){
+  const K=window.BEFNKoClips,c=K&&K.all?K.all().find(x=>x.date===r.date&&x.winnerSlug===r.winnerSlug&&x.loserSlug===r.loserSlug):null;
+  if(c){const h=K.html(c,{caption:false});if(h)return {html:h,label:/sub/i.test(c.method||"")?"The submission":"The finish"};}
+  const F=window.BEFNFinishClips,y=F&&F.boutVideo?F.boutVideo({fighter:r.winner,opponent:r.loser,date:r.date}):null;
+  if(y)return {label:(KIND[y.kind]||"Video")+(y.publisher&&y.publisher!=="UFC"?" · "+y.publisher:""),
+   html:'<button type="button" class="hof-yt" data-hof-yt="'+esc(y.id)+'" data-hof-yt-title="'+esc(y.title||r.winner+" vs "+r.loser)+'" aria-label="Play '+esc((KIND[y.kind]||"video").toLowerCase()+": "+r.winner+" vs "+r.loser)+'">'+
+    '<img src="https://i.ytimg.com/vi/'+esc(y.id)+'/maxresdefault.jpg" data-hof-fb="'+esc(y.thumbnail)+'" alt="" width="1280" height="720" loading="lazy" decoding="async"><i aria-hidden="true"></i></button>'};
+  return null;
+ }
+ function fightSwipeHTML(rows){
+  const name=(s,n)=>s?'<a href="'+url(s)+'">'+esc(n)+"</a>":esc(n);
+  return '<section class="hof-swipe hof-fightswipe" aria-roledescription="carousel" aria-label="Fight wing">'+
+   '<div class="hof-swipe-track" data-hof-track tabindex="0">'+rows.map((r,i)=>{
+    const v=fightVideo(r),pic=v?null:offPic(r.winnerSlug);
+    const media=v?v.html:pic?'<img class="hof-fight-still" src="'+esc(pic.src)+'" alt="" style="object-position:'+esc(pic.focus||"50% 30%")+'" loading="lazy" decoding="async">':"";
+    return '<div class="hof-slide hof-fight-slide" role="group" aria-roledescription="slide" aria-label="'+(i+1)+" of "+rows.length+'">'+
+     '<div class="hof-fight-media">'+media+"</div>"+
+     '<div class="hof-fight-info"><span class="hof-fight-year">Inducted '+r.inducted+"</span>"+
+     '<p class="hof-feat-name hof-fight-names">'+name(r.winnerSlug,r.winner)+' <small>def.</small> '+name(r.loserSlug,r.loser)+"</p>"+
+     '<p class="hof-fight-meta">'+esc(r.event)+" · "+esc(dateText(r.date))+(v?" · "+esc(v.label):" · No official video yet")+"</p></div></div>";
+   }).join("")+"</div>"+
+   '<div class="hof-swipe-nav"><button type="button" data-hof-step="-1" aria-label="Previous fight">‹</button>'+
+   '<span class="hof-swipe-count" data-hof-count aria-live="polite">1 / '+rows.length+'</span><button type="button" data-hof-step="1" aria-label="Next fight">›</button></div></section>';
+ }
+ function playYT(b){
+  const id=b.dataset.hofYt;if(!/^[\w-]{11}$/.test(id||""))return;
+  const f=document.createElement("iframe");
+  f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0";
+  f.title=b.dataset.hofYtTitle||"YouTube video";
+  f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");f.setAttribute("allowfullscreen","");
+  f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");f.className="hof-yt-frame";
+  b.replaceWith(f);f.focus();
+ }
  function officialHTML(d){
   const greats=new Map((d.befnGreats.class||[]).concat(d.befnGreats.nextUp||[]).map(e=>[e.slug,e.rank]));
   const by=w=>d.official.filter(r=>r.wing===w).sort((a,b)=>b.inducted-a.inducted||String(a.name||a.winner).localeCompare(String(b.name||b.winner)));
@@ -164,10 +202,7 @@
   for(const [w,title,line] of WINGS){
    const rows=by(w);if(!rows.length)continue;
    h+='<section class="hof-sec" id="hof-w-'+w+'"><h2>'+title+' <span class="hof-count">'+rows.length+'</span></h2><p class="fh-note">'+line+'</p>';
-   if(w==="fight")h+='<ul class="hof-fights">'+rows.map(r=>{
-     const name=(s,n)=>s?'<a href="'+url(s)+'">'+esc(n)+"</a>":esc(n);
-     return '<li><span class="hof-year">'+r.inducted+'</span><span class="hof-fight-body"><span class="hof-matchup"><b>'+name(r.winnerSlug,r.winner)+'</b> def. '+name(r.loserSlug,r.loser)+"</span>"+
-      '<span class="fh-meta">'+esc(r.event)+" · "+esc(dateText(r.date))+"</span></span></li>";}).join("")+"</ul>";
+   if(w==="fight")h+=fightSwipeHTML(rows);
    else if(w==="contributor")h+='<ul class="hof-people">'+rows.map(r=>'<li><span class="hof-year">'+r.inducted+'</span><b>'+esc(r.name)+"</b></li>").join("")+"</ul>";
    else h+=foldList("hof-off-"+w,"hof-wall hof-offwall",rows.map(r=>offTileHTML(r,greats,d.befnGreats.classSize)),10);
    h+="</section>";
@@ -207,21 +242,23 @@
   if(st.data||st.loading)return;
   st.loading=true;
   Promise.all([fetch("data/ufc-hall-of-fame.json").then(r=>r.ok?r.json():null).catch(()=>null),
-   window.BEFNCutoutStd?window.BEFNCutoutStd.load():null,window.BEFNKoClips?window.BEFNKoClips.load():null,
-   fetch("data/ufc-action-photo-register.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,,,act])=>{
+   window.BEFNCutoutStd?window.BEFNCutoutStd.load():null,window.BEFNKoClips?window.BEFNKoClips.load():null,window.BEFNFinishClips?window.BEFNFinishClips.load():null,
+   fetch("data/ufc-action-photo-register.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,,,,act])=>{
    st.loading=false;st.action=(act&&act.photos)||{};st.data=d&&d.befnGreats&&Array.isArray(d.official)?d:null;
    document.querySelectorAll("[data-befn-hall-of-fame]").forEach(render);
   });
  }
- function step(m,dir){
-  const t=m.querySelector("[data-hof-track]");if(!t)return;
+ function step(sec,dir){
+  const t=sec&&sec.querySelector("[data-hof-track]");if(!t)return;
   const w=t.clientWidth||1,i=Math.round(t.scrollLeft/w),n=t.children.length,j=Math.max(0,Math.min(n-1,i+dir));
   t.children[j]&&t.scrollTo({left:j*w,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
  }
  function wireSwipe(m){
-  const t=m.querySelector("[data-hof-track]"),c=m.querySelector("[data-hof-count]");if(!t||!c)return;
-  t.addEventListener("scroll",()=>{c.textContent=(Math.round(t.scrollLeft/(t.clientWidth||1))+1)+" / "+t.children.length;},{passive:true});
-  t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();step(m,e.key==="ArrowRight"?1:-1);}});
+  m.querySelectorAll(".hof-swipe").forEach(sec=>{
+   const t=sec.querySelector("[data-hof-track]"),c=sec.querySelector("[data-hof-count]");if(!t||!c)return;
+   t.addEventListener("scroll",()=>{c.textContent=(Math.round(t.scrollLeft/(t.clientWidth||1))+1)+" / "+t.children.length;},{passive:true});
+   t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();step(sec,e.key==="ArrowRight"?1:-1);}});
+  });
  }
  function scan(){
   document.querySelectorAll("[data-befn-hall-of-fame]").forEach(m=>{
@@ -229,11 +266,16 @@
    m.dataset.hofDone="1";
    m.addEventListener("click",e=>{
     const b=e.target.closest("[data-hof-step]");
-    if(b){step(m,+b.dataset.hofStep);return;}
+    if(b){step(b.closest(".hof-swipe"),+b.dataset.hofStep);return;}
+    const y=e.target.closest("[data-hof-yt]");
+    if(y){e.preventDefault();playYT(y);return;}
     const t=e.target.closest("[data-hof-tab]");
     if(!t||st.tab===t.dataset.hofTab)return;
     st.tab=t.dataset.hofTab;render(m);m.querySelector('[data-hof-tab="'+st.tab+'"]')?.focus({preventScroll:true});
    });
+   /* YouTube stills: the 1280px frame, else (404, or YouTube's 120px grey stand-in) the checked thumbnail from the data. */
+   const fb=e=>{const i=e.target;if(i.dataset&&i.dataset.hofFb&&(e.type==="error"||i.naturalWidth<=120)){i.src=i.dataset.hofFb;delete i.dataset.hofFb;}};
+   m.addEventListener("load",fb,true);m.addEventListener("error",fb,true);
    render(m);load();
   });
  }
