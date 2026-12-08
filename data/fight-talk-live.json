@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-08T20:34:49.737Z",
+  "attemptedAt": "2026-12-08T21:20:27.211Z",
   "checkedAt": "2026-12-08T20:34:49.737Z",
   "updatedAt": "2026-12-08T20:26:23Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 6,
+  "sourcesChecked": 0,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
-      "state": "connected",
-      "checked": 6,
+      "state": "not-scheduled",
+      "checked": 0,
       "failed": 0,
-      "configured": 6,
-      "message": "6 of 6 scheduled sources checked."
+      "configured": 0,
+      "message": "0 of 0 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 34,
+      "configured": 9,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 36,
+      "configured": 17,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 1,
+      "configured": 0,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -54,20 +54,18 @@
   "failures": [],
   "rollingScan": {
     "directoryEntries": 449,
-    "scheduledEntries": 84,
-    "batchIndex": 4,
+    "scheduledEntries": 29,
+    "batchIndex": 5,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 36,
-      "X": 34,
-      "Bluesky": 6,
-      "Threads": 7,
-      "Reddit": 1
+      "Instagram": 17,
+      "X": 9,
+      "Threads": 3
     },
-    "directlyChecked": 6,
+    "directlyChecked": 0,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
@@ -4422,121 +4420,6 @@
       "postedAt": "2026-11-10T21:55:45+0000",
       "url": "https://www.instagram.com/reel/Dfk6Vp5xhew/",
       "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/536548581_17861786178461031_5419622222022496859_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=Pi4snQo5oNQQ7kNvwGnNBvh&_nc_oc=AdqU3pxKHoBpVc8llRGE_G7sc0V_o2uFJcf6S4qFCedIIUum94Cq6VKdnqGeteGSZdU&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=SZxW8j9q2Zp3olggjG-3YA&oh=00_AQR4b6J0odtGuBLm1Ns3JfKD1jOjg20S37l8wS-08X82kw&oe=6AFAC689",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Merab Dvalishvili",
-      "handle": "@merab.dvalishvili",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "17986793775089224",
-      "quote": "Tbilisi vibes 🦾🇬🇪 forza_tbilisi sabba_mik",
-      "postedAt": "2026-11-10T21:11:43+0000",
-      "url": "https://www.instagram.com/reel/DfkymLfs3dq/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/489308587_554955430954096_8004744003042081242_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=vCz7Q0rblsEQ7kNvwHuw34Y&_nc_oc=Adq-nALr59XRBpHwJyfgo9BzZJ3Gb_lUI-29hp8GGqh5vaRINsJWweBE-fxmJoABEr0&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQSdV88EwDLVRw79IHnVOsQWysPiTyFowHYgnmlErU1q7Q&oe=6AFAA842",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Most Valuable Promotions",
-      "handle": "@mostvaluablepromotions",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18136900207680333",
-      "quote": "jakepaul speaks on his upcoming fight with cedricdoumbe on Christmas Eve🤯🎄\n\nTickets go ON SALE Sun, Nov 15th🎟️\n\n——— \nThursday, December 24th\nCoca-Cola Arena - Dubai, UAE\nvisit.dubai dubaisc \n#PaulDoumbe",
-      "postedAt": "2026-11-10T21:02:22+0000",
-      "url": "https://www.instagram.com/reel/Dfk0vkku_1F/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/330403890_5317085661726828_5347585084335746332_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=kyUQiEmyv94Q7kNvwEF7K2D&_nc_oc=Adqt2rwWRqxt70YEWnTl2sKt-2onCEsL7AB2SjkHC8GPppoRgFgrjUCZNuIYN9UhD9w&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQT2p9mq4r-3E_HNK0Eqo53Tpq6XyJ-_dc9-quiPJv999Q&oe=6AFAE8B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Johnny Walker",
-      "handle": "@johnnywalker",
-      "role": "fighter",
-      "fighterTier": "contender",
-      "source": "Instagram original author API",
-      "id": "18117323927170221",
-      "quote": "Life is a good teacher if you take responsibility and never quit you can made it ! Be consistent, commitment and disciplined! Even you have no exemple to follow or a good guidance! There is no excuse to do wrong, if you do it’s not nobody fault ! It’s just you !",
-      "postedAt": "2026-11-10T21:01:07+0000",
-      "url": "https://www.instagram.com/reel/Dfk0dgpSSlv/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/898480624_18612599614066166_9039052075552610720_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=0qCN7Sb3q-QQ7kNvwHifueq&_nc_oc=Adoo1gzsXgdf7cSFuaRf7I0Nej9AodOnUqgCZYTaW9g8xGOAfepNCvEvZXiVZFtSCQE&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=EeH8Lt5uNU68NAyfrZgrCA&oh=00_AQTOELI1Fzec5cgFmWux1cF6LnB1vOQz9qio5wW7I39PTw&oe=6AFAD574",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Alexander Volkanovski",
-      "handle": "@alexvolkanovski",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18647332612060358",
-      "quote": "My favourite places in Sydney📍\n\nrainbetcom",
-      "postedAt": "2026-11-10T21:00:56+0000",
-      "url": "https://www.instagram.com/reel/Dfk0OqsSXUY/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.82787-15/591162564_18547365376045046_2726666650341686579_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=okrLe819A7AQ7kNvwGhMd_y&_nc_oc=Adq-mhff0kzpuP1m2wMxIM-pSoQqUXTrvPw0P8TPyE1Izy88DDpZSfwbwxYbPjjPbMY&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&_nc_gid=j3o4wrVrTvHLiCm4RbESiw&oh=00_AQRNAnwqOKY-4k2x_25ntVTa_AOfR3f9Rel77besMmbYww&oe=6AFAE752",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Premier Boxing Champions",
-      "handle": "@premierboxing",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18130115422881252",
-      "quote": "\"I was fighting for my life in there!\"\n\nvergilortiz's favorite knockout came at the end of one of his toughest tests.\n\n#OrtizThurman | Dec. 5 | LIVE on PPV | daznboxing & primevideo",
-      "postedAt": "2026-11-10T20:56:54+0000",
-      "url": "https://www.instagram.com/reel/Dfk0H_5CtZG/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/272288308_1633526783646217_5727060428479636702_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=AJGh72Jm6j4Q7kNvwHQA8ra&_nc_oc=Adoj1zIP32Z_YIVZjPMXCjdmIxG0kZiz_1d1ZAbFBqO-S5Ib5Ra0UqMY1vAmE9fmifk&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQSPSQUN8eSmPpvSA1XeBMnSWB86NYqeZWqkkENlxa6MJg&oe=6AFACD7D",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Golden Boy Promotions",
-      "handle": "@goldenboy",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18146701741596521",
-      "quote": "BAZOOKA Sanchez, undefeated and eyeing win #12 👀\n\n#JonesPettus | #FundoraZapotoczna | LIVE on DAZN | Nov. 20",
-      "postedAt": "2026-11-10T20:52:24+0000",
-      "url": "https://www.instagram.com/p/DfkzsruF1-A/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/357844824_195537470133680_220274184378964743_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=u-46o1HZD7cQ7kNvwHGooeI&_nc_oc=AdpuE4XiMU36Jfx0tF2qFGRf5qfgHk0Ts3Q630hkiM1jE_9hXQSVEDtNZ3AEfd5KZ7w&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQRWYJF3kCOfPLvIZF-ZPfWSr7RBq4Vyb69WP-Tgzll65A&oe=6AFABC69",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:f76vbneie4u7bnnaokjno7i2/app.bsky.feed.post/3mzycm7ygqs2u",
-      "cid": "bafyreibzzoaoh6kofspzoer7umn5in3tab64fjioanwhrpxb3lxlc66k4a",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Luke Thomas",
-      "handle": "@lukethomas.bsky.social",
-      "role": "commentator",
-      "quote": "The presser involving Donald Trump and Dana White is a reminder of how much the UFC is a psychological aide for Trump and that Trump is utterly unmoved by the many emergencies requiring competent government leadership. His focus is frivolity and trolling: www.youtube.com/watch?v=So35...",
-      "postedAt": "2026-11-10T20:44:17.208Z",
-      "date": "11 Nov 2026",
-      "url": "https://bsky.app/profile/lukethomas.bsky.social/post/3mzycm7ygqs2u",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:f76vbneie4u7bnnaokjno7i2/bafkreidbwenc66zn62rzl43bb2id2vkzy5eohgc6pgu5zwjdqsfz3ocuyu",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:f76vbneie4u7bnnaokjno7i2",
-      "engagement": {
-        "likes": 23,
-        "comments": 0,
-        "shares": 3
-      },
-      "engagementCheckedAt": "2026-12-08T14:56:41.277Z",
       "topic": "Original source post · claims may need confirmation"
     }
   ],
