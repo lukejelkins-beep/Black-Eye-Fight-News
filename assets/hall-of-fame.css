@@ -134,3 +134,15 @@
 .hof-tile-body>span{font-size:12px;color:#bec5cc}
 .hof-tile-body .hof-chip{margin-top:4px}
 .hof-tile a:focus-visible{outline:2px solid var(--fh-red);outline-offset:2px}
+/* Folded lists and jump row (owner, 7 Dec 2026, mixed layout A + C). Phones show fewer before "Show all". */
+.hof-sec[id],.hof-swipe[id],.hof-moments-band[id]{scroll-margin-top:120px}
+.hof-jump{margin:12px 16px 0}
+.befn-fold-more.hof-records,.befn-fold-more.hof-course,.befn-fold-more.hof-wall{display:grid;margin-top:12px}
+.befn-fold-more.hof-wall{margin-top:8px}
+.befn-fold-more[hidden]{display:none!important}
+@media(max-width:699px){
+ .hof-records:has(+.befn-fold-more[hidden])>li:nth-child(n+4),
+ .hof-course:has(+.befn-fold-more[hidden])>li:nth-child(n+4),
+ .hof-wall:has(+.befn-fold-more[hidden])>li:nth-child(n+7){display:none}
+}
+@media(min-width:900px){.hof-jump{margin:12px 24px 0}}

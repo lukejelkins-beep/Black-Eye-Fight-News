@@ -40,32 +40,45 @@
   const l=(st.data&&st.data.features)||[];
   return l.find(f=>f.slug===slug&&f.use!=="band")||l.find(f=>f.slug===slug)||null;
  }
+ // Folded lists (owner, 7 Dec 2026, mixed layout A + C: "a lot of scrolling"): the first n items of a list, the rest
+ // in a second list of the same kind behind one "Show all" button (assets/jump-row.js opens it).
+ function foldList(key,cls,items,n,start){
+  const open=(start&&start>1?' start="'+start+'"':"");
+  if(items.length<=n)return '<'+'ol class="'+cls+'"'+open+">"+items.join("")+"</ol>";
+  const label="Show all "+items.length;
+  return '<ol class="'+cls+'"'+open+">"+items.slice(0,n).join("")+"</ol>"+
+   '<ol class="'+cls+' befn-fold-more" start="'+((start||1)+n)+'" hidden data-fold="'+key+'">'+items.slice(n).join("")+"</ol>"+
+   '<button type="button" class="befn-foldbtn" data-fold-btn="'+key+'" data-fold-label="'+label+'" aria-expanded="false">'+label+"</button>";
+ }
+ function jumpRow(items){
+  return '<nav class="befn-jump hof-jump" aria-label="Jump to a section"><div class="befn-jumprow">'+items.map(([sel,t])=>'<button type="button" data-jump-to="'+sel+'">'+t+"</button>").join("")+"</div></nav>";
+ }
  // Record wall (owner, 6 Dec 2026: "have some of the impressive records on display").
  function recordsHTML(list){
   if(!Array.isArray(list)||!list.length)return "";
-  return '<section class="hof-sec"><h2>Record wall</h2><p class="fh-note">UFC records from BEFN data: fights since UFC 28 (November 2000), titles from every era.</p>'+
-   '<ul class="hof-records">'+list.map(r=>'<li class="hof-record'+(has(r.slug)?"":" is-nopic")+'"><div class="hof-record-body">'+
+  return '<section class="hof-sec" id="hof-s-records"><h2>Record wall</h2><p class="fh-note">UFC records from BEFN data: fights since UFC 28 (November 2000), titles from every era.</p>'+
+   foldList("hof-records","hof-records",list.map(r=>'<li class="hof-record'+(has(r.slug)?"":" is-nopic")+'"><div class="hof-record-body">'+
     '<span class="fh-kicker">'+esc(r.label)+'</span><b class="hof-record-num">'+fmt(r.value)+'</b>'+
     '<a class="hof-record-name" href="'+url(r.slug)+'">'+esc(r.name)+'</a><span class="hof-record-note">'+esc(r.unit)+" · "+esc(r.note)+'</span></div>'+
-    (has(r.slug)?'<a class="hof-record-pic" href="'+url(r.slug)+'" tabindex="-1" aria-hidden="true">'+face(r.slug,r.name,"s","hof-record-face")+"</a>":"")+"</li>").join("")+"</ul></section>";
+    (has(r.slug)?'<a class="hof-record-pic" href="'+url(r.slug)+'" tabindex="-1" aria-hidden="true">'+face(r.slug,r.name,"s","hof-record-face")+"</a>":"")+"</li>"),6)+"</section>";
  }
  // On course (owner, 6 Dec 2026: "Own section: On course"): active fighters past the class line, with a meter.
  function onCourseHTML(list,line){
   if(!Array.isArray(list)||!list.length)return "";
   const max=Math.max(...list.map(e=>e.score),line*2);
-  return '<section class="hof-sec"><h2>On course for the Hall of Fame <span class="hof-count">'+list.length+'</span></h2>'+
+  return '<section class="hof-sec" id="hof-s-course"><h2>On course for the Hall of Fame <span class="hof-count">'+list.length+'</span></h2>'+
    '<p class="fh-note">Active UFC fighters whose career score already passes the class line ('+n1(line)+'). They join the class when they retire.</p>'+
-   courseList(list.slice(0,9),max,line)+(list.length>9?'<details class="hof-more"><summary>Show all '+list.length+'</summary>'+courseList(list.slice(9),max,line,10)+"</details>":"")+"</section>";
+   foldList("hof-course","hof-course",courseItems(list,max,line),6)+"</section>";
  }
- function courseList(list,max,line,start){
+ function courseItems(list,max,line){
   const pct=v=>Math.max(2,Math.min(100,v/max*100)).toFixed(1)+"%";
-  return '<ol class="hof-course"'+(start?' start="'+start+'"':"")+'>'+list.map(e=>'<li class="hof-course-card'+(has(e.slug)?"":" is-nopic")+'">'+
+  return list.map(e=>'<li class="hof-course-card'+(has(e.slug)?"":" is-nopic")+'">'+
     (has(e.slug)?'<a class="hof-course-pic" href="'+url(e.slug)+'" tabindex="-1" aria-hidden="true">'+face(e.slug,e.name,"s","hof-course-face")+"</a>":"")+
     '<div class="hof-course-body"><a class="hof-card-name" href="'+url(e.slug)+'">'+esc(e.name)+belt(e)+'</a>'+
     '<span class="fh-meta">'+esc(e.division||"")+' · <span class="hof-rec">'+esc(e.facts.ufcRecord.replace("-","–"))+" UFC</span></span>"+
     (e.official?'<span class="hof-chip">UFC Hall of Fame</span>':"")+
     '<span class="hof-meter" role="img" aria-label="Career score '+n1(e.score)+', class line '+n1(line)+'"><i style="width:'+pct(e.score)+'"></i><s style="left:'+pct(line)+'"></s></span>'+
-    '<span class="hof-course-score"><b>'+n1(e.score)+'</b> career score</span></div></li>').join("")+"</ol>";
+    '<span class="hof-course-score"><b>'+n1(e.score)+'</b> career score</span></div></li>');
  }
  // Featured legend band (owner, 6 Dec 2026): one large action photo with the fighter's big numbers. A different
  // feature on each visit, picked once per page load; nothing moves on the page (DIRECTION.md motion rule).
@@ -80,7 +93,7 @@
  }
  function swipeHTML(list){
   const stat=(v,t)=>'<span class="hof-feat-stat"><b>'+v+"</b>"+t+"</span>";
-  return '<section class="hof-swipe" aria-label="BEFN Greats, top five" aria-roledescription="carousel">'+
+  return '<section class="hof-swipe" id="hof-s-top" aria-label="BEFN Greats, top five" aria-roledescription="carousel">'+
    '<div class="hof-swipe-track" data-hof-track tabindex="0">'+list.map((e,i)=>{
     const f=e.facts,ph=bandFor(e.slug);
     const pic=ph?'<img class="hof-swipe-img" src="'+esc(ph.src)+'" width="'+(ph.width|0)+'" height="'+(ph.height|0)+'" alt="'+esc(ph.caption||e.name)+'" style="--hof-pos:'+esc(ph.focus||"50% 30%")+(ph.focusPhone?";--hof-pos-m:"+esc(ph.focusPhone):"")+'"'+(i?' loading="lazy"':' fetchpriority="high"')+' decoding="async">'
@@ -100,7 +113,7 @@
   const seen=new Set(),pick=[];
   for(const c of clips){if(seen.has(c.winnerSlug))continue;seen.add(c.winnerSlug);pick.push(c);}
   if(!pick.length)return "";
-  return '<section class="hof-moments-band"><div class="hof-sec"><h2>Moments that made them</h2><p class="fh-note">Hall of Famers’ finishes from BEFN’s clip library.</p></div>'+
+  return '<section class="hof-moments-band" id="hof-s-moments"><div class="hof-sec"><h2>Moments that made them</h2><p class="fh-note">Hall of Famers’ finishes from BEFN’s clip library.</p></div>'+
    '<div class="hof-moments">'+pick.map(c=>'<div class="hof-moment">'+K.html(c)+"</div>").join("")+"</div></section>";
  }
  function tileHTML(e){
@@ -112,18 +125,22 @@
  }
  function befnHTML(g){
   const d=st.data;
-  return swipeHTML(g.class.slice(0,5))+momentsHTML(d)+recordsHTML(d.records)+
+  const moments=momentsHTML(d);
+  const jumps=[["#hof-s-top","Top 5"],moments?["#hof-s-moments","Moments"]:null,(d.records||[]).length?["#hof-s-records","Records"]:null,
+   (d.onCourse||[]).length?["#hof-s-course","On course"]:null,["#hof-s-class","6 to "+g.class.length]].filter(Boolean);
+  return jumpRow(jumps)+swipeHTML(g.class.slice(0,5))+moments+recordsHTML(d.records)+
    onCourseHTML(d.onCourse,g.line??(g.class[g.class.length-1]||{}).score??0)+
-   '<section class="hof-sec"><h2>The class, 6 to 30</h2><p class="fh-note">Tap a fighter for their profile. “How it’s calculated” below explains the score.</p><ol class="hof-wall" start="6">'+g.class.slice(5).map(tileHTML).join("")+"</ol></section>";
+   '<section class="hof-sec" id="hof-s-class"><h2>The class, 6 to '+g.class.length+'</h2><p class="fh-note">Tap a fighter for their profile. “How it’s calculated” below explains the score.</p>'+
+   foldList("hof-class","hof-wall",g.class.slice(5).map(tileHTML),10,6)+"</section>";
  }
 
  function officialHTML(d){
   const greats=new Map((d.befnGreats.class||[]).concat(d.befnGreats.nextUp||[]).map(e=>[e.slug,e.rank]));
   const by=w=>d.official.filter(r=>r.wing===w).sort((a,b)=>b.inducted-a.inducted||String(a.name||a.winner).localeCompare(String(b.name||b.winner)));
-  let h="";
+  let h=jumpRow(WINGS.filter(([w])=>by(w).length).map(([w,title])=>["#hof-w-"+w,title.replace(" wing","")]));
   for(const [w,title,line] of WINGS){
    const rows=by(w);if(!rows.length)continue;
-   h+='<section class="hof-sec"><h2>'+title+' <span class="hof-count">'+rows.length+'</span></h2><p class="fh-note">'+line+'</p>';
+   h+='<section class="hof-sec" id="hof-w-'+w+'"><h2>'+title+' <span class="hof-count">'+rows.length+'</span></h2><p class="fh-note">'+line+'</p>';
    if(w==="fight")h+='<ul class="hof-fights">'+rows.map(r=>{
      const name=(s,n)=>s?'<a href="'+url(s)+'">'+esc(n)+"</a>":esc(n);
      return '<li><span class="hof-year">'+r.inducted+'</span><span class="hof-fight-body"><span class="hof-matchup"><b>'+name(r.winnerSlug,r.winner)+'</b> def. '+name(r.loserSlug,r.loser)+"</span>"+
