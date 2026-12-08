@@ -1,0 +1,22 @@
+name: Diagnose UFC Wikipedia import (temporary)
+on:
+  push:
+    branches: [diag/ufc-wiki-dec5]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/import-finished-ufc-results.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: imported
+          path: |
+            data/results.json
+            data/upcoming-cards.json
