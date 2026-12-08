@@ -1,0 +1,11 @@
+{
+ "note": "Fighters the action-photo automation leaves out of qa/action-photos/wanted.csv until `until` (YYYY-MM-DD). kinds: which of action/fullbody to skip (default both). Added by the importer when UFC.com has nothing, or by hand when the owner refuses a photo on review.",
+ "skips": {
+  "felipe-lima": {"kinds": ["action"], "reason": "8 Dec 2026 hub run: UFC.com page has no action photo", "until": "2027-01-08"},
+  "ismail-naurdiev": {"kinds": ["action"], "reason": "8 Dec 2026 hub run: UFC.com page has no action photo", "until": "2027-01-08"},
+  "stephanie-luciano": {"kinds": ["action", "fullbody"], "reason": "8 Dec 2026 hub run: no UFC.com athlete page", "until": "2027-01-08"},
+  "iasmin-lucindo": {"kinds": ["action"], "reason": "8 Dec 2026 hub run: UFC.com page has no action photo", "until": "2027-01-08"},
+  "jean-paul-lebosnoyani": {"kinds": ["action"], "reason": "8 Dec 2026 hub run: UFC.com page has no action photo", "until": "2027-01-08"},
+  "jacobe-smith": {"kinds": ["action"], "reason": "owner, 8 Dec 2026: \"skip Jacobe Smith\" (tight face crop)", "until": "2027-03-08"}
+ }
+}
