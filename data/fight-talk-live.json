@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-08T07:35:34.319Z",
-  "checkedAt": "2026-12-08T07:35:34.319Z",
-  "updatedAt": "2026-12-08T00:04:02Z",
+  "attemptedAt": "2026-12-08T08:37:25.439Z",
+  "checkedAt": "2026-12-08T08:37:25.439Z",
+  "updatedAt": "2026-12-08T04:39:55Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 4,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 4,
+      "checked": 6,
       "failed": 0,
-      "configured": 4,
-      "message": "4 of 4 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 27,
+      "configured": 34,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 39,
+      "configured": 36,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 2,
+      "configured": 1,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,22 +55,118 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 3,
+    "batchIndex": 4,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Threads": 12,
-      "X": 27,
-      "Instagram": 39,
-      "Bluesky": 4,
-      "Reddit": 2
+      "Instagram": 36,
+      "X": 34,
+      "Bluesky": 6,
+      "Threads": 7,
+      "Reddit": 1
     },
-    "directlyChecked": 4,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n44zrlh5kv2p",
+      "cid": "bafyreiaqspzkrjalpblkir4zizdi4fkdnok3ehdpoij7xeaz4mg5y7rxm4",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "David Benavidez and Jai Opetaia have agreed to fight in Las Vegas on Cinco de Mayo weekend in 2027.\n\nThe Mexican Monster's WBC, WBO, and WBA cruiserweight titles will be on the line, with Opetaia working through ongoing litigation to bring the IBF belt into the equation for an undisputed showdown.",
+      "postedAt": "2026-12-08T04:39:55Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n44zrlh5kv2p",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n44m2nvjvv2h",
+      "cid": "bafyreiba75ikstguakglixtt22vpprflbppd53224p26xysn6uk5tu73by",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Pound-for-pound stars Naoya Inoue and David Benavidez now boast identical 33-0 professional records with 27 KOs after the Mexican Monster stopped Michał Cieślak in Glendale.\n\nTwo of the world's best fighters with identical knockout ratios of 81.8%.",
+      "postedAt": "2026-12-08T00:34:27Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n44m2nvjvv2h",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n44lsrxv6a2b",
+      "cid": "bafyreibji5j6iyiizksaw4xg4edfxkwecr5xxoixqicj2fch2wv5zukdey",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "RAF 17 — the promotion's debut in Charlotte on Jan. 23 — has added Chris Weidman vs. Brendan Allen \n\nWho takes it? 🤔\n\n📰 mma-fighting.visitlink.me/ABr-4O",
+      "postedAt": "2026-12-08T00:30:01.607586Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n44lsrxv6a2b",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n44kg3adt32b",
+      "cid": "bafyreibv2rsscwzmtkhzniwqskimhwuelw5u7diimylwok2y25cwgvwq3m",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Chris Weidman vs. Brendan Allen booked for RAF 17 in Charlotte www.mmafighting.com/ufc/525016/c...",
+      "postedAt": "2026-12-08T00:05:00.857173Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n44kg3adt32b",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n44kebejby2v",
       "cid": "bafyreier25mpd2up2xrqiljdfctlz534ms27gqpzy53tsrlljwxg6vwdby",
@@ -140,7 +236,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -164,7 +260,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -212,7 +308,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -236,7 +332,7 @@
         "comments": 1,
         "shares": 1
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -260,7 +356,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -308,7 +404,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -356,7 +452,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -380,7 +476,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -428,7 +524,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -452,7 +548,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -500,7 +596,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -524,7 +620,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -548,7 +644,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -624,30 +720,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n43pnk7qvv2s",
-      "cid": "bafyreicv6ktkcyaqsmrkmnq3lnrhh7dvm4ixwz4tqosyopbswwdp5xpzsa",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Gordon Ryan explains how Sean Strickland, Ian Machado Garry are frustrating grapplers www.mmafighting.com/ufc/524966/g...",
-      "postedAt": "2026-12-07T16:06:00.763554Z",
-      "date": "8 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n43pnk7qvv2s",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n43nbhf2a22z",
       "cid": "bafyreibxjzc2u2fydtsgtnrrzjxxfexe4vi6jlm5hclgtnggen6lutqusy",
       "platform": "Bluesky",
@@ -668,31 +740,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n43mcbabhw2a",
-      "cid": "bafyreifexjup35zipsdgvttcv4evmjqeruuzqeae4mbgfnjnompdfqtpoe",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "‘Age beats all’: Sean O’Malley reacts to Israel Adesanya’s loss to Roman Kopylov at UFC Saudi Arabia www.mmafighting.com/ufc/524921/a...",
-      "postedAt": "2026-12-07T15:06:00.982852Z",
-      "date": "8 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n43mcbabhw2a",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -716,7 +764,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -764,7 +812,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "engagementCheckedAt": "2026-12-08T08:37:25.439Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -789,30 +837,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n42vuwecpi2z",
-      "cid": "bafyreifxesihbt7bxvu2ge3j4dlfoj4ulkgja2rnxlqyetjt546pzo7u3a",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "David Benavidez wants to fight Jai Opetaia in May, Oleksandr Usyk in the fall, and Artur Beterbiev in early 2028.\n\nThe Mexican Monster believes his three-fight blueprint is enough to make him the pound-for-pound superstar of boxing.",
-      "postedAt": "2026-12-07T08:24:52Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n42vuwecpi2z",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 1,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -909,30 +933,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n3zu2hurqm2h",
-      "cid": "bafyreicn74vqgxtmlpqgl2jlpa4ly73dee7x5w2e3pyz2ldy3hjydjk6x4",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Naoya Inoue vs. Jesse ‘Bam’ Rodriguez is back on the table after an improved offer.\n\nEddie Hearn believes the two sides have just one week to reach an agreement and says they are not a million miles away from making the fight.",
-      "postedAt": "2026-12-06T22:19:31Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n3zu2hurqm2h",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -5069,37 +5069,6 @@
       "postedAt": "2026-11-10T09:46:27+0000",
       "url": "https://www.instagram.com/reel/Dfjmacvs_bP/",
       "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/641296015_18106052797846628_4077076195998934276_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=GRZygLe5uTsQ7kNvwHmRYM9&_nc_oc=Adq7W_VudAEdB3zJ0Qakmz70rC4rO_bkFMqJbe7SK6JT8CUUJ55VzD3UYJJGRgtTom0&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=oTPYqrgHbA3oeY7ZJwOCIw&oh=00_AQSRPHuzKXeRZKUpbbCODAege5XK67FgeP9bpNRojxF7tw&oe=6AFAC9E8",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Jason Moloney",
-      "handle": "@jasonmoloney",
-      "role": "fighter",
-      "fighterTier": "contender",
-      "source": "Instagram original author API",
-      "id": "18101961797663812",
-      "quote": "All my chips are in. Win at all cost! ⚔️\n\n🎥 anasiou",
-      "postedAt": "2026-11-10T08:29:15+0000",
-      "url": "https://www.instagram.com/reel/DfjeFUdgIPo/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/730294629_18610102981023261_2758076596362415474_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=9Qi41spYSDQQ7kNvwHeTKC_&_nc_oc=Adro2Tcj_5slFEqiqQi4DIE_z18cw-cFR6Epazg7zKA-vTFEVkXa2z7l7lF02K3yb_8&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=xpULOMWZWUV3ezQg97j-kg&oh=00_AQSJGJ9P7vmvpvWEpvN_c8Gor-NRxRUMBJFEJ-pjU8HJIg&oe=6AFABE22",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "KSW",
-      "handle": "@ksw_mma",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18121631900058073",
-      "quote": "Szczecin is calling November 21 🫡\nGet your tickets right now on ebilet and witness history live 🔥\n\nXTB #KSW123",
-      "postedAt": "2026-11-10T08:09:00+0000",
-      "url": "https://www.instagram.com/p/DfjcV-ogGU4/",
-      "photo": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.2885-15/106719362_594288404803462_4184324557942423317_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=BW7djNXyhvcQ7kNvwH3Lnti&_nc_oc=AdpykOlnPsLdlQWtQhDCau8rTABwzmai7Rk39jzQpZx2yC3VCtBAWEwRe4hDUxh3c0Y&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQl7xX76cEi44TG02y5Ga2HjUe2CYPNyZ_lRW7n1r1Umg&oe=6AFADA2C",
       "topic": "Original source post · claims may need confirmation"
     }
   ],
