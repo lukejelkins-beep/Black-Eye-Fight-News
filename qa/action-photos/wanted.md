@@ -1,13 +1,12 @@
 # Fighters without an action photo or full-body cut-out (2026-12-08)
 
-762 fighters: 738 need an action photo, 761 need a full-body cut-out. 3 left out by qa/action-photos/skips.json.
+757 fighters: 733 need an action photo, 756 need a full-body cut-out. 8 left out by qa/action-photos/skips.json.
 
-## Champions, ranked and on upcoming cards (30)
+## Champions, ranked and on upcoming cards (25)
 
 - Cameron Nelson (no division, upcoming 2027-01-30): needs action and fullbody
 - Ethyn Ewing (Bantamweight, upcoming 2026-12-12): needs action and fullbody
 - Kyler Phillips (Bantamweight, upcoming 2026-12-12): needs action and fullbody
-- Louis Lee Scott (Bantamweight, upcoming 2027-01-30): needs action and fullbody
 - Sean O'Malley (Bantamweight, 2): needs fullbody
 - Serhiy Sidey (Bantamweight, upcoming 2027-01-30): needs action and fullbody
 - Joanderson Brito (Featherweight, upcoming 2027-02-07): needs action and fullbody
@@ -17,12 +16,9 @@
 - Patricio Pitbull (Featherweight, 12): needs fullbody
 - Lone'er Kavanagh (Flyweight, 6): needs fullbody
 - Nilson Rojas (Flyweight, upcoming 2026-12-12): needs action and fullbody
-- Roque Conceicao (Flyweight, upcoming 2026-12-12): needs action and fullbody
 - Alex Pereira (Heavyweight, upcoming 2026-12-12): needs action and fullbody
 - Abdul Rakhman Yakhyaev (Light Heavyweight, 12): needs fullbody
-- Christopher Ewert (Light Heavyweight, upcoming 2026-12-12): needs action and fullbody
 - Junior Tafa (Light Heavyweight, upcoming 2026-12-12): needs action and fullbody
-- Quentin Pasley (Light Heavyweight, upcoming 2026-12-12): needs action and fullbody
 - Lance Gibson Jr. (Lightweight, upcoming 2027-01-30): needs action and fullbody
 - Michael Johnson (Lightweight, upcoming 2027-01-30): needs action and fullbody
 - Damian Pinas (Middleweight, upcoming 2026-12-12): needs action and fullbody
@@ -31,7 +27,6 @@
 - Jonathan Micallef (Welterweight, upcoming 2027-02-07): needs action and fullbody
 - Roberto Soldic (Welterweight, upcoming 2027-01-16): needs action and fullbody
 - Sam Patterson (Welterweight, upcoming 2027-02-07): needs fullbody
-- Sean Clancy Jr. (Welterweight, upcoming 2027-01-30): needs action and fullbody
 - Casey O'Neill (Women's Flyweight, 12): needs fullbody
 - Regina Tarin (Women's Flyweight, 14): needs fullbody
 
@@ -775,6 +770,11 @@
 
 ## Left out (skips.json)
 
+- Christopher Ewert: 2026-12-08 automated run: nothing usable for action on the page
+- Louis Lee Scott: 2026-12-08 automated run: nothing usable for action on the page
 - Marcos Degli: 2026-12-08 automated run: nothing usable for action on the page
+- Quentin Pasley: 2026-12-08 automated run: nothing usable for action on the page
+- Roque Conceicao: 2026-12-08 automated run: nothing usable for action on the page
+- Sean Clancy Jr.: 2026-12-08 automated run: nothing usable for action on the page
 - Stephanie Luciano: 8 Dec 2026 hub run: no UFC.com athlete page
 - Waldo Cortes Acosta: 2026-12-08 automated run: https://www.ufc.com/athlete/waldo-cortes-acosta-2: redirected or not this fighter
