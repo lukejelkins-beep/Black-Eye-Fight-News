@@ -1,6 +1,6 @@
 {
-  "attemptedAt": "2026-12-07T23:57:08.793Z",
-  "checkedAt": "2026-12-07T23:57:08.793Z",
+  "attemptedAt": "2026-12-08T02:49:17.104Z",
+  "checkedAt": "2026-12-08T02:49:17.104Z",
   "updatedAt": "2026-12-07T23:05:01Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
@@ -18,7 +18,7 @@
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 34,
+      "configured": 27,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 36,
+      "configured": 43,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 1,
+      "configured": 0,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,17 +55,16 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 4,
+    "batchIndex": 0,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 36,
-      "X": 34,
+      "Instagram": 43,
       "Bluesky": 6,
-      "Threads": 7,
-      "Reddit": 1
+      "X": 27,
+      "Threads": 8
     },
     "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
@@ -216,6 +215,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n447lwhsep2o",
+      "cid": "bafyreigiuxptr25wtr5yiyb46iakemtgp3hjiakcq3l2itvosy6lb44juy",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Autopsy Sparks Manslaughter Probe Into Janusz Magdoń’s Death #boxing #boxingnews",
+      "postedAt": "2026-12-07T20:51:28Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n447lwhsep2o",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n446u6dmup2b",
       "cid": "bafyreiewlfq6s64astgefvxy2tlabjm4wpgjjkhewuupstpqrmepzer45a",
       "platform": "Bluesky",
@@ -312,6 +335,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n443bm3pss2w",
+      "cid": "bafyreidwkybgxl6bvy3r676ykxstiff62cszjbxrv6cnnbkzgq2vvzawiq",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Dan Rafael",
+      "handle": "@danrafael1.bsky.social",
+      "role": "commentator",
+      "quote": "Class of 2027 Part 1: How I voted for the International Boxing HOF. Read about my picks & see my ballots in 3 of the 5 categories I voted in -- non-participants, observers, old-timers -- and sign up for my #boxing newsletter: danrafael.substack.com/p/class-of-2...",
+      "postedAt": "2026-12-07T19:34:06.813Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n443bm3pss2w",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
+      "engagement": {
+        "likes": 2,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n43zltohxa2a",
       "cid": "bafyreibpneyyldf52lc6ijqcbrz2mbktdbwsp4dhtz2bcukh4xtrgy4y2a",
       "platform": "Bluesky",
@@ -381,6 +428,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n43vpg7vcr2m",
+      "cid": "bafyreiao5gpsxxkd7aqld6bcavjnrltpi25z3qo2742vybjdjuqljdda4u",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Canelo Alvarez Gives $2,500 to Brain-Injured Former Champion #boxing #boxingnews",
+      "postedAt": "2026-12-07T17:54:27Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n43vpg7vcr2m",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -477,6 +548,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-07T23:57:08.793Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n43lszqph324",
+      "cid": "bafyreiehf7f2kfh6o3jl7kzgmjvl3siyxifs3l3ts3nyguwrnpjfmz2ska",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "MVP Boss Says WBC Saw Medical Evidence Before Champion Vacated #boxing #boxingnews",
+      "postedAt": "2026-12-07T14:57:31Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n43lszqph324",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -592,11 +687,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
       "engagement": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -812,7 +907,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -860,7 +955,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -884,7 +979,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -905,10 +1000,10 @@
       "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
       "engagement": {
         "likes": 3,
-        "comments": 0,
+        "comments": 1,
         "shares": 1
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -932,7 +1027,7 @@
         "comments": 0,
         "shares": 1
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -956,7 +1051,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -980,7 +1075,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1004,7 +1099,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1028,7 +1123,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1052,7 +1147,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1076,7 +1171,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1100,7 +1195,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1124,7 +1219,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1148,7 +1243,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1172,7 +1267,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1196,7 +1291,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1220,7 +1315,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1244,7 +1339,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1268,7 +1363,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1292,7 +1387,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1316,7 +1411,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1340,7 +1435,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1364,7 +1459,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1388,31 +1483,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3tumc3wy62m",
-      "cid": "bafyreifrgmuf4vfsialz3pds6iuc5pu5uv3p2weyldo5l7vpkiptnho5ee",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "‘The Next Deontay Wilder’ Wants to Fight… Deontay Wilder #boxing #boxingnews",
-      "postedAt": "2026-12-04T13:13:31Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n3tumc3wy62m",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1436,7 +1507,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1464,54 +1535,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3rzbc22of2z",
-      "cid": "bafyreibu7w26pnjjmpl566zeuhrl2oykhsoyw3yjvlhjxky46c4nk7a7au",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "Butterbean Only Seventh as 810lb Fight Dwarfs Boxing Record #boxing #boxingnews",
-      "postedAt": "2026-12-03T19:31:31Z",
-      "date": "4 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n3rzbc22of2z",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3rpel2rua2o",
-      "cid": "bafyreihxydeade2j7c6acucnmbihxcdzuzusydco54aeealh42rms6erxu",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "‘Remember the Name!’ – Boxer, 26, Killed in Hit-and-Run #boxing #boxingnews",
-      "postedAt": "2026-12-03T16:34:24Z",
-      "date": "4 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n3rpel2rua2o",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n3qxc5hffk2o",
       "cid": "bafyreih2ilzmwxnvw36tqwziurxsifkxa4k7qeoczg7nlfg44u2sh7elue",
       "platform": "Bluesky",
@@ -1532,7 +1555,7 @@
         "comments": 2,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1556,7 +1579,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1605,30 +1628,6 @@
         "shares": 5
       },
       "engagementCheckedAt": "2026-12-03T02:51:33.983Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n3ng2dq5rs2t",
-      "cid": "bafyreihrtx2ucgr6gf6dfxyyyo2fh5ianyezj5ozalhzyiyanh62ot4pyy",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Dan Rafael",
-      "handle": "@danrafael1.bsky.social",
-      "role": "commentator",
-      "quote": "THE free #boxing schedule is updated as it is daily. Check it out & also take a few seconds & sign up for my newsletter & a new sked will hit your inbox each Tuesday: danrafael.substack.com/p/the-update...\n#AzimValenzuela #McKennaAleksejevs #BenavidezCieslak #WalkerRocha #FuryJoshua #WilderBakole",
-      "postedAt": "2026-12-01T23:36:58.233Z",
-      "date": "2 Dec 2026",
-      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n3ng2dq5rs2t",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1796,7 +1795,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-07T10:56:55.101Z",
+      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -5167,68 +5166,6 @@
       "postedAt": "2026-11-10T03:10:06+0000",
       "url": "https://www.instagram.com/reel/Dfi510JNgDL/",
       "photo": "https://scontent-ord5-2.xx.fbcdn.net/v/t51.75761-15/498757406_18490142596071323_6421710639863775573_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=cN4tcPwUeocQ7kNvwHi0WP8&_nc_oc=AdpRqM6P6V73ig-DINJf8JMX_WU5nA8vRscArBTaISUwMuNQs-diDZOWm0wgpGosbbU&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&edm=AL-3X8kEAAAA&_nc_gid=tVDFHrmGVUkaceP2qc8QMw&oh=00_AQTsYfN--RMOMso9eeHgSNRmeeoXXx9WlTH55mN5ZF5DTA&oe=6AFADDB6",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Rafael Espinoza",
-      "handle": "@rafa_espinoza",
-      "role": "fighter",
-      "fighterTier": "champion",
-      "source": "Instagram original author API",
-      "id": "17917063542514405",
-      "quote": "Campamento 2026 💪🏽🔥\n.\n.\n.\n#boxing #divino #caneloteam #familia #graciasdios🙏",
-      "postedAt": "2026-11-10T02:26:54+0000",
-      "url": "https://www.instagram.com/p/Dfi1Ma2DeKI/",
-      "photo": "https://scontent-iad3-2.xx.fbcdn.net/v/t51.82787-15/870852644_18640438249059270_5156266521468846904_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=Ftp4zaGdZycQ7kNvwEFjtOZ&_nc_oc=AdrEFp2syCZEFNIOR1VMVWBSN91Fhs_Ug-GTJMhsP6ey1XeWLFcmdTIrs4OWINPiv9c&_nc_zt=23&_nc_ht=scontent-iad3-2.xx&edm=AL-3X8kEAAAA&_nc_gid=tNn8D-kcEApWTjwCfa9snw&oh=00_AQQl3YDosePmNhWLJlBkIXjUrAfRvyTe5qEs3PpVBt6ZFQ&oe=6AFABC04",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Alexander Volkov",
-      "handle": "@volkov_alex",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18111250781229898",
-      "quote": "I’m tired of AI content.\nI’m asking for a TITLE FIGHT\nthrough a drawing I DREW MYSELF!",
-      "postedAt": "2026-11-10T02:21:54+0000",
-      "url": "https://www.instagram.com/reel/Dfi0bp4SNnK/",
-      "photo": "https://scontent-sea5-2.xx.fbcdn.net/v/t51.2885-15/59763222_298482201097219_8814171849521889280_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=RqBsJ5cN6_oQ7kNvwH4sQDb&_nc_oc=AdqrWuOM5inAwoS0b3M4Oh4miT3wOaFFuWC8sIjCKbX66XIhL2h3L697x2D0toD63RE&_nc_zt=23&_nc_ht=scontent-sea5-2.xx&edm=AL-3X8kEAAAA&oh=00_AQRnIi21eidwvraH-AgR691lZxF8uKavcjw_p6WpRUs-gw&oe=6AFAE74B",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Denise Gomes",
-      "handle": "@deegomes_",
-      "role": "fighter",
-      "fighterTier": "contender",
-      "source": "Instagram original author API",
-      "id": "18136297780749426",
-      "quote": "ARMAMENTO PESADO / GOLPISTA NATA",
-      "postedAt": "2026-11-10T01:08:20+0000",
-      "url": "https://www.instagram.com/p/DfisM7dicqC/",
-      "photo": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.82787-15/801963552_18628470634057146_2137168075672245455_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=glxfg0ACCAIQ7kNvwGpzFTj&_nc_oc=AdpTDD8mQUnbcmdvxtIvowdhb8G7xsvTSYyM1XyCWvnh1M-ABiQ0qJV-hnSoXBr9Rr8&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AL-3X8kEAAAA&_nc_gid=j0NBtj9Zzp-9AdkSOlkNCg&oh=00_AQTFFoM3iWLhtre3gD-J3Fcr9ZxhYDiy2lemmIumeVjiTA&oe=6AFAC924",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Michelle Montague",
-      "handle": "@thewildonemma",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "17953909689339745",
-      "quote": "33 Days #ufc335 \n\nbrandon.sandford \n\n#wmma #boxing #ufc #fightcamp",
-      "postedAt": "2026-11-10T00:06:47+0000",
-      "url": "https://www.instagram.com/p/DfilKEBjah-/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/484574635_1016318880551581_5433298239538854478_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=deb3vCTddGcQ7kNvwFEIklL&_nc_oc=AdqfK-mf1GpCWN8TNWqSzkwViXbfqYb4B-__AIb8P4w00CdNnS4kll3hX2YH7GXL34c&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQT9ltidI6NtGX22rwUd4EAeAIRCS5v6HL6t7xKY1kfxlA&oe=6AFADBB0",
       "topic": "Original source post · claims may need confirmation"
     }
   ],
