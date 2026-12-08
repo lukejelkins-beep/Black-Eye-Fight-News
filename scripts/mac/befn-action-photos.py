@@ -150,15 +150,38 @@ def page_variants(row):
     t = re.sub(r"-(jr|sr|ii|iii)$", "", s)
     if t != s:
         v.append("https://www.ufc.com/athlete/" + t)
+    # UFC drops apostrophes instead of splitting on them: Sean O'Malley is /athlete/sean-omalley (pilot, 8 Dec 2026).
+    n = re.sub(r"[^a-z0-9]+", "-", fold(re.sub(r"['’]", "", row.get("fighter") or ""))).strip("-")
+    if n:
+        v.append("https://www.ufc.com/athlete/" + n)
     return list(dict.fromkeys(v))
 
 
-def fetch_fighter(row, needs, fetch=get, sleep=time.sleep):
+def search_page(row, fetch, sleep):
+    """Last resort: UFC.com's athlete search. Returns the one /athlete/ link whose slug holds every part of the
+    fighter's name (else the one that starts with the first name), or None when there is none or more than one."""
+    url = "https://www.ufc.com/athletes/all?search=" + urllib.parse.quote(row.get("fighter") or row["slug"])
+    try:
+        _, body = fetch(url)
+    except Exception:
+        return None
+    finally:
+        sleep(DELAY)
+    parts = [p for p in re.split(r"[^a-z0-9]+", fold(re.sub(r"['’]", "", row.get("fighter") or ""))) if len(p) >= 3]
+    links = set(re.findall(r'href="(?:https://www\.ufc\.com)?(/athlete/[a-z0-9-]+)"', body.decode("utf-8", "replace")))
+    hits = [l for l in links if parts and all(p in l for p in parts)]
+    if not hits and parts:  # ring names: Patricio Pitbull is /athlete/patricio-freire; the page and photos are checked after
+        hits = [l for l in links if l.split("/")[-1].startswith(parts[0] + "-")]
+    return "https://www.ufc.com" + hits[0] if len(hits) == 1 else None
+
+
+def fetch_fighter(row, needs, fetch=get, sleep=time.sleep, _searched=False):
     """Returns (picks, page, note). picks: [(kind, bytes, url, w, h)]."""
     slug, name = row["slug"], row["fighter"]
     key = max(re.split(r"[^a-z0-9]+", fold(name)), key=len)
     note = "no UFC.com page"
-    for url in page_variants(row):
+    pages = page_variants(row)
+    for url in pages:
         try:
             final, body = fetch(url)
         except Exception as e:  # 404 for a wrong slug, 403 if UFC.com turns us away
@@ -198,6 +221,10 @@ def fetch_fighter(row, needs, fetch=get, sleep=time.sleep):
         got = {p[0] for p in picks}
         missing = [k for k in needs if k not in got]
         return picks, final, ("nothing usable for " + " and ".join(missing) + " on the page") if missing else ""
+    found = None if _searched else search_page(row, fetch, sleep)
+    if found and found not in pages:
+        return fetch_fighter(dict(row, ufc_page=found, slug=row["slug"]), needs, fetch=fetch, sleep=sleep,
+                             _searched=True)
     return [], "", note
 
 

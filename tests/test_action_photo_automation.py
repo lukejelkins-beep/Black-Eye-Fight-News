@@ -121,6 +121,25 @@ class MacRunner(unittest.TestCase):
         self.assertEqual(picks, [])
         self.assertIn("403", note)
 
+    def test_apostrophe_variant_and_search_fallback(self):
+        pages = mac.page_variants({"slug": "sean-o-malley", "fighter": "Sean O'Malley", "ufc_page": ""})
+        self.assertIn("https://www.ufc.com/athlete/sean-omalley", pages)
+        img = jpeg(1920, 1080)
+
+        def fetch(url):
+            if "athletes/all?search=" in url:
+                return url, b'<a href="/athlete/patricio-freire">x</a><a href="/athlete/john-doe">'
+            if url == "https://www.ufc.com/athlete/patricio-freire":
+                return url, b'<h1>Patricio Pitbull</h1><img src="https://www.ufc.com/images/a/pitbull-hero.jpg">'
+            if url.endswith("pitbull-hero.jpg"):
+                return url, img
+            raise OSError("404")
+
+        row = {"slug": "patricio-pitbull", "fighter": "Patricio Pitbull", "ufc_page": ""}
+        picks, page, note = mac.fetch_fighter(row, ["action"], fetch=fetch, sleep=lambda s: None)
+        self.assertEqual(page, "https://www.ufc.com/athlete/patricio-freire")
+        self.assertEqual(len(picks), 1)
+
 
 class FakeFaces:
     ok = True
