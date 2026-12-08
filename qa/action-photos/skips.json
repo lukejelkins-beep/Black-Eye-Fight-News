@@ -1,11 +1,104 @@
 {
  "note": "Fighters the action-photo automation leaves out of qa/action-photos/wanted.csv until `until` (YYYY-MM-DD). kinds: which of action/fullbody to skip (default both). Added by the importer when UFC.com has nothing, or by hand when the owner refuses a photo on review.",
  "skips": {
-  "felipe-lima": {"kinds": ["action"], "reason": "8 Dec 2026 hub run: UFC.com page has no action photo", "until": "2027-01-08"},
-  "ismail-naurdiev": {"kinds": ["action"], "reason": "8 Dec 2026 hub run: UFC.com page has no action photo", "until": "2027-01-08"},
-  "stephanie-luciano": {"kinds": ["action", "fullbody"], "reason": "8 Dec 2026 hub run: no UFC.com athlete page", "until": "2027-01-08"},
-  "iasmin-lucindo": {"kinds": ["action"], "reason": "8 Dec 2026 hub run: UFC.com page has no action photo", "until": "2027-01-08"},
-  "jean-paul-lebosnoyani": {"kinds": ["action"], "reason": "8 Dec 2026 hub run: UFC.com page has no action photo", "until": "2027-01-08"},
-  "jacobe-smith": {"kinds": ["action"], "reason": "owner, 8 Dec 2026: \"skip Jacobe Smith\" (tight face crop)", "until": "2027-03-08"}
+  "abdul-rakhman-yakhyaev": {
+   "kinds": [
+    "fullbody"
+   ],
+   "reason": "2026-12-08 automated run: https://www.ufc.com/athlete/abdul-rakhman-yakhyaev: redirected or not this fighter",
+   "until": "2027-01-07"
+  },
+  "casey-o-neill": {
+   "kinds": [
+    "fullbody"
+   ],
+   "reason": "2026-12-08 automated run: https://www.ufc.com/athlete/casey-o-neill: redirected or not this fighter",
+   "until": "2027-01-07"
+  },
+  "felipe-lima": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "8 Dec 2026 hub run: UFC.com page has no action photo",
+   "until": "2027-01-08"
+  },
+  "iasmin-lucindo": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "8 Dec 2026 hub run: UFC.com page has no action photo",
+   "until": "2027-01-08"
+  },
+  "ismail-naurdiev": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "8 Dec 2026 hub run: UFC.com page has no action photo",
+   "until": "2027-01-08"
+  },
+  "jacobe-smith": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "owner, 8 Dec 2026: \"skip Jacobe Smith\" (tight face crop)",
+   "until": "2027-03-08"
+  },
+  "jean-paul-lebosnoyani": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "8 Dec 2026 hub run: UFC.com page has no action photo",
+   "until": "2027-01-08"
+  },
+  "lone-er-kavanagh": {
+   "kinds": [
+    "fullbody"
+   ],
+   "reason": "2026-12-08 automated run: https://www.ufc.com/athlete/lone-er-kavanagh: redirected or not this fighter",
+   "until": "2027-01-07"
+  },
+  "marcos-degli": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-08 automated run: nothing usable for action on the page",
+   "until": "2027-01-07"
+  },
+  "patricio-pitbull": {
+   "kinds": [
+    "fullbody"
+   ],
+   "reason": "2026-12-08 automated run: https://www.ufc.com/athlete/patricio-pitbull: redirected or not this fighter",
+   "until": "2027-01-07"
+  },
+  "regina-tarin": {
+   "kinds": [
+    "fullbody"
+   ],
+   "reason": "2026-12-08 automated run: https://www.ufc.com/athlete/regina-tarin: redirected or not this fighter",
+   "until": "2027-01-07"
+  },
+  "sean-o-malley": {
+   "kinds": [
+    "fullbody"
+   ],
+   "reason": "2026-12-08 automated run: https://www.ufc.com/athlete/sean-o-malley: redirected or not this fighter",
+   "until": "2027-01-07"
+  },
+  "stephanie-luciano": {
+   "kinds": [
+    "action",
+    "fullbody"
+   ],
+   "reason": "8 Dec 2026 hub run: no UFC.com athlete page",
+   "until": "2027-01-08"
+  },
+  "waldo-cortes-acosta-2": {
+   "kinds": [
+    "fullbody"
+   ],
+   "reason": "2026-12-08 automated run: https://www.ufc.com/athlete/waldo-cortes-acosta-2: redirected or not this fighter",
+   "until": "2027-01-07"
+  }
  }
 }
