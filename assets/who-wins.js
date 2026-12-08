@@ -109,20 +109,23 @@
     const stat = (i) => { const r = rows.get(i); if (!r) return null; const o = {}; rf.forEach((k, j) => { o[k] = r[j]; }); return o; };
     const total = (i) => { const r = tots.get(i); if (!r) return null; const o = {}; tf.forEach((k, j) => { o[k] = r[j]; }); return { ...o, wins: o.winsTotal, ko: o.koWinsTotal, sub: o.subWinsTotal }; };
     const idx = new Map(at.fighters.map((f, i) => [f[0], i]));
-    const add = (slug, name, div, ovr, era, year, record) => {
+    const add = (slug, name, div, ovr, era, year, record, peak) => {
       const i = idx.get(slug); if (i == null || ovr == null) return;
       const stats = stat(i), totals = total(i);
       if (!stats || !totals) return;
       const pool = poolOfDiv(div);
       const attrs = ATTRS.map(([label, key]) => [label, pctl(sorted[pool][key], stats[key])]);
-      out.set(slug, { slug, name, div, pool, ovr, era, year, record, stats, totals, attrs });
+      // Best rating: a past fighter's is their OVR; an active fighter's is their career high (alltime.json totals).
+      const best = era === 'peak' ? [ovr, year] : peak && peak[0] != null ? peak : [ovr, null];
+      out.set(slug, { slug, name, div, pool, ovr, era, year, record, stats, totals, attrs, nowOvr: era === 'now' ? ovr : null, peakOvr: best[0], peakYear: best[1] });
     };
     const B = d.board;
     if (B) {
       const ov = B.ratingFields.indexOf('overall');
       for (const r of B.ratings) {
         const f = B.fighters[r[0]]; if (!f) continue;
-        add(f[0], f[1], f[2], r[ov], 'now', null, f[7]);
+        const i = idx.get(f[0]), t = i == null ? null : tots.get(i), hk = tf.indexOf('scoreHigh'), hy = tf.indexOf('scoreHighYear');
+        add(f[0], f[1], f[2], r[ov], 'now', null, f[7], t && hk >= 0 && t[hk] != null && t[hk] >= r[ov] ? [t[hk], t[hy]] : null);
       }
     }
     const home = (d.weights && d.weights.home) || {};
@@ -134,6 +137,13 @@
       add(slug, f[1], home[slug] || f[2], v[0], 'peak', v[1], f[F.indexOf('record')]);
     }
     return out;
+  }
+  /** A fighter as shown in a mode: "now" is the BEFN rating today for an active fighter; a retired fighter, and
+   *  everyone in "peak", is shown at their best rating (owner, 8 Dec 2026). */
+  function asMode(f, mode) {
+    if (!f) return f;
+    const peak = mode === 'peak' || f.era === 'peak';
+    return { ...f, ovr: peak ? f.peakOvr : f.nowOvr, shown: peak ? 'peak' : 'now', shownYear: peak ? f.peakYear : null };
   }
   function search(pool, q, limit) {
     const words = fold(q).split(/[^a-z0-9]+/).filter(Boolean);
@@ -157,7 +167,7 @@
   }
   const divName = (d, div) => (d.alltime.divisions && d.alltime.divisions[div]) || div;
   function recordText(r) { return r ? r[0] + '-' + r[1] + (r[2] ? '-' + r[2] : '') + (r[3] ? ' (' + r[3] + ' NC)' : '') : ''; }
-  function eraText(f) { return f.era === 'peak' ? 'Best rating, ' + f.year : 'Rating now'; }
+  function eraText(f) { return f.shown === 'peak' ? 'Best rating' + (f.shownYear ? ', ' + f.shownYear : '') : 'Rating now'; }
 
   /** Four reasons, each led by the fighter the numbers favour. */
   function reasons(c) {
@@ -212,7 +222,7 @@
   }
 
   /* ---------- state and render ---------- */
-  const st = { data: null, pool: null, loading: null, a: null, b: null, picked: false, division: null, open: null, q: '' };
+  const st = { data: null, pool: null, loading: null, a: null, b: null, picked: false, division: null, open: null, q: '', mode: 'now' };
   function load(board) {
     if (st.loading) return st.loading;
     const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -264,10 +274,14 @@
       (plus > 0 ? '+' + plus + ' OVR here.' : 'under 1 OVR here.') + (steps === 2 ? ' Only ' + two + ' fights were two divisions apart, so this is an estimate.' : '') + '</p></div>';
   }
   function html() {
-    const d = st.data, a = st.pool.get(st.a), b = st.pool.get(st.b);
+    const d = st.data, a = asMode(st.pool.get(st.a), st.mode), b = asMode(st.pool.get(st.b), st.mode);
     const c = call(a, b, d.weights);
     const head = '<div class="ww-head-row"><h3 id="ww-h">Who wins?</h3><span>Any two rated UFC fighters, past or present</span></div>';
-    const picks = '<div class="ww-picks">' + pickHTML('a', a) + '<span class="ww-vs" aria-hidden="true">VS</span>' + pickHTML('b', b) + '</div>' + suggHTML();
+    const allPast = a && b && a.era === 'peak' && b.era === 'peak';
+    const modeBtn = (m, label) => '<button type="button" data-ww-mode="' + m + '" aria-pressed="' + (st.mode === m) + '"' + (m === 'now' && allPast ? ' disabled' : '') + '>' + label + '</button>';
+    const modes = '<div class="ww-modes" role="group" aria-label="Compare ratings">' + modeBtn('now', 'Now') + modeBtn('peak', 'Peak') +
+      '<span>' + (st.mode === 'peak' ? 'Both at their best rating' : allPast ? 'Retired fighters are always at their peak' : [a, b].some(f => f && f.era === 'peak') ? 'Retired fighters stay at their peak' : 'Ratings today') + '</span></div>';
+    const picks = '<div class="ww-picks">' + pickHTML('a', a) + '<span class="ww-vs" aria-hidden="true">VS</span>' + pickHTML('b', b) + '</div>' + suggHTML() + modes;
     if (c.none) return head + '<div class="ww-band">' + picks + '<p class="ww-none-call">' + esc(c.none) + '</p></div>';
     const ovr = (f, v, plus, side) => '<div class="ww-ovr ww-ovr-' + side + '"><b>' + Math.round(v) + '</b><span>OVR</span>' + (plus ? '<em>' + Math.round(f.ovr) + ' +' + plus + ' weight</em>' : '') + '</div>';
     const band = '<div class="ww-band">' + picks +
@@ -280,7 +294,7 @@
     const lead = bestLead(c), close = c.label === 'Too close to call';
     const verdict = '<div class="ww-verdict"><span class="ww-edge">' + esc(c.label) + '</span><h4>' + (close ? 'Lean: ' : '') + esc(shortName(c.fav.name)) + ' <em>' + METHODS[c.method][0] + '</em></h4>' +
       '<ul class="ww-why">' + reasons(c).map(r => '<li><strong>' + esc(r[0]) + '</strong>' + esc(r[1]) + '</li>').join('') + '</ul>' +
-      ([a, b].some(f => f.era === 'peak') ? '<p class="ww-note">A past fighter is rated at their best; their statistics cover their whole UFC career.</p>' : '') + '</div>' +
+      ([a, b].some(f => f.shown === 'peak') ? '<p class="ww-note">Peak is the best BEFN rating a fighter reached; the attributes and statistics cover their whole UFC career.</p>' : '') + '</div>' +
       clipHTML(c.fav, c.method, c.fav.slug + c.dog.slug);
     const dt = c.dog.totals, dm = c.dogMethod, dn = dm === 'ko' ? dt.ko : dm === 'sub' ? dt.sub : Math.max(0, dt.wins - dt.ko - dt.sub);
     const upset = '<div class="ww-upset"><h4>' + (close ? 'The other way it goes: ' : esc(shortName(c.dog.name)) + '’s path: ') + (close ? esc(shortName(c.dog.name)) + ' ' + METHODS[dm][0] : METHODS[dm][2]) + '</h4>' +
@@ -304,6 +318,8 @@
       if (old) old.outerHTML = html_ || ''; else if (html_) sec.querySelector('.ww-picks').insertAdjacentHTML('afterend', html_);
     });
     sec.addEventListener('click', e => {
+      const m = e.target.closest('[data-ww-mode]');
+      if (m) { st.mode = m.dataset.wwMode; draw(sec); sec.querySelector('[data-ww-mode="' + st.mode + '"]')?.focus(); return; }
       const p = e.target.closest('[data-ww-pick]'); if (!p || !st.open) return;
       st[st.open] = p.dataset.wwPick; st.picked = true; st.open = null; st.q = '';
       draw(sec);
@@ -337,5 +353,5 @@
     if (!st.a || !st.b) defaults('all');
     draw(sec);
   }
-  root.BEFNWhoWins = { mount, _model: { call, methodOf, edgeLabel, stepsBetween, buildPool, search, pctl, shortName, reasons, lo, inv } };
+  root.BEFNWhoWins = { mount, _model: { asMode, call, methodOf, edgeLabel, stepsBetween, buildPool, search, pctl, shortName, reasons, lo, inv } };
 })(typeof window !== 'undefined' ? window : globalThis);

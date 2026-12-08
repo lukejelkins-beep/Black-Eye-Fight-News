@@ -98,3 +98,15 @@ test('short names keep particles', () => {
   assert.equal(M.shortName('Ilia Topuria'), 'Topuria');
   assert.equal(M.shortName('Georges St-Pierre'), 'St-Pierre');
 });
+
+test('Now or Peak: active fighters switch, retired fighters stay at their best', () => {
+  const topuria = pool.get('ilia-topuria'), khabib = pool.get('khabib-nurmagomedov');
+  assert.equal(M.asMode(topuria, 'now').ovr, topuria.nowOvr);
+  assert.equal(M.asMode(topuria, 'now').shown, 'now');
+  const peak = M.asMode(topuria, 'peak');
+  assert.equal(peak.shown, 'peak');
+  assert.ok(peak.ovr >= topuria.nowOvr, 'a peak is never below the rating now');
+  assert.ok(peak.shownYear >= 2020);
+  assert.equal(M.asMode(khabib, 'now').shown, 'peak', 'retired fighters have no Now');
+  assert.equal(M.asMode(khabib, 'now').ovr, M.asMode(khabib, 'peak').ovr);
+});
