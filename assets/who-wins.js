@@ -301,12 +301,11 @@
       '<div class="ww-names">' + [a, b].map(f => '<div><h4>' + esc(shortName(f.name)) + '</h4><small>' + esc(recordText(f.record)) + (lbs(f) ? ' · ' + lbs(f) + ' lb' : '') + ' · ' + esc(eraText(f)) + '</small></div>').join('') + '</div>' +
       weightHTML(c, a, b) +
       '<ul class="ww-attrs">' + SKILLS.map((x, i) => duel(x[0], a.attrs[i][1], b.attrs[i][1])).join('') + '</ul>' +
-      '<p class="ww-key">BEFN ratings, 1–99: better than that many in 100 rated UFC ' + (a.pool === 'women' ? 'women' : 'men') + '.' +
-      ([a, b].some(f => f.shown === 'peak') ? ' Peak: the best each rating reached, which can come from different fights.' : '') + '</p></div>';
+      '</div>';
     const lead = bestLead(c), close = c.label === 'Too close to call';
     const verdict = '<div class="ww-verdict"><span class="ww-edge">' + esc(c.label) + '</span><h4>' + (close ? 'Lean: ' : '') + esc(shortName(c.fav.name)) + ' <em>' + METHODS[c.method][0] + '</em></h4>' +
       '<ul class="ww-why">' + reasons(c).map(r => '<li><strong>' + esc(r[0]) + '</strong>' + esc(r[1]) + '</li>').join('') + '</ul>' +
-      ([a, b].some(f => f.shown === 'peak') ? '<p class="ww-note">Peak is the best BEFN rating a fighter reached; the statistics above cover their whole UFC career.</p>' : '') + '</div>' +
+      '</div>' +
       clipHTML(c.fav, c.method, c.fav.slug + c.dog.slug);
     const dt = c.dog.totals, dm = c.dogMethod, dn = dm === 'ko' ? dt.ko : dm === 'sub' ? dt.sub : Math.max(0, dt.wins - dt.ko - dt.sub);
     const upset = '<div class="ww-upset"><h4>' + (close ? 'The other way it goes: ' : esc(shortName(c.dog.name)) + '’s path: ') + (close ? esc(shortName(c.dog.name)) + ' ' + METHODS[dm][0] : METHODS[dm][2]) + '</h4>' +
