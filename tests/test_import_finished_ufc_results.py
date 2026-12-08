@@ -190,6 +190,23 @@ class WikipediaFallbackTest(unittest.TestCase):
         self.assertTrue(main['source'].startswith('https://en.wikipedia.org/wiki/'))
         self.assertEqual((rows[2]['winner'], rows[2]['method']), (None, 'split draw'))
 
+    def test_matches_bouts_wikipedia_spells_differently(self):
+        """5 Dec 2026: Wikipedia wrote Park Jun-yong and Matthieu Letho Duclos, and a strict
+        name key left the card stuck below the 70% bar. BEFN's spellings are kept."""
+        bouts = [dict(BOUTS[0]), dict(BOUTS[1], fighters=['Kayla Harrison', 'Amanda Lourenço Nunes']),
+                 dict(BOUTS[2], fighters=['JoseRaul Souza', 'Dan Smith'])]
+        article = ARTICLE.replace('[[Jose Souza]]', '[[Souza Jose-Raul]]')
+
+        def fetch_wiki(url):
+            page = '2026 in UFC' if '2026%20in%20UFC' in url else 'UFC 334: Gane vs. Hokit'
+            return json.dumps({'parse': {'title': page, 'wikitext': {'*': SEASON if page == '2026 in UFC' else article}}})
+
+        results, report = importer.run({'events': [], 'results': []}, upcoming(bouts), empty_csv, TODAY, wiki_fetch=fetch_wiki)
+        self.assertEqual(report[0], 'provisional: UFC 334: Gane vs Hokit (3 bouts from Wikipedia)')
+        names = [[f['name'] for f in r['fighters']] for r in results['results']]
+        self.assertIn(['JoseRaul Souza', 'Dan Smith'], names)
+        self.assertIn(['Kayla Harrison', 'Amanda Lourenço Nunes'], names)
+
     def test_waits_when_wikipedia_is_missing_the_headline_bout(self):
         bouts = [{'id': 'x', 'section': 'main', 'fighters': ['Someone Else', 'Another Name']}] + BOUTS
         results, report = importer.run({'events': [], 'results': []}, upcoming(bouts), empty_csv, TODAY,
