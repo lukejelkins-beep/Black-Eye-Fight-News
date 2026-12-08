@@ -1,7 +1,7 @@
 {
-  "attemptedAt": "2026-12-08T14:56:41.277Z",
-  "checkedAt": "2026-12-08T14:56:41.277Z",
-  "updatedAt": "2026-12-08T04:39:55Z",
+  "attemptedAt": "2026-12-08T20:32:59.449Z",
+  "checkedAt": "2026-12-08T20:32:59.449Z",
+  "updatedAt": "2026-12-08T18:01:42Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
   "sourcesChecked": 4,
@@ -18,7 +18,7 @@
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 26,
+      "configured": 27,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 43,
+      "configured": 39,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -55,22 +55,142 @@
   "rollingScan": {
     "directoryEntries": 449,
     "scheduledEntries": 84,
-    "batchIndex": 2,
+    "batchIndex": 3,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 43,
-      "X": 26,
+      "Threads": 12,
+      "X": 27,
+      "Instagram": 39,
       "Bluesky": 4,
-      "Threads": 9,
       "Reddit": 2
     },
     "directlyChecked": 4,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n46glccp6a2y",
+      "cid": "bafyreigg2sfl6eawaygepyh6z7n5xivdamgxkzopy6lhr7nremkfstfq2u",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Dana White reacts to Israel Adesanya losing his fifth UFC fight in a row: ‘I thought he’d retire’",
+      "postedAt": "2026-12-08T18:01:42Z",
+      "date": "9 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n46glccp6a2y",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 1
+      },
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n46dco4huf2v",
+      "cid": "bafyreib7enmyrra3tpch4hu4o4szlzbfngpguarw52d3tmxbi5buf3jvza",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Joe Rogan and Stephen Thompson confirmed for UFC 335 broadcast team",
+      "postedAt": "2026-12-08T17:03:11Z",
+      "date": "9 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n46dco4huf2v",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n467t63s3v2i",
+      "cid": "bafyreihpchnh5zz3gi5tabgj26jdyoh566irht2h7qoyhwszqxorrngs3m",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Tyson Fury vs. Anthony Joshua: Bloody Elbow staff predict mega-fight",
+      "postedAt": "2026-12-08T16:00:50Z",
+      "date": "9 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n467t63s3v2i",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 2,
+        "comments": 0,
+        "shares": 1
+      },
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n45zckwzz32u",
+      "cid": "bafyreidq4qk55o544py6xk5j37nx6c6d3a67sf4atveutruafssab2vqve",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Dana White celebrates ‘killer’ first year of Zuffa Boxing: ‘Easier than I expected it to be’",
+      "postedAt": "2026-12-08T14:04:10Z",
+      "date": "9 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n45zckwzz32u",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n45shwyvul2q",
+      "cid": "bafyreiewq2p4gncsm24li5vec4rrbe7bgqwr62nukuof4yxpcpy74v2cpa",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Nate Diaz could box Tommy Fury as John Fury leaks potential fight date",
+      "postedAt": "2026-12-08T12:01:55Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n45shwyvul2q",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n44zrlh5kv2p",
       "cid": "bafyreiaqspzkrjalpblkir4zizdi4fkdnok3ehdpoij7xeaz4mg5y7rxm4",
@@ -185,10 +305,10 @@
       "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
       "engagement": {
         "likes": 1,
-        "comments": 0,
+        "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -212,7 +332,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -284,7 +404,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -380,7 +500,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -500,7 +620,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -692,31 +812,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n43swzqebm2a",
-      "cid": "bafyreia323lpl5xomaird2mkghabrzl7pnxvy6he6dgb34gispwlf5wdwm",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "5 fights that could win the UFC’s new $150,000 end of year bonus",
-      "postedAt": "2026-12-07T17:05:01Z",
-      "date": "8 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n43swzqebm2a",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -816,54 +912,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n43c3sz4fg2u",
-      "cid": "bafyreiaub7jnorsv4nad66rw5zmyh33sgu4eketlleiejt7uxgj4yzxg5i",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Greg Hardy launches $4,000 search for training partner ahead of Jairzinho Rozenstruik fight",
-      "postedAt": "2026-12-07T12:03:29Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n43c3sz4fg2u",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n42nv2rquz2q",
-      "cid": "bafyreihynkdocposkmpbpjre7opxldrfetm5qimj7clgwuhi4odiujli5i",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Tyson Fury vs Anthony Joshua preview: Start time, full card and how to watch heavyweight superfight",
-      "postedAt": "2026-12-07T06:01:47Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n42nv2rquz2q",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n42elsoiwk24",
       "cid": "bafyreibai4hy6vmyjs7eulqk46nyozp6gu53wh7ax2ixvorklyfyfekjy4",
       "platform": "Bluesky",
@@ -885,54 +933,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n42an4m65k2u",
-      "cid": "bafyreidnypkqzf2ouvjxvn7rfvx3hs5qzqvjv44gdaqgqi5piluqxpzpfi",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Ian Machado Garry accused of hypocrisy by ex-MMA champion after complaining about Amosov’s wrestling",
-      "postedAt": "2026-12-07T02:04:42Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n42an4m65k2u",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4255mk6y32i",
-      "cid": "bafyreia6frh7plnndyznwgvd5envk4drgczxkivj2prahiowawb2gstwfe",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Ex-UFC double champion who was in ‘the same boat’ tells Israel Adesanya to join him in retirement",
-      "postedAt": "2026-12-07T01:02:20Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4255mk6y32i",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1556,7 +1556,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1844,7 +1844,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1916,7 +1916,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1940,7 +1940,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1964,7 +1964,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1988,7 +1988,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -2504,7 +2504,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T07:35:34.319Z",
+      "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -4537,371 +4537,6 @@
         "shares": 3
       },
       "engagementCheckedAt": "2026-12-08T14:56:41.277Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Boxing News",
-      "handle": "@boxingnewsonline",
-      "role": "media",
-      "source": "Instagram original author API",
-      "id": "18083086670341063",
-      "quote": "𝐈𝐧𝐭𝐫𝐨𝐝𝐮𝐜𝐢𝐧𝐠 𝐨𝐮𝐫 𝐜𝐨𝐥𝐥𝐞𝐜𝐭𝐨𝐫𝐬’ 𝐞𝐝𝐢𝐭𝐢𝐨𝐧 𝐝𝐮𝐚𝐥 𝐜𝐨𝐯𝐞𝐫 𝐢𝐬𝐬𝐮𝐞: Tyson Fury vs Anthony Joshua 🥊\n\nEverything you need to know about the biggest fight in British boxing history.\n\n🔗 On sale now, order your copy: boxingnews.imbmsubscriptions.com/currentissue\n\n#FuryJoshua | #BoxingNews\n\n📸 gavinbondphotography / netflix",
-      "postedAt": "2026-11-10T20:27:31+0000",
-      "url": "https://www.instagram.com/p/Dfkw3AtjtU4/",
-      "photo": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.2885-15/181852546_470313574254434_6784845400798626488_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=XyKoECc8WXAQ7kNvwHxVjmI&_nc_oc=AdrHP6wwJ_9_gc2bnHyaV-B25w26OCI5WaYoCKmrLB96nXY7u61ztkCpbKKK8ACrIDw&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQNoqoG0K5ZFp-YffUxMWEQSfMgGAPbvtSLdgP-PlqhzQ&oe=6AFAB6B8",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Most Valuable Promotions",
-      "handle": "@mostvaluablepromotions",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18186744244425860",
-      "quote": "The perfect date. The perfect location. \n\nTickets go ON SALE Sun, Nov 15th🎟️\n\n——— \nThursday, December 24th\nCoca-Cola Arena - Dubai, UAE\nvisit.dubai dubaisc \n#PaulDoumbe",
-      "postedAt": "2026-11-10T20:07:17+0000",
-      "url": "https://www.instagram.com/p/Dfkui3tkibw/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/330403890_5317085661726828_5347585084335746332_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=kyUQiEmyv94Q7kNvwEF7K2D&_nc_oc=Adqt2rwWRqxt70YEWnTl2sKt-2onCEsL7AB2SjkHC8GPppoRgFgrjUCZNuIYN9UhD9w&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQT2p9mq4r-3E_HNK0Eqo53Tpq6XyJ-_dc9-quiPJv999Q&oe=6AFAE8B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "grappling",
-      "type": "post",
-      "name": "IBJJF",
-      "handle": "@ibjjf",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18359356915169644",
-      "quote": "João Mendes is now a World Champion and Crown Champion! 👑🏆\n\nFollowing his victory on Sunday, João laid his black belt on the mats, marking the end of an incredible competitive career.\n\nHear his thoughts as he reflects on his journey, shares his excitement about coaching the Alliance SD competition team, and talks about what's next for him and his family.\n\nCongratulations, João, on an amazing career! 👏",
-      "postedAt": "2026-11-10T20:01:24+0000",
-      "url": "https://www.instagram.com/reel/Dfktw1rkvZS/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/557772767_18531806248047863_7985122856877322675_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=9UYo-wDDa2UQ7kNvwF9safY&_nc_oc=Adq24pEjuuiiPfqkrfT4uOW_G_MDSIOszxGcK1qLaeUC4wGjIbB8G-_gAlL96haVDro&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=jYnRiaHS0B-DTZQAf5qIXg&oh=00_AQQwMg8RuhKxM8k1t3-85VMOyt-Yr149Wo1iscG97GYfhw&oe=6AFAB7B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Golden Boy Promotions",
-      "handle": "@goldenboy",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18184714486437948",
-      "quote": "10 DAYS OUT. 🏴‍☠️\n\n#JonesPettus | #FundoraZapotoczna | LIVE on DAZN | Nov. 20",
-      "postedAt": "2026-11-10T19:41:59+0000",
-      "url": "https://www.instagram.com/reel/DfkrYXXBdGl/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/357844824_195537470133680_220274184378964743_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=u-46o1HZD7cQ7kNvwHGooeI&_nc_oc=AdpuE4XiMU36Jfx0tF2qFGRf5qfgHk0Ts3Q630hkiM1jE_9hXQSVEDtNZ3AEfd5KZ7w&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQRWYJF3kCOfPLvIZF-ZPfWSr7RBq4Vyb69WP-Tgzll65A&oe=6AFABC69",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "George Liddard",
-      "handle": "@georgeliddard_",
-      "role": "fighter",
-      "fighterTier": "prospect",
-      "source": "Instagram original author API",
-      "id": "18121238612062905",
-      "quote": "Early mornings on the sled 🫡",
-      "postedAt": "2026-11-10T19:39:03+0000",
-      "url": "https://www.instagram.com/reel/DfkrMYyNtR9/",
-      "photo": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.82787-15/718744372_18596903050054116_1811857319811144182_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=7k9dJBZKqugQ7kNvwF_WIf1&_nc_oc=AdqFZjaTmT-2DK-TndkFXRDngxNxS97R9A0ymL0NkeK6dzlYwvp8n_KSann86YG7fNc&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AL-3X8kEAAAA&_nc_gid=UA0iSPUF5JB_SovMx6W4ww&oh=00_AQRV3qWCkBni0mb8QjS5_UomCRVWFpNtHGs52KC40vy7BA&oe=6AFAEB00",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Jason Moloney",
-      "handle": "@jasonmoloney",
-      "role": "fighter",
-      "fighterTier": "contender",
-      "source": "Instagram original author API",
-      "id": "18107285027270769",
-      "quote": "AUSTRALIAN TV 📺🇦🇺\nMy fight will be shown live on Paramount Plus. \nI am due in the ring at approximately 4am AEDT on Sunday morning. \n\nGet up early and show your support! 🙌🏼",
-      "postedAt": "2026-11-10T19:02:36+0000",
-      "url": "https://www.instagram.com/reel/DfknAIKg4j7/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/730294629_18610102981023261_2758076596362415474_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=9Qi41spYSDQQ7kNvwHeTKC_&_nc_oc=Adro2Tcj_5slFEqiqQi4DIE_z18cw-cFR6Epazg7zKA-vTFEVkXa2z7l7lF02K3yb_8&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=xpULOMWZWUV3ezQg97j-kg&oh=00_AQSJGJ9P7vmvpvWEpvN_c8Gor-NRxRUMBJFEJ-pjU8HJIg&oe=6AFABE22",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Belal Muhammad",
-      "handle": "@bullyb170",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "17995125354061659",
-      "quote": "Full msg breakdown on YouTube \nLink in bio",
-      "postedAt": "2026-11-10T18:56:40+0000",
-      "url": "https://www.instagram.com/reel/DfkmWpHOp75/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/269795726_1250011418827823_2119518218886360717_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=5gwM6dYJZqAQ7kNvwGkUD7E&_nc_oc=AdqzNKtmF9pw1nYpMypCDBgjQAQh3PpKbZGl3DqgnIwZo56TodqbpQE1nxDFVGneG3o&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQSbukIaWqlZIDDmV50NzHYzQybjgw3Q_bdILlu53TkRYA&oe=6AFAE78F",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "grappling",
-      "type": "post",
-      "name": "Real American Freestyle",
-      "handle": "@rafwrestlingusa",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "17976981426161728",
-      "quote": "IT’S HAPPENING 😤\n\nBo Nickal takes on Yoel Romero DEC 19 in Long Island at #RAF16 \n\nTickets in bio. Watch on foxnation",
-      "postedAt": "2026-11-10T18:46:05+0000",
-      "url": "https://www.instagram.com/p/Dfkk5p3xtp9/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/536548581_17861786178461031_5419622222022496859_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=Pi4snQo5oNQQ7kNvwGnNBvh&_nc_oc=AdqU3pxKHoBpVc8llRGE_G7sc0V_o2uFJcf6S4qFCedIIUum94Cq6VKdnqGeteGSZdU&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=SZxW8j9q2Zp3olggjG-3YA&oh=00_AQR4b6J0odtGuBLm1Ns3JfKD1jOjg20S37l8wS-08X82kw&oe=6AFAC689",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Most Valuable Promotions",
-      "handle": "@mostvaluablepromotions",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18079876052435728",
-      "quote": "The Christmas Eve Spectacle 🍿🌟 Tickets on sale this Sunday.",
-      "postedAt": "2026-11-10T18:45:57+0000",
-      "url": "https://www.instagram.com/p/DfklPFjD9dl/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/330403890_5317085661726828_5347585084335746332_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=kyUQiEmyv94Q7kNvwEF7K2D&_nc_oc=Adqt2rwWRqxt70YEWnTl2sKt-2onCEsL7AB2SjkHC8GPppoRgFgrjUCZNuIYN9UhD9w&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQT2p9mq4r-3E_HNK0Eqo53Tpq6XyJ-_dc9-quiPJv999Q&oe=6AFAE8B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Golden Boy Promotions",
-      "handle": "@goldenboy",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18138818008645835",
-      "quote": "🗣️ 𝐋𝐎𝐔𝐃 𝐀𝐍𝐃 𝐂𝐋𝐄𝐀𝐑.\n\nDFG is coming. 🔥 \n\n#PachecoFulghum | LIVE on DAZN | Nov. 14",
-      "postedAt": "2026-11-10T18:40:10+0000",
-      "url": "https://www.instagram.com/reel/DfkkbjqFdWW/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/357844824_195537470133680_220274184378964743_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=u-46o1HZD7cQ7kNvwHGooeI&_nc_oc=AdpuE4XiMU36Jfx0tF2qFGRf5qfgHk0Ts3Q630hkiM1jE_9hXQSVEDtNZ3AEfd5KZ7w&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQRWYJF3kCOfPLvIZF-ZPfWSr7RBq4Vyb69WP-Tgzll65A&oe=6AFABC69",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Most Valuable Promotions",
-      "handle": "@mostvaluablepromotions",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "17881623150555886",
-      "quote": "jakepaul toughest opponent to date cedricdoumbe 💀🇫🇷\n\nTickets go ON SALE Sun, Nov 15th🎟️\n\n——— \nThursday, December 24th\nCoca-Cola Arena - Dubai, UAE\nvisit.dubai dubaisc \n#PaulDoumbe",
-      "postedAt": "2026-11-10T18:32:14+0000",
-      "url": "https://www.instagram.com/reel/Dfkjk6cu7qx/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/330403890_5317085661726828_5347585084335746332_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=kyUQiEmyv94Q7kNvwEF7K2D&_nc_oc=Adqt2rwWRqxt70YEWnTl2sKt-2onCEsL7AB2SjkHC8GPppoRgFgrjUCZNuIYN9UhD9w&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQT2p9mq4r-3E_HNK0Eqo53Tpq6XyJ-_dc9-quiPJv999Q&oe=6AFAE8B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "grappling",
-      "type": "post",
-      "name": "IBJJF",
-      "handle": "@ibjjf",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18474844252137852",
-      "quote": "Mica Galvão has been looking forward to competing at The Crown Presented by FloGrappling, and this year, he finally got his opportunity, and made the most of it by taking home the title! 👑\n\nHe's happy to be back on the mats and excited to continue testing himself and proving that he's still one of the best in the world.\n\n🎙️ Listen to his full interview as he talks about why he stepped away from competition, what brought him back, and what's next in his career!",
-      "postedAt": "2026-11-10T18:29:05+0000",
-      "url": "https://www.instagram.com/reel/DfkjGTgkXMC/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/557772767_18531806248047863_7985122856877322675_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=9UYo-wDDa2UQ7kNvwF9safY&_nc_oc=Adq24pEjuuiiPfqkrfT4uOW_G_MDSIOszxGcK1qLaeUC4wGjIbB8G-_gAlL96haVDro&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=jYnRiaHS0B-DTZQAf5qIXg&oh=00_AQQwMg8RuhKxM8k1t3-85VMOyt-Yr149Wo1iscG97GYfhw&oe=6AFAB7B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Most Valuable Promotions",
-      "handle": "@mostvaluablepromotions",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18164430874501296",
-      "quote": "Jake won’t Cedric forget this moment… 😅\n\nTickets go ON SALE Sun, Nov 15th🎟️\n\n——— \nThursday, December 24th\nCoca-Cola Arena - Dubai, UAE\nvisit.dubai dubaisc \n#PaulDoumbe",
-      "postedAt": "2026-11-10T18:13:45+0000",
-      "url": "https://www.instagram.com/reel/DfkheMOxcEz/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/330403890_5317085661726828_5347585084335746332_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=kyUQiEmyv94Q7kNvwEF7K2D&_nc_oc=Adqt2rwWRqxt70YEWnTl2sKt-2onCEsL7AB2SjkHC8GPppoRgFgrjUCZNuIYN9UhD9w&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQT2p9mq4r-3E_HNK0Eqo53Tpq6XyJ-_dc9-quiPJv999Q&oe=6AFAE8B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Kevin Vallejos",
-      "handle": "@chino_vallejos19",
-      "role": "fighter",
-      "fighterTier": "contender",
-      "source": "Instagram original author API",
-      "id": "18126470581898696",
-      "quote": "Disfrutando del primer día en Catar 🇶🇦",
-      "postedAt": "2026-11-10T18:12:54+0000",
-      "url": "https://www.instagram.com/reel/DfkdonKsf_5/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/641296015_18106052797846628_4077076195998934276_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=GRZygLe5uTsQ7kNvwHmRYM9&_nc_oc=Adq7W_VudAEdB3zJ0Qakmz70rC4rO_bkFMqJbe7SK6JT8CUUJ55VzD3UYJJGRgtTom0&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=oTPYqrgHbA3oeY7ZJwOCIw&oh=00_AQSRPHuzKXeRZKUpbbCODAege5XK67FgeP9bpNRojxF7tw&oe=6AFAC9E8",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Gabriella Fernandes",
-      "handle": "@gabriella_tko",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "17927252328435298",
-      "quote": "A minha vontade de realizar meus sonhos é maior do que fracassar 🙌🏿 obrigado a todos !!! \n\n#ufc #ufc124",
-      "postedAt": "2026-11-10T18:11:54+0000",
-      "url": "https://www.instagram.com/reel/DfkgiWngy25/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/399478754_251455210905577_8977776536675048030_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=3BHoVLhOLjcQ7kNvwGs1ER6&_nc_oc=AdoUEw5J7K_yyjDkXMmkGow1OJGWj5mAo3l3QRFkxt4nSB-KrHqFOEVHGf0LHQY2074&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQj6zCl4wYXAR0Wd3g0URoi7eAfAAu94AGOcM2fpK_KkQ&oe=6AFACE00",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Most Valuable Promotions",
-      "handle": "@mostvaluablepromotions",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "17917072140495411",
-      "quote": "Cedric isn’t ducking the Elmo allegations 😂",
-      "postedAt": "2026-11-10T17:53:59+0000",
-      "url": "https://www.instagram.com/reel/DfkfOn0xD9I/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/330403890_5317085661726828_5347585084335746332_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=kyUQiEmyv94Q7kNvwEF7K2D&_nc_oc=Adqt2rwWRqxt70YEWnTl2sKt-2onCEsL7AB2SjkHC8GPppoRgFgrjUCZNuIYN9UhD9w&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQT2p9mq4r-3E_HNK0Eqo53Tpq6XyJ-_dc9-quiPJv999Q&oe=6AFAE8B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Most Valuable Promotions",
-      "handle": "@mostvaluablepromotions",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18134853400814969",
-      "quote": "jakepaul vs cedricdoumbe Thursday, December 24th in Dubai🎄📍\n\nTickets go ON SALE Sun, Nov 15th🎟️\n\n——— \nThursday, December 24th\nCoca-Cola Arena - Dubai, UAE\nvisit.dubai dubaisc \n#PaulDoumbe",
-      "postedAt": "2026-11-10T17:51:50+0000",
-      "url": "https://www.instagram.com/reel/Dfke8HMOJyT/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/330403890_5317085661726828_5347585084335746332_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=kyUQiEmyv94Q7kNvwEF7K2D&_nc_oc=Adqt2rwWRqxt70YEWnTl2sKt-2onCEsL7AB2SjkHC8GPppoRgFgrjUCZNuIYN9UhD9w&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQT2p9mq4r-3E_HNK0Eqo53Tpq6XyJ-_dc9-quiPJv999Q&oe=6AFAE8B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Most Valuable Promotions",
-      "handle": "@mostvaluablepromotions",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18127567265477321",
-      "quote": "Jake’s been in there with the best. December 24 is no different. \n\nTickets go ON SALE Sun, Nov 15th🎟️\n\n——— \nThursday, December 24th\nCoca-Cola Arena - Dubai, UAE\nvisit.dubai dubaisc \n#PaulDoumbe",
-      "postedAt": "2026-11-10T17:44:21+0000",
-      "url": "https://www.instagram.com/p/DfkeMAhJUzb/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/330403890_5317085661726828_5347585084335746332_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=kyUQiEmyv94Q7kNvwEF7K2D&_nc_oc=Adqt2rwWRqxt70YEWnTl2sKt-2onCEsL7AB2SjkHC8GPppoRgFgrjUCZNuIYN9UhD9w&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQT2p9mq4r-3E_HNK0Eqo53Tpq6XyJ-_dc9-quiPJv999Q&oe=6AFAE8B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Premier Boxing Champions",
-      "handle": "@premierboxing",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18139663849642372",
-      "quote": "benavidez300 went from high school dropout to teaching class at harvard. 🎓🥊\n\n#BenavidezCieslak | Dec. 5 | LIVE on PPV | daznboxing & primevideo\n\n🎟️ Ticketmaster",
-      "postedAt": "2026-11-10T17:02:27+0000",
-      "url": "https://www.instagram.com/reel/DfkZM3zjxAK/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/272288308_1633526783646217_5727060428479636702_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=AJGh72Jm6j4Q7kNvwHQA8ra&_nc_oc=Adoj1zIP32Z_YIVZjPMXCjdmIxG0kZiz_1d1ZAbFBqO-S5Ib5Ra0UqMY1vAmE9fmifk&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQSPSQUN8eSmPpvSA1XeBMnSWB86NYqeZWqkkENlxa6MJg&oe=6AFACD7D",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Melquizael Costa",
-      "handle": "@melk_cauthymma",
-      "role": "fighter",
-      "fighterTier": "prospect",
-      "source": "Instagram original author API",
-      "id": "18000535640825683",
-      "quote": "Dalmatian in action - Living a dream 🙌 #ufc334 \n\n#ufc #paramoutplus #ufcbrasil #timessquare",
-      "postedAt": "2026-11-10T17:00:49+0000",
-      "url": "https://www.instagram.com/reel/DfkYqSFhdz3/",
-      "photo": "https://scontent-ord5-2.xx.fbcdn.net/v/t51.75761-15/498757406_18490142596071323_6421710639863775573_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=cN4tcPwUeocQ7kNvwHi0WP8&_nc_oc=AdpRqM6P6V73ig-DINJf8JMX_WU5nA8vRscArBTaISUwMuNQs-diDZOWm0wgpGosbbU&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&edm=AL-3X8kEAAAA&_nc_gid=tVDFHrmGVUkaceP2qc8QMw&oh=00_AQTsYfN--RMOMso9eeHgSNRmeeoXXx9WlTH55mN5ZF5DTA&oe=6AFADDB6",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Phil De Fries",
-      "handle": "@phildefriesmma",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18035827976899835",
-      "quote": "Walking back into the division like 🕺 #mma #ksw",
-      "postedAt": "2026-11-10T16:05:13+0000",
-      "url": "https://www.instagram.com/reel/DfkSunKhGFS/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/405233468_1719516008528885_2610818053193051726_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=0N6ryMmmK6AQ7kNvwGdZ7zv&_nc_oc=AdpSig0CsHMV27tWtuuCuSGpg6dnZjWm6CrGpfvrmwYbWGIN_6snTWtTqVc2H1NnV9U&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQS1i3HWLuBv12PUxHKZ3NW0Qbtw-Mx3dm85VCcBk7jTSA&oe=6AFACBF2",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "The Ring",
-      "handle": "@ringmagazine",
-      "role": "media",
-      "source": "Instagram original author API",
-      "id": "18395974498163814",
-      "quote": "THE DEVASTATOR RETURNS! 🇮🇳\n\nNishant Dev put on a show last time out in Jeddah with a first-round KO 😤\n\nHe returns in LA this Saturday against Sona Akale, live on DAZN and TNT 📺",
-      "postedAt": "2026-11-10T15:59:06+0000",
-      "url": "https://www.instagram.com/p/DfkSJB5CIO2/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/469511065_1330713977937951_1952084078168902243_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=LnEnK4-YlKkQ7kNvwFw8jyD&_nc_oc=AdqF9vemHuuhmd8umZIYzFAPSHKhuR81mNklvgKaLw0VTTLW5PHai34jzGmzl_vhzo0&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQZd6RkSCDxXzJmI-0_fHdyB_m3GyccOwktMGRJhfn2Dw&oe=6AFAB588",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "William Zepeda",
-      "handle": "@williamzepeda",
-      "role": "fighter",
-      "fighterTier": "champion",
-      "source": "Instagram original author API",
-      "id": "18113886230614391",
-      "quote": "Noche de gala en la convención anual del wbcboxing ❤️",
-      "postedAt": "2026-11-10T15:57:01+0000",
-      "url": "https://www.instagram.com/p/DfkR54eoU5l/",
-      "photo": "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-15/863976940_18632635594025851_4316115646213918175_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=bf9-JPJb0d4Q7kNvwHpErFO&_nc_oc=Adq7QLknjrlwXQBj-5j1WcH4GOhLKLylQD8_b-eSCEe7cAfz4JSftGXhheHOjKrsqXA&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&edm=AL-3X8kEAAAA&_nc_gid=0nfp-rpZZI_WOvyC87AR5A&oh=00_AQRFvRhYYaZwOyh8jPSG_tgOJhwqMGmKGcIlevVwwL-OHQ&oe=6AFAB6B9",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "The Ring",
-      "handle": "@ringmagazine",
-      "role": "media",
-      "source": "Instagram original author API",
-      "id": "18101718731413064",
-      "quote": "CANELO HIT LIST 🎯\n\nCanelo Alvarez’s trainer/manager Eddy Reynoso has stated that Canelo will have two or three fights in 2027 and named a number of potential options 👀",
-      "postedAt": "2026-11-10T14:59:44+0000",
-      "url": "https://www.instagram.com/p/DfkLWSeiMuV/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/469511065_1330713977937951_1952084078168902243_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=LnEnK4-YlKkQ7kNvwFw8jyD&_nc_oc=AdqF9vemHuuhmd8umZIYzFAPSHKhuR81mNklvgKaLw0VTTLW5PHai34jzGmzl_vhzo0&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQZd6RkSCDxXzJmI-0_fHdyB_m3GyccOwktMGRJhfn2Dw&oe=6AFAB588",
       "topic": "Original source post · claims may need confirmation"
     }
   ],
