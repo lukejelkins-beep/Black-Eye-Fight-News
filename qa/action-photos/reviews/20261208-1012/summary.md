@@ -24,3 +24,5 @@ Nothing usable on UFC.com:
 - Casey O'Neill: https://www.ufc.com/athlete/casey-o-neill: redirected or not this fighter (wanted fullbody)
 - Regina Tarin: https://www.ufc.com/athlete/regina-tarin: redirected or not this fighter (wanted fullbody)
 - Marcos Degli: nothing usable for action on the page (wanted action)
+
+_Review note (Claude, 8 Dec): Alatengheili's action photo was a post-fight press-conference still and is removed; the fetcher now refuses post-fight/thumb files. The 7 "redirected" misses were a page-name bug, fixed since, so they are not skipped._

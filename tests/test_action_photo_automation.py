@@ -92,6 +92,7 @@ class MacRunner(unittest.TestCase):
         self.assertFalse(mac.names_fighter("https://www.ufc.com/images/x/ufc-333-preview-pico.jpg", "aaron-pico", "Aaron Pico"))
         self.assertFalse(mac.names_fighter("https://www.ufc.com/images/x/volkanovski-hero.jpg", "aaron-pico", "Aaron Pico"))
         self.assertFalse(mac.names_fighter("https://www.ufc.com/images/x/pico-podcast-still.jpg", "aaron-pico", "Aaron Pico"))
+        self.assertFalse(mac.names_fighter("https://www.ufc.com/images/x/ufc-vegas-121_pico-Post-Fight-thumb.jpg", "aaron-pico", "Aaron Pico"))
 
     def test_picks_largest_named_action_and_tall_png(self):
         imgs = {

@@ -42,7 +42,9 @@ SKIP_WORDS = ("logo", "icon", "flag", "sprite", "badge", "avatar", "headshot", "
               "belt-only", "sponsor", "app-store", "google-play", "social", "share")
 NOT_ACTION = ("preview", "show", "countdown", "promo", "graphic", "keyart", "key-art", "embedded", "press",
               "presser", "faceoff", "face-off", "staredown", "weigh", "media-day", "mediaday", "card-", "-card",
-              "fight-week", "fightweek", "podcast", "interview", "thumbnail", "social")
+              "fight-week", "fightweek", "podcast", "interview", "thumbnail", "social",
+              # pilot, 8 Dec 2026: Alatengheili's "...-Post-Fight-thumb.jpg" was a press-conference still
+              "post-fight", "postfight", "thumb", "scrum", "pressconference", "press-conference")
 INTAKE_FIELDS = ["slug", "name", "kind", "file", "width", "height", "imageUrl", "sourcePage", "sha256", "fetchedAt", "note"]
 IMG_RE = re.compile(r"""(?:src|data-src|srcset|data-srcset|content|href)\s*=\s*["']([^"']+)["']|url\(\s*['"]?([^'")]+)""", re.I)
 

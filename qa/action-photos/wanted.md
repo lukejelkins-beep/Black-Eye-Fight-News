@@ -1,13 +1,19 @@
 # Fighters without an action photo or full-body cut-out (2026-12-08)
 
-750 fighters: 732 need an action photo, 750 need a full-body cut-out. 9 left out by qa/action-photos/skips.json.
+757 fighters: 733 need an action photo, 756 need a full-body cut-out. 3 left out by qa/action-photos/skips.json.
 
-## Champions and ranked (0)
+## Champions and ranked (6)
 
-- none
+- Sean O'Malley (Bantamweight, 2): needs fullbody
+- Patricio Pitbull (Featherweight, 12): needs fullbody
+- Lone'er Kavanagh (Flyweight, 6): needs fullbody
+- Abdul Rakhman Yakhyaev (Light Heavyweight, 12): needs fullbody
+- Casey O'Neill (Women's Flyweight, 12): needs fullbody
+- Regina Tarin (Women's Flyweight, 14): needs fullbody
 
-## Fighters hub profiles (3)
+## Fighters hub profiles (4)
 
+- Alatengheili (Bantamweight, roster): needs action
 - Lucas Fernando (Light Heavyweight, prospect): needs action and fullbody
 - Jonny Parsons (Welterweight, roster): needs action and fullbody
 - José Souza (Welterweight, prospect): needs action and fullbody
@@ -764,12 +770,6 @@
 
 ## Left out (skips.json)
 
-- Abdul Rakhman Yakhyaev: 2026-12-08 automated run: https://www.ufc.com/athlete/abdul-rakhman-yakhyaev: redirected or not this fighter
-- Casey O'Neill: 2026-12-08 automated run: https://www.ufc.com/athlete/casey-o-neill: redirected or not this fighter
-- Lone'er Kavanagh: 2026-12-08 automated run: https://www.ufc.com/athlete/lone-er-kavanagh: redirected or not this fighter
 - Marcos Degli: 2026-12-08 automated run: nothing usable for action on the page
-- Patricio Pitbull: 2026-12-08 automated run: https://www.ufc.com/athlete/patricio-pitbull: redirected or not this fighter
-- Regina Tarin: 2026-12-08 automated run: https://www.ufc.com/athlete/regina-tarin: redirected or not this fighter
-- Sean O'Malley: 2026-12-08 automated run: https://www.ufc.com/athlete/sean-o-malley: redirected or not this fighter
 - Stephanie Luciano: 8 Dec 2026 hub run: no UFC.com athlete page
 - Waldo Cortes Acosta: 2026-12-08 automated run: https://www.ufc.com/athlete/waldo-cortes-acosta-2: redirected or not this fighter
