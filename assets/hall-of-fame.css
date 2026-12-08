@@ -142,3 +142,26 @@
  .hof-wall:has(+.befn-fold-more[hidden])>li:nth-child(n+7){display:none}
 }
 @media(min-width:900px){.hof-jump{margin:12px 24px 0}}
+/* Fight wing swiper (owner, 8 Dec 2026): the video on top at 16:9, the bout under it, on the dark band. */
+.hof-fightswipe .hof-fight-slide{background:var(--fh-ink)}
+.hof-fight-media{position:relative;aspect-ratio:16/9;background:var(--hof-raised);overflow:hidden}
+.hof-fight-media .befn-ko{margin:0;height:100%}
+.hof-fight-media .befn-ko-media,.hof-fight-media video{width:100%;height:100%;object-fit:cover;display:block}
+.hof-fight-still,.hof-yt img{display:block;width:100%;height:100%;object-fit:cover}
+.hof-yt{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.hof-yt i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--fh-red)}
+.hof-yt i::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.hof-yt:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.hof-yt-frame{display:block;width:100%;height:100%;border:0}
+.hof-fight-info{display:flex;flex-direction:column;gap:4px;padding:12px 16px 4px}
+.hof-fight-year{font:700 13px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fh-gold)}
+.hof-fight-names{margin:0;font-size:28px;flex-wrap:wrap;gap:0 8px}
+.hof-fight-names a{color:#fff;text-decoration:none}
+.hof-fight-names small{font:600 16px/1 Inter,sans-serif;color:#bec5cc}
+.hof-fight-meta{margin:0;font:500 14px/1.4 Inter,sans-serif;color:#bec5cc}
+@media(min-width:900px){
+ .hof-fight-slide{flex-direction:row;align-items:stretch}
+ .hof-fight-media{flex:0 0 62%}
+ .hof-fight-info{justify-content:center;padding:24px}
+ .hof-fight-names{font-size:40px}
+}
