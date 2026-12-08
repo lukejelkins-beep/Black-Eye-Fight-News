@@ -1342,7 +1342,16 @@ function fightsSubLinks(){const l=[['#fights','Upcoming','upcoming'],['#fights/r
  if(liveTab())l.push(['#fights/live','Live','live']);
  if(['mma','all'].includes(activeSport()))l.push(['#predictions','Predictions','predictions']);return ['Fights',l];}
 const SH_SEARCH_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
-function subNavHTML(key){const grp=navGroup[key]||key;const g=grp==='fights'?fightsSubLinks():subLinks[grp];if(!g)return '';
+/* MMA photo header (owner, 8 Dec 2026, option B "Photo header", mock-ups https://claude.ai/artifact/TvzfkJ5FVrY1giprNuCzrt):
+   each MMA page opens on a full-width action photo with the page name and the section tabs on it. The photo scrolls
+   away and the tabs stay pinned (assets/page-tops.css). Photos come from the action-photo registers already on the site. */
+const MMA_HERO={fights:['action/ilia-topuria','Fights','50% 30%'],predictions:['action/ilia-topuria','Predictions','50% 30%'],
+ highlights:['action/dricus-du-plessis','Watch','50% 25%'],fighters:['action/islam-makhachev','Fighters','50% 25%'],
+ 'hall-of-fame':['hof/jon-jones-1','Hall of Fame','50% 25%'],leaderboards:['action/merab-dvalishvili','Leaderboards','50% 25%'],
+ analysis:['action/alexandre-pantoja','Stats','50% 25%'],news:['action/max-holloway','News','50% 25%'],social:['action/sean-o-malley','Fight Talk','50% 25%']};
+function subNavHTML(key){const nav=subNavBarHTML(key);const h=activeSport()==='mma'&&MMA_HERO[key];if(!h)return nav;
+ return '<div class="sh-hero'+(nav?'':' is-plain')+'"><img class="sh-hero-img" src="assets/img/'+h[0]+'.webp" srcset="assets/img/'+h[0]+(h[0].startsWith('hof/')?'':'-sm')+'.webp 800w, assets/img/'+h[0]+'.webp 1600w" sizes="100vw" alt="" style="object-position:'+h[2]+'" decoding="async"><div class="sh-hero-shade"></div><div class="sh-hero-title" aria-hidden="true">'+esc(h[1])+'</div>'+nav+'</div>';}
+function subNavBarHTML(key){const grp=navGroup[key]||key;const g=grp==='fights'?fightsSubLinks():subLinks[grp];if(!g)return '';
  const cur=grp==='fights'?(key==='predictions'?'predictions':fightDesk.view):key;
  return '<nav class="sh-sub" aria-label="'+g[0]+' sections">'+g[1].map(([href,label,k])=>'<a href="'+href+'"'+(k===cur?' aria-current="page"':'')+'>'+label+'</a>').join('')+
   '<button type="button" class="sh-sub-search" data-sh-search aria-label="Search" aria-expanded="false">'+SH_SEARCH_ICON+'</button></nav>';}
