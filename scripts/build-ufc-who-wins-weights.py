@@ -140,6 +140,30 @@ def build():
                     tried += rnd[3][a] or 0
         if tried >= 5:
             td_small[s] = [tried - landed, tried]
+    # Late rounds (owner, 9 Dec 2026: Khabib "dominated with takedowns and control ... isn't that pace?"): in rounds 2
+    # and later of fights with full stats, the average of the fighter's share of significant strikes landed and their
+    # share of control time (30 s added to each side, so a few seconds of control do not count as 100%). Needs 15
+    # minutes of such rounds.
+    late = {}
+    for s, fs in fights.items():
+        fields = rounds_fields.get(s) or []
+        if "sigLanded" not in fields or "controlSec" not in fields:
+            continue
+        sl, cs = fields.index("sigLanded"), fields.index("controlSec")
+        own_s = opp_s = own_c = opp_c = secs = 0
+        for f in fs:
+            if not f.get("statsComplete"):
+                continue
+            for rnd in f.get("rounds") or []:
+                if rnd[0] < 2 or len(rnd) < 4 or not rnd[2] or not rnd[3]:
+                    continue
+                own_s += rnd[2][sl] or 0
+                opp_s += rnd[3][sl] or 0
+                own_c += rnd[2][cs] or 0
+                opp_c += rnd[3][cs] or 0
+                secs += rnd[1] or 0
+        if secs >= 900 and own_s + opp_s:
+            late[s] = round((own_s / (own_s + opp_s) + (own_c + 30) / (own_c + opp_c + 60)) / 2, 4)
     return {
         "schema": 1,
         "asOf": as_of,
@@ -152,6 +176,7 @@ def build():
         "fitBouts": len(fit_rows),
         "home": dict(sorted(homes.items())),
         "tdDefSmall": td_small,
+        "lateRounds": dict(sorted(late.items())),
     }
 
 

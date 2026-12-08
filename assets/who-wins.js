@@ -29,7 +29,7 @@
   const clampP = p => Math.min(99.9, Math.max(0.1, p));
   const ATTRS = [
     ['Power', 'kd15'], ['Volume', 'slpm'], ['Strike D', 'strDef'], ['Takedowns', 'td15'],
-    ['TD defence', 'tdDef'], ['Control', 'ctrlShare'], ['Subs', 'sub15'], ['Pace held', 'paceRetention']
+    ['TD defence', 'tdDef'], ['Control', 'ctrlShare'], ['Subs', 'sub15'], ['Late rounds', 'late']
   ];
   const METHODS = { ko: ['by knockout', 'knockouts', 'a knockout'], sub: ['by submission', 'submissions', 'a submission'], dec: ['on points', 'decisions', 'a decision'] };
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
@@ -103,7 +103,11 @@
     for (const [, key] of ATTRS) {
       const k = rf.indexOf(key);
       for (const p of ['men', 'women']) sorted[p][key] = [];
-      at.rows.forEach(r => { const f = at.fighters[r[0]]; if (f && r[k] != null) sorted[poolOfDiv(f[F.indexOf('divisionSlug')])][key].push(r[k]); });
+      const late = (d.weights && d.weights.lateRounds) || {};
+      at.rows.forEach(r => {
+        const f = at.fighters[r[0]], v = key === 'late' ? late[f && f[0]] : r[k];
+        if (f && v != null) sorted[poolOfDiv(f[F.indexOf('divisionSlug')])][key].push(v);
+      });
       for (const p of ['men', 'women']) sorted[p][key].sort((x, y) => x - y);
     }
     const small = (d.weights && d.weights.tdDefSmall) || {};
@@ -111,6 +115,7 @@
       const r = rows.get(i); if (!r) return null;
       const o = {}; rf.forEach((k, j) => { o[k] = r[j]; });
       // Fewer than 20 takedown attempts faced: the boards leave TD defence blank; here it is shown from what they faced, marked.
+      o.late = ((d.weights && d.weights.lateRounds) || {})[at.fighters[i][0]];
       const sm = small[at.fighters[i][0]];
       if (o.tdDef == null && sm && sm[1]) { o.tdDef = sm[0] / sm[1]; o.tdDefSmall = sm; }
       return o;
@@ -314,7 +319,7 @@
       '<div class="ww-names">' + [a, b].map(f => '<div><h4>' + esc(shortName(f.name)) + '</h4><small>' + esc(recordText(f.record)) + (lbs(f) ? ' · ' + lbs(f) + ' lb' : '') + ' · ' + esc(eraText(f)) + '</small></div>').join('') + '</div>' +
       weightHTML(c, a, b) +
       '<ul class="ww-attrs">' + ATTRS.map((x, i) => duel(x[0], a.attrs[i][1], b.attrs[i][1], a.attrs[i][2], b.attrs[i][2])).join('') + '</ul>' +
-      '<p class="ww-key">Attributes 1–99: where each UFC career rate ranks among every rated UFC ' + (a.pool === 'women' ? 'woman' : 'man') + ' since 2000. Pace held: output after round 1 against round 1, so a fighter who keeps one steady pace sits near the middle.' +
+      '<p class="ww-key">Attributes 1–99: where each UFC career rate ranks among every rated UFC ' + (a.pool === 'women' ? 'woman' : 'man') + ' since 2000. Late rounds: share of strikes landed and control time won after round 1.' +
       ([a, b].some(f => f.attrs[4][2]) ? ' *From fewer than 20 takedowns tried on them.' : '') + '</p></div>';
     const lead = bestLead(c), close = c.label === 'Too close to call';
     const verdict = '<div class="ww-verdict"><span class="ww-edge">' + esc(c.label) + '</span><h4>' + (close ? 'Lean: ' : '') + esc(shortName(c.fav.name)) + ' <em>' + METHODS[c.method][0] + '</em></h4>' +
