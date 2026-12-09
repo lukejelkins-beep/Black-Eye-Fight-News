@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-08T21:20:27.211Z",
-  "checkedAt": "2026-12-08T20:34:49.737Z",
-  "updatedAt": "2026-12-08T20:26:23Z",
+  "attemptedAt": "2026-12-09T01:03:54.251Z",
+  "checkedAt": "2026-12-09T01:03:54.251Z",
+  "updatedAt": "2026-12-08T21:49:35.513Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 0,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
-      "state": "not-scheduled",
-      "checked": 0,
+      "state": "connected",
+      "checked": 6,
       "failed": 0,
-      "configured": 0,
-      "message": "0 of 0 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 9,
+      "configured": 27,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 17,
+      "configured": 43,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -54,21 +54,118 @@
   "failures": [],
   "rollingScan": {
     "directoryEntries": 449,
-    "scheduledEntries": 29,
-    "batchIndex": 5,
+    "scheduledEntries": 84,
+    "batchIndex": 0,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 17,
-      "X": 9,
-      "Threads": 3
+      "Instagram": 43,
+      "Bluesky": 6,
+      "X": 27,
+      "Threads": 8
     },
-    "directlyChecked": 0,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n46tcroz6c2q",
+      "cid": "bafyreibvrvajfo23g4hbupbfh3crizcmizn2oyk57iombyg736iy7ktfue",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Jack Wannan",
+      "handle": "@jackwannan.bsky.social",
+      "role": "commentator",
+      "quote": "Important addendum: The UFC event was at a casino and that did play a significant factor in him bailing out",
+      "postedAt": "2026-12-08T21:49:35.513Z",
+      "date": "9 Dec 2026",
+      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n46tcroz6c2q",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n46tcronhc2q",
+      "cid": "bafyreiewjlrksjhzpjgerpsznyu3hdkcsls5xqnca6elpbtoals2bctydm",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Jack Wannan",
+      "handle": "@jackwannan.bsky.social",
+      "role": "commentator",
+      "quote": "Bill Simmons once left a 2001 UFC show 2 fights before the main event (and the shows were 3-4 hours shorter back then). How many hours is he making it into Revolution?",
+      "postedAt": "2026-12-08T21:49:35.512Z",
+      "date": "9 Dec 2026",
+      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n46tcronhc2q",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
+      "engagement": {
+        "likes": 0,
+        "comments": 2,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n46sxarkr22f",
+      "cid": "bafyreiamumgtcizmuodq5kal2vq4pqoxflzogpjr5v2citonc4bagdgd4y",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Dan Rafael",
+      "handle": "@danrafael1.bsky.social",
+      "role": "commentator",
+      "quote": "BREAKING: It is official and as expected: Eddie Hearn announces that Shakur Stevenson has signed a multi-fight deal with Matchroom Boxing. HUGE signing. #boxing",
+      "postedAt": "2026-12-08T21:43:08.684Z",
+      "date": "9 Dec 2026",
+      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n46sxarkr22f",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
+      "engagement": {
+        "likes": 5,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n46onziodw2i",
+      "cid": "bafyreigh5dv7csec3pqwv7736lafxikfi3bn4f75ngnxhp5ikuyziqob3u",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "45-0: Mayweather Did it vs Canelo, No. 78 Boxer Beats 16-Loss Foe #boxing #boxingnews",
+      "postedAt": "2026-12-08T20:26:24Z",
+      "date": "9 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n46onziodw2i",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n46onyqljz2z",
       "cid": "bafyreigo2wfvqjm5wm3atirzgbsvsdcoldq2lrtb6fu32ndrfhmjmb2wg4",
@@ -139,6 +236,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-08T20:34:49.737Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n46hdh65ds2f",
+      "cid": "bafyreiewsvdrmfuisvghndxtxr2zknocwzm7q4gm7zscwrprutd6yzleq4",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Dan Rafael",
+      "handle": "@danrafael1.bsky.social",
+      "role": "commentator",
+      "quote": "Class of 2027 Part 2: How I voted for the International Boxing Hall of Fame in the categories for modern men & women, who else I considered & photos of my final ballots. Read & sign up for my #boxing newsletter: danrafael.substack.com/p/class-of-2...",
+      "postedAt": "2026-12-08T18:15:13.139Z",
+      "date": "9 Dec 2026",
+      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n46hdh65ds2f",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -235,6 +356,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-08T20:34:49.737Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n46erfzch32j",
+      "cid": "bafyreifnefbd7dcpzjd23pc2nuuxyatqeeywnhgspeyak6advexjtuw3da",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Tyson Fury vs Anthony Joshua: The Inevitable 20th Knockdown #boxing #boxingnews",
+      "postedAt": "2026-12-08T17:29:20Z",
+      "date": "9 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n46erfzch32j",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -403,6 +548,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-08T20:34:49.737Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n462vhd7zd2k",
+      "cid": "bafyreifybefobjtfk4hgyzszpdwjchabxsmjr2arbeeh422vas5c6tcpui",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "13-0 KO Artist Takes Aim at Conor Benn Over His Father’s Name #boxing #boxingnews",
+      "postedAt": "2026-12-08T14:32:38Z",
+      "date": "9 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n462vhd7zd2k",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -598,6 +767,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n45qylieyc2c",
+      "cid": "bafyreigzmc4ttcse3eymkxmhquvbi4lazcjh37py6qdii3ke5ppe6usptm",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Zhilei Zhang Calls for Change After Jie Cai Liang’s Murder #boxing #boxingnews",
+      "postedAt": "2026-12-08T11:35:26Z",
+      "date": "8 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n45qylieyc2c",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n44zrlh5kv2p",
       "cid": "bafyreiaqspzkrjalpblkir4zizdi4fkdnok3ehdpoij7xeaz4mg5y7rxm4",
       "platform": "Bluesky",
@@ -786,7 +979,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -834,7 +1027,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -858,7 +1051,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -906,7 +1099,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -930,7 +1123,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -954,7 +1147,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -978,7 +1171,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1002,7 +1195,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1026,7 +1219,7 @@
         "comments": 1,
         "shares": 1
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1050,7 +1243,7 @@
         "comments": 0,
         "shares": 1
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1074,7 +1267,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1098,7 +1291,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1122,7 +1315,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1146,7 +1339,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1170,7 +1363,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1194,7 +1387,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1218,7 +1411,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1242,7 +1435,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1266,7 +1459,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1290,55 +1483,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3wnmx34ga2b",
-      "cid": "bafyreihrzrwztpay72ilwn5amotmi3dyy6gjh5os63tm2mlbtwhvef4q3i",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "Conah Walker vs Alexis Rocha Live Results and Scorecard #boxing #boxingnews",
-      "postedAt": "2026-12-05T15:46:36Z",
-      "date": "6 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n3wnmx34ga2b",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3wdpqmhzs2o",
-      "cid": "bafyreich6ktaicsdbb4gcr6m2leoacykastbhijxcn6khzb7xlp4wderdm",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "Bare-Knuckle Heavyweight Dies After One-Punch KO, Event Canceled #boxing #boxingnews",
-      "postedAt": "2026-12-05T12:49:12Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n3wdpqmhzs2o",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1362,7 +1507,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1386,7 +1531,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1410,7 +1555,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1434,7 +1579,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1458,55 +1603,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3uifigsoh2f",
-      "cid": "bafyreidjkaywwxcg2f2tnmejxga4n2ff7g5wazplzqlbpymi7qd745ixby",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "Floyd Mayweather Told He Has to Fight Heavyweight Legend Next #boxing #boxingnews",
-      "postedAt": "2026-12-04T19:07:37Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n3uifigsoh2f",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n3u6iuluq72g",
-      "cid": "bafyreidjpq3rm7pyozxikafaj6href6lsqjvojez4no7q7iufnh5nm4nqy",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "Mike Tyson Had an STD the Night He Made Boxing History in 1986 #boxing #boxingnews",
-      "postedAt": "2026-12-04T16:10:33Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n3u6iuluq72g",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1530,7 +1627,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1555,54 +1652,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-08T20:32:59.449Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n3qxc5hffk2o",
-      "cid": "bafyreih2ilzmwxnvw36tqwziurxsifkxa4k7qeoczg7nlfg44u2sh7elue",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Dan Rafael",
-      "handle": "@danrafael1.bsky.social",
-      "role": "commentator",
-      "quote": "#Boxing Notebook: Mckenna sees 1st 160 defense as ‘start of big things’; Azim, Valenzuela battle for 140 title shot; #HaneyParo undercard set; TR signs 2 prospects; Teofimo-Catterall saga update; Quick hits; Show & tell. Read & sign up for my newsletter! danrafael.substack.com/p/notebook-m...",
-      "postedAt": "2026-12-03T09:23:32.933Z",
-      "date": "3 Dec 2026",
-      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n3qxc5hffk2o",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
-      "engagement": {
-        "likes": 1,
-        "comments": 2,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n3phq6mfic27",
-      "cid": "bafyreibocxa7hmh3nywd24slh2yk6hoaq2ppiqjyqqvtl2e7mmkqe4hrmm",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Dan Rafael",
-      "handle": "@danrafael1.bsky.social",
-      "role": "commentator",
-      "quote": "#FuryJoshua punch machine insanity!!! Who walks out first and last? We discussed the nonsense! Check our video here: www.youtube.com/watch?v=odqt... #boxing",
-      "postedAt": "2026-12-02T19:12:24.300Z",
-      "date": "3 Dec 2026",
-      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n3phq6mfic27",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
-      "engagement": {
-        "likes": 3,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1726,54 +1775,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n35pgkbdgc2a",
-      "cid": "bafyreiaprny65ec7gz24i5laqi363hy2ro5k7rigrgrjuydjg34wa3oatq",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Jack Wannan",
-      "handle": "@jackwannan.bsky.social",
-      "role": "commentator",
-      "quote": "Reading a ufc.com profile of Eddie Cha, who just passed away, written by Thomas Gerbasi, who passed away last year, and it was a harsh reminder of how time is moving along. You gotta love those around you because tomorrow is never promised",
-      "postedAt": "2026-11-25T17:42:15.621Z",
-      "date": "26 Nov 2026",
-      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n35pgkbdgc2a",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 1
-      },
-      "engagementCheckedAt": "2026-11-30T12:41:39.543Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n35gsoe3ak2a",
-      "cid": "bafyreigncehgbclnxct4awarmg2j2yutxvys7mnqazpdectiupbqa5nrkm",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Jack Wannan",
-      "handle": "@jackwannan.bsky.social",
-      "role": "commentator",
-      "quote": "A blueprint of what a renovated Korakuen Hall could look like was provided to Bout Review and it feels like the proportions are off because it looks like shinjuku face here",
-      "postedAt": "2026-11-25T15:07:58.856Z",
-      "date": "26 Nov 2026",
-      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n35gsoe3ak2a",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
-      "engagement": {
-        "likes": 1,
-        "comments": 2,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-11-30T12:41:39.543Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:f76vbneie4u7bnnaokjno7i2/app.bsky.feed.post/3n2yvhbke5c2k",
       "cid": "bafyreieazdluiyu4xleq326xti4gj74fowr7czmrwledc25dper5tquutu",
       "platform": "Bluesky",
@@ -1818,7 +1819,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-08T02:49:17.104Z",
+      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -4162,264 +4163,6 @@
       "postedAt": "2026-11-11T01:06:27+0000",
       "url": "https://www.instagram.com/p/DflQyAnFuF-/",
       "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/763334789_18606585763042154_7303131430118875713_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=64_VQFKAX0QQ7kNvwHUzDuu&_nc_oc=Ado5feDetSYNoLrLa9JdPLgE7IVy4pFLotVQvuw552IW0VxnxJtQI506MzpWKYq7AR8&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=OlywovRVmR1xAKr_K99dsQ&oh=00_AQQt9yFq-0OsrqTkJTAP760Dy5JEhzH0G0dkrKR8mmTqZA&oe=6AFAC121",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "grappling",
-      "type": "post",
-      "name": "IBJJF",
-      "handle": "@ibjjf",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "17916265296540637",
-      "quote": "Erich Munis is now a 4X Crown Champion! 👑🏆\n\nHear his thoughts on capturing his fourth Crown title, what this achievement means to him, and what he has planned for the 2027 season!\n\nThe champion is already looking ahead! 🔥",
-      "postedAt": "2026-11-11T01:01:15+0000",
-      "url": "https://www.instagram.com/reel/DflQE9cjKTW/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/557772767_18531806248047863_7985122856877322675_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=9UYo-wDDa2UQ7kNvwF9safY&_nc_oc=Adq24pEjuuiiPfqkrfT4uOW_G_MDSIOszxGcK1qLaeUC4wGjIbB8G-_gAlL96haVDro&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=jYnRiaHS0B-DTZQAf5qIXg&oh=00_AQQwMg8RuhKxM8k1t3-85VMOyt-Yr149Wo1iscG97GYfhw&oe=6AFAB7B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "The Ring",
-      "handle": "@ringmagazine",
-      "role": "media",
-      "source": "Instagram original author API",
-      "id": "18125120077900008",
-      "quote": "Ryan Garcia hints at February 6th as his next potential fight date 👀",
-      "postedAt": "2026-11-11T00:57:51+0000",
-      "url": "https://www.instagram.com/p/DflPy_Em0rs/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/469511065_1330713977937951_1952084078168902243_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=LnEnK4-YlKkQ7kNvwFw8jyD&_nc_oc=AdqF9vemHuuhmd8umZIYzFAPSHKhuR81mNklvgKaLw0VTTLW5PHai34jzGmzl_vhzo0&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQZd6RkSCDxXzJmI-0_fHdyB_m3GyccOwktMGRJhfn2Dw&oe=6AFAB588",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Golden Boy Promotions",
-      "handle": "@goldenboy",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "17880151560633894",
-      "quote": "Expect 𝐍𝐎𝐍-𝐒𝐓𝐎𝐏 action on November 20th with these 𝑲𝒏𝒐𝒄𝒌𝒐𝒖𝒕 𝑲𝒊𝒏𝒈𝒔 on the card! 💥👑 Get your tickets today or tune in LIVE on DAZN\n\n#JonesPettus | #FundoraZapotoczna | LIVE on DAZN | Nov. 20",
-      "postedAt": "2026-11-11T00:15:10+0000",
-      "url": "https://www.instagram.com/p/DflK5n6F1L8/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/357844824_195537470133680_220274184378964743_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=u-46o1HZD7cQ7kNvwHGooeI&_nc_oc=AdpuE4XiMU36Jfx0tF2qFGRf5qfgHk0Ts3Q630hkiM1jE_9hXQSVEDtNZ3AEfd5KZ7w&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQRWYJF3kCOfPLvIZF-ZPfWSr7RBq4Vyb69WP-Tgzll65A&oe=6AFABC69",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "grappling",
-      "type": "post",
-      "name": "IBJJF",
-      "handle": "@ibjjf",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "17888433834689142",
-      "quote": "Gabi Pessanha is now a 4X Crown Champion! 👑🏆\n\nHear what this incredible champion has to say about what winning her fourth Crown title means to her, her experience at this year’s event, and some inspiring words of motivation for the next generation of competitors!\n\nAnother milestone for one of the sport’s top athletes! 🔥",
-      "postedAt": "2026-11-11T00:01:20+0000",
-      "url": "https://www.instagram.com/reel/DflJOSoERBa/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/557772767_18531806248047863_7985122856877322675_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=9UYo-wDDa2UQ7kNvwF9safY&_nc_oc=Adq24pEjuuiiPfqkrfT4uOW_G_MDSIOszxGcK1qLaeUC4wGjIbB8G-_gAlL96haVDro&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=jYnRiaHS0B-DTZQAf5qIXg&oh=00_AQQwMg8RuhKxM8k1t3-85VMOyt-Yr149Wo1iscG97GYfhw&oe=6AFAB7B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Paradigm Sports",
-      "handle": "@paradigmsports",
-      "role": "manager",
-      "source": "Instagram original author API",
-      "id": "18084642149398053",
-      "quote": "🥹\nOne final poster signing for Wonderboy \n\n#UFC334",
-      "postedAt": "2026-11-10T23:53:03+0000",
-      "url": "https://www.instagram.com/p/DflIYXyjAI3/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/610563429_18553704550010465_5053341856201599502_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=Q-D8nmjicAgQ7kNvwEUiWL3&_nc_oc=Adrq-J6115r9ujcUF0UAjUQjecSlBcGrHe2LQ60I8Jn--Pa5givnLkxSBkFS6dHR0Mo&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=F7-kw1xpTICNyyLnWFmNAw&oh=00_AQSGEGGEqGd13BxCFCfisMbIZBbvvGY3Uwtq9ywVOfdSNQ&oe=6AFABB90",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Paradigm Sports",
-      "handle": "@paradigmsports",
-      "role": "manager",
-      "source": "Instagram original author API",
-      "id": "18136885768740757",
-      "quote": "An iconic face off in Times Square. 🤩\n\nTheIncredible_Hok | #UFC334",
-      "postedAt": "2026-11-10T23:41:02+0000",
-      "url": "https://www.instagram.com/reel/DflG6dEM8TT/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/610563429_18553704550010465_5053341856201599502_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=Q-D8nmjicAgQ7kNvwEUiWL3&_nc_oc=Adrq-J6115r9ujcUF0UAjUQjecSlBcGrHe2LQ60I8Jn--Pa5givnLkxSBkFS6dHR0Mo&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=F7-kw1xpTICNyyLnWFmNAw&oh=00_AQSGEGGEqGd13BxCFCfisMbIZBbvvGY3Uwtq9ywVOfdSNQ&oe=6AFABB90",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Ryan Garcia",
-      "handle": "@kingryan",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18075711239507237",
-      "quote": "Now are you happy 🥊🥊🥊 #feb6th",
-      "postedAt": "2026-11-10T23:33:31+0000",
-      "url": "https://www.instagram.com/reel/DflGFxrPtaB/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/640434818_18580797688056588_5388830477813014018_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=zqCJqYtcnEYQ7kNvwGJhbvC&_nc_oc=AdqEbyF_y3AJS27ryfwDkAxiWQCAo1tZOxkIvIXtjKZt9sC76KAxOVbSQevHCSn7nP0&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=t5vTS3ryrzImsFlpb6rV6w&oh=00_AQQgNHeG6OrLBBL5nyOS7N_MBQlN-1ItUZx19V_YvowcDw&oe=6AFABCF7",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Omari Jones",
-      "handle": "@bangerputdempaws",
-      "role": "fighter",
-      "fighterTier": "prospect",
-      "source": "Instagram original author API",
-      "id": "18112246022228848",
-      "quote": "The work you put in when no one’s watching is what prepares you for the moments everyone sees. Stay focused. Keep moving. 💯",
-      "postedAt": "2026-11-10T23:32:46+0000",
-      "url": "https://www.instagram.com/p/DflGD5jFK9v/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/464670843_559458393156655_2235436735131967403_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=vRfW7YgIPi8Q7kNvwG2vfwH&_nc_oc=Adpkq_F88Qf8FuUL-1WTcc6ShV2FF-NWMDpzsoyGXVbhzvqLB9rGFdGnHJpp9EileuE&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQT48hWFCT1is41qtKEEhALdAkc5r-vlU7HGeNZrR_Sifw&oe=6AFAD544",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "grappling",
-      "type": "post",
-      "name": "IBJJF",
-      "handle": "@ibjjf",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "17916796860543953",
-      "quote": "Fellipe Andrew is now a 2X Crown Champion! 👑\n\nHe delivered one of the most dominant performances of his career at this year’s event. Hear what Fellipe has to say about his journey back from two back surgeries and finally being healthy enough to compete at the level he knows he’s capable of.\n\nA well-deserved moment for the champion! 🏆",
-      "postedAt": "2026-11-10T23:02:20+0000",
-      "url": "https://www.instagram.com/reel/DflCXGxgQya/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/557772767_18531806248047863_7985122856877322675_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=9UYo-wDDa2UQ7kNvwF9safY&_nc_oc=Adq24pEjuuiiPfqkrfT4uOW_G_MDSIOszxGcK1qLaeUC4wGjIbB8G-_gAlL96haVDro&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=jYnRiaHS0B-DTZQAf5qIXg&oh=00_AQQwMg8RuhKxM8k1t3-85VMOyt-Yr149Wo1iscG97GYfhw&oe=6AFAB7B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Kevin Vallejos",
-      "handle": "@chino_vallejos19",
-      "role": "fighter",
-      "fighterTier": "contender",
-      "source": "Instagram original author API",
-      "id": "18097370105166792",
-      "quote": "La primera sesión de entrenamiento fue un éxito 🏆🇦🇷💪",
-      "postedAt": "2026-11-10T23:02:02+0000",
-      "url": "https://www.instagram.com/reel/DflCXrcsRuK/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/641296015_18106052797846628_4077076195998934276_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=GRZygLe5uTsQ7kNvwHmRYM9&_nc_oc=Adq7W_VudAEdB3zJ0Qakmz70rC4rO_bkFMqJbe7SK6JT8CUUJ55VzD3UYJJGRgtTom0&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=oTPYqrgHbA3oeY7ZJwOCIw&oh=00_AQSRPHuzKXeRZKUpbbCODAege5XK67FgeP9bpNRojxF7tw&oe=6AFAC9E8",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "mma",
-      "type": "post",
-      "name": "Denise Gomes",
-      "handle": "@deegomes_",
-      "role": "fighter",
-      "fighterTier": "contender",
-      "source": "Instagram original author API",
-      "id": "18120611465077655",
-      "quote": "DREAMS CAN COME TRUE 💰",
-      "postedAt": "2026-11-10T23:01:44+0000",
-      "url": "https://www.instagram.com/reel/DflB9zjPqBC/",
-      "photo": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.82787-15/801963552_18628470634057146_2137168075672245455_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=glxfg0ACCAIQ7kNvwGpzFTj&_nc_oc=AdpTDD8mQUnbcmdvxtIvowdhb8G7xsvTSYyM1XyCWvnh1M-ABiQ0qJV-hnSoXBr9Rr8&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AL-3X8kEAAAA&_nc_gid=j0NBtj9Zzp-9AdkSOlkNCg&oh=00_AQTFFoM3iWLhtre3gD-J3Fcr9ZxhYDiy2lemmIumeVjiTA&oe=6AFAC924",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Premier Boxing Champions",
-      "handle": "@premierboxing",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18139865036498979",
-      "quote": "9 punches per second! 🤯\n\n#BenavidezCieslak | Dec. 5 | LIVE on PPV | daznboxing & primevideo",
-      "postedAt": "2026-11-10T23:00:50+0000",
-      "url": "https://www.instagram.com/reel/DflCWSzmrlu/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.2885-15/272288308_1633526783646217_5727060428479636702_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=AJGh72Jm6j4Q7kNvwHQA8ra&_nc_oc=Adoj1zIP32Z_YIVZjPMXCjdmIxG0kZiz_1d1ZAbFBqO-S5Ib5Ra0UqMY1vAmE9fmifk&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQSPSQUN8eSmPpvSA1XeBMnSWB86NYqeZWqkkENlxa6MJg&oe=6AFACD7D",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Shakur Stevenson",
-      "handle": "@shakurstevenson",
-      "role": "fighter",
-      "source": "Instagram original author API",
-      "id": "18035099093903346",
-      "quote": "👑",
-      "postedAt": "2026-11-10T22:48:54+0000",
-      "url": "https://www.instagram.com/p/DflAz-0yPv-/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/625055622_18567117964045232_4118457889217467224_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=rytXrupciLgQ7kNvwFypkdC&_nc_oc=AdqbDY7Uwt9XX18LO4OSWhGQ6k7Swr0gbjqAzcqFN9hX_VoS5zLt67Dd9gxJBM49E1A&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=ybtOJu-wDYn2--z3DOJPoA&oh=00_AQS7f0LDRqbPgGu3Uy_UMgwu_cKXPWpLr2JEuK3ZBuwxXA&oe=6AFAC9F0",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Golden Boy Promotions",
-      "handle": "@goldenboy",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18143988301610507",
-      "quote": "Victor Morales Jr. 𝒅𝒐𝒆𝒔𝒏'𝒕 𝒃𝒂𝒄𝒌 𝒅𝒐𝒘𝒏!\n\n#JonesPettus | #FundoraZapotoczna | LIVE on DAZN | Nov. 20",
-      "postedAt": "2026-11-10T22:25:45+0000",
-      "url": "https://www.instagram.com/p/Dfk-Ycyl7-Z/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/357844824_195537470133680_220274184378964743_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=u-46o1HZD7cQ7kNvwHGooeI&_nc_oc=AdpuE4XiMU36Jfx0tF2qFGRf5qfgHk0Ts3Q630hkiM1jE_9hXQSVEDtNZ3AEfd5KZ7w&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQRWYJF3kCOfPLvIZF-ZPfWSr7RBq4Vyb69WP-Tgzll65A&oe=6AFABC69",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "boxing",
-      "type": "post",
-      "name": "The Ring",
-      "handle": "@ringmagazine",
-      "role": "media",
-      "source": "Instagram original author API",
-      "id": "18075087839775689",
-      "quote": "The first face-off between Devin Haney and Liam Paro for the WBO and IBF welterweight unification bout 😤\n\n#HaneyParo l Dec 19th on DAZN 📺",
-      "postedAt": "2026-11-10T22:06:48+0000",
-      "url": "https://www.instagram.com/p/Dfk8OKvmzUR/",
-      "photo": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.2885-15/469511065_1330713977937951_1952084078168902243_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=LnEnK4-YlKkQ7kNvwFw8jyD&_nc_oc=AdqF9vemHuuhmd8umZIYzFAPSHKhuR81mNklvgKaLw0VTTLW5PHai34jzGmzl_vhzo0&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AL-3X8kEAAAA&oh=00_AQQZd6RkSCDxXzJmI-0_fHdyB_m3GyccOwktMGRJhfn2Dw&oe=6AFAB588",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "grappling",
-      "type": "post",
-      "name": "IBJJF",
-      "handle": "@ibjjf",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "17952083832346325",
-      "quote": "Sarah Galvão is now a 2X Crown Presented by FloGrappling champion! 👑\n\nA lot can change in a year! Last year, Sarah was the rookie stepping onto the Crown stage. This year, she returned as a champion, ready to compete against a new group of rookies and defend her title.\n\n🎙️ Hear what Sarah has to say about her journey, how much has changed over the past year, and what it means to be a two-time Crown champion!",
-      "postedAt": "2026-11-10T22:02:21+0000",
-      "url": "https://www.instagram.com/reel/Dfk7frJmYnt/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/557772767_18531806248047863_7985122856877322675_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=9UYo-wDDa2UQ7kNvwF9safY&_nc_oc=Adq24pEjuuiiPfqkrfT4uOW_G_MDSIOszxGcK1qLaeUC4wGjIbB8G-_gAlL96haVDro&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=jYnRiaHS0B-DTZQAf5qIXg&oh=00_AQQwMg8RuhKxM8k1t3-85VMOyt-Yr149Wo1iscG97GYfhw&oe=6AFAB7B1",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "platform": "Instagram",
-      "sport": "grappling",
-      "type": "post",
-      "name": "Real American Freestyle",
-      "handle": "@rafwrestlingusa",
-      "role": "promoter",
-      "source": "Instagram original author API",
-      "id": "18130226626864251",
-      "quote": "Arman and Urijah went off the mat at #RAF08 🤯\n\nArman Tsarukyan will face Neiman Gracie at #RAFABUDHABI on NOV 14 at Etihad Arena \n\nTickets in bio. Watch on foxnation in the U.S. and starzplayarabia in MENA",
-      "postedAt": "2026-11-10T21:55:45+0000",
-      "url": "https://www.instagram.com/reel/Dfk6Vp5xhew/",
-      "photo": "https://scontent-sea5-1.xx.fbcdn.net/v/t51.82787-15/536548581_17861786178461031_5419622222022496859_n.jpg?_nc_cat=1&ccb=1-7&_nc_sid=7d201b&_nc_ohc=Pi4snQo5oNQQ7kNvwGnNBvh&_nc_oc=AdqU3pxKHoBpVc8llRGE_G7sc0V_o2uFJcf6S4qFCedIIUum94Cq6VKdnqGeteGSZdU&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=SZxW8j9q2Zp3olggjG-3YA&oh=00_AQR4b6J0odtGuBLm1Ns3JfKD1jOjg20S37l8wS-08X82kw&oe=6AFAC689",
       "topic": "Original source post · claims may need confirmation"
     }
   ],
