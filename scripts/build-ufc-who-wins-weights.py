@@ -141,13 +141,17 @@ def build():
         if tried >= 5:
             td_small[s] = [tried - landed, tried]
     # Peak BEFN skill ratings (owner, 9 Dec 2026: "just have peak ratings for the befn ones striking, grappling etc"):
-    # each fighter's best Striking, Grappling, Wrestling and Results rating while rated, from data/ufc-career-highs.json
+    # each fighter's best Striking, Grappling, Wrestling and Results rating while rated (skills: settled peaks, see below), from data/ufc-career-highs.json
     # (each skill's own best, so they can come from different fights), to one decimal (owner, 9 Dec 2026: "Yes, one decimal").
     highs = json.loads((ROOT / "data/ufc-career-highs.json").read_text())["fighters"]
     clamp = lambda v: None if v is None else max(1.0, min(99.9, round(v, 1)))
     peak_skills = {}
     for s, h in highs.items():
-        row = [clamp((h.get(k) or [None])[0]) for k in ("striking", "grappling", "wrestling", "results")]
+        # Striking, Grappling and Wrestling use the settled peaks (best once the skill rests on 6+ stat fights), so a
+        # hot 3-5 fight start is not a career peak (owner, 9 Dec 2026: "McGregor wrestling 97?????").
+        settled = h.get("settled") or {}
+        row = [clamp((settled.get(k) or h.get(k) or [None])[0]) for k in ("striking", "grappling", "wrestling")]
+        row.append(clamp((h.get("results") or [None])[0]))
         if any(v is not None for v in row):
             peak_skills[s] = row
     return {
