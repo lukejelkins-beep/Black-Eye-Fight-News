@@ -3,9 +3,9 @@
    asDetails). Pure functions; tests replay saved basho. Makuuchi by default; the day view can show Juryo.
    Rules as in sumo-live-data.mjs: a win is "win" or "fusen win"; a loss is "loss", "fusen loss" or
    "absent". Predictor chances come from sumo-predict.mjs and use only what was known that morning. */
-import { rows, isMakuuchi, position, tierOf } from './sumo-home-data.mjs';
-import { completedDay, through } from './sumo-live-data.mjs';
-import { bashoPredictions, expectedWins, nextMorning, pickWith } from './sumo-predict.mjs';
+import { rows, isMakuuchi, position, tierOf } from './sumo-home-data.mjs?v=20261124-banzuke2';
+import { completedDay, through } from './sumo-live-data.mjs?v=20261124-live1';
+import { bashoPredictions, expectedWins, nextMorning, pickWith } from './sumo-predict.mjs?v=20261128-log1';
 
 /* Division filter: 'Makuuchi' (default) or 'Juryo'. */
 export const inDivision = (rank, division = 'Makuuchi') => division === 'Juryo' ? tierOf(rank) === 'Juryo' : isMakuuchi(rank);
