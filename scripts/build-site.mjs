@@ -23,6 +23,7 @@ import { execFileSync } from 'node:child_process';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildReleaseManifest, MANIFEST_PATH } from './release-manifest.mjs';
+import { buildInstagramEmbeds, JSON_PATH as INSTAGRAM_JSON } from './instagram-embeds.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outArg = process.argv.indexOf('--out');
@@ -57,6 +58,9 @@ export const OPTIONAL_DATA = new Map([
   // closing-line cache; assets/fight-predictions.js fetches it with a null fallback and hides the section until it lands.
   ['data/ufc-prediction-history.json', 'written by the market-odds fit workflow after merge; fetched with a null fallback'],
 ]);
+// Data files the build writes itself from a source file in the repo (so the repo holds no copy of the output).
+// Instagram on profiles (owner, 9 Dec 2026): data/instagram/instagram-embeds.csv -> data/fighter-instagram.json.
+export const GENERATED_DATA = new Map([[INSTAGRAM_JSON, buildInstagramEmbeds]]);
 const DATA_REF = /(?:^|[^A-Za-z0-9_-])\/?(data\/[A-Za-z0-9_./-]+?\.json)/g;
 
 function walk(dir, files = []) {
@@ -153,8 +157,19 @@ export function build(root = ROOT, out = OUT, revision = null) {
   const missing = [];
   const optionalMissing = [];
   const data = [];
+  const generated = {};
   for (const ref of referencedDataFiles(root)) {
     const src = join(root, ref);
+    const make = GENERATED_DATA.get(ref);
+    if (make) {
+      const made = make(root);
+      if (!made) { missing.push(ref); continue; }
+      mkdirSync(dirname(join(out, ref)), { recursive: true });
+      writeFileSync(join(out, ref), made.json);
+      generated[ref] = { count: made.count, dropped: made.dropped };
+      data.push(ref);
+      continue;
+    }
     if (!existsSync(src)) { (OPTIONAL_DATA.has(ref) ? optionalMissing : missing).push(ref); continue; }
     mkdirSync(dirname(join(out, ref)), { recursive: true });
     cpSync(src, join(out, ref));
@@ -166,7 +181,7 @@ export function build(root = ROOT, out = OUT, revision = null) {
     writeFileSync(join(out, MANIFEST_PATH), JSON.stringify(buildReleaseManifest(out, revision)) + '\n');
   }
   const bytes = walk(out).reduce((sum, file) => sum + statSync(file).size, 0);
-  return { out: relative(root, out) || '.', files: copied, data, dataDirs, missing, optionalMissing, styles, megabytes: +(bytes / 1048576).toFixed(1) };
+  return { out: relative(root, out) || '.', files: copied, data, generated, dataDirs, missing, optionalMissing, styles, megabytes: +(bytes / 1048576).toFixed(1) };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -181,6 +196,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const report = build(ROOT, OUT, revision);
   console.log(`Built ${report.out}: ${report.files.length} root items, ${report.data.length} data files, ` +
     `${report.dataDirs.length} data folders, ${report.megabytes} MB` + (report.styles.length ? `, ${report.styles.length} stylesheet bundles` : ''));
+  for (const [ref, g] of Object.entries(report.generated)) {
+    console.log(`Generated ${ref}: ${g.count} fighters` + (g.dropped.length ? `, ${g.dropped.length} rows dropped` : ''));
+    for (const d of g.dropped) console.log(`  dropped ${d.slug || '(blank slug)'}: ${d.why}`);
+  }
   if (report.optionalMissing.length) console.log('Optional, not in the repo: ' + report.optionalMissing.join(', '));
   if (report.missing.length) {
     console.error('BUILD FAILED. Referenced by the site but missing from the repo: ' + report.missing.join(', ') +

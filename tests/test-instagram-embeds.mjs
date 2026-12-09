@@ -1,0 +1,63 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { parseCSV, canonicalItem, toEmbeds, COLUMNS } from '../scripts/instagram-embeds.mjs';
+const require = createRequire(import.meta.url);
+const IG = require('../assets/fighter-instagram.js');
+
+const head = COLUMNS.join(',');
+const csv = rows => [head, ...rows].join('\r\n') + '\r\n';
+
+test('parses quoted captions with commas, quotes and newlines', () => {
+  const rows = parseCSV('a,b\r\n"x, ""y""\nz",2\n');
+  assert.deepEqual(rows, [['a', 'b'], ['x, "y"\nz', '2']]);
+});
+
+test('keeps only canonical post and reel permalinks', () => {
+  assert.equal(canonicalItem('https://www.instagram.com/p/DAbc123xyz/', 'post'), 'https://www.instagram.com/p/DAbc123xyz/');
+  assert.equal(canonicalItem('https://instagram.com/someone/reel/DAbc123xyz?igsh=1', 'reel'), 'https://www.instagram.com/reel/DAbc123xyz/');
+  assert.equal(canonicalItem('https://www.instagram.com/reels/DAbc123xyz/', 'reel'), 'https://www.instagram.com/reel/DAbc123xyz/');
+  assert.equal(canonicalItem('https://www.instagram.com/p/DAbc123xyz/', 'reel'), '', 'a /p/ link is not a reel');
+  for (const bad of ['https://www.instagram.com/stories/someone/3456789012/', 'https://www.instagram.com/stories/highlights/1789/',
+    'https://www.instagram.com/s/aGlnaGxpZ2h0/', 'https://www.instagram.com/someone/', 'http://www.instagram.com/p/DAbc123xyz/',
+    'https://evil.example/p/DAbc123xyz/', 'https://www.instagram.com.evil.example/p/DAbc123xyz/', 'javascript:alert(1)', ''])
+    assert.equal(canonicalItem(bad, 'post'), '', bad);
+});
+
+test('builds per-fighter entries and shows only what exists', () => {
+  const out = toEmbeds(csv([
+    'ilia-topuria,Ilia Topuria,iliatopuria,https://www.instagram.com/p/POST111aa/,2026-12-08,image,"Champ, again",https://www.instagram.com/reel/REEL111aa/,2026-12-07,clips,Training',
+    'post-only,Post Only,postonly,https://www.instagram.com/p/POST222bb/,2026-12-01,carousel,,,,,',
+    'reel-only,Reel Only,reelonly,,,,,https://www.instagram.com/reel/REEL333cc/,2026-11-30,clips,Hi',
+    'story-only,Story Only,storyonly,https://www.instagram.com/stories/storyonly/123456789/,2026-12-01,story,,,,,',
+    'Bad Slug,Bad,bad,https://www.instagram.com/p/POST444dd/,2026-12-01,image,,,,,',
+  ]));
+  assert.deepEqual(Object.keys(out.fighters), ['ilia-topuria', 'post-only', 'reel-only']);
+  assert.equal(out.fighters['ilia-topuria'].post.caption, 'Champ, again');
+  assert.equal(out.fighters['post-only'].reel, undefined);
+  assert.equal(out.fighters['reel-only'].post, undefined);
+  assert.equal(out.newestItem, '2026-12-08');
+  assert.ok(out.dropped.some(d => d.slug === 'story-only'));
+  assert.ok(out.dropped.some(d => d.why === 'not a BEFN slug'));
+});
+
+test('a CSV without the agreed columns fails the build', () => {
+  assert.throws(() => toEmbeds('befn_slug,post_url\nx,y\n'), /lacks columns/);
+});
+
+test('profile panel: both, one, or nothing; captions escaped', () => {
+  const { fighters } = toEmbeds(csv([
+    'a-b,A B,ab,https://www.instagram.com/p/POST111aa/,2026-12-08,image,"<img src=x onerror=alert(1)>",https://www.instagram.com/reel/REEL111aa/,2026-12-07,clips,',
+    'c-d,C D,cd,https://www.instagram.com/p/POST222bb/,2026-12-01,image,,,,,',
+  ]));
+  const both = IG.panelHTML(IG.entryFor('a-b', fighters));
+  assert.equal((both.match(/class="instagram-media"/g) || []).length, 2);
+  assert.match(both, /data-instgrm-permalink="https:\/\/www\.instagram\.com\/reel\/REEL111aa\/"/);
+  assert.ok(!both.includes('<img src=x'));
+  assert.match(both, /Latest post <span>· 8 Dec 2026/);
+  const one = IG.panelHTML(IG.entryFor('c-d', fighters));
+  assert.equal((one.match(/class="instagram-media"/g) || []).length, 1);
+  assert.match(one, /is-one/);
+  assert.equal(IG.panelHTML(IG.entryFor('nobody', fighters)), '');
+  assert.equal(IG.entryFor('a-b', { 'a-b': { post: { url: 'https://www.instagram.com/stories/x/1/' } } }), null);
+});
