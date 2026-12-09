@@ -46,6 +46,15 @@ class CareerHighs(unittest.TestCase):
         self.assertEqual(h["wrestlingOne"], [1, "2016-01-01", "2016-01-01"])
         self.assertNotIn("grapplingOne", h)
 
+    def test_settled_skill_peaks_need_six_stat_fights(self):
+        row = lambda day, w, n: [day, 1800, 1, 60.0, 50, 40, w, 50, n, None, 100, "men"]
+        h = m.career_highs([row("2014-09-27", 97.9, 4), row("2015-01-18", 96.5, 5), row("2015-07-11", 38.5, 6),
+                            row("2016-03-05", 50.9, 8)], chance)
+        self.assertEqual(h["wrestling"], [97.9, "2014-09-27"], "the plain career high is unchanged")
+        self.assertEqual(h["settled"]["wrestling"], [50.9, "2016-03-05"], "3-5 fight samples are not a settled peak")
+        short = m.career_highs([row("2014-01-01", 97.9, 3), row("2015-01-01", 80.0, 4)], chance)
+        self.assertEqual(short["settled"]["wrestling"], [80.0, "2015-01-01"], "never 6: the best-evidenced point")
+
     def test_without_leaders_no_skill_counts(self):
         h = m.career_highs([point("2015-01-01")], chance)
         self.assertFalse([k for k in h if k.endswith("One")])
