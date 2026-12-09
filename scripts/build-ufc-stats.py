@@ -2155,13 +2155,24 @@ def write_departed_profiles(out_dir: Path, per_fighter: dict, computed: dict, fi
         retired_doc = json.loads(RETIRED_RATINGS.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         retired_doc = {}
+    # Names with a UFC bout before UFC 28 (UFC 1 to 27): their held fights are not the whole UFC career, so the page
+    # keeps "UFC record since 2000". Everyone else gets "ufcDebut", their first UFC fight (owner, 9 Dec 2026: Demian
+    # Maia, debut 2007, read "since 2000"). An unreadable list gives nobody a debut, never a wrong one.
+    try:
+        early = set(json.loads(HISTORY.read_text(encoding="utf-8"))["foughtBeforeStart"])
+    except (OSError, ValueError, KeyError, TypeError):
+        early = None
+    if early is not None:
+        early |= {norm(saved) for spelled, saved in HISTORY_NAME_ALIASES.items() if norm(spelled) in early}
     written = 0
     for slug, history in sorted(departed_histories(per_fighter, computed).items()):
         label = latest.get(slug)
         profile = {"schema": SCHEMA, "asOf": as_of.isoformat(), "slug": slug, "name": per_fighter[slug]["name"],
                    "division": label, "divisionSlug": division_slug(label), "divisionSource": "latest-bout" if label else None,
                    "officialRank": None, "champion": False, "departed": True, "since": HISTORY_START,
-                   "lastFight": history[0]["date"], "roundFields": list(COUNTS), "ratings": None, "ratingHistory": None,
+                   "lastFight": history[0]["date"],
+                   "ufcDebut": history[-1]["date"] if early is not None and norm(per_fighter[slug]["name"]) not in early else None,
+                   "roundFields": list(COUNTS), "ratings": None, "ratingHistory": None,
                    "careerHighs": None, "atPeak": None,
                    "windows": {k: public_window(v) for k, v in windows_for(history, as_of).items()},
                    "fights": [compact_fight(f) for f in history]}
