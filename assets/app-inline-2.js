@@ -1351,7 +1351,11 @@ const MMA_HERO={fights:['action/ilia-topuria','Fights','50% 30%'],predictions:['
  analysis:['action/alexandre-pantoja','Stats','50% 25%'],news:['action/max-holloway','News','50% 25%'],social:['action/sean-o-malley','Fight Talk','50% 25%']};
 function subNavHTML(key){const nav=subNavBarHTML(key);const h=activeSport()==='mma'&&MMA_HERO[key];if(!h)return nav;
  return '<div class="sh-hero'+(nav?'':' is-plain')+'"><img class="sh-hero-img" src="assets/img/'+h[0]+'.webp" srcset="assets/img/'+h[0]+(h[0].startsWith('hof/')?'':'-sm')+'.webp 800w, assets/img/'+h[0]+'.webp 1600w" sizes="100vw" alt="" style="object-position:'+h[2]+'" decoding="async"><div class="sh-hero-shade"></div><div class="sh-hero-title" aria-hidden="true">'+esc(h[1])+'</div>'+nav+'</div>';}
-function subNavBarHTML(key){const grp=navGroup[key]||key;const g=grp==='fights'?fightsSubLinks():subLinks[grp];if(!g)return '';
+/* Hall of Fame and Leaderboards are UFC pages: Boxing's Fighters bar has only the hub (owner, 9 Dec 2026). */
+const UFC_ONLY_SUBS=['hall-of-fame','leaderboards'];
+function ufcSport(){return ['mma','all'].includes(activeSport());}
+function subNavBarHTML(key){const grp=navGroup[key]||key;let g=grp==='fights'?fightsSubLinks():subLinks[grp];if(!g)return '';
+ if(grp==='fighters'&&!ufcSport())g=[g[0],[['#fighters','Fighters','fighters']]];
  const cur=grp==='fights'?(key==='predictions'?'predictions':fightDesk.view):key;
  return '<nav class="sh-sub" aria-label="'+g[0]+' sections">'+g[1].map(([href,label,k])=>'<a href="'+href+'"'+(k===cur?' aria-current="page"':'')+'>'+label+'</a>').join('')+
   '<button type="button" class="sh-sub-search" data-sh-search aria-label="Search" aria-expanded="false">'+SH_SEARCH_ICON+'</button></nav>';}
@@ -1405,6 +1409,8 @@ function navigate(){/* No Overview any more (menu B, owner, 8 Dec 2026): the sit
 if(!location.hash||location.hash==='#'||location.hash==='#home')history.replaceState(null,'','#fights');
 let key=location.hash.replace('#','').split('/')[0]||'fights';
 if(key==='watch')key='highlights';
+/* A UFC-only page opened while Boxing is the sport switches the site to MMA, as a UFC profile link does. */
+if(UFC_ONLY_SUBS.includes(key)&&!ufcSport()&&window.BEFNSport?.set){window.BEFNSport.set('mma');if(activeSport()==='mma')return;}
 if(location.hash.startsWith('#fighter/')){const fid=decodeURIComponent(location.hash.slice(9));
  if(pageShown&&main.children.length){openFighter(fid);return;}
  const sp=fighterSport(fid);
@@ -1527,7 +1533,10 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   } else navigator.serviceWorker.register('./sw.js').catch(()=>{});
  });
 }
-document.addEventListener('befn:sport-change',()=>{syncGlobalSport();navigate()});
+document.addEventListener('befn:sport-change',()=>{syncGlobalSport();
+ /* Picking Boxing on Hall of Fame or Leaderboards goes to the Boxing fighters hub rather than back to MMA. */
+ if(UFC_ONLY_SUBS.includes(location.hash.replace('#','').split('/')[0])&&!ufcSport())history.replaceState(null,'','#fighters');
+ navigate()});
 loadDesk();
 navigate();
 window.setInterval(()=>{if(location.hash.split('/')[0]==='#social'&&!liveTalk.loading)loadLiveTalk().catch(()=>{})},10*60*1000);
