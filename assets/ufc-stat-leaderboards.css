@@ -223,7 +223,8 @@
  [data-befn-v3-leaderboards] .befn-bgroup:not(.befn-bgroup-moved) .befn-blead,
  [data-befn-v3-leaderboards] .befn-bgroup:not(.befn-bgroup-moved) .befn-brail{display:contents}
  [data-befn-v3-leaderboards] .befn-bgroup .befn-brail-hint{display:none}
- [data-befn-v3-leaderboards] .befn-bgroup:not(.befn-bgroup-moved) .befn-bgrid>*>.befn-bcard,
+ /* One full-width board per swipe. #817 dropped the line this selector shared, leaving it to merge into the dots rule (9 Dec 2026). */
+ [data-befn-v3-leaderboards] .befn-bgroup:not(.befn-bgroup-moved) .befn-bgrid>*>.befn-bcard{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
  [data-befn-v3-leaderboards] .befn-bdots{display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin:6px 0 0}
  [data-befn-v3-leaderboards] .befn-bdots button{width:32px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
  [data-befn-v3-leaderboards] .befn-bdots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fp-line,#d1d9e1)}
