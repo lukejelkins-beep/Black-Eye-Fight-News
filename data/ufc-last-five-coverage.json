@@ -1,39 +1,39 @@
 {
   "schema": 1,
   "scope": "ufc",
-  "asOf": "2026-12-08",
-  "activityCutoff": "2025-06-08",
+  "asOf": "2026-12-09",
+  "activityCutoff": "2025-06-09",
   "activityMonths": 18,
   "eligibilityNote": "A qualifying fighter must have an official UFC bout as their latest known completed professional MMA appearance within the rolling period. Later professional MMA elsewhere, documented retirement, and confirmed UFC departure exclude; feeder fights do not qualify. Unknown rulesets or contract status require independent review.",
   "summary": {
-    "recentUfcActivityCandidates": 887,
+    "recentUfcActivityCandidates": 882,
     "excludedWithoutRecentOfficialUfc": 146,
-    "excludedLaterNonUfcMma": 21,
+    "excludedLaterNonUfcMma": 20,
     "excludedConfirmedRetired": 0,
     "excludedConfirmedUfcExit": 0,
     "excludedOfficialNotFighting": 0,
     "latestPromotionReviewRequired": 31,
-    "noKnownLaterMmaOrUnknown": 689,
-    "activeFighters": 720,
-    "withFiveKnown": 442,
-    "withFiveLinkedIds": 442,
-    "withThreeMeasured": 544,
+    "noKnownLaterMmaOrUnknown": 685,
+    "activeFighters": 716,
+    "withFiveKnown": 441,
+    "withFiveLinkedIds": 441,
+    "withThreeMeasured": 541,
     "withShortUfcTimelineReconciled": 0,
-    "withUfcHistoryLinkedAndMeasured": 379,
+    "withUfcHistoryLinkedAndMeasured": 378,
     "evidenceStages": {
-      "fiveLinkedMeasured": 379,
+      "fiveLinkedMeasured": 378,
       "fiveLinkedStatsGap": 63,
       "fiveUnlinked": 0,
       "shortLinkedMeasuredDepthConfirmed": 0,
-      "shortLinkedMeasuredDepthUnconfirmed": 237,
+      "shortLinkedMeasuredDepthUnconfirmed": 234,
       "shortLinkedStatsGapDepthConfirmed": 0,
       "shortLinkedStatsGap": 41,
       "shortUnlinked": 0
     },
-    "needHistoryCheck": 278,
+    "needHistoryCheck": 275,
     "needStats": 104,
-    "shiftedDateAliasesJoined": 341,
-    "uniqueKnownBoutIds": 1734
+    "shiftedDateAliasesJoined": 336,
+    "uniqueKnownBoutIds": 1728
   },
   "eligibilityExcluded": [
     {
@@ -251,18 +251,6 @@
         "event": "Dana White's Contender Series 91",
         "source": "ufcalendar-feeder-event"
       }
-    },
-    {
-      "name": "Ariane Lipski da Silva",
-      "slug": "ariane-lipski-da-silva",
-      "lastUfcFight": "2025-06-08",
-      "evidence": {
-        "date": "2026-06-28",
-        "promotion": "pfl",
-        "opponent": "Jena Bishop",
-        "source": "mma-bout-index"
-      },
-      "reason": "later_professional_mma_outside_official_ufc"
     },
     {
       "name": "Arlind Berisha",
@@ -15189,138 +15177,6 @@
           "boutId": "59837",
           "method": "decision_unanimous",
           "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Jeka Saragih",
-      "slug": "jeka-saragih",
-      "lastUfcFight": "2025-06-08",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 4,
-      "measuredCount": 4,
-      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": true,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-06-08",
-          "opponent": "JooSang Yoo",
-          "boutId": "60871",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-06-15",
-          "opponent": "Westin Wilson",
-          "boutId": "61062",
-          "method": "submission",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-11-18",
-          "opponent": "Lucas Alexander",
-          "boutId": "59983",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-02-05",
-          "opponent": "Anshul Jubli",
-          "boutId": "59748",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Mark Choinski",
-      "slug": "mark-choinski",
-      "lastUfcFight": "2025-06-08",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 1,
-      "measuredCount": 1,
-      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": true,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-06-08",
-          "opponent": "MarQuel Mederos",
-          "boutId": "60873",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Yanal Ashmouz",
-      "slug": "yanal-ashmouz",
-      "lastUfcFight": "2025-06-08",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 4,
-      "measuredCount": 4,
-      "evidenceStage": "shortLinkedMeasuredDepthUnconfirmed",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": true,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-06-08",
-          "opponent": "Quillan Salkilld",
-          "boutId": "60872",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-09-07",
-          "opponent": "Trevor Peek",
-          "boutId": "61108",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-07-22",
-          "opponent": "Chris Duncan",
-          "boutId": "60112",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-03-18",
-          "opponent": "Sam Patterson",
-          "boutId": "59659",
-          "method": "ko_tko",
-          "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
         }
@@ -40305,68 +40161,6 @@
           "date": "2023-07-29",
           "opponent": "Priscila Cachoeira",
           "boutId": "60099",
-          "method": "submission",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Julianna Pena",
-      "slug": "julianna-pena",
-      "lastUfcFight": "2025-06-08",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-06-08",
-          "opponent": "Kayla Harrison",
-          "boutId": "60862",
-          "method": "submission",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-10-05",
-          "opponent": "Raquel Pennington",
-          "boutId": "60192",
-          "method": "decision_split",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2022-07-30",
-          "opponent": "Amanda Nunes",
-          "boutId": "59534",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2021-12-11",
-          "opponent": "Amanda Nunes",
-          "boutId": "59617",
-          "method": "submission",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2021-01-24",
-          "opponent": "Sara McMann",
-          "boutId": "59264",
           "method": "submission",
           "outcome": "W",
           "origin": "ufc-bout-index",
