@@ -607,8 +607,8 @@ document.addEventListener('click',e=>{
  if(pr){state.newsPromo=pr.dataset.nwaPromo==='else'?'else':'main';redraw('.nwa-promo [data-nwa-promo="'+state.newsPromo+'"]');return;}
  if(so){state.newsSort=so.dataset.nwaSort==='covered'?'covered':'latest';redraw('[data-nwa-sort="'+state.newsSort+'"]');return;}
  const v=sp.dataset.nwaSport;
- if(v==='sumo'){if(location.hash!=='#news/sumo')history.replaceState(null,'','#news/sumo');pageHash='#news/sumo';redraw('[data-nwa-sport="sumo"]');return;}
- if(location.hash==='#news/sumo'){history.replaceState(null,'','#news');pageHash='#news';}
+ if(v==='sumo'){if(location.hash!=='#news/sumo')history.replaceState(null,'','#news/sumo');pageHash='#news/sumo';syncSubNav('news');redraw('[data-nwa-sport="sumo"]');return;}
+ if(location.hash==='#news/sumo'){history.replaceState(null,'','#news');pageHash='#news';syncSubNav('news');}
  if(v!==activeSport()&&window.BEFNSport){window.BEFNSport.set(v);}else redraw('[data-nwa-sport="'+v+'"]');
  document.querySelector('#main [data-nwa-sport="'+v+'"]')?.focus({preventScroll:true});
 });
@@ -1341,6 +1341,7 @@ const subLinks={fighters:['Fighters',[['#fighters','Hub','fighters'],['#hall-of-
 function fightsSubLinks(){const l=[['#fights','Upcoming','upcoming'],['#fights/results','Results','results']];
  if(liveTab())l.push(['#fights/live','Live','live']);
  if(['mma','all'].includes(activeSport()))l.push(['#predictions','Predictions','predictions']);return ['Fights',l];}
+function syncSubNav(key){const sub=document.getElementById('sh-sub');if(sub)sub.innerHTML=subNavHTML(key);}
 const SH_SEARCH_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
 /* MMA photo header (owner, 8 Dec 2026, option B "Photo header", mock-ups https://claude.ai/artifact/TvzfkJ5FVrY1giprNuCzrt):
    each MMA page opens on a full-width action photo with the page name and the section tabs on it. The photo scrolls
@@ -1349,8 +1350,14 @@ const MMA_HERO={fights:['action/ilia-topuria','Fights','50% 30%'],predictions:['
  highlights:['action/dricus-du-plessis','Watch','50% 25%'],fighters:['action/islam-makhachev','Fighters','50% 25%'],
  'hall-of-fame':['hof/jon-jones-1','Hall of Fame','50% 25%'],leaderboards:['action/merab-dvalishvili','Leaderboards','50% 25%'],
  analysis:['action/alexandre-pantoja','Stats','50% 25%'],news:['action/max-holloway','News','50% 25%'],social:['action/sean-o-malley','Fight Talk','50% 25%']};
-function subNavHTML(key){const nav=subNavBarHTML(key);const h=activeSport()==='mma'&&MMA_HERO[key];if(!h)return nav;
- return '<div class="sh-hero'+(nav?'':' is-plain')+'"><img class="sh-hero-img" src="assets/img/'+h[0]+'.webp" srcset="assets/img/'+h[0]+(h[0].startsWith('hof/')?'':'-sm')+'.webp 800w, assets/img/'+h[0]+'.webp 1600w" sizes="100vw" alt="" style="object-position:'+h[2]+'" decoding="async"><div class="sh-hero-shade"></div><div class="sh-hero-title" aria-hidden="true">'+esc(h[1])+'</div>'+nav+'</div>';}
+/* Sumo News (#news/sumo) takes a rikishi arena photo, never an MMA one (owner, 9 Dec 2026: "Holloway in sumo?").
+   The photo is from data/sumo/action-photos.json, credited on sumo-photo-credits.html. */
+const SUMO_NEWS_HERO=['assets/sumo-photos/action/onosato-8850-1280.webp','assets/sumo-photos/action/onosato-8850-640.webp','News','50% 18%'];
+function heroFor(key){if(key==='news'&&location.hash==='#news/sumo')return SUMO_NEWS_HERO;
+ const h=activeSport()==='mma'&&MMA_HERO[key];if(!h)return null;
+ return ['assets/img/'+h[0]+'.webp','assets/img/'+h[0]+(h[0].startsWith('hof/')?'':'-sm')+'.webp',h[1],h[2]];}
+function subNavHTML(key){const nav=subNavBarHTML(key);const h=heroFor(key);if(!h)return nav;
+ return '<div class="sh-hero'+(nav?'':' is-plain')+'"><img class="sh-hero-img" src="'+h[0]+'" srcset="'+h[1]+' 800w, '+h[0]+' 1600w" sizes="100vw" alt="" style="object-position:'+h[3]+'" decoding="async"><div class="sh-hero-shade"></div><div class="sh-hero-title" aria-hidden="true">'+esc(h[2])+'</div>'+nav+'</div>';}
 /* Hall of Fame and Leaderboards are UFC pages: Boxing's Fighters bar has only the hub (owner, 9 Dec 2026). */
 const UFC_ONLY_SUBS=['hall-of-fame','leaderboards'];
 function ufcSport(){return ['mma','all'].includes(activeSport());}
