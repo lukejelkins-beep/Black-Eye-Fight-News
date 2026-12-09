@@ -18,7 +18,7 @@
  *  - Clip: the fighter's own finish of that kind from data/ufc-ko-clips.json (assets/ko-clips.js plays it), else an
  *    example from the same library, said as such.
  *
- * Mounted by assets/fighter-insights.js into <section data-who-wins> after the Ratings group of the UFC stats boards:
+ * Mounted by assets/fighter-insights.js into <section data-who-wins> at the foot of the UFC stats boards:
  * BEFNWhoWins.mount(root, {boardData, division}). */
 (function (root) {
   'use strict';
