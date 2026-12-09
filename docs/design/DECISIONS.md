@@ -2,6 +2,14 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-09 — Sumo cut-outs from Commons arena photos
+
+Owner, 9 Dec 2026, on the Sumo News cut-out: "I like this style tho - can we get some more action shots of the rikishi??" Named mid-bout photos of current rikishi barely exist on free-licence sites, so the owner chose Commons full-body arena shots as seamless cut-outs (decision card), piloted 6 and cleared 4 ("Clear 4, redo 2").
+
+- **Shipped first:** Asanoyama, Tamawashi, Takayasu (ring-entry shots). Register `data/sumo/arena-cutouts.json`, files in `assets/sumo-photos/arena-cutout/`, originals beside the JSA portraits, credits on `sumo-photo-credits.html`.
+- **Where:** wherever a Sumo cut-out is drawn from `sumo.js` (profile poster, face-off, matchup stage, Overview cut-out tiles) and the Sumo News lead. An arena cut-out wins over the JSA studio cut-out; without one the JSA cut-out stays.
+- **Waiting:** Aonishiki and Daieisho are being redone (flat edge, stray arms). The 2014 Chiyomaru vs Tamawashi bout cut-out is cleared but has no place yet.
+
 ## 2026-12-08 — Hall of Fame and Fight predictions get the jump row and folded lists
 
 Owner, 8 Dec 2026: "ok continue" (after #799: Hall of Fame and Predictions were the longest MMA pages). Same pattern, no new look:
