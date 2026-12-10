@@ -8,8 +8,8 @@ container cannot reach the bodies' sites. Two formats so far:
 - "ibf" (IBF/USBA results by month): date, the IBF's result line ("Inoue won KO RD 4", "Usyk won 12-Round UD",
   "Inoue won 10RD TKO", "Inoue won UD"), and the two boxers. The winner is the surname before "won".
 - "boxrec" (BoxRec box-pro record, owner's permission, 10 Dec 2026): date, opponent, "W-UD" / "L-MD" / "D-SD" /
-  "W-TD-U", and "8/12" (round reached / scheduled). BoxRec is a record keeper, not an official result: its checks
-  carry kind "record-keeper" and the careers build counts them separately (owner's card pick, 10 Dec 2026).
+  "W-TD-U", and "8/12" (round reached / scheduled). Owner, 10 Dec 2026: BoxRec is a primary source and its
+  match certifies a bout like an official result (one count); its checks carry kind "record-keeper" for the record.
 
 Each row is matched to one bout of the boxer's career (data/boxing/careers/<slug>.json) by date (same day or one day
 apart, because sanctioning bodies sometimes use the US date of a fight held in Asia) and opponent surname. The row is

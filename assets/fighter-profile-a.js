@@ -378,8 +378,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   if(career){
    const cc=career.certification||{};
    about.push("Fights: every professional bout from the "+career.name+" Wikipedia record table (CC BY-SA), read "+dateText(career.retrieved)+"; the record column was checked against the results bout by bout.");
-   about.push("Certified bouts: "+(cc.certified||0)+" of "+(cc.bouts||0)+" (a commission or sanctioning-body result read and in agreement)."+
-    (cc.certifiedRecordKeeper?" BoxRec agrees on "+cc.certifiedRecordKeeper+" more (used with permission; counted separately, as Wikipedia often draws on BoxRec).":"")+
+   about.push("Certified bouts: "+(cc.certified||0)+" of "+(cc.bouts||0)+" (BoxRec, used with permission, or a commission or sanctioning-body result, in agreement)."+
     (cc.conflicts?" Sources disagree on "+cc.conflicts+" "+(cc.conflicts===1?"bout":"bouts")+".":"")+
     (cc.officialUnchecked?" Official result pages found for "+cc.officialUnchecked+" more, not yet read.":""));
    about.push("World titles: WBA, WBC, IBF, WBO and The Ring; regular and interim belts are not counted.");

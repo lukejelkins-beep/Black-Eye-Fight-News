@@ -71,15 +71,13 @@ ror = importlib.util.module_from_spec(spec2)
 spec2.loader.exec_module(ror)
 
 
-class RecordKeeper(unittest.TestCase):
-    def test_boxrec_counts_separately(self):
-        """Owner's card pick, 10 Dec 2026: a BoxRec match certifies a bout with no official result, counted apart."""
+class BoxRecSource(unittest.TestCase):
+    def test_boxrec_certifies_like_an_official_result(self):
+        """Owner, 10 Dec 2026: "one count and use boxrec as a primary source"."""
         b = bbc.bout_from_row(ROW)
         page = [{"name": "BoxRec", "url": "https://boxrec.com/x"}]
         br = {"source": "BoxRec", "kind": "record-keeper", "date": "2012-10-02", "result": "W", "method": "KO", "round": 4}
-        self.assertEqual(bbc.official_match(b, {"pages": page, "checks": [br]})["status"], "certified-record-keeper")
-        off = {**br, "source": "WBA", "kind": "official"}
-        self.assertEqual(bbc.official_match(b, {"pages": page, "checks": [br, off]})["status"], "certified")
+        self.assertEqual(bbc.official_match(b, {"pages": page, "checks": [br]})["status"], "certified")
         self.assertEqual(bbc.official_match(b, {"pages": page, "checks": [{**br, "date": "2012-10-09"}]})["status"], "conflict")
 
 

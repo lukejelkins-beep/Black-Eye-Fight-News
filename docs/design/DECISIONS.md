@@ -2,13 +2,13 @@
 
 Format: date — decision — who — where it shows up.
 
-## 2026-12-10 — BoxRec as a separately counted record keeper
+## 2026-12-10 — BoxRec as a primary source for boxer certification
 
-Owner, 10 Dec 2026: "Could you use boxrec? i have permission". Decision card: a BoxRec match certifies a bout that has no official result, but is counted separately ("Yes, but count it separately"), because Wikipedia's record tables often draw on BoxRec.
+Owner, 10 Dec 2026: "Could you use boxrec? i have permission", then (after first picking a separate count) "I think we just have one count and use boxrec as a primary source". A bout is certified when Wikipedia agrees with BoxRec or with an official commission or sanctioning-body result, on winner, decision vs stoppage and round (the 10 Dec tolerance). One count; any source that disagrees makes the bout a conflict.
 
-- **Read:** the five pilot box-pro records (185 bouts), signed in to the owner's account in his Chrome; saved as `research/boxing-careers/boxrec-records-2026-12-10.json` (format "boxrec", kind "record-keeper"). The reader finds each bout by date (a boxer never fights twice in a day), else by opponent within a month. Spelling and ring-name differences (7, e.g. Wikipedia "Petchbarngborn Kokietgym" = BoxRec "Karoon Jarupianlerd") are kept as `opponentAsListed`, not compared.
-- **Status:** `certified-record-keeper` when only BoxRec agrees; "About this profile" says "BoxRec agrees on N more". Official results still decide "certified".
-- **Result:** 133 more bouts agree with BoxRec (Inoue 16, Canelo 48, Usyk 15, Stevenson 24, Benavidez 30). One conflict: Usyk–Mendoza, Wikipedia 7 Dec 2013 vs BoxRec 14 Dec 2013; left as a conflict, not guessed. — Claude, owner request 2026-12-10 — awaiting owner "Merge N".
+- **Read:** the five pilot box-pro records (185 bouts), signed in to the owner's account in his Chrome; saved as `research/boxing-careers/boxrec-records-2026-12-10.json` (format "boxrec"). The reader finds each bout by date (a boxer never fights twice in a day), else by opponent within a month. Spelling and ring-name differences (7, e.g. Wikipedia "Petchbarngborn Kokietgym" = BoxRec "Karoon Jarupianlerd") are kept as `opponentAsListed`, not compared.
+- **Known weakness, accepted by the owner:** Wikipedia's record tables often draw on BoxRec, so the two are not fully independent. Official results (WBA, IBF) are still recorded per bout beside BoxRec.
+- **Result:** 184 of 185 pilot bouts certified (Inoue 33/33, Canelo 69/69, Stevenson 25/25, Benavidez 33/33, Usyk 24/25). One conflict: Usyk–Mendoza, Wikipedia 7 Dec 2013 vs BoxRec 14 Dec 2013; left as a conflict, not guessed. — Claude, owner request 2026-12-10 — awaiting owner "Merge N".
 
 ## 2026-12-10 — Boxer bouts certified from WBA results
 

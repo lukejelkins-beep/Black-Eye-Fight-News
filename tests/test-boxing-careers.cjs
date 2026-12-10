@@ -20,7 +20,7 @@ test("every career file follows from its bouts",()=>{
   assert.equal(c.record.w,w);assert.equal(c.record.l,l);
   assert.equal(c.bouts.at(-1).recordAfter.split("-").slice(0,2).join("-"),w+"-"+l,slug);
   assert.ok(c.bouts.every((b,i)=>b.no===i+1),slug);
-  assert.ok(c.bouts.every(b=>["certified","certified-record-keeper","conflict","single-source","official-unchecked"].includes(b.sources.status)),slug);
+  assert.ok(c.bouts.every(b=>["certified","conflict","single-source","official-unchecked"].includes(b.sources.status)),slug);
   // Nothing is called certified unless an official page was read and agreed.
   assert.equal(c.certification.certified,c.bouts.filter(b=>b.sources.status==="certified").length);
   assert.match(c.source.url,/^https:\/\/en\.wikipedia\.org\/wiki\//);
