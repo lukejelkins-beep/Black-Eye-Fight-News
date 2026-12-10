@@ -9,7 +9,7 @@ once someone has read them ("checked": true), what they say (date, opponent, res
 Output: data/boxing/careers/<slug>.json, one per boxer, and data/boxing/careers/index.json (slug -> name, record).
 
 Certification (owner's pick, 10 Dec 2026): a bout is "certified" when the Wikipedia row and an official result
-(commission or sanctioning body) agree on date, opponent, result, method and round. A bout without an official result is
+(commission or sanctioning body) agree on opponent, winner, decision vs stoppage and round, within a day (see compare()). A bout without an official result is
 "single-source": shown, never hidden, and labelled. Boxerbook is not a second source (it builds its records from
 Wikipedia), but its bout pages list official results, which is how they are found.
 
@@ -136,20 +136,68 @@ def check_progression(bouts: list[dict]) -> None:
         raise CareerError("bout numbers are not 1..n")
 
 
+DECISIONS = {"UD", "SD", "MD", "PTS", "TD"}
+
+
+def finish(method: str | None) -> str | None:
+    """Decision, stoppage or disqualification: the level at which an official page must agree with Wikipedia."""
+    if method is None:
+        return None
+    return "decision" if method in DECISIONS else "stoppage" if method in STOPPAGES else method
+
+
+def compare(bout: dict, check: dict) -> tuple[list[str], list[str]]:
+    """Owner's rule (decision card, 10 Dec 2026): a bout certifies when the official page agrees on the winner, the
+    opponent, decision vs stoppage and the round. KO/TKO/RTD wording, the stoppage time and a one-day date gap (the
+    US date of a fight held in Asia) are logged as notes, not counted against it."""
+    import datetime as dt
+    hard, soft = [], []
+    gap = abs((dt.date.fromisoformat(check["date"]) - dt.date.fromisoformat(bout["date"])).days)
+    if gap > 1:
+        hard.append("date")
+    elif gap:
+        soft.append(f"date {check['date']}")
+    if check["result"] != bout["result"]:
+        hard.append("result")
+    if check.get("round") is not None and check["round"] != bout["round"]:
+        hard.append("round")
+    if check.get("method") and finish(check["method"]) != finish(bout["method"]):
+        hard.append("method")
+    elif check.get("method") and check["method"] != bout["method"]:
+        soft.append(f"method {check['method']}")
+    if check.get("time") and bout.get("time") and check["time"] != bout["time"]:
+        soft.append(f"time {check['time']}")
+    if check.get("opponent") and not (surname_words(check["opponent"]) & surname_words(bout["opponent"])):
+        hard.append("opponent")
+    return hard, soft
+
+
+def surname_words(name: str) -> set[str]:
+    import unicodedata
+    w = re.findall(r"[a-z]+", unicodedata.normalize("NFKD", name.replace("ı", "i")).encode("ascii", "ignore").decode().lower())
+    return {x for x in w if len(x) > 2 and x not in {"jr", "sr"}} or set(w)
+
+
 def official_match(bout: dict, off: dict | None) -> dict:
-    """Compare a bout with the official result recorded for it; returns the bout's certification block."""
+    """Compare a bout with the official results recorded for it; returns the bout's certification block."""
     if not off or not off.get("pages"):
         return {"status": "single-source"}
     pages = [{"name": x["name"], "url": x["url"]} for x in off["pages"]]
-    if not off.get("checked"):
+    checks = off.get("checks") or []
+    if not checks:
         # Found (Boxerbook lists it) but no one has read the page yet: not a second source until it is read.
         return {"status": "official-unchecked", "official": pages}
-    diffs = [k for k in ("date", "result", "method", "round") if off.get(k) is not None and off.get(k) != bout[k]]
-    if off.get("opponent") and fold(off["opponent"]) != fold(bout["opponent"]):
-        diffs.append("opponent")
-    block = {"status": "certified" if not diffs else "conflict", "official": pages}
-    if diffs:
-        block["differs"] = diffs
+    agreed, differs, notes = [], [], []
+    for c in checks:
+        hard, soft = compare(bout, c)
+        (differs if hard else agreed).append({"source": c["source"], **({"differs": hard} if hard else {})})
+        notes += [f"{c['source']}: {n}" for n in soft]
+    block = {"status": "certified" if agreed and not differs else "conflict", "official": pages,
+             "confirmedBy": [a["source"] for a in agreed]}
+    if differs:
+        block["differs"] = differs
+    if notes:
+        block["notes"] = notes
     return block
 
 

@@ -52,3 +52,4 @@ node tests/test-upcoming-merge.cjs
 python3 -m unittest discover -s tests -p 'test_results.py'
 python3 -m unittest discover -s tests -p 'test_fighter_records.py'
 python3 -m unittest discover -s tests -p 'test_upcoming_cards.py'
+python3 -m unittest discover -s tests -p 'test_build_boxing_careers.py'
