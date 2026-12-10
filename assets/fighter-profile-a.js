@@ -224,7 +224,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   }
   const recent=fights.slice(0,5);
   // Record: a newer sourced result moves a roster boxer to the record that result carries (as on the Boxing hub).
-  // "UFC record since 2000" (a fighter who has left the UFC, owner 30 Nov 2026) keeps its own wording.
+  // A departed fighter's "UFC record 2007â€“2021" or "UFC record since 2000" (owner 30 Nov, 9 Dec 2026) keeps its own wording.
   let record=f.record||"",recordLabel=f.basic?"pro record":/^UFC record/i.test(f.recordLabel||"")?f.recordLabel:"pro record";
   let recordSource=f.recordSource||"",recordNote=f.recordNote||"";
   if(!ufc&&!f.basic&&newer&&newer.record&&/^https:\/\//.test(newer.recordSource)){

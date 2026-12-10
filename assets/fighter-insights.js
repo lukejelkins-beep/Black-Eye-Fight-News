@@ -753,6 +753,10 @@
  // profile opens where one exists and the name is unambiguous; otherwise the
  // page is made from that fighter's own stats file and nothing else. These are
  // not added to the Fighters directory, and certify nothing.
+ // A departed fighter whose whole UFC career is held reads "UFC record 2007–2021" (owner, 9 Dec 2026: Demian Maia read
+ // "since 2000"); one who also fought before UFC 28 keeps "UFC record since 2000" (no ufcDebut in the stats file).
+ const departedRecordLabel=d=>{const a=String(d?.ufcDebut||"").slice(0,4),b=String(d?.lastFight||"").slice(0,4);
+  return /^\d{4}$/.test(a)?"UFC record "+a+(/^\d{4}$/.test(b)&&b!==a?"–"+b:""):"UFC record since 2000";};
  const statsProfiles=new Map();
  const STATS_METHOD={ko:"KO",tko:"TKO",ko_tko:"KO/TKO",sub:"Submission",dec:"Decision",draw:"Draw",nc:"No contest",dq:"DQ"};
  function statsProfile(id,ready){
@@ -766,7 +770,7 @@
     // A departed fighter carries the profile slug, so the hero finds the cut-out the photo runner made under it.
     const f={id:"ufc--"+slug,statsSlug:slug,...(d.departed?{slug}:{}),noPortrait:statsNames.get(norm(d.name))!==slug,name:d.name,sport:"MMA",organisation:"UFC",division:d.division||"",credentials:[],
      category:d.champion?"Champion":ranked?"Ranked #"+d.officialRank:d.departed?"Former UFC fighter":"UFC fighter",
-     recordLabel:overallRecords.has(slug)?"Overall record":d.departed?"UFC record since 2000":"UFC record",
+     recordLabel:overallRecords.has(slug)?"Overall record":d.departed?departedRecordLabel(d):"UFC record",
      record:overallRecords.has(slug)?recordText(overallRecords.get(slug)):c.fights?recordText(c):"",
      latest:(d.fights||[]).slice(0,5).map(b=>({date:b.date,opponent:b.opponent,outcome:b.outcome,method:STATS_METHOD[b.method]||""}))};
     statsProfiles.set(slug,f);byId.set(f.id,f);
@@ -1506,7 +1510,7 @@
   const losingSec=losing.length?sec(LOSING,win+" · "+scopeLabel(s.division),losing.map(t=>boardCardHTML(t.id,s,10))):'';
   const stats=Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,allOn()?{...s,window:"career"}:s,10)))).join("");
   const body=allOn()?highsSec+totals+losingSec+stats:
-   moved+sec("Ratings",scopeLabel(s.division)+" · UFC career"+(rw!=="career"?" · the Period menu changes Who moved and the statistics, never the ratings":""),ratingCards)+compareHTML(s)+totals+losingSec+stats;
+   moved+sec("Ratings",scopeLabel(s.division)+" · UFC career",ratingCards)+totals+losingSec+stats;
   const boards=countryGoatBoards(s),pool=countryGoat()?.pools[countryGoatPool(s)];
   const cards=prefix=>Object.entries(boards).filter(([id])=>id.startsWith(prefix))
    .map(([id,board])=>countryGoatCard(s,id,board));
@@ -1544,7 +1548,7 @@
    '</section>';
  }
  // "Who wins?" (owner, 8 Dec 2026: the fight-night card, any two rated fighters past or present, a weight edge across
- // divisions, no percentage) is drawn by assets/who-wins.js into this mount, full width after the Ratings group.
+ // divisions, no percentage) is drawn by assets/who-wins.js into this mount, full width at the foot of the boards.
  function compareHTML(s){
   return '<section class="befn-compare befn-ww" data-who-wins aria-labelledby="ww-h"></section>';
  }
@@ -1594,7 +1598,11 @@
   }
   root.querySelectorAll("[data-board-window]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.boardWindow===boardState.window)));
   if(grid){
-   results.innerHTML=boardGridHTML(boardState)+howHTML("");
+   // "Who wins?" sits at the foot of the page, after the boards and their key (owner, 9 Dec 2026).
+   results.innerHTML=boardGridHTML(boardState)+howHTML("")+compareHTML(boardState);
+   // The Period menu never changes the Ratings, so phones hide it while the Ratings chip is on (owner, 9 Dec 2026:
+   // "Does this date selector actually change any of the results??"). Who moved keeps the window it shows in its heading.
+   root.classList.toggle("is-ratings-on",results.querySelector(".befn-bgroup.is-on")?.dataset.group==="Ratings");
    mountWhoWins(results);
    return;
   }
@@ -2282,7 +2290,7 @@
   const c=stats?.windows?.career,l5=stats?.windows?.last5;
   const ROUNDS_WON_MIN=27;
   const keyNumbers=[];
-  if(c?.fights)keyNumbers.push({value:recordText(c),label:stats?.departed?"UFC record since 2000":"UFC record"});
+  if(c?.fights)keyNumbers.push({value:recordText(c),label:stats?.departed?departedRecordLabel(stats):"UFC record"});
   if(c?.W&&Number.isFinite(c.finishRate))keyNumbers.push({value:Math.round(c.finishRate*100)+"%",label:"Finish rate"});
   const l5ko=["ko","tko","ko_tko"].map(k=>l5?.winsBy?.[k]).filter(Number.isInteger);
   if(l5?.fights>=3&&Number.isInteger(l5.winsBy?.ko))keyNumbers.push({value:String(l5ko.reduce((a,b)=>a+b,0)),label:"KO/TKO wins in last "+l5.fights});

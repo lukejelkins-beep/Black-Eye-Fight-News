@@ -49,11 +49,8 @@ test("the Top 10s grid leads with ratings and folds Finishing and Pace into one 
  const html=b.boardGridHTML({metric:"overall",window:"l36",division:"all"});
  const heads=[...html.matchAll(/<div class="befn-bgroup-head"><h3>([^<]+)</g)].map(m=>m[1]);
  assert.deepEqual(heads,["Ratings","Striking","Finishing and pace"]);
- // "Who wins?" (owner, 8 Dec 2026) is its own full-width section after the Ratings group, drawn by assets/who-wins.js.
- const mount=html.indexOf('data-who-wins');
- assert.ok(mount>html.indexOf('">Form</h4>'),"Who wins? follows the rating cards");
- assert.ok(mount<html.indexOf('<h3>Striking</h3>'),"and comes before the statistics groups");
- assert.equal(html.indexOf('befn-compare'),html.indexOf('<section class="befn-compare befn-ww" data-who-wins')+16,"no longer a card in the Ratings grid");
+ // "Who wins?" (owner, 9 Dec 2026) moved to the foot of the page: showBoard adds it after the boards and their key.
+ assert.equal(html.indexOf('data-who-wins'),-1,"Who wins? is not inside the board groups");
 });
 test("Top 15 rows write the move out: UFC #5 → Form #1, arrow only when it differs by 3 or more",()=>{
  const start=hub.indexOf(" function ladderRow(f){"),end=hub.indexOf(" function render(mount){");

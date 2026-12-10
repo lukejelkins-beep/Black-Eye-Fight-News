@@ -3,7 +3,7 @@
    basho, or an archive file shaped like it). Pure functions; tests replay a finished basho day by day.
    Rules: a win is "win" or "fusen win"; a loss is "loss", "fusen loss" or "absent" (absences count
    against a wrestler in the race). Only Makuuchi is used for the race, upsets and kinboshi. */
-import { rows, tierOf, isMakuuchi, position, shortRank, bashoName } from './sumo-home-data.mjs';
+import { rows, tierOf, isMakuuchi, position, shortRank, bashoName } from './sumo-home-data.mjs?v=20261124-banzuke2';
 
 const WIN = new Set(['win', 'fusen win']);
 const LOSS = new Set(['loss', 'fusen loss', 'absent']);

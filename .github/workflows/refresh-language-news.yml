@@ -33,7 +33,7 @@ jobs:
       DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY || secrets.DEEP_API_KEY }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python -m unittest tests/test_language_news.py tests/test_news_dedupe.py

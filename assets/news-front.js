@@ -79,7 +79,7 @@
   /* Sumo (owner, 3 Dec 2026): a translated story naming a current rikishi shows his approved JSA head crop
      (assets/sumo-news-photos.js decides who is named and checks the file); the lead shows his cut-out. */
   const SUMO_HEAD = /^assets\/sumo-photos\/head\/[a-zA-Z0-9_-]+\.webp$/;
-  const SUMO_CUTOUT = /^assets\/sumo-photos\/cutout\/[a-zA-Z0-9_-]+\.webp$/;
+  const SUMO_CUTOUT = /^assets\/sumo-photos\/(?:cutout\/[a-zA-Z0-9_-]+|arena-cutout\/[a-z0-9-]+)\.webp$/;
   function sumoHead(a) {
     const u = a && a.sumoPhoto && a.sumoPhoto.head;
     return typeof u === 'string' && SUMO_HEAD.test(u) && !failed.has(u) ? u : '';

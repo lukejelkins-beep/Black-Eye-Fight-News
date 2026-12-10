@@ -3,10 +3,10 @@
    with the saved data/sumo/predictor.json. h = { e, head(id), cutout(id), known(id) } as for the Sumo home. */
 import { nextMorning, pickWith, power } from './sumo-predict.mjs?v=20261128-log1';
 import { face, who, head } from './sumo-home.mjs?v=20261206-arena2';
-import { position, isMakuuchi, tierOf, shortRank, plainRank, rows } from './sumo-home-data.mjs?v=20261124-review1';
+import { position, isMakuuchi, tierOf, shortRank, plainRank, rows } from './sumo-home-data.mjs?v=20261124-banzuke2';
 import { completedDay, through } from './sumo-live-data.mjs?v=20261124-live1';
 import { summary as logSummary } from './sumo-prediction-log.mjs?v=20261128-log1';
-import { bashoName } from './sumo-home-data.mjs?v=20261124-review1';
+import { bashoName } from './sumo-home-data.mjs?v=20261124-banzuke2';
 
 const pct = p => Math.round(p * 100) + '%';
 

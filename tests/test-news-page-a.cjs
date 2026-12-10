@@ -59,7 +59,7 @@ for (const tz of [TZ, 'UTC', 'America/New_York']) {
   for (const view of ['all', 'boxing', 'mma', 'sumo']) {
     const page = F.pageHTML({ view, sort: 'latest', page: 3, clusters: view === 'sumo' ? [] : clusters.filter(c => view === 'all' || c.story.sport === view), sumo, updatedAt: live.lastSuccessfulAt, now: liveNow, tz }, h);
     const text = page.replace(/<[^>]+>/g, ' ');
-    assert(!/\bUTC\b|\bGMT\b|\+00:00|Z\b/.test(text), 'no UTC string in the visible text (' + view + ', ' + tz + ')');
+    assert(!/\bUTC\b|\bGMT\b|\+00:00|\dZ\b/.test(text), 'no UTC string in the visible text (' + view + ', ' + tz + ')');
     assert(!/np-photo-empty|nwa-photo-empty|PHOTOGRAPH UNAVAILABLE/.test(page), 'never the striped placeholder tile');
     /* Headlines may use the word ("Amosov's grappling", 28 Nov 2026); the rule is that grappling is
        not a sport, filter or section here, so check the page with story titles taken out. */

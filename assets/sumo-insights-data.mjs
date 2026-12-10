@@ -2,7 +2,7 @@
    archive (data/sumo/basho-archive), the rank history, the roster and the head-to-head summary.
    Pure functions; tests run them on the saved data. Every figure is a count over those files, and
    each section states its rule. */
-import { tierOf, isSanyaku, isMakuuchi, position, kinboshi, rows as detailRows, bashoName } from './sumo-home-data.mjs';
+import { tierOf, isSanyaku, isMakuuchi, position, kinboshi, rows as detailRows, bashoName } from './sumo-home-data.mjs?v=20261124-banzuke2';
 
 /* One basho as { bashoId, rows } with rows { rikishiID, shikonaEn, rank, wins, losses, absences, record }. */
 export const fromArchive = f => ({ bashoId: f.bashoId, yusho: f.yusho || [], rows: Object.values(f.banzuke || {}).flatMap(b => b.rows || []) });

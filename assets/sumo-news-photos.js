@@ -17,6 +17,7 @@
 
   const RANKS = ['横綱', '大関', '関脇', '小結', '前頭', '十両', '幕下', '三役'];
   const CUTOUT = /^assets\/sumo-photos\/cutout\/[a-zA-Z0-9_-]+\.webp$/;
+  const ARENA = /^assets\/sumo-photos\/arena-cutout\/[a-z0-9-]+\.webp$/;
   const HEAD = /^assets\/sumo-photos\/head\/[a-zA-Z0-9_-]+\.webp$/;
   const flat = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -30,7 +31,15 @@
     return d && p && p.approved === true && d.sourceSha256 === p.sha256 && re.test(String(d.path || '')) ? d.path : '';
   }
 
-  /* registers: {roster (rikishi-index.json), photos, cutouts, heads (each file's bySourceId)}. */
+  /* A cleared full-body cut-out from a Commons arena photograph (data/sumo/arena-cutouts.json, owner 9 Dec 2026),
+     the same checks as arenaCutout in sumo.js. It is preferred to the JSA studio cut-out. */
+  function arena(map, id) {
+    const a = map && map[id];
+    return a && a.approved === true && ARENA.test(String(a.path || '')) && a.credit && a.license &&
+      /^https:\/\/commons\.wikimedia\.org\//.test(String(a.sourceUrl || '')) && /^[0-9a-f]{64}$/.test(String(a.originalSha256 || '')) ? a.path : '';
+  }
+
+  /* registers: {roster (rikishi-index.json), photos, cutouts, heads (each file's bySourceId), arena (optional)}. */
   function buildIndex(reg) {
     const r = reg || {};
     const list = r.roster && Array.isArray(r.roster.rikishi) ? r.roster.rikishi : [];
@@ -38,7 +47,7 @@
     list.forEach(w => {
       const kanji = ringKanji(w && w.shikonaJp), id = String(w && w.sourceId);
       if (!w || !w.shikonaEn || kanji.length < 2) return;
-      const cutout = verified(r.cutouts, r.photos, id, CUTOUT), head = verified(r.heads, r.photos, id, HEAD);
+      const cutout = arena(r.arena, id) || verified(r.cutouts, r.photos, id, CUTOUT), head = verified(r.heads, r.photos, id, HEAD);
       if (!cutout && !head) return;
       out.push({ kanji, name: w.shikonaEn, id: Number(w.sourceId), cutout, head });
     });
