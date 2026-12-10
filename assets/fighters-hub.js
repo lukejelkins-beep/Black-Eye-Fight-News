@@ -341,6 +341,19 @@
    "</dl><p>BEFN data of "+esc(dateText(d.asOf))+(d.rankingDate?" · UFC ranks of "+esc(dateText(d.rankingDate)):"")+".</p></details>";
  }
 
+ // Finishes (owner, 8 Dec 2026: clips "across the site", hub included): the latest BEFN clip of each fighter the hub
+ // already features (champions, Hottest, On fire, Rising, Breakout), newest first, as a swipe rail on a dark band.
+ function finishesHTML(o){
+  const K=window.BEFNKoClips;if(!K||!K.all().length)return "";
+  const champs=Object.values(st.data.fighters).filter(f=>f.champion&&f.women===(st.sex==="women"));
+  const want=new Set([...champs,...o.podium,...o.fire,...o.rising,...o.breakout].map(f=>f.slug));
+  const seen=new Set(),pick=[];
+  for(const c of K.all()){if(!want.has(c.winnerSlug)||seen.has(c.winnerSlug))continue;seen.add(c.winnerSlug);pick.push(c);if(pick.length>=10)break;}
+  if(pick.length<2)return "";
+  return '<section class="fh-sec fh-clips" id="fh-s-clips">'+head("Their finishes")+'<div class="fh-cliprail">'+
+   pick.map(c=>'<div class="fh-clip">'+K.html(c,{credit:false})+"</div>").join("")+"</div></section>";
+ }
+
  function render(mount){
   const d=st.data;
   if(!d){mount.innerHTML='<p class="fh-note">'+(st.loading?"Loading Form…":"Form data is unavailable right now.")+"</p>";return;}
@@ -364,14 +377,15 @@
    // Each fighter once on the page (owner, 8 Dec 2026: "duplication in many places"): Hottest, then On fire, Rising,
    // Breakout skip anyone an earlier section already shows.
    {const seen=new Set();for(const k of ["podium","fire","rising","breakout"]){o[k]=(o[k]||[]).filter(f=>!seen.has(f.slug));o[k].forEach(f=>seen.add(f.slug));}}
+   const clipsH=finishesHTML(o);o.clipsN=clipsH?1:0;
    // Pinned jump row (owner, 7 Dec 2026, mixed layout A + C): one tap to any section; it stays under the top bar.
-   const jumps=[["champs","Champions",1],["hot","Hottest",o.podium.length],["rvf","Rank vs form",o.ahead.length+o.behind.length],["fire","On fire",o.fire.length],
+   const jumps=[["champs","Champions",1],["hot","Hottest",o.podium.length],["rvf","Rank vs form",o.ahead.length+o.behind.length],["clips","Finishes",o.clipsN],["fire","On fire",o.fire.length],
     ["rising","Rising",o.rising.length],["breakout","Breakout",o.breakout.length],["slip","Slipping",o.slipping.length],["pulse","Divisions",o.pulse.length]].filter(j=>j[2]);
    h+='<nav class="fh-jump" aria-label="Jump to a section"><div class="fh-jumprow">'+jumps.map((j,i)=>'<button type="button" data-fh-jump="'+j[0]+'"'+(i?"":' aria-current="true"')+">"+j[1]+"</button>").join("")+"</div></nav>";
    // The UFC champions (owner, 3 Dec 2026: moved here from Analysis), now a rail of full-body cut-outs.
    h+=champsHTML();
    h+=podiumHTML(o.podium)+'<div class="fh-grid-a">'+rankVsFormHTML(o.ahead,o.behind)+"</div>"+
-    fireHTML(o.fire)+'<div class="fh-grid-b">'+risingHTML(o.rising)+breakoutHTML(o.breakout)+"</div>"+
+    clipsH+fireHTML(o.fire)+'<div class="fh-grid-b">'+risingHTML(o.rising)+breakoutHTML(o.breakout)+"</div>"+
     slippingHTML(o.slipping)+pulseHTML(o.pulse);
   }else h+=divisionHTML(st.view);
   h+=howHTML(d);
@@ -438,7 +452,8 @@
    fetch("data/ufc-champion-photo-register.json").then(r=>r.ok?r.json():null).catch(()=>null),
    window.BEFNCutoutFit?window.BEFNCutoutFit.load():null,window.BEFNCutoutStd?window.BEFNCutoutStd.load():null,
    fetch("data/fullbody-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null),
-   fetch("data/ufc-action-photo-register.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([f,c,b,,,fb,ap])=>{
+   fetch("data/ufc-action-photo-register.json").then(r=>r.ok?r.json():null).catch(()=>null),
+   window.BEFNKoClips?window.BEFNKoClips.load():null]).then(([f,c,b,,,fb,ap])=>{
    st.act=(ap&&ap.photos)||{};
    st.fb=new Set(Object.entries(fb?.cutouts||{}).filter(([k,v])=>v&&v.ok!==false&&/^[a-z0-9-]+$/.test(k)).map(([k])=>k));
    st.loading=false;st.data=f&&f.fighters?f:null;st.cuts=c?.cutouts||{};
