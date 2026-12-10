@@ -29,7 +29,7 @@ UA = "BEFN punch-stats (personal fan site; permission held)"
 SLUG_RE = re.compile(r"compubox|-(ud|md|sd|ko|tko|rtd|td|dq)\d{1,2}-")
 PREVIEW_RE = re.compile(r"historical|review|comparison|preview|by-numbers|plus-?minus|leaders|ratings|compares")
 FRAC = re.compile(r"^(\d{1,3}/\d{1,3}|-/-)$")
-FINAL = re.compile(r"(\d{1,4})\s*\(\s*(\d{1,4})\s*\)\s*/\s*(\d{1,4})")
+FINAL = re.compile(r"(\d{1,4})\s*\(\s*(\d{1,4})\s*\)?\s*/\s*(\d{1,4})")
 HEAD = re.compile(rf"\b([A-Z][A-Z .'\-]+?) ({cbx.METHODS}) (\d{{1,2}}) ([A-Z][A-Z .'\-]+)$")
 DATE = re.compile(r"(\d\d)/(\d\d)/(\d\d)\s*-\s*(.+)")
 
@@ -67,19 +67,59 @@ def report_image(slug):
     return (cands[0] if cands else None), (html.unescape(title.group(1)).strip() if title else "")
 
 
-def ocr_lines(img_bytes):
+def _tess(img, psm=7, chars=None):
     with tempfile.TemporaryDirectory() as d:
-        src = Path(d) / "in.img"; src.write_bytes(img_bytes)
-        big = Path(d) / "big.png"
-        subprocess.run(["convert", str(src), "-colorspace", "Gray", "-resize", "300%", "-sharpen", "0x1", str(big)], check=True)
-        tsv = subprocess.run(["tesseract", str(big), "-", "--psm", "6", "tsv"], capture_output=True, text=True, check=True).stdout
-    lines = {}
-    for row in tsv.splitlines()[1:]:
-        f = row.split("\t")
-        if len(f) < 12 or not f[11].strip(): continue
-        key = (int(f[2]), int(f[3]), int(f[4]))
-        lines.setdefault(key, []).append((int(f[6]), f[11].strip()))
-    return [[w for _, w in sorted(v)] for _, v in sorted(lines.items())]
+        f = Path(d) / "c.png"; img.save(f)
+        cmd = ["tesseract", str(f), "-", "--psm", str(psm)]
+        if chars: cmd += ["-c", f"tessedit_char_whitelist={chars}"]
+        return subprocess.run(cmd, capture_output=True, text=True).stdout.strip()
+
+
+def _runs(mask):
+    """[(start, end)] of consecutive True values."""
+    out, start = [], None
+    for i, v in enumerate(list(mask) + [False]):
+        if v and start is None: start = i
+        if not v and start is not None: out.append((start, i)); start = None
+    return out
+
+
+NUMS = "0123456789/-().%"
+
+
+def ocr_lines(img_bytes):
+    """Read the report table cell by cell: text rows from dark-pixel bands, cells from the white grid lines."""
+    from PIL import Image, ImageOps
+    import numpy as np
+    im = Image.open(__import__("io").BytesIO(img_bytes)).convert("L")
+    g = np.asarray(im).astype(int)
+    h, w = g.shape
+    dark = g < 110
+    bands = [(y0, y1) for y0, y1 in _runs(dark.sum(axis=1) > 2) if y1 - y0 >= 5]
+    lines = []
+    for y0, y1 in bands:
+        y0p, y1p = max(0, y0 - 3), min(h, y1 + 3)
+        band = g[y0p:y1p]
+        white_cols = (band >= 248).mean(axis=0) >= 0.95
+        seps = _runs(white_cols)
+        cells = [(a[1], b[0]) for a, b in zip(seps, seps[1:]) if b[0] - a[1] > 6]
+        cells = [(x0, x1) for x0, x1 in cells if dark[y0:y1, x0:x1].any()] if len(cells) >= 4 else []
+        if not cells:  # free text line (headline, date): read whole
+            crop = im.crop((0, y0p, w, y1p)); crop = crop.resize((crop.width * 3, crop.height * 3))
+            t = _tess(ImageOps.autocontrast(crop), 7)
+            if t: lines.append(t.split())
+            continue
+        words = []
+        for x0, x1 in cells:
+            crop = im.crop((x0, y0p, x1, y1p)); crop = crop.resize((crop.width * 4, crop.height * 4))
+            crop = crop.point(lambda v: 0 if v < 150 else 255)
+            crop = ImageOps.expand(crop, border=20, fill=255)
+            t = _tess(crop, 7, NUMS)
+            if not re.search(r"\d", t):
+                t = _tess(crop, 7, "ABCDEFGHIJKLMNOPQRSTUVWXYZ'-. ")
+            words.append(t.replace(" ", "") if re.search(r"\d", t) else t.strip())
+        lines.append([x for x in words if x])
+    return lines
 
 
 def rebuild(lines):
@@ -90,14 +130,29 @@ def rebuild(lines):
     if not head or not date: raise ValueError("no headline or date line in the image")
     frac_rows, finals = [], []
     for l in lines:
-        fr = [w for w in l if FRAC.match(w)]
-        label = " ".join(w for w in l if re.fullmatch(r"[A-Z][A-Z'\-.]+", w))
-        if len(fr) >= 4: frac_rows.append((label, fr))
-        f = FINAL.findall(" ".join(l))
-        if len(f) == 3: finals.append((label, f))
+        if not l: continue
+        lab = l[0] if re.fullmatch(r"[A-Z][A-Z'\-. ]+", l[0]) else ""
+        cells = l[1:] if lab else l
+        f = FINAL.findall(" ".join(cells))
+        if len(f) == 3 and len(cells) <= 4: finals.append((lab, f)); continue
+        if len(cells) >= 4 and sum(bool(FRAC.match(c)) for c in cells) * 2 >= len(cells):
+            frac_rows.append((lab, [c if FRAC.match(c) else None for c in cells]))
     if len(frac_rows) != 6 or len(finals) != 2: raise ValueError(f"found {len(frac_rows)} round rows and {len(finals)} total rows")
     n = len(frac_rows[0][1])
     if any(len(r[1]) != n for r in frac_rows): raise ValueError("round rows differ in length")
+    # One unreadable cell per round and boxer is rebuilt from the others: total = jabs + power, always.
+    for side in (0, 1):
+        T, J, P = (frac_rows[2 * k + side][1] for k in range(3))
+        for i in range(n):
+            vals = [T[i], J[i], P[i]]
+            if vals.count(None) == 1:
+                known = [tuple(map(int, v.split("/"))) if v != "-/-" else None for v in vals if v is not None]
+                if any(k is None for k in known): raise ValueError(f"round {i+1}: cannot rebuild next to an empty cell")
+                if T[i] is None: T[i] = f"{known[0][0]+known[1][0]}/{known[0][1]+known[1][1]}"
+                elif J[i] is None: J[i] = f"{known[0][0]-known[1][0]}/{known[0][1]-known[1][1]}"
+                else: P[i] = f"{known[0][0]-known[1][0]}/{known[0][1]-known[1][1]}"
+            elif vals.count(None) > 1:
+                raise ValueError(f"round {i+1}: more than one unreadable cell")
     a = frac_rows[0][0] or finals[0][0]; b = frac_rows[1][0] or finals[1][0]
     if not a or not b: raise ValueError("corner names not read")
     parts = [f"{head.group(1).strip()} {head.group(2)} {head.group(3)} {head.group(4).strip()}",
