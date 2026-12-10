@@ -78,8 +78,11 @@ export function recordSummary(record, division = 'Makuuchi') {
   const out = { win: 0, loss: 0, absence: lower ? null : 0, noBout: 0, pending: 0, completed: 0 };
   for (const item of data) {
     const result = String(item?.result ?? '').toLowerCase();
-    if (result === 'win') { out.win++; out.completed++; }
-    else if (result === 'loss') { out.loss++; out.completed++; }
+    // A fusen (forfeit) counts in the official record: "fusen win" is a win
+    // and "fusen loss" a loss (JSA hoshitori, sumodb). Leaving them out made
+    // records sum to 14 (Kinbozan 10-4 instead of 11-4, Nov 2026).
+    if (result === 'win' || result === 'fusen win') { out.win++; out.completed++; }
+    else if (result === 'loss' || result === 'fusen loss') { out.loss++; out.completed++; }
     else if (result === 'absent' || result === 'absence' || result === 'kyujo') {
       if (lower) out.noBout++;
       else out.absence++;
