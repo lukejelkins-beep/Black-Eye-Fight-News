@@ -510,8 +510,8 @@ const sumoNews={index:null,started:false};
 function loadSumoNewsPhotos(){
  if(sumoNews.started||!window.BEFNSumoNewsPhotos)return;sumoNews.started=true;
  const get=f=>fetch('data/sumo/'+f).then(r=>r.ok?r.json():null).catch(()=>null);
- Promise.all([get('rikishi-index.json'),get('approved-photos.json'),get('cutouts.json'),get('heads.json')]).then(([roster,photos,cutouts,heads])=>{
-  sumoNews.index=window.BEFNSumoNewsPhotos.buildIndex({roster,photos:photos&&photos.bySourceId,cutouts:cutouts&&cutouts.bySourceId,heads:heads&&heads.bySourceId});
+ Promise.all([get('rikishi-index.json'),get('approved-photos.json'),get('cutouts.json'),get('heads.json'),get('arena-cutouts.json')]).then(([roster,photos,cutouts,heads,arena])=>{
+  sumoNews.index=window.BEFNSumoNewsPhotos.buildIndex({roster,photos:photos&&photos.bySourceId,cutouts:cutouts&&cutouts.bySourceId,heads:heads&&heads.bySourceId,arena:arena&&arena.bySourceId});
   const t=document.getElementById('main');
   if(sumoNews.index.length&&t&&location.hash==='#news/sumo'&&t.querySelector('.nwa')&&!t.querySelector('.nwa [aria-expanded="true"]')){const y=scrollY;t.innerHTML=renderHome();scrollTo(0,y);}
  });
