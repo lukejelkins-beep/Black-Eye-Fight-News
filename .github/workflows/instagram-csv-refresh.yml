@@ -1,0 +1,62 @@
+name: Instagram CSV refresh (auto-merge)
+# Owner decision, 10 Dec 2026 ("Auto-merge CSV-only refreshes"): a standing exception to "Merge N" for ONE file,
+# data/instagram/instagram-embeds.csv. The owner's Mac (scripts/mac/befn-instagram-refresh.sh, launchd) pushes each new
+# Muse export as a single commit on an intake/instagram-csv-* branch. This job checks that the commit changes only that
+# file and passes scripts/check-instagram-refresh.mjs, commits the file to main, starts the release-readiness check so
+# Render deploys it, and deletes the intake branch. Anything else is refused and left on the branch for a person.
+on:
+  push:
+    branches: ['intake/instagram-csv-*']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: instagram-csv-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Check the refresh
+        run: |
+          set -euo pipefail
+          node --test tests/test-instagram-embeds.mjs
+          changed=$(git diff --name-only HEAD~1 HEAD)
+          parents=$(git rev-list --parents -n1 HEAD | wc -w)
+          if [ "$changed" != "data/instagram/instagram-embeds.csv" ] || [ "$parents" != 2 ]; then
+            echo "Refused: the intake commit must change only data/instagram/instagram-embeds.csv. It changed: $changed"; exit 1
+          fi
+          cp data/instagram/instagram-embeds.csv "$RUNNER_TEMP/new.csv"
+          git fetch -q --depth=1 origin main
+          git show origin/main:data/instagram/instagram-embeds.csv > "$RUNNER_TEMP/main.csv" 2>/dev/null || : > "$RUNNER_TEMP/main.csv"
+          node scripts/check-instagram-refresh.mjs "$RUNNER_TEMP/new.csv" "$RUNNER_TEMP/main.csv"
+      - name: Commit to main and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch -q --depth=1 origin main
+            git checkout -q -f -B refresh origin/main
+            cp "$RUNNER_TEMP/new.csv" data/instagram/instagram-embeds.csv
+            git add data/instagram/instagram-embeds.csv
+            if git diff --cached --quiet; then echo 'Main already has this CSV'; break; fi
+            git commit -q -m "Refresh Instagram posts and reels from Muse ($BRANCH)"
+            if git push -q origin HEAD:main; then
+              gh workflow run befn-release-readiness.yml --ref main
+              break
+            fi
+            [ "$attempt" -lt 3 ] || exit 1
+          done
+          git push -q origin --delete "$BRANCH"

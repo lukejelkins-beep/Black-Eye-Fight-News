@@ -8,6 +8,7 @@ this file only says where each thing is. Last updated 2026-12-05.
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
+| Instagram on profiles | Profile Instagram tab: the fighter's latest post and reel through Instagram's own embed, from the owner's Muse CSV (130 followed fighters, snapshot 9 Dec) | Build turns data/instagram/instagram-embeds.csv into the profile data; also on Fight Talk; Muse refreshes reach main automatically (owner's standing exception, CSV only) once the Mac job is installed. |
 | #758 | UFC cards: Spivac vs Pinto off UFC Riyadh (5 Dec); Christopher Ewert replaces the injured Baisangur Susurkaev against Damian Pinas at UFC 335 (12 Dec) | Time-sensitive: Riyadh is 5 Dec. |
 | #759 | "Time controlled by opponents" shown once, under Losing records (owner: "Keep Losing records only") | Values unchanged; Totals keeps 8 boards. |
 | #760 | This roadmap update | Docs only. |

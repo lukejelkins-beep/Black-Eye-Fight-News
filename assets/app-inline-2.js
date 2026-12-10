@@ -935,9 +935,10 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
 });
 
 
-const liveTalk={updatedAt:null,posts:[],primaryPosts:[],embedPosts:[],paidXPosts:[],paidXCheckedAt:null,embedCheckedAt:null,selected:[],checkedAt:null,platformStatus:[],directory:[],directoryCounts:null,loading:false,lastAttempt:0,error:''};
+const liveTalk={updatedAt:null,posts:[],followPosts:[],primaryPosts:[],embedPosts:[],paidXPosts:[],paidXCheckedAt:null,embedCheckedAt:null,selected:[],checkedAt:null,platformStatus:[],directory:[],directoryCounts:null,loading:false,lastAttempt:0,error:''};
 function rebuildTalkPosts(){
- liveTalk.posts=[...liveTalk.primaryPosts,...liveTalk.paidXPosts,...liveTalk.embedPosts];
+ // followPosts: fighters' latest Instagram post and reel (assets/fighter-instagram.js, owner 10 Dec 2026).
+ liveTalk.posts=[...liveTalk.primaryPosts,...liveTalk.paidXPosts,...liveTalk.embedPosts,...liveTalk.followPosts];
  // A platform's account API can be unavailable while authentic original
  // source-linked post embeds are still available.
  for(const platform of new Set(liveTalk.embedPosts.map(p=>p.platform))){
@@ -984,6 +985,7 @@ async function loadLiveTalk(){
   })))}
   catch{return null}
  };
+ const follows=window.BEFNInstagram?window.BEFNInstagram.load():null;
  const remoteFeed=read(root+feed);
  const remoteEmbeds=read(root+embeds);
  const remoteXApiFeed=read(root+xApiFeed);
@@ -1013,6 +1015,11 @@ async function loadLiveTalk(){
  if(originalXApi?.posts?.length){
   liveTalk.paidXPosts=originalXApi.posts;
   liveTalk.paidXCheckedAt=originalXApi.checkedAt||originalXApi.attemptedAt;
+ }
+ if(window.BEFNInstagram){
+  // Built from data/instagram/instagram-embeds.csv at deploy time, so only the site copy exists (no GitHub raw fallback).
+  await follows;
+  liveTalk.followPosts=window.BEFNInstagram.talkPosts(window.BEFNInstagram._data.fighters);
  }
  rebuildTalkPosts();
  if(selected)liveTalk.selected=selected.posts;

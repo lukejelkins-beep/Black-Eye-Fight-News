@@ -551,12 +551,13 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
   if(m.fights.length<=1)return "";
   return '<section class="befn-pa-sec"><h3>'+(m.basic?'Fights BEFN holds':'Recent results')+'</h3><ul class="befn-pa-fights is-full">'+m.fights.map(r=>fightRow(r,h,true)).join("")+'</ul></section>';
  }
- const TABS=[["overview","Overview"],["fights","Fights"],["stats","Stats"],["news","News"]];
+ // Instagram (owner, 9 Dec 2026): the latest post and reel, drawn into its slot by assets/fighter-instagram.js; no item, no tab.
+ const TABS=[["overview","Overview"],["fights","Fights"],["stats","Stats"],["news","News"],["instagram","Instagram"]];
  // The whole dialog body. h: {portrait, src, news, newsOne, belts, reign}.
  function shellHTML(f,m,h){
   const panels={overview:overviewPanelHTML(m,h),fights:fightsPanelHTML(m,h),
    stats:(m.ufc||!m.basic?'<div data-pa-build>'+buildHTML(m)+'</div><div class="befn-pa-deep" data-pa-deep="stats"></div>':""),
-   news:h.news||""};
+   news:h.news||"",instagram:'<div data-befn-ig-slot></div>'};
   return '<div class="befn-pro befn-pa" data-pa-kind="'+esc(m.kind)+'" data-pa-id="'+esc(f.id)+'">'+
    '<div class="befn-pro-bar befn-pa-bar"><button type="button" class="befn-pro-back befn-pa-back" data-close-fighter>‚Üê Back</button>'+
    '<span class="befn-pro-crumb befn-pa-crumb">'+esc(m.crumb)+'</span>'+
@@ -754,6 +755,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" ¬
   absorb(dialog,m.about);
   if(root.BEFNFinishClips)root.BEFNFinishClips.decorate(dialog);
   if(root.BEFNKoClips)root.BEFNKoClips.decorateProfile(dialog);
+  if(root.BEFNInstagram)root.BEFNInstagram.decorate(dialog,m);
   tabsVisible(pa);
   select(pa,dialog.dataset.paTab||"overview",false);
  }
