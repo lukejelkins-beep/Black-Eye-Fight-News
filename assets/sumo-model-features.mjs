@@ -4,7 +4,7 @@
    fit and test the model; the browser runs the same code from a saved snapshot to rate live bouts.
    Pure JavaScript, no DOM. Rows are banzuke rows: { rikishiID, rank, record: [{ result, opponentID, kimarite }] x15 }.
    Results: win, loss, fusen win, fusen loss, absent, '' (no bout that day, lower divisions). */
-import { position } from './sumo-home-data.mjs';
+import { position } from './sumo-home-data.mjs?v=20261124-banzuke2';
 
 const LN10 = Math.log(10);
 const sig = x => 1 / (1 + Math.exp(-x));

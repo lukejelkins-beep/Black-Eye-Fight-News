@@ -7,7 +7,7 @@
    Weights are fitted by scripts/sumo-build-model.mjs on 2003-2024 and tested on 2025-2026
    (data/sumo/predictor.json, method in docs/sumo-predictor.md). Pure functions, no DOM.
    Side a is always the higher-ranked man. Fusen bouts and absences are never rated. */
-import { position, rows } from './sumo-home-data.mjs';
+import { position, rows } from './sumo-home-data.mjs?v=20261124-banzuke2';
 import { SumoReplay } from './sumo-model-features.mjs';
 
 export const sigmoid = x => 1 / (1 + Math.exp(-x));

@@ -1,7 +1,7 @@
 /* BEFN Sumo Insights page (sumo.html#insights) and the Sumo home teaser.
    Renders sumo-insights-data.mjs. h = { e, head(id), cutout(id), known(id) }. */
 import { face, who, head } from './sumo-home.mjs?v=20261206-arena2';
-import { shortRank, plainRank, bashoName } from './sumo-home-data.mjs?v=20261124-insights1';
+import { shortRank, plainRank, bashoName } from './sumo-home-data.mjs?v=20261124-banzuke2';
 import { OZEKI_BAR, GIANT_GAP } from './sumo-insights-data.mjs?v=20261124-size1';
 
 const photo = (h, id, cls) => { const src = h.cutout(id); return src ? '<img class="' + cls + '" src="' + h.e(src) + '" alt="" loading="lazy">' : '<span class="' + cls + ' is-empty" aria-hidden="true">相</span>'; };

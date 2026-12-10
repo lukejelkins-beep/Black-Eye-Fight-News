@@ -28,7 +28,7 @@ import { renderInsights, insightsTeaser } from './sumo-insights.mjs?v=20261128-b
 import { powerGaps } from './sumo-storylines.mjs?v=20261128-brief1';
 import { completedDay, recap as liveRecap, asOfDay } from './sumo-live-data.mjs?v=20261124-live1';
 import { renderLiveHome, dayByDay } from './sumo-live.mjs?v=20261128-brief1';
-import { asDetails } from './sumo-review-data.mjs?v=20261124-live1';
+import { asDetails } from './sumo-review-data.mjs?v=20261124-review1';
 import { KIMARITE, renderKimariteGallery, hydrateKimariteGallery, linkKimariteMentions, setKimariteMediaManifest } from './sumo-kimarite-gallery.mjs?v=20261117-inline-gifs-v4';
 
 const ROOT = document.querySelector('#sumo-main');
@@ -2077,7 +2077,11 @@ window.addEventListener('hashchange',()=>{
   }else window.scrollTo({top:0,behavior:'instant'});
 });
 async function loadJson(url){
-  const response=await fetch(url,{cache:'no-cache'});
+  // sumo.html starts the first-screen data requests before this module and its imports arrive
+  // (owner, 9 Dec 2026: Sumo loaded slowly on phones). Each early request is used once.
+  const early=window.SUMO_EARLY_DATA?.[url];
+  if(early)delete window.SUMO_EARLY_DATA[url];
+  const response=await (early||fetch(url,{cache:'no-cache'}));
   if(!response.ok)throw new Error('Cached Sumo data returned HTTP '+response.status);
   return response.json();
 }
@@ -2114,22 +2118,32 @@ async function loadCompleteH2h(){
 }
 async function init(){
   try {
-    const [roster,details,styles,photos,careerHistory,h2hSummary,readiness,divisionStats,kimariteMedia]=await Promise.all([loadJson('data/sumo/rikishi-index.json'),loadJson('data/sumo/preview-details.json'),loadJson('data/sumo/official-style-evidence.json'),loadJson('data/sumo/approved-photos.json'),loadJson('data/sumo/career-history.json'),
-      loadJson('data/sumo/research-h2h-summary.json').catch(()=>null),loadJson('data/sumo/api-trusted-status.json'),
-      loadJson('data/sumo/division-stats.json').catch(()=>null),loadJson('data/sumo/kimarite-media.json').catch(()=>null)]);
-    // Optional cut-out derivatives; the page works without them.
-    STATE.cutouts=(await loadJson('data/sumo/cutouts.json').catch(()=>null))?.bySourceId||null;
-    STATE.heads=(await loadJson('data/sumo/heads.json').catch(()=>null))?.bySourceId||null;
-    // Optional full-body cut-outs from cleared Commons arena photographs (owner, 9 Dec 2026).
-    STATE.arena=(await loadJson('data/sumo/arena-cutouts.json').catch(()=>null))?.bySourceId||null;
-    // Optional full-body arena photographs for the Overview hero and brief tiles (owner, 6 Dec 2026).
-    STATE.action=(await loadJson('data/sumo/action-photos.json').catch(()=>null))?.bySourceId||null;
-    // Optional landmark cut-outs (top-left of the profile hero); the page works without them.
-    STATE.landmarks=(await loadJson('data/sumo/landmarks.json').catch(()=>null))?.byCountry||null;
-    // Verified family links for the home page's fact of the basho; the page works without them.
-    STATE.editorial=await loadJson('data/sumo/fun-facts-editorial.json').catch(()=>null);
-    // Publication dates for the next banzuke (Sumo home countdown); the page works without them.
-    RELEASES.dates=await loadJson('data/sumo/banzuke-release-dates.json').catch(()=>null);
+    // All requests go out together; the optional ones (cut-outs, heads, arena photos, landmarks,
+    // family links, banzuke dates) used to wait for the first batch and then for each other.
+    const optional=url=>loadJson(url).catch(()=>null);
+    const [roster,details,styles,photos,careerHistory,h2hSummary,readiness,divisionStats,kimariteMedia,
+      cutouts,heads,arena,action,landmarks,editorial,releaseDates]=await Promise.all([loadJson('data/sumo/rikishi-index.json'),loadJson('data/sumo/preview-details.json'),loadJson('data/sumo/official-style-evidence.json'),loadJson('data/sumo/approved-photos.json'),loadJson('data/sumo/career-history.json'),
+      optional('data/sumo/research-h2h-summary.json'),loadJson('data/sumo/api-trusted-status.json'),
+      optional('data/sumo/division-stats.json'),optional('data/sumo/kimarite-media.json'),
+      // Optional cut-out derivatives; the page works without them.
+      optional('data/sumo/cutouts.json'),optional('data/sumo/heads.json'),
+      // Optional full-body cut-outs from cleared Commons arena photographs (owner, 9 Dec 2026).
+      optional('data/sumo/arena-cutouts.json'),
+      // Optional full-body arena photographs for the Overview hero and brief tiles (owner, 6 Dec 2026).
+      optional('data/sumo/action-photos.json'),
+      // Optional landmark cut-outs (top-left of the profile hero); the page works without them.
+      optional('data/sumo/landmarks.json'),
+      // Verified family links for the home page's fact of the basho; the page works without them.
+      optional('data/sumo/fun-facts-editorial.json'),
+      // Publication dates for the next banzuke (Sumo home countdown); the page works without them.
+      optional('data/sumo/banzuke-release-dates.json')]);
+    STATE.cutouts=cutouts?.bySourceId||null;
+    STATE.heads=heads?.bySourceId||null;
+    STATE.arena=arena?.bySourceId||null;
+    STATE.action=action?.bySourceId||null;
+    STATE.landmarks=landmarks?.byCountry||null;
+    STATE.editorial=editorial;
+    RELEASES.dates=releaseDates;
     if(!Array.isArray(roster?.rikishi)||!Array.isArray(details?.featured)||roster?.count!==roster.rikishi.length) throw new Error('Sumo cache schema or roster total not valid');
     if((roster?.trackedDivisions||[]).join(',')!==DIVS.join(','))throw new Error('Sumo cache does not match the approved three-division scope');
     if(roster.rikishi.some(x=>!DIVS.includes(divisionOf(x.currentRank))))throw new Error('Out-of-scope division in Sumo index');

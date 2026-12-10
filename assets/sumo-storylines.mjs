@@ -2,10 +2,10 @@
    archive file (data/sumo/basho-archive/YYYYMM.json) and the predictor (data/sumo/predictor.json).
    Pure functions; each card is a count or comparison of those files, worded to match it.
    Cards use the Stories page's editorial shape: { tag, metric, headline, description, memberIds, link }. */
-import { isMakuuchi, position, plainRank, bashoName } from './sumo-home-data.mjs';
-import { asDetails } from './sumo-review-data.mjs';
-import { analysis } from './sumo-analysis-data.mjs';
-import { nextMorning, power } from './sumo-predict.mjs';
+import { isMakuuchi, position, plainRank, bashoName } from './sumo-home-data.mjs?v=20261124-banzuke2';
+import { asDetails } from './sumo-review-data.mjs?v=20261124-review1';
+import { analysis } from './sumo-analysis-data.mjs?v=20261128-log1';
+import { nextMorning, power } from './sumo-predict.mjs?v=20261128-log1';
 
 const one = n => n.toFixed(1);
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');

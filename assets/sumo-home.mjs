@@ -2,7 +2,7 @@
    h = { e: escape, head: id => verified head-crop path or '', cutout: id => verified cut-out path or '' }.
    During a basho (snapshot not finished) the champion and prize blocks wait for the final day and
    the watch list reads "if it ended today". */
-import { plainRank, shortRank, bashoName } from './sumo-home-data.mjs';
+import { plainRank, shortRank, bashoName } from './sumo-home-data.mjs?v=20261124-banzuke2';
 
 const dayWord = n => 'day ' + n;
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];

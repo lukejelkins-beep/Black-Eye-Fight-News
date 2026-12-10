@@ -2,7 +2,7 @@
    record at the basho before. Input: the new banzuke (an archive file, or the saved release of the
    next basho, which has ranks but no bouts yet) and the archive file of the basho before.
    Pure functions; every label below is a stated rule applied to those two files. */
-import { position, parseRank, tierOf, isSanyaku, isMakuuchi, bashoName } from './sumo-home-data.mjs';
+import { position, parseRank, tierOf, isSanyaku, isMakuuchi, bashoName } from './sumo-home-data.mjs?v=20261124-banzuke2';
 
 const RANKS = f => {
   const out = [];

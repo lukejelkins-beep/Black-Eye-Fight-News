@@ -2,8 +2,8 @@
    h = { e, head(id), cutout(id), known(id) } as for the Sumo home. Day buttons carry
    data-analysis-day; sumo.js re-renders the page for the chosen day and keeps the scroll place. */
 import { face, who, head, sanyakuBlock } from './sumo-home.mjs?v=20261206-arena2';
-import { shortRank, plainRank, bashoName } from './sumo-home-data.mjs?v=20261124-review1';
-import { recapCard } from './sumo-live.mjs?v=20261124-live1';
+import { shortRank, plainRank, bashoName } from './sumo-home-data.mjs?v=20261124-banzuke2';
+import { recapCard } from './sumo-live.mjs?v=20261128-brief1';
 
 /* Categorical slots 1-4 of the validated chart palette (dataviz reference), in fixed order. */
 const SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600'];

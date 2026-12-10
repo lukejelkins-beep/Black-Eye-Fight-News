@@ -1,7 +1,7 @@
 /* BEFN Basho review: storylines for one saved tournament (data/sumo/basho-archive/YYYYMM.json).
    Reuses the Sumo home rules (sumo-home-data.mjs) by shaping an archive file like the live snapshot,
    and adds review-only lists. Pure functions; tests run them on the saved archive. */
-import { rows, position, tierOf, isMakuuchi, kinboshi, sanyaku, champions, movers, headline, watchList, plainRank } from './sumo-home-data.mjs';
+import { rows, position, tierOf, isMakuuchi, kinboshi, sanyaku, champions, movers, headline, watchList, plainRank } from './sumo-home-data.mjs?v=20261124-banzuke2';
 
 const asBanzuke = file => Object.fromEntries(Object.entries(file?.banzuke || {}).map(([div, b]) => [div, { data: { east: b.rows || [], west: [] } }]));
 

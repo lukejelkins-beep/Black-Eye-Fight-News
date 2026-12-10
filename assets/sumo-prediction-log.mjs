@@ -7,10 +7,10 @@
      fusen or an absence. It never changes a saved chance.
    - summary: the running record for the Predictor page.
    Pure functions; scripts/sumo-log-predictions.mjs runs them after each live refresh. */
-import { position } from './sumo-home-data.mjs';
-import { completedDay } from './sumo-live-data.mjs';
-import { nextMorning, pickWith, bashoRows } from './sumo-predict.mjs';
-import { announcedTorikumiMatches } from './sumo-data.mjs';
+import { position } from './sumo-home-data.mjs?v=20261124-banzuke2';
+import { completedDay } from './sumo-live-data.mjs?v=20261124-live1';
+import { nextMorning, pickWith, bashoRows } from './sumo-predict.mjs?v=20261128-log1';
+import { announcedTorikumiMatches } from './sumo-data.mjs?v=20261116-ranked-matchups';
 
 export const DIVISIONS = ['Makuuchi', 'Juryo'];
 const r4 = x => Math.round(x * 1e4) / 1e4;
