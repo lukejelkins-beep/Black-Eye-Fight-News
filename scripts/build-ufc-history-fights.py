@@ -14,6 +14,7 @@ What is kept, per bout, keyed "date|pair" like the free round file:
   * the measured rounds, when every round is present for both corners and internally consistent (same rules as the
     free round file; a round the export contradicts drops the whole bout's rounds, nothing is guessed).
 A bout the archive already measures in full is not kept: the archive stays authoritative wherever it has rounds.
+"foughtBeforeStart" lists the folded names with a UFC bout before UFC 28, whose UFC careers this file holds only in part.
 
 The export joins fighters by name only. A name two UFCStats fighters share (ufc_fighter_details.csv) is listed in
 "sharedNames"; the statistics build never resolves a bout through such a name on its own.
@@ -162,6 +163,23 @@ def fully_measured(record: dict | None) -> bool:
     return bool(rounds) and all(isinstance((r.get(c) or {}).get("sigLanded"), int) for r in rounds for c in ("a", "b"))
 
 
+def fought_before_start(get) -> list[str]:
+    """Folded names of every fighter with a UFC bout before START (UFC 1 to UFC 27). Their UFC careers are only
+    partly held here, so a profile keeps "UFC record since 2000"; anyone else's held fights are their whole UFC career
+    (owner, 9 Dec 2026: Demian Maia, UFC debut 2007, read "UFC record since 2000")."""
+    dates = {}
+    for row in csv.DictReader(io.StringIO(get("ufc_event_details"))):
+        day = free.parse_date(row.get("DATE"))
+        if day:
+            dates[str(row.get("EVENT", "")).strip()] = day
+    names = set()
+    for row in csv.DictReader(io.StringIO(get("ufc_fight_results"))):
+        day, pair = dates.get(str(row.get("EVENT", "")).strip()), split_names(row.get("BOUT"))
+        if day and pair and day < START:
+            names.update(free.norm(n) for n in pair)
+    return sorted(n for n in names if n)
+
+
 def build(get, archive_path: Path | None = None) -> tuple[dict, dict]:
     export = read_export(get)
     archived = archive_records(archive_path or DATA / "ufc-research-archive.json")
@@ -174,7 +192,7 @@ def build(get, archive_path: Path | None = None) -> tuple[dict, dict]:
         out["rounds"] = [[r["round"], [r["a"][f] for f in FIELDS], [r["b"][f] for f in FIELDS]] for r in bout["rounds"]]
         kept[key] = out
     built = {"schema": SCHEMA, "source": free.SOURCE_LABEL, "from": START.isoformat(), "fields": list(FIELDS),
-             "sharedNames": shared_names(get), "fights": kept}
+             "sharedNames": shared_names(get), "foughtBeforeStart": fought_before_start(get), "fights": kept}
     return built, {"export": export, "archived": archived}
 
 
