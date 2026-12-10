@@ -77,3 +77,14 @@ test('Fight Talk posts: one per item, fighter role, official permalinks only', (
   assert.equal(p.nativeEmbed, true);
   assert.ok(posts.every(x => x.platform === 'Instagram' && x.type === 'post' && x.sport === 'mma' && typeof x.summary === 'string'));
 });
+
+test('refresh gate: refuses stories, a collapsed list and an older snapshot', async () => {
+  const { checkRefresh } = await import('../scripts/check-instagram-refresh.mjs');
+  const rows = n => Array.from({ length: n }, (_, i) => `f${i}-x,F ${i},f${i},https://www.instagram.com/p/POST${1000 + i}a/,2026-12-0${i % 9 + 1} 10:00:00,image,,,,,`);
+  const main = csv(rows(30));
+  assert.equal(checkRefresh(main, main).ok, true);
+  assert.equal(checkRefresh(csv(rows(20)), main).ok, false, 'fell by a third');
+  assert.equal(checkRefresh(csv([...rows(30), 'z-z,Z,z,https://www.instagram.com/stories/z/123456789/,2026-12-09,story,,,,,']), main).ok, false, 'story link');
+  assert.equal(checkRefresh(csv(rows(30).map(r => r.replace(/2026-12-0\d/, '2026-11-01'))), main).ok, false, 'older snapshot');
+  assert.equal(checkRefresh('befn_slug\nx\n', main).ok, false, 'wrong columns');
+});
