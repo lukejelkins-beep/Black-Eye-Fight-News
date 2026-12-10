@@ -87,7 +87,7 @@ def _runs(mask):
 NUMS = "0123456789/-().%"
 
 
-def ocr_lines(img_bytes, pooled=True):
+def ocr_lines(img_bytes, mode="union"):
     """Read the report table cell by cell: text rows from dark-pixel bands, cells from the white grid lines."""
     from PIL import Image, ImageOps
     import numpy as np
@@ -99,9 +99,14 @@ def ocr_lines(img_bytes, pooled=True):
 
     def pad(y0, y1): return max(0, y0 - 3), min(h, y1 + 3)
 
-    def cells_from(rows_pixels):
-        seps = _runs(rows_pixels.mean(axis=0) >= 246)  # grid lines are white; cell backgrounds are light grey
+    def seps_of(rows_pixels):
+        return _runs(rows_pixels.mean(axis=0) >= 246)  # grid lines are white; cell backgrounds are light grey
+
+    def cells_between(seps):
         return [(a[1], b[0]) for a, b in zip(seps, seps[1:]) if b[0] - a[1] > 6]
+
+    def cells_from(rows_pixels):
+        return cells_between(seps_of(rows_pixels))
 
     per_band = [cells_from(g[slice(*pad(y0, y1))]) for y0, y1 in bands]
     table = [i for i, c in enumerate(per_band) if len(c) >= 2]
@@ -111,9 +116,14 @@ def ocr_lines(img_bytes, pooled=True):
     grid = {}
     for part in parts:  # one grid per table part, pooled over all its rows (robust to a faint line in one row)
         if not part: continue
-        stacked = np.vstack([g[slice(*pad(*bands[i]))] for i in part])
-        cells = cells_from(stacked)
-        for i in part: grid[i] = cells if pooled else per_band[i]
+        if mode == "pooled":
+            cells = cells_from(np.vstack([g[slice(*pad(*bands[i]))] for i in part]))
+        elif mode == "union":  # a grid line seen in any row of this table splits every row
+            mask = np.zeros(w, bool)
+            for i in part:
+                for a0, a1 in seps_of(g[slice(*pad(*bands[i]))]): mask[a0:a1] = True
+            cells = cells_between(_runs(mask))
+        for i in part: grid[i] = per_band[i] if mode == "row" else cells
     lines = []
     for i in table:
         y0, y1 = bands[i]; y0p, y1p = pad(y0, y1)
@@ -217,8 +227,9 @@ def read_report(slug, debug=False):
     if not img: raise ValueError("no image in the article")
     data = get(img)
     errors, dump = [], [img]
-    for name, reader in (("cells/row grid", lambda: ocr_lines(data, pooled=False)),
-                         ("cells/table grid", lambda: ocr_lines(data, pooled=True))):
+    for name, reader in (("cells/union grid", lambda: ocr_lines(data, "union")),
+                         ("cells/row grid", lambda: ocr_lines(data, "row")),
+                         ("cells/table grid", lambda: ocr_lines(data, "pooled"))):
         lines = reader()
         dump += [f"== {name}"] + [" | ".join(l) for l in lines]
         try:
