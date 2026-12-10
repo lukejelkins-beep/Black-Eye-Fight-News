@@ -18,10 +18,17 @@ blob=$(git hash-object "$SRC")
 live=$(gh api "repos/$REPO/contents/$FILE?ref=main" --jq .sha)
 if [ "$live" = "$blob" ]; then echo "$blob" > "$STATE"; echo "Main already has it"; exit 0; fi
 main=$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)
+tree=$(gh api "repos/$REPO/git/commits/$main" --jq .tree.sha)
 branch="intake/instagram-csv-$(date -u +%Y%m%d-%H%M%S)"
-gh api -X POST "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$main" >/dev/null
-base64 < "$SRC" | tr -d '\n' > "${TMPDIR:-/tmp}/befn-ig.b64"
-gh api -X PUT "repos/$REPO/contents/$FILE" -f message="Instagram CSV from Muse, $(date '+%-d %b %H:%M %Z')" \
-  -F content=@"${TMPDIR:-/tmp}/befn-ig.b64" -f sha="$live" -f branch="$branch" >/dev/null
+# Build the commit first and create the branch pointing at it, so GitHub sees ONE push (two pushes started the
+# workflow twice and the second run failed once the first had deleted the branch).
+tmp="${TMPDIR:-/tmp}/befn-ig.b64"
+base64 < "$SRC" | tr -d '\n' > "$tmp"
+newblob=$(gh api -X POST "repos/$REPO/git/blobs" -F content=@"$tmp" -f encoding=base64 --jq .sha)
+newtree=$(gh api -X POST "repos/$REPO/git/trees" -f base_tree="$tree" -f "tree[][path]=$FILE" -f "tree[][mode]=100644" \
+  -f "tree[][type]=blob" -f "tree[][sha]=$newblob" --jq .sha)
+commit=$(gh api -X POST "repos/$REPO/git/commits" -f message="Instagram CSV from Muse, $(date '+%-d %b %H:%M %Z')" \
+  -f tree="$newtree" -f "parents[]=$main" --jq .sha)
+gh api -X POST "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$commit" >/dev/null
 echo "$blob" > "$STATE"
 echo "Pushed $branch; GitHub checks it and puts it on main."

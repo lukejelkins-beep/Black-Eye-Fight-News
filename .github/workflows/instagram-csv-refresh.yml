@@ -18,14 +18,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
+      # A second push to the same intake branch can start a second run after the first has merged the CSV and
+      # deleted the branch: that run has nothing to do and ends quietly.
+      - name: Is the intake branch still there?
+        id: ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if gh api "repos/${{ github.repository }}/git/ref/heads/$BRANCH" --silent 2>/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Intake branch $BRANCH is already processed and gone; nothing to do."
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v7
+        if: steps.ref.outputs.exists == 'true'
         with:
           ref: ${{ github.ref }}
           fetch-depth: 2
       - uses: actions/setup-node@v7
+        if: steps.ref.outputs.exists == 'true'
         with:
           node-version: '22'
       - name: Check the refresh
+        if: steps.ref.outputs.exists == 'true'
         run: |
           set -euo pipefail
           node --test tests/test-instagram-embeds.mjs
@@ -39,6 +56,7 @@ jobs:
           git show origin/main:data/instagram/instagram-embeds.csv > "$RUNNER_TEMP/main.csv" 2>/dev/null || : > "$RUNNER_TEMP/main.csv"
           node scripts/check-instagram-refresh.mjs "$RUNNER_TEMP/new.csv" "$RUNNER_TEMP/main.csv"
       - name: Commit to main and deploy
+        if: steps.ref.outputs.exists == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.ref_name }}
@@ -59,4 +77,4 @@ jobs:
             fi
             [ "$attempt" -lt 3 ] || exit 1
           done
-          git push -q origin --delete "$BRANCH"
+          git push -q origin --delete "$BRANCH" || echo 'Intake branch already deleted'
