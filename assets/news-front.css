@@ -51,9 +51,16 @@
 .nwa-name:hover{text-decoration-style:solid}
 .nwa-lead .nwa-name{text-decoration-color:#c5ccd3}
 
-/* Top section: lead and up to three compact stories. */
-.nwa-top{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;margin:0 0 22px}
-.nwa-top.is-single{grid-template-columns:minmax(0,1fr)}
+/* Layout (owner, 10 Dec 2026, BoxingScene ideas A + B + C). Phone: one column, lead, Next fight nights, the
+   photo-bleed cards, the Big names box, the fast list. Desktop: the fight nights and the box sit in a right rail. */
+.nwa-layout{display:flex;flex-direction:column}
+.nwa-layout>.nwa-top-lead{order:1}
+.nwa-rail{display:contents}
+.nwa-rail>.nwa-fn{order:2}
+.nwa-layout>.nwa-side{order:3}
+.nwa-rail>.nwa-sumo{order:4}
+.nwa-layout>#news-feed{order:5}
+.nwa-top{margin:0 0 12px}
 .nwa-lead{display:block;border-radius:14px;overflow:hidden;background:#14181c;min-height:380px;color:#fff}
 .nwa-lead-img{position:absolute;inset:0}
 .nwa-lead-img img{width:100%;height:100%;object-fit:cover;display:block}
@@ -74,6 +81,38 @@
 .nwa-card-copy{padding:10px 10px 10px 0;min-width:0}
 .nwa-card-title,.nwa-row-title{margin:4px 0 0;font:700 15px/1.3 'Inter',system-ui,sans-serif!important;letter-spacing:0!important;overflow-wrap:anywhere}
 
+/* Photo-bleed cards (A): the story's photo fills the right of the white card and fades into it behind the headline.
+   No frame, no small thumbnail. The headline is Oswald, the meta line sits at the foot. */
+.nwa-card.nwa-bleed{display:block;min-height:136px;border:0;border-radius:12px;background:#fff}
+.nwa-bleed .nwa-card-img{position:absolute;top:0;right:0;bottom:0;width:54%;background:none}
+.nwa-bleed .nwa-card-img img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 30%;background:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 55%);mask-image:linear-gradient(to right,transparent,#000 55%)}
+.nwa-bleed .nwa-card-copy{position:relative;display:flex;flex-direction:column;width:60%;min-height:136px;padding:12px 0 10px 14px}
+#main .nwa-bleed .nwa-card-title{order:-1;margin:0 0 8px;font:600 18px/1.16 'Oswald','Inter',sans-serif!important;letter-spacing:0!important;overflow-wrap:break-word}
+.nwa-bleed .nwa-meta{margin-top:auto}
+.nwa-bleed .nwa-outlets{order:1}
+/* Inside a sport the sport label is the page itself: the cards and lead name the promotion and publisher only. */
+.nwa:not(.nwa-v-all) :is(.nwa-lead,.nwa-card) .nwa-sport,.nwa:not(.nwa-v-all) :is(.nwa-lead,.nwa-card) .nwa-sport+.nwa-dot{display:none}
+
+/* Next fight nights (C): dark strip; a swipe rail on a phone, a column in the desktop rail. */
+.nwa-fn{background:#14181c;color:#fff;border-radius:12px;border-bottom:3px solid var(--nwa-red);margin:0 0 12px;padding:10px 0 14px;overflow:hidden}
+.nwa-fn-head{display:flex;justify-content:space-between;align-items:center;padding:0 14px 6px}
+#main .nwa-fn-head h2{margin:0;color:#fff;font:600 18px/1.1 'Oswald','Inter',sans-serif!important;letter-spacing:0!important;text-transform:none}
+.nwa-fn-all{display:inline-flex;align-items:center;min-height:44px;color:#c5ccd3!important;font-size:13px;font-weight:700}
+.nwa-fn-all::after{content:'›';margin-left:4px}
+.nwa-fn-all:hover{color:#fff!important}
+.nwa-fn-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px;scrollbar-width:none}
+.nwa-fn-rail::-webkit-scrollbar{display:none}
+.nwa-fn-card{flex:0 0 220px;scroll-snap-align:start;display:flex;flex-direction:column;background:#303437;border-radius:12px;overflow:hidden;color:#fff}
+.nwa-fn-img{display:block;height:112px;background:#14181c}
+.nwa-fn-card.no-img{justify-content:flex-end;min-height:180px}
+.nwa-fn-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.nwa-fn-copy{display:flex;flex-direction:column;gap:2px;padding:8px 12px 12px}
+.nwa-fn-when{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#c5ccd3}
+.nwa-fn-title{font:600 17px/1.15 'Oswald','Inter',sans-serif}
+.nwa-fn-place{font-size:12px;line-height:1.35;color:#c5ccd3}
+.nwa-fn-card:hover .nwa-fn-title{text-decoration:underline;text-underline-offset:3px}
+
 /* Sumo box. */
 /* Straight 4px edge painted inside the card, not a thick left border that curls round the corners (owner, 1 Dec 2026, "the edge is off"). */
 .nwa-sumo{--nwa-edge:var(--sport-sumo,#2a4a8f);background:linear-gradient(var(--nwa-edge),var(--nwa-edge)) left/4px 100% no-repeat border-box,#fff;border:1px solid var(--nwa-line);border-radius:12px;padding:12px 14px 12px 17px;margin:0 0 22px}
@@ -88,15 +127,18 @@
 .nwa-pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #c9ced4;border-radius:999px;background:#fff;color:var(--nwa-ink);font:800 14px/1 'Inter',system-ui,sans-serif;cursor:pointer;margin-top:6px}
 .nwa-pill:hover{border-color:var(--nwa-ink)}
 
-/* Timeline. */
-#main .nwa-day h2{margin:18px 0 0;padding-bottom:6px;border-bottom:3px solid var(--nwa-ink);font-size:18px!important}
-.nwa-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--nwa-line)}
+/* Timeline: the fast list (B). White rows, the time first in the accent red, the headline, the publisher. */
+#main .nwa-day h2{margin:18px 0 4px;padding-bottom:6px;border-bottom:3px solid var(--nwa-ink);font-size:18px!important}
+.nwa-row{display:block;margin:6px 0 0;padding:10px 14px;background:#fff;border-radius:12px}
+.nwa-row-kick{color:var(--nwa-ink)}
+.nwa-when{color:var(--nwa-red);font-weight:800}
+.nwa-row-src{font-weight:600}
 .nwa-thumb{flex:none;width:112px;height:72px;border-radius:8px;overflow:hidden;background:#dee4ea}
 .nwa-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 /* BEFN-held fighter photos (owner, 1 Dec 2026): keep the face in frame when the box crops the 16:9 file. */
 .is-file img{object-position:50% 22%}
 .nwa-row-copy{min-width:0;flex:1}
-.nwa-row-title{font-size:16px!important;margin-top:3px}
+.nwa-row-title{font-size:16px!important;margin:2px 0 3px}
 .nwa-morebtn{display:flex;margin:18px auto 0;background:var(--nwa-ink);border-color:var(--nwa-ink);color:#fff;padding:0 26px}
 .nwa-morebtn:hover{background:#000}
 .nwa-empty{font-size:15px;color:var(--nwa-mute);margin:12px 0}
@@ -114,8 +156,25 @@
 .nwa-thumb.is-rikishi img,.nwa-card-img.is-rikishi img{object-fit:cover;object-position:50% 30%;background:none}
 .nwa-translated{font-weight:700}
 
+@media (min-width:761px){
+  .nwa-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .nwa-card.nwa-bleed,.nwa-bleed .nwa-card-copy{min-height:164px}
+  #main .nwa-bleed .nwa-card-title{font-size:21px!important}
+}
+@media (min-width:1024px){
+  .nwa-layout.has-rail{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:24px;align-items:start}
+  .has-rail>.nwa-top-lead{grid-column:1;grid-row:1}
+  .has-rail>.nwa-side{grid-column:1;grid-row:2}
+  .has-rail>#news-feed{grid-column:1;grid-row:3}
+  .has-rail>.nwa-rail{display:flex;flex-direction:column;gap:0;grid-column:2;grid-row:1/4;position:sticky;top:76px}
+  .nwa-rail .nwa-fn-rail{flex-direction:column;overflow:visible}
+  .nwa-rail .nwa-fn-card{flex:none;display:grid;grid-template-columns:128px minmax(0,1fr)}
+  .nwa-rail .nwa-fn-card.no-img{grid-template-columns:minmax(0,1fr)}
+  .nwa-rail .nwa-fn-img{position:relative;height:auto;min-height:88px}
+  .nwa-rail .nwa-fn-img img{position:absolute;inset:0}
+  .nwa-rail .nwa-fn-copy{justify-content:center}
+}
 @media (max-width:760px){
-  .nwa-top{grid-template-columns:minmax(0,1fr)}
   /* Phone (owner, 3 Dec 2026: "the images on mobile seem a bit off"): the rikishi stands in a fixed 260 px band,
      shown from the head to the knees at close to the photo's own size, and the headline sits below the band
      instead of over his legs, the same order as a photo lead on a phone. */

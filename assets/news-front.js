@@ -8,6 +8,8 @@
 
   const SPORT = { boxing: 'Boxing', mma: 'MMA', sumo: 'Sumo' };
   const PAGE = 20;
+  /* A lead and four photo-bleed cards (owner, 10 Dec 2026: the rows below are text only, so one more photo story up top). */
+  const TOP = 5;
   const time = a => Date.parse(a && a.publishedAt) || 0;
   const norm = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 
@@ -246,21 +248,45 @@
   }
   function compactHTML(c, o, h) {
     const a = c.story, id = 'nwa-o' + (++uid);
-    return '<article class="nwa-card" data-sport="' + h.esc(a.sport) + '">' + hit(a, h) + img(storyImage(a, h), h, 'nwa-card-img') +
+    /* Photo-bleed card (owner, 10 Dec 2026, BoxingScene ideas A): the photo fills the right of the card and fades into it. */
+    return '<article class="nwa-card nwa-bleed" data-sport="' + h.esc(a.sport) + '">' + hit(a, h) + img(storyImage(a, h), h, 'nwa-card-img') +
       '<div class="nwa-card-copy">' + meta(c, id, o, h) + '<h3 class="nwa-card-title">' + titleHTML(a.title, o.matcher, h) + '</h3>' + outletsList(c, id, h) + '</div></article>';
   }
+  /* Fast list (owner, 10 Dec 2026, BoxingScene ideas B): below the photo stories every story is a tight text row,
+     the time first in red, then the headline, then the publisher. No thumbnails, so no uneven rows. */
   function rowHTML(c, o, h) {
-    const a = c.story, id = 'nwa-o' + (++uid), pic = storyImage(a, h);
-    return '<article class="nwa-row' + (pic ? ' has-img' : '') + '" data-sport="' + h.esc(a.sport) + '" data-url="' + h.esc(a.url) + '">' + hit(a, h) +
-      (pic ? img(pic, h, 'nwa-thumb') : '') +
-      '<div class="nwa-row-copy">' + meta(c, id, o, h) + '<h3 class="nwa-row-title">' + titleHTML(a.title, o.matcher, h) + '</h3>' + outletsList(c, id, h) + '</div></article>';
+    const a = c.story, id = 'nwa-o' + (++uid), t = time(a);
+    const s = SPORT[a.sport] ? a.sport : '', L = root.BEFNNewsLabels, promo = s && L ? L.label(a).promotion : '';
+    const when = t ? '<time class="nwa-when" datetime="' + new Date(t).toISOString() + '" data-nwa-rel="' + t + '"' +
+      (a.timeBasis ? ' data-nwa-pre="indexed " title="When the story was indexed; the publisher gave no publication time"' : '') + '>' + (a.timeBasis ? 'indexed ' : '') + relTime(t, o.now, o.tz) + '</time>' : '';
+    const kick = [when, o.view === 'all' && s ? '<span class="nwa-sport nwa-sp-' + s + '">' + SPORT[s] + '</span>' : '', promo ? '<span class="nwa-promo-tag">' + promo + '</span>' : ''].filter(Boolean);
+    return '<article class="nwa-row" data-sport="' + h.esc(a.sport) + '" data-url="' + h.esc(a.url) + '">' + hit(a, h) +
+      '<div class="nwa-row-copy">' + (kick.length ? '<p class="nwa-meta nwa-row-kick">' + kick.join('<span class="nwa-dot" aria-hidden="true">·</span>') + '</p>' : '') +
+      '<h3 class="nwa-row-title">' + titleHTML(a.title, o.matcher, h) + '</h3>' +
+      '<p class="nwa-meta nwa-row-src"><span class="nwa-src">' + h.esc(a.source || 'Publisher') + '</span>' + translatedTag(a) + outletsButton(c, id, h) + '</p>' + outletsList(c, id, h) + '</div></article>';
   }
 
   function topHTML(top, o, h) {
-    if (!top.length) return '';
+    if (!top.length) return { lead: '', cards: '' };
     const [lead, ...rest] = top;
-    return '<section class="nwa-top' + (rest.length ? '' : ' is-single') + '" aria-label="Top stories">' + leadHTML(lead, o, h) +
-      (rest.length ? '<div class="nwa-side">' + rest.map(c => compactHTML(c, o, h)).join('') + '</div>' : '') + '</section>';
+    return {
+      lead: '<section class="nwa-top nwa-top-lead" aria-label="Top story">' + leadHTML(lead, o, h) + '</section>',
+      cards: rest.length ? '<section class="nwa-top nwa-side" aria-label="More top stories">' + rest.map(c => compactHTML(c, o, h)).join('') + '</section>' : ''
+    };
+  }
+
+  /* Next fight nights (owner, 10 Dec 2026, BoxingScene ideas C): a dark strip of the sport's next cards, poster,
+     the reader's day and the venue, each opening the Fights calendar. A swipe rail on a phone, the right rail on a
+     desktop. The page passes in items already chosen: {title, when, place, poster, href}. Nothing when there are none. */
+  function fightNightsHTML(items, h) {
+    const list = (items || []).filter(x => x && x.title && x.when).slice(0, 4);
+    if (!list.length) return '';
+    return '<section class="nwa-fn" aria-labelledby="nwa-fn-h"><div class="nwa-fn-head"><h2 id="nwa-fn-h">Next fight nights</h2>' +
+      '<a class="nwa-fn-all" href="#calendar">Schedule</a></div><div class="nwa-fn-rail">' + list.map(x =>
+        '<a class="nwa-fn-card' + (x.poster ? '' : ' no-img') + '" href="' + h.esc(x.href || '#calendar') + '">' +
+        (x.poster ? '<span class="nwa-fn-img"><img src="' + h.safeURL(x.poster) + '" alt="" loading="lazy" decoding="async"></span>' : '') +
+        '<span class="nwa-fn-copy"><span class="nwa-fn-when">' + h.esc(x.when) + '</span><span class="nwa-fn-title">' + h.esc(x.title) + '</span>' +
+        (x.place ? '<span class="nwa-fn-place">' + h.esc(x.place) + '</span>' : '') + '</span></a>').join('') + '</div></section>';
   }
 
   /* Translated sumo headlines: one per publisher first, newest first; the rest open in place. */
@@ -329,9 +355,9 @@
   /* model: {view, sort, page, clusters (already filtered to the view), sumo (translated stories), updatedAt,
    *         names (matcher entries), now, tz, loading, promo ('main' | 'else', MMA only), elsewhere (stories)} */
   function build(model, h) {
-    const m = model || {}, o = { now: Number.isFinite(m.now) ? m.now : Date.now(), tz: m.tz, matcher: nameMatcher(m.names), sort: m.sort === 'covered' ? 'covered' : 'latest', page: m.page };
+    const m = model || {}, o = { now: Number.isFinite(m.now) ? m.now : Date.now(), tz: m.tz, matcher: nameMatcher(m.names), sort: m.sort === 'covered' ? 'covered' : 'latest', page: m.page, view: SPORT[m.view] ? m.view : 'all' };
     const ordered = order(m.clusters || [], o.sort);
-    const top = pickTop(o.sort === 'covered' ? ordered : hotOrder(ordered, o.now), 4, h), inTop = new Set(top.map(c => c.story.url));
+    const top = pickTop(o.sort === 'covered' ? ordered : hotOrder(ordered, o.now), TOP, h), inTop = new Set(top.map(c => c.story.url));
     const rows = ordered.filter(c => !inTop.has(c.story.url));
     return { o, top, rows };
   }
@@ -349,8 +375,13 @@
     const sumo = view === 'all' ? sumoBoxHTML(m.sumo, o, h) : view === 'mma' && promo === 'main' ? elsewhereBoxHTML(m.elsewhere, o, h) : '';
     const empty = m.loading ? 'Checking the latest fight news…' : view === 'sumo' ? 'No sumo headlines right now.' : 'No stories for this sport right now.';
     const sumoLink = view === 'sumo' ? '<p class="nwa-more-link"><a class="nwa-pill" href="sumo.html#home">Basho results, banzuke and rikishi</a></p>' : '';
-    return '<div class="nwa" data-portrait-ignore>' + head + chipsHTML(view, o.sort, h, promo) + topHTML(top, o, h) + sumo +
-      '<section id="news-feed" aria-label="' + (o.sort === 'covered' ? 'News, most covered first' : 'Latest news by day') + '">' + timelineHTML(rows, Object.assign({}, o, { emptyText: top.length || sumo ? '' : empty }), h) + '</section>' + sumoLink + '</div>';
+    /* Layout (owner, 10 Dec 2026, BoxingScene ideas A + B + C): on a phone one column, lead, fight nights, photo cards,
+       box, fast list; on a desktop the fight nights and the box move to a right rail beside the stories. */
+    const t = topHTML(top, o, h), fn = view === 'sumo' ? '' : fightNightsHTML(m.fightNights, h);
+    const rail = fn || sumo ? '<aside class="nwa-rail" aria-label="Fight nights and more">' + fn + sumo + '</aside>' : '';
+    return '<div class="nwa nwa-v-' + view + '" data-portrait-ignore>' + head + chipsHTML(view, o.sort, h, promo) +
+      '<div class="nwa-layout' + (rail ? ' has-rail' : '') + '">' + t.lead + rail + t.cards +
+      '<section id="news-feed" aria-label="' + (o.sort === 'covered' ? 'News, most covered first' : 'Latest news by day') + '">' + timelineHTML(rows, Object.assign({}, o, { emptyText: top.length || sumo ? '' : empty }), h) + '</section></div>' + sumoLink + '</div>';
   }
 
   function feedHTML(model, h) {
@@ -396,7 +427,7 @@
     }, 60000);
   }
 
-  const api = { hotOrder, storyImage, headlinePhoto, failed, relTime, dayLabel, dayKey, realImage, buildClusters, order, pickTop, nameMatcher, titleHTML, sumoBoxHTML, elsewhereBoxHTML, timelineHTML, pageHTML, feedHTML, PAGE };
+  const api = { TOP, fightNightsHTML, hotOrder, storyImage, headlinePhoto, failed, relTime, dayLabel, dayKey, realImage, buildClusters, order, pickTop, nameMatcher, titleHTML, sumoBoxHTML, elsewhereBoxHTML, timelineHTML, pageHTML, feedHTML, PAGE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.BEFNNewsFront = api;
 })(typeof window !== 'undefined' ? window : globalThis);

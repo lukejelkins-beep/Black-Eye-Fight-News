@@ -2,6 +2,15 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-10 — News layout ideas from BoxingScene
+
+Owner, 10 Dec 2026: "I like the design of this site in some ways… We can learn from this" (boxingscene.com/boxing-news). Three layout ideas (not their branding or assets) were mocked up in Blood and steel; the owner picked all three on the decision card.
+
+- **A, photo-bleed cards:** the four stories under the lead are white cards with the story's photo filling the right and fading into the card behind the Oswald headline. Top section is now the lead plus four (was three).
+- **B, fast list:** every story below them is a text row: the time first in the accent red, then the headline, then the publisher. No thumbnails in the list (this narrows the 1 Dec "as many photos as possible" rule to the photo stories up top).
+- **C, Next fight nights:** the sport's next four cards (poster, the reader's day, venue; MMA UFC only unless on "All other promotions") as a dark swipe strip under the lead on a phone, and a sticky right rail on a desktop with the Big names box under it. Not on Sumo News.
+- Inside a sport the sport label is dropped from the lead and cards (the page already says it). — Claude, owner pick 2026-12-10 — awaiting owner "Merge N".
+
 ## 2026-12-10 — Boxer profiles like the UFC ones (pilot)
 
 Owner, 10 Dec 2026: "I want to create boxer profiles just like the mma ones", with "really strong round by round punch stats" for "as many of their pro fights as possible".
