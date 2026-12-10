@@ -87,7 +87,7 @@ def _runs(mask):
 NUMS = "0123456789/-().%"
 
 
-def ocr_lines(img_bytes):
+def ocr_lines(img_bytes, pooled=True):
     """Read the report table cell by cell: text rows from dark-pixel bands, cells from the white grid lines."""
     from PIL import Image, ImageOps
     import numpy as np
@@ -113,7 +113,7 @@ def ocr_lines(img_bytes):
         if not part: continue
         stacked = np.vstack([g[slice(*pad(*bands[i]))] for i in part])
         cells = cells_from(stacked)
-        for i in part: grid[i] = cells
+        for i in part: grid[i] = cells if pooled else per_band[i]
     lines = []
     for i in table:
         y0, y1 = bands[i]; y0p, y1p = pad(y0, y1)
@@ -212,15 +212,29 @@ def _repair(frac_rows, n):
 
 
 def read_report(slug, debug=False):
+    """Try each reader in turn; keep the first result that passes every check (never a guess)."""
     img, title = report_image(slug)
     if not img: raise ValueError("no image in the article")
-    lines = ocr_lines(get(img))
-    if debug:
-        (DIR / "debug").mkdir(parents=True, exist_ok=True)
-        (DIR / "debug" / f"{slug}.txt").write_text(img + "\n" + "\n".join(" | ".join(l) for l in lines) + "\n", encoding="utf-8")
-    text = rebuild(lines)
-    cbx.parse("bs:" + slug, text)  # raises if any check fails
-    return text
+    data = get(img)
+    errors, dump = [], [img]
+    for name, reader in (("cells/row grid", lambda: ocr_lines(data, pooled=False)),
+                         ("cells/table grid", lambda: ocr_lines(data, pooled=True))):
+        lines = reader()
+        dump += [f"== {name}"] + [" | ".join(l) for l in lines]
+        try:
+            text = rebuild(lines)
+            cbx.parse("bs:" + slug, text)
+            if debug: _dump(slug, dump)
+            return text
+        except ValueError as e:
+            errors.append(f"{name}: {e}")
+    if debug: _dump(slug, dump)
+    raise ValueError("; ".join(errors))
+
+
+def _dump(slug, rows):
+    (DIR / "debug").mkdir(parents=True, exist_ok=True)
+    (DIR / "debug" / f"{slug}.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")
 
 
 def append_manual(slug, reason):
