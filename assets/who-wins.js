@@ -15,8 +15,9 @@
  *  - Attributes 1-99: where a fighter's UFC career rate sits among every rated UFC fighter of the same sex since 2000
  *    (data/ufc-stats/alltime.json), so past and present are on one scale.
  *  - How it ends: the favourite's most common way to win in the UFC (knockout, submission or decision; ties in that order).
- *  - Clip: the fighter's own finish of that kind from data/ufc-ko-clips.json (assets/ko-clips.js plays it), else an
- *    example from the same library, said as such.
+ *  - Clip: the fighter's own finish of that kind from data/ufc-ko-clips.json (assets/ko-clips.js plays it), else the
+ *    opponent being finished that way, else none (never
+ *    other fighters' bouts).
  *
  * Mounted by assets/fighter-insights.js into <section data-who-wins> at the foot of the UFC stats boards:
  * BEFNWhoWins.mount(root, {boardData, division}). */
@@ -199,19 +200,22 @@
   }
 
   /* ---------- clips ---------- */
-  function hash(s) { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
-  function clipFor(f, kind, seed) {
+  // Only clips of the two fighters picked (owner, 9 Dec 2026: "When penn is selected i get vids of other people"):
+  // the winner's own finish of that kind, else the opponent being finished that way, else no clip.
+  function clipFor(f, opp, kind) {
     const K = root.BEFNKoClips; if (!K || kind === 'dec') return null;
     const want = c => kind === 'sub' ? K.isSub(c) : !K.isSub(c);
     const own = K.forFighter(f.slug).filter(want);
     if (own.length) return { clip: own[0], own: true };
-    const lib = (kind === 'sub' ? K.submissions() : K.knockouts());
-    return lib.length ? { clip: lib[hash(seed) % lib.length], own: false } : null;
+    const lost = K.all().filter(c => want(c) && c.loserSlug === opp.slug);
+    return lost.length ? { clip: lost[0], own: false } : null;
   }
-  function clipHTML(f, kind, seed) {
-    const x = clipFor(f, kind, seed); if (!x) return '';
-    return '<div class="ww-clip"><p class="ww-cliplabel">' + (x.own ? esc(shortName(f.name)) + '’s own ' + (kind === 'sub' ? 'submission' : 'knockout') : 'Example ' + (kind === 'sub' ? 'submission' : 'knockout') + ' from the clip library') + '</p>' +
-      root.BEFNKoClips.html(x.clip) + '</div>';
+  function clipHTML(f, opp, kind) {
+    const x = clipFor(f, opp, kind); if (!x) return '';
+    const what = kind === 'sub' ? 'submission' : 'knockout';
+    const label = x.own ? esc(shortName(f.name)) + '’s own ' + what
+      : esc(shortName(opp.name)) + (kind === 'sub' ? ' submitted' : ' stopped') + ' by ' + esc(shortName(x.clip.winner || ''));
+    return '<div class="ww-clip"><p class="ww-cliplabel">' + label + '</p>' + root.BEFNKoClips.html(x.clip) + '</div>';
   }
 
   /* ---------- pictures ---------- */
@@ -314,11 +318,11 @@
     const verdict = '<div class="ww-verdict"><span class="ww-edge">' + esc(c.label) + '</span><h4>' + (close ? 'Lean: ' : '') + esc(shortName(c.fav.name)) + ' <em>' + METHODS[c.method][0] + '</em></h4>' +
       '<ul class="ww-why">' + reasons(c).map(r => '<li><strong>' + esc(r[0]) + '</strong>' + esc(r[1]) + '</li>').join('') + '</ul>' +
       '</div>' +
-      clipHTML(c.fav, c.method, c.fav.slug + c.dog.slug);
+      clipHTML(c.fav, c.dog, c.method);
     const dt = c.dog.totals, dm = c.dogMethod, dn = dm === 'ko' ? dt.ko : dm === 'sub' ? dt.sub : Math.max(0, dt.wins - dt.ko - dt.sub);
     const upset = '<div class="ww-upset"><h4>' + (close ? 'The other way it goes: ' : esc(shortName(c.dog.name)) + '’s path: ') + (close ? esc(shortName(c.dog.name)) + ' ' + METHODS[dm][0] : METHODS[dm][2]) + '</h4>' +
       '<p>' + dn + ' of ' + esc(shortName(c.dog.name)) + '’s ' + dt.wins + ' UFC wins are ' + METHODS[dm][1] + '.' + (lead ? ' Leads on ' + esc(lead[0].toLowerCase()) + ', ' + f1(lead[1]) + ' to ' + f1(lead[2]) + '.' : '') + '</p>' +
-      clipHTML(c.dog, dm, c.dog.slug + c.fav.slug) + '</div>';
+      clipHTML(c.dog, c.fav, dm) + '</div>';
     return head + '<div class="ww-grid"><div>' + band + '</div><div>' + verdict + upset + '</div></div>';
   }
   function draw(sec, keepFocus) {
@@ -372,5 +376,5 @@
     if (!st.a || !st.b) defaults('all');
     draw(sec);
   }
-  root.BEFNWhoWins = { mount, _model: { asMode, call, methodOf, edgeLabel, stepsBetween, buildPool, search, shortName, reasons, lo, inv } };
+  root.BEFNWhoWins = { mount, _model: { asMode, call, methodOf, edgeLabel, stepsBetween, buildPool, search, shortName, clipFor, reasons, lo, inv } };
 })(typeof window !== 'undefined' ? window : globalThis);

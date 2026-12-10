@@ -106,3 +106,19 @@ test('Now or Peak: active fighters switch, retired fighters stay at their best',
   assert.equal(M.asMode(khabib, 'now').shown, 'peak', 'retired fighters have no Now');
   assert.equal(M.asMode(khabib, 'now').ovr, M.asMode(khabib, 'peak').ovr);
 });
+
+test('clips only show the two fighters picked (owner: "When penn is selected i get vids of other people")', () => {
+  const clips = read('data/ufc-ko-clips.json').clips;
+  const isSub = c => c.finish === 'sub';
+  ctx.window.BEFNKoClips = { isSub, all: () => clips,
+    forFighter: s => clips.filter(c => c.winnerSlug === s), knockouts: () => clips.filter(c => !isSub(c)),
+    submissions: () => clips.filter(isSub) };
+  const penn = { slug: 'bj-penn', name: 'BJ Penn' }, brady = { slug: 'sean-brady', name: 'Sean Brady' };
+  const ko = M.clipFor(penn, brady, 'ko');
+  assert.equal(ko.own, false, 'Penn has no knockout clip of his own');
+  assert.equal(ko.clip.loserSlug, 'sean-brady', 'so it shows Brady being stopped');
+  assert.equal(M.clipFor(brady, penn, 'sub').clip.winnerSlug, 'sean-brady', "Brady's own submission");
+  assert.equal(M.clipFor(penn, { slug: 'nobody-x', name: 'X' }, 'ko'), null, 'no clip rather than someone else\'s');
+  assert.equal(M.clipFor(brady, penn, 'dec'), null);
+  delete ctx.window.BEFNKoClips;
+});

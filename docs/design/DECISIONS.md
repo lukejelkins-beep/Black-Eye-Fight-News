@@ -2,6 +2,14 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-09 — Sumo cut-outs from Commons arena photos
+
+Owner, 9 Dec 2026, on the Sumo News cut-out: "I like this style tho - can we get some more action shots of the rikishi??" Named mid-bout photos of current rikishi barely exist on free-licence sites, so the owner chose Commons full-body arena shots as seamless cut-outs (decision card), piloted 6 and cleared 4 ("Clear 4, redo 2").
+
+- **Shipped first:** Aonishiki, Asanoyama, Tamawashi, Takayasu (ring-entry shots; Aonishiki from the 2025 photo, owner chose it from the redo sheet: left foot cut by the photo's edge). Register `data/sumo/arena-cutouts.json`, files in `assets/sumo-photos/arena-cutout/`, originals beside the JSA portraits, credits on `sumo-photo-credits.html`.
+- **Where:** wherever a Sumo cut-out is drawn from `sumo.js` (profile poster, face-off, matchup stage, Overview cut-out tiles) and the Sumo News lead. An arena cut-out wins over the JSA studio cut-out; without one the JSA cut-out stays.
+- **Daieisho** keeps his JSA cut-out (owner, 9 Dec): the only clean solo Commons photo shows him in a kimono, not ring gear. The 2014 Chiyomaru vs Tamawashi bout cut-out is cleared but has no place yet.
+
 ## 2026-12-08 — Hall of Fame and Fight predictions get the jump row and folded lists
 
 Owner, 8 Dec 2026: "ok continue" (after #799: Hall of Fame and Predictions were the longest MMA pages). Same pattern, no new look:
@@ -1853,3 +1861,4 @@ Owner-approved plan (`Befn Research Runner/WORK-PLAN-20261124.md`). The owner de
 - 2026-12-09 — Sumo News photo header (owner: "Holloway in sumo?"). The MMA photo header followed the site sport, so Sumo News (#news/sumo) showed Max Holloway. Sumo News now uses Onosato's ring-entry arena photo (TSUBAME98 / Wikimedia Commons, CC BY-SA 4.0, already in data/sumo/action-photos.json and on sumo-photo-credits.html), and the header redraws when the News chips switch in or out of Sumo.
 - 2026-12-09 — Leaderboard boards fit the phone again (owner: "These tables arent fitting on phone"). #817 removed the `.befn-compare` line of a two-selector rule in ufc-stat-leaderboards.css, so the `.befn-bcard` selector merged into the dots rule and each swipe card lost its `flex:0 0 100%` width: boards grew wider than the screen and snapped off to one side. The full-width rule is restored.
 - 2026-12-09 — Stats page: Period menu and Who wins? (owner: "Does this date selector actually change any of the results??", then "Yeah thats a good idea and also move the who wins to the bottom of the page"). The Period menu never changes the Ratings, so phones hide it while the Ratings chip is on. Who moved keeps the window named in its heading, and wider screens, which show every group, keep the menu. The Ratings heading drops its "the Period menu changes…" note. Who wins? moves from after the Ratings group to the foot of the page, after "How the numbers work". The jump row's Who wins? button still goes to it.
+- 2026-12-09 — "Who wins?" clips only show the two fighters picked (owner: "When penn is selected i get vids of other people"). The card showed a random library example (e.g. Johnson v Benavidez) when the winner had no clip of their own. Now: the winner's own finish of that kind ("Penn's own knockout"), else the opponent being finished that way ("Brady stopped by Morales"), else no clip.
