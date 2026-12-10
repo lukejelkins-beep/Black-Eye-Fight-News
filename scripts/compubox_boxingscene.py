@@ -112,10 +112,14 @@ def rebuild(lines):
     return "|".join(parts + ["Inside The Numbers"])
 
 
-def read_report(slug):
+def read_report(slug, debug=False):
     img, title = report_image(slug)
     if not img: raise ValueError("no image in the article")
-    text = rebuild(ocr_lines(get(img)))
+    lines = ocr_lines(get(img))
+    if debug:
+        (DIR / "debug").mkdir(parents=True, exist_ok=True)
+        (DIR / "debug" / f"{slug}.txt").write_text(img + "\n" + "\n".join(" | ".join(l) for l in lines) + "\n", encoding="utf-8")
+    text = rebuild(lines)
     cbx.parse("bs:" + slug, text)  # raises if any check fails
     return text
 
@@ -136,7 +140,7 @@ def main(argv=None):
         bad = 0
         for s in a.slugs:
             try:
-                same = read_report(s) == register.get("bs:" + s)
+                same = read_report(s, debug=True) == register.get("bs:" + s)
             except ValueError as e:
                 same = False; print(f"{s}: {e}")
             print(f"{s}: {'matches the hand transcription' if same else 'DIFFERS'}"); bad += not same
