@@ -7,6 +7,9 @@ container cannot reach the bodies' sites. Two formats so far:
   "DRAW 12rd", "8rd"), the two boxers as the WBA lists them, and which of them won (0, 1, or -1 for a draw).
 - "ibf" (IBF/USBA results by month): date, the IBF's result line ("Inoue won KO RD 4", "Usyk won 12-Round UD",
   "Inoue won 10RD TKO", "Inoue won UD"), and the two boxers. The winner is the surname before "won".
+- "boxrec" (BoxRec box-pro record, owner's permission, 10 Dec 2026): date, opponent, "W-UD" / "L-MD" / "D-SD" /
+  "W-TD-U", and "8/12" (round reached / scheduled). BoxRec is a record keeper, not an official result: its checks
+  carry kind "record-keeper" and the careers build counts them separately (owner's card pick, 10 Dec 2026).
 
 Each row is matched to one bout of the boxer's career (data/boxing/careers/<slug>.json) by date (same day or one day
 apart, because sanctioning bodies sometimes use the US date of a fight held in Asia) and opponent surname. The row is
@@ -36,14 +39,14 @@ class ReadError(Exception):
 
 
 def words(s: str) -> set[str]:
-    s = unicodedata.normalize("NFKD", s.replace("ı", "i")).encode("ascii", "ignore").decode().lower()
+    s = unicodedata.normalize("NFKD", s.replace("ı", "i").replace("ł", "l").replace("Ł", "L").replace("'", "").replace("’", "")).encode("ascii", "ignore").decode().lower()
     w = re.findall(r"[a-z]+", s)
     return {x for x in w if len(x) > 2 and x not in {"jr", "sr"}} or set(w)
 
 
 def surname(name: str) -> set[str]:
     """Every word of a name but the first, so 'David Morrell Jr' is not mistaken for 'David Benavidez'."""
-    w = [x for x in re.findall(r"[A-Za-z]+", unicodedata.normalize("NFKD", name.replace("ı", "i")).encode("ascii", "ignore").decode())]
+    w = [x for x in re.findall(r"[A-Za-z]+", unicodedata.normalize("NFKD", name.replace("ı", "i").replace("ł", "l").replace("Ł", "L").replace("'", "").replace("’", "")).encode("ascii", "ignore").decode())]
     return words(" ".join(w[1:])) or words(name)
 
 
@@ -74,6 +77,43 @@ def parse_ibf(text: str, a: str, b: str) -> tuple[int, dict]:
     if len(methods) != 1 or len(rounds) > 1 or unknown:
         raise ReadError(f"unreadable IBF result {text!r}")
     return winner, {"method": methods[0], "round": rounds[0] if rounds else None, "time": None}
+
+
+BOXREC_RESULT = re.compile(r"^(W|L|D|NC)(?:-(UD|SD|MD|KO|TKO|RTD|DQ|TD|PTS)(?:-[A-Z])?)?$")
+
+
+def parse_boxrec(result: str, rounds: str) -> dict:
+    m = BOXREC_RESULT.match(result or "")
+    r = re.match(r"^(\d{1,2})/(\d{1,2})$", rounds or "")
+    if not m or not r:
+        raise ReadError(f"unreadable BoxRec result {result!r} {rounds!r}")
+    return {"result": m.group(1), "method": m.group(2), "round": int(r.group(1)), "time": None}
+
+
+def read_boxrec(reading: dict, careers: dict) -> dict:
+    out: dict = {}
+    for slug, v in reading["boxers"].items():
+        career = careers[slug]
+        url = reading["url"].replace("{id}", str(v["boxrecId"]))
+        for date, opp, result, rounds in v["rows"]:
+            opp = opp.rstrip("*").strip()
+            day = dt.date.fromisoformat(date)
+            # A boxer never fights twice on one day, so the date finds the bout. Opponent names differ in spelling
+            # and ring names (Karoon Jarupianlerd is Wikipedia's "Petchbarngborn Kokietgym"); when the surnames do
+            # not overlap the check keeps BoxRec's name under opponentAsListed for review and does not compare it.
+            hits = [x for x in career["bouts"] if x["date"] == date]
+            if not hits:
+                # Dates disagree (Usyk-Mendoza: BoxRec 14 Dec 2013, Wikipedia 7 Dec): find the bout by opponent
+                # within a month so the build reports the date conflict instead of losing the row.
+                hits = [x for x in career["bouts"]
+                        if abs((dt.date.fromisoformat(x["date"]) - day).days) <= 31 and surname(opp) & words(x["opponent"])]
+            if len(hits) != 1:
+                raise ReadError(f"{slug} {date} vs {opp}: {len(hits)} bouts on that date")
+            same = bool(surname(opp) & words(hits[0]["opponent"]))
+            out.setdefault(slug, {})[str(hits[0]["no"])] = {
+                "source": "BoxRec", "kind": "record-keeper", "url": url, "retrieved": reading["retrieved"],
+                "date": date, **({"opponent": opp} if same else {"opponentAsListed": opp}), **parse_boxrec(result, rounds)}
+    return out
 
 
 def read_wba(reading: dict, careers: dict) -> dict:
@@ -128,7 +168,7 @@ def main(argv=None) -> int:
     reading = json.loads(a.reading.read_text())
     careers = {s: json.loads((CAREERS / f"{s}.json").read_text()) for s in reading["boxers"]}
     try:
-        checks = read_wba(reading, careers)
+        checks = read_boxrec(reading, careers) if reading.get("format") == "boxrec" else read_wba(reading, careers)
     except ReadError as e:
         print(f"FAILED: {e}", file=sys.stderr)
         return 1

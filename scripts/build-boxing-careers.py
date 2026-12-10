@@ -174,7 +174,7 @@ def compare(bout: dict, check: dict) -> tuple[list[str], list[str]]:
 
 def surname_words(name: str) -> set[str]:
     import unicodedata
-    w = re.findall(r"[a-z]+", unicodedata.normalize("NFKD", name.replace("ı", "i")).encode("ascii", "ignore").decode().lower())
+    w = re.findall(r"[a-z]+", unicodedata.normalize("NFKD", name.replace("ı", "i").replace("ł", "l").replace("Ł", "L").replace("'", "").replace("’", "")).encode("ascii", "ignore").decode().lower())
     return {x for x in w if len(x) > 2 and x not in {"jr", "sr"}} or set(w)
 
 
@@ -190,12 +190,24 @@ def official_match(bout: dict, off: dict | None) -> dict:
     agreed, differs, notes = [], [], []
     for c in checks:
         hard, soft = compare(bout, c)
-        (differs if hard else agreed).append({"source": c["source"], **({"differs": hard} if hard else {})})
+        (differs if hard else agreed).append({"source": c["source"], "kind": c.get("kind", "official"),
+                                              **({"differs": hard} if hard else {})})
         notes += [f"{c['source']}: {n}" for n in soft]
-    block = {"status": "certified" if agreed and not differs else "conflict", "official": pages,
-             "confirmedBy": [a["source"] for a in agreed]}
+    # Owner's card pick (10 Dec 2026): an official result certifies; a BoxRec (record keeper) match certifies a bout
+    # with no official result but is counted separately, because Wikipedia's tables often come from BoxRec.
     if differs:
-        block["differs"] = differs
+        status = "conflict"
+    elif any(a["kind"] == "official" for a in agreed):
+        status = "certified"
+    elif agreed:
+        status = "certified-record-keeper"
+    elif any(c.get("kind", "official") == "official" for c in checks):
+        status = "official-unchecked"
+    else:
+        status = "single-source"
+    block = {"status": status, "official": pages, "confirmedBy": [a["source"] for a in agreed]}
+    if differs:
+        block["differs"] = [{k: v for k, v in d.items() if k != "kind"} for d in differs]
     if notes:
         block["notes"] = notes
     return block
@@ -218,15 +230,18 @@ def build(slug: str, boxer: dict, official: dict, retrieved: str) -> dict:
            "nc": sum(b["result"] == "NC" for b in bouts),
            "ko": sum(b["result"] == "W" and b["method"] in STOPPAGES for b in bouts)}
     certified = sum(b["sources"]["status"] == "certified" for b in bouts)
+    by_boxrec = sum(b["sources"]["status"] == "certified-record-keeper" for b in bouts)
     conflicts = sum(b["sources"]["status"] == "conflict" for b in bouts)
     linked = sum(b["sources"]["status"] == "official-unchecked" for b in bouts)
     return {
         "schema": 1, "slug": slug, "name": boxer["name"], "retrieved": retrieved,
         "source": {"name": "Wikipedia", "url": boxer["page"], "licence": "CC BY-SA 4.0"},
         "facts": boxer.get("infobox") or {}, "record": rec,
-        "certification": {"rule": "Wikipedia + an official commission or sanctioning-body result per bout",
-                          "bouts": len(bouts), "certified": certified, "conflicts": conflicts, "officialUnchecked": linked,
-                          "status": "certified" if certified == len(bouts) else "partial" if certified else "single-source"},
+        "certification": {"rule": "Wikipedia + an official commission or sanctioning-body result per bout; "
+                                  "a BoxRec match is counted separately (owner, 10 Dec 2026)",
+                          "bouts": len(bouts), "certified": certified, "certifiedRecordKeeper": by_boxrec,
+                          "conflicts": conflicts, "officialUnchecked": linked,
+                          "status": "certified" if certified == len(bouts) else "partial" if certified or by_boxrec else "single-source"},
         "bouts": bouts,
     }
 

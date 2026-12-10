@@ -71,6 +71,18 @@ ror = importlib.util.module_from_spec(spec2)
 spec2.loader.exec_module(ror)
 
 
+class RecordKeeper(unittest.TestCase):
+    def test_boxrec_counts_separately(self):
+        """Owner's card pick, 10 Dec 2026: a BoxRec match certifies a bout with no official result, counted apart."""
+        b = bbc.bout_from_row(ROW)
+        page = [{"name": "BoxRec", "url": "https://boxrec.com/x"}]
+        br = {"source": "BoxRec", "kind": "record-keeper", "date": "2012-10-02", "result": "W", "method": "KO", "round": 4}
+        self.assertEqual(bbc.official_match(b, {"pages": page, "checks": [br]})["status"], "certified-record-keeper")
+        off = {**br, "source": "WBA", "kind": "official"}
+        self.assertEqual(bbc.official_match(b, {"pages": page, "checks": [br, off]})["status"], "certified")
+        self.assertEqual(bbc.official_match(b, {"pages": page, "checks": [{**br, "date": "2012-10-09"}]})["status"], "conflict")
+
+
 class OfficialReader(unittest.TestCase):
     CAREER = {"name": "David Benavidez", "bouts": [
         {"no": 1, "date": "2025-02-01", "opponent": "David Morrell"},
@@ -103,6 +115,19 @@ class OfficialReader(unittest.TestCase):
         for bad in ("Inoue won", "Inoue won TKO KO RD 3", "Draw", "Someone won UD"):
             with self.assertRaises(ror.ReadError, msg=bad):
                 ror.parse_ibf(bad, a, b)
+
+    def test_reads_boxrec(self):
+        self.assertEqual(ror.parse_boxrec("W-TKO", "8/12"), {"result": "W", "method": "TKO", "round": 8, "time": None})
+        self.assertEqual(ror.parse_boxrec("W-TD-U", "6/6")["method"], "TD")
+        self.assertEqual(ror.parse_boxrec("D-SD", "12/12")["result"], "D")
+        with self.assertRaises(ror.ReadError):
+            ror.parse_boxrec("W-UD", "")
+        reading = {"url": "https://boxrec.com/en/box-pro/{id}", "retrieved": "2026-12-10",
+                   "boxers": {"david-benavidez": {"boxrecId": 1, "rows": [["2025-02-01", "David Morell", "W-UD", "12/12"],
+                                                                           ["2024-05-13", "Luis Nery*", "W-KO", "6/12"]]}}}
+        got = ror.read_boxrec(reading, {"david-benavidez": self.CAREER})["david-benavidez"]
+        self.assertEqual(got["1"]["opponentAsListed"], "David Morell")   # spelling differs: kept for review
+        self.assertEqual((got["2"]["kind"], got["2"]["opponent"]), ("record-keeper", "Luis Nery"))  # 7 days off: matched by name
 
     def test_unmatched_row_fails(self):
         with self.assertRaises(ror.ReadError):

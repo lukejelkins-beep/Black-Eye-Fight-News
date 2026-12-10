@@ -2,6 +2,14 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-10 — BoxRec as a separately counted record keeper
+
+Owner, 10 Dec 2026: "Could you use boxrec? i have permission". Decision card: a BoxRec match certifies a bout that has no official result, but is counted separately ("Yes, but count it separately"), because Wikipedia's record tables often draw on BoxRec.
+
+- **Read:** the five pilot box-pro records (185 bouts), signed in to the owner's account in his Chrome; saved as `research/boxing-careers/boxrec-records-2026-12-10.json` (format "boxrec", kind "record-keeper"). The reader finds each bout by date (a boxer never fights twice in a day), else by opponent within a month. Spelling and ring-name differences (7, e.g. Wikipedia "Petchbarngborn Kokietgym" = BoxRec "Karoon Jarupianlerd") are kept as `opponentAsListed`, not compared.
+- **Status:** `certified-record-keeper` when only BoxRec agrees; "About this profile" says "BoxRec agrees on N more". Official results still decide "certified".
+- **Result:** 133 more bouts agree with BoxRec (Inoue 16, Canelo 48, Usyk 15, Stevenson 24, Benavidez 30). One conflict: Usyk–Mendoza, Wikipedia 7 Dec 2013 vs BoxRec 14 Dec 2013; left as a conflict, not guessed. — Claude, owner request 2026-12-10 — awaiting owner "Merge N".
+
 ## 2026-12-10 — Boxer bouts certified from WBA results
 
 Owner, decision card 10 Dec 2026: certify a bout when the official result and Wikipedia agree on winner, decision vs stoppage and round ("Yes, if winner and round match"). KO/TKO/RTD wording, the stoppage time and a one-day date gap (US date of a fight held in Asia) are kept as notes on the bout, not counted against it.
