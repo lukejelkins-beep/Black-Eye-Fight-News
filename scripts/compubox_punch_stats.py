@@ -139,7 +139,8 @@ def parse(report_id, text):
         lab = [x for x in corners if norm(nm).endswith(norm(x))]
         if len(lab) != 1: raise ValueError(f"{report_id}: cannot tie {nm!r} to {corners}")
         full[lab[0]] = NAME_ALIASES.get(nm.title(), nm.title())
-    return {"id": report_id, "winner": [x for x in corners if norm(head.group(1)).endswith(norm(x))][0],
+    winner = None if head.group(2) in ("D", "MDRAW", "SDRAW", "NC") else [x for x in corners if norm(head.group(1)).endswith(norm(x))][0]
+    return {"id": report_id, "winner": winner,
             "method": head.group(2), "rounds": rounds_fought, "date": date, "location": date_m.group(4),
             "corners": corners, "fullNames": full, "stats": stats}
 
@@ -176,7 +177,7 @@ def boxer_entry(bout, me, opp, names, result):
                 "fight": s["final"]}
     return {"date": bout["date"], "opponent": names[opp], "befnResultId": result["id"] if result else None,
             "compubox": {"method": bout["method"], "roundsFought": bout["rounds"], "location": bout["location"],
-                         "winner": names[bout["winner"]]},
+                         "winner": names[bout["winner"]] if bout["winner"] else None},
             "boxer": side(me), "opponentStats": side(opp),
             "source": source_for(bout["id"])}
 
@@ -208,7 +209,7 @@ def build(register, out_dir, results):
         result, names = befn_match(bout, results)
         if result is None:
             names = bout["fullNames"]; unmatched.append(rid)
-        elif isinstance(result.get("winner"), int) and result["fighters"][result["winner"]]["name"] != names[bout["winner"]]:
+        elif isinstance(result.get("winner"), int) and bout["winner"] and result["fighters"][result["winner"]]["name"] != names[bout["winner"]]:
             refused.append(f"{rid}: winner differs from BEFN result {result['id']}"); continue
         for me in bout["corners"]:
             opp = [c for c in bout["corners"] if c != me][0]

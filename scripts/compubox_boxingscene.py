@@ -64,7 +64,8 @@ def report_image(slug):
         u = html.unescape(og.group(1)); m = re.search(r"src=([^&]+)", u)
         cands.insert(0, urllib.request.unquote(m.group(1)) if m else u)
     title = re.search(r"<title>(.*?)</title>", page, re.S)
-    return (cands[0] if cands else None), (html.unescape(title.group(1)).strip() if title else "")
+    when = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d\d-\d\d)', page) or re.search(r'<time[^>]+datetime="(\d{4}-\d\d-\d\d)', page)
+    return (cands[0] if cands else None), (html.unescape(title.group(1)).strip() if title else ""), (when.group(1) if when else None)
 
 
 def _tess(img, psm=7, chars=None):
@@ -152,12 +153,45 @@ def _full_text_lines(img_bytes):
     return [l.split() for l in txt.splitlines() if HEAD.search(l.upper()) or DATE.search(l)]
 
 
-def rebuild(lines):
+CAREERS = ROOT / "data" / "boxing" / "careers"
+
+
+def career_headline(a, b, rounds, published):
+    """For report images cropped above the table: take result, date and place from BEFN's boxer career files
+    (Wikipedia-sourced, data/boxing/careers). Needs one bout that fits both corner names, the rounds in the table,
+    and a date 0-4 days before the article. Returns (headline, date line) or None."""
+    import datetime as dt
+    out = []
+    for f in CAREERS.glob("*.json"):
+        if f.name in ("index.json", "official-results.json"): continue
+        c = json.loads(f.read_text(encoding="utf-8"))
+        me = cbx.tokens(c["name"])
+        for mine, theirs in ((a, b), (b, a)):
+            if not me or cbx.tokens(mine)[-1:] != me[-1:]: continue
+            for bt in c["bouts"]:
+                if cbx.tokens(theirs)[-1:] and cbx.tokens(theirs)[-1] in cbx.tokens(bt["opponent"]) and bt.get("round") == rounds:
+                    if published:
+                        gap = (dt.date.fromisoformat(published) - dt.date.fromisoformat(bt["date"])).days
+                        if not 0 <= gap <= 4: continue
+                    out.append((c["name"], mine, theirs, bt))
+    if len(out) != 1: return None
+    name, mine, theirs, bt = out[0]
+    meth = {"W": None, "L": None, "D": "D"}.get(bt["result"], "X")
+    if meth == "X": return None
+    method = re.sub(r"[^A-Z]", "", bt["method"].upper())[:4]
+    if meth: method = {"SD": "SDRAW", "MD": "MDRAW"}.get(method, "D")
+    if method not in cbx.METHODS.split("|"): return None
+    first, second = (name, bt["opponent"]) if bt["result"] in ("W", "D") else (bt["opponent"], name)
+    y, m, d = bt["date"].split("-")
+    return f"{cbx.norm(first).upper()} {method} {rounds} {cbx.norm(second).upper()}", f"{m}/{d}/{y[2:]} - {bt.get('venue', '').upper()}"
+
+
+def rebuild(lines, fallback=None):
     """OCR lines -> register text in the PDF layout, or raise ValueError."""
     text_lines = [" ".join(l) for l in lines]
     head = next((HEAD.search(t.upper()) for t in text_lines if HEAD.search(t.upper())), None)
     date = next((DATE.search(t) for t in text_lines if DATE.search(t)), None)
-    if not head or not date: raise ValueError("no headline or date line in the image")
+    need_fallback = not head or not date
     frac_rows, finals = [], []
     for idx, l in enumerate(lines):
         if not l: continue
@@ -176,6 +210,12 @@ def rebuild(lines):
     frac_rows = [(lab, cells) for lab, cells, _ in frac_rows]
     a = frac_rows[0][0] or finals[0][0]; b = frac_rows[1][0] or finals[1][0]
     if not a or not b: raise ValueError("corner names not read")
+    if need_fallback:
+        rounds = sum(1 for c in frac_rows[0][1] if c and c != "-/-")
+        hd = fallback(a, b, rounds) if fallback else None
+        if not hd: raise ValueError("no headline in the image and no single matching bout in the career files")
+        head = HEAD.search(hd[0]); date = DATE.search(hd[1])
+        if not head or not date: raise ValueError(f"career headline unreadable: {hd}")
     parts = [f"{head.group(1).strip()} {head.group(2)} {head.group(3)} {head.group(4).strip()}",
              f"{date.group(1)}/{date.group(2)}/{date.group(3)} - {date.group(4).strip()}"]
     for k, title in enumerate(["Total Punches Landed / Thrown", "Jab Landed / Thrown", "Power Punches Landed / Thrown"]):
@@ -223,7 +263,7 @@ def _repair(frac_rows, n):
 
 def read_report(slug, debug=False):
     """Try each reader in turn; keep the first result that passes every check (never a guess)."""
-    img, title = report_image(slug)
+    img, title, published = report_image(slug)
     if not img: raise ValueError("no image in the article")
     data = get(img)
     errors, dump = [], [img]
@@ -233,7 +273,7 @@ def read_report(slug, debug=False):
         lines = reader()
         dump += [f"== {name}"] + [" | ".join(l) for l in lines]
         try:
-            text = rebuild(lines)
+            text = rebuild(lines, lambda a, b, n: career_headline(a, b, n, published))
             cbx.parse("bs:" + slug, text)
             if debug: _dump(slug, dump)
             return text
