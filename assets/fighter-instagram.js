@@ -15,7 +15,8 @@
 
  /* The fighter's entry {name, username, post?, reel?} with only valid permalinks, or null. */
  function entryFor(slug,fighters){
-  const e=fighters&&/^[a-z0-9-]+$/.test(String(slug||""))?fighters[slug]:null;
+  // Keys are slugs without hyphens (Muse's "ajfletcher" and the profile's "aj-fletcher" are one fighter).
+  const e=fighters&&/^[a-z0-9-]+$/.test(String(slug||""))?fighters[String(slug).replace(/-/g,"")]:null;
   if(!e)return null;
   const post=e.post&&PERMALINK.test(e.post.url||"")?e.post:null;
   const reel=e.reel&&PERMALINK.test(e.reel.url||"")&&/\/reel\//.test(e.reel.url)?e.reel:null;

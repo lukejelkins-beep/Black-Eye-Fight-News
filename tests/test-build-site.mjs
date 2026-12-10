@@ -78,7 +78,10 @@ test('internal files and research data stay off the public site', () => {
   // 53 -> 54 on 6 Dec 2026: data/ufc-ko-clips.json (UFC knockout clips on profiles and Analysis, assets/ko-clips.js).
   // 54 -> 55 on 7 Dec 2026: data/ufc-action-photo-register.json (action photo on UFC profiles, assets/fighter-profile-a.js).
   // 55 -> 56 on 8 Dec 2026: data/ufc-who-wins-weights.json (weight edge and home divisions for "Who wins?", assets/who-wins.js).
-  assert.ok(published.filter(name => name.endsWith('.json')).length <= 56, 'only referenced data files are published');
+  // 56 -> 57 on 10 Dec 2026: data/fighter-instagram.json (Instagram tab on profiles, assets/fighter-instagram.js), written by the
+  // build from data/instagram/instagram-embeds.csv; the CSV itself stays off the site.
+  assert.ok(published.filter(name => name.endsWith('.json')).length <= 57, 'only referenced data files are published');
+  assert.ok(!existsSync(join(out, 'data', 'instagram')), 'the Instagram CSV stays off the site');
   assert.ok(!existsSync(join(out, 'data', 'cutout-standard-register.json')), 'the standard cut-out register stays off the site');
   // Widening allowedDirs must not let a research file ride along inside a published folder:
   // only the files a page actually asks for are copied.

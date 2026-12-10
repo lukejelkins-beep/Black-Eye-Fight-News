@@ -9,6 +9,8 @@
  * dist/data/fighter-instagram.json, which assets/fighter-instagram.js reads. A fresh CSV committed to the repo is
  * picked up by the next Render build with no other step.
  *
+ * Fighters are keyed by the slug without hyphens (igKey), which matches both Muse's slugs and the site's.
+ *
  * Fail closed per row: only canonical post (/p/) and reel (/reel/) permalinks are kept. Stories, highlights, share
  * links (/s/), profile links and anything that is not https://www.instagram.com is dropped, as is a row whose slug is
  * not a plain BEFN slug.
@@ -89,13 +91,15 @@ export function toEmbeds(text) {
     const r = Object.fromEntries(head.map((h, i) => [h, cells[i] ?? '']));
     const slug = String(r.befn_slug || '').trim();
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) { dropped.push({ slug, why: 'not a BEFN slug' }); continue; }
-    if (fighters[slug]) { dropped.push({ slug, why: 'duplicate slug' }); continue; }
+    // Muse writes the slug without hyphens ("ajfletcher"); profiles use "aj-fletcher". Both fold to the same key.
+    const key = slug.replace(/-/g, '');
+    if (fighters[key]) { dropped.push({ slug, why: 'duplicate slug' }); continue; }
     const post = item(r, 'post'), reel = item(r, 'reel');
     for (const k of ['post', 'reel'])
       if (String(r[k + '_url'] || '').trim() && !(k === 'post' ? post : reel)) dropped.push({ slug, why: k + '_url is not a ' + k + ' permalink' });
     if (!post && !reel) continue;
     const username = String(r.instagram_username || '').trim().replace(/^@/, '');
-    fighters[slug] = { name: String(r.befn_fighter_name || '').trim(), ...(/^[A-Za-z0-9_.]{1,30}$/.test(username) ? { username } : {}),
+    fighters[key] = { name: String(r.befn_fighter_name || '').trim(), ...(/^[A-Za-z0-9_.]{1,30}$/.test(username) ? { username } : {}),
       ...(post ? { post } : {}), ...(reel ? { reel } : {}) };
     for (const d of [post?.date, reel?.date]) if (d && d > newest) newest = d;
   }

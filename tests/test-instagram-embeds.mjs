@@ -32,10 +32,10 @@ test('builds per-fighter entries and shows only what exists', () => {
     'story-only,Story Only,storyonly,https://www.instagram.com/stories/storyonly/123456789/,2026-12-01,story,,,,,',
     'Bad Slug,Bad,bad,https://www.instagram.com/p/POST444dd/,2026-12-01,image,,,,,',
   ]));
-  assert.deepEqual(Object.keys(out.fighters), ['ilia-topuria', 'post-only', 'reel-only']);
-  assert.equal(out.fighters['ilia-topuria'].post.caption, 'Champ, again');
-  assert.equal(out.fighters['post-only'].reel, undefined);
-  assert.equal(out.fighters['reel-only'].post, undefined);
+  assert.deepEqual(Object.keys(out.fighters), ['iliatopuria', 'postonly', 'reelonly']);
+  assert.equal(out.fighters.iliatopuria.post.caption, 'Champ, again');
+  assert.equal(out.fighters.postonly.reel, undefined);
+  assert.equal(out.fighters.reelonly.post, undefined);
   assert.equal(out.newestItem, '2026-12-08');
   assert.ok(out.dropped.some(d => d.slug === 'story-only'));
   assert.ok(out.dropped.some(d => d.why === 'not a BEFN slug'));
@@ -59,5 +59,6 @@ test('profile panel: both, one, or nothing; captions escaped', () => {
   assert.equal((one.match(/class="instagram-media"/g) || []).length, 1);
   assert.match(one, /is-one/);
   assert.equal(IG.panelHTML(IG.entryFor('nobody', fighters)), '');
-  assert.equal(IG.entryFor('a-b', { 'a-b': { post: { url: 'https://www.instagram.com/stories/x/1/' } } }), null);
+  assert.ok(IG.entryFor('ab', fighters), 'Muse slug without hyphens matches');
+  assert.equal(IG.entryFor('a-b', { ab: { post: { url: 'https://www.instagram.com/stories/x/1/' } } }), null);
 });
