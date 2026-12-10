@@ -35,7 +35,7 @@ self.addEventListener('fetch', event => {
   if(url.origin !== self.location.origin) return;
   // Do not cache live feeds, results, calendar JSON, or API data.
   if(url.pathname.startsWith('/data/') || url.pathname.startsWith('/api/')) return;
-  const navigation = request.mode === 'navigate-rot1';
+  const navigation = request.mode === 'navigate';
   const shellAsset = SHELL_PATHS.has(url.pathname);
   if(!navigation && !shellAsset) return;
   event.respondWith(

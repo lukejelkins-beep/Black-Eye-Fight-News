@@ -12,6 +12,7 @@ node --check assets/news-front.js
 node --test tests/test-ufc-fighter-v3.mjs
 node --test tests/test-ufc-leaderboards-page.mjs
 node --test tests/test-who-wins.cjs
+node --test tests/test-boxing-careers.cjs
 node tests/test-ufc-title-match.cjs
 node tests/test-ufc-profile-card-qa.cjs
 node tests/test-ufc-public-profile-clean.cjs

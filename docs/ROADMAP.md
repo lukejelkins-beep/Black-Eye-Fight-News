@@ -8,6 +8,7 @@ this file only says where each thing is. Last updated 2026-12-05.
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
+| Boxer profiles pilot | Boxer profiles like the UFC ones: full pro record (every bout), Honours (world titles by division), career numbers, CompuBox round by round on Stats. Pilot: Inoue, Canelo, Usyk, Stevenson, Benavidez (185 bouts) | Certified = Wikipedia + an official result per bout (owner, 10 Dec). Official pages found for 39 bouts (Inoue 30, Usyk 9), none read yet, so none certified. Full run waits on the owner. |
 | Instagram on profiles | Profile Instagram tab: the fighter's latest post and reel through Instagram's own embed, from the owner's Muse CSV (130 followed fighters, snapshot 9 Dec) | Build turns data/instagram/instagram-embeds.csv into the profile data; also on Fight Talk; Muse refreshes reach main automatically (owner's standing exception, CSV only) once the Mac job is installed. |
 | #758 | UFC cards: Spivac vs Pinto off UFC Riyadh (5 Dec); Christopher Ewert replaces the injured Baisangur Susurkaev against Damian Pinas at UFC 335 (12 Dec) | Time-sensitive: Riyadh is 5 Dec. |
 | #759 | "Time controlled by opponents" shown once, under Losing records (owner: "Keep Losing records only") | Values unchanged; Totals keeps 8 boards. |
