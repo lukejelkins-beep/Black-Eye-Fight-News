@@ -126,6 +126,57 @@
   }
   return out;
  }
+ // ---------- boxing careers (owner, 10 Dec 2026: "boxer profiles just like the mma ones") ----------
+ // data/boxing/careers/<slug>.json (scripts/build-boxing-careers.py): every pro bout from the boxer's Wikipedia record
+ // table, each with its certification status (Wikipedia + an official commission or sanctioning-body result).
+ const BOX_METHOD={UD:"Unanimous decision",SD:"Split decision",MD:"Majority decision",PTS:"Points",TD:"Technical decision",RTD:"Corner retirement",DQ:"Disqualification"};
+ function careerMethod(b){
+  if(["UD","SD","MD","PTS"].includes(b.method))return b.method+(b.scheduledRounds?" "+b.scheduledRounds:"");
+  return b.method+" · R"+b.round+(b.time?" "+b.time:"");
+ }
+ // World titles in a bout: the notes BEFN's build read ("Won WBC and WBO super bantamweight titles").
+ const titleText=b=>(b.notes||[]).filter(n=>/\btitles?\b/.test(n)&&/^(Won|Retained|Lost|For)\b/.test(n)).join(" · ");
+ function careerFights(c){
+  return (c&&c.bouts||[]).slice().reverse().map(b=>({date:b.date,opponent:b.opponent,outcome:b.result,method:careerMethod(b),
+   event:b.venue||"",record:b.recordAfter.replace(/-/g,"–"),titles:titleText(b),world:(b.titles||[]).length>0,cert:b.sources&&b.sources.status||"single-source",
+   official:b.sources&&b.sources.official||[]}));
+ }
+ // Age in whole years on a "YYYY-MM-DD" day.
+ function ageOn(birth,today){
+  const a=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(birth||"")),t=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(today||""));
+  if(!a||!t)return null;
+  return (+t[1])-(+a[1])-((+t[2]<+a[2]||(+t[2]===+a[2]&&+t[3]<+a[3]))?1:0);
+ }
+ // "5 ft 7+1/2 in" -> "171 cm"; "78 in" -> "198 cm". Anything else: null (never guessed).
+ function cmOf(v){
+  const m=/^(?:(\d+) ft\s*)?(\d+)(?:\+1\/2)? in$/.exec(String(v||"").trim());
+  if(!m)return null;
+  const inches=(+(m[1]||0))*12+(+m[2])+(/\+1\/2/.test(v)?0.5:0);
+  return Math.round(inches*2.54)+" cm";
+ }
+ // Divisions in which the boxer won a world title (WBA, WBC, IBF, WBO or The Ring; regular and interim belts excluded).
+ function worldTitleDivisions(c){
+  const out=[];
+  for(const b of c&&c.bouts||[])for(const t of b.titles||[])if(t.kind==="won"&&t.division){
+   let d=out.find(x=>x.division===t.division);
+   if(!d){d={division:t.division,orgs:[],won:b.date};out.push(d);}
+   for(const o of t.orgs)if(!d.orgs.includes(o))d.orgs.push(o);
+  }
+  return out;
+ }
+ function careerNumbers(c){
+  const bs=c&&c.bouts||[],r=c&&c.record||{};
+  const world=bs.filter(b=>(b.titles||[]).length);
+  const wl=xs=>xs.filter(b=>b.result==="W").length+"–"+xs.filter(b=>b.result==="L").length+(xs.some(b=>b.result==="D")?"–"+xs.filter(b=>b.result==="D").length:"");
+  // Rounds boxed: a full round for every round of a decision, the stopping round for a stoppage.
+  const rounds=bs.reduce((n,b)=>n+(+b.round||0),0);
+  const dec=bs.filter(b=>b.result==="W"&&["UD","SD","MD","PTS","TD"].includes(b.method)).length;
+  const kos=bs.filter(b=>b.result==="W"&&["KO","TKO","RTD"].includes(b.method));
+  const early=kos.filter(b=>b.round<=3).length;
+  const lossKo=bs.filter(b=>b.result==="L"&&["KO","TKO","RTD"].includes(b.method)).length;
+  return {bouts:bs.length,w:r.w||0,l:r.l||0,d:r.d||0,ko:r.ko||0,dec,early,lossKo,rounds,world:world.length,worldWL:wl(world),
+   debut:bs.length?bs[0].date:"",koRate:r.w?Math.round((r.ko||0)/r.w*100):null,avgKoRound:kos.length?(kos.reduce((n,b)=>n+b.round,0)/kos.length):null};
+ }
  // Basic profile for #fighter/mma--<slug> or #fighter/boxing--<slug>. null when BEFN holds nothing on the name.
  function basicProfile(id,d,today){
   const m=/^(mma|boxing)--([a-z0-9-]+)$/.exec(String(id||""));
@@ -134,8 +185,9 @@
   const fights=fightsFor(slug,kind,d.results);
   const next=nextFightFor(slug,kind,d.upcoming,today);
   const belts=kind==="boxing"?boxingBelts(slug,d.champions):[];
-  if(!fights.length&&!next&&!belts.length)return null;
-  const name=(fights[0]&&fights[0].name)||(next&&next.name)||(belts[0]&&belts[0].name);
+  const careerName=kind==="boxing"&&d.careerIndex&&d.careerIndex[slug]?d.careerIndex[slug].name:"";
+  if(!fights.length&&!next&&!belts.length&&!careerName)return null;
+  const name=careerName||(fights[0]&&fights[0].name)||(next&&next.name)||(belts[0]&&belts[0].name);
   // Record: only a sourced one that is current, i.e. after the newest result BEFN holds, else going into the next fight.
   // An older result's record is stale once a later fight is held without one, so it is not used.
   const https=u=>/^https:\/\//.test(u||"");
@@ -212,7 +264,9 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
   const division=(ufc&&ins.division)||f.division||"";
   // Fights: UFC from the stats build or reviewed rows; boxing roster rows plus any newer result BEFN holds; basic from results.
   let fights,newer=null;
-  if(ufc)fights=ins.recent.map(r=>({...r}));
+  const career=kind==="boxing"&&x.career&&x.career.slug===slug?x.career:null;
+  if(career)fights=careerFights(career);
+  else if(ufc)fights=ins.recent.map(r=>({...r}));
   else if(f.basic)fights=f.fights.map(r=>({...r}));
   else{
    const roster=(f.latest||[]).filter(r=>r&&r.opponent&&letter(r.outcome||r.result)).map(r=>({date:r.date,opponent:dropInitials(r.opponent),
@@ -227,7 +281,13 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
   // A departed fighter's "UFC record 2007–2021" or "UFC record since 2000" (owner 30 Nov, 9 Dec 2026) keeps its own wording.
   let record=f.record||"",recordLabel=f.basic?"pro record":/^UFC record/i.test(f.recordLabel||"")?f.recordLabel:"pro record";
   let recordSource=f.recordSource||"",recordNote=f.recordNote||"";
-  if(!ufc&&!f.basic&&newer&&newer.record&&/^https:\/\//.test(newer.recordSource)){
+  if(career){
+   // The full career wins over the roster and the results (owner, 10 Dec 2026): every pro bout, newest first.
+   const r=career.record;
+   record=r.w+"–"+r.l+(r.d?"–"+r.d:"")+(r.nc?" ("+r.nc+" NC)":"")+" ("+r.ko+" KOs)";recordLabel="pro record";
+   recordSource=career.source&&career.source.url||"";recordNote="";
+  }
+  else if(!ufc&&!f.basic&&newer&&newer.record&&/^https:\/\//.test(newer.recordSource)){
    record=newer.record;recordSource=newer.recordSource;recordNote="after the "+dateText(newer.date)+" fight";
   }
   const rec=parseRecord(record);
@@ -238,6 +298,8 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
   for(const b of belts)gold.push({text:b.org+(b.regular?" (regular)":"")+" champion",gold:true});
   if(f.basic&&f.rank)plain.push({text:"Ranked "+f.rank.text});
   if(!ufc&&!f.basic&&kind==="boxing"&&["Contender","Prospect"].includes(f.category))plain.push({text:f.category});
+  // A boxer with a full career gets the UFC hero (owner, 10 Dec 2026, "just like the mma ones"): titles in Honours, one
+  // plain line (age, stance, height, reach) under the record, no pills.
   const unbeaten=rec&&rec.l===0&&rec.w>0&&!(rec.d>0)?[{text:"Unbeaten",gold:!gold.length}]:[];
   let pills=gold.concat(unbeaten,plain);
   // UFC (owner, 30 Nov 2026, "Honours board"): the title or official rank is the first Honours row, with the belt
@@ -264,6 +326,20 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
    for(const p of ins.pills)if(/^Age \d+$/.test(p.text))meta.push(p.text);
    pills=[];
   }
+  if(career){
+   const fx=career.facts||{},age=ageOn(fx.birth_date,today);
+   const cur=belts.filter(b=>!b.regular);
+   const won=worldTitleDivisions(career);
+   const curDiv=cur.length?String(cur[0].division||"").toLowerCase():"";
+   status={type:cur.length?"box-champion":"none",boxing:{current:cur,former:won.filter(d=>d.division!==curDiv),undisputed:["WBA","WBC","IBF","WBO"].every(o=>cur.some(b=>b.org===o)),
+    divisions:won.length}};
+   if(unbeaten.length)meta.push("Unbeaten");
+   if(age!==null)meta.push("Age "+age);
+   if(fx.stance)meta.push(fx.stance);
+   const ht=cmOf(fx.height),rc=cmOf(fx.reach);
+   if(ht)meta.push(ht+" tall");if(rc)meta.push(rc+" reach");
+   pills=[];
+  }
   // Owner, 5 Dec 2026: the UFC record sits beside the pro record in the hero ("21–6 pro record · 14–4 UFC") instead of
   // repeating the record in a tile.
   const ufcRec=ufc?ins.keyNumbers.find(k=>/^UFC record/.test(k.label)):null;
@@ -282,6 +358,14 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
    const KEY_ID={"Finish rate":"finishRate","Rounds won on the cards":"roundWinRate"};
    keys=ins.keyNumbers.filter(k=>!/^UFC record/.test(k.label)&&!placed.has(KEY_ID[k.label])).slice(0,Math.max(0,4-placings.length));
   }
+  else if(career){
+   const n=careerNumbers(career);
+   if(n.koRate!==null)keys.push({value:n.koRate+"%",label:"Wins by KO"});
+   if(n.world)keys.push({value:n.worldWL,label:"World title fights"});
+   const won=worldTitleDivisions(career).length;
+   if(won)keys.push({value:String(won),label:won===1?"Division with a world title":"Divisions with a world title"});
+   keys.push({value:String(n.rounds),label:"Rounds boxed"});
+  }
   else{
    if(rec&&rec.kos!==null&&rec.w>0)keys.push({value:Math.round(rec.kos/rec.w*100)+"%",label:"KO rate"});
    // No "Last N fights" tile: the hero's Recent form already shows it (owner, 5 Dec 2026).
@@ -291,12 +375,21 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
   }
   const about=[];
   if(ufc)about.push(...ins.about);
-  if(recordSource&&rec)about.push("Record "+(recordNote?recordNote+", ":"")+"from "+host(recordSource)+".");
-  if(f.basic){
+  if(career){
+   const cc=career.certification||{};
+   about.push("Fights: every professional bout from the "+career.name+" Wikipedia record table (CC BY-SA), read "+dateText(career.retrieved)+"; the record column was checked against the results bout by bout.");
+   about.push("Certified bouts: "+(cc.certified||0)+" of "+(cc.bouts||0)+" (a commission or sanctioning-body result read and in agreement)."+
+    (cc.officialUnchecked?" Official result pages found for "+cc.officialUnchecked+" more, not yet read.":""));
+   about.push("World titles: WBA, WBC, IBF, WBO and The Ring; regular and interim belts are not counted.");
+   if(career.facts&&career.facts.height)about.push("Age, stance, height and reach: Wikipedia.");
+   if(x.punch&&Array.isArray(x.punch.bouts)&&x.punch.bouts.length)about.push("Punch stats: CompuBox round-by-round counts for "+x.punch.bouts.length+(x.punch.bouts.length===1?" fight":" fights")+", used with permission.");
+  }
+  if(recordSource&&rec&&!career)about.push("Record "+(recordNote?recordNote+", ":"")+"from "+host(recordSource)+".");
+  if(f.basic&&!career){
  if(f.fights.length)about.push("Fights: the results BEFN holds for "+(f.promotion||(kind==="boxing"?"boxing":"MMA"))+" events, from official results pages.");
    if(f.rank)about.push("Rank: from "+host(f.rank.source)+", as of "+dateText(f.rank.date)+".");
   }
-  if(!ufc&&!f.basic){
+  if(!ufc&&!f.basic&&!career){
    about.push("Fights and record from BEFN’s "+(kind==="boxing"?"boxing":"MMA")+" roster, reviewed 7 Nov 2026"+(newer?", with later results from official results pages":"")+".");
    const srcs=(f.sources||[]).map(s=>host(s&&s.url)).filter(h=>h&&!/google\./.test(h));
    if(srcs.length)about.push("Sources checked: "+[...new Set(srcs)].join(", ")+".");
@@ -307,9 +400,9 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
    crumb:[kind==="boxing"?"Boxing":"MMA",kind==="boxing"?"":promotion,division].filter(Boolean).join(" · "),
    eyebrow:[kind==="boxing"?"Boxing":promotion||"MMA",division].filter(Boolean).join(" · "),
    record:rec?rec.text:"",recordSmall:rec&&rec.kos!==null?rec.kos+" KOs":rec?recordLabel+(ufcRecText?" · "+ufcRecText:""):"",placings,
-   pills,status,meta,next,rating:ufc?ins.rating:null,ratingHistory:ufc?ins.ratingHistory:null,careerHighs:ufc?ins.careerHighs||null:null,atPeak:ufc?ins.atPeak||null:null,form,formMethods,formLabel:ufc?ins.formLabel:form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
+   pills,status,meta,next,rating:ufc?ins.rating:null,ratingHistory:ufc?ins.ratingHistory:null,careerHighs:ufc?ins.careerHighs||null:null,atPeak:ufc?ins.atPeak||null:null,form,formMethods,formLabel:ufc?ins.formLabel:career?"Last "+form.length+" fights":form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
    keyNumbers:keys,recent,fights,skills:ufc?ins.skills:(ins&&ins.ratings||[]).map(r=>({label:r.label,score:r.score})),
-   credentials:ins&&ins.credentials||"",about};
+   credentials:ins&&ins.credentials||"",about,career,punch:career&&x.punch&&Array.isArray(x.punch.bouts)?x.punch:null};
  }
 
  // ---------- HTML ----------
@@ -317,7 +410,8 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
  // Result tile for the last-five strip (owner, 29 Nov 2026): green win, red loss, grey draw, outlined no contest, with
  // the method under W and L. A UFC stoppage the stats build has classified arrives as "KO" or "TKO" (alone or before " · R2 4:58") and keeps
  // that word (owner, 29 Nov 2026); any other stoppage wording, including UFCStats' own, still reads KO/TKO.
- const methodShort=t=>{t=String(t||"").trim();const split=/^(KO|TKO)(?=$| ·)/.exec(t);return split?split[1]:/\bdq\b|disqualif/i.test(t)?"DQ":/sub/i.test(t)?"SUB":/ko|tko|stoppage|doctor/i.test(t)?"KO/TKO":/dec/i.test(t)?"DEC":"";};
+ // Boxing codes (career fights, owner 10 Dec 2026): UD, SD, MD, PTS and TD are decisions; RTD counts as TKO (result-chip rule).
+ const methodShort=t=>{t=String(t||"").trim();if(/^(UD|SD|MD|PTS|TD)\b/.test(t))return "DEC";if(/^RTD\b/.test(t))return "TKO";const split=/^(KO|TKO)(?=$| ·)/.exec(t);return split?split[1]:/\bdq\b|disqualif/i.test(t)?"DQ":/sub/i.test(t)?"SUB":/ko|tko|stoppage|doctor/i.test(t)?"KO/TKO":/dec/i.test(t)?"DEC":"";};
  const tile=(o,method)=>{const k=o==="W"?"w":o==="L"?"l":o==="NC"?"nc":"d",how=(o==="W"||o==="L")?methodShort(method):"";
   // Colour says win or loss (owner, 29 Nov 2026), so the tile shows only how: DEC, KO/TKO, SUB; DRAW and NC say themselves.
   // "KO/TKO" is too wide for a phone-width tile, so it may break after the slash onto two lines (is-wrap).
@@ -335,6 +429,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
   const how=r.outcome==="NC"?"NC":(r.outcome==="W"||r.outcome==="L")&&methodShort(r.method)||r.outcome;
   return '<li class="befn-pa-fight"><b class="befn-pa-chip is-'+(r.outcome==="W"?"w":r.outcome==="L"?"l":r.outcome==="NC"?"nc":"d")+'" aria-label="'+esc(tileWords(r.outcome,r.method))+'">'+esc(how)+'</b>'+oppFace(r.opponent,h)+
    '<span class="befn-pa-fight-main"><strong>vs '+esc(r.opponent)+'</strong>'+(meta?'<small>'+esc(meta)+'</small>':'')+
+   (full&&r.titles?'<small class="befn-pa-ftitle">'+esc(r.titles)+'</small>':'')+
    (full&&r.record?'<small>Record after: '+esc(r.record)+'</small>':'')+'</span>'+
    (r.band?'<em class="befn-pa-band is-'+esc(r.band.toLowerCase())+'">'+esc(r.band)+' opponent</em>':'')+'</li>';
  }
@@ -549,14 +644,67 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
   if(m.ufc)return (h.reign||"")+'<div class="befn-pa-deep" data-pa-deep="fights"></div>';
   // A non-UFC Fights tab only when it holds more than the one fight on the Overview.
   if(m.fights.length<=1)return "";
+  if(m.career)return careerFightsHTML(m,h);
   return '<section class="befn-pa-sec"><h3>'+(m.basic?'Fights BEFN holds':'Recent results')+'</h3><ul class="befn-pa-fights is-full">'+m.fights.map(r=>fightRow(r,h,true)).join("")+'</ul></section>';
+ }
+ // Career Fights tab: every pro bout, newest first, title fights marked; "World title fights only" narrows the list.
+ function careerFightsHTML(m,h){
+  // Certification lives in "About this profile" (DIRECTION rule 6: verification notes never lead a public page).
+  const n=careerNumbers(m.career);
+  return '<section class="befn-pa-sec befn-pa-career"><h3>Pro fights <small>'+esc(n.bouts)+' bouts</small></h3>'+
+   (n.world?'<label class="befn-pa-only"><input type="checkbox" data-pa-world-only> World title fights only ('+esc(n.world)+')</label>':'')+
+   '<ul class="befn-pa-fights is-full">'+m.fights.map(r=>fightRow(r,h,true).replace('<li class="befn-pa-fight"','<li class="befn-pa-fight'+(r.world?' is-world':'')+'"')).join("")+'</ul></section>';
+ }
+ // Career Stats tab: how the wins came, then round-by-round punch stats where CompuBox counted the fight.
+ function careerStatsHTML(m){
+  if(!m.career)return "";
+  const n=careerNumbers(m.career);
+  const row=(l,v,note)=>'<div class="befn-pa-bu"><span>'+esc(l)+'</span><b>'+esc(v)+'</b>'+(note?'<small>'+esc(note)+'</small>':'')+'</div>';
+  const pct=(a,b)=>b?Math.round(a/b*100)+"%":"–";
+  const bars=[["KO or TKO",n.ko],["Decision",n.dec],["Other",Math.max(0,n.w-n.ko-n.dec)]].filter(x=>x[1]>0);
+  const how='<div class="befn-pa-wins" role="img" aria-label="'+esc(bars.map(b=>b[1]+" by "+b[0]).join(", "))+'">'+bars.map(b=>'<span class="is-'+(b[0]==="KO or TKO"?"ko":b[0]==="Decision"?"dec":"other")+'" style="flex:'+b[1]+'"><b>'+esc(b[1])+'</b> '+esc(b[0])+'</span>').join("")+'</div>';
+  const career='<section class="befn-pa-sec befn-pa-build"><h3>Career numbers</h3>'+how+
+   row("Wins inside the distance",pct(n.ko,n.w),n.ko+" of "+n.w+" wins")+
+   (n.early?row("Finished in rounds 1–3",String(n.early),"of "+n.ko+" stoppage wins"):"")+
+   (n.avgKoRound?row("Average stoppage round",n.avgKoRound.toFixed(1),""):"")+
+   row("World title fights",n.worldWL,"WBA, WBC, IBF, WBO or The Ring at stake")+
+   row("Stopped",String(n.lossKo),n.l?n.l+(n.l===1?" loss":" losses")+" in all":"never lost")+
+   row("Rounds boxed",String(n.rounds),"over "+n.bouts+" pro fights since "+dateText(n.debut))+'</section>';
+  return career+punchHTML(m);
+ }
+ // Round by round (CompuBox, data/boxing/punch-stats/<slug>.json from the punch-stats pilot): each counted fight as a
+ // row of rounds, landed of thrown, with the opponent's line under it. Nothing counted: the section is left out.
+ function punchHTML(m){
+  const p=m.punch;
+  if(!p||!p.bouts.length)return "";
+  const fights=p.bouts.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const cell=(x,y)=>x?'<td><b>'+esc(x.landed)+'</b><small>/'+esc(x.thrown)+'</small></td>':'<td>–</td>';
+  const one=f=>{
+   const me=f.boxer&&f.boxer.rounds||[],op=f.opponentStats&&f.opponentStats.rounds||[];
+   const rounds=me.map(r=>r.round);
+   const t=f.boxer&&f.boxer.fight||{},o=f.opponentStats&&f.opponentStats.fight||{};
+   const acc=x=>x&&x.thrown?Math.round(x.landed/x.thrown*100)+"%":"–";
+   const max=Math.max(1,...me.map(r=>r.total.thrown),...op.map(r=>r.total.thrown));
+   const bar=(r,cls)=>'<i class="'+cls+'" style="height:'+Math.round(r.total.thrown/max*100)+'%"><s style="height:'+(r.total.thrown?Math.round(r.total.landed/r.total.thrown*100):0)+'%"></s></i>';
+   return '<details class="befn-pa-punch"'+(f===fights[0]?' open':'')+'><summary><span>vs '+esc(f.opponent)+'</span><small>'+esc(dateText(f.date))+(f.compubox&&f.compubox.method?' · '+esc(f.compubox.method)+(f.compubox.roundsFought?' R'+esc(f.compubox.roundsFought):''):'')+'</small></summary>'+
+    '<div class="befn-pa-pkeys"><div><b>'+esc(t.total?t.total.landed:"–")+'</b><span>landed · '+esc(acc(t.total))+'</span></div><div><b>'+esc(t.power?t.power.landed:"–")+'</b><span>power landed · '+esc(acc(t.power))+'</span></div><div><b>'+esc(o.total?o.total.landed:"–")+'</b><span>taken · opp. '+esc(acc(o.total))+'</span></div></div>'+
+    '<div class="befn-pa-pchart" aria-hidden="true">'+me.map((r,i)=>'<span>'+bar(r,"is-me")+(op[i]?bar(op[i],"is-op"):"")+'<em>'+esc(r.round)+'</em></span>').join("")+'</div>'+
+    '<p class="befn-pa-pkey"><span><i class="is-me"></i>'+esc(m.name.split(" ").slice(-1)[0])+'</span><span><i class="is-op"></i>'+esc(f.opponent.split(" ").slice(-1)[0])+'</span> Bar: thrown · dark part: landed</p>'+
+    '<div class="befn-pa-ptable"><table><caption class="befn-sr">Punches landed of thrown, round by round</caption><thead><tr><th scope="col">Round</th>'+rounds.map(r=>'<th scope="col">'+esc(r)+'</th>').join("")+'</tr></thead><tbody>'+
+     [["Total","total"],["Jabs","jabs"],["Power","power"]].map(([l,k])=>'<tr><th scope="row">'+esc(l)+'</th>'+me.map(r=>cell(r[k])).join("")+'</tr>').join("")+
+     '<tr class="is-op"><th scope="row">Opp. total</th>'+op.map(r=>cell(r.total)).join("")+'</tr></tbody></table></div>'+
+    '</details>';
+  };
+  // Source and permission go in About, never as a link on the page (rule 6).
+  return '<section class="befn-pa-sec befn-pa-punches"><h3>Punch stats <small>round by round · '+esc(fights.length)+(fights.length===1?' fight':' fights')+' counted by CompuBox</small></h3>'+fights.map(one).join("")+'</section>';
  }
  // Instagram (owner, 9 Dec 2026): the latest post and reel, drawn into its slot by assets/fighter-instagram.js; no item, no tab.
  const TABS=[["overview","Overview"],["fights","Fights"],["stats","Stats"],["news","News"],["instagram","Instagram"]];
  // The whole dialog body. h: {portrait, src, news, newsOne, belts, reign}.
  function shellHTML(f,m,h){
   const panels={overview:overviewPanelHTML(m,h),fights:fightsPanelHTML(m,h),
-   stats:(m.ufc||!m.basic?'<div data-pa-build>'+buildHTML(m)+'</div><div class="befn-pa-deep" data-pa-deep="stats"></div>':""),
+   // A boxer's career may arrive after the first paint, so boxing always has the slot (an empty one hides the tab).
+   stats:(m.kind==="boxing"?'<div data-pa-boxstats>'+careerStatsHTML(m)+'</div>':'')+(m.career?'':m.ufc||!m.basic?'<div data-pa-build>'+buildHTML(m)+'</div><div class="befn-pa-deep" data-pa-deep="stats"></div>':""),
    news:h.news||"",instagram:'<div data-befn-ig-slot></div>'};
   return '<div class="befn-pro befn-pa" data-pa-kind="'+esc(m.kind)+'" data-pa-id="'+esc(f.id)+'">'+
    '<div class="befn-pro-bar befn-pa-bar"><button type="button" class="befn-pro-back befn-pa-back" data-close-fighter>← Back</button>'+
@@ -606,9 +754,29 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
  const HON_IMG="assets/img/honours/";
  // A mask url() resolves inside assets/*.css, so it must be absolute (else assets/assets/img/... 404s).
  const absUrl=p=>typeof document!=="undefined"&&document.baseURI?new URL(p,document.baseURI).href:"/"+p;
+ // Boxing Honours (owner, 10 Dec 2026): the belts held now (BEFN's title tracker), then every division in which the
+ // career shows a world title won. No belt pictures: those are the UFC's own (DIRECTION, medal and belt exception).
+ const ORG_ORDER=["WBA","WBC","IBF","WBO","The Ring"];
+ function boxingStatusHTML(b){
+  const orgs=xs=>ORG_ORDER.filter(o=>xs.includes(o)).join(" · ");
+  let html="";
+  if(b.current.length){
+   const held=[...new Set(b.current.map(x=>x.org))],div=b.current[0].division||"";
+   html+='<div class="befn-hon-row befn-hon-status is-champion is-boxing"><span class="befn-hon-mark is-rank" aria-hidden="true">'+esc(held.filter(o=>o!=="The Ring").length||held.length)+'</span>'+
+    '<div class="befn-hon-text"><b>'+(b.undisputed?'Undisputed champion':'World champion')+'</b><small>'+esc(orgs(held))+(div?' · '+esc(cap(divWord(div))):'')+' · <i>current</i></small></div></div>';
+  }
+  const all=b.divisions;
+  if(all>1||(!b.current.length&&all)){
+   const list=b.former.map(d=>cap(d.division)+" ("+orgs(d.orgs)+")");
+   html+='<div class="befn-hon-row befn-hon-status is-former is-boxing"><span class="befn-hon-mark is-tick" aria-hidden="true"></span>'+
+    '<div class="befn-hon-text"><b>'+(all>1?'World champion in '+all+' divisions':'Former world champion')+'</b>'+(list.length?'<small>'+(b.current.length?'Also ':'')+esc(list.join(" · "))+'</small>':'')+'</div></div>';
+  }
+  return html;
+ }
  function statusHTML(m){
   const s=m.status;
   if(!s)return "";
+  if(s.boxing)return boxingStatusHTML(s.boxing);
   const div=s.division?divWord(s.division):"",t=s.titles;
   const belt=shine=>'<span class="befn-hon-pic is-belt'+(shine?' is-shine" style="--hon-mask:url('+absUrl(HON_IMG+'ufc-belt.webp')+')"':'"')+'><img src="'+HON_IMG+'ufc-belt.webp" alt="UFC championship belt" width="84" height="54" decoding="async"></span>';
   const classicBelt='<span class="befn-hon-pic is-belt"><img src="'+HON_IMG+'ufc-belt-classic.webp" alt="UFC classic championship belt" width="84" height="54" decoding="async"></span>';
@@ -645,7 +813,8 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
   if(data.loading||typeof fetch!=="function")return data.loading||Promise.resolve();
   const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
   data.loading=Promise.all([get("data/results.json"),get("data/upcoming-cards.json"),get("data/ufc-cutout-register.json"),
-   get("data/boxing-cutout-register.json"),get("data/mma-cutout-register.json"),get("data/ufc-fighter-countries.json"),get("data/ufc-fighter-gyms.json"),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null,get("data/ufc-action-photo-register.json")]).then(([r,u,c1,c2,c3,cc,gg,,ap])=>{
+   get("data/boxing-cutout-register.json"),get("data/mma-cutout-register.json"),get("data/ufc-fighter-countries.json"),get("data/ufc-fighter-gyms.json"),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null,get("data/ufc-action-photo-register.json"),get("data/boxing/careers/index.json")]).then(([r,u,c1,c2,c3,cc,gg,,ap,ci])=>{
+   data.careerIndex=ci&&ci.schema===1&&ci.boxers||null;
    data.action=ap&&ap.schema===1&&ap.photos||null;
    data.actionBoxing=ap&&ap.schema===1&&ap.boxing||null;
    data.countries=cc&&cc.schema===1&&cc.fighters||null;
@@ -661,13 +830,32 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
   return data.loading;
  }
  const todayKey=()=>new Date().toISOString().slice(0,10);
+ // A boxer's full career and CompuBox counts, fetched when the profile opens (one file each, not the whole roster).
+ const careers=new Map();
+ function careerFor(slug){
+  if(!data.careerIndex||!data.careerIndex[slug]||!/^[a-z0-9-]+$/.test(slug))return {};
+  if(careers.has(slug))return careers.get(slug)||{};
+  careers.set(slug,null);
+  const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+  Promise.all([get("data/boxing/careers/"+slug+".json"),get("data/boxing/punch-stats/"+slug+".json")]).then(([c,p])=>{
+   careers.set(slug,{career:c&&c.schema===1&&Array.isArray(c.bouts)?c:null,punch:p&&Array.isArray(p.bouts)?p:null});
+   const d=root.document&&root.document.querySelector("#fighterDialog");
+   if(d&&d.open&&d.querySelector(".befn-pa"))layout(d,true);
+  });
+  return {};
+ }
+ function extraFor(f){
+  const kind=f.basic?f.kind:f.sport==="Boxing"?"boxing":"mma";
+  const c=kind==="boxing"?careerFor(f.slug||slugOf(f.name)):{};
+  return {results:data.results,upcoming:data.upcoming,champions:champions(),today:todayKey(),career:c.career||null,punch:c.punch||null};
+ }
  const champions=()=>(root.COMBAT_DATA&&root.COMBAT_DATA.champions&&root.COMBAT_DATA.champions.boxing)||[];
  // For openFighter: the basic profile, or null while results load (ready() runs once they have).
  function basicFor(id,ready){
   if(!/^(mma|boxing)--[a-z0-9-]+$/.test(String(id||"")))return null;
   if(basics.has(id))return basics.get(id);
   if(!data.loaded){load().then(()=>{if(basicFor(id))ready&&ready();});return null;}
-  const f=basicProfile(id,{results:data.results,upcoming:data.upcoming,champions:champions()},todayKey());
+  const f=basicProfile(id,{results:data.results,upcoming:data.upcoming,champions:champions(),careerIndex:data.careerIndex},todayKey());
   if(f)basics.set(id,f);
   return f;
  }
@@ -704,7 +892,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
  function render(dialog,f,ctx){
   load();
   const ins=!f.basic&&root.BEFNFighterInsights&&root.BEFNFighterInsights.modelFor?root.BEFNFighterInsights.modelFor(f):null;
-  const m=model(f,ins,{results:data.results,upcoming:data.upcoming,champions:champions(),today:todayKey()});
+  const m=model(f,ins,extraFor(f));
   const pic=pictureFor(f,m);
   const h={...ctx,...newsFor(ctx),portrait:portraitHTML(f.name,pic)};
   dialog._paCtx={...ctx,f};
@@ -724,7 +912,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
   if(!pa||!c)return;
   const f=c.f;
   const ins=!f.basic&&root.BEFNFighterInsights&&root.BEFNFighterInsights.modelFor?root.BEFNFighterInsights.modelFor(f):null;
-  const m=model(f,ins,{results:data.results,upcoming:data.upcoming,champions:champions(),today:todayKey()});
+  const m=model(f,ins,extraFor(f));
   const h={...c,...newsFor(c)};
   // Hero: name column, side panel, picture (a cut-out may arrive after the first paint).
   const who=pa.querySelector("[data-pa-who]"),side=pa.querySelector("[data-pa-side]");
@@ -745,7 +933,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
   heroFlag(hero,f,m,pic);
   pa.dataset.paCrumb=m.crumb;pa.querySelector(".befn-pa-crumb").textContent=m.crumb;
   // Overview and the plain Fights list follow the model too.
-  for(const [sel,html] of [['[data-pa-action]',actionHTML(m)],['[data-pa-ov]',overviewHTML(m,h)],['[data-pa-ov-news]',overviewNewsHTML(h)],['[data-pa-build]',buildHTML(m)]]){
+  for(const [sel,html] of [['[data-pa-boxstats]',careerStatsHTML(m)],['[data-pa-action]',actionHTML(m)],['[data-pa-ov]',overviewHTML(m,h)],['[data-pa-ov-news]',overviewNewsHTML(h)],['[data-pa-build]',buildHTML(m)]]){
    const ov=pa.querySelector(sel);
    if(ov&&ov.dataset.paHtml!==html){ov.innerHTML=html;ov.dataset.paHtml=html;}
   }
@@ -898,6 +1086,13 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
    const creds=b.hasAttribute("data-pa-open-creds")&&pa.querySelector("[data-befn-credentials]");
    if(creds)creds.scrollIntoView({block:"start"});
   });
+  // "World title fights only" on a boxer's Fights tab.
+  root.document.addEventListener("change",e=>{
+   const cb=e.target.closest&&e.target.closest("#fighterDialog [data-pa-world-only]");
+   if(!cb)return;
+   const list=cb.closest(".befn-pa-career").querySelector(".befn-pa-fights");
+   if(list)list.classList.toggle("is-world-only",cb.checked);
+  });
   // Leaderboard placings need data/ufc-stats/leaderboards.json: an open profile redraws its tiles when it arrives.
   if(typeof root.addEventListener==="function")root.addEventListener("befn:boards",()=>{
    const d=root.document.querySelector("#fighterDialog[open]");if(d&&d.querySelector(".befn-pa"))layout(d);
@@ -911,7 +1106,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
    e.preventDefault();select(tab.closest(".befn-pa"),tabs[next].dataset.paTab,true);
   });
  }
- const api={titleLines,titleEvent,statusHTML,slugOf,promoName,sportOfId,parseRecord,dateText,daysBetween,countdownText,dayDateText,nextHTML,dropInitials,fightsFor,nextFightFor,boxingBelts,basicProfile,idFor,model,shellHTML,
+ const api={careerFights,careerNumbers,worldTitleDivisions,ageOn,cmOf,careerStatsHTML,punchHTML,boxingStatusHTML,titleLines,titleEvent,statusHTML,slugOf,promoName,sportOfId,parseRecord,dateText,daysBetween,countdownText,dayDateText,nextHTML,dropInitials,fightsFor,nextFightFor,boxingBelts,basicProfile,idFor,model,shellHTML,
   render,layout,absorb,basicFor,load,select,_data:data};
  root.BEFNProfileA=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
