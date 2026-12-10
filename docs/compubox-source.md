@@ -54,6 +54,10 @@ profile Stats tab will.
   source for its date. Where a non-profile image prints no headline, the result, date and venue come from Boxerbook
   (a bout lookup, cited in the hand file as "Boxerbook bout N") and must agree with the article title. Results changed
   after the fight are recorded as they stand now (Rodriguez Jr.-Yafai: NC).
+- Batch 3 (10 Dec, the next 50 report articles, Feb-Jul 2025): all 50 passed. Where the printed headline and the
+  article title differ on KO/TKO wording, the printed report wins (Youmbi-Jamieson uses Boxerbook bout 153393 because
+  its image has no headline). Nicknames are left out of headlines; body counts are copied as printed even when they
+  look high (Garcia-Gausha).
 
 ## Other sources checked (10 Dec 2026)
 | Source | Verdict |
