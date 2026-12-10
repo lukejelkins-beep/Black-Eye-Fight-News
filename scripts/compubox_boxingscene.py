@@ -292,13 +292,36 @@ def append_manual(slug, reason):
     with MANUAL.open("a", encoding="utf-8") as fh: fh.write(f"{slug}\t{reason}\n")
 
 
+IMAGES = DIR / "images"
+
+
+def save_images():
+    """Download the report image of every needs-manual article (working copies for a hand read; never merged)."""
+    IMAGES.mkdir(exist_ok=True)
+    index = IMAGES / "index.tsv"
+    have = {l.split("\t")[0] for l in index.read_text(encoding="utf-8").splitlines()} if index.exists() else set()
+    for slug in [l.split("\t")[0] for l in MANUAL.read_text(encoding="utf-8").splitlines() if l.strip()]:
+        if slug in have: continue
+        try:
+            url, title, published = report_image(slug)
+            data = get(url)
+            ext = ".png" if data[:4] == b"\x89PNG" else ".webp" if data[8:12] == b"WEBP" else ".jpg"
+            (IMAGES / (slug + ext)).write_bytes(data)
+            with index.open("a", encoding="utf-8") as fh: fh.write(f"{slug}\t{slug + ext}\t{published or ''}\t{title}\t{url}\n")
+            print("IMAGE", slug)
+        except Exception as e:
+            print("NO IMAGE", slug, e)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("discover")
     o = sub.add_parser("ocr"); o.add_argument("--match", default="."); o.add_argument("--limit", type=int, default=50)
     r = sub.add_parser("recheck"); r.add_argument("slugs", nargs="+")
+    sub.add_parser("images")
     a = ap.parse_args(argv)
     if a.cmd == "discover": return discover()
+    if a.cmd == "images": return save_images()
     register = cbx.read_register(cbx.REGISTER)
     if a.cmd == "recheck":
         bad = 0
