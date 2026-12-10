@@ -1506,7 +1506,7 @@
   const losingSec=losing.length?sec(LOSING,win+" · "+scopeLabel(s.division),losing.map(t=>boardCardHTML(t.id,s,10))):'';
   const stats=Object.entries(groups).map(([g,ids])=>sec(g,win+(s.division==="all"?"":" · "+scopeLabel(s.division)),ids.map(id=>boardCardHTML(id,allOn()?{...s,window:"career"}:s,10)))).join("");
   const body=allOn()?highsSec+totals+losingSec+stats:
-   moved+sec("Ratings",scopeLabel(s.division)+" · UFC career"+(rw!=="career"?" · the Period menu changes Who moved and the statistics, never the ratings":""),ratingCards)+compareHTML(s)+totals+losingSec+stats;
+   moved+sec("Ratings",scopeLabel(s.division)+" · UFC career",ratingCards)+totals+losingSec+stats;
   const boards=countryGoatBoards(s),pool=countryGoat()?.pools[countryGoatPool(s)];
   const cards=prefix=>Object.entries(boards).filter(([id])=>id.startsWith(prefix))
    .map(([id,board])=>countryGoatCard(s,id,board));
@@ -1544,7 +1544,7 @@
    '</section>';
  }
  // "Who wins?" (owner, 8 Dec 2026: the fight-night card, any two rated fighters past or present, a weight edge across
- // divisions, no percentage) is drawn by assets/who-wins.js into this mount, full width after the Ratings group.
+ // divisions, no percentage) is drawn by assets/who-wins.js into this mount, full width at the foot of the boards.
  function compareHTML(s){
   return '<section class="befn-compare befn-ww" data-who-wins aria-labelledby="ww-h"></section>';
  }
@@ -1594,7 +1594,11 @@
   }
   root.querySelectorAll("[data-board-window]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.boardWindow===boardState.window)));
   if(grid){
-   results.innerHTML=boardGridHTML(boardState)+howHTML("");
+   // "Who wins?" sits at the foot of the page, after the boards and their key (owner, 9 Dec 2026).
+   results.innerHTML=boardGridHTML(boardState)+howHTML("")+compareHTML(boardState);
+   // The Period menu never changes the Ratings, so phones hide it while the Ratings chip is on (owner, 9 Dec 2026:
+   // "Does this date selector actually change any of the results??"). Who moved keeps the window it shows in its heading.
+   root.classList.toggle("is-ratings-on",results.querySelector(".befn-bgroup.is-on")?.dataset.group==="Ratings");
    mountWhoWins(results);
    return;
   }
