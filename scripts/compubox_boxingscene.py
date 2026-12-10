@@ -96,16 +96,28 @@ def ocr_lines(img_bytes):
     h, w = g.shape
     dark = g < 110
     bands = [(y0, y1) for y0, y1 in _runs(dark.sum(axis=1) > 2) if y1 - y0 >= 5]
+
+    def pad(y0, y1): return max(0, y0 - 3), min(h, y1 + 3)
+
+    def cells_from(rows_pixels):
+        seps = _runs(rows_pixels.mean(axis=0) >= 246)  # grid lines are white; cell backgrounds are light grey
+        return [(a[1], b[0]) for a, b in zip(seps, seps[1:]) if b[0] - a[1] > 6]
+
+    per_band = [cells_from(g[slice(*pad(y0, y1))]) for y0, y1 in bands]
+    table = [i for i, c in enumerate(per_band) if len(c) >= 2]
+    if not table: return _full_text_lines(img_bytes)
+    rounds_end = max([i for i in table if len(per_band[i]) >= 6], default=-1)
+    parts = [[i for i in table if i <= rounds_end], [i for i in table if i > rounds_end]]
+    grid = {}
+    for part in parts:  # one grid per table part, pooled over all its rows (robust to a faint line in one row)
+        if not part: continue
+        stacked = np.vstack([g[slice(*pad(*bands[i]))] for i in part])
+        cells = cells_from(stacked)
+        for i in part: grid[i] = cells
     lines = []
-    for y0, y1 in bands:
-        y0p, y1p = max(0, y0 - 3), min(h, y1 + 3)
-        band = g[y0p:y1p]
-        white_cols = band.mean(axis=0) >= 246  # grid lines are white; cell backgrounds are light grey
-        seps = _runs(white_cols)
-        cells = [(a[1], b[0]) for a, b in zip(seps, seps[1:]) if b[0] - a[1] > 6]
-        cells = [(x0, x1) for x0, x1 in cells if dark[y0:y1, x0:x1].any()] if len(cells) >= 2 else []
-        if not cells:  # headline, date and titles are read from the whole-image pass below
-            continue
+    for i in table:
+        y0, y1 = bands[i]; y0p, y1p = pad(y0, y1)
+        cells = [(x0, x1) for x0, x1 in grid[i] if dark[y0:y1, x0:x1].any()]
         words = []
         for k, (x0, x1) in enumerate(cells):
             crop = im.crop((x0, y0p, x1, y1p)); crop = crop.resize((crop.width * 4, crop.height * 4))
