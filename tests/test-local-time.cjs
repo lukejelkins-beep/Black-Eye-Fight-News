@@ -74,11 +74,14 @@ async function runForZone(tz,language='en-AU'){
  const strip=mel.markup.slice(mel.markup.indexOf('numbered-sample'));
  assert.match(strip,/Watch in Australia/);
  assert.match(strip,/how-to-watch-ufc-in-australia-2026/);
- assert.match(strip,/Main card<\/span><strong class="upcoming-watch-time">Sun, 13 Dec, 1:00\s?pm AEDT/i,'Main card at 1 pm Melbourne time, with the day because it differs from the venue date');
- assert.match(strip,/<span>Main card <strong>Sun, 13 Dec, 1:00\s?pm AEDT/i,'Header names the official main card start');
+ assert.match(strip,/Main card<\/span><strong class="upcoming-watch-time">1:00\s?pm</i,'Main card at 1 pm Melbourne time; the kicker already names the day');
+ assert.match(strip,/upcoming-watch-zone">AEDT</,'Zone named once beside Watch in Australia');
+ assert.match(strip,/upcoming-hero-start">Main card <strong>1:00\s?pm AEDT/i,'Header names the official main card start once, with its zone');
+ assert.match(strip,/upcoming-row-kicker">Sun, 13 Dec/,'Kicker names the Melbourne day');
  assert.match(strip,/Main Event PPV \(Foxtel, Kayo\)/,'Numbered main card is Main Event PPV');
  assert.match(strip,/Prelims<\/span><span class="upcoming-watch-channel">Paramount\+ · Network 10/,'Prelims has no published time, so none is shown');
- assert.match(strip,/Early prelims<\/span><strong class="upcoming-watch-time">Sun, 13 Dec, 9:00\s?am AEDT/i);
+ assert.match(strip,/Early prelims<\/span><strong class="upcoming-watch-time">9:00\s?am</i);
+ assert.doesNotMatch(strip.slice(0,strip.indexOf('</details>')),/13 Dec, \d/,'No start repeats the date');
  assert.doesNotMatch(strip,/TBC/,'No placeholder text');
  const card=id=>(mel.markup.match(new RegExp('<details[^>]*data-upcoming-card="'+id+'"[\\s\\S]*?</details>'))||[''])[0];
  const fightNight=card('et-sample');
