@@ -1,6 +1,6 @@
 # CompuBox punch stats (boxing)
 
-**Status: pilot, data only (10 Dec 2026).** Nothing on the site reads these files yet; the boxer
+**Status: all 15 public reports saved, data only (10 Dec 2026).** Nothing on the site reads these files yet; the boxer
 profile Stats tab will.
 
 ## Permission and terms
@@ -20,10 +20,20 @@ profile Stats tab will.
   (contact on their site), not the public pages.
 
 ## Pipeline
-`scripts/compubox_punch_stats.py <tsv>` reads the PDF text (one line per report), refuses any bout
-where jabs + power != total in a round or the round sums differ from CompuBox's own fight totals, and
-writes `data/boxing/punch-stats/<slug>.json` (one file per boxer, one entry per bout).
-Tests: `python -m unittest tests/test_compubox_punch_stats.py`.
+- Register: `data/boxing/compubox-reports.tsv`, the text of every saved report (one line each).
+- `python scripts/compubox_punch_stats.py` rebuilds `data/boxing/punch-stats/<slug>.json` (one file per boxer,
+  one entry per bout). It refuses a bout where jabs + power != total in a round, the round sums differ from
+  CompuBox's own fight totals, or the winner differs from the BEFN result. Boxers take their BEFN names.
+- `--fetch` reads CompuBox's home page and saves only reports not yet in the register.
+- `.github/workflows/compubox-weekly.yml` runs `--fetch` every Monday 06:00 UTC and opens a draft PR.
+- Tests: `python -m unittest tests/test_compubox_punch_stats.py`.
+
+## BoxingScene's CompuBox archive (checked 10 Dec 2026)
+- boxingscene.com/authors/compubox: 1,952 articles; the newest are from mid-2025. Each "CompuBox stats" article
+  carries the same round-by-round report as an image (about 720 px wide, readable).
+- robots.txt allows articles, but BoxingScene's terms (ProBox TV) forbid "crawlers, robots, spiders, or other
+  tools, whether manual or automated" to collect or download its content without written permission, and allow
+  personal use only. Not collected; needs ProBox's written permission, or the same reports from CompuBox.
 
 ## Other sources checked (10 Dec 2026)
 | Source | Verdict |
