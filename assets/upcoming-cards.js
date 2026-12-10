@@ -205,7 +205,7 @@ window.UpcomingCards=(()=>{
   const parts=[['main','Main card'],['prelims','Prelims'],['early','Early prelims']].filter(([key])=>
    segmentInstant(e,key)||e.bouts.some(b=>b.section===key));
   if(!parts.length)return '';
-  const clock=d=>(window.FightTime.dayKey(d)!==e.date?d.toLocaleDateString(window.FightTime.locale,{weekday:'short',day:'numeric',month:'short'})+', ':'')+window.FightTime.localClock(d.toISOString());
+  const clock=d=>startClock(e,d,false);
   const rows=parts.map(([key,label])=>{
    const at=segmentInstant(e,key)||(key==='main'?publishedInstant(e):key==='prelims'?publishedInstant(e,'prelims'):null);
    return '<li class="upcoming-watch-row'+(key==='main'?' is-main':'')+'"><span class="upcoming-watch-part">'+esc(label)+'</span>'+
@@ -213,6 +213,7 @@ window.UpcomingCards=(()=>{
     '<span class="upcoming-watch-channel">'+esc(auChannels(e,key))+'</span></li>';
   }).join('');
   return '<div class="upcoming-watch" aria-label="Where to watch in Australia"><div class="upcoming-watch-head"><strong>Watch in Australia</strong>'+
+   (zoneLabel(e)?'<span class="upcoming-watch-zone">'+esc(zoneLabel(e))+'</span>':'')+
    '<a href="'+href(AU_WATCH_SOURCE)+'" target="_blank" rel="noopener">UFC guide</a></div><ul class="upcoming-watch-list">'+rows+'</ul></div>';
  }
  function publishedInstant(e,part='main'){
@@ -232,6 +233,21 @@ window.UpcomingCards=(()=>{
   const et=text.match(/^(?:main card|broadcast|wynn records network broadcast)\s*(?:from\s*)?(\d{1,2})(?::(\d\d))?\s*(am|pm)\s*(?:US\s*)?(?:Eastern|ET)\b/i);
   return et?etInstant(e.date,hour(et),+(et[2]||0)):null;
  }
+ /* Each fact once (owner, 10 Dec 2026): the card's kicker already names the reader's day of the
+    main card, so a start on that same day shows the clock alone, and the zone is named once
+    (after the main card in the header, beside "Watch in Australia" in the box). A start on
+    another local day still names its day. */
+ function startClock(e,d,withZone){
+  const day=window.FightTime.dayKey(d)!==auDay(e)?d.toLocaleDateString(window.FightTime.locale,{weekday:'short',day:'numeric',month:'short'})+', ':'';
+  const full=window.FightTime.localClock(d.toISOString()),zone=zoneLabel(e);
+  return day+(withZone||!zone||!full.endsWith(' '+zone)?full:full.slice(0,-zone.length-1));
+ }
+ function zoneLabel(e){
+  const main=publishedInstant(e);
+  if(!main)return '';
+  const plain=main.toLocaleTimeString(window.FightTime.locale,{hour:'numeric',minute:'2-digit'}),full=window.FightTime.localClock(main.toISOString());
+  return full.startsWith(plain+' ')?full.slice(plain.length+1):'';
+ }
  function auDay(e){
   const date=publishedInstant(e);
   return date?window.FightTime.dayKey(date):e.date;
@@ -239,11 +255,10 @@ window.UpcomingCards=(()=>{
  function rowTimes(e){
   const main=publishedInstant(e),prelims=publishedInstant(e,'prelims');
   if(!main)return '';
-  // The header shows the venue's date; when a start falls on another local day, name that day beside the clock.
-  const clock=d=>(window.FightTime.dayKey(d)!==e.date?d.toLocaleDateString(window.FightTime.locale,{weekday:'short',day:'numeric',month:'short'})+', ':'')+window.FightTime.localClock(d.toISOString());
   const label=segmentInstant(e,'main')||/main\s*card/i.test(e.startLabel||'')?'Main card':/broadcast/i.test(e.startLabel||'')?'Broadcast':'Event start';
-  return (prelims?'<span>Prelims <strong>'+esc(clock(prelims))+'</strong></span><span class="upcoming-dot">·</span>':'')+
-   '<span>'+label+' <strong>'+esc(clock(main))+'</strong></span>'+
+  // Once open, "Watch in Australia" lists every start, so only the countdown stays up here (fights-page.css).
+  return (prelims?'<span class="upcoming-hero-start">Prelims <strong>'+esc(startClock(e,prelims,false))+'</strong></span><span class="upcoming-dot upcoming-hero-start">·</span>':'')+
+   '<span class="upcoming-hero-start">'+label+' <strong>'+esc(startClock(e,main,true))+'</strong></span>'+
    '<span class="upcoming-time-countdown'+(window.FightTime.startReached(main.toISOString())?' is-reached':'')+'" data-upcoming-start="'+esc(main.toISOString())+'">'+esc(window.FightTime.relative(main.toISOString()))+'</span>';
  }
  // Latest three headlines that name a fighter on this card (exact or close spelling only; see related-news.js).
@@ -351,7 +366,7 @@ window.UpcomingCards=(()=>{
   // 1 Dec 2026), then the card itself, without long editorial notes. Source URLs
   // remain in the underlying JSON; only the UFC viewing guide is linked.
   return '<details class="result-event upcoming-event" data-upcoming-card="'+esc(e.id)+'" data-befn-sport="'+esc(e.sport)+'" '+(opened.has(e.id)?'open':'')+'>'+summary+
-   '<div class="upcoming-expanded">'+watchStrip(e)+sourceLine(e)+'<div class="upcoming-card-bar"><strong>Fight card</strong><span>'+e.bouts.length+' total</span></div>'+tabs+panels+cancelledHTML(e)+relatedNewsHTML(e)+'</div></details>';
+   '<div class="upcoming-expanded">'+watchStrip(e)+sourceLine(e)+'<div class="upcoming-card-bar"><strong>Fight card</strong></div>'+tabs+panels+cancelledHTML(e)+relatedNewsHTML(e)+'</div></details>';
  }
  function listingRaw(sport){
   if(!feed)return '<div class="upcoming-loading" role="status">'+(error?'Upcoming card feed unavailable. Please reload to try again.':'Loading announced fight cards…')+'</div>';
