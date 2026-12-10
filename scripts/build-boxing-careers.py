@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Build certified-style boxer careers for the profile pages (owner, 10 Dec 2026: "boxer profiles just like the mma ones").
+
+Input: a Wikipedia extract (research/boxing-careers/wikipedia-extract-*.json): each boxer's "Professional boxing record"
+table rows, cleaned of wiki markup, plus four infobox facts. Optional: an official-results register
+(data/boxing/careers/official-results.json) that names, per bout, the commission or sanctioning-body result pages and,
+once someone has read them ("checked": true), what they say (date, opponent, result, method, round).
+
+Output: data/boxing/careers/<slug>.json, one per boxer, and data/boxing/careers/index.json (slug -> name, record).
+
+Certification (owner's pick, 10 Dec 2026): a bout is "certified" when the Wikipedia row and an official result
+(commission or sanctioning body) agree on date, opponent, result, method and round. A bout without an official result is
+"single-source": shown, never hidden, and labelled. Boxerbook is not a second source (it builds its records from
+Wikipedia), but its bout pages list official results, which is how they are found.
+
+Fail closed: a row that cannot be read, a record column that does not follow from the results, or dates out of order
+stop the build for that boxer. Nothing is guessed.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "data" / "boxing" / "careers"
+MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
+RESULTS = {"Win": "W", "Loss": "L", "Draw": "D", "NC": "NC", "No contest": "NC"}
+DECISIONS = {"UD", "SD", "MD", "PTS", "TD"}
+STOPPAGES = {"KO", "TKO", "RTD"}
+# The four world sanctioning bodies plus The Ring. A "(Regular)" or interim belt is not the world title (BEFN's
+# title tracker leaves both out); regional and secondary belts (Silver, Youth, Inter-Continental, NABF...) never count.
+WORLD_ORGS = ("WBA", "WBC", "IBF", "WBO", "The Ring")
+NOT_WORLD = re.compile(r"\b(interim|Silver|Youth|Inter-Continental|Intercontinental|Latino|Fedecentro|NABF|NABO|"
+                       r"Continental|OPBF|Japanese|International|Diamond|Franchise)\b", re.I)
+DIVISION_NAMES = {
+    "junior flyweight": "light flyweight", "junior bantamweight": "super flyweight",
+    "junior featherweight": "super bantamweight", "junior lightweight": "super featherweight",
+    "junior welterweight": "super lightweight", "light welterweight": "super lightweight",
+    "junior middleweight": "super welterweight", "light middleweight": "super welterweight",
+}
+DIVISIONS = ("light flyweight", "flyweight", "super flyweight", "bantamweight", "super bantamweight", "featherweight",
+             "super featherweight", "lightweight", "super lightweight", "welterweight", "super welterweight",
+             "middleweight", "super middleweight", "light heavyweight", "cruiserweight", "heavyweight")
+
+
+class CareerError(ValueError):
+    pass
+
+
+def iso_date(text: str) -> str:
+    s = re.sub(r"\s+", " ", text.strip())
+    m = re.fullmatch(r"(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})", s)
+    if m and m[2] in MONTHS:
+        return f"{m[3]}-{MONTHS[m[2]]:02d}-{int(m[1]):02d}"
+    m = re.fullmatch(r"([A-Z][a-z]{2}) (\d{1,2}), (\d{4})", s)
+    if m and m[1] in MONTHS:
+        return f"{m[3]}-{MONTHS[m[1]]:02d}-{int(m[2]):02d}"
+    raise CareerError(f"unreadable date {text!r}")
+
+
+def result_of(text: str) -> str:
+    s = re.sub(r"^\{\{[a-z0-9]+(?=[A-Z])", "", text.strip())  # "{{drawDraw" is a template the cleaner left
+    if s not in RESULTS:
+        raise CareerError(f"unreadable result {text!r}")
+    return RESULTS[s]
+
+
+def rounds_of(text: str, method: str):
+    m = re.fullmatch(r"(\d+)(?: \((\d+)\))?,? ?(\d{1,2}:\d\d)?", text.strip())
+    if not m:
+        raise CareerError(f"unreadable round {text!r}")
+    rnd = int(m[1])
+    scheduled = int(m[2]) if m[2] else (rnd if method in DECISIONS else None)
+    return rnd, scheduled, m[3]
+
+
+def division_of(text: str) -> str:
+    t = text.lower()
+    for k, v in DIVISION_NAMES.items():
+        t = t.replace(k, v)
+    found = [d for d in DIVISIONS if re.search(r"\b" + d + r"\b", t)]
+    return max(found, key=len) if found else ""
+
+
+def title_events(notes: list[str]) -> list[dict]:
+    """World titles in a bout's notes: [{"kind": won|retained|lost|for, "orgs": [...], "division": ...}]."""
+    out = []
+    for note in notes:
+        m = re.match(r"(Won|Retained|Lost|For)\b(.*)", note.strip())
+        if not m or not re.search(r"\btitles?\b", note):
+            continue
+        body = m[2]
+        if NOT_WORLD.search(body):
+            continue
+        orgs = []
+        for org in WORLD_ORGS:
+            for hit in re.finditer(re.escape(org) + r"(?: \(([^)]*)\))?", body):
+                if hit[1] and hit[1].lower() == "regular":
+                    continue
+                if org not in orgs:
+                    orgs.append(org)
+        if orgs:
+            out.append({"kind": m[1].lower(), "orgs": orgs, "division": division_of(body)})
+    return out
+
+
+def bout_from_row(cells: list[str]) -> dict:
+    if len(cells) < 8:
+        raise CareerError(f"short row {cells!r}")
+    no, res, rec, opp, method, rnds, date, venue = cells[:8]
+    notes = cells[8] if len(cells) > 8 else ""
+    method = method.split("|")[0].strip()
+    rnd, scheduled, time = rounds_of(rnds, method)
+    return {
+        "no": int(no), "date": iso_date(date), "result": result_of(res), "recordAfter": rec.replace("–", "-").strip(),
+        "opponent": opp.strip(), "method": method, "round": rnd, "scheduledRounds": scheduled, "time": time,
+        "venue": venue.strip() or None, "notes": [n.strip() for n in notes.split(";;") if n.strip()],
+    }
+
+
+def check_progression(bouts: list[dict]) -> None:
+    w = l = d = nc = 0
+    for b in bouts:
+        w += b["result"] == "W"; l += b["result"] == "L"; d += b["result"] == "D"; nc += b["result"] == "NC"
+        expected = f"{w}-{l}" + (f"-{d}" if d else "") + (f"-{nc}" if nc and not d else "")
+        got = re.sub(r"\s*\(.*\)$", "", b["recordAfter"])
+        if got not in (expected, f"{w}-{l}-{d}" + (f" ({nc} NC)" if nc else "")):
+            raise CareerError(f"bout {b['no']}: record column {b['recordAfter']!r} does not follow from results ({expected})")
+    dates = [b["date"] for b in bouts]
+    if dates != sorted(dates):
+        raise CareerError("bout dates are not in order")
+    if [b["no"] for b in bouts] != list(range(1, len(bouts) + 1)):
+        raise CareerError("bout numbers are not 1..n")
+
+
+def official_match(bout: dict, off: dict | None) -> dict:
+    """Compare a bout with the official result recorded for it; returns the bout's certification block."""
+    if not off or not off.get("pages"):
+        return {"status": "single-source"}
+    pages = [{"name": x["name"], "url": x["url"]} for x in off["pages"]]
+    if not off.get("checked"):
+        # Found (Boxerbook lists it) but no one has read the page yet: not a second source until it is read.
+        return {"status": "official-unchecked", "official": pages}
+    diffs = [k for k in ("date", "result", "method", "round") if off.get(k) is not None and off.get(k) != bout[k]]
+    if off.get("opponent") and fold(off["opponent"]) != fold(bout["opponent"]):
+        diffs.append("opponent")
+    block = {"status": "certified" if not diffs else "conflict", "official": pages}
+    if diffs:
+        block["differs"] = diffs
+    return block
+
+
+def fold(s: str) -> str:
+    import unicodedata
+    return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
+
+
+def build(slug: str, boxer: dict, official: dict, retrieved: str) -> dict:
+    bouts = sorted((bout_from_row(c) for c in boxer["rows"]), key=lambda b: b["no"])
+    check_progression(bouts)
+    off = official.get(slug, {})
+    for b in bouts:
+        b["titles"] = title_events(b["notes"])
+        b["sources"] = official_match(b, off.get(str(b["no"])))
+    w = sum(b["result"] == "W" for b in bouts)
+    rec = {"w": w, "l": sum(b["result"] == "L" for b in bouts), "d": sum(b["result"] == "D" for b in bouts),
+           "nc": sum(b["result"] == "NC" for b in bouts),
+           "ko": sum(b["result"] == "W" and b["method"] in STOPPAGES for b in bouts)}
+    certified = sum(b["sources"]["status"] == "certified" for b in bouts)
+    conflicts = sum(b["sources"]["status"] == "conflict" for b in bouts)
+    linked = sum(b["sources"]["status"] == "official-unchecked" for b in bouts)
+    return {
+        "schema": 1, "slug": slug, "name": boxer["name"], "retrieved": retrieved,
+        "source": {"name": "Wikipedia", "url": boxer["page"], "licence": "CC BY-SA 4.0"},
+        "facts": boxer.get("infobox") or {}, "record": rec,
+        "certification": {"rule": "Wikipedia + an official commission or sanctioning-body result per bout",
+                          "bouts": len(bouts), "certified": certified, "conflicts": conflicts, "officialUnchecked": linked,
+                          "status": "certified" if certified == len(bouts) else "partial" if certified else "single-source"},
+        "bouts": bouts,
+    }
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("extract", type=Path)
+    ap.add_argument("--official", type=Path, default=OUT / "official-results.json")
+    ap.add_argument("--out", type=Path, default=OUT)
+    a = ap.parse_args(argv)
+    ext = json.loads(a.extract.read_text())
+    official = json.loads(a.official.read_text()).get("boxers", {}) if a.official.exists() else {}
+    a.out.mkdir(parents=True, exist_ok=True)
+    index, failed = {}, []
+    for slug, boxer in sorted(ext["boxers"].items()):
+        try:
+            c = build(slug, boxer, official, ext["retrieved"])
+        except CareerError as e:
+            failed.append((slug, str(e)))
+            continue
+        (a.out / f"{slug}.json").write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
+        r = c["record"]
+        index[slug] = {"name": c["name"], "record": f"{r['w']}-{r['l']}" + (f"-{r['d']}" if r["d"] else ""),
+                       "ko": r["ko"], "status": c["certification"]["status"]}
+        print(f"{slug}: {index[slug]['record']} ({r['ko']} KO), {c['certification']['certified']}/{len(c['bouts'])} certified")
+    (a.out / "index.json").write_text(json.dumps({"schema": 1, "retrieved": ext["retrieved"], "boxers": index},
+                                                 ensure_ascii=False, indent=1) + "\n")
+    for slug, why in failed:
+        print(f"FAILED {slug}: {why}", file=sys.stderr)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

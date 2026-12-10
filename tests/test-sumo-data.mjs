@@ -93,6 +93,12 @@ test('recognises actual basho month and gracefully rejects invalid dates',()=>{
 test('keeps absences and pending bouts distinct from official losses',()=>{
   assert.deepEqual(recordSummary([{result:'win'},{result:'loss'},{result:'absent'},{result:'pending'}]),{win:1,loss:1,absence:1,noBout:0,pending:1,completed:2});
 });
+test('counts fusen wins and losses in the official record (Kinbozan Nov 2026: 11-4)',()=>{
+  const rec=[...Array(10)].map(()=>({result:'win'})).concat([{result:'fusen win'}],[...Array(4)].map(()=>({result:'loss'})));
+  assert.deepEqual(recordSummary(rec),{win:11,loss:4,absence:0,noBout:0,pending:0,completed:15});
+  const out=[...Array(10)].map(()=>({result:'loss'})).concat([{result:'fusen loss'}],[...Array(4)].map(()=>({result:'absent'})));
+  assert.deepEqual(recordSummary(out),{win:0,loss:11,absence:4,noBout:0,pending:0,completed:11});
+});
 test('deduplicates symmetric torikumi bouts and counts winners from winner ID',()=>{
   assert.equal(rankTable(entries).length,2);
   assert.equal(leadingRikishi(entries)[0].rikishiID,10);

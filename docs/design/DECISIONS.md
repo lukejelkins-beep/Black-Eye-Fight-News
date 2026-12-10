@@ -2,6 +2,15 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-10 — Boxer profiles like the UFC ones (pilot)
+
+Owner, 10 Dec 2026: "I want to create boxer profiles just like the mma ones", with "really strong round by round punch stats" for "as many of their pro fights as possible".
+
+- **Data:** `data/boxing/careers/<slug>.json` from `scripts/build-boxing-careers.py`: every pro bout from the boxer's Wikipedia record table (read 10 Dec 2026, CC BY-SA), checked bout by bout (record column follows from the results, dates in order, numbers 1..n) or the boxer is not built. Age, stance, height and reach from the infobox.
+- **Certified (owner's pick on the decision card, 10 Dec):** Wikipedia plus an official commission or sanctioning-body result per bout. Boxerbook is not a second source (it builds records from Wikipedia) but its bout pages list the official pages (WBA master scores, IBF/USBA results, JBC, NSAC, BBBofC), kept in `data/boxing/careers/official-results.json`. A page found but not read is not a source yet. Status goes in "About this profile", not on the page (rule 6).
+- **Profile:** same layout as UFC. Hero record with KOs and one plain line (Unbeaten, age, stance, height, reach); Honours: current belts (title tracker), then "World champion in N divisions" from the career (WBA, WBC, IBF, WBO, The Ring; regular and interim not counted; no belt picture, that is the UFC's). Overview tiles: Wins by KO, World title fights, Divisions with a world title, Rounds boxed. Fights: every bout newest first with the title line and "World title fights only". Stats: career numbers, then CompuBox round by round when `data/boxing/punch-stats/<slug>.json` exists (PR #835). No BEFN score yet: needs its own model.
+- **Pilot:** Inoue, Canelo, Usyk, Stevenson, Benavidez. — Claude, owner request 2026-12-10 — awaiting owner "Merge N".
+
 ## 2026-12-09 — Sumo cut-outs from Commons arena photos
 
 Owner, 9 Dec 2026, on the Sumo News cut-out: "I like this style tho - can we get some more action shots of the rikishi??" Named mid-bout photos of current rikishi barely exist on free-licence sites, so the owner chose Commons full-body arena shots as seamless cut-outs (decision card), piloted 6 and cleared 4 ("Clear 4, redo 2").
