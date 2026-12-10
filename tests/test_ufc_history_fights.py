@@ -50,6 +50,10 @@ def build(archive=None):
 
 
 class History(unittest.TestCase):
+    def test_lists_fighters_with_a_bout_before_ufc_28(self):
+        # Golf Seven and Hotel Eight fought at UFC 20 (1999): only part of their UFC careers is held (9 Dec 2026).
+        self.assertEqual(build()["foughtBeforeStart"], ["golfseven", "hoteleight"])
+
     def test_results_are_read_as_published(self):
         fights = build()["fights"]
         title = fights["2016-07-09|alphaone|bravotwo"]
