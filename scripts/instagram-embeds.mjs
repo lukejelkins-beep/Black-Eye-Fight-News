@@ -64,6 +64,8 @@ export function canonicalItem(raw, kind) {
   return 'https://www.instagram.com/' + type + '/' + m[2] + '/';
 }
 
+// Muse writes "2026-12-09 00:00:01" (UTC, from Instagram's created_at). Kept as an ISO time for Fight Talk's ordering.
+const isoTime = v => { const m = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)/.exec(String(v || '').trim()); if (!m) return ''; const t = Date.parse(m[1] + 'T' + m[2] + 'Z'); return Number.isFinite(t) ? new Date(t).toISOString().replace('.000Z', 'Z') : ''; };
 const isoDay = v => { const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(v || '').trim()); return m && !Number.isNaN(Date.parse(m[1])) ? m[1] : ''; };
 const clip = s => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > CAPTION_MAX ? s.slice(0, CAPTION_MAX - 1).trimEnd() + '…' : s; };
 
@@ -71,6 +73,8 @@ function item(r, kind) {
   const url = canonicalItem(r[kind + '_url'], kind);
   if (!url) return null;
   const out = { url, date: isoDay(r[kind + '_date']) };
+  const at = isoTime(r[kind + '_date']);
+  if (at) out.at = at;
   const type = String(r[kind + '_type'] || '').trim().toLowerCase();
   if (type) out.type = type.slice(0, 20);
   const caption = clip(r[kind + '_caption']);

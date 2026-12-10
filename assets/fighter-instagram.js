@@ -9,6 +9,8 @@
  "use strict";
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
  const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ // A post's day in the reader's own time zone when its time is known ("at", UTC), else the day Muse gave.
+ const dayOf=it=>{const t=Date.parse(it&&it.at||"");if(!Number.isFinite(t))return dateText(it&&it.date);const d=new Date(t);return d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear();};
  const dateText=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||""));return m?(+m[3])+" "+MONTHS[+m[2]-1]+" "+m[1]:"";};
  const PERMALINK=/^https:\/\/www\.instagram\.com\/(p|reel|tv)\/[A-Za-z0-9_-]{5,40}\/$/;
  const data={fighters:null,loading:null};
@@ -23,7 +25,7 @@
   return post||reel?{...e,post,reel}:null;
  }
  function itemHTML(it,label){
-  const when=dateText(it.date);
+  const when=dayOf(it);
   return '<figure class="befn-ig-item"><figcaption class="befn-ig-label">'+esc(label)+(when?' <span>· '+esc(when)+'</span>':'')+'</figcaption>'+
    '<blockquote class="instagram-media" data-instgrm-permalink="'+esc(it.url)+'" data-instgrm-version="14" data-instgrm-captioned>'+
    (it.caption?'<p class="befn-ig-caption">'+esc(it.caption)+'</p>':'')+
@@ -37,11 +39,27 @@
    '<div class="befn-ig-grid'+(e.post&&e.reel?'':' is-one')+'">'+(e.post?itemHTML(e.post,"Latest post"):"")+(e.reel?itemHTML(e.reel,"Latest reel"):"")+'</div></section>';
  }
 
+ /* The same items as Fight Talk posts (owner, 10 Dec 2026: "And they will update on fight talk"), in the shape of
+  data/fight-talk-live.json's posts, drawn there with the same official embed. Fight Talk keeps its own 7-day window. */
+ function talkPosts(fighters){
+  const out=[];
+  for(const e of Object.values(fighters||{})){
+   if(!e||typeof e.name!=="string"||!e.name.trim())continue;
+   for(const [kind,it] of [["post",e.post],["reel",e.reel]]){
+    if(!it||!PERMALINK.test(it.url||"")||(kind==="reel"&&!/\/reel\//.test(it.url))||!Number.isFinite(Date.parse(it.at||it.date||"")))continue;
+    out.push({platform:"Instagram",sport:"mma",type:"post",name:e.name.trim(),...(e.username?{handle:"@"+e.username}:{}),role:"fighter",
+     source:"Fighter's own Instagram",nativeEmbed:true,quote:it.caption||"",summary:it.caption||"Latest Instagram "+kind+" from "+e.name.trim()+".",
+     postedAt:it.at||it.date,url:it.url,topic:"Fighter's own Instagram "+kind});
+   }
+  }
+  return out;
+ }
  // ---------- browser ----------
  function load(){
   if(data.loading||typeof fetch!=="function")return data.loading||Promise.resolve();
   data.loading=fetch("data/fighter-instagram.json").then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
    data.fighters=j&&j.schema===1&&j.fighters||{};
+   if(typeof root.dispatchEvent==="function"&&typeof CustomEvent==="function")root.dispatchEvent(new CustomEvent("befn:instagram"));
    const d=root.document&&root.document.querySelector("#fighterDialog[open]");
    if(d&&root.BEFNProfileA)root.BEFNProfileA.layout(d);
   });
@@ -74,7 +92,7 @@
   const b=e.target.closest&&e.target.closest('#fighterDialog [data-pa-tab="instagram"]');
   if(b&&root.document.querySelector("#fighterDialog [data-befn-ig-slot] .instagram-media"))setTimeout(embedScript,0);
  });
- const api={entryFor,panelHTML,decorate,load,_data:data};
+ const api={entryFor,panelHTML,talkPosts,decorate,load,_data:data};
  root.BEFNInstagram=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);

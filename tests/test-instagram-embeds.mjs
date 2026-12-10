@@ -62,3 +62,18 @@ test('profile panel: both, one, or nothing; captions escaped', () => {
   assert.ok(IG.entryFor('ab', fighters), 'Muse slug without hyphens matches');
   assert.equal(IG.entryFor('a-b', { ab: { post: { url: 'https://www.instagram.com/stories/x/1/' } } }), null);
 });
+
+test('Fight Talk posts: one per item, fighter role, official permalinks only', () => {
+  const { fighters } = toEmbeds(csv([
+    'a-b,A B,ab,https://www.instagram.com/p/POST111aa/,2026-12-08 10:00:00,image,,https://www.instagram.com/reel/REEL111aa/,2026-12-07 09:00:00,video,Hi',
+    'c-d,C D,cd,,,,,https://www.instagram.com/reel/REEL222bb/,2026-12-01,video,',
+  ]));
+  const posts = IG.talkPosts(fighters);
+  assert.equal(posts.length, 3);
+  const p = posts.find(x => x.url.includes('POST111aa'));
+  assert.equal(p.postedAt, '2026-12-08T10:00:00Z');
+  assert.equal(p.role, 'fighter');
+  assert.equal(p.handle, '@ab');
+  assert.equal(p.nativeEmbed, true);
+  assert.ok(posts.every(x => x.platform === 'Instagram' && x.type === 'post' && x.sport === 'mma' && typeof x.summary === 'string'));
+});
