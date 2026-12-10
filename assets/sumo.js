@@ -742,11 +742,13 @@ function currentProfileBouts(w) {
     if(['absent','absence','kyujo'].includes(status)&&division!=='Makushita')
       return [{bashoId:date,day:i+1,opponentId:null,opponent:null,outcome:'absence',
         kimarite:null,scope:'Source-recorded upper-division absence; no bout or opponent inferred'}];
-    if(!['win','loss'].includes(status))return [];
+    const fusen=status==='fusen win'||status==='fusen loss';
+    if(!['win','loss'].includes(status)&&!fusen)return [];
     const opponentId=Number(rec.opponentID);
     if(!Number.isSafeInteger(opponentId)||opponentId<1)return [];
     return [{bashoId:date,day:i+1,opponentId,opponent:rec.opponentShikonaEn||wrestler(opponentId)?.shikonaEn||'Opponent',
-      outcome:status,kimarite:rec.kimarite||null,scope:'Current banzuke result'}];
+      outcome:fusen?status.slice(6):status,kimarite:fusen?'fusen':rec.kimarite||null,
+      scope:fusen?'Current banzuke result: forfeit (fusen), counts in the official record':'Current banzuke result'}];
   });
   const next=Number(details().announcedDay);
   const announcements=verifiedDayMatchups(getBanzuke(division),getAnnouncedTorikumi(division,next),
