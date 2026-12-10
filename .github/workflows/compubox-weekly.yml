@@ -27,6 +27,9 @@ jobs:
         run: python -m unittest tests/test_compubox_punch_stats.py -v
       - name: Fetch new CompuBox reports
         run: python scripts/compubox_punch_stats.py --fetch
+      - name: Re-read a saved report live and compare (pull request check only)
+        if: github.event_name == 'pull_request'
+        run: python scripts/compubox_punch_stats.py --verify 17063
       - name: Show what changed (pull request check only; nothing is pushed)
         if: github.event_name == 'pull_request'
         run: git status --short

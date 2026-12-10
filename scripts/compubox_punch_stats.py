@@ -208,11 +208,13 @@ def build(register, out_dir, results):
     return files, refused, unmatched
 
 
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "BEFN punch-stats (personal fan site)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read(), r.headers.get_content_type()
+
+
 def fetch_new(register):
-    def get(url):
-        req = urllib.request.Request(url, headers={"User-Agent": "BEFN punch-stats (personal fan site)"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return r.read(), r.headers.get_content_type()
     home, _ = get(HOME)
     ids = sorted(set(re.findall(rb"/round-stats/(\d+)", home)), key=int)
     added = []
@@ -229,8 +231,15 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--register", default=str(REGISTER)); ap.add_argument("--out", default=str(OUT_DIR))
     ap.add_argument("--fetch", action="store_true")
+    ap.add_argument("--verify", metavar="ID", help="re-read one saved report from CompuBox and compare")
     a = ap.parse_args(argv)
     reg_path = Path(a.register); register = read_register(reg_path)
+    if a.verify:
+        data, ctype = get(SOURCE_PAGE.format(id=a.verify))
+        live = register_text(pdf_strings(data)) if ctype == "application/pdf" else None
+        ok = live == register.get(a.verify)
+        print(f"verify {a.verify}: {'matches the register' if ok else 'DIFFERS or no longer listed (' + str(ctype) + ')'}")
+        return 0 if ok else 1
     if a.fetch:
         added = fetch_new(register)
         reg_path.write_text("".join(f"{k}\t{v}\n" for k, v in sorted(register.items())), encoding="utf-8")
