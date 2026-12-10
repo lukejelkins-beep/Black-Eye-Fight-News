@@ -48,9 +48,54 @@ class Certification(unittest.TestCase):
         self.assertEqual(bbc.official_match(b, None)["status"], "single-source")
         page = [{"name": "JBC", "url": "https://jbc.or.jp/x"}]
         self.assertEqual(bbc.official_match(b, {"pages": page})["status"], "official-unchecked")
-        ok = {"pages": page, "checked": True, "date": "2012-10-02", "opponent": "A B", "result": "W", "method": "KO", "round": 4}
+        check = {"source": "JBC", "date": "2012-10-02", "opponent": "A B", "result": "W", "method": "KO", "round": 4, "time": "2:04"}
+        ok = {"pages": page, "checked": True, "checks": [check]}
         self.assertEqual(bbc.official_match(b, ok)["status"], "certified")
-        self.assertEqual(bbc.official_match(b, {**ok, "round": 5})["differs"], ["round"])
+        bad = bbc.official_match(b, {**ok, "checks": [{**check, "round": 5}]})
+        self.assertEqual((bad["status"], bad["differs"]), ("conflict", [{"source": "JBC", "differs": ["round"]}]))
+
+    def test_owner_tolerance(self):
+        """Decision card, 10 Dec 2026: KO vs TKO wording, time and a one-day gap do not block; winner, finish and round do."""
+        b = bbc.bout_from_row(ROW)
+        page = [{"name": "WBA", "url": "https://www.wbaboxing.com/x"}]
+        check = {"source": "WBA", "date": "2012-10-03", "opponent": "B", "result": "W", "method": "TKO", "round": 4, "time": "1:00"}
+        c = bbc.official_match(b, {"pages": page, "checks": [check]})
+        self.assertEqual(c["status"], "certified")
+        self.assertEqual(len(c["notes"]), 3)
+        for change in ({"method": "UD"}, {"result": "L"}, {"date": "2012-10-05"}, {"opponent": "Someone Else"}):
+            self.assertEqual(bbc.official_match(b, {"pages": page, "checks": [{**check, **change}]})["status"], "conflict", change)
+
+
+spec2 = importlib.util.spec_from_file_location("ror", Path(__file__).resolve().parents[1] / "scripts" / "read-official-results.py")
+ror = importlib.util.module_from_spec(spec2)
+spec2.loader.exec_module(ror)
+
+
+class OfficialReader(unittest.TestCase):
+    CAREER = {"name": "David Benavidez", "bouts": [
+        {"no": 1, "date": "2025-02-01", "opponent": "David Morrell"},
+        {"no": 2, "date": "2024-05-06", "opponent": "Luis Nery"}]}
+
+    def reading(self, rows):
+        return {"url": "https://www.wbaboxing.com/x?boxerID={id}", "retrieved": "2026-12-10",
+                "boxers": {"david-benavidez": {"wbaId": 1, "rows": rows}}}
+
+    def test_reads_methods_and_sides(self):
+        self.assertEqual(ror.parse_method("TKO 8rd 0:45 min"), {"method": "TKO", "round": 8, "time": "0:45"})
+        self.assertEqual(ror.parse_method("DRAW 12rd")["method"], None)
+        self.assertEqual(ror.parse_method("8rd"), {"method": None, "round": 8, "time": None})
+        with self.assertRaises(ror.ReadError):
+            ror.parse_method("UD twelve")
+        # Same first name as the opponent: the surname decides who is who.
+        got = ror.read_wba(self.reading([["2025-02-01", "UD 12rd", "DAVID MORRELL JR", "DAVID BENAVIDEZ", 1],
+                                         ["2024-05-07", "KO 6rd", "DAVID BENAVIDEZ", "LUIS NERY", 0]]),
+                           {"david-benavidez": self.CAREER})["david-benavidez"]
+        self.assertEqual((got["1"]["result"], got["1"]["opponent"]), ("W", "David Morrell Jr"))
+        self.assertEqual(got["2"]["date"], "2024-05-07")
+
+    def test_unmatched_row_fails(self):
+        with self.assertRaises(ror.ReadError):
+            ror.read_wba(self.reading([["2020-01-01", "UD 12rd", "DAVID BENAVIDEZ", "NOBODY", 0]]), {"david-benavidez": self.CAREER})
 
 
 if __name__ == "__main__":

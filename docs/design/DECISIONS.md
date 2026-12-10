@@ -2,6 +2,14 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-10 — Boxer bouts certified from WBA results
+
+Owner, decision card 10 Dec 2026: certify a bout when the official result and Wikipedia agree on winner, decision vs stoppage and round ("Yes, if winner and round match"). KO/TKO/RTD wording, the stoppage time and a one-day date gap (US date of a fight held in Asia) are kept as notes on the bout, not counted against it.
+
+- **Reader:** `scripts/read-official-results.py` takes a reading of an official source saved under `research/boxing-careers/` and writes per-bout `checks` into `data/boxing/careers/official-results.json`; `build-boxing-careers.py` compares them (`compare()`). A row that matches no bout, or two, stops the run.
+- **First source:** WBA Fights Master Scores fight history (`?boxerID=`), read in the built-in browser (container can't reach wbaboxing.com): 50 bouts, 50 certified, 0 conflicts. Seven differ only in wording (e.g. Inoue–Nery WBA TKO 6, 7 May vs Wikipedia KO 6, 6 May).
+- **Pilot totals:** Inoue 17/33, Canelo 21/69, Usyk 9/25, Benavidez 3/33, Stevenson 0/25. Next sources: IBF, WBC/WBO, JBC and NSAC. — Claude, owner request 2026-12-10 — awaiting owner "Merge N".
+
 ## 2026-12-10 — Boxer profiles like the UFC ones (pilot)
 
 Owner, 10 Dec 2026: "I want to create boxer profiles just like the mma ones", with "really strong round by round punch stats" for "as many of their pro fights as possible".
