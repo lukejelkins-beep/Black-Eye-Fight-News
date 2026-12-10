@@ -103,18 +103,19 @@ def ocr_lines(img_bytes):
         white_cols = band.mean(axis=0) >= 246  # grid lines are white; cell backgrounds are light grey
         seps = _runs(white_cols)
         cells = [(a[1], b[0]) for a, b in zip(seps, seps[1:]) if b[0] - a[1] > 6]
-        cells = [(x0, x1) for x0, x1 in cells if dark[y0:y1, x0:x1].any()] if len(cells) >= 4 else []
+        cells = [(x0, x1) for x0, x1 in cells if dark[y0:y1, x0:x1].any()] if len(cells) >= 2 else []
         if not cells:  # headline, date and titles are read from the whole-image pass below
             continue
         words = []
-        for x0, x1 in cells:
+        for k, (x0, x1) in enumerate(cells):
             crop = im.crop((x0, y0p, x1, y1p)); crop = crop.resize((crop.width * 4, crop.height * 4))
             crop = crop.point(lambda v: 0 if v < 150 else 255)
             crop = ImageOps.expand(crop, border=20, fill=255)
-            t = _tess(crop, 7, NUMS)
-            if not re.search(r"\d", t):
-                t = _tess(crop, 7, "ABCDEFGHIJKLMNOPQRSTUVWXYZ'-. ")
-            words.append(t.replace(" ", "") if re.search(r"\d", t) else t.strip())
+            t = _tess(crop, 7, NUMS).replace(" ", "")
+            if k == 0 and not re.search(r"[/%]", t):  # the corner-name column
+                alpha = _tess(crop, 7, "ABCDEFGHIJKLMNOPQRSTUVWXYZ'-. ").strip()
+                if len(re.sub(r"[^A-Z]", "", alpha)) >= 3: t = alpha
+            words.append(t)
         lines.append([x for x in words if x])
     return _full_text_lines(img_bytes) + lines
 
@@ -136,30 +137,21 @@ def rebuild(lines):
     date = next((DATE.search(t) for t in text_lines if DATE.search(t)), None)
     if not head or not date: raise ValueError("no headline or date line in the image")
     frac_rows, finals = [], []
-    for l in lines:
+    for idx, l in enumerate(lines):
         if not l: continue
         lab = l[0] if re.fullmatch(r"[A-Z][A-Z'\-. ]+", l[0]) else ""
         cells = l[1:] if lab else l
         f = FINAL.findall(" ".join(cells))
         if len(f) == 3 and len(cells) <= 4: finals.append((lab, f)); continue
         if len(cells) >= 4 and sum(bool(FRAC.match(c)) for c in cells) * 2 >= len(cells):
-            frac_rows.append((lab, [c if FRAC.match(c) else None for c in cells]))
+            nxt = lines[idx + 1] if idx + 1 < len(lines) else []
+            pct = [float(x[:-1]) if re.fullmatch(r"\d{1,3}(\.\d)?%", x) else None for x in nxt] if len(nxt) == len(cells) else [None] * len(cells)
+            frac_rows.append((lab, [c if FRAC.match(c) else None for c in cells], pct))
     if len(frac_rows) != 6 or len(finals) != 2: raise ValueError(f"found {len(frac_rows)} round rows and {len(finals)} total rows")
     n = len(frac_rows[0][1])
     if any(len(r[1]) != n for r in frac_rows): raise ValueError("round rows differ in length")
-    # One unreadable cell per round and boxer is rebuilt from the others: total = jabs + power, always.
-    for side in (0, 1):
-        T, J, P = (frac_rows[2 * k + side][1] for k in range(3))
-        for i in range(n):
-            vals = [T[i], J[i], P[i]]
-            if vals.count(None) == 1:
-                known = [tuple(map(int, v.split("/"))) if v != "-/-" else None for v in vals if v is not None]
-                if any(k is None for k in known): raise ValueError(f"round {i+1}: cannot rebuild next to an empty cell")
-                if T[i] is None: T[i] = f"{known[0][0]+known[1][0]}/{known[0][1]+known[1][1]}"
-                elif J[i] is None: J[i] = f"{known[0][0]-known[1][0]}/{known[0][1]-known[1][1]}"
-                else: P[i] = f"{known[0][0]-known[1][0]}/{known[0][1]-known[1][1]}"
-            elif vals.count(None) > 1:
-                raise ValueError(f"round {i+1}: more than one unreadable cell")
+    _repair(frac_rows, n)
+    frac_rows = [(lab, cells) for lab, cells, _ in frac_rows]
     a = frac_rows[0][0] or finals[0][0]; b = frac_rows[1][0] or finals[1][0]
     if not a or not b: raise ValueError("corner names not read")
     parts = [f"{head.group(1).strip()} {head.group(2)} {head.group(3)} {head.group(4).strip()}",
@@ -172,6 +164,39 @@ def rebuild(lines):
     for who, f in ((a, finals[0][1]), (b, finals[1][1])):
         parts += [who] + [f"{x} ({y})/{z}" for x, y, z in f] + ["-", "-", "-"]
     return "|".join(parts + ["Inside The Numbers"])
+
+
+def _pct_ok(l, t, pct):
+    return pct is None or (t > 0 and abs(round(l / t * 100, 1) - pct) < 0.06) or (t == 0 and pct == 0)
+
+
+def _repair(frac_rows, n):
+    """Fill unreadable round cells. One per round and boxer: total = jabs + power (the row sums still check it).
+    Two (jabs and power): the one pair that fits the total AND both printed percentages, else give up."""
+    for side in (0, 1):
+        rows = [frac_rows[2 * k + side] for k in range(3)]
+        T, J, P = (r[1] for r in rows)
+        pj, pp = rows[1][2], rows[2][2]
+        for i in range(n):
+            vals = [T[i], J[i], P[i]]
+            miss = [k for k, v in enumerate(vals) if v is None]
+            if not miss: continue
+            if any(v == "-/-" for v in vals if v is not None): raise ValueError(f"round {i+1}: unreadable cell next to an empty one")
+            num = [tuple(map(int, v.split("/"))) if v else None for v in vals]
+            if len(miss) == 1:
+                k = miss[0]
+                if k == 0: T[i] = f"{num[1][0]+num[2][0]}/{num[1][1]+num[2][1]}"
+                elif k == 1: J[i] = f"{num[0][0]-num[2][0]}/{num[0][1]-num[2][1]}"
+                else: P[i] = f"{num[0][0]-num[1][0]}/{num[0][1]-num[1][1]}"
+                if any(int(x) < 0 for x in (T[i] + "/" + J[i] + "/" + P[i]).split("/")): raise ValueError(f"round {i+1}: rebuilt cell is negative")
+            elif miss == [1, 2] and pj[i] is not None and pp[i] is not None:
+                tl, tt = num[0]
+                fits = [(jl, jt) for jt in range(tt + 1) for jl in range(min(jt, tl) + 1)
+                        if tl - jl <= tt - jt and _pct_ok(jl, jt, pj[i]) and _pct_ok(tl - jl, tt - jt, pp[i])]
+                if len(fits) != 1: raise ValueError(f"round {i+1}: jabs and power both unreadable")
+                jl, jt = fits[0]; J[i] = f"{jl}/{jt}"; P[i] = f"{tl-jl}/{tt-jt}"
+            else:
+                raise ValueError(f"round {i+1}: too many unreadable cells")
 
 
 def read_report(slug, debug=False):
