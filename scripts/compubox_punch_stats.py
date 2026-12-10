@@ -5,6 +5,8 @@ The owner holds CompuBox's permission to use this data (10 Dec 2026).
 
 Register: data/boxing/compubox-reports.tsv, one line per CompuBox report:
 `<report id>\t<the report PDF's text strings, in reading order, joined by |>`.
+Ids starting "bs:" are BoxingScene article slugs whose CompuBox report image was
+transcribed into the same layout (percentage cells as "-").
 The PDFs are served at https://beta.compuboxdata.com/round-stats/<id>; the
 public site lists only the 15 most recent reports, so the register is how
 history builds up.
@@ -27,6 +29,7 @@ OUT_DIR = ROOT / "data" / "boxing" / "punch-stats"
 RESULTS = ROOT / "data" / "results.json"
 HOME = "https://beta.compuboxdata.com/"
 SOURCE_PAGE = "https://beta.compuboxdata.com/round-stats/{id}"
+BS_ARTICLE = "https://www.boxingscene.com/articles/{slug}"
 PERMISSION = "Owner holds CompuBox permission (10 Dec 2026)"
 SECTIONS = {"Total Punches Landed / Thrown": "total", "Jab Landed / Thrown": "jabs",
             "Power Punches Landed / Thrown": "power"}
@@ -173,8 +176,15 @@ def boxer_entry(bout, me, opp, names, result):
             "compubox": {"method": bout["method"], "roundsFought": bout["rounds"], "location": bout["location"],
                          "winner": names[bout["winner"]]},
             "boxer": side(me), "opponentStats": side(opp),
-            "source": {"name": "CompuBox", "url": SOURCE_PAGE.format(id=bout["id"]), "reportId": bout["id"],
-                       "permission": PERMISSION}}
+            "source": source_for(bout["id"])}
+
+
+def source_for(rid):
+    if rid.startswith("bs:"):  # CompuBox report published as an image in a BoxingScene "CompuBox stats" article
+        return {"name": "CompuBox via BoxingScene", "url": BS_ARTICLE.format(slug=rid[3:]), "reportId": rid,
+                "transcribed": "from the report image; every round passed the sum checks",
+                "permission": PERMISSION + "; owner holds BoxingScene permission (10 Dec 2026)"}
+    return {"name": "CompuBox", "url": SOURCE_PAGE.format(id=rid), "reportId": rid, "permission": PERMISSION}
 
 
 def read_register(path):
@@ -188,7 +198,7 @@ def read_register(path):
 
 def build(register, out_dir, results):
     files, refused, unmatched = {}, [], []
-    for rid, text in sorted(register.items()):
+    for rid, text in sorted(register.items(), key=lambda kv: (kv[0].startswith("bs:"), kv[0])):
         try:
             bout = parse(rid, text)
         except ValueError as e:

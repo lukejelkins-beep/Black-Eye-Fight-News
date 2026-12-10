@@ -29,11 +29,15 @@ profile Stats tab will.
 - Tests: `python -m unittest tests/test_compubox_punch_stats.py`.
 
 ## BoxingScene's CompuBox archive (checked 10 Dec 2026)
-- boxingscene.com/authors/compubox: 1,952 articles; the newest are from mid-2025. Each "CompuBox stats" article
-  carries the same round-by-round report as an image (about 720 px wide, readable).
-- robots.txt allows articles, but BoxingScene's terms (ProBox TV) forbid "crawlers, robots, spiders, or other
-  tools, whether manual or automated" to collect or download its content without written permission, and allow
-  personal use only. Not collected; needs ProBox's written permission, or the same reports from CompuBox.
+- The owner says (10 Dec 2026) he holds BoxingScene's permission (their terms otherwise forbid collecting content
+  without written permission). Entries record both permissions.
+- The sitemap lists 1,899 CompuBox articles (2006 to mid-2025): about 880 post-fight "punch stats" reports, 539
+  previews/historical reviews (career summaries, not round-by-round) and about 480 older "final stats"/analysis pieces.
+- A post-fight article carries the CompuBox report as an image (about 720 px wide). Register ids `bs:<article slug>`
+  hold a transcription of that image in the PDF layout, and the same sum checks apply. Where the image is cropped
+  (Inoue-Tapales has no headline), the result, date and place come from the article.
+- Pilot (10 Dec): Stevenson-Zepeda, Usyk-Fury II, Canelo-Berlanga, Inoue-Tapales; all passed every check.
+  Pace: one article and one image at a time, a few seconds apart.
 
 ## Other sources checked (10 Dec 2026)
 | Source | Verdict |
