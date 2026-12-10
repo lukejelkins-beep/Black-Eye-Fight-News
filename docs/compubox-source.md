@@ -38,6 +38,17 @@ profile Stats tab will.
   (Inoue-Tapales has no headline), the result, date and place come from the article.
 - Pilot (10 Dec): Stevenson-Zepeda, Usyk-Fury II, Canelo-Berlanga, Inoue-Tapales; all passed every check.
   Pace: one article and one image at a time, a few seconds apart.
+- Batch 1, profile boxers (10 Dec): the OCR reader (`scripts/compubox_boxingscene.py`, run by
+  `.github/workflows/compubox-archive.yml`) saved 1 of 55; most older images split cells or print no headline.
+  The rest were read by eye from the downloaded images into `research/compubox-archive/hand/<slug>.txt` and added
+  with `scripts/compubox_hand.py`, which applies the same checks (every round jabs + power = total, round sums =
+  CompuBox totals, winner = BEFN result). 36 passed. 18 had no report (site logo or a photo only, preview averages)
+  or no headline for a non-profile bout; they are listed in `research/compubox-archive/needs-manual.tsv`.
+- When an image prints no headline, the result, rounds, date and venue come from the certified career file
+  (`data/boxing/careers/`), and only when exactly one bout matches both corners, the rounds and the article date.
+- Older reports (before about 2019) print no body-punch counts: `bodyLanded` is `null` there. Rounds printed as
+  `0/0` after a stoppage are left out. Draws have `winner: null`.
+- The images are working copies only and are not kept in the repository.
 
 ## Other sources checked (10 Dec 2026)
 | Source | Verdict |

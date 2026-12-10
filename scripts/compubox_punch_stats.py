@@ -34,7 +34,7 @@ PERMISSION = "Owner holds CompuBox permission (10 Dec 2026)"
 SECTIONS = {"Total Punches Landed / Thrown": "total", "Jab Landed / Thrown": "jabs",
             "Power Punches Landed / Thrown": "power"}
 # BEFN display names for CompuBox spellings, used when the bout is not in BEFN results (profile slugs follow these).
-NAME_ALIASES = {"Saul Alvarez": "Canelo Álvarez"}
+NAME_ALIASES = {"Saul Alvarez": "Canelo Álvarez", "Canelo Alvarez": "Canelo Álvarez"}
 METHODS = "KO|TKO|RTD|UD|MD|SD|D|MDRAW|SDRAW|DQ|NC|TD|PTS"
 
 
@@ -204,7 +204,7 @@ def read_register(path):
 
 
 def build(register, out_dir, results):
-    files, refused, unmatched = {}, [], []
+    files, display, refused, unmatched = {}, {}, [], []
     for rid, text in sorted(register.items(), key=lambda kv: (kv[0].startswith("bs:"), kv[0])):
         try:
             bout = parse(rid, text)
@@ -217,11 +217,14 @@ def build(register, out_dir, results):
             refused.append(f"{rid}: winner differs from BEFN result {result['id']}"); continue
         for me in bout["corners"]:
             opp = [c for c in bout["corners"] if c != me][0]
-            files.setdefault(names[me], []).append(boxer_entry(bout, me, opp, names, result))
+            key = slugify(names[me])  # "Canelo Alvarez" and "Canelo Álvarez" share one file
+            shown = display.get(key)
+            if shown is None or (shown.isascii() and not names[me].isascii()): display[key] = names[me]
+            files.setdefault(key, []).append(boxer_entry(bout, me, opp, names, result))
     out_dir.mkdir(parents=True, exist_ok=True)
-    for name, bouts in sorted(files.items()):
-        doc = {"boxer": name, "source": "CompuBox", "bouts": sorted(bouts, key=lambda b: b["date"], reverse=True)}
-        (out_dir / f"{slugify(name)}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for key, bouts in sorted(files.items()):
+        doc = {"boxer": display[key], "source": "CompuBox", "bouts": sorted(bouts, key=lambda b: b["date"], reverse=True)}
+        (out_dir / f"{key}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return files, refused, unmatched
 
 
