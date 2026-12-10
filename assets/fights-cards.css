@@ -64,6 +64,8 @@ html[data-befn-area="mma"] #main .fights-unified{--fx-red:#e0a400}
 #main #upcoming-cards-root #fxc-schedule .fxc-records{font-size:13px;color:var(--fx-mute)}
 #main #upcoming-cards-root #fxc-schedule .fxc-body .upcoming-hero-times{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--fx-ink)!important}
 #main #upcoming-cards-root #fxc-schedule .fxc-body .upcoming-hero-times:empty{display:none}
+/* Open UFC card: "Watch in Australia" lists every start, so the header keeps only the countdown (owner, 10 Dec 2026). */
+#main #upcoming-cards-root details.upcoming-event[open]:has(.upcoming-watch) .upcoming-hero-start{display:none}
 #main #upcoming-cards-root #fxc-schedule .fxc-body .upcoming-hero-location{font-size:13px;color:var(--fx-mute)!important}
 #main #upcoming-cards-root #fxc-schedule .fxc-body .upcoming-row-provisional{align-self:flex-start;font:800 12px/1.2 'Inter',sans-serif;color:#363d44;background:#e6ebef;border:1px solid #b5bdc5;border-radius:6px;padding:4px 8px;margin-top:2px}
 #main #upcoming-cards-root #fxc-schedule .fxc-more{margin-top:6px;color:var(--fx-red);font:800 13px 'Inter',sans-serif}
