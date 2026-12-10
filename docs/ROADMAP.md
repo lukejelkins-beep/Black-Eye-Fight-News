@@ -12,7 +12,7 @@ this file only says where each thing is. Last updated 2026-12-05.
 | #759 | "Time controlled by opponents" shown once, under Losing records (owner: "Keep Losing records only") | Values unchanged; Totals keeps 8 boards. |
 | #760 | This roadmap update | Docs only. |
 | #773 | Fight film: Classic knockouts strip (4 of the 100 KO clips a day); a BEFN KO clip leads on its result row | Checked at 390 and 1280 px. |
-| #817 | "Who wins?" fight-night card: any two rated UFC fighters past or present, search, weight edge across divisions, OVR and attributes instead of %, finish and upset-path clips | Checked at 390 and 1280 px. |
+| #824 | "Who wins?" clips: only the two fighters picked (own finish, else the opponent being finished that way, else none); #817 and #823 merged 9 Dec | Checked at 390 and 1280 px. |
 | KO clips 2 | 157 more UFC finish clips (2023–2025 yearly reels, Top Finishes 2023, Finishes You Forgot 2023, 100 Apex knockouts) on Watch, profiles, results and Hall of Fame | Checked at 390 and 1280 px in headless Chrome; clips spot-checked frame by frame on the Mac. |
 | Action photo automation | Weekly list of roster and Fighters hub fighters missing an action or full-body photo; owner's Mac fetches from UFC.com on Tuesdays and pushes an intake branch; GitHub checks faces against headshots, records sources, opens a draft PR. Pilot: 8 full-body and 2 action photos | Pilot run end to end on 8 Dec; data-only, existing photo slots |
 | #809 | Phone bottom menu: tabs spread evenly (bar was still laid out for 6), dark plate behind the active icon, less empty space under the labels (owner: "uneven and sort of odd") | Checked at 390 px (34 px safe area emulated) and 1280 px in headless Chrome. |

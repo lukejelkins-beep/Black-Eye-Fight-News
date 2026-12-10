@@ -102,12 +102,25 @@ function portraitFor(w,size='sm',fallbackName=null){
     (valid?'<img src="'+e(photo.path)+'" alt="" loading="lazy" decoding="async">':'')+
     '<span aria-hidden="true">相</span>'+(valid?'':'<small class="sumo-photo-fallback">Photo unavailable</small>')+'</div>';
 }
+/* A full-body cut-out from a Commons arena photograph (data/sumo/arena-cutouts.json, owner 9 Dec 2026: "more action
+   shots of the rikishi"), or ''. Needs an owner-cleared row with a credit, a licence, a Commons source page and the
+   original it was cut from. Drawn in place of the JSA studio cut-out wherever a cut-out is shown. */
+function arenaCutout(id){
+  const a=STATE.arena?.[String(id)];
+  return a&&a.approved===true&&/^assets\/sumo-photos\/arena-cutout\/[a-z0-9-]+\.webp$/.test(String(a.path||''))&&a.credit&&a.license&&
+    /^https:\/\/commons\.wikimedia\.org\//.test(String(a.sourceUrl||''))&&/^[0-9a-f]{64}$/.test(String(a.originalSha256||''))?a.path:'';
+}
+/* The cut-out to draw for a rikishi: his arena cut-out, else his JSA cut-out made from the approved portrait. */
+function cutoutPath(w){
+  if(!w)return '';
+  const arena=arenaCutout(w.sourceId);if(arena)return arena;
+  const c=STATE.cutouts?.[String(w.sourceId)],photo=STATE.photoIndex?.[String(w.sourceId)];
+  return c&&photo?.approved===true&&c.sourceSha256===photo.sha256&&/^assets\/sumo-photos\/cutout\/[a-zA-Z0-9_-]+\.webp$/.test(String(c.path||''))?c.path:'';
+}
 function cutoutFor(w,name){
-  const c=w&&STATE.cutouts?.[String(w.sourceId)];
-  const photo=w&&STATE.photoIndex?.[String(w.sourceId)];
-  const ok=c&&photo?.approved===true&&c.sourceSha256===photo.sha256&&/^assets\/sumo-photos\/cutout\/[a-zA-Z0-9_-]+\.webp$/.test(String(c.path||''));
-  if(!ok)return null;
-  return '<div class="profile-icon sumo-photo xl has-photo is-cutout" role="img" aria-label="'+e('Photograph of '+(name||w.shikonaEn))+'"><img src="'+e(c.path)+'" alt="" loading="lazy" decoding="async"></div>';
+  const path=cutoutPath(w);
+  if(!path)return null;
+  return '<div class="profile-icon sumo-photo xl has-photo is-cutout" role="img" aria-label="'+e('Photograph of '+(name||w.shikonaEn))+'"><img src="'+e(path)+'" alt="" loading="lazy" decoding="async"></div>';
 }
 const SEEN_HEADS=new Set();
 /** Transparent head crop for the H2H board; falls back to the cropped portrait. */
@@ -951,9 +964,9 @@ function posterFigure(w){
   const cc=originCountry(w.birthplace),ca=' data-country="'+e(cc?cc.code:'none')+'"';
   const c=STATE.cutouts?.[String(w.sourceId)],photo=STATE.photoIndex?.[String(w.sourceId)];
   const photoOk=photo?.approved===true&&/^assets\/sumo-photos\/[a-zA-Z0-9_-]+\.(webp|png|jpg|jpeg)$/.test(String(photo.path||''));
-  const cutOk=photoOk&&c&&c.sourceSha256===photo.sha256&&/^assets\/sumo-photos\/cutout\/[a-zA-Z0-9_-]+\.webp$/.test(String(c.path||''));
+  const cut=cutoutPath(w);
   const label=' role="img" aria-label="'+e('Photograph of '+w.shikonaEn)+'"';
-  if(cutOk)return '<div class="sumo-poster-stage is-cutout"'+ca+label+'><img src="'+e(c.path)+'" alt="" decoding="async" fetchpriority="high"></div>';
+  if(cut)return '<div class="sumo-poster-stage is-cutout"'+ca+label+'><img src="'+e(cut)+'" alt="" decoding="async" fetchpriority="high"></div>';
   if(photoOk)return '<div class="sumo-poster-stage is-photo"'+ca+label+'><img src="'+e(photo.path)+'" alt="" decoding="async" fetchpriority="high"></div>';
   return '<div class="sumo-poster-stage is-empty"'+ca+' aria-hidden="true"></div>';
 }
@@ -1129,8 +1142,8 @@ function faceOffSide(w,id,name,side){
   const country=originCountry(w?.birthplace),cc=country?country.code:'none';
   const c=w&&STATE.cutouts?.[String(w.sourceId)],photo=w&&STATE.photoIndex?.[String(w.sourceId)];
   const photoOk=photo?.approved===true&&/^assets\/sumo-photos\/[a-zA-Z0-9_-]+\.(webp|png|jpg|jpeg)$/.test(String(photo.path||''));
-  const cutOk=photoOk&&c&&c.sourceSha256===photo.sha256&&/^assets\/sumo-photos\/cutout\/[a-zA-Z0-9_-]+\.webp$/.test(String(c.path||''));
-  const img=cutOk?'<img class="fo-img is-cutout" src="'+e(c.path)+'" alt="" decoding="async">':
+  const cut=cutoutPath(w);
+  const img=cut?'<img class="fo-img is-cutout" src="'+e(cut)+'" alt="" decoding="async">':
     photoOk?'<img class="fo-img is-photo" src="'+e(photo.path)+'" alt="" decoding="async">':'';
   const label=w?' role="img" aria-label="'+e('Photograph of '+name)+'"':' aria-hidden="true"';
   const rank=w?.currentRank?'<span class="fo-rank">'+e(w.currentRank)+'</span>':'';
@@ -1591,7 +1604,7 @@ function actionPhoto(id){
 }
 function homeHelpers(){
   const known=new Set((STATE.roster?.rikishi||[]).map(w=>Number(w.sourceId)));
-  return {e,head:id=>verifiedDerivative(STATE.heads,id,'head'),cutout:id=>verifiedDerivative(STATE.cutouts,id,'cutout'),action:actionPhoto,known:id=>known.has(Number(id))};
+  return {e,head:id=>verifiedDerivative(STATE.heads,id,'head'),cutout:id=>arenaCutout(id)||verifiedDerivative(STATE.cutouts,id,'cutout'),action:actionPhoto,known:id=>known.has(Number(id))};
 }
 function renderSumoHome(){
   /* Live basho mode while the basho is on; #home?liveday=N replays a finished basho as of day N (labelled preview). */
@@ -2109,11 +2122,13 @@ async function init(){
     // family links, banzuke dates) used to wait for the first batch and then for each other.
     const optional=url=>loadJson(url).catch(()=>null);
     const [roster,details,styles,photos,careerHistory,h2hSummary,readiness,divisionStats,kimariteMedia,
-      cutouts,heads,action,landmarks,editorial,releaseDates]=await Promise.all([loadJson('data/sumo/rikishi-index.json'),loadJson('data/sumo/preview-details.json'),loadJson('data/sumo/official-style-evidence.json'),loadJson('data/sumo/approved-photos.json'),loadJson('data/sumo/career-history.json'),
+      cutouts,heads,arena,action,landmarks,editorial,releaseDates]=await Promise.all([loadJson('data/sumo/rikishi-index.json'),loadJson('data/sumo/preview-details.json'),loadJson('data/sumo/official-style-evidence.json'),loadJson('data/sumo/approved-photos.json'),loadJson('data/sumo/career-history.json'),
       optional('data/sumo/research-h2h-summary.json'),loadJson('data/sumo/api-trusted-status.json'),
       optional('data/sumo/division-stats.json'),optional('data/sumo/kimarite-media.json'),
       // Optional cut-out derivatives; the page works without them.
       optional('data/sumo/cutouts.json'),optional('data/sumo/heads.json'),
+      // Optional full-body cut-outs from cleared Commons arena photographs (owner, 9 Dec 2026).
+      optional('data/sumo/arena-cutouts.json'),
       // Optional full-body arena photographs for the Overview hero and brief tiles (owner, 6 Dec 2026).
       optional('data/sumo/action-photos.json'),
       // Optional landmark cut-outs (top-left of the profile hero); the page works without them.
@@ -2124,6 +2139,7 @@ async function init(){
       optional('data/sumo/banzuke-release-dates.json')]);
     STATE.cutouts=cutouts?.bySourceId||null;
     STATE.heads=heads?.bySourceId||null;
+    STATE.arena=arena?.bySourceId||null;
     STATE.action=action?.bySourceId||null;
     STATE.landmarks=landmarks?.byCountry||null;
     STATE.editorial=editorial;
