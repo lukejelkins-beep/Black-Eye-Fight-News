@@ -62,12 +62,12 @@ html:has(.sh:not(.is-away)) #sh-sub:has(.sh-hero:not(.is-plain)){top:calc(52px +
 @media (prefers-reduced-motion:reduce){#sh-sub{transition:none}}
 .sh-hero{position:relative;height:var(--hero-h);overflow:hidden;background:#14181c}
 .sh-hero.is-plain{height:calc(var(--hero-h) - var(--hero-tabs))}
-.sh-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sh-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 25%)}
 .sh-hero-shade{position:absolute;inset:0;background:linear-gradient(rgba(20,24,28,.1) 0%,rgba(20,24,28,.35) 45%,rgba(20,24,28,.92) 100%)}
 .sh-hero-title{position:absolute;left:max(16px,calc((100% - 1200px)/2 + 16px));right:16px;bottom:calc(var(--hero-tabs) + 10px);
  color:#fff;font:700 32px/1.05 'Oswald',sans-serif;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .sh-hero.is-plain .sh-hero-title{bottom:14px}
-@media(min-width:761px){.sh-hero-title{font-size:44px}.sh-hero-img{object-position:50% 18%!important}}
+@media(min-width:761px){.sh-hero-title{font-size:44px}.sh-hero-img{object-position:var(--pos-d,50% 18%)}}
 html .sh-hero .sh-sub{position:absolute;left:0;right:0;bottom:0;min-height:var(--hero-tabs);background:transparent;border-bottom:0}
 html .sh-hero .sh-sub a,html[data-befn-area] .sh-hero .sh-sub a{min-height:var(--hero-tabs);color:#dfe3e8}
 html .sh-hero .sh-sub a[aria-current="page"]{color:#fff}

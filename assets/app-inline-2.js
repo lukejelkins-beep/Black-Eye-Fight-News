@@ -1353,18 +1353,25 @@ const SH_SEARCH_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none
 /* MMA photo header (owner, 8 Dec 2026, option B "Photo header", mock-ups https://claude.ai/artifact/TvzfkJ5FVrY1giprNuCzrt):
    each MMA page opens on a full-width action photo with the page name and the section tabs on it. The photo scrolls
    away and the tabs stay pinned (assets/page-tops.css). Photos come from the action-photo registers already on the site. */
-const MMA_HERO={fights:['action/ilia-topuria','Fights','50% 30%'],predictions:['action/ilia-topuria','Predictions','50% 30%'],
- highlights:['action/dricus-du-plessis','Watch','50% 25%'],fighters:['action/islam-makhachev','Fighters','50% 25%'],
- 'hall-of-fame':['hof/jon-jones-1','Hall of Fame','50% 25%'],leaderboards:['action/merab-dvalishvili','Leaderboards','50% 25%'],
- analysis:['action/alexandre-pantoja','Stats','50% 25%'],news:['action/max-holloway','News','50% 25%'],social:['action/sean-o-malley','Fight Talk','50% 25%']};
+/* Rotating page photos (owner, 10 Dec 2026: "can we make it so they rotate and change regularly?"): each visit to an MMA
+   page draws a different photo from a pool of cleared action photos (data/ufc-action-photo-register.json; Hall of Fame
+   from its own band photos), never the one shown last. One image per visit, no timer, so phones load nothing extra.
+   Each entry: [photo, phone focus, desktop focus], checked on contact sheets at 390x200 and 1280x260. */
+const MMA_HERO_POOL=[['action/islam-makhachev','50% 25%','50% 15%'],['action/dricus-du-plessis','50% 20%','50% 12%'],['action/merab-dvalishvili','50% 25%','50% 25%'],['action/max-holloway','50% 20%','50% 22%'],['action/sean-o-malley','50% 25%','50% 25%'],['action/magomed-ankalaev','50% 25%','50% 25%'],['action/tom-aspinall','50% 25%','50% 30%'],['action/petr-yan','50% 30%','50% 30%'],['action/zhang-weili','50% 30%','50% 25%'],['action/valentina-shevchenko','50% 25%','50% 25%'],['action/kayla-harrison','50% 35%','50% 40%'],['action/carlos-ulberg','50% 25%','50% 25%'],['action/justin-gaethje','50% 25%','50% 25%'],['action/charles-oliveira','50% 30%','50% 30%'],['action/paddy-pimblett','50% 25%','50% 25%'],['action/jack-della-maddalena','50% 20%','50% 15%'],['action/belal-muhammad','50% 25%','50% 30%'],['action/israel-adesanya','50% 30%','50% 35%'],['action/arman-tsarukyan','50% 25%','50% 20%'],['action/jiri-prochazka','50% 35%','50% 35%'],['action/michael-morales','50% 30%','50% 30%'],['action/natalia-silva','50% 35%','50% 40%'],['action/robert-whittaker','50% 15%','50% 22%'],['action/brandon-moreno','50% 40%','50% 50%'],['action/sean-brady','50% 30%','50% 30%'],['action/mackenzie-dern','50% 30%','50% 30%'],['action/manon-fiorot','50% 25%','50% 25%'],['action/quillan-salkilld','50% 35%','50% 30%'],['action/ilia-topuria','50% 15%','50% 5%'],['action/alexandre-pantoja','50% 15%','50% 5%']];
+const HOF_HERO_POOL=[['hof/jon-jones-1','50% 30%','50% 62%'],['hof/jon-jones-2','50% 25%','50% 18%'],['hof/georges-st-pierre-1','50% 25%','50% 30%'],['hof/anderson-silva-1','50% 25%','50% 18%'],['hof/demetrious-johnson-1','50% 25%','50% 40%']];
+const MMA_HERO={fights:'Fights',predictions:'Predictions',highlights:'Watch',fighters:'Fighters','hall-of-fame':'Hall of Fame',
+ leaderboards:'Leaderboards',analysis:'Stats',news:'News',social:'Fight Talk'};
+let heroLast='';
+function pickHero(pool){const opts=pool.filter(h=>h[0]!==heroLast);const h=opts[Math.floor(Math.random()*opts.length)]||pool[0];heroLast=h[0];return h;}
 /* Sumo News (#news/sumo) takes a rikishi arena photo, never an MMA one (owner, 9 Dec 2026: "Holloway in sumo?").
    The photo is from data/sumo/action-photos.json, credited on sumo-photo-credits.html. */
-const SUMO_NEWS_HERO=['assets/sumo-photos/action/onosato-8850-1280.webp','assets/sumo-photos/action/onosato-8850-640.webp','News','50% 18%'];
+const SUMO_NEWS_HERO=['assets/sumo-photos/action/onosato-8850-1280.webp','assets/sumo-photos/action/onosato-8850-640.webp','News','50% 18%','50% 18%'];
 function heroFor(key){if(key==='news'&&location.hash==='#news/sumo')return SUMO_NEWS_HERO;
- const h=activeSport()==='mma'&&MMA_HERO[key];if(!h)return null;
- return ['assets/img/'+h[0]+'.webp','assets/img/'+h[0]+(h[0].startsWith('hof/')?'':'-sm')+'.webp',h[1],h[2]];}
+ const t=activeSport()==='mma'&&MMA_HERO[key];if(!t)return null;
+ const h=pickHero(key==='hall-of-fame'?HOF_HERO_POOL:MMA_HERO_POOL);
+ return ['assets/img/'+h[0]+'.webp','assets/img/'+h[0]+(h[0].startsWith('hof/')?'':'-sm')+'.webp',t,h[1],h[2]];}
 function subNavHTML(key){const nav=subNavBarHTML(key);const h=heroFor(key);if(!h)return nav;
- return '<div class="sh-hero'+(nav?'':' is-plain')+'"><img class="sh-hero-img" src="'+h[0]+'" srcset="'+h[1]+' 800w, '+h[0]+' 1600w" sizes="100vw" alt="" style="object-position:'+h[3]+'" decoding="async"><div class="sh-hero-shade"></div><div class="sh-hero-title" aria-hidden="true">'+esc(h[2])+'</div>'+nav+'</div>';}
+ return '<div class="sh-hero'+(nav?'':' is-plain')+'"><img class="sh-hero-img" src="'+h[0]+'" srcset="'+h[1]+' 800w, '+h[0]+' 1600w" sizes="100vw" alt="" style="--pos:'+h[3]+';--pos-d:'+h[4]+'" decoding="async"><div class="sh-hero-shade"></div><div class="sh-hero-title" aria-hidden="true">'+esc(h[2])+'</div>'+nav+'</div>';}
 /* Hall of Fame and Leaderboards are UFC pages: Boxing's Fighters bar has only the hub (owner, 9 Dec 2026). */
 const UFC_ONLY_SUBS=['hall-of-fame','leaderboards'];
 function ufcSport(){return ['mma','all'].includes(activeSport());}
