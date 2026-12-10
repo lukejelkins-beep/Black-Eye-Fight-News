@@ -33,6 +33,8 @@ BS_ARTICLE = "https://www.boxingscene.com/articles/{slug}"
 PERMISSION = "Owner holds CompuBox permission (10 Dec 2026)"
 SECTIONS = {"Total Punches Landed / Thrown": "total", "Jab Landed / Thrown": "jabs",
             "Power Punches Landed / Thrown": "power"}
+# BEFN display names for CompuBox spellings, used when the bout is not in BEFN results (profile slugs follow these).
+NAME_ALIASES = {"Saul Alvarez": "Canelo Álvarez"}
 METHODS = "KO|TKO|RTD|UD|MD|SD|D|MDRAW|SDRAW|DQ|NC|TD|PTS"
 
 
@@ -136,7 +138,7 @@ def parse(report_id, text):
     for c, nm in zip(("A", "B"), (head.group(1), head.group(4))):
         lab = [x for x in corners if norm(nm).endswith(norm(x))]
         if len(lab) != 1: raise ValueError(f"{report_id}: cannot tie {nm!r} to {corners}")
-        full[lab[0]] = nm.title()
+        full[lab[0]] = NAME_ALIASES.get(nm.title(), nm.title())
     return {"id": report_id, "winner": [x for x in corners if norm(head.group(1)).endswith(norm(x))][0],
             "method": head.group(2), "rounds": rounds_fought, "date": date, "location": date_m.group(4),
             "corners": corners, "fullNames": full, "stats": stats}
