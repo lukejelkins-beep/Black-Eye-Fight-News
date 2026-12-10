@@ -1,0 +1,51 @@
+name: CompuBox punch stats (weekly)
+# CompuBox's public site lists only its 15 latest round-by-round reports, so BEFN saves each new one weekly
+# (owner holds CompuBox permission, 10 Dec 2026). One home-page request plus one per NEW report; no crawling.
+# New stats reach main only through the draft PR this job opens and the owner's "Merge N".
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Monday 06:00 UTC, after the weekend's cards
+  workflow_dispatch:
+  pull_request:
+    paths: ['scripts/compubox_punch_stats.py', '.github/workflows/compubox-weekly.yml']
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: compubox-weekly
+  cancel-in-progress: false
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Tests
+        run: python -m unittest tests/test_compubox_punch_stats.py -v
+      - name: Fetch new CompuBox reports
+        run: python scripts/compubox_punch_stats.py --fetch
+      - name: Re-read a saved report live and compare (pull request check only)
+        if: github.event_name == 'pull_request'
+        run: python scripts/compubox_punch_stats.py --verify 17063
+      - name: Show what changed (pull request check only; nothing is pushed)
+        if: github.event_name == 'pull_request'
+        run: git status --short
+      - name: Open a draft PR with new reports
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain data/boxing)" ]; then echo "No new CompuBox reports."; exit 0; fi
+          branch="data/compubox-$(date -u +%Y-%m-%d)"
+          git config user.name "befn-bot"; git config user.email "befn-bot@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data/boxing
+          git commit -m "Boxing: new CompuBox round-by-round reports $(date -u +%Y-%m-%d)"
+          git push -u origin "$branch"
+          gh api "repos/${{ github.repository }}/pulls" -f title="Boxing: new CompuBox punch stats $(date -u +%Y-%m-%d)" \
+            -f head="$branch" -f base=main -F draft=true \
+            -f body="Weekly CompuBox save. Every bout passed the round-sum and jabs+power checks in scripts/compubox_punch_stats.py. Waiting for the owner's \"Merge N\"."
