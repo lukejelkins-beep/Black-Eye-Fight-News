@@ -29,7 +29,7 @@ UA = "BEFN punch-stats (personal fan site; permission held)"
 SLUG_RE = re.compile(r"compubox|-(ud|md|sd|ko|tko|rtd|td|dq)\d{1,2}-")
 PREVIEW_RE = re.compile(r"historical|review|comparison|preview|by-numbers|plus-?minus|leaders|ratings|compares")
 FRAC = re.compile(r"^(\d{1,3}/\d{1,3}|-/-)$")
-FINAL = re.compile(r"(\d{1,4})\s*\(\s*(\d{1,4})\s*\)?\s*/\s*(\d{1,4})")
+FINAL = re.compile(r"(\d{1,4})(?:\s*\(\s*(\d{1,4})\s*\)?)?\s*/\s*(\d{1,4})")
 HEAD = re.compile(rf"\b([A-Z][A-Z .'\-]+?) ({cbx.METHODS}) (\d{{1,2}}) ([A-Z][A-Z .'\-]+)$")
 DATE = re.compile(r"(\d\d)/(\d\d)/(\d\d)\s*-\s*(.+)")
 
@@ -224,7 +224,7 @@ def rebuild(lines, fallback=None):
             parts += [who] + row + ["-"] * n
     parts += ["Final Punch Stat Report", "Total Punches (Body Landed)", "Total Jabs (Body Landed)", "Power Punches (Body Landed)"]
     for who, f in ((a, finals[0][1]), (b, finals[1][1])):
-        parts += [who] + [f"{x} ({y})/{z}" for x, y, z in f] + ["-", "-", "-"]
+        parts += [who] + [f"{x} ({y})/{z}" if y else f"{x}/{z}" for x, y, z in f] + ["-", "-", "-"]
     return "|".join(parts + ["Inside The Numbers"])
 
 

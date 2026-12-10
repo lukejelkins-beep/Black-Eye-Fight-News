@@ -39,12 +39,16 @@ METHODS = "KO|TKO|RTD|UD|MD|SD|D|MDRAW|SDRAW|DQ|NC|TD|PTS"
 
 
 def norm(s):
-    s = unicodedata.normalize("NFKD", s.replace("ł", "l").replace("Ł", "L"))
+    s = unicodedata.normalize("NFKD", s.translate(str.maketrans("łŁıđĐøØ", "lLidDoO")))
     return "".join(c for c in s if not unicodedata.combining(c)).lower()
 
 
 def slugify(name):
     return re.sub(r"[^a-z0-9]+", "-", norm(name)).strip("-")
+
+
+def _base(name):  # "JULIO CESAR CHAVEZ JR." -> "julio cesar chavez"
+    return re.sub(r"\s+(jr|jnr|sr)\.?$", "", norm(name).strip())
 
 
 def tokens(name):
@@ -112,9 +116,9 @@ def parse(report_id, text):
                 vals = parts[i + 1:i + 4]; i += 7
                 fin = {}
                 for k, v in zip(("total", "jabs", "power"), vals):
-                    m = re.fullmatch(r"(\d+) \((\d+)\)/(\d+)", v)
+                    m = re.fullmatch(r"(\d+)(?: \((\d+)\))?/(\d+)", v)  # older reports print no body count
                     if not m: raise ValueError(f"{report_id}: cannot read final {v!r}")
-                    fin[k] = {"landed": int(m.group(1)), "bodyLanded": int(m.group(2)), "thrown": int(m.group(3))}
+                    fin[k] = {"landed": int(m.group(1)), "bodyLanded": int(m.group(2)) if m.group(2) else None, "thrown": int(m.group(3))}
                 stats[who]["final"] = fin
             break
         else:
@@ -136,10 +140,10 @@ def parse(report_id, text):
                 raise ValueError(f"{report_id}: {who} round {r+1} jabs+power != total")
     full = {}
     for c, nm in zip(("A", "B"), (head.group(1), head.group(4))):
-        lab = [x for x in corners if norm(nm).endswith(norm(x))]
+        lab = [x for x in corners if _base(nm).endswith(_base(x))]
         if len(lab) != 1: raise ValueError(f"{report_id}: cannot tie {nm!r} to {corners}")
         full[lab[0]] = NAME_ALIASES.get(nm.title(), nm.title())
-    winner = None if head.group(2) in ("D", "MDRAW", "SDRAW", "NC") else [x for x in corners if norm(head.group(1)).endswith(norm(x))][0]
+    winner = None if head.group(2) in ("D", "MDRAW", "SDRAW", "NC") else [x for x in corners if _base(head.group(1)).endswith(_base(x))][0]
     return {"id": report_id, "winner": winner,
             "method": head.group(2), "rounds": rounds_fought, "date": date, "location": date_m.group(4),
             "corners": corners, "fullNames": full, "stats": stats}
