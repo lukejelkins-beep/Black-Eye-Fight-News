@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-10T07:43:34.970Z",
-  "checkedAt": "2026-12-10T07:43:34.970Z",
-  "updatedAt": "2026-12-10T06:02:04Z",
+  "attemptedAt": "2026-12-10T09:55:26.687Z",
+  "checkedAt": "2026-12-10T09:55:26.687Z",
+  "updatedAt": "2026-12-10T08:07:20Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 4,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 4,
+      "checked": 6,
       "failed": 0,
-      "configured": 4,
-      "message": "4 of 4 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 27,
+      "configured": 33,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 39,
+      "configured": 36,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 2,
+      "configured": 1,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,22 +55,46 @@
   "rollingScan": {
     "directoryEntries": 450,
     "scheduledEntries": 84,
-    "batchIndex": 3,
+    "batchIndex": 4,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Threads": 12,
-      "X": 27,
-      "Instagram": 39,
-      "Bluesky": 4,
-      "Reddit": 2
+      "Threads": 8,
+      "Instagram": 36,
+      "X": 33,
+      "Bluesky": 6,
+      "Reddit": 1
     },
-    "directlyChecked": 4,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4cgcdmfxu2h",
+      "cid": "bafyreib6xqapikwg347njv5kp6sycgdy6tudznxlf3lkmdpwqcuxkfu2xi",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "A boy who became king. 👑\n\nFrom childhood dreams to undisputed greatness. \n\nOleksandr Usyk, a boxing legend.",
+      "postedAt": "2026-12-10T08:07:20Z",
+      "date": "10 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4cgcdmfxu2h",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4c7cczdsp2s",
       "cid": "bafyreihvk7nam4mf2cm5yaz7u3oly56bmlggra63m5wdqdfydm5cuz2scm",
@@ -120,6 +144,54 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4bwsikcz626",
+      "cid": "bafyreiggmccyriwxxs5j3kapsgxxac7qnv4chznvw3twhtb3tt2kzrwvt4",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Israel Adesanya has no intention of retiring after 5 straight UFC losses\n\n📰 mma-fighting.visitlink.me/Ljff2G",
+      "postedAt": "2026-12-10T03:30:01.606576Z",
+      "date": "10 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4bwsikcz626",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4bvcrsjzx2v",
+      "cid": "bafyreigphf4knzirvnufagco3ladp2ewvlbbrb3xwfdvhpe4ivxxieqd5u",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Da’Mazion Vanhouter called out Deontay Wilder, and now the two have met face-to-face in Cardiff. 🇺🇸\n\nZuffa Boxing described the image as “American heavyweight greatness.”\n\nCould we see them sharing a ring in the future?",
+      "postedAt": "2026-12-10T03:03:22Z",
+      "date": "10 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4bvcrsjzx2v",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4bth762qs2j",
       "cid": "bafyreig26q7c3tnijle5igxbbybjc4i3dgl6jaqioidsntqliuwgyjaj3q",
       "platform": "Bluesky",
@@ -140,7 +212,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -236,7 +308,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -308,7 +380,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -332,7 +404,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -380,7 +452,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -404,7 +476,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -452,7 +524,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -500,7 +572,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -524,7 +596,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -620,7 +692,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -644,7 +716,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -692,7 +764,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -717,30 +789,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-10T03:07:18.766Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4atpksqg52r",
-      "cid": "bafyreian4b4c3byt3rlg4jeb66l5cq3hcsquaelm7gsulqvzogpjw3gzaq",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Video: Tyson Fury, Anthony Joshua face off ahead of ‘Battle of Britain’ heavyweight fight www.mmafighting.com/boxing/52523...",
-      "postedAt": "2026-12-09T17:02:01.001589Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4atpksqg52r",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -788,7 +836,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -812,7 +860,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -860,7 +908,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -908,7 +956,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1004,31 +1052,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n46ts43tc62k",
-      "cid": "bafyreih2x3drrtgpure3n2lqsumwdyts4iy7xif7qsze4l7q2mcz77gr2y",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "David Benavidez climbs to No. 3 in the updated World Boxing News Pound for Pound Top 10 for December 2026 after moving to 33-0.",
-      "postedAt": "2026-12-08T21:58:09Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n46ts43tc62k",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1125,30 +1149,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-10T03:07:18.766Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n46onyqljz2z",
-      "cid": "bafyreigo2wfvqjm5wm3atirzgbsvsdcoldq2lrtb6fu32ndrfhmjmb2wg4",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "45-0: Mayweather Did it vs Canelo, No. 78 Boxer Beats 16-Loss Foe #boxing #boxingnews",
-      "postedAt": "2026-12-08T20:26:23Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n46onyqljz2z",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
