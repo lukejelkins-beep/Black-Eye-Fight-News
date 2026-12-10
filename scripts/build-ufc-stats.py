@@ -1426,6 +1426,9 @@ def build(as_of: dt.date, out_dir: Path | None, parity_out: Path | None = None, 
     (out_dir / "records.json").write_text(json.dumps(build_profile_records(alltime), separators=(",", ":"),
                                                      ensure_ascii=False), encoding="utf-8")
     write_former_search_index(out_dir, as_of)
+    # Oddities boards (owner, 10 Dec 2026), from the fighter files written above.
+    from ufc_oddities import write_oddities
+    write_oddities(out_dir)
     return index
 
 
