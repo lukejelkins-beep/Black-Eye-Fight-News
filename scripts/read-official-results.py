@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Record what official result pages say for each pilot bout, so build-boxing-careers.py can certify it.
 
-Input: a reading of an official source, saved under research/boxing-careers/ (first one: the WBA Fights Master Scores
-fight history per boxer, wba-master-scores-2026-12-10.json, read in a browser because the container cannot reach
-wbaboxing.com). Each row: date, method text ("TKO 8rd 0:45 min", "UD 12rd", "DRAW 12rd", "8rd"), the two boxers as the
-WBA lists them, and which of them won.
+Input: a reading of an official source, saved under research/boxing-careers/ and read in a browser because the
+container cannot reach the bodies' sites. Two formats so far:
+- "wba" (WBA Fights Master Scores fight history per boxer): date, method text ("TKO 8rd 0:45 min", "UD 12rd",
+  "DRAW 12rd", "8rd"), the two boxers as the WBA lists them, and which of them won (0, 1, or -1 for a draw).
+- "ibf" (IBF/USBA results by month): date, the IBF's result line ("Inoue won KO RD 4", "Usyk won 12-Round UD",
+  "Inoue won 10RD TKO", "Inoue won UD"), and the two boxers. The winner is the surname before "won".
 
 Each row is matched to one bout of the boxer's career (data/boxing/careers/<slug>.json) by date (same day or one day
 apart, because sanctioning bodies sometimes use the US date of a fight held in Asia) and opponent surname. The row is
@@ -53,14 +55,42 @@ def parse_method(text: str) -> dict:
     return {"method": None if method in (None, "DRAW") else method, "round": int(m.group(2)), "time": m.group(3)}
 
 
+IBF_METHODS = {"ud": "UD", "sd": "SD", "md": "MD", "ko": "KO", "tko": "TKO", "rtd": "RTD", "dq": "DQ"}
+
+
+def parse_ibf(text: str, a: str, b: str) -> tuple[int, dict]:
+    """'Inoue won 10RD TKO' -> (winner index, {method, round, time}). The number is the last round boxed."""
+    m = re.match(r"^\s*([A-Za-z' .-]+?) won\b(.*)$", text, re.I)
+    if not m:
+        raise ReadError(f"unreadable IBF result {text!r}")
+    who = words(m.group(1))
+    winner = 0 if who & surname(a) else 1 if who & surname(b) else None
+    if winner is None:
+        raise ReadError(f"IBF winner {m.group(1)!r} is neither {a!r} nor {b!r}")
+    toks = re.findall(r"[a-z]+|\d+", m.group(2).lower())
+    methods = [IBF_METHODS[t] for t in toks if t in IBF_METHODS]
+    rounds = [int(t) for t in toks if t.isdigit()]
+    unknown = [t for t in toks if not t.isdigit() and t not in IBF_METHODS and t not in {"round", "rd", "by", "in"}]
+    if len(methods) != 1 or len(rounds) > 1 or unknown:
+        raise ReadError(f"unreadable IBF result {text!r}")
+    return winner, {"method": methods[0], "round": rounds[0] if rounds else None, "time": None}
+
+
 def read_wba(reading: dict, careers: dict) -> dict:
-    """WBA rows -> {slug: {bout no: check}}."""
+    """Rows of a reading (WBA or IBF format) -> {slug: {bout no: check}}."""
     out: dict = {}
+    fmt = reading.get("format", "wba")
     for slug, v in reading["boxers"].items():
         career = careers[slug]
         me = surname(career["name"]) | set(v.get("alsoKnownAs", []))
-        url = reading["url"].replace("{id}", str(v["wbaId"]))
-        for date, method, a, b, winner in v["rows"]:
+        url = reading["url"].replace("{id}", str(v.get("wbaId", "")))
+        for row in v["rows"]:
+            if fmt == "ibf":
+                date, text, a, b = row
+                winner, parsed = parse_ibf(text, a, b)
+            else:
+                date, method, a, b, winner = row
+                parsed = parse_method(method)
             side = 0 if surname(a) & me else 1 if surname(b) & me else None
             if side is None:
                 raise ReadError(f"{slug} {date}: neither {a!r} nor {b!r} is the boxer")
@@ -70,9 +100,9 @@ def read_wba(reading: dict, careers: dict) -> dict:
                     if abs((dt.date.fromisoformat(x["date"]) - day).days) <= 1 and surname(opp) & words(x["opponent"])]
             if len(hits) != 1:
                 raise ReadError(f"{slug} {date} vs {opp}: {len(hits)} matching bouts")
-            check = {"source": "WBA Fights Master Scores", "url": url, "retrieved": reading["retrieved"],
+            check = {"source": reading.get("sourceName") or ("IBF/USBA Results" if fmt == "ibf" else "WBA Fights Master Scores"), "url": url, "retrieved": reading["retrieved"],
                      "date": date, "opponent": opp.title(),
-                     "result": "D" if winner == -1 else "W" if winner == side else "L", **parse_method(method)}
+                     "result": "D" if winner == -1 else "W" if winner == side else "L", **parsed}
             out.setdefault(slug, {})[str(hits[0]["no"])] = check
     return out
 

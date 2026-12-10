@@ -93,6 +93,17 @@ class OfficialReader(unittest.TestCase):
         self.assertEqual((got["1"]["result"], got["1"]["opponent"]), ("W", "David Morrell Jr"))
         self.assertEqual(got["2"]["date"], "2024-05-07")
 
+    def test_reads_ibf_result_lines(self):
+        a, b = "Marlon Tapales", "Naoya Inoue"
+        self.assertEqual(ror.parse_ibf("Inoue won 10RD TKO", a, b), (1, {"method": "TKO", "round": 10, "time": None}))
+        self.assertEqual(ror.parse_ibf("INOUE WON KO RD 9", a, b)[1]["round"], 9)
+        self.assertEqual(ror.parse_ibf("Inoue won 12-Round UD", a, b)[1], {"method": "UD", "round": 12, "time": None})
+        self.assertEqual(ror.parse_ibf("Inoue won UD", a, b)[1]["round"], None)
+        self.assertEqual(ror.parse_ibf("Stevenson won by TKO in round 9.", "Adonis Stevenson", "X")[0], 0)
+        for bad in ("Inoue won", "Inoue won TKO KO RD 3", "Draw", "Someone won UD"):
+            with self.assertRaises(ror.ReadError, msg=bad):
+                ror.parse_ibf(bad, a, b)
+
     def test_unmatched_row_fails(self):
         with self.assertRaises(ror.ReadError):
             ror.read_wba(self.reading([["2020-01-01", "UD 12rd", "DAVID BENAVIDEZ", "NOBODY", 0]]), {"david-benavidez": self.CAREER})

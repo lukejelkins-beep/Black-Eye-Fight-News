@@ -24,10 +24,10 @@
  "certification": {
   "rule": "Wikipedia + an official commission or sanctioning-body result per bout",
   "bouts": 25,
-  "certified": 0,
+  "certified": 1,
   "conflicts": 0,
   "officialUnchecked": 0,
-  "status": "single-source"
+  "status": "partial"
  },
  "bouts": [
   {
@@ -201,7 +201,16 @@
    ],
    "titles": [],
    "sources": {
-    "status": "single-source"
+    "status": "certified",
+    "official": [
+     {
+      "name": "IBF/USBA Results",
+      "url": "https://www.ibf-usba-boxing.com/results/"
+     }
+    ],
+    "confirmedBy": [
+     "IBF/USBA Results"
+    ]
    }
   },
   {

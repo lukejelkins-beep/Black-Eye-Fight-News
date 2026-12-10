@@ -8,7 +8,9 @@ Owner, decision card 10 Dec 2026: certify a bout when the official result and Wi
 
 - **Reader:** `scripts/read-official-results.py` takes a reading of an official source saved under `research/boxing-careers/` and writes per-bout `checks` into `data/boxing/careers/official-results.json`; `build-boxing-careers.py` compares them (`compare()`). A row that matches no bout, or two, stops the run.
 - **First source:** WBA Fights Master Scores fight history (`?boxerID=`), read in the built-in browser (container can't reach wbaboxing.com): 50 bouts, 50 certified, 0 conflicts. Seven differ only in wording (e.g. Inoue–Nery WBA TKO 6, 7 May vs Wikipedia KO 6, 6 May).
-- **Pilot totals:** Inoue 17/33, Canelo 21/69, Usyk 9/25, Benavidez 3/33, Stevenson 0/25. Next sources: IBF, WBC/WBO, JBC and NSAC. — Claude, owner request 2026-12-10 — awaiting owner "Merge N".
+- **Pilot totals:** Inoue 17/33, Canelo 21/69, Usyk 9/25, Benavidez 3/33, Stevenson 0/25. Next sources: IBF, WBC/WBO, JBC and NSAC.
+- **IBF added (owner, 10 Dec: "can we use the other governing bodies if need be as well?"):** IBF/USBA results read month by month (`research/boxing-careers/ibf-results-2026-12-10.json`, format "ibf"): 19 pilot bouts, all agree; 18 were already WBA-certified and now have two official confirmations, Stevenson–Rosales (IBF Inter-Continental, 2019) is new. The IBF archive has gaps (no Usyk–Joshua I, no Inoue–Donaire II).
+- **Looked at, not usable yet:** WBC and WBO publish no results archive. Nevada (NSAC) has result PDFs from 2024 only, all for bouts the WBA already certifies. The JBC site keeps about a year of results, so Inoue's early bouts are not there. The remaining bouts are mostly early, non-title fights that no governing body lists. — Claude, owner request 2026-12-10 — awaiting owner "Merge N".
 
 ## 2026-12-10 — Boxer profiles like the UFC ones (pilot)
 
