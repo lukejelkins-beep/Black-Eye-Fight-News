@@ -24,10 +24,10 @@
  "certification": {
   "rule": "Wikipedia + BoxRec or an official commission or sanctioning-body result per bout",
   "bouts": 25,
-  "certified": 24,
-  "conflicts": 1,
+  "certified": 25,
+  "conflicts": 0,
   "officialUnchecked": 0,
-  "status": "partial"
+  "status": "certified"
  },
  "bouts": [
   {
@@ -58,7 +58,7 @@
   },
   {
    "no": 2,
-   "date": "2013-12-07",
+   "date": "2013-12-14",
    "result": "W",
    "recordAfter": "2-0",
    "opponent": "Epifanio Mendoza",
@@ -68,23 +68,18 @@
    "time": "2:10",
    "venue": "Ice Arena TEC Terminal, Brovary, Ukraine",
    "notes": [],
+   "correctedFrom": "BoxRec",
    "titles": [],
    "sources": {
-    "status": "conflict",
+    "status": "certified",
     "official": [
      {
       "name": "BoxRec",
       "url": "https://boxrec.com/en/box-pro/659772"
      }
     ],
-    "confirmedBy": [],
-    "differs": [
-     {
-      "source": "BoxRec",
-      "differs": [
-       "date"
-      ]
-     }
+    "confirmedBy": [
+     "BoxRec"
     ]
    }
   },

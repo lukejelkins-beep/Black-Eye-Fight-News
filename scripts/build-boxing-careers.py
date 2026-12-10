@@ -214,8 +214,16 @@ def fold(s: str) -> str:
     return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
 
 
-def build(slug: str, boxer: dict, official: dict, retrieved: str) -> dict:
+def build(slug: str, boxer: dict, official: dict, retrieved: str, corrections: dict | None = None) -> dict:
     bouts = sorted((bout_from_row(c) for c in boxer["rows"]), key=lambda b: b["no"])
+    for b in bouts:
+        fix = (corrections or {}).get(str(b["no"]))
+        if fix:
+            # Owner's ruling replaces the Wikipedia value (e.g. Usyk-Mendoza date from BoxRec); recorded on the bout.
+            for k in ("date", "result", "method", "round"):
+                if k in fix:
+                    b[k] = fix[k]
+            b["correctedFrom"] = fix["from"]
     check_progression(bouts)
     off = official.get(slug, {})
     for b in bouts:
@@ -244,14 +252,16 @@ def main(argv=None) -> int:
     ap.add_argument("extract", type=Path)
     ap.add_argument("--official", type=Path, default=OUT / "official-results.json")
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--corrections", type=Path, default=ROOT / "research" / "boxing-careers" / "owner-corrections.json")
     a = ap.parse_args(argv)
     ext = json.loads(a.extract.read_text())
     official = json.loads(a.official.read_text()).get("boxers", {}) if a.official.exists() else {}
+    corrections = json.loads(a.corrections.read_text()).get("boxers", {}) if a.corrections.exists() else {}
     a.out.mkdir(parents=True, exist_ok=True)
     index, failed = {}, []
     for slug, boxer in sorted(ext["boxers"].items()):
         try:
-            c = build(slug, boxer, official, ext["retrieved"])
+            c = build(slug, boxer, official, ext["retrieved"], corrections.get(slug))
         except CareerError as e:
             failed.append((slug, str(e)))
             continue

@@ -71,6 +71,13 @@ ror = importlib.util.module_from_spec(spec2)
 spec2.loader.exec_module(ror)
 
 
+class OwnerCorrections(unittest.TestCase):
+    def test_correction_replaces_wikipedia_value(self):
+        row = {"name": "A", "page": "https://en.wikipedia.org/wiki/A", "rows": [ROW]}
+        c = bbc.build("a", row, {}, "2026-12-10", {"1": {"date": "2012-10-03", "from": "BoxRec"}})
+        self.assertEqual((c["bouts"][0]["date"], c["bouts"][0]["correctedFrom"]), ("2012-10-03", "BoxRec"))
+
+
 class BoxRecSource(unittest.TestCase):
     def test_boxrec_certifies_like_an_official_result(self):
         """Owner, 10 Dec 2026: "one count and use boxrec as a primary source"."""
