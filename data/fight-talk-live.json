@@ -1,7 +1,7 @@
 {
-  "attemptedAt": "2026-12-10T04:41:34.993Z",
-  "checkedAt": "2026-12-10T04:41:34.993Z",
-  "updatedAt": "2026-12-10T02:30:01.423005Z",
+  "attemptedAt": "2026-12-10T07:43:34.970Z",
+  "checkedAt": "2026-12-10T07:43:34.970Z",
+  "updatedAt": "2026-12-10T06:02:04Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
   "sourcesChecked": 4,
@@ -18,7 +18,7 @@
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 26,
+      "configured": 27,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 43,
+      "configured": 39,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -55,22 +55,70 @@
   "rollingScan": {
     "directoryEntries": 450,
     "scheduledEntries": 84,
-    "batchIndex": 2,
+    "batchIndex": 3,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 43,
-      "X": 26,
+      "Threads": 12,
+      "X": 27,
+      "Instagram": 39,
       "Bluesky": 4,
-      "Threads": 9,
       "Reddit": 2
     },
     "directlyChecked": 4,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4c7cczdsp2s",
+      "cid": "bafyreihvk7nam4mf2cm5yaz7u3oly56bmlggra63m5wdqdfydm5cuz2scm",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Alex Pereira vs. Sergei Pavlovich: Bloody Elbow staff predict the UFC 335 co-main event",
+      "postedAt": "2026-12-10T06:02:04Z",
+      "date": "10 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4c7cczdsp2s",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4byqfdx4w22",
+      "cid": "bafyreia62xgiwfelbsatn5uqwxvdzblvwzozlhghlft3xgpii2bswnqq2e",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Ex-UFC star and kickboxing legend says Ulberg vs. Stirling not happening is 'very unprogressional'",
+      "postedAt": "2026-12-10T04:04:40Z",
+      "date": "10 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4byqfdx4w22",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4bth762qs2j",
       "cid": "bafyreig26q7c3tnijle5igxbbybjc4i3dgl6jaqioidsntqliuwgyjaj3q",
@@ -120,6 +168,54 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4brxa34hb2a",
+      "cid": "bafyreiejo4742552foyge3dwkrf64igtoeybg7hdobpggvyzpfbkjnj66m",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Alexander Volkov's coach 'pretty sure' overdue heavyweight title shot is next",
+      "postedAt": "2026-12-10T02:03:13Z",
+      "date": "10 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4brxa34hb2a",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4bohydq762y",
+      "cid": "bafyreihwcj45wbxa433m6t3wvrcnd5xl4g3vs23d5qeff6w6ua4pkodqde",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Kamaru Usman named as ex-UFC double champ pitches new fight to determine Islam Makhachev opponent",
+      "postedAt": "2026-12-10T01:01:00Z",
+      "date": "10 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4bohydq762y",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4bnap7ykf2i",
       "cid": "bafyreib5eh47p3yel2tbjape4mv5qyc2amhct2g6iu32tpq4brdlnup57q",
       "platform": "Bluesky",
@@ -141,6 +237,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4bhxsh4gn2v",
+      "cid": "bafyreidu5fpzm65rrh7gjnlya3fzowsiupynmzvoa72zwruoa65hq32yya",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Alex Pereira would ‘understand’ one heavyweight getting a title shot ahead of him after UFC 335",
+      "postedAt": "2026-12-09T23:04:35Z",
+      "date": "10 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4bhxsh4gn2v",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -216,6 +336,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4bb2w7gp72i",
+      "cid": "bafyreial4posqf6mrv4xsucyqe7o6ec54wzl32tnvahopsya7o262oeuvy",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Charles Oliveira believes the UFC made a big mistake with the location of UFC 335",
+      "postedAt": "2026-12-09T21:01:03Z",
+      "date": "10 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4bb2w7gp72i",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4b7occact2j",
       "cid": "bafyreidiu4tjfxznf6znjl54qsp4ib6gudlfl74mcun7efsdlaxplovg34",
       "platform": "Bluesky",
@@ -261,6 +405,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4b5rwpazx2c",
+      "cid": "bafyreig5qsfprtd4gf7lu6ahqwj7wyum637xezfmuxlwxkxpalvcbfvxim",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "Eddie Hearn roasts Dana White in face-to-face interview after UFC boss missed Fury vs Joshua presser",
+      "postedAt": "2026-12-09T20:02:20Z",
+      "date": "10 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4b5rwpazx2c",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 1,
+        "comments": 1,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -360,6 +528,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4b2jbongh2l",
+      "cid": "bafyreidqhtg77ecmiteh2ylbytwii4ducw5m4vre6hqwtrjb7ts5bavgnq",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "UFC employee who earned a contract from Dana White with a 117-second knockout books his debut",
+      "postedAt": "2026-12-09T19:03:49Z",
+      "date": "10 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4b2jbongh2l",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 1,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n4aze2veyc2v",
       "cid": "bafyreia6b2dtfjwfqpkocx2jubbds55omoq5rczsafhgpqsfng4uvt5aei",
       "platform": "Bluesky",
@@ -381,6 +573,30 @@
         "shares": 1
       },
       "engagementCheckedAt": "2026-12-10T03:07:18.766Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:xnqusxspoktnv66raetv2vl2/app.bsky.feed.post/3n4az6gwyou2z",
+      "cid": "bafyreiffvxtohsdyo4wg3zyvvflevm6kpjliebzwzj3oa5uy4hllhr4sti",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "José Youngs",
+      "handle": "@joseyoungs.bsky.social",
+      "role": "media",
+      "quote": "Shout out to the UFC APEX for promoting my show, Let's Talk Comic Books 😂",
+      "postedAt": "2026-12-09T18:39:51.932Z",
+      "date": "10 Dec 2026",
+      "url": "https://bsky.app/profile/joseyoungs.bsky.social/post/3n4az6gwyou2z",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:xnqusxspoktnv66raetv2vl2/bafkreigflx7o7bbgeca66x5ejtdbhurjltbhnzqfzw7eblbqnoykhoxr7u",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:xnqusxspoktnv66raetv2vl2",
+      "engagement": {
+        "likes": 2,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -528,6 +744,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4atpecvxr2t",
+      "cid": "bafyreihyuelnj643aabxzdvdjrv7ikwwrg7stfllgriedxtaseoiu4bixa",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
+      "handle": "@bloodyelbow.com",
+      "role": "media",
+      "quote": "UFC 335 promo airs at Fury vs Joshua press conference despite Dana White no-showing again",
+      "postedAt": "2026-12-09T17:01:57Z",
+      "date": "10 Dec 2026",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4atpecvxr2t",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4as2oipgt2h",
       "cid": "bafyreifmzo3zdal4rfar3xmrhh4o6sewhzvridik4dqd632yc2ka3pwaha",
       "platform": "Bluesky",
@@ -576,18 +816,18 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4agdlxel42a",
-      "cid": "bafyreiavoerhwsb6tnptrk4oitwyii5k7l4ychl4dyow4swtgdpjuaqcxy",
+      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4an55etik2a",
+      "cid": "bafyreidzx27r45ewgi4xh6hxex7bqvjdonds46k3apdgy53vsuamclvqea",
       "platform": "Bluesky",
       "sport": "mma",
       "type": "post",
       "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
       "handle": "@bloodyelbow.com",
       "role": "media",
-      "quote": "Deontay Wilder opponent slammed for not taking fight seriously ahead of Fury vs Joshua card",
-      "postedAt": "2026-12-09T13:02:43Z",
+      "quote": "Dana White responds to fears of Jon Jones and Josh Hokit getting into a street fight",
+      "postedAt": "2026-12-09T15:04:23Z",
       "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4agdlxel42a",
+      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4an55etik2a",
       "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
@@ -596,31 +836,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4ad3obmbi22",
-      "cid": "bafyreierhgdrec26hkzdr24xyg7egacvvzvxe2hwitj7to6nm45kylsw4a",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Israel Adesanya tumbles down UFC rankings but retains top 15 spot after latest loss",
-      "postedAt": "2026-12-09T12:04:36Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4ad3obmbi22",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -672,30 +888,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4a5u6nnvt2l",
-      "cid": "bafyreie2yvpb2alao4rgux4etehvrv4pjpuec74t6feyvko2ynuwruqvce",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "BKB Bare Knuckle Boxing confirms massive 2027 kick-off with Tijuana and Miami super-cards",
-      "postedAt": "2026-12-09T10:30:56Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n4a5u6nnvt2l",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4a477fqap2h",
       "cid": "bafyreidcmw254qjanwcxpsew4aqpxiq5qlfst5mboob6p6d7mtcordlylm",
       "platform": "Bluesky",
@@ -744,54 +936,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n47oxszd4e2y",
-      "cid": "bafyreihqccmi662ef45ylh5tadv7ydqjcw2nfuqkkpoocxiqfnjif6xtnm",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "King Green reveals rapper will walk him out for UFC 335 after admitting mistake with Rampage Jackson",
-      "postedAt": "2026-12-09T06:04:32Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n47oxszd4e2y",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n47ia2jhnk2i",
-      "cid": "bafyreihd4uskje4xeroxstzazccwma3ms233ekohd5lcvfhywsnfc3vhb4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "‘Not Mount Rushmore’: Dana White provides update on UFC mega event that he teased months ago",
-      "postedAt": "2026-12-09T04:03:52Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n47ia2jhnk2i",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n47bqddcnc2z",
       "cid": "bafyreiccm4ojqvjjluiyf6djqaz6hqc4t5ybjavrh2j4bi6aa2dsg32t3i",
       "platform": "Bluesky",
@@ -813,30 +957,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-10T03:07:18.766Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n47bhfzsog2s",
-      "cid": "bafyreifqin2qgxe6fqyq5bupj3obq4e6rdwhrzd5bmt5gu7w4kqxyklcam",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Sean Strickland claims Israel Adesanya’s UFC decline is ‘by design’ as he criticizes promotion",
-      "postedAt": "2026-12-09T02:02:43Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n47bhfzsog2s",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 2,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -864,30 +984,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n472oyvbr62l",
-      "cid": "bafyreiblzxt22ywylq6efhk2cx2zbkhcq2hzggkxfkdk54ht3rbjw3jwci",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Charles Oliveira anticipates fan criticism for UFC 335 performance as he talks ‘strategic’ approach",
-      "postedAt": "2026-12-09T00:01:41Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n472oyvbr62l",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n46z7hzdp32c",
       "cid": "bafyreiakbcehbikevirvkxkmyuxozj4ymnpjq67nzplo5ql23wiihkb2ka",
       "platform": "Bluesky",
@@ -909,30 +1005,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-10T03:01:42.473Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n46xhmovuj22",
-      "cid": "bafyreieunnnh44clr6nusxtgf3ubprqf4g4fumf3t76vzt3v3x25yzzvhe",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Alex Pereira will have to overcome 80% disadvantage at UFC 335 says heavyweight legend Semmy Schilt",
-      "postedAt": "2026-12-08T23:03:52Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n46xhmovuj22",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1104,30 +1176,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n46glccp6a2y",
-      "cid": "bafyreigg2sfl6eawaygepyh6z7n5xivdamgxkzopy6lhr7nremkfstfq2u",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Dana White reacts to Israel Adesanya losing his fifth UFC fight in a row: ‘I thought he’d retire’",
-      "postedAt": "2026-12-08T18:01:42Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n46glccp6a2y",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 1
-      },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n46erfzch32j",
       "cid": "bafyreifnefbd7dcpzjd23pc2nuuxyatqeeywnhgspeyak6advexjtuw3da",
       "platform": "Bluesky",
@@ -1149,30 +1197,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-10T03:07:18.766Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n46dco4huf2v",
-      "cid": "bafyreib7enmyrra3tpch4hu4o4szlzbfngpguarw52d3tmxbi5buf3jvza",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Bloody Elbow - MMA, UFC & Combat Sports News",
-      "handle": "@bloodyelbow.com",
-      "role": "media",
-      "quote": "Joe Rogan and Stephen Thompson confirmed for UFC 335 broadcast team",
-      "postedAt": "2026-12-08T17:03:11Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/bloodyelbow.com/post/3n46dco4huf2v",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:j5jeaecu4fvtqhl2qh37fhau/bafkreig7qbvc3c3a7eswh67uhbwnnubw5isqhs5bobkrmfuahuoke2lrhi",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:j5jeaecu4fvtqhl2qh37fhau",
-      "engagement": {
-        "likes": 1,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1316,7 +1340,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1748,7 +1772,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1844,7 +1868,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1916,7 +1940,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1940,7 +1964,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1964,7 +1988,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1988,7 +2012,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-09T13:42:00.432Z",
+      "engagementCheckedAt": "2026-12-10T07:43:34.970Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
