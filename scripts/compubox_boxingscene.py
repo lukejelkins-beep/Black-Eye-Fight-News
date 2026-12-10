@@ -100,14 +100,11 @@ def ocr_lines(img_bytes):
     for y0, y1 in bands:
         y0p, y1p = max(0, y0 - 3), min(h, y1 + 3)
         band = g[y0p:y1p]
-        white_cols = (band >= 248).mean(axis=0) >= 0.95
+        white_cols = band.mean(axis=0) >= 246  # grid lines are white; cell backgrounds are light grey
         seps = _runs(white_cols)
         cells = [(a[1], b[0]) for a, b in zip(seps, seps[1:]) if b[0] - a[1] > 6]
         cells = [(x0, x1) for x0, x1 in cells if dark[y0:y1, x0:x1].any()] if len(cells) >= 4 else []
-        if not cells:  # free text line (headline, date): read whole
-            crop = im.crop((0, y0p, w, y1p)); crop = crop.resize((crop.width * 3, crop.height * 3))
-            t = _tess(ImageOps.autocontrast(crop), 7)
-            if t: lines.append(t.split())
+        if not cells:  # headline, date and titles are read from the whole-image pass below
             continue
         words = []
         for x0, x1 in cells:
@@ -119,7 +116,17 @@ def ocr_lines(img_bytes):
                 t = _tess(crop, 7, "ABCDEFGHIJKLMNOPQRSTUVWXYZ'-. ")
             words.append(t.replace(" ", "") if re.search(r"\d", t) else t.strip())
         lines.append([x for x in words if x])
-    return lines
+    return _full_text_lines(img_bytes) + lines
+
+
+def _full_text_lines(img_bytes):
+    """Whole-image pass (reads the headline and date line reliably)."""
+    with tempfile.TemporaryDirectory() as d:
+        src = Path(d) / "in.img"; src.write_bytes(img_bytes)
+        big = Path(d) / "big.png"
+        subprocess.run(["convert", str(src), "-colorspace", "Gray", "-resize", "300%", "-sharpen", "0x1", str(big)], check=True)
+        txt = subprocess.run(["tesseract", str(big), "-", "--psm", "6"], capture_output=True, text=True).stdout
+    return [l.split() for l in txt.splitlines() if HEAD.search(l.upper()) or DATE.search(l)]
 
 
 def rebuild(lines):
