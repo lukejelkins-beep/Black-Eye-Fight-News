@@ -49,9 +49,8 @@ test("the Top 10s grid leads with ratings and folds Finishing and Pace into one 
  const html=b.boardGridHTML({metric:"overall",window:"l36",division:"all"});
  const heads=[...html.matchAll(/<div class="befn-bgroup-head"><h3>([^<]+)</g)].map(m=>m[1]);
  assert.deepEqual(heads,["Ratings","Striking","Finishing and pace"]);
- // Six rating cards plus "Who wins?" (second, after the BEFN rating) sit in rows of four and three.
- assert.match(html,/--cols:4/,"six rating cards and Who wins? sit in rows of four and three");
- assert.ok(html.indexOf('befn-compare')<html.indexOf('">Form</h4>'),"Who wins? comes before the Form card");
+ // "Who wins?" (owner, 9 Dec 2026) moved to the foot of the page: showBoard adds it after the boards and their key.
+ assert.equal(html.indexOf('data-who-wins'),-1,"Who wins? is not inside the board groups");
 });
 test("Top 15 rows write the move out: UFC #5 → Form #1, arrow only when it differs by 3 or more",()=>{
  const start=hub.indexOf(" function ladderRow(f){"),end=hub.indexOf(" function render(mount){");

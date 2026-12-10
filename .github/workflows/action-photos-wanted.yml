@@ -1,0 +1,33 @@
+name: Weekly missing action photos check
+# Owner request, 8 Dec 2026: list every UFC roster and Fighters hub fighter with no action photo or no full-body
+# cut-out, every week, so new fighters are noticed without anyone asking. The list is the job summary and one
+# GitHub issue kept up to date (never a new issue each week). The owner's Mac fetches them the same night
+# (scripts/mac/befn-action-photos.py); this check is how anyone can see what is still missing.
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays 22:17 UTC (Tuesday 09:17 in Melbourne): after the weekend card and the Monday stats refresh,
+    # before the Mac runner at 10:00 Melbourne time.
+    - cron: '17 22 * * 1'
+permissions:
+  contents: read
+  issues: write
+jobs:
+  wanted:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: List who is missing a photo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python scripts/action-photos-wanted.py | tee "$RUNNER_TEMP/line.txt"
+          cat qa/action-photos/wanted.md >> "$GITHUB_STEP_SUMMARY"
+          title="Fighters missing action or full-body photos"
+          { echo "Updated weekly by \`.github/workflows/action-photos-wanted.yml\`. The owner's Mac fetches these from UFC.com on Tuesdays and opens a draft PR."; echo; head -c 60000 qa/action-photos/wanted.md; } > "$RUNNER_TEMP/body.md"
+          n=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file "$RUNNER_TEMP/body.md"; else gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"; fi

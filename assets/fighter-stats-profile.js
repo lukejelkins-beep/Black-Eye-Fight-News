@@ -39,11 +39,15 @@
   return [own,opp];
  }
 
+ // A departed fighter whose whole UFC career is held reads "UFC record 2007–2021" (owner, 9 Dec 2026: Demian Maia read
+ // "since 2000"); one who also fought before UFC 28 keeps "UFC record since 2000" (no ufcDebut in the stats file).
+ const departedRecordLabel=d=>{const a=String(d?.ufcDebut||"").slice(0,4),b=String(d?.lastFight||"").slice(0,4);
+  return /^\d{4}$/.test(a)?"UFC record "+a+(/^\d{4}$/.test(b)&&b!==a?"–"+b:""):"UFC record since 2000";};
  // ---- Overview: three big numbers and the latest bout ----
  function glance(stats){
   const c=stats.windows?.career||{};
   const big=[
-   [record(c),stats.departed?"UFC record since 2000":"UFC record",c.fights?c.fights+" UFC fights":""],
+   [record(c),stats.departed?departedRecordLabel(stats):"UFC record",c.fights?c.fights+" UFC fights":""],
    [Number.isFinite(c.finishRate)?Math.round(c.finishRate*100)+"%":"—","Finish rate",c.W?"of "+c.W+" UFC wins":"No UFC wins yet"],
    // 27 scored judge-rounds (three judged three-round fights) before a share is shown (owner, 1 Dec 2026)
    c.judging&&!stats.departed?(c.judging.roundsScored>=27?[Math.round(c.judging.roundWinRate*100)+"%","Rounds won on the cards",c.judging.roundsScored+" scored rounds"]:

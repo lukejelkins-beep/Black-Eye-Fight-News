@@ -38,6 +38,10 @@ assert.doesNotMatch(glance,/67%/);assert.match(glance,/Not enough judged fights 
 const judged={...stats,windows:{...stats.windows,career:{...stats.windows.career,judging:{roundsScored:27,roundsWon:18,roundWinRate:.6667}}}};
 assert.match(sp.glance(judged),/67%<\/strong><span>Rounds won on the cards/);
 assert.match(sp.glance({...judged,departed:true}),/Strike difference per min/,"retired fighters show strike difference");
+// A departed fighter names the years of a fully held UFC career; one who fought before UFC 28 keeps "since 2000" (9 Dec 2026).
+assert.match(sp.glance({...stats,departed:true,ufcDebut:"2007-10-20",lastFight:"2021-06-12"}),/UFC record 2007–2021/);
+assert.match(sp.glance({...stats,departed:true,ufcDebut:"2021-01-20",lastFight:"2021-06-12"}),/UFC record 2021</);
+assert.match(sp.glance({...stats,departed:true,ufcDebut:null,lastFight:"2006-11-18"}),/UFC record since 2000/);
 assert.match(glance,/Latest bout/);assert.match(glance,/<b>29–28<\/b> sig\. strikes/,"latest bout sums its rounds");
 
 const detail=sp.fightDetail(stats,{boutId:"9"});

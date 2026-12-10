@@ -7,6 +7,9 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Sumo | Black Eye Fight News</title>
   <meta name="description" content="BEFN: Japanese sumo wrestlers, rankings, bout results and winning techniques in the top three divisions.">
+  <!-- Start the Sumo data requests now, while assets/sumo.js and its modules are still loading
+       (owner, 9 Dec 2026: Sumo loaded slowly on phones). sumo.js uses each response once. -->
+  <script>window.SUMO_EARLY_DATA={};['rikishi-index','preview-details','official-style-evidence','approved-photos','career-history','research-h2h-summary','api-trusted-status','division-stats','kimarite-media','cutouts','heads','arena-cutouts','action-photos','landmarks','fun-facts-editorial','banzuke-release-dates'].forEach(function(n){var u='data/sumo/'+n+'.json';try{var p=fetch(u,{cache:'no-cache'});p.catch(function(){});window.SUMO_EARLY_DATA[u]=p;}catch(e){}});</script>
   <link rel="icon" href="assets/site-favicon-192.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,11 +25,12 @@
   <link rel="stylesheet" href="assets/sumo-modern.css?v=20261121-modern-v1">
   <link rel="stylesheet" href="assets/sumo-fact-lines.css?v=20261121-phase2">
   <link rel="stylesheet" href="assets/sumo-main-font.css?v=20261124-chart12">
-  <script type="module" src="assets/sumo.js?v=20261206-arena2"></script>
+  <script type="module" src="assets/sumo.js?v=20261209-arenacut1"></script>
   <link rel="stylesheet" href="assets/site-header.css?v=20261203-snh2">
   <link rel="stylesheet" href="assets/sumo-home.css?v=20261206-arena2">
   <link rel="stylesheet" href="assets/sumo-area-nav.css?v=20261201-sc1">
   <link rel="stylesheet" href="assets/phone-nav.css?v=20261208-tabs1">
+  <link rel="stylesheet" href="assets/page-tops.css?v=20261209-hero1">
   <link rel="stylesheet" href="assets/sumo-ui.css?v=20261201-ui3">
   <link rel="stylesheet" href="assets/motion-depth.css?v=20261202-nofront1">
   <link rel="stylesheet" href="assets/also-soon.css?v=20261202-nofront2">

@@ -82,7 +82,7 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v7
@@ -135,10 +135,11 @@ jobs:
             python scripts/build-ufc-card-snapshots.py
             python scripts/build-ufc-card-scores.py
             python scripts/build-ufc-fighter-form.py
+            python scripts/build-ufc-who-wins-weights.py
             python scripts/build-ufc-fight-predictions.py
             python scripts/update-ufc-prediction-log.py
             python -m unittest discover -s tests -p 'test_ufc_fight_predictions.py'
-            git add -A data/ufc-stats data/ufc-card-snapshots.json data/ufc-card-scores.json data/ufc-fighter-form.json data/ufc-fighter-status.json data/ufc-fight-predictions.json data/ufc-prediction-log.json
+            git add -A data/ufc-stats data/ufc-card-snapshots.json data/ufc-card-scores.json data/ufc-fighter-form.json data/ufc-who-wins-weights.json data/ufc-fighter-status.json data/ufc-fight-predictions.json data/ufc-prediction-log.json
             if git diff --cached --quiet; then echo 'No statistics changed'; exit 0; fi
             git commit -q -m 'Refresh UFC fighter statistics and ratings from saved round data'
             if git push -q origin "HEAD:$branch"; then exit 0; fi

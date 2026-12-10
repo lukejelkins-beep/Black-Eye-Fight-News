@@ -1093,6 +1093,10 @@ class HistoryKeepsRatings(unittest.TestCase):
             self.assertEqual(gsp["ratings"]["asOfFight"], gsp["lastFight"])
             self.assertEqual(gsp["careerHighs"]["rank"][0], 1)
             self.assertEqual(gsp["since"], m.HISTORY_START)
+            # His whole UFC career is held (debut UFC 46, 31 Jan 2004), so the page can name the years; Tito Ortiz
+            # also fought before UFC 28 (UFC 13, 1997), so his file has no debut and keeps "since 2000" (9 Dec 2026).
+            self.assertEqual(gsp["ufcDebut"], "2004-01-31")
+            self.assertIsNone(json.loads((out / "departed" / "tito-ortiz.json").read_text())["ufcDebut"])
             self.assertEqual(gsp["windows"]["career"]["W"], 20)
             without_files = {p.stem for p in (pathlib.Path(without) / "fighters").glob("*.json")}
             self.assertLessEqual(len(without_files ^ active), 2, "the active roster is the same with the history "

@@ -54,7 +54,7 @@ jobs:
         run: |
           node scripts/sumo-refresh-daily.mjs
           node -e "const d=require('./data/sumo/preview-details.json');console.log(JSON.stringify({announcedDay:d.announcedDay,dailyStatus:d.dailyStatus,dailySource:d.dailySource,count:d.dailyScheduleCount,divisions:Object.fromEntries(Object.entries(d.torikumi||{}).map(([k,v])=>[k,v.status+':'+(v.data?.torikumi?.length||0)]))}))"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Portrait intake tests and a 4-profile dry run from this runner (no commit)
@@ -71,7 +71,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Cache the segmentation model

@@ -55,6 +55,23 @@ def career_highs(points: list, win_chance, tops: list | None = None) -> dict | N
         if vals:
             best = max(vals, key=lambda v: (v[0], v[1]))
             out[key] = [round(best[0], 2), best[1]]
+    # Settled skill peaks: each skill's best, counting only fights after which it rested on at least
+    # SETTLED_STAT_FIGHTS complete-stat UFC fights. A skill is first rated at 3, and a 3-5 fight start can sit at the
+    # top of the roster on a few good nights (McGregor's wrestling 97.9 after 4 fights and 96.5 after 5, before Mendes
+    # took him down; owner, 9 Dec 2026: "McGregor wrestling 97?????"). Six keeps the long-career greats' peaks
+    # (Khabib, GSP, Jones, Makhachev unchanged). A fighter who never got there keeps the value from their
+    # best-evidenced point (most stat fights, latest). For "Who wins?" Peak mode; the plain highs above are unchanged.
+    settled = {}
+    for key in ("striking", "grappling", "wrestling"):
+        vals = [p for p in pts if isinstance(p.get(key), (int, float))]
+        if not vals:
+            continue
+        enough = [p for p in vals if (p.get("statFights") or 0) >= SETTLED_STAT_FIGHTS]
+        best = (max(enough, key=lambda p: (p[key], p["date"])) if enough
+                else max(vals, key=lambda p: (p.get("statFights") or 0, p["date"])))
+        settled[key] = [round(best[key], 2), best["date"]]
+    if settled:
+        out["settled"] = settled
     ranks = [(p["rank"], p["rankOf"], p["date"]) for p in pts if isinstance(p.get("rank"), int)]
     if ranks:
         out["rank"] = list(min(ranks, key=lambda r: (r[0], r[2])))
@@ -94,6 +111,7 @@ def init_worker(as_of):
 
 
 SKILL_KEYS = ("striking", "grappling", "wrestling", "results")
+SETTLED_STAT_FIGHTS = 6     # stat fights behind a skill before its best counts as a settled peak
 
 
 def skill_score(r: dict, key: str):

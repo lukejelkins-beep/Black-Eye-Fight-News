@@ -1,0 +1,79 @@
+name: Action photo intake (draft PR)
+# Owner request, 8 Dec 2026 ("Can you automate it please?"). The owner's Mac (scripts/mac/befn-action-photos.py,
+# weekly from launchd) pushes the UFC.com originals it fetched to an intake/action-photos-<run> branch; UFC.com
+# turns GitHub's runners away, so the fetching cannot happen here. This job checks identity (UFC's file name, no
+# copy of another fighter's live photo, face against the BEFN headshot), makes the web copies, records every
+# source in the registers, removes the originals, and opens a draft PR with a contact sheet. Merging the PR
+# ("Merge N") is the owner's approval; closing it discards the run.
+on:
+  push:
+    branches: ['intake/action-photos-*']
+    paths: ['qa/action-intake/**']
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: action-photo-intake-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Cache the face models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/befn-face
+          key: befn-face-yunet2023mar-sface2021dec
+      - name: Install and test (offline)
+        run: |
+          python -m pip install --quiet pillow==11.3.0 numpy==2.0.2 scipy==1.14.1 opencv-python-headless==4.10.0.84
+          mkdir -p ~/.cache/befn-face && cd ~/.cache/befn-face
+          z=https://github.com/opencv/opencv_zoo/raw/main/models
+          [ -s face_detection_yunet_2023mar.onnx ] || curl -sSLf -o face_detection_yunet_2023mar.onnx "$z/face_detection_yunet/face_detection_yunet_2023mar.onnx"
+          [ -s face_recognition_sface_2021dec.onnx ] || curl -sSLf -o face_recognition_sface_2021dec.onnx "$z/face_recognition_sface/face_recognition_sface_2021dec.onnx"
+          cd "$GITHUB_WORKSPACE" && python -m unittest tests/test_action_photo_automation.py
+      - name: Check, register and open a draft PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          runs=$(find qa/action-intake -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort)
+          [ -n "$runs" ] || { echo "No intake folder left: already processed."; exit 0; }
+          : > "$RUNNER_TEMP/summary.md"
+          for run in $runs; do
+            python scripts/import-action-photos.py "$run" | tee -a "$RUNNER_TEMP/summary.md"
+            echo >> "$RUNNER_TEMP/summary.md"
+          done
+          python scripts/build-photo-credits.py
+          python scripts/action-photos-wanted.py
+          git add -A assets/img/action assets/img/fullbody-cutouts data/ufc-action-photo-register.json \
+            data/fullbody-cutout-register.json qa/action-photos qa/action-intake mma-photo-credits.html ufc-photo-credits.html \
+            boxing-photo-credits.html
+          git config user.name 'befn-photo-intake'
+          git config user.email 'befn-photo-intake@users.noreply.github.com'
+          git commit -q -m "Action photo intake: checked, registered, originals removed" || { echo "Nothing to commit."; exit 0; }
+          git push -q origin "HEAD:refs/heads/$BRANCH"
+          kept=$(grep -o '^\*\*[0-9]* kept' "$RUNNER_TEMP/summary.md" | grep -o '[0-9]*' | paste -sd+ | bc)
+          raw="https://github.com/${{ github.repository }}/blob/$BRANCH/qa/action-photos/reviews"
+          {
+            echo "Weekly action and full-body photos for UFC roster and Fighters hub fighters, fetched from UFC.com by the owner's Mac."
+            echo "Look at the contact sheet before merging: merging is the approval. Red tiles were held back, amber need a look by eye (no face could be compared), green matched the fighter's BEFN headshot."
+            echo
+            for run in $runs; do echo "![Contact sheet $run]($raw/$run/contact.jpg?raw=true)"; echo; done
+            cat "$RUNNER_TEMP/summary.md"
+            echo
+            echo "To leave a photo out, say which in this PR. Closing the PR discards the run."
+          } > "$RUNNER_TEMP/body.md"
+          if [ "${kept:-0}" = "0" ]; then echo "No photo kept; no PR."; cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          gh pr create --draft --base main --head "$BRANCH" \
+            --title "Action photos ${BRANCH#intake/action-photos-}: $kept new for review" --body-file "$RUNNER_TEMP/body.md" \
+            || gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
