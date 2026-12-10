@@ -19,7 +19,7 @@
  *    opponent being finished that way, else none (never
  *    other fighters' bouts).
  *
- * Mounted by assets/fighter-insights.js into <section data-who-wins> after the Ratings group of the UFC stats boards:
+ * Mounted by assets/fighter-insights.js into <section data-who-wins> at the foot of the UFC stats boards:
  * BEFNWhoWins.mount(root, {boardData, division}). */
 (function (root) {
   'use strict';
