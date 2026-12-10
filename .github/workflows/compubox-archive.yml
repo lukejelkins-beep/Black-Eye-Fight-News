@@ -1,0 +1,47 @@
+name: CompuBox archive from BoxingScene (batches)
+# Owner's go-ahead 10 Dec 2026 ("Full run, profile boxers first"); owner holds CompuBox and BoxingScene permission.
+# Push a branch named data/compubox-archive-* whose research/compubox-archive/batch.json says what to read:
+#   {"match": "<slug regex>", "limit": 50, "recheck": ["<slug>", ...]}
+# The job reads that batch politely (one request at a time, 2 s apart), keeps only reports that pass every sum
+# check, lists the rest in research/compubox-archive/needs-manual.tsv, rebuilds the punch-stat files and commits
+# the result back to the same branch. Nothing reaches main without a PR and the owner's "Merge N".
+on:
+  push:
+    branches: ['data/compubox-archive-*']
+    paths: ['research/compubox-archive/batch.json']
+permissions:
+  contents: write
+concurrency:
+  group: compubox-archive-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install OCR
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr imagemagick
+      - name: Article list
+        run: test -s research/compubox-archive/articles.tsv || python scripts/compubox_boxingscene.py discover
+      - name: Accuracy recheck
+        run: |
+          slugs=$(python -c "import json;print(' '.join(json.load(open('research/compubox-archive/batch.json')).get('recheck',[])))")
+          if [ -n "$slugs" ]; then python scripts/compubox_boxingscene.py recheck $slugs || echo "RECHECK FOUND DIFFERENCES"; fi
+      - name: Read the batch
+        run: |
+          match=$(python -c "import json;print(json.load(open('research/compubox-archive/batch.json')).get('match',''))")
+          limit=$(python -c "import json;print(json.load(open('research/compubox-archive/batch.json')).get('limit',0))")
+          if [ "$limit" -gt 0 ]; then python scripts/compubox_boxingscene.py ocr --match "$match" --limit "$limit"; fi
+          python scripts/compubox_punch_stats.py
+          python -m unittest tests/test_compubox_punch_stats.py
+      - name: Commit back to this branch
+        run: |
+          git config user.name "befn-bot"; git config user.email "befn-bot@users.noreply.github.com"
+          git add data/boxing research/compubox-archive
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git commit -m "CompuBox archive batch: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
