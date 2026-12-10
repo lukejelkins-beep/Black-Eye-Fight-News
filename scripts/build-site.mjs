@@ -45,7 +45,9 @@ export const SOURCE_ONLY = ['assets/img/ufc-cutouts', 'assets/img/boxing-cutouts
 // permission (owner, 24 Nov 2026; docs/design/DECISIONS.md).
 // data/ufc-credentials-display holds reader copies of the credentials programme, one small file per profile, built
 // by scripts/build-ufc-credentials-display.mjs (the research files in data/ufc-credentials are never published).
-export const DATA_DIRS = ['data/ufc-stats', 'data/ufc-credentials-display', 'data/sumo/basho-archive', 'data/sumo/banzuke-release'];
+// data/boxing/careers holds one boxer's full pro record per file (scripts/build-boxing-careers.py, owner 10 Dec 2026),
+// loaded when that boxer's profile opens, and data/boxing/punch-stats their CompuBox counts (PR #835).
+export const DATA_DIRS = ['data/ufc-stats', 'data/ufc-credentials-display', 'data/sumo/basho-archive', 'data/sumo/banzuke-release', 'data/boxing/careers', 'data/boxing/punch-stats'];
 // Referenced data files that may legitimately be absent. Each needs a reason.
 export const OPTIONAL_DATA = new Map([
   // Placeholders in code comments, not real requests.
