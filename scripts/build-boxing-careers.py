@@ -26,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "boxing" / "careers"
+FULL_MONTHS = set("January February March April May June July August September October November December".split())
 MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 RESULTS = {"Win": "W", "Loss": "L", "Draw": "D", "NC": "NC", "No contest": "NC"}
 DECISIONS = {"UD", "SD", "MD", "PTS", "TD"}
@@ -58,6 +59,11 @@ def iso_date(text: str) -> str:
     m = re.fullmatch(r"([A-Z][a-z]{2}) (\d{1,2}), (\d{4})", s)
     if m and m[1] in MONTHS:
         return f"{m[3]}-{MONTHS[m[1]]:02d}-{int(m[2]):02d}"
+    m = re.fullmatch(r"(\d{1,2}) ([A-Z][a-z]+) (\d{4})", s) or re.fullmatch(r"([A-Z][a-z]+) (\d{1,2}), (\d{4})", s)
+    if m:
+        d, mon, y = (m[1], m[2], m[3]) if m[1].isdigit() else (m[2], m[1], m[3])
+        if mon[:3] in MONTHS and (len(mon) == 3 or mon in FULL_MONTHS):
+            return f"{y}-{MONTHS[mon[:3]]:02d}-{int(d):02d}"
     raise CareerError(f"unreadable date {text!r}")
 
 
@@ -69,6 +75,8 @@ def result_of(text: str) -> str:
 
 
 def rounds_of(text: str, method: str):
+    if re.fullmatch(r"\?(?: \(\?\))?", text.strip()):  # Wikipedia does not know the round: kept unknown, never guessed
+        return None, None, None
     m = re.fullmatch(r"(\d+)(?: \((\d+)\))?,? ?(\d{1,2}:\d\d)?", text.strip())
     if not m:
         raise CareerError(f"unreadable round {text!r}")
@@ -127,7 +135,9 @@ def check_progression(bouts: list[dict]) -> None:
         w += b["result"] == "W"; l += b["result"] == "L"; d += b["result"] == "D"; nc += b["result"] == "NC"
         expected = f"{w}-{l}" + (f"-{d}" if d else "") + (f"-{nc}" if nc and not d else "")
         got = re.sub(r"\s*\(.*\)$", "", b["recordAfter"])
-        if got not in (expected, f"{w}-{l}-{d}" + (f" ({nc} NC)" if nc else "")):
+        base = f"{w}-{l}" + (f"-{d}" if d else "")
+        ok = (expected, f"{w}-{l}-{d}" + (f" ({nc} NC)" if nc else ""), f"{base} ({nc})", f"{base} ({nc} NC)", f"{w}-{l}-{d}-{nc}")
+        if got not in ok and b["recordAfter"] not in ok:
             raise CareerError(f"bout {b['no']}: record column {b['recordAfter']!r} does not follow from results ({expected})")
     dates = [b["date"] for b in bouts]
     if dates != sorted(dates):
