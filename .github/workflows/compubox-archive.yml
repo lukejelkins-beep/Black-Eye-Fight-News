@@ -41,7 +41,9 @@ jobs:
       - name: Report images for a hand read
         run: |
           if python -c "import json,sys;sys.exit(0 if json.load(open('research/compubox-archive/batch.json')).get('images') else 1)"; then
-            python scripts/compubox_boxingscene.py images
+            n=$(python -c "import json;print(json.load(open('research/compubox-archive/batch.json')).get('imageLimit',0))")
+            m=$(python -c "import json;print(json.load(open('research/compubox-archive/batch.json')).get('imageMatch','.'))")
+            python scripts/compubox_boxingscene.py images --match "$m" --limit "$n"
           fi
       - name: Commit back to this branch
         run: |

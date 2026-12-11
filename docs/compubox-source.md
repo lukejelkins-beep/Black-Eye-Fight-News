@@ -49,6 +49,11 @@ profile Stats tab will.
 - Older reports (before about 2019) print no body-punch counts: `bodyLanded` is `null` there. Rounds printed as
   `0/0` after a stoppage are left out. Draws have `winner: null`.
 - The images are working copies only and are not kept in the repository.
+- Batch 2 (10 Dec, the 50 newest report articles): 43 passed. 5 articles had only a photo; Fundora-Badillo was left
+  out because the report covers 6 rounds but the bout ended in round 7; Walker-Taylor has no headline and no second
+  source for its date. Where a non-profile image prints no headline, the result, date and venue come from Boxerbook
+  (a bout lookup, cited in the hand file as "Boxerbook bout N") and must agree with the article title. Results changed
+  after the fight are recorded as they stand now (Rodriguez Jr.-Yafai: NC).
 
 ## Other sources checked (10 Dec 2026)
 | Source | Verdict |

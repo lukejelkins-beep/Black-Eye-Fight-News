@@ -295,12 +295,22 @@ def append_manual(slug, reason):
 IMAGES = DIR / "images"
 
 
-def save_images():
-    """Download the report image of every needs-manual article (working copies for a hand read; never merged)."""
+def save_images(match=None, limit=0):
+    """Download report images for a hand read (working copies; never merged).
+    Without --limit: every needs-manual article. With it: the newest report articles matching --match that are
+    neither in the register nor on the manual list."""
     IMAGES.mkdir(exist_ok=True)
     index = IMAGES / "index.tsv"
     have = {l.split("\t")[0] for l in index.read_text(encoding="utf-8").splitlines()} if index.exists() else set()
-    for slug in [l.split("\t")[0] for l in MANUAL.read_text(encoding="utf-8").splitlines() if l.strip()]:
+    if limit:
+        done = {k[3:] for k in cbx.read_register(cbx.REGISTER) if k.startswith("bs:")}
+        if MANUAL.exists(): done |= {l.split("\t")[0] for l in MANUAL.read_text(encoding="utf-8").splitlines()}
+        rows = [l.split("\t") for l in ARTICLES.read_text(encoding="utf-8").splitlines()]
+        rows = [r for r in rows if r[1] == "report" and r[0] not in done and r[0] not in have and re.search(match or ".", r[0])]
+        slugs = [r[0] for r in sorted(rows, key=lambda r: r[2], reverse=True)][:limit]
+    else:
+        slugs = [l.split("\t")[0] for l in MANUAL.read_text(encoding="utf-8").splitlines() if l.strip()]
+    for slug in slugs:
         if slug in have: continue
         try:
             url, title, published = report_image(slug)
@@ -318,10 +328,10 @@ def main(argv=None):
     sub.add_parser("discover")
     o = sub.add_parser("ocr"); o.add_argument("--match", default="."); o.add_argument("--limit", type=int, default=50)
     r = sub.add_parser("recheck"); r.add_argument("slugs", nargs="+")
-    sub.add_parser("images")
+    im = sub.add_parser("images"); im.add_argument("--match", default="."); im.add_argument("--limit", type=int, default=0)
     a = ap.parse_args(argv)
     if a.cmd == "discover": return discover()
-    if a.cmd == "images": return save_images()
+    if a.cmd == "images": return save_images(a.match, a.limit)
     register = cbx.read_register(cbx.REGISTER)
     if a.cmd == "recheck":
         bad = 0
