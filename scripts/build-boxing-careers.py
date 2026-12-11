@@ -53,6 +53,8 @@ class CareerError(ValueError):
 
 def iso_date(text: str) -> str:
     s = re.sub(r"\s+", " ", text.strip())
+    s = re.sub(r"^(\d{1,2} [A-Z][a-z]+), (\d{4})$", r"\1 \2", s)          # "2 May, 2026"
+    s = re.sub(r"^([A-Z][a-z]+) (\d{1,2}) (\d{4})$", r"\1 \2, \3", s)     # "Nov 6 2026"
     m = re.fullmatch(r"(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})", s)
     if m and m[2] in MONTHS:
         return f"{m[3]}-{MONTHS[m[2]]:02d}-{int(m[1]):02d}"
@@ -123,7 +125,7 @@ def bout_from_row(cells: list[str]) -> dict:
     method = method.split("|")[0].strip()
     rnd, scheduled, time = rounds_of(rnds, method)
     return {
-        "no": int(no), "date": iso_date(date), "result": result_of(res), "recordAfter": re.sub(r"^(\d+-\d+(?:-\d+)?) \((\d+)\)$", r"\1 (\2 NC)", rec.replace("–", "-").strip()),
+        "no": int(no), "date": iso_date(date), "result": result_of(res), "recordAfter": re.sub(r"^(\d+-\d+(?:-\d+)?) \((\d+)\)$", r"\1 (\2 NC)", re.sub(r"^\{\{\w+\|", "", rec).replace("–", "-").replace("−", "-").strip()),
         "opponent": opp.strip(), "method": method, "round": rnd, "scheduledRounds": scheduled, "time": time,
         "venue": venue.strip() or None, "notes": [n.strip() for n in notes.split(";;") if n.strip()],
     }
