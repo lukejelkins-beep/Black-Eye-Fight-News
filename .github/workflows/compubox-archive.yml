@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   batch:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest moved to 26.04 on 11 Dec 2026, where apt cannot find tesseract-ocr
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install OCR
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr imagemagick
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr imagemagick && pip install -q pillow numpy
       - name: Article list
         run: test -s research/compubox-archive/articles.tsv || python scripts/compubox_boxingscene.py discover
       - name: Accuracy recheck
@@ -38,6 +38,13 @@ jobs:
           if [ "$limit" -gt 0 ]; then python scripts/compubox_boxingscene.py ocr --match "$match" --limit "$limit"; fi
           python scripts/compubox_punch_stats.py
           python -m unittest tests/test_compubox_punch_stats.py
+      - name: Report images for a hand read
+        run: |
+          if python -c "import json,sys;sys.exit(0 if json.load(open('research/compubox-archive/batch.json')).get('images') else 1)"; then
+            n=$(python -c "import json;print(json.load(open('research/compubox-archive/batch.json')).get('imageLimit',0))")
+            m=$(python -c "import json;print(json.load(open('research/compubox-archive/batch.json')).get('imageMatch','.'))")
+            python scripts/compubox_boxingscene.py images --match "$m" --limit "$n"
+          fi
       - name: Commit back to this branch
         run: |
           git config user.name "befn-bot"; git config user.email "befn-bot@users.noreply.github.com"

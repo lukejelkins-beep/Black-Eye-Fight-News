@@ -858,11 +858,8 @@ function resultDesk(w){
     '</div>'+messages;
 }
 
-// Credential icons (owner, 11 Dec 2026): assets/credential-icons.js, loaded by sumo.html before this module. Missing
-// (a test, an old cached page): no icon.
-const credIcon=(kind,opts)=>globalThis.BEFNCredIcons?.iconHTML?.(kind,{coin:true,...opts})||'';
-function careerInfoTile(label,value,extra='',icon=''){
-  return '<div class="sumo-career-data-tile"><small>'+icon+e(label)+'</small><strong>'+
+function careerInfoTile(label,value,extra=''){
+  return '<div class="sumo-career-data-tile"><small>'+e(label)+'</small><strong>'+
     e(value===null||value===undefined||value===''?'Not available':value)+'</strong>'+
     (extra?'<span>'+e(extra)+'</span>':'')+'</div>';
 }
@@ -881,8 +878,7 @@ function careerDivisionTiles(stats){
 function careerPrizeTiles(stats){
   const prizes=Object.entries(stats?.sansho||{}).filter(([k,v])=>
     k&&v!==null&&v!==undefined&&String(v).trim()!=='');
-  // Shukun-sho the star, Kanto-sho the flame, Gino-sho the target; any other prize the medal.
-  return prizes.length?prizes.map(([k,v])=>careerInfoTile(k,v,'',credIcon(k))).join(''):
+  return prizes.length?prizes.map(([k,v])=>careerInfoTile(k,v)).join(''):
     '<p class="sumo-career-empty">Prize details not available.</p>';
 }
 function recentBashoTimeline(w){
@@ -1039,7 +1035,7 @@ function renderProfile(id) {
     sectionHead('results','Tournament and career ledger','Results')+resultDesk(w)+'</section>'+
     sectionHead('career','Historical context','Career')+
     '<div class="sumo-career-strip" aria-label="Career tournament and championship totals"><div><span>Basho</span><strong>'+e(s?.basho??'Not available')+'</strong></div>'+
-    '<div><span>'+credIcon('yusho',{tag:'i'})+'Makuuchi Championships</span><strong>'+e(titleCount??'Not available')+'</strong></div></div>'+
+    '<div><span>Makuuchi Championships</span><strong>'+e(titleCount??'Not available')+'</strong></div></div>'+
     '<div class="sumo-career-detail-section"><h3>Biography</h3><div class="sumo-career-data-grid">'+
     careerInfoTile('Born',dateOnly(w.birthDate))+
     careerInfoTile('Birthplace',w.birthplace||'Not available')+

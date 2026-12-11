@@ -530,7 +530,26 @@ function newsFrontModel(){
  const clusters=view==='sumo'?window.BEFNNewsFront.buildClusters(pool,null,null):window.BEFNNewsFront.buildClusters(pool,desk.deduplication,window.BEFNNewsClusters);
  const sumo=window.BEFNNewsPage.usableLanguageStories(desk.language,'sumo');
  const updatedAt=view==='sumo'?(desk.language&&desk.language.lastSuccessfulAt):desk.lastSuccessfulAt;
- return {view,sort:state.newsSort==='covered'?'covered':'latest',page:state.newsPage,clusters,sumo,updatedAt,names:newsFighterNames(),now,loading:!desk.articles.length&&!desk.error,promo,elsewhere};
+ return {view,sort:state.newsSort==='covered'?'covered':'latest',page:state.newsPage,clusters,sumo,updatedAt,names:newsFighterNames(),now,loading:!desk.articles.length&&!desk.error,promo,elsewhere,fightNights:newsFightNights(view,promo,now)};
+}
+/* News "Next fight nights" (owner, 10 Dec 2026, BoxingScene ideas C): the sport's next four cards from
+   data/upcoming-cards.json (the Overview's own list, BEFNSportOverview.upcoming, dated by the reader's day of the
+   main card), MMA UFC only unless the reader is on "All other promotions"; the BEFN-held poster when there is one. */
+let newsEventsAsked=false;
+function newsFightNights(view,promo,now){
+ const O=window.BEFNSportOverview;if(!O||!['boxing','mma'].includes(view))return [];
+ if(!landing.events.length&&!newsEventsAsked){newsEventsAsked=true;
+  deskJSON('data/upcoming-cards.json').catch(()=>null).then(u=>{if(!u||!Array.isArray(u.events)||landing.events.length)return;landing.events=u.events;
+   const t=document.getElementById('main');if(location.hash.startsWith('#news')&&t&&t.querySelector('.nwa')&&!t.querySelector('.nwa [aria-expanded="true"]')){const y=scrollY;t.innerHTML=renderHome();scrollTo(0,y);}});}
+ const ufc=e=>/\bUFC\b/.test((e.promotion||'')+' '+(e.title||''));
+ const sur=n=>{const p=String(n||'').replace(/\s+(Jr\.?|Sr\.?)$/i,'').trim().split(/\s+/);return p.length>1?p[p.length-1]:p[0]||''};
+ const fmt=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).replace(',','');
+ const P=window.BEFNLocalPosters||{};
+ return O.upcoming(landing.events,view,now).filter(e=>view!=='mma'||(promo==='else'?!ufc(e):ufc(e))).slice(0,4).map(e=>{
+  const p=P[e.id]||{},poster=(p.landscape||p.portrait||{}).url||'';
+  const place=String(e.location||'').split(',').map(x=>x.trim()).filter(Boolean);
+  return {title:e.bouts[0].fighters.map(sur).join(' vs '),when:fmt(O.evDay(e)),place:place.length>2?place.slice(0,2).join(', '):place.join(', '),poster:/^assets\/img\/posters\/[a-z0-9-]+\.webp$/.test(poster)?poster:'',href:'#calendar'};
+ });
 }
 function renderNewsFeed(){return window.BEFNNewsFront.feedHTML(newsFrontModel(),{esc,safeURL,localImages:window.BEFNLocalImages});}
 /* Data for the Boxing and MMA Overviews. The sumo calendar is only for the "Also soon" line (owner, 2 Dec 2026). */
