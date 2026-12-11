@@ -19,8 +19,6 @@ on:
       - 'data/ufc-fighter-countries.json'
       - 'data/ufc-former-champions.json'
       - 'scripts/build-ufc-stats.py'
-      - 'scripts/ufc_oddities.py'
-      - 'tests/test_ufc_oddities.py'
       - 'scripts/ufc_ratings.py'
       - 'scripts/build-ufc-card-snapshots.py'
       - 'scripts/build-ufc-card-scores.py'
@@ -45,8 +43,6 @@ on:
     branches: [main]
     paths:
       - 'scripts/build-ufc-stats.py'
-      - 'scripts/ufc_oddities.py'
-      - 'tests/test_ufc_oddities.py'
       - 'tests/test_ufc_stats_build.py'
       - 'tests/test_ufc_divisions.py'
       - 'scripts/refresh-ufc-divisions.py'
@@ -94,8 +90,6 @@ jobs:
           node-version: '22'
       - name: Test calculations (cage time, corners, validation, rates, scorecards)
         run: python -m unittest discover -s tests -p 'test_ufc_stats_build.py' -v
-      - name: Test the Oddities boards (average fight time, finish timing, strike targets)
-        run: python -m unittest discover -s tests -p 'test_ufc_oddities.py' -v
       - name: Test division parsing
         run: python -m unittest discover -s tests -p 'test_ufc_divisions.py' -v
       - name: Test official rankings refresh parser

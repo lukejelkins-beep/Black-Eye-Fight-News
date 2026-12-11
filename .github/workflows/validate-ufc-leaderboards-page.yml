@@ -8,7 +8,6 @@ on:
       - 'assets/ufc-stat-leaderboards.css'
       - 'tests/test-ufc-leaderboards-page.mjs'
       - 'tests/test-ufc-totals-boards.mjs'
-      - 'tests/test-ufc-oddities-boards.mjs'
       - 'tests/test-ufc-public-profile-clean.cjs'
       - '.github/workflows/validate-ufc-leaderboards-page.yml'
 permissions:
@@ -27,5 +26,4 @@ jobs:
           node --check assets/fighter-insights.js
           node --test tests/test-ufc-leaderboards-page.mjs
           node --test tests/test-ufc-totals-boards.mjs
-          node --test tests/test-ufc-oddities-boards.mjs
           node tests/test-ufc-public-profile-clean.cjs
