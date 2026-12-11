@@ -20,6 +20,7 @@ Every bout is checked before it is written and refused if it fails:
   * the round sums equal CompuBox's own Final Punch Stat Report totals;
   * where BEFN has the bout in data/results.json, the winner agrees.
 """
+import datetime
 import argparse, json, re, sys, unicodedata, urllib.request, zlib
 from pathlib import Path
 
@@ -41,6 +42,13 @@ METHODS = "KO|TKO|RTD|UD|MD|SD|D|MDRAW|SDRAW|DQ|NC|TD|PTS"
 def norm(s):
     s = unicodedata.normalize("NFKD", s.translate(str.maketrans("łŁıđĐøØ", "lLidDoO")))
     return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+
+def nice_name(name):
+    """CompuBox prints names in capitals: "AARON MCKENNA" -> "Aaron McKenna", "JOHN RYDER II" -> "John Ryder II"."""
+    s = name.title()
+    s = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), s)
+    return re.sub(r"\b(Ii|Iii|Iv)\b", lambda m: m.group(1).upper(), s)
 
 
 def slugify(name):
@@ -95,7 +103,9 @@ def parse(report_id, text):
     date_m = re.match(r"(\d\d)/(\d\d)/(\d\d) - (.+)", parts[1])
     if not date_m:
         raise ValueError(f"{report_id}: cannot read date line {parts[1]!r}")
-    date = f"20{date_m.group(3)}-{date_m.group(1)}-{date_m.group(2)}"
+    yy = int(date_m.group(3))  # CompuBox prints two-digit years; look-backs reach the 1980s (Pryor-Arguello 11/12/82)
+    century = "19" if yy > (datetime.date.today().year % 100) + 1 else "20"
+    date = f"{century}{date_m.group(3)}-{date_m.group(1)}-{date_m.group(2)}"
     stats, corners, i = {}, [], 2
     while i < len(parts):
         key = SECTIONS.get(parts[i])
@@ -142,7 +152,7 @@ def parse(report_id, text):
     for c, nm in zip(("A", "B"), (head.group(1), head.group(4))):
         lab = [x for x in corners if _base(nm).endswith(_base(x))]
         if len(lab) != 1: raise ValueError(f"{report_id}: cannot tie {nm!r} to {corners}")
-        full[lab[0]] = NAME_ALIASES.get(nm.title(), nm.title())
+        full[lab[0]] = NAME_ALIASES.get(nice_name(nm), nice_name(nm))
     winner = None if head.group(2) in ("D", "MDRAW", "SDRAW", "NC") else [x for x in corners if _base(head.group(1)).endswith(_base(x))][0]
     return {"id": report_id, "winner": winner,
             "method": head.group(2), "rounds": rounds_fought, "date": date, "location": date_m.group(4),
