@@ -3,13 +3,13 @@
 
 Runs in GitHub Actions (the dev container cannot reach wikipedia.org). Reads research/boxing-careers/batch.json
 {"slugs": [...]} with names from data/boxing/punch-stats/<slug>.json, asks the Wikipedia API for "Name" and
-"Name (boxer)" (one request per boxer, 1 s apart), keeps the page that has a professional boxing record table and
+"Name (boxer)" (one request per boxer, 3 s apart, backing off on 429), keeps the page that has a professional boxing record table and
 writes research/boxing-careers/wikitext/<slug>.wiki. research/boxing-careers/wikitext/index.tsv lists
 slug, title, BoxRec id (from the page's {{BoxRec}} link) or the reason nothing was kept.
 Wikipedia text is CC BY-SA 4.0.
 """
 from __future__ import annotations
-import json, re, sys, time, urllib.parse, urllib.request
+import json, re, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,8 +21,13 @@ def api(titles):
     q = urllib.parse.urlencode({"action": "query", "format": "json", "formatversion": "2", "redirects": "1",
                                 "prop": "revisions", "rvprop": "content", "rvslots": "main", "titles": "|".join(titles)})
     req = urllib.request.Request("https://en.wikipedia.org/w/api.php?" + q, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    for wait in (10, 30, 60, 120, 0):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or not wait: raise
+            time.sleep(int(e.headers.get("Retry-After") or wait))
 
 
 def boxrec_id(text):
@@ -45,7 +50,7 @@ def main():
         for line in idx_path.read_text().splitlines()[1:]:
             p = line.split("\t"); idx[p[0]] = p
     for slug in batch["slugs"]:
-        if slug in idx and not batch.get("refetch"): continue
+        if slug in idx and not idx[slug][3].startswith("fetch error") and not batch.get("refetch"): continue
         f = ROOT / "data/boxing/punch-stats" / (slug + ".json")
         name = json.loads(f.read_text())["boxer"] if f.exists() else batch.get("names", {}).get(slug, "")
         name = name if isinstance(name, str) else name.get("name", "")
@@ -65,7 +70,7 @@ def main():
         else:
             idx[slug] = [slug, "", "", "no page with a professional record"]
         print(slug, idx[slug][1:], flush=True)
-        time.sleep(1)
+        time.sleep(3)
     idx_path.write_text("slug\ttitle\tboxrec\tnote\n" + "".join("\t".join(v) + "\n" for k, v in sorted(idx.items())))
 
 
