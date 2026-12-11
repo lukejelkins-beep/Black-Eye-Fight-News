@@ -79,12 +79,14 @@ def parse_ibf(text: str, a: str, b: str) -> tuple[int, dict]:
     return winner, {"method": methods[0], "round": rounds[0] if rounds else None, "time": None}
 
 
-BOXREC_RESULT = re.compile(r"^(W|L|D|NC)(?:-(UD|SD|MD|KO|TKO|RTD|DQ|TD|PTS)(?:-[A-Z])?)?$")
+BOXREC_RESULT = re.compile(r"^(W|L|D|NC)(?:-(UD|SD|MD|KO|TKO|RTD|DQ|TD|PTS|ND|NC)(?:-[A-Z])?)?$")
 
 
 def parse_boxrec(result: str, rounds: str) -> dict:
     m = BOXREC_RESULT.match(result or "")
     r = re.match(r"^(\d{1,2})/(\d{1,2})$", rounds or "")
+    if m and not (rounds or "").strip():  # BoxRec does not know the round: compared on result and method only
+        return {"result": m.group(1), "method": m.group(2), "round": None, "time": None}
     if not m or not r:
         raise ReadError(f"unreadable BoxRec result {result!r} {rounds!r}")
     return {"result": m.group(1), "method": m.group(2), "round": int(r.group(1)), "time": None}
@@ -121,6 +123,10 @@ def _read_boxrec_one(reading: dict, careers: dict, slug: str, v: dict) -> dict:
                 # within a month so the build reports the date conflict instead of losing the row.
                 hits = [x for x in career["bouts"]
                         if abs((dt.date.fromisoformat(x["date"]) - day).days) <= 31 and surname(opp) & words(x["opponent"])]
+            if not hits:
+                # One day apart (US date of a fight abroad) under another name (Lomachenko's Thai opponent is
+                # Chonlatarn Piriyapinyo on Wikipedia, Suriya Tatakhun on BoxRec): the only bout that day+-1.
+                hits = [x for x in career["bouts"] if abs((dt.date.fromisoformat(x["date"]) - day).days) <= 1]
             if len(hits) != 1:
                 raise ReadError(f"{slug} {date} vs {opp}: {len(hits)} bouts on that date")
             same = bool(surname(opp) & words(hits[0]["opponent"]))

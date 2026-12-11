@@ -18,7 +18,7 @@ test("every career file follows from its bouts",()=>{
   assert.equal(c.slug,slug);
   const w=c.bouts.filter(b=>b.result==="W").length,l=c.bouts.filter(b=>b.result==="L").length;
   assert.equal(c.record.w,w);assert.equal(c.record.l,l);
-  assert.equal(c.bouts.at(-1).recordAfter.split("-").slice(0,2).join("-"),w+"-"+l,slug);
+  assert.equal(c.bouts.at(-1).recordAfter.replace(/\s*\(.*\)$/,"").split("-").slice(0,2).join("-"),w+"-"+l,slug);
   assert.ok(c.bouts.every((b,i)=>b.no===i+1),slug);
   assert.ok(c.bouts.every(b=>["certified","conflict","single-source","official-unchecked"].includes(b.sources.status)),slug);
   // Nothing is called certified unless an official page was read and agreed.
@@ -72,4 +72,12 @@ test("punch stats: round by round from a CompuBox file",()=>{
 test("heights and reaches convert only when readable",()=>{
  assert.equal(PA.cmOf("5 ft 7+1/2 in"),"171 cm");assert.equal(PA.cmOf("78 in"),"198 cm");assert.equal(PA.cmOf("about 6 ft"),null);
  assert.equal(PA.ageOn("1993-04-10","2026-04-09"),32);assert.equal(PA.ageOn("1993-04-10","2026-04-10"),33);
+});
+
+test("every CompuBox boxer is in the punch-stats index, so each opens a profile (owner, 11 Dec 2026)",()=>{
+ const files=fs.readdirSync("data/boxing/punch-stats").filter(f=>f.endsWith(".json")).map(f=>f.slice(0,-5)).sort();
+ const idx=read("data/boxing/punch-stats-index.json").boxers;
+ assert.deepEqual(Object.keys(idx).sort(),files,"run scripts/build-punch-stats-index.py");
+ const f=PA.basicProfile("boxing--aaron-pryor",{...base,careerIndex:index.boxers,punchIndex:idx},"2026-12-10");
+ assert.ok(f&&f.name,"a boxer with only CompuBox counts still gets a profile");
 });

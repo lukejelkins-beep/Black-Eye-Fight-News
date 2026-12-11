@@ -123,7 +123,7 @@ def bout_from_row(cells: list[str]) -> dict:
     method = method.split("|")[0].strip()
     rnd, scheduled, time = rounds_of(rnds, method)
     return {
-        "no": int(no), "date": iso_date(date), "result": result_of(res), "recordAfter": rec.replace("–", "-").strip(),
+        "no": int(no), "date": iso_date(date), "result": result_of(res), "recordAfter": re.sub(r"^(\d+-\d+(?:-\d+)?) \((\d+)\)$", r"\1 (\2 NC)", rec.replace("–", "-").strip()),
         "opponent": opp.strip(), "method": method, "round": rnd, "scheduledRounds": scheduled, "time": time,
         "venue": venue.strip() or None, "notes": [n.strip() for n in notes.split(";;") if n.strip()],
     }
@@ -153,6 +153,8 @@ def finish(method: str | None) -> str | None:
     """Decision, stoppage or disqualification: the level at which an official page must agree with Wikipedia."""
     if method is None:
         return None
+    if method in ("NC", "ND"):  # BoxRec writes an overturned result as NC-ND ("no decision"), Wikipedia as NC
+        return "no contest"
     return "decision" if method in DECISIONS else "stoppage" if method in STOPPAGES else method
 
 
