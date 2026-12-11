@@ -45,6 +45,6 @@ vm.runInNewContext(fs.readFileSync('assets/upcoming-cards.js','utf8'),sandbox);
  assert(!html.includes('Baisangur Susurkaev'),'Withdrawn opponent must not be added');
  assert(!html.includes('Nazim Sadykhov'),'Cancelled bout must not be resurrected');
  assert(!html.includes('Jefferson Nascimento'),'Cancelled bout must not be resurrected');
- assert(html.includes('3 total'),'Original verified card count is unchanged');
+ assert(html.includes('Full card · 3 bouts'),'Original verified card count is unchanged');
  console.log('Upcoming card merge: cancelled and withdrawn UFC pairings not reintroduced');
 })().catch(e=>{console.error(e);process.exitCode=1});

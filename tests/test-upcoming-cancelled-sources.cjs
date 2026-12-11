@@ -58,7 +58,7 @@ vm.runInNewContext(fs.readFileSync('assets/upcoming-cards.js','utf8'),sandbox);
  assert(!box.includes('Stale Withdrawn'),'A bout without a cancelled status is not listed');
  assert(!/injur|illness|withdrew|reason/i.test(box),'No reason is invented');
  assert(box.includes('href="https://www.ufcalendar.com/events/ufc-test"'),'The cancellation source is linked');
- assert(html.includes('4 total'),'The verified card itself is unchanged');
+ assert(html.includes('Full card · 4 bouts'),'The verified card itself is unchanged');
  assert(/<p class="upcoming-source">Card from <a href="https:\/\/www\.ufc\.com\/event\/ufc-test" target="_blank" rel="noopener">UFC\.com<\/a> · checked 1 Dec, 6:51\s?pm AEDT<\/p>/i.test(card),'Source and last-checked time in the reader\'s zone: '+(card.match(/<p class="upcoming-source">.*?<\/p>/)||[''])[0]);
  const later=html.slice(html.indexOf('data-upcoming-card="test-ufc-later"'));
  assert(/Card from <a [^>]+>UFC\.com<\/a><\/p>/.test(later),'A card never read automatically names its source without a time');

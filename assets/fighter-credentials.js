@@ -23,12 +23,19 @@
  // UFC and other MMA profiles only: a boxer can share a name with a UFC fighter.
  const slugOf=f=>!f||f.basic||f.sport==='Boxing'?'':(f.statsSlug||slugify(f.name));
 
+ // ---------- icons (owner, 11 Dec 2026: "a fitting, cool, visual, effective icon" for every credential) ----------
+ // assets/credential-icons.js; when it has not loaded (an older cached page, a test) the old marks are drawn.
+ const CI=()=>root.BEFNCredIcons||null;
+ // coin: the medallion (owner's pick, 11 Dec 2026) for Honours and Credentials lines; chips and medal badges stay bare.
+ const iconFor=(kind,label,cls,coin=false)=>CI()?CI().iconHTML(kind,{label,cls,coin}):'';
+
  // ---------- one chip ----------
  // claimed: weaker evidence, drawn as an outline. title: the full wording, for a pointer hover.
  // shine: the one chip that carries the light sweep (owner, 30 Nov 2026): an official gold in the header.
+ // Every chip leads with its sport's icon (11 Dec 2026).
  function chipHTML(label,{claimed=false,kind='',title='',shine=false}={}){
   return '<span class="befn-cred'+(claimed?' is-claimed':'')+(shine?' is-shine':'')+'"'+(kind?' data-kind="'+esc(kind)+'"':'')+
-   (title?' title="'+esc(title)+'"':'')+'>'+esc(label)+(claimed?'<small>claimed</small>':'')+'</span>';
+   (title?' title="'+esc(title)+'"':'')+'>'+(kind?iconFor(kind,label):'')+esc(label)+(claimed?'<small>claimed</small>':'')+'</span>';
  }
  const listHTML=(chips,attrs='')=>chips.length?'<div class="befn-cred-list"'+attrs+'>'+chips.join('')+'</div>':'';
 
@@ -144,15 +151,20 @@
  const IMG='assets/img/honours/';
  const absUrl=p=>typeof document!=='undefined'&&document.baseURI?new URL(p,document.baseURI).href:'/'+p;
  const MEDAL_WORD={gold:'Gold medal',silver:'Silver medal',bronze:'Bronze medal'};
- function medalHTML(medal,{shine=false,size=56}={}){
+ // badge: the sport's icon, drawn small on the medal (11 Dec 2026), so a medal still says which sport it was won in.
+ function medalHTML(medal,{shine=false,size=56,badge=''}={}){
   // The mask url() is resolved where the custom property is used (inside assets/*.css), so it must be absolute or
   // the browser asks for assets/assets/img/... (404, no shine).
   return '<span class="befn-hon-pic is-medal is-'+esc(medal)+(shine?' is-shine':'')+'" style="--hon-mask:url('+esc(absUrl(IMG+'medal-'+medal+'.webp'))+')">'+
-   '<img src="'+IMG+'medal-'+esc(medal)+'.webp" alt="'+esc(MEDAL_WORD[medal])+'" width="'+size+'" height="'+size+'" loading="lazy" decoding="async"></span>';
+   '<img src="'+IMG+'medal-'+esc(medal)+'.webp" alt="'+esc(MEDAL_WORD[medal])+'" width="'+size+'" height="'+size+'" loading="lazy" decoding="async">'+badge+'</span>';
  }
+ // Icons (11 Dec 2026): a medal keeps its picture with the sport as a badge; any other line shows the sport's medallion,
+ // a steel coin (verified) or a dashed rim (reported). Without the icon file: the old tick and dash.
  function honourRowHTML(i){
-  const mark=i.claimed?'<span class="befn-hon-mark is-out" aria-hidden="true">–</span>':
-   i.medal?medalHTML(i.medal,{shine:!!i.shine}):'<span class="befn-hon-mark is-tick" aria-hidden="true"></span>';
+  const icon=iconFor(i.kind,i.label||i.title,'',true);
+  const mark=i.claimed?(icon?'<span class="befn-hon-mark is-out is-icon">'+icon+'</span>':'<span class="befn-hon-mark is-out" aria-hidden="true">–</span>'):
+   i.medal?medalHTML(i.medal,{shine:!!i.shine,badge:iconFor(i.kind,i.label||i.title,'befn-ci-badge')}):
+   icon?'<span class="befn-hon-mark is-tick is-icon">'+icon+'</span>':'<span class="befn-hon-mark is-tick" aria-hidden="true"></span>';
   const sub=[i.sport?esc(i.sport):'',i.verified?'<i>verified</i>':''].filter(Boolean).join(' · ');
   return '<div class="befn-hon-row'+(i.claimed?' is-reported':'')+'" data-kind="'+esc(i.kind)+'"'+(i.hint?' title="'+esc(i.hint)+'"':'')+'>'+mark+
    '<div class="befn-hon-text"><b>'+esc(i.title)+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div></div>';
@@ -221,7 +233,10 @@
   // results and what each outlet says are under Details.
   const detail=results+claims;
   const best=c.results.filter(r=>MEDAL.includes(r.medal)).sort((a,b)=>MEDAL.indexOf(a.medal)-MEDAL.indexOf(b.medal))[0];
-  const mark=best&&am?.placeHTML?am.placeHTML(best.medal,best.place):'';
+  // Every line leads with a mark (11 Dec 2026): the best official medal with the sport as a badge, else the sport's icon.
+  const badge=iconFor(c.key,c.label,'befn-ci-badge'),icon=iconFor(c.key,(c.rank?c.rank+' ':'')+c.label,'',true);
+  const mark=best&&am?.placeHTML?am.placeHTML(best.medal,best.place).replace(/<\/span>$/,badge+'</span>'):
+   icon?'<span class="befn-cred-icon">'+icon+'</span>':'';
   // The whole line opens the details (a source link inside it still opens that source).
   const line='<span class="befn-cred-head">'+mark+'<span class="befn-cred-what">'+title+'</span>'+tagsHTML(c)+
    (detail?'<span class="befn-cred-chev" aria-hidden="true"></span>':'')+'</span>'+
@@ -335,7 +350,7 @@
   return heroHTML(rec,legacyFor(f),slug,am,false);
  };
 
- const api={chipHTML,legacyLabel,legacyChip,legacyListHTML,model,heroItems,heroChips,heroHTML,honoursHTML,medalHTML,sectionHTML,slugOf,load,loadIndex,cached,decorate,topHTML,
+ const api={iconFor,chipHTML,legacyLabel,legacyChip,legacyListHTML,model,heroItems,heroChips,heroHTML,honoursHTML,medalHTML,sectionHTML,slugOf,load,loadIndex,cached,decorate,topHTML,
   _records:records};
  root.BEFNCredentials=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
