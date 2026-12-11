@@ -760,15 +760,20 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" �
  function boxingStatusHTML(b){
   const orgs=xs=>ORG_ORDER.filter(o=>xs.includes(o)).join(" · ");
   let html="";
+  // Icons (owner, 11 Dec 2026): a world title shows a championship belt in outline (assets/credential-icons.js, not the
+  // UFC's belt picture); a current champion's tile carries the number of belts held. Without the icon file: as before.
+  const CI=typeof window!=="undefined"&&window.BEFNCredIcons;
+  const beltTile=n=>CI?'<span class="befn-hon-mark is-icon is-title">'+CI.iconHTML("title")+(n?'<span class="befn-hon-count" aria-hidden="true">'+esc(n)+'</span>':'')+'</span>':
+   n?'<span class="befn-hon-mark is-rank" aria-hidden="true">'+esc(n)+'</span>':'<span class="befn-hon-mark is-tick" aria-hidden="true"></span>';
   if(b.current.length){
    const held=[...new Set(b.current.map(x=>x.org))],div=b.current[0].division||"";
-   html+='<div class="befn-hon-row befn-hon-status is-champion is-boxing"><span class="befn-hon-mark is-rank" aria-hidden="true">'+esc(held.filter(o=>o!=="The Ring").length||held.length)+'</span>'+
+   html+='<div class="befn-hon-row befn-hon-status is-champion is-boxing">'+beltTile(held.filter(o=>o!=="The Ring").length||held.length)+
     '<div class="befn-hon-text"><b>'+(b.undisputed?'Undisputed champion':'World champion')+'</b><small>'+esc(orgs(held))+(div?' · '+esc(cap(divWord(div))):'')+' · <i>current</i></small></div></div>';
   }
   const all=b.divisions;
   if(all>1||(!b.current.length&&all)){
    const list=b.former.map(d=>cap(d.division)+" ("+orgs(d.orgs)+")");
-   html+='<div class="befn-hon-row befn-hon-status is-former is-boxing"><span class="befn-hon-mark is-tick" aria-hidden="true"></span>'+
+   html+='<div class="befn-hon-row befn-hon-status is-former is-boxing">'+beltTile(0)+
     '<div class="befn-hon-text"><b>'+(all>1?'World champion in '+all+' divisions':'Former world champion')+'</b>'+(list.length?'<small>'+(b.current.length?'Also ':'')+esc(list.join(" · "))+'</small>':'')+'</div></div>';
   }
   return html;
