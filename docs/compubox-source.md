@@ -66,6 +66,7 @@ profile Stats tab will.
   majority draw (Boxerbook bout 28204, WBA), so it is recorded as a draw. Whittaker-Cameron is a split technical draw
   after 5. No-headline images use Boxerbook bouts 9861, 19645, 9836 and 65517.
 - Batch 6 (11 Dec, the next 49 articles, Dec 2023 to Aug 2024): 45 passed. 4 article images were the BoxingScene logo, not a report (listed in needs-manual.tsv). Reports with no printed headline take the result from Boxerbook, cited per file; the 12-round Espinoza-Ramirez report is the first meeting (Dec 2023), not the rematch.
+- Batch 7 (11 Dec, the next 50 articles, Dec 2022 to Dec 2023): 38 passed. 8 were pre-fight head-to-head averages and 2 had no report image (photo, book art). Fury-KSI is readable but its method is unconfirmed (Boxerbook says UD; check the official cards), and Ennis-Chukhadzhian I has no Boxerbook bout, so both wait in needs-manual.tsv. Where a stoppage came seconds into a round (Hurd-Resendiz, Davis-Garcia), that round is entered as 0/0 so the round count matches the official result.
 
 ## Other sources checked (10 Dec 2026)
 | Source | Verdict |
