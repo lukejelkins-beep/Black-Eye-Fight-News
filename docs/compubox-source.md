@@ -67,6 +67,7 @@ profile Stats tab will.
   after 5. No-headline images use Boxerbook bouts 9861, 19645, 9836 and 65517.
 - Batch 6 (11 Dec, the next 49 articles, Dec 2023 to Aug 2024): 45 passed. 4 article images were the BoxingScene logo, not a report (listed in needs-manual.tsv). Reports with no printed headline take the result from Boxerbook, cited per file; the 12-round Espinoza-Ramirez report is the first meeting (Dec 2023), not the rematch.
 - Batch 7 (11 Dec, the next 49 articles, Dec 2022 to Dec 2023): 36 passed. 9 were pre-fight head-to-head averages and 2 had no report image (photo, book art). Fury-KSI is readable but its method is unconfirmed (Boxerbook says UD; check the official cards), and Ennis-Chukhadzhian I has no Boxerbook bout, so both wait in needs-manual.tsv. Where a stoppage came seconds into a round (Hurd-Resendiz, Davis-Garcia), that round is entered as 0/0 so the round count matches the official result.
+- Batch 8 (11 Dec, the next 49 articles, Nov 2021 to Dec 2022): 48 passed. 1 article image was a fight photo with no report (Mayer-Hamadouche), now in needs-manual.tsv. Rematches and trilogies were matched to the right meeting by article date and round count (Haney-Kambosos I, Taylor-Serrano I, Fulton-Figueroa I, Taylor-Catterall I, Paul-Woodley I, Fury-Wilder III). Three misread cells were caught by the sum checks and corrected against the printed percentages (Cameron-McCaskill R7, Davis-Romero R4, Jacobs-Ryder R7).
 
 ## Other sources checked (10 Dec 2026)
 | Source | Verdict |
