@@ -2,6 +2,16 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-11 — Credential icons on fighter profiles
+
+Owner, 11 Dec 2026: "all credentials listed on fighter profiles need a fitting, cool, visual, effective icon". This replaces the 30 Nov rule of one chip design with no icon tiles: every credential now carries a sport or prize icon.
+
+- **Set:** `assets/credential-icons.js` (21 icons, 24 × 24 outline, 2 px round stroke like `assets/nav-icons.js`, decorative and hidden from screen readers; the text still names the sport). Wrestling singlet, BJJ rank belt (filled with the real belt colour), grappling grip, judo gi, sambo jacket, kickboxing shin guard (also sanda and wushu), Muay Thai mongkol, boxing glove (also Golden Gloves and Olympic boxing), open-finger glove for amateur MMA, octagon for pro MMA, laurel for pankration, kick paddle for taekwondo, fist for karate styles, kung fu, kudo and hand-to-hand combat, stopwatch for athletics, title belt for boxing world titles, Emperor's Cup for sumo championships, star, flame and target for the three sansho. A medal shows for anything not matched.
+- **Where:** credential chips (older roster profiles, boxing profiles, fight snapshots); the profile Honours list (steel tile with the icon in place of the steel tick; medal pictures keep the lead with the sport as a small round badge; reported lines an outline tile); the Credentials section (a gunmetal tile leads each line, outline when claimed); boxing Honours (belt icon, number of belts held now in a red corner badge); sumo career totals and prizes. UFC belt and BMF pictures and the UFC rank tile are unchanged.
+- **Medallions (owner's pick, 11 Dec 2026, after mockups of four tile styles and four new concepts: "Medallions"):** in Honours, Credentials, boxing Honours and the sumo career the icon is struck on a round coin (solid rim, dotted inner ring, icon in the middle) and the tiles around it go. Verified: steel coin on a raised-dark face in the hero band, gunmetal coin on a cool grey face in the Credentials card. Claimed or reported: dashed rim, no face. Chips and the small badges on medal pictures keep the bare icon, since a coin at 14 to 24 px is only noise.
+- **Colours:** DIRECTION.md tokens only, plus a rank belt's real colour. No animation.
+- **Checked** on the Render preview at 1280 px and 500 px (the narrowest the checking browser goes; the phone layout applies below 760 px): Makhachev, Temirov, Inoue, Onosato. Not checked: Safari, a real phone, the Capacitor app. — Claude, owner request 2026-12-11 — awaiting owner "Merge N".
+
 ## 2026-12-10 — Boxer bouts certified from WBA results
 
 Owner, decision card 10 Dec 2026: certify a bout when the official result and Wikipedia agree on winner, decision vs stoppage and round ("Yes, if winner and round match"). KO/TKO/RTD wording, the stoppage time and a one-day date gap (US date of a fight held in Asia) are kept as notes on the bout, not counted against it.
