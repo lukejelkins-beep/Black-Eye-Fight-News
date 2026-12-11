@@ -65,6 +65,7 @@ profile Stats tab will.
   no headline and no Boxerbook bout. Davis-Roach: the report headline says Roach MD 12, but the official result is a
   majority draw (Boxerbook bout 28204, WBA), so it is recorded as a draw. Whittaker-Cameron is a split technical draw
   after 5. No-headline images use Boxerbook bouts 9861, 19645, 9836 and 65517.
+- Batch 6 (11 Dec, the next 49 articles, Dec 2023 to Aug 2024): 45 passed. 4 article images were the BoxingScene logo, not a report (listed in needs-manual.tsv). Reports with no printed headline take the result from Boxerbook, cited per file; the 12-round Espinoza-Ramirez report is the first meeting (Dec 2023), not the rematch.
 
 ## Other sources checked (10 Dec 2026)
 | Source | Verdict |
