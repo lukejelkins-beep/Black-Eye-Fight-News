@@ -174,7 +174,7 @@ def compare(bout: dict, check: dict) -> tuple[list[str], list[str]]:
 
 def surname_words(name: str) -> set[str]:
     import unicodedata
-    w = re.findall(r"[a-z]+", unicodedata.normalize("NFKD", name.replace("ı", "i")).encode("ascii", "ignore").decode().lower())
+    w = re.findall(r"[a-z]+", unicodedata.normalize("NFKD", name.replace("ı", "i").replace("ł", "l").replace("Ł", "L").replace("'", "").replace("’", "")).encode("ascii", "ignore").decode().lower())
     return {x for x in w if len(x) > 2 and x not in {"jr", "sr"}} or set(w)
 
 
@@ -190,12 +190,20 @@ def official_match(bout: dict, off: dict | None) -> dict:
     agreed, differs, notes = [], [], []
     for c in checks:
         hard, soft = compare(bout, c)
-        (differs if hard else agreed).append({"source": c["source"], **({"differs": hard} if hard else {})})
+        (differs if hard else agreed).append({"source": c["source"], "kind": c.get("kind", "official"),
+                                              **({"differs": hard} if hard else {})})
         notes += [f"{c['source']}: {n}" for n in soft]
-    block = {"status": "certified" if agreed and not differs else "conflict", "official": pages,
-             "confirmedBy": [a["source"] for a in agreed]}
+    # Owner, 10 Dec 2026: "one count and use boxrec as a primary source". An official result or a BoxRec record that
+    # agrees certifies the bout; any source that disagrees makes it a conflict.
     if differs:
-        block["differs"] = differs
+        status = "conflict"
+    elif agreed:
+        status = "certified"
+    else:
+        status = "official-unchecked"
+    block = {"status": status, "official": pages, "confirmedBy": [a["source"] for a in agreed]}
+    if differs:
+        block["differs"] = [{k: v for k, v in d.items() if k != "kind"} for d in differs]
     if notes:
         block["notes"] = notes
     return block
@@ -206,8 +214,16 @@ def fold(s: str) -> str:
     return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
 
 
-def build(slug: str, boxer: dict, official: dict, retrieved: str) -> dict:
+def build(slug: str, boxer: dict, official: dict, retrieved: str, corrections: dict | None = None) -> dict:
     bouts = sorted((bout_from_row(c) for c in boxer["rows"]), key=lambda b: b["no"])
+    for b in bouts:
+        fix = (corrections or {}).get(str(b["no"]))
+        if fix:
+            # Owner's ruling replaces the Wikipedia value (e.g. Usyk-Mendoza date from BoxRec); recorded on the bout.
+            for k in ("date", "result", "method", "round"):
+                if k in fix:
+                    b[k] = fix[k]
+            b["correctedFrom"] = fix["from"]
     check_progression(bouts)
     off = official.get(slug, {})
     for b in bouts:
@@ -224,7 +240,7 @@ def build(slug: str, boxer: dict, official: dict, retrieved: str) -> dict:
         "schema": 1, "slug": slug, "name": boxer["name"], "retrieved": retrieved,
         "source": {"name": "Wikipedia", "url": boxer["page"], "licence": "CC BY-SA 4.0"},
         "facts": boxer.get("infobox") or {}, "record": rec,
-        "certification": {"rule": "Wikipedia + an official commission or sanctioning-body result per bout",
+        "certification": {"rule": "Wikipedia + BoxRec or an official commission or sanctioning-body result per bout",
                           "bouts": len(bouts), "certified": certified, "conflicts": conflicts, "officialUnchecked": linked,
                           "status": "certified" if certified == len(bouts) else "partial" if certified else "single-source"},
         "bouts": bouts,
@@ -236,14 +252,16 @@ def main(argv=None) -> int:
     ap.add_argument("extract", type=Path)
     ap.add_argument("--official", type=Path, default=OUT / "official-results.json")
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--corrections", type=Path, default=ROOT / "research" / "boxing-careers" / "owner-corrections.json")
     a = ap.parse_args(argv)
     ext = json.loads(a.extract.read_text())
     official = json.loads(a.official.read_text()).get("boxers", {}) if a.official.exists() else {}
+    corrections = json.loads(a.corrections.read_text()).get("boxers", {}) if a.corrections.exists() else {}
     a.out.mkdir(parents=True, exist_ok=True)
     index, failed = {}, []
     for slug, boxer in sorted(ext["boxers"].items()):
         try:
-            c = build(slug, boxer, official, ext["retrieved"])
+            c = build(slug, boxer, official, ext["retrieved"], corrections.get(slug))
         except CareerError as e:
             failed.append((slug, str(e)))
             continue
