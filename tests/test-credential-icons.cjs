@@ -90,8 +90,16 @@ test('pages load the icon file before the scripts that use it',()=>{
  const sumo=fs.readFileSync(path.join(root,'sumo.html'),'utf8');
  assert.ok(sumo.indexOf('assets/credential-icons.js')>-1&&sumo.indexOf('assets/credential-icons.js')<sumo.indexOf('src="assets/sumo.js'));
  const sumoJs=fs.readFileSync(path.join(root,'assets/sumo.js'),'utf8');
- assert.match(sumoJs,/credIcon\('yusho'\)/);
+ assert.match(sumoJs,/credIcon\('yusho',\{tag:'i'\}\)/);
  assert.match(sumoJs,/careerInfoTile\(k,v,'',credIcon\(k\)\)/);
  const profile=fs.readFileSync(path.join(root,'assets/fighter-profile-a.js'),'utf8');
  assert.match(profile,/CI\.iconHTML\("title"\)/);
+});
+
+test('the sumo career strip icon is an <i>, so the strip still has one span per label',()=>{
+ const CI=require('../assets/credential-icons.js');
+ const html=CI.iconHTML('yusho',{tag:'i'});
+ assert.match(html,/^<i class="befn-ci" data-ci="trophy"[^>]*>.*<\/i>$/);
+ assert.doesNotMatch(html,/<span/);
+ assert.match(CI.iconHTML('yusho'),/^<span class="befn-ci"/);
 });

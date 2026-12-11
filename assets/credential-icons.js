@@ -87,12 +87,14 @@
   return m?m[1].toLowerCase():'';
  }
  const svg=key=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">'+(P[key]||P.medal)+'</svg>';
- // One icon. cls: extra classes for where it sits (a chip, a tile, a badge on a medal).
- function iconHTML(kind,{label='',belt='',cls=''}={}){
+ // One icon. cls: extra classes for where it sits (a chip, a tile, a badge on a medal). tag: 'i' where the icon sits
+ // inside a label span and must not read as a span of its own (the sumo career strip, whose labels are its spans).
+ function iconHTML(kind,{label='',belt='',cls='',tag='span'}={}){
   const key=keyFor(kind,label);
   const b=(key==='bjj'||key==='judo')?(belt||beltOf(label)):'';
   const style=b&&BELT[b]?' style="--ci-belt:'+BELT[b]+';--ci-bar:'+(b==='black'?'#b3001b':'#14181c')+'"':'';
-  return '<span class="befn-ci'+(cls?' '+cls:'')+'" data-ci="'+key+'"'+(b?' data-ci-belt="'+b+'"':'')+style+' aria-hidden="true">'+svg(key)+'</span>';
+  const t=tag==='i'?'i':'span';
+  return '<'+t+' class="befn-ci'+(cls?' '+cls:'')+'" data-ci="'+key+'"'+(b?' data-ci-belt="'+b+'"':'')+style+' aria-hidden="true">'+svg(key)+'</'+t+'>';
  }
  const api=Object.freeze({paths:Object.freeze(P),keyFor,beltOf,svg,iconHTML,BELT:Object.freeze(BELT)});
  root.BEFNCredIcons=api;

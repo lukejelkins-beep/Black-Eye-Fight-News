@@ -860,7 +860,7 @@ function resultDesk(w){
 
 // Credential icons (owner, 11 Dec 2026): assets/credential-icons.js, loaded by sumo.html before this module. Missing
 // (a test, an old cached page): no icon.
-const credIcon=kind=>globalThis.BEFNCredIcons?.iconHTML?.(kind)||'';
+const credIcon=(kind,opts)=>globalThis.BEFNCredIcons?.iconHTML?.(kind,opts)||'';
 function careerInfoTile(label,value,extra='',icon=''){
   return '<div class="sumo-career-data-tile"><small>'+icon+e(label)+'</small><strong>'+
     e(value===null||value===undefined||value===''?'Not available':value)+'</strong>'+
@@ -1039,7 +1039,7 @@ function renderProfile(id) {
     sectionHead('results','Tournament and career ledger','Results')+resultDesk(w)+'</section>'+
     sectionHead('career','Historical context','Career')+
     '<div class="sumo-career-strip" aria-label="Career tournament and championship totals"><div><span>Basho</span><strong>'+e(s?.basho??'Not available')+'</strong></div>'+
-    '<div><span>'+credIcon('yusho')+'Makuuchi Championships</span><strong>'+e(titleCount??'Not available')+'</strong></div></div>'+
+    '<div><span>'+credIcon('yusho',{tag:'i'})+'Makuuchi Championships</span><strong>'+e(titleCount??'Not available')+'</strong></div></div>'+
     '<div class="sumo-career-detail-section"><h3>Biography</h3><div class="sumo-career-data-grid">'+
     careerInfoTile('Born',dateOnly(w.birthDate))+
     careerInfoTile('Birthplace',w.birthplace||'Not available')+
