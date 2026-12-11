@@ -36,3 +36,6 @@
 .bxh-champ-pic{flex:0 0 96px;height:120px}
 .bxh-champ-pic .fh-face.befn-std,.bxh-champ-pic .fh-face.fh-std-empty{width:96px!important;height:120px!important}
 .bxh-champ{min-height:120px}
+/* Champions open their profile (owner, 11 Dec 2026): the cards and names are links, so no underline. */
+a.bxh-champ,.fh-boxing .fh-champ a,.fh-boxing .bxh-others a{color:inherit;text-decoration:none}
+.fh-boxing .fh-champ a:focus-visible,a.bxh-champ:focus-visible{outline:2px solid var(--fh-red);outline-offset:2px}

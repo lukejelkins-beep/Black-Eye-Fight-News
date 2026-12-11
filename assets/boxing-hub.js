@@ -59,20 +59,27 @@
  }
  /* Unbeaten: no losses on a stated record, most wins first. */
  const unbeaten=list=>list.filter(f=>{const r=wl(f.record);return r&&r[1]===0;}).sort((a,b)=>wl(b.record)[0]-wl(a.record)[0]||a.name.localeCompare(b.name));
- function search(q,list,champs){
+ function search(q,list,champs,careers){
   const k=norm(q).trim();if(k.length<2)return [];
   const out=list.filter(f=>norm(f.name).includes(k)).map(f=>({...f,kind:f.category}));
-  for(const c of champs)for(const h of c.holders)if(norm(h.name).includes(k)&&!out.some(o=>o.name===h.name))out.push({name:h.name,division:c.division,kind:"Champion",belts:h.belts});
+  for(const c of champs)for(const h of c.holders)if(norm(h.name).includes(k)&&!out.some(o=>o.name===h.name))out.push({id:"boxing--"+slug(h.name),name:h.name,division:c.division,kind:"Champion",belts:h.belts});
+  // Boxers with a full career profile (data/boxing/careers/index.json) are findable even off the tracker and roster.
+  for(const [s,b] of Object.entries(careers||{}))if(norm(b.name).includes(k)&&!out.some(o=>norm(o.name)===norm(b.name)||o.id==="boxing--"+s))
+   out.push({id:"boxing--"+s,name:b.name,division:"",record:String(b.record||"").replace(/-/g,"–"),kind:"Profile"});
   return out.slice(0,20);
  }
 
  /* ---------- browser ---------- */
- const st={view:"overall",q:"",cuts:null,results:null};
+ const st={view:"overall",q:"",cuts:null,results:null,careers:null};
  // Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.js): the boxer's standard cut-out at 96x120, or
  // 192x240 / 224x280 for the big champion card (boxing-hub.css). No photo, silhouette or fitted crop; none: empty space.
  const face=(name,cls)=>{const S=root.BEFNCutoutStd,k=slug(name),u=st.cuts&&st.cuts[k]&&st.cuts[k].ok===true&&S?S.url("boxing",k,"l"):"";
   return u?'<img class="befn-std fh-face'+(cls?" "+cls:"")+'" src="'+esc(u)+'" alt="" loading="lazy" decoding="async">':'<span class="fh-face fh-std-empty" aria-hidden="true"></span>';};
+ // Champions and career-only boxers have no roster id: they open #fighter/boxing--<slug>, the boxing profile route
+ // (full profile when data/boxing/careers has the boxer; owner, 11 Dec 2026: "i cant click on benavidez").
+ const pid=name=>"boxing--"+slug(name);
  const href=f=>f.id?'#fighter/'+encodeURIComponent(f.id):"";
+ const plink=(name,inner,cls)=>'<a'+(cls?' class="'+cls+'"':"")+' href="#fighter/'+encodeURIComponent(pid(name))+'">'+inner+"</a>";
  const tag=(f,inner,cls)=>{const h=href(f);return h?'<a class="'+cls+'" href="'+h+'">'+inner+"</a>":'<div class="'+cls+'">'+inner+"</div>";};
  // Result chips (owner, 4 Dec 2026): the chip says how it ended (KO, TKO, DEC...), the colour the result, as on MMA.
  const RC=()=>root.BEFNResultChip;
@@ -92,10 +99,10 @@
   const rows=champs.filter(c=>c.holders.length);
   if(!rows.length)return "";
   return '<section class="fh-sec fh-padded">'+head("Champions")+'<div class="bxh-champs">'+
-   rows.map(c=>{const h=c.holders[0];return '<button type="button" class="bxh-champ'+(c.undisputed?" is-und":"")+'" data-fh-div="'+esc(c.division)+'">'+
+   rows.map(c=>{const h=c.holders[0];return '<a class="bxh-champ'+(c.undisputed?" is-und":"")+'" href="#fighter/'+encodeURIComponent(pid(h.name))+'">'+
     '<span class="bxh-champ-pic">'+face(h.name,"","champ")+'</span><span class="bxh-champ-body"><span class="fh-kicker">'+esc(c.division)+"</span>"+
     '<span class="fh-name">'+esc(h.name)+"</span>"+belts(h.belts)+(c.holders.length>1?'<span class="fh-meta">Also: '+esc(c.holders.slice(1,3).map(x=>x.name).join(", "))+"</span>":"")+
-    "</span></button>";}).join("")+"</div></section>";
+    "</span></a>";}).join("")+"</div></section>";
  }
  function nextCards(list){
   return '<div class="fh-next">'+list.map(f=>tag(f,'<span class="fh-pic">'+face(f.name,"","next")+'</span><span class="fh-body"><span class="fh-stage-text">'+esc(f.category)+"</span>"+
@@ -105,10 +112,10 @@
   const c=champs.find(x=>x.division===div)||{holders:[]},h=c.holders[0];
   let out="";
   if(h)out+='<section class="fh-champ"><div class="fh-champ-body"><span class="fh-kicker">'+esc(div)+(c.undisputed?" · undisputed champion":" champion")+"</span>"+
-   '<span class="fh-champ-name">'+esc(h.name)+"</span>"+belts(h.belts)+
+   plink(h.name,esc(h.name),"fh-champ-name")+belts(h.belts)+
    (Number.isInteger(h.defences)?'<span class="fh-soft">'+h.defences+(h.defences===1?" defence":" defences")+"</span>":"")+
-   (c.holders.length>1?'<span class="bxh-others">'+c.holders.slice(1).map(x=>"<span><b>"+esc(x.name)+"</b> "+esc(x.belts.join(", "))+"</span>").join("")+"</span>":"")+
-   '</div><span class="fh-champ-pic">'+face(h.name,"","big")+"</span></section>";
+   (c.holders.length>1?'<span class="bxh-others">'+c.holders.slice(1).map(x=>"<span>"+plink(x.name,"<b>"+esc(x.name)+"</b>")+" "+esc(x.belts.join(", "))+"</span>").join("")+"</span>":"")+
+   "</div>"+plink(h.name,face(h.name,"","big"),"fh-champ-pic")+"</section>";
   else out+='<p class="fh-note fh-padded">No major belt holder recorded in this division.</p>';
   const inDiv=list.filter(f=>f.division===div);
   for(const cat of ["Contender","Prospect"]){
@@ -120,12 +127,12 @@
  function resultsHTML(found){
   if(!found.length)return '<p class="fh-note fh-padded bxh-none">No boxer on this page matches “'+esc(st.q)+"”.</p>";
   return '<section class="fh-sec fh-padded">'+head("Search results")+'<div class="fh-list">'+found.map(f=>tag(f,'<span class="fh-row-pic">'+face(f.name,"","row")+'</span><span class="fh-row-body"><span>'+
-   '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta">'+esc(f.division)+(f.record?" · "+esc(f.record):"")+"</span>"+(f.belts?belts(f.belts):l5(f))+"</span>"+
+   '<span class="fh-name">'+esc(f.name)+'</span><span class="fh-meta">'+esc([f.division,f.record].filter(Boolean).join(" · "))+"</span>"+(f.belts?belts(f.belts):l5(f))+"</span>"+
    '<span class="fh-meta">'+esc(f.kind)+"</span></span>","fh-row")).join("")+"</div></section>";
  }
  function body(list,champs){
   let h="";
-  if(st.q.trim().length>=2)h+=resultsHTML(search(st.q,list,champs));
+  if(st.q.trim().length>=2)h+=resultsHTML(search(st.q,list,champs,st.careers));
   else if(st.view==="overall"){
    const by=c=>list.filter(f=>f.category===c);
    h+=champGrid(champs)+rail("Unbeaten","",unbeaten(list).slice(0,12))+
@@ -138,7 +145,9 @@
  function render(mount){
   const D=root.COMBAT_DATA||{},list=roster(D.fighters,st.results),champs=champions(D.champions&&D.champions.boxing);
   const divs=champs.map(c=>c.division).filter(d=>list.some(f=>f.division===d)||champs.some(c=>c.division===d&&c.holders.length));
-  if(!mount.querySelector("[data-bxh-body]"))mount.innerHTML='<div class="fh-top"><h2>Boxing fighters</h2><label class="bxh-find"><span class="bxh-sr">Find a boxer</span><input type="search" data-bxh-q placeholder="Find a boxer" autocomplete="off"></label></div>'+
+  if(!mount.querySelector("[data-bxh-body]"))mount.innerHTML='<div class="fh-top"><h2>Boxing fighters</h2></div>'+
+   // The search box sits outside .fh-top, which the page tops hide; the bar's magnifier opens it (page-tops.css).
+   '<label class="fh-search"><span class="bxh-sr">Find a boxer</span><input type="search" data-bxh-q placeholder="Find a boxer" autocomplete="off"></label>'+
    '<nav class="fh-pills" aria-label="Divisions" data-bxh-pills></nav><div data-bxh-body></div>';
   mount.querySelector("[data-bxh-pills]").innerHTML=[["overall","Overall"],...divs.map(d=>[d,d])].map(([k,n])=>'<button type="button" data-fh-div="'+esc(k)+'" aria-pressed="'+(st.view===k&&st.q.trim().length<2)+'">'+esc(n)+"</button>").join("");
   mount.querySelector("[data-bxh-body]").innerHTML=body(list,champs);
@@ -152,8 +161,9 @@
   if(typeof document==="undefined")return;
   document.querySelectorAll("[data-befn-boxing-hub]").forEach(m=>{
    if(m.dataset.bxhDone)return;m.dataset.bxhDone="1";bind(m);render(m);
-   if(!st.cuts)Promise.all([root.BEFNCutoutFit?root.BEFNCutoutFit.load():null,fetch("data/boxing-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/results.json").then(r=>r.ok?r.json():null).catch(()=>null),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null])
-    .then(([,c,r])=>{st.cuts=(c&&c.cutouts)||{};st.results=r;document.querySelectorAll("[data-befn-boxing-hub]").forEach(render);});
+   if(!st.cuts)Promise.all([root.BEFNCutoutFit?root.BEFNCutoutFit.load():null,fetch("data/boxing-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/results.json").then(r=>r.ok?r.json():null).catch(()=>null),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null,
+    fetch("data/boxing/careers/index.json").then(r=>r.ok?r.json():null).catch(()=>null)])
+    .then(([,c,r,,ci])=>{st.cuts=(c&&c.cutouts)||{};st.results=r;st.careers=(ci&&ci.boxers)||{};document.querySelectorAll("[data-befn-boxing-hub]").forEach(render);});
   });
  }
  const api={champions,roster,unbeaten,search,scan};
