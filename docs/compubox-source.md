@@ -61,6 +61,10 @@ profile Stats tab will.
 - Batch 4 (10 Dec, the next 49 articles, mostly 2024): 41 passed. 7 had only a photo or a logo; Moloney-Guevara was
   left out because its printed final totals disagree with its own rounds (jabs 75 vs 74, power 77 vs 78). Valdez-Wilson and
   Shields-Cornejo print no headline and use Boxerbook bouts 33140 and 31126. Barrios-Ramos is a draw (winner null).
+- Batch 5 (10 Dec, the next 49 articles, mid-2024 to mid-2025): 37 passed. 11 had only a photo; Bellotti-Gomez Jr. has
+  no headline and no Boxerbook bout. Davis-Roach: the report headline says Roach MD 12, but the official result is a
+  majority draw (Boxerbook bout 28204, WBA), so it is recorded as a draw. Whittaker-Cameron is a split technical draw
+  after 5. No-headline images use Boxerbook bouts 9861, 19645, 9836 and 65517.
 
 ## Other sources checked (10 Dec 2026)
 | Source | Verdict |
