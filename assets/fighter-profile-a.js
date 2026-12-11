@@ -185,7 +185,9 @@
   const fights=fightsFor(slug,kind,d.results);
   const next=nextFightFor(slug,kind,d.upcoming,today);
   const belts=kind==="boxing"?boxingBelts(slug,d.champions):[];
-  const careerName=kind==="boxing"&&d.careerIndex&&d.careerIndex[slug]?d.careerIndex[slug].name:"";
+  // Owner, 11 Dec 2026 ("use all of this data"): a boxer with CompuBox counts but no career file still gets a profile.
+  const careerName=kind==="boxing"&&d.careerIndex&&d.careerIndex[slug]?d.careerIndex[slug].name:
+   kind==="boxing"&&d.punchIndex&&d.punchIndex[slug]?d.punchIndex[slug].name:"";
   if(!fights.length&&!next&&!belts.length&&!careerName)return null;
   const name=careerName||(fights[0]&&fights[0].name)||(next&&next.name)||(belts[0]&&belts[0].name);
   // Record: only a sourced one that is current, i.e. after the newest result BEFN holds, else going into the next fight.
@@ -819,8 +821,9 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   if(data.loading||typeof fetch!=="function")return data.loading||Promise.resolve();
   const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
   data.loading=Promise.all([get("data/results.json"),get("data/upcoming-cards.json"),get("data/ufc-cutout-register.json"),
-   get("data/boxing-cutout-register.json"),get("data/mma-cutout-register.json"),get("data/ufc-fighter-countries.json"),get("data/ufc-fighter-gyms.json"),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null,get("data/ufc-action-photo-register.json"),get("data/boxing/careers/index.json")]).then(([r,u,c1,c2,c3,cc,gg,,ap,ci])=>{
+   get("data/boxing-cutout-register.json"),get("data/mma-cutout-register.json"),get("data/ufc-fighter-countries.json"),get("data/ufc-fighter-gyms.json"),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null,get("data/ufc-action-photo-register.json"),get("data/boxing/careers/index.json"),get("data/boxing/punch-stats-index.json")]).then(([r,u,c1,c2,c3,cc,gg,,ap,ci,pi])=>{
    data.careerIndex=ci&&ci.schema===1&&ci.boxers||null;
+   data.punchIndex=pi&&pi.schema===1&&pi.boxers||null;
    data.action=ap&&ap.schema===1&&ap.photos||null;
    data.actionBoxing=ap&&ap.schema===1&&ap.boxing||null;
    data.countries=cc&&cc.schema===1&&cc.fighters||null;
@@ -839,11 +842,12 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
  // A boxer's full career and CompuBox counts, fetched when the profile opens (one file each, not the whole roster).
  const careers=new Map();
  function careerFor(slug){
-  if(!data.careerIndex||!data.careerIndex[slug]||!/^[a-z0-9-]+$/.test(slug))return {};
+  const hasCareer=!!(data.careerIndex&&data.careerIndex[slug]),hasPunch=!!(data.punchIndex&&data.punchIndex[slug]);
+  if((!hasCareer&&!hasPunch)||!/^[a-z0-9-]+$/.test(slug))return {};
   if(careers.has(slug))return careers.get(slug)||{};
   careers.set(slug,null);
   const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-  Promise.all([get("data/boxing/careers/"+slug+".json"),get("data/boxing/punch-stats/"+slug+".json")]).then(([c,p])=>{
+  Promise.all([hasCareer?get("data/boxing/careers/"+slug+".json"):null,hasPunch?get("data/boxing/punch-stats/"+slug+".json"):null]).then(([c,p])=>{
    careers.set(slug,{career:c&&c.schema===1&&Array.isArray(c.bouts)?c:null,punch:p&&Array.isArray(p.bouts)?p:null});
    const d=root.document&&root.document.querySelector("#fighterDialog");
    if(d&&d.open&&d.querySelector(".befn-pa"))layout(d,true);
@@ -861,7 +865,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   if(!/^(mma|boxing)--[a-z0-9-]+$/.test(String(id||"")))return null;
   if(basics.has(id))return basics.get(id);
   if(!data.loaded){load().then(()=>{if(basicFor(id))ready&&ready();});return null;}
-  const f=basicProfile(id,{results:data.results,upcoming:data.upcoming,champions:champions(),careerIndex:data.careerIndex},todayKey());
+  const f=basicProfile(id,{results:data.results,upcoming:data.upcoming,champions:champions(),careerIndex:data.careerIndex,punchIndex:data.punchIndex},todayKey());
   if(f)basics.set(id,f);
   return f;
  }

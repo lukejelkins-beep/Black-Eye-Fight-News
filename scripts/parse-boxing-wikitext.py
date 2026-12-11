@@ -7,7 +7,7 @@ A table that cannot be read cleanly (wrong column count, rowspans) is left out a
 Wikipedia text is CC BY-SA 4.0.
 """
 from __future__ import annotations
-import argparse, json, re, sys
+import argparse, json, re, sys, urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,7 +153,7 @@ def main():
         tab, why = record_table(text)
         if not tab: skipped[slug] = why; continue
         title = idx[slug][1]
-        boxers[slug] = {"name": re.sub(r"\s*\(boxer\)$", "", title), "page": "https://en.wikipedia.org/wiki/" + title.replace(" ", "_"),
+        boxers[slug] = {"name": re.sub(r"\s*\(boxer\)$", "", title), "page": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"), safe="_()'-.,"),
                         "boxrec": idx[slug][2], "infobox": infobox(text), "header": tab["header"], "rows": tab["rows"]}
     Path(a.out).write_text(json.dumps({"schema": 1, "retrieved": "", "how": "Wikipedia wikitext via the API (scripts/fetch-boxing-wikipedia.py), parsed by scripts/parse-boxing-wikitext.py.",
                                        "licence": "Wikipedia text CC BY-SA 4.0", "boxers": boxers, "skipped": skipped}, ensure_ascii=False, indent=1))

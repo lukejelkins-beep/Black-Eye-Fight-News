@@ -90,9 +90,23 @@ def parse_boxrec(result: str, rounds: str) -> dict:
     return {"result": m.group(1), "method": m.group(2), "round": int(r.group(1)), "time": None}
 
 
-def read_boxrec(reading: dict, careers: dict) -> dict:
+def read_boxrec(reading: dict, careers: dict, skipped: dict | None = None) -> dict:
+    """With skipped (a dict), a boxer whose rows cannot all be placed is left out whole and listed there."""
     out: dict = {}
     for slug, v in reading["boxers"].items():
+        if skipped is None:
+            out.update(_read_boxrec_one(reading, careers, slug, v))
+            continue
+        try:
+            out.update(_read_boxrec_one(reading, careers, slug, v))
+        except ReadError as e:
+            skipped[slug] = str(e)
+    return out
+
+
+def _read_boxrec_one(reading: dict, careers: dict, slug: str, v: dict) -> dict:
+    out: dict = {}
+    if True:
         career = careers[slug]
         url = reading["url"].replace("{id}", str(v["boxrecId"]))
         for date, opp, result, rounds in v["rows"]:
@@ -164,11 +178,14 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("reading", type=Path)
     ap.add_argument("--register", type=Path, default=CAREERS / "official-results.json")
+    ap.add_argument("--per-boxer", action="store_true", help="leave out (and list) a boxer whose rows cannot be placed, instead of stopping")
     a = ap.parse_args(argv)
     reading = json.loads(a.reading.read_text())
-    careers = {s: json.loads((CAREERS / f"{s}.json").read_text()) for s in reading["boxers"]}
+    careers = {s: json.loads((CAREERS / f"{s}.json").read_text()) for s in reading["boxers"] if (CAREERS / f"{s}.json").exists()}
+    skipped: dict = {}
+    reading["boxers"] = {s: v for s, v in reading["boxers"].items() if s in careers or skipped.setdefault(s, "no career file") is None}
     try:
-        checks = read_boxrec(reading, careers) if reading.get("format") == "boxrec" else read_wba(reading, careers)
+        checks = read_boxrec(reading, careers, skipped if a.per_boxer else None) if reading.get("format") == "boxrec" else read_wba(reading, careers)
     except ReadError as e:
         print(f"FAILED: {e}", file=sys.stderr)
         return 1
@@ -177,6 +194,8 @@ def main(argv=None) -> int:
     register["boxers"] = {s: dict(sorted(b.items(), key=lambda kv: int(kv[0]))) for s, b in sorted(register["boxers"].items())}
     a.register.write_text(json.dumps(register, ensure_ascii=False, indent=1) + "\n")
     print(f"{n} bouts checked against {reading['source']}")
+    for s_, why in skipped.items():
+        print(f"SKIPPED {s_}: {why}", file=sys.stderr)
     return 0
 
 
