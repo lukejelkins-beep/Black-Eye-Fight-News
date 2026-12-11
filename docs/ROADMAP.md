@@ -34,6 +34,7 @@ this file only says where each thing is. Last updated 2026-12-05.
 | Batch 5 | CompuBox round-by-round stats for 37 more bouts (BoxingScene reports, mid-2024 to mid-2025), each passing the sum checks; 12 left out with reasons in research/compubox-archive/needs-manual.tsv | Stacked on batch 4. docs/compubox-source.md |
 | Batch 6 | CompuBox round-by-round stats for 45 more bouts (BoxingScene reports, Dec 2023 to Aug 2024), each passing the sum checks; 4 left out (logo images) with reasons in research/compubox-archive/needs-manual.tsv | Stacked on batch 5. docs/compubox-source.md |
 | Batch 7 | CompuBox round-by-round stats for 36 more bouts (BoxingScene reports, Dec 2022 to Dec 2023), each passing the sum checks; 13 left out with reasons in research/compubox-archive/needs-manual.tsv | Stacked on batch 6. docs/compubox-source.md |
+| Batch 8 | CompuBox round-by-round stats for 48 more bouts (BoxingScene reports, Nov 2021 to Dec 2022), each passing the sum checks; 1 left out (photo, no report) in research/compubox-archive/needs-manual.tsv | Stacked on batch 7. docs/compubox-source.md |
 | #777 | Sumo Overview: brief tiles all 3:4 so heads stay in; Rising stars, Insights and Fact of the basho as dark cut-out tiles like the photo tiles | Checked at 390 and 1280 px in headless Chrome. January watch and Explore unchanged. |
 
 Merged 6 Dec 2026: #770 Fight film as a live finishes feed, UFC first; feed clips on result rows; film check every 10 minutes (owner: "Merge 770"); #772 Analysis "How fights ended" latest finishes as Fight film tiles (owner: "Merge 772").
