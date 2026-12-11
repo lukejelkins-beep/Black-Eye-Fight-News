@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   batch:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest moved to 26.04 on 11 Dec 2026, where apt cannot find tesseract-ocr
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
