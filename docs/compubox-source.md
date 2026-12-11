@@ -83,3 +83,10 @@ profile Stats tab will.
 | github.com/boxing/boxrec | MIT-licensed Node scraper for BoxRec; needs a BoxRec login; README says it is not working (captcha). No punch stats. Not used. |
 | github.com/FlorisHoogenboom/BoxRec | Python BoxRec scraper, last change 2018, needs a login, no data. No punch stats. Not used. |
 BoxRec itself blocks automated access, so neither scraper is a second independent source for career records.
+
+## Career averages (dev.compuboxdata.com)
+
+The owner shared dev.compuboxdata.com on 11 Dec 2026. It has no fight archive (no round-by-round reports; unknown pages fall back to the home page). It does have CompuBox's career per-round averages: the home page's Categorical Leaders (22 boards, top 10 each: plus/minus, punches, jabs and power thrown and landed per round, connect rates, and the same for opponents) and five "By the numbers" reports (current pound-for-pound, all-time Mexican greats, top heavyweights as of 21 Jul 2025, top women as of 29 Sep 2025, all-time middleweights), 47 fighter rows in all. scripts/compubox_dev_career.py reads them into data/boxing/compubox-career.json, keyed by BEFN boxer slug under bySlug (report rows and leader ranks). The number CompuBox prints after each name is kept as fightsCounted. Names with no BEFN boxer yet keep a slug made from the name and matched false. The weekly CompuBox job refreshes the file. Only parsed numbers are saved, never the pages.
+
+Fixes in the same change: two-digit years above next year are read as 19xx (Pryor-Arguello 1982 and Hagler-Hearns 1985 had come out as 2082 and 2085), and names keep the capital after Mc (Aaron McKenna).
+
