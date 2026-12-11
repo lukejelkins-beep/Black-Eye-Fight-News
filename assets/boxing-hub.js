@@ -170,8 +170,11 @@
   document.querySelectorAll("[data-befn-boxing-hub]").forEach(m=>{
    if(m.dataset.bxhDone)return;m.dataset.bxhDone="1";bind(m);render(m);
    if(!st.cuts)Promise.all([root.BEFNCutoutFit?root.BEFNCutoutFit.load():null,fetch("data/boxing-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/results.json").then(r=>r.ok?r.json():null).catch(()=>null),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null,
-    fetch("data/boxing/careers/index.json").then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/ufc-action-photo-register.json").then(r=>r.ok?r.json():null).catch(()=>null)])
-    .then(([,c,r,,ci,ap])=>{st.cuts=(c&&c.cutouts)||{};st.results=r;st.careers=(ci&&ci.boxers)||{};st.act=(ap&&ap.boxing)||{};document.querySelectorAll("[data-befn-boxing-hub]").forEach(render);});
+    fetch("data/boxing/careers/index.json").then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/ufc-action-photo-register.json").then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch("data/boxing/punch-stats-index.json").then(r=>r.ok?r.json():null).catch(()=>null)])
+    .then(([,c,r,,ci,ap,pi])=>{st.cuts=(c&&c.cutouts)||{};st.results=r;
+     // Every boxer with CompuBox counts has a profile too (owner, 11 Dec 2026); a career file's name and record win.
+     const pb=(pi&&pi.boxers)||{};st.careers=Object.assign(Object.fromEntries(Object.entries(pb).map(([k,v])=>[k,{name:v.name}])),(ci&&ci.boxers)||{});st.act=(ap&&ap.boxing)||{};document.querySelectorAll("[data-befn-boxing-hub]").forEach(render);});
   });
  }
  const api={champions,roster,unbeaten,search,scan};
