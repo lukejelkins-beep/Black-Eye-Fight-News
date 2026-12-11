@@ -58,6 +58,9 @@ profile Stats tab will.
   article title differ on KO/TKO wording, the printed report wins (Youmbi-Jamieson uses Boxerbook bout 153393 because
   its image has no headline). Nicknames are left out of headlines; body counts are copied as printed even when they
   look high (Garcia-Gausha).
+- Batch 4 (10 Dec, the next 49 articles, mostly 2024): 41 passed. 7 had only a photo or a logo; Moloney-Guevara was
+  left out because its printed final totals disagree with its own rounds (jabs 75 vs 74, power 77 vs 78). Valdez-Wilson and
+  Shields-Cornejo print no headline and use Boxerbook bouts 33140 and 31126. Barrios-Ramos is a draw (winner null).
 
 ## Other sources checked (10 Dec 2026)
 | Source | Verdict |
