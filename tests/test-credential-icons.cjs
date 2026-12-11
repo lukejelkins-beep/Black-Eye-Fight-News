@@ -111,7 +111,7 @@ test('the medallion: rim, dotted ring and the icon struck small in the middle; c
  assert.match(c,/^<span class="befn-ci is-coin" data-ci="boxing"/);
  assert.match(c,/<circle class="ci-rim"[^>]*style="fill:var\(--ci-face,none\)"/);
  assert.match(c,/<circle class="ci-dots"/);
- assert.match(c,/<g transform="translate\(6\.5 6\.5\) scale\(\.458\)"/);
+ assert.match(c,/<g transform="translate\(4\.8 4\.8\) scale\(\.6\)"/);
  assert.doesNotMatch(CI.iconHTML('boxing'),/ci-rim|is-coin/);
  const CR=require('../assets/fighter-credentials.js');
  assert.doesNotMatch(CR.chipHTML('Golden Gloves',{kind:'boxing'}),/is-coin/);

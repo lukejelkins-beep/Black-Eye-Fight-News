@@ -93,7 +93,7 @@
  const coin=key=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">'+
   '<circle class="ci-rim" cx="12" cy="12" r="10.75" stroke-width="1.5" style="fill:var(--ci-face,none)"/>'+
   '<circle class="ci-dots" cx="12" cy="12" r="8.6" stroke-width=".9" stroke-dasharray=".1 1.9"/>'+
-  '<g transform="translate(6.5 6.5) scale(.458)" stroke-width="3.8">'+(P[key]||P.medal)+'</g></svg>';
+  '<g transform="translate(4.8 4.8) scale(.6)" stroke-width="2.1">'+(P[key]||P.medal)+'</g></svg>';
  // One icon. cls: extra classes for where it sits (a chip, a tile, a badge on a medal). tag: 'i' where the icon sits
  // inside a label span and must not read as a span of its own (the sumo career strip, whose labels are its spans).
  // coin: true for the medallion (Honours, Credentials, boxing titles, sumo).
