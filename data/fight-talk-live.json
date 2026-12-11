@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-11T04:57:17.012Z",
-  "checkedAt": "2026-12-11T04:57:17.012Z",
-  "updatedAt": "2026-12-11T02:03:35Z",
+  "attemptedAt": "2026-12-11T05:00:18.964Z",
+  "checkedAt": "2026-12-11T05:00:18.964Z",
+  "updatedAt": "2026-12-11T02:06:03.463818Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 4,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 4,
+      "checked": 6,
       "failed": 0,
-      "configured": 4,
-      "message": "4 of 4 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 27,
+      "configured": 33,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 39,
+      "configured": 36,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 2,
+      "configured": 1,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,22 +55,46 @@
   "rollingScan": {
     "directoryEntries": 450,
     "scheduledEntries": 84,
-    "batchIndex": 3,
+    "batchIndex": 4,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Threads": 12,
-      "X": 27,
-      "Instagram": 39,
-      "Bluesky": 4,
-      "Reddit": 2
+      "Threads": 8,
+      "Instagram": 36,
+      "X": 33,
+      "Bluesky": 6,
+      "Reddit": 1
     },
-    "directlyChecked": 4,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4eclbr6jw22",
+      "cid": "bafyreihjkcvh36apkhw327fzbq2j52sf32yzet3qsctopqj3wjp5t47tle",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Video: Charles Oliveira and Diego Lopes face off at UFC 335 pre-fight Q&A www.mmafighting.com/ufc/525538/v...",
+      "postedAt": "2026-12-11T02:06:03.463818Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4eclbr6jw22",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4ecgt2o7g2i",
       "cid": "bafyreifn3lkcckachgnkyffkmf6q4odc7gxwnwcc4y5xysw6qysgmk2zvm",
@@ -120,6 +144,102 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4e57ktnns2i",
+      "cid": "bafyreiaoz66pbrnuovee245r5hax4duggd2ifkhklnf3mrxptoril7u4ia",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Umar Nurmagomedov gets a second crack at his #RAF debut as he faces Farid Basharat at January's RAF 17 card in Charlotte. 👀\n\n📰 mma-fighting.visitlink.me/1eFnSX",
+      "postedAt": "2026-12-11T00:30:02.066995Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4e57ktnns2i",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4e3st6aew22",
+      "cid": "bafyreiaed66h4bvebphy7ixbpm3cemu2v7vqycbli3tgicflme3ouredhe",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Umar Nurmagomedov vs. Farid Basharat set for RAF 17 www.mmafighting.com/raf-wrestlin...",
+      "postedAt": "2026-12-11T00:05:01.020385Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4e3st6aew22",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4e2y4du342h",
+      "cid": "bafyreigac6vuk65mtd6az6v3w4sdsfpe6fpsugk63yaew5vfsg6gjrvb74",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Zuffa Boxing has confirmed its first three events of 2027. \n\nThe promotion kicks off at The Cosmopolitan in Las Vegas on January 29 before heading to the Borgata in Atlantic City on February 5 and making the third stop at London's Copper Box Arena on February 27.",
+      "postedAt": "2026-12-10T23:50:05Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4e2y4du342h",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4dymowm6z2k",
+      "cid": "bafyreiej65eodwhfo2nggulu33v7uthowzewxdng5kvfxen5s52jb6ssgu",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "WBA president Gilberto Mendoza has confirmed that Ryan Garcia vs. Teofimo Lopez in not sanctioned as a WBA title fight.\n\nA three-member panel will decide Team Lopez's appeal. Until the WBA grants approval, no title is at stake.\n\nThe fight is on, but the unification is unresolved.",
+      "postedAt": "2026-12-10T23:07:55Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4dymowm6z2k",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4dyghwvtw2u",
       "cid": "bafyreifnio4tylkzwf6hbfslimwrwsbbi4ndp7s3bqhhbvr2lvff7aa6xy",
       "platform": "Bluesky",
@@ -141,6 +261,30 @@
         "shares": 1
       },
       "engagementCheckedAt": "2026-12-11T04:57:17.012Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4dv62ba6n2b",
+      "cid": "bafyreieasojlqvvikaigrdq22vjnus6nkk4hucenccqqn3qi37t6wrgfyy",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Dana White rips Eddie Hearn over Piers Morgan fiasco: ‘That guy has sort of lost his f*cking mind’ www.mmafighting.com/ufc/525500/d...",
+      "postedAt": "2026-12-10T22:06:00.738088Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4dv62ba6n2b",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -189,6 +333,198 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-11T04:57:17.012Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4dsagiiz622",
+      "cid": "bafyreicljhs4dgzsofdcv3wwlrzxnpla5kjfjxafcbdtsmhnkawqoq2bdy",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "The Muhammad Ali Boxing Revival Act is now law\n\n📰 mma-fighting.visitlink.me/ZUV2kh",
+      "postedAt": "2026-12-10T21:13:39.925755Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4dsagiiz622",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 1,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4dqxwy5q52b",
+      "cid": "bafyreienyqf6276pxlrffxa53sacaanjv7tlf2d6efclfga5hvjg5ur4fq",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "President Donald Trump signs Muhammad Ali Boxing Revival Act into law www.mmafighting.com/ufc/525416/p...",
+      "postedAt": "2026-12-10T20:51:00.917804Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4dqxwy5q52b",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4dmsxbqcq2f",
+      "cid": "bafyreid5r2jenorcywtectc55b5a4ts6wluxsceoasigyydumqfrbfb2gm",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Tyson Fury Hits 270lbs With Huge Weight Edge Over Anthony Joshua #boxing #boxingnews",
+      "postedAt": "2026-12-10T19:36:40Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4dmsxbqcq2f",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4dmpzuuue2s",
+      "cid": "bafyreieplgza3aii3fjfx6zqco5fayhwc247kvzndzmcx5owd4enhejd3i",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Anything but fighting: Shanelle Dyer LOVES anime www.mmafighting.com/ufc/525140/a...",
+      "postedAt": "2026-12-10T19:35:01.062090Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4dmpzuuue2s",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4dmdgspfo2k",
+      "cid": "bafyreibyvlluvis4tgc7ilo5sxche4vzgsubq42tyacx2nlodhfkbhfvca",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Tyson Fury weighs in at 270 pounds against Anthony Joshua's 252. \n\nThe Gypsy King is at his heaviest in two years ahead of their WBA heavyweight title showdown.",
+      "postedAt": "2026-12-10T19:28:00Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4dmdgspfo2k",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4dksmqa642k",
+      "cid": "bafyreie24kjrs2pn7sklmvbpqqnjjefmlh3g33twn6rbo2mq677zphmbne",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Deontay Wilder will give away 83 pounds against Martin Bakole, bringing back memories of his crushing knockout defeat against Zhilei Zhang.\n\nBakole tipped the scales at a massive 304 pounds.",
+      "postedAt": "2026-12-10T19:00:42Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4dksmqa642k",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4dkiktdeo22",
+      "cid": "bafyreigynkbenrpcplw7jahuhbwrm6hdbr2lbum65uuuafcbnhdsk6dlpu",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Tyson Fury vs. Anthony Joshua weigh-in results: Fury nearly 20 pounds heavier than Joshua www.mmafighting.com/boxing/52545...",
+      "postedAt": "2026-12-10T18:55:00.972922Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4dkiktdeo22",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4dj3tjyns2e",
+      "cid": "bafyreigcmhrx3qfrpgdoycrs7vl3vcokh4w4ckzcrm7ppamc32rz4qjoom",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Report: James Krause, 3 former UFC fighters federally charged with conspiracy tied to allegedly fixed fights www.mmafighting.com/ufc/525430/r...",
+      "postedAt": "2026-12-10T18:30:01.906474Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4dj3tjyns2e",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 2,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -264,6 +600,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4dfz5dfac2q",
+      "cid": "bafyreigcahxfllchk3jtme5jm6zskkb2ekuazq7tatka4sfvzmwhnvtsdq",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "The WBA has ordered the winner of Tyson Fury vs. Anthony Joshua to face Murat Gassiev next.\n\nWith a lucrative rematch possible if Joshua wins and potential fights against Usyk or Wilder for Fury, the heavyweight world title could be vacated almost immediately.",
+      "postedAt": "2026-12-10T17:34:52Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4dfz5dfac2q",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4dfuui6qd22",
       "cid": "bafyreidk3z25gtfr6rmcztau4rwpvp4ohlwg3beqwlasdee6l2oimlsuje",
       "platform": "Bluesky",
@@ -285,6 +645,126 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-11T04:57:17.012Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4dcwjqvs52h",
+      "cid": "bafyreig3twma65yly3dl2a5mlzydkpa4g3hnjyy53bg3ftipfnnejn6b54",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Tshikeva vs Huni Results: The Show Before The Show #boxing #boxingnews",
+      "postedAt": "2026-12-10T16:39:43Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4dcwjqvs52h",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4dbtebnyf26",
+      "cid": "bafyreid7kikx5764p64oqqxdgx7sa44pdxfc7cmsodagrnorkb2otsm3ve",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Jake Paul vs. Cedric Doumbe PPV price revealed www.mmafighting.com/boxing/52540...",
+      "postedAt": "2026-12-10T16:20:01.066001Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4dbtebnyf26",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4dbpnfuh72a",
+      "cid": "bafyreianxa53chxghdjqxhg4q53ysonpxmfwinjr5o4nvaovlgfkaofhmq",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Jeamie Tshikeva faces Justis Huni for the vacant Commonwealth heavyweight title tonight in Cardiff.\n\nFollow WBN's live results from all eleven bouts at The Show Before The Show, ahead of tomorrow's Fury vs. Joshua clash.",
+      "postedAt": "2026-12-10T16:17:58Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4dbpnfuh72a",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4dbelgpix2k",
+      "cid": "bafyreignxwd2jijqp4gkfid6oxwrk3qjf2j75326d7g6n33znlpkf2hbwi",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Dana White's reaction to Eddie Hearn is everywhere. \n\nThe clip from Piers Morgan Uncensored has gone viral as the rivalry between the two promoters continues to dominate boxing headlines.",
+      "postedAt": "2026-12-10T16:11:47Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4dbelgpix2k",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4d3mtkg6w2z",
+      "cid": "bafyreihr5n5uuhy5demox6fkq2vykz2pbaf4kzfupl7z6r5spcozqicpmm",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Hasna Tebsi tells WBN exclusively how a street assault led her into boxing. \n\nTwo championships in five professional fights later, she's targeting a world title.",
+      "postedAt": "2026-12-10T14:29:01Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4d3mtkg6w2z",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-11T05:00:18.964Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -336,30 +816,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4cgcdmfxu2h",
-      "cid": "bafyreib6xqapikwg347njv5kp6sycgdy6tudznxlf3lkmdpwqcuxkfu2xi",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "A boy who became king. 👑\n\nFrom childhood dreams to undisputed greatness. \n\nOleksandr Usyk, a boxing legend.",
-      "postedAt": "2026-12-10T08:07:20Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4cgcdmfxu2h",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n4c7cczdsp2s",
       "cid": "bafyreihvk7nam4mf2cm5yaz7u3oly56bmlggra63m5wdqdfydm5cuz2scm",
       "platform": "Bluesky",
@@ -381,78 +837,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-11T04:57:17.012Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4bwsikcz626",
-      "cid": "bafyreiggmccyriwxxs5j3kapsgxxac7qnv4chznvw3twhtb3tt2kzrwvt4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Israel Adesanya has no intention of retiring after 5 straight UFC losses\n\n📰 mma-fighting.visitlink.me/Ljff2G",
-      "postedAt": "2026-12-10T03:30:01.606576Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4bwsikcz626",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4bvcrsjzx2v",
-      "cid": "bafyreigphf4knzirvnufagco3ladp2ewvlbbrb3xwfdvhpe4ivxxieqd5u",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Da’Mazion Vanhouter called out Deontay Wilder, and now the two have met face-to-face in Cardiff. 🇺🇸\n\nZuffa Boxing described the image as “American heavyweight greatness.”\n\nCould we see them sharing a ring in the future?",
-      "postedAt": "2026-12-10T03:03:22Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4bvcrsjzx2v",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4bth762qs2j",
-      "cid": "bafyreig26q7c3tnijle5igxbbybjc4i3dgl6jaqioidsntqliuwgyjaj3q",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Charles Oliveira doesn’t care what people think a BMF champion should fight like\n\n📰mma-fighting.visitlink.me/IB0XWx",
-      "postedAt": "2026-12-10T02:30:01.423005Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4bth762qs2j",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -480,30 +864,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4bnap7ykf2i",
-      "cid": "bafyreib5eh47p3yel2tbjape4mv5qyc2amhct2g6iu32tpq4brdlnup57q",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Alex Pereira focused on title shot next, not Josh Hokit rivalry: ‘There’s a plan already’ www.mmafighting.com/ufc/525316/a...",
-      "postedAt": "2026-12-10T00:39:00.899767Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4bnap7ykf2i",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n4bgm44bws2q",
       "cid": "bafyreidbhhpgyr72krr7v3bbh6fqom7xyprnamf7blj5sq33lqlty4cxue",
       "platform": "Bluesky",
@@ -528,126 +888,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4bgeru5uw2g",
-      "cid": "bafyreiaovtujw4b7sepdanndtvnjzrcng5pt74527j4rnnjwy34haivuha",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Charles Oliveira: Anyone criticizing BMF title win ‘doesn’t understand MMA’ www.mmafighting.com/ufc/525302/c...",
-      "postedAt": "2026-12-09T22:36:00.714240Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4bgeru5uw2g",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4bczigc522z",
-      "cid": "bafyreiarbwm7irqr7gveem4xt64trtlgpm7z4cmmud2qygtgpjagsbtwmm",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Israel Adesanya isn’t retiring after 5 straight UFC losses: ‘I’m happy with the performance’ in Saudi Arabia www.mmafighting.com/ufc/525293/i...",
-      "postedAt": "2026-12-09T21:36:00.796718Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4bczigc522z",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4b7occact2j",
-      "cid": "bafyreidiu4tjfxznf6znjl54qsp4ib6gudlfl74mcun7efsdlaxplovg34",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Video: Dana White bolts from heated Eddie Hearn showdown on Piers Morgan www.mmafighting.com/boxing/52527...",
-      "postedAt": "2026-12-09T20:36:04.593628Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4b7occact2j",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4b5ykl3vz2s",
-      "cid": "bafyreiew4zjlgw54alfjqrp3vshu765enbw6tzbdw64j6tsmpcq3xynxcm",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Jafel Filho reveals drone scare, religious threats during ‘absolutely crazy’ UFC Saudi Arabia fight week www.mmafighting.com/ufc/525101/j...",
-      "postedAt": "2026-12-09T20:06:01.091031Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4b5ykl3vz2s",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4b5q7lskc2z",
-      "cid": "bafyreicgaf546aa3flbruwlurwvvxy6e6febzbunif7mvjp7yxmdaoqwgm",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "If Fury vs Joshua Being Gifted a World Title Wasn’t Bad Enough… #boxing #boxingnews",
-      "postedAt": "2026-12-09T20:01:22Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4b5q7lskc2z",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4b5q7clnc2o",
       "cid": "bafyreicgaf546aa3flbruwlurwvvxy6e6febzbunif7mvjp7yxmdaoqwgm",
       "platform": "Bluesky",
@@ -669,54 +909,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-10T03:07:18.766Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4b42vocs62h",
-      "cid": "bafyreibwhlx2mzdiuoojiikughrc6uvim2qt2oei7ashr7xqfq4v7pva6u",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "If Fury vs Joshua being gifted a world title wasn't bad enough, the WBA has now made them their own British-themed championship belt. 🇬🇧🥊\n\nhttps://www.worldbox...",
-      "postedAt": "2026-12-09T19:31:34Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4b42vocs62h",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4b2joluyg2z",
-      "cid": "bafyreidoaez7kpf3uuzdwaaicudgnpv5vq3dtf7qcpsl4gmf2h5bp5qdye",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Tyson Fury, Anthony Joshua have heated back and forth: ‘We’ll see who the fraud is’ www.mmafighting.com/boxing/52525...",
-      "postedAt": "2026-12-09T19:04:00.820301Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4b2joluyg2z",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -768,54 +960,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4ayqhgx5a2z",
-      "cid": "bafyreiehnjjyiorj6nb3rct5zdnf3nq5rlwniqb6tza6flogz6mby5f3ty",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "UFC 335 media day video www.mmafighting.com/ufc/525254/u...",
-      "postedAt": "2026-12-09T18:32:00.955799Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4ayqhgx5a2z",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4ax2suuzl2g",
-      "cid": "bafyreihgvpebsei55o5ihsrilvvohrganuuchyrik2q6uvo3fbxdmxbjy4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Ethyn Ewing reveals names who turned him down before Kyler Phillips finally said ‘yes’ www.mmafighting.com/ufc/525091/e...",
-      "postedAt": "2026-12-09T18:02:00.753452Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n4ax2suuzl2g",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n4av2mwbkc2v",
       "cid": "bafyreifspfuo2yjueavgjojxlt62iyzzofe4pciina43c5xhoviq7kwxue",
       "platform": "Bluesky",
@@ -837,30 +981,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-10T03:07:18.766Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4attvhxbi2k",
-      "cid": "bafyreid34ytfwsalhoz66nuxfycwcbg536olgtgoldutqmykyrv3ab74kq",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Deontay Wilder Staring at Fourth KO Loss Against Man Mountain #boxing #boxingnews",
-      "postedAt": "2026-12-09T17:04:29Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4attvhxbi2k",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -888,78 +1008,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4as2oipgt2h",
-      "cid": "bafyreifmzo3zdal4rfar3xmrhh4o6sewhzvridik4dqd632yc2ka3pwaha",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Deontay Wilder risks a fourth KO defeat against man mountain Martin Bakole, with his hopes of ever facing Anthony Joshua potentially on the line. 🥊",
-      "postedAt": "2026-12-09T16:32:29Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4as2oipgt2h",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4anbejfe324",
-      "cid": "bafyreigloc7svfc5vtfelhcgturc4jmtg4xzptykdgfevd65h45yd2jro4",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Steve Cunningham tells World Boxing News exclusively that Tyson Fury will make beating Anthony Joshua look easy. \n\nThe former world champion correctly predicted Fury's defeat to Usyk. 🥊",
-      "postedAt": "2026-12-09T15:06:44Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4anbejfe324",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4aa2dc5sv2q",
-      "cid": "bafyreicsv5l2erakgjx2xqpmvuvfzpes6wml4y53mse7xgmawcvjl3i4ti",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Floyd Mayweather Instagram Hack: Posts Wiped, Everyone Unfollowed #boxing #boxingnews",
-      "postedAt": "2026-12-09T11:10:10Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4aa2dc5sv2q",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4aa2csvrv25",
       "cid": "bafyreieupumxcduti3jo4ewkwd5rqcqubvyz6mgqxwxzecdcttleuojnr4",
       "platform": "Bluesky",
@@ -981,30 +1029,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-10T03:07:18.766Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4a477fqap2h",
-      "cid": "bafyreidcmw254qjanwcxpsew4aqpxiq5qlfst5mboob6p6d7mtcordlylm",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Tyson Fury is refusing to speak to the BBC ahead of Friday night's clash with Anthony Joshua in Cardiff.\n\nFury's manager, Spencer Brown, confirmed on the 5 Live Boxing Podcast that the relationship has broken down over what Fury believes has been years of negative coverage.",
-      "postedAt": "2026-12-09T10:01:19Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n4a477fqap2h",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1077,30 +1101,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-10T03:07:18.766Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n46z7hzdp32c",
-      "cid": "bafyreiakbcehbikevirvkxkmyuxozj4ymnpjq67nzplo5ql23wiihkb2ka",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Shakur Stevenson and Raymond Muratalla have failed to reach an agreement despite an extended WBO negotiation deadline.\n\nPurse bids are now scheduled for December 16 in Puerto Rico unless Stevenson decides to vacate his super lightweight world title.",
-      "postedAt": "2026-12-08T23:35:07Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n46z7hzdp32c",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-10T09:55:26.687Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
