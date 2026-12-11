@@ -104,8 +104,11 @@ for (const tz of [TZ, 'UTC', 'America/New_York']) {
   const none = F.pageHTML({ view: 'mma', clusters: F.buildClusters([art(), art()]), now: NOW, tz: TZ }, h);
   assert(!none.includes('nwa-top') && none.includes('nwa-day'), 'no imaged story: no top block, the timeline starts');
   const six = F.pageHTML({ view: 'mma', clusters: F.buildClusters([1, 2, 3, 4, 5, 6].map(i => art({ title: 'Pic ' + i, image: pic('https://img.test/p' + i + '.jpg') }))), now: NOW, tz: TZ }, h);
-  assert.strictEqual((six.slice(0, six.indexOf('news-feed')).match(/<article/g) || []).length, 4, 'at most a lead and three compact stories');
-  assert(six.includes('data-nwa-img') && six.indexOf('nwa-thumb') > six.indexOf('news-feed'), 'timeline thumbnails exist only for imaged rows');
+  assert.strictEqual((six.slice(0, six.indexOf('news-feed')).match(/<article/g) || []).length, 5, 'at most a lead and four photo-bleed cards (owner, 10 Dec 2026)');
+  assert.strictEqual((six.slice(0, six.indexOf('news-feed')).match(/class="nwa-card nwa-bleed"/g) || []).length, 4, 'the cards under the lead are photo-bleed cards');
+  const feed6 = six.slice(six.indexOf('news-feed'));
+  assert(feed6.includes('Pic ') && !feed6.includes('data-nwa-img') && !feed6.includes('nwa-thumb'), 'the fast list is text only, even for a story with a photo (owner, 10 Dec 2026)');
+  assert(/<article class="nwa-row"[^>]*>(?:(?!<\/article>).)*<p class="nwa-meta nwa-row-kick"><time class="nwa-when"/.test(feed6), 'a row opens with its time');
   F.failed.add('https://img.test/p1.jpg');
   assert.strictEqual(F.realImage({ image: pic('https://img.test/p1.jpg') }), '', 'a photo that failed to load counts as no photo on the next draw');
   F.failed.clear();
@@ -254,6 +257,23 @@ console.log('news page A: ok');
   assert.strictEqual(F.storyImage({ title: 'Conor McGregor news' }, hh), held['conor mcgregor']);
   assert.strictEqual(F.storyImage({ title: 'x', fighterImage: { url: 'assets/img/ufc/israel-adesanya-card.webp' } }, hh), 'assets/img/ufc/israel-adesanya-card.webp');
   assert.strictEqual(F.storyImage({ title: 'x', fighterImage: { url: 'https://evil.example/x.webp' } }, hh), '', 'only BEFN paths');
-  const row = F.timelineHTML([{ story: { title: 'Conor McGregor news', url: 'https://example.com/a', sport: 'mma', publishedAt: new Date(NOW).toISOString() }, others: [], size: 1 }], { now: NOW, tz: TZ, page: 1 }, hh);
-  assert(/class="nwa-thumb is-file"><img src="assets\/img\/ufc\/conor-mcgregor-card\.webp"/.test(row), 'a row gets the held photo');
+  /* Since 10 Dec 2026 the fast list is text only; a held photo makes the story eligible for the photo stories up top. */
+  const pg = F.pageHTML({ view: 'mma', clusters: [{ story: { title: 'Conor McGregor news', url: 'https://example.com/a', sport: 'mma', publishedAt: new Date(NOW).toISOString() }, others: [], size: 1 }], now: NOW, tz: TZ }, hh);
+  assert(/class="nwa-lead-img is-file"><img src="assets\/img\/ufc\/conor-mcgregor-card\.webp"/.test(pg), 'a story gets the held photo up top');
+}
+
+// --- Next fight nights strip (owner, 10 Dec 2026, BoxingScene ideas C) ---
+{
+  const items = [{ title: 'Fury vs Joshua', when: 'Sat 12 Dec', place: 'Principality Stadium, Cardiff', poster: 'assets/img/posters/fury-joshua-2026-12-11-portrait.webp', href: '#calendar' },
+    { title: 'Bivol vs Smith', when: 'Sun 13 Dec', place: 'UMMC-Arena, Yekaterinburg', poster: '' }];
+  const hh = Object.assign({}, h, { safeURL: x => /^assets\/img\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(x) ? x : h.safeURL(x) });
+  const strip = F.fightNightsHTML(items, hh);
+  assert(strip.includes('Next fight nights') && (strip.match(/class="nwa-fn-card/g) || []).length === 2, 'one card per fight night');
+  assert(strip.includes('src="assets/img/posters/fury-joshua-2026-12-11-portrait.webp"') && /nwa-fn-card no-img/.test(strip), 'the poster when held, text only when not');
+  assert.strictEqual(F.fightNightsHTML([], hh), '', 'no fight nights: nothing');
+  const pics = [1, 2].map(i => art({ title: 'FN ' + i, image: pic('https://img.test/fn' + i + '.jpg') }));
+  const pg = F.pageHTML({ view: 'boxing', clusters: F.buildClusters(pics), fightNights: items, now: NOW, tz: TZ }, hh);
+  assert(pg.includes('nwa-layout has-rail') && pg.indexOf('nwa-fn') > pg.indexOf('nwa-lead') && pg.indexOf('nwa-fn') < pg.indexOf('nwa-bleed'), 'strip after the lead, before the cards (a right rail on desktop)');
+  assert(!F.pageHTML({ view: 'sumo', clusters: F.buildClusters(pics), fightNights: items, now: NOW, tz: TZ }, hh).includes('nwa-fn'), 'no fight nights on Sumo News');
+  console.log('news fight nights: ok');
 }

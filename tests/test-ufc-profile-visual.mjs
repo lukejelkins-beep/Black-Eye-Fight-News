@@ -530,12 +530,8 @@ try{
    // The Totals boards (owner, 30 Nov 2026) come from data/ufc-stats/totals.json, which loads after the boards and adds
    // its own optgroup of 9. A deployment from before that change has no Totals group, so only wait for it briefly.
    await page.waitForFunction(()=>document.querySelector('#befn-board-metric optgroup[data-totals]'),null,{timeout:6000}).catch(()=>{});
-   const options=await page.locator("#befn-board-metric option:not(optgroup[data-totals] option):not(optgroup[data-odd] option)").count();
+   const options=await page.locator("#befn-board-metric option:not(optgroup[data-totals] option)").count();
    assert.equal(options,22,"UFC leaderboard choices incomplete");
-   // Oddities (owner, 10 Dec 2026) load from data/ufc-stats/oddities.json into their own optgroup of 14; a deployment
-   // from before then, or a file from another build, has none.
-   const odd=await page.locator("#befn-board-metric optgroup[data-odd] option").count();
-   assert.ok(odd===0||odd===14,"UFC Oddities choices incomplete: "+odd);
    const totals=await page.locator("#befn-board-metric optgroup[data-totals] option").count();
    // Losing records (owner, 4 Dec 2026): five more total boards in their own optgroup, so 14 in all, then times taken
    // down (5 Dec), so 15; a deployment from before then has 9 or 14.
@@ -553,9 +549,7 @@ try{
    if(await page.locator('.befn-bc-more[data-board-open]').count()||await oldSwitch.count()){
     // Countries (owner, 5 Dec 2026): four country cards (befn-country-goat) sit outside the picker; a deployment from
     // before then has none.
-    // Oddities cards (is-odd, owner 10 Dec 2026) match their own optgroup.
-    assert.equal(await page.locator(".befn-bcard:not(.is-total):not(.befn-country-goat):not(.is-odd)").count(),22,"Top 10s view should show a card for every board");
-    assert.equal(await page.locator(".befn-bcard.is-odd").count(),odd,"Top 10s view should show a card for every Oddities board");
+    assert.equal(await page.locator(".befn-bcard:not(.is-total):not(.befn-country-goat)").count(),22,"Top 10s view should show a card for every board");
     const countryCards=await page.locator(".befn-bcard.befn-country-goat").count();
     assert.ok(countryCards===0||countryCards===4,"Country cards incomplete: "+countryCards);
     // Totals cards (one per Totals board) appear once totals.json has loaded; none on an older deployment.
