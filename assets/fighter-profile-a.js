@@ -405,7 +405,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
    record:rec?rec.text:"",recordSmall:rec&&rec.kos!==null?rec.kos+" KOs":rec?recordLabel+(ufcRecText?" Â· "+ufcRecText:""):"",placings,
    pills,status,meta,next,rating:ufc?ins.rating:null,ratingHistory:ufc?ins.ratingHistory:null,careerHighs:ufc?ins.careerHighs||null:null,atPeak:ufc?ins.atPeak||null:null,form,formMethods,formLabel:ufc?ins.formLabel:career?"Last "+form.length+" fights":form.length===1?"Last recorded fight":"Last "+form.length+" recorded fights",
    keyNumbers:keys,recent,fights,skills:ufc?ins.skills:(ins&&ins.ratings||[]).map(r=>({label:r.label,score:r.score})),
-   credentials:ins&&ins.credentials||"",about,career,punch:career&&x.punch&&Array.isArray(x.punch.bouts)?x.punch:null};
+   credentials:ins&&ins.credentials||"",about,career,punch:x.punch&&Array.isArray(x.punch.bouts)?x.punch:null};
  }
 
  // ---------- HTML ----------
@@ -660,7 +660,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
  }
  // Career Stats tab: how the wins came, then round-by-round punch stats where CompuBox counted the fight.
  function careerStatsHTML(m){
-  if(!m.career)return "";
+  if(!m.career)return punchHTML(m);  // CompuBox counts but no career file yet (owner, 11 Dec 2026): the punch stats alone
   const n=careerNumbers(m.career);
   const row=(l,v,note)=>'<div class="befn-pa-bu"><span>'+esc(l)+'</span><b>'+esc(v)+'</b>'+(note?'<small>'+esc(note)+'</small>':'')+'</div>';
   const pct=(a,b)=>b?Math.round(a/b*100)+"%":"â€“";

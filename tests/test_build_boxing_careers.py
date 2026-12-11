@@ -125,8 +125,10 @@ class OfficialReader(unittest.TestCase):
         self.assertEqual(ror.parse_boxrec("W-TKO", "8/12"), {"result": "W", "method": "TKO", "round": 8, "time": None})
         self.assertEqual(ror.parse_boxrec("W-TD-U", "6/6")["method"], "TD")
         self.assertEqual(ror.parse_boxrec("D-SD", "12/12")["result"], "D")
+        self.assertEqual(ror.parse_boxrec("W-KO", "")["round"], None)  # BoxRec leaves the round blank: not compared
+        self.assertEqual(ror.parse_boxrec("NC-ND", "12/12")["method"], "ND")
         with self.assertRaises(ror.ReadError):
-            ror.parse_boxrec("W-UD", "")
+            ror.parse_boxrec("W-UD", "12")
         reading = {"url": "https://boxrec.com/en/box-pro/{id}", "retrieved": "2026-12-10",
                    "boxers": {"david-benavidez": {"boxrecId": 1, "rows": [["2025-02-01", "David Morell", "W-UD", "12/12"],
                                                                            ["2024-05-13", "Luis Nery*", "W-KO", "6/12"]]}}}
