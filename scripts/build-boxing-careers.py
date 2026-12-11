@@ -267,6 +267,8 @@ def main(argv=None) -> int:
     ap.add_argument("--official", type=Path, default=OUT / "official-results.json")
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--corrections", type=Path, default=ROOT / "research" / "boxing-careers" / "owner-corrections.json")
+    ap.add_argument("--checked-only", action="store_true",
+                    help="build only boxers with a second-source reading in the register (the rest wait for BoxRec)")
     a = ap.parse_args(argv)
     ext = json.loads(a.extract.read_text())
     official = json.loads(a.official.read_text()).get("boxers", {}) if a.official.exists() else {}
@@ -274,6 +276,8 @@ def main(argv=None) -> int:
     a.out.mkdir(parents=True, exist_ok=True)
     index, failed = {}, []
     for slug, boxer in sorted(ext["boxers"].items()):
+        if a.checked_only and slug not in official:
+            continue
         try:
             c = build(slug, boxer, official, ext["retrieved"], corrections.get(slug))
         except CareerError as e:
