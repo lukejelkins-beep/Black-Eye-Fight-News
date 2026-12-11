@@ -70,7 +70,7 @@
  }
 
  /* ---------- browser ---------- */
- const st={view:"overall",q:"",cuts:null,results:null,careers:null};
+ const st={view:"overall",q:"",cuts:null,results:null,careers:null,act:null};
  // Standard cut-outs (owner decision 7, 1 Dec 2026; assets/cutout-std.js): the boxer's standard cut-out at 96x120, or
  // 192x240 / 224x280 for the big champion card (boxing-hub.css). No photo, silhouette or fitted crop; none: empty space.
  const face=(name,cls)=>{const S=root.BEFNCutoutStd,k=slug(name),u=st.cuts&&st.cuts[k]&&st.cuts[k].ok===true&&S?S.url("boxing",k,"l"):"";
@@ -95,11 +95,19 @@
  function rail(title,sub,list){
   return list.length?'<section class="fh-sec">'+head(title,sub)+'<div class="fh-rail">'+list.map(card).join("")+"</div></section>":"";
  }
+ // Action photos (owner, 11 Dec 2026: "I also reckon we need action shots"): a champion with a cleared action photo
+ // (data/ufc-action-photo-register.json "boxing" map, sources kept there, no caption) gets a photo tile; others keep the card.
+ const act=name=>{const a=st.act&&st.act[slug(name)],src=a&&(a.fileSm||a.file);
+  return src&&/^assets\/img\/action-boxing\/[a-z0-9-]+\.webp$/.test(src)?'<img class="fh-act" src="'+esc(src)+'" alt="'+esc(name)+'" loading="lazy" decoding="async">':"";};
  function champGrid(champs){
   const rows=champs.filter(c=>c.holders.length);
   if(!rows.length)return "";
+  const also=c=>c.holders.length>1?'<span class="fh-pt-line">Also: '+esc(c.holders.slice(1,3).map(x=>x.name).join(", "))+"</span>":"";
   return '<section class="fh-sec fh-padded">'+head("Champions")+'<div class="bxh-champs">'+
-   rows.map(c=>{const h=c.holders[0];return '<a class="bxh-champ'+(c.undisputed?" is-und":"")+'" href="#fighter/'+encodeURIComponent(pid(h.name))+'">'+
+   rows.map(c=>{const h=c.holders[0],a=act(h.name),u=c.undisputed?" is-und":"",to='#fighter/'+encodeURIComponent(pid(h.name));
+    if(a)return '<a class="fh-pt bxh-pt'+u+'" href="'+to+'"><span class="fh-pt-pic">'+a+'</span><span class="fh-pt-body"><span class="fh-kicker">'+esc(c.division)+"</span>"+
+     '<span class="fh-name">'+esc(h.name)+"</span>"+belts(h.belts)+also(c)+"</span></a>";
+    return '<a class="bxh-champ'+u+'" href="'+to+'">'+
     '<span class="bxh-champ-pic">'+face(h.name,"","champ")+'</span><span class="bxh-champ-body"><span class="fh-kicker">'+esc(c.division)+"</span>"+
     '<span class="fh-name">'+esc(h.name)+"</span>"+belts(h.belts)+(c.holders.length>1?'<span class="fh-meta">Also: '+esc(c.holders.slice(1,3).map(x=>x.name).join(", "))+"</span>":"")+
     "</span></a>";}).join("")+"</div></section>";
@@ -115,7 +123,7 @@
    plink(h.name,esc(h.name),"fh-champ-name")+belts(h.belts)+
    (Number.isInteger(h.defences)?'<span class="fh-soft">'+h.defences+(h.defences===1?" defence":" defences")+"</span>":"")+
    (c.holders.length>1?'<span class="bxh-others">'+c.holders.slice(1).map(x=>"<span>"+plink(x.name,"<b>"+esc(x.name)+"</b>")+" "+esc(x.belts.join(", "))+"</span>").join("")+"</span>":"")+
-   "</div>"+plink(h.name,face(h.name,"","big"),"fh-champ-pic")+"</section>";
+   "</div>"+(act(h.name)?plink(h.name,act(h.name),"fh-champ-pic bxh-champ-act"):plink(h.name,face(h.name,"","big"),"fh-champ-pic"))+"</section>";
   else out+='<p class="fh-note fh-padded">No major belt holder recorded in this division.</p>';
   const inDiv=list.filter(f=>f.division===div);
   for(const cat of ["Contender","Prospect"]){
@@ -162,8 +170,8 @@
   document.querySelectorAll("[data-befn-boxing-hub]").forEach(m=>{
    if(m.dataset.bxhDone)return;m.dataset.bxhDone="1";bind(m);render(m);
    if(!st.cuts)Promise.all([root.BEFNCutoutFit?root.BEFNCutoutFit.load():null,fetch("data/boxing-cutout-register.json").then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/results.json").then(r=>r.ok?r.json():null).catch(()=>null),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null,
-    fetch("data/boxing/careers/index.json").then(r=>r.ok?r.json():null).catch(()=>null)])
-    .then(([,c,r,,ci])=>{st.cuts=(c&&c.cutouts)||{};st.results=r;st.careers=(ci&&ci.boxers)||{};document.querySelectorAll("[data-befn-boxing-hub]").forEach(render);});
+    fetch("data/boxing/careers/index.json").then(r=>r.ok?r.json():null).catch(()=>null),fetch("data/ufc-action-photo-register.json").then(r=>r.ok?r.json():null).catch(()=>null)])
+    .then(([,c,r,,ci,ap])=>{st.cuts=(c&&c.cutouts)||{};st.results=r;st.careers=(ci&&ci.boxers)||{};st.act=(ap&&ap.boxing)||{};document.querySelectorAll("[data-befn-boxing-hub]").forEach(render);});
   });
  }
  const api={champions,roster,unbeaten,search,scan};
