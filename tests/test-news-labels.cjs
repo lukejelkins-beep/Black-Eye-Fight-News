@@ -29,9 +29,10 @@ const title = 'Unbeaten heavyweight’s fight disappears from UFC lineup';
 const page = NF.pageHTML({ view: 'all', now: Date.parse('2026-11-30T12:00:00Z'),
   clusters: [st('mma', title), st('boxing', 'Tyson Fury cleared to fight')].map(story => ({ story, others: [], size: 1 })) }, h);
 assert.match(page, /<span class="nwa-sport nwa-sp-mma">MMA<\/span><span class="nwa-dot" aria-hidden="true">·<\/span><span class="nwa-promo-tag">UFC<\/span>/);
-assert.match(page, /<span class="nwa-sport nwa-sp-boxing">Boxing<\/span><span class="nwa-dot" aria-hidden="true">·<\/span><span class="nwa-src">/);
+// Fast-list rows (owner, 10 Dec 2026): time · sport · promotion on the first line, the publisher under the headline.
+assert.match(page, /<span class="nwa-sport nwa-sp-boxing">Boxing<\/span><\/p><h3 class="nwa-row-title">Tyson Fury cleared to fight<\/h3><p class="nwa-meta nwa-row-src"><span class="nwa-src">/);
 assert.ok(page.includes('>' + title + '</h3>'), 'The headline is shown as published');
-assert.equal((page.match(/<time datetime="2026-11-30T10/g) || []).length, 2, 'Every story has its date');
+assert.equal((page.match(/<time (?:class="nwa-when" )?datetime="2026-11-30T10/g) || []).length, 2, 'Every story has its date');
 
 // Overview cards: promotion or sport, publisher, date.
 const ctx = { area: 'mma', now: Date.parse('2026-11-30T12:00:00Z'), events: [], results: { results: [], events: [] }, stories: [st('mma', title), st('mma', 'Video: slam knockout')] };
