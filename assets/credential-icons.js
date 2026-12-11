@@ -87,16 +87,24 @@
   return m?m[1].toLowerCase():'';
  }
  const svg=key=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">'+(P[key]||P.medal)+'</svg>';
+ // The medallion (owner's pick, 11 Dec 2026, "Medallions"): the icon struck on a coin, a solid rim and a dotted inner
+ // ring. The face takes --ci-face (none by default); a claimed or reported line dashes the rim in CSS (.ci-rim).
+ // Chips and the small badges on medal pictures keep the bare icon (svg above): a coin that small is only noise.
+ const coin=key=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">'+
+  '<circle class="ci-rim" cx="12" cy="12" r="10.75" stroke-width="1.5" style="fill:var(--ci-face,none)"/>'+
+  '<circle class="ci-dots" cx="12" cy="12" r="8.6" stroke-width=".9" stroke-dasharray=".1 1.9"/>'+
+  '<g transform="translate(6.5 6.5) scale(.458)" stroke-width="3.8">'+(P[key]||P.medal)+'</g></svg>';
  // One icon. cls: extra classes for where it sits (a chip, a tile, a badge on a medal). tag: 'i' where the icon sits
  // inside a label span and must not read as a span of its own (the sumo career strip, whose labels are its spans).
- function iconHTML(kind,{label='',belt='',cls='',tag='span'}={}){
+ // coin: true for the medallion (Honours, Credentials, boxing titles, sumo).
+ function iconHTML(kind,{label='',belt='',cls='',tag='span',coin:asCoin=false}={}){
   const key=keyFor(kind,label);
   const b=(key==='bjj'||key==='judo')?(belt||beltOf(label)):'';
   const style=b&&BELT[b]?' style="--ci-belt:'+BELT[b]+';--ci-bar:'+(b==='black'?'#b3001b':'#14181c')+'"':'';
   const t=tag==='i'?'i':'span';
-  return '<'+t+' class="befn-ci'+(cls?' '+cls:'')+'" data-ci="'+key+'"'+(b?' data-ci-belt="'+b+'"':'')+style+' aria-hidden="true">'+svg(key)+'</'+t+'>';
+  return '<'+t+' class="befn-ci'+(asCoin?' is-coin':'')+(cls?' '+cls:'')+'" data-ci="'+key+'"'+(b?' data-ci-belt="'+b+'"':'')+style+' aria-hidden="true">'+(asCoin?coin(key):svg(key))+'</'+t+'>';
  }
- const api=Object.freeze({paths:Object.freeze(P),keyFor,beltOf,svg,iconHTML,BELT:Object.freeze(BELT)});
+ const api=Object.freeze({paths:Object.freeze(P),keyFor,beltOf,svg,coin,iconHTML,BELT:Object.freeze(BELT)});
  root.BEFNCredIcons=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

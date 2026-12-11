@@ -65,12 +65,12 @@ test('chips, Honours rows and the Credentials section draw the sport icon',()=>{
   rows:[{sport:'Combat sambo',medal:'gold',place:1,edition:'Worlds',year:2019}]};
  const hero=CR.honoursHTML(CR.heroItems(rec,[],amateur));
  assert.match(hero,/is-medal[^>]*>.*data-ci="sambo"/s,'a medal carries its sport as a badge');
- assert.match(hero,/befn-hon-mark is-tick is-icon"><span class="befn-ci" data-ci="bjj"/);
- assert.match(hero,/befn-hon-mark is-out is-icon"><span class="befn-ci" data-ci="wrestling"/);
+ assert.match(hero,/befn-hon-mark is-tick is-icon"><span class="befn-ci is-coin" data-ci="bjj"/);
+ assert.match(hero,/befn-hon-mark is-out is-icon"><span class="befn-ci is-coin" data-ci="wrestling"/);
  globalThis.BEFNAmateur={rowHTML:()=>'<li></li>',placeHTML:m=>'<span class="befn-cred-place is-medal is-'+m+'"><img alt=""></span>'};
  const section=CR.sectionHTML(rec,amateur);
  assert.match(section,/befn-cred-place is-medal is-gold"><img alt=""><span class="befn-ci befn-ci-badge" data-ci="sambo"/);
- assert.match(section,/befn-cred-icon"><span class="befn-ci" data-ci="bjj" data-ci-belt="black"/);
+ assert.match(section,/befn-cred-icon"><span class="befn-ci is-coin" data-ci="bjj" data-ci-belt="black"/);
  delete globalThis.BEFNAmateur;
 });
 
@@ -91,9 +91,10 @@ test('pages load the icon file before the scripts that use it',()=>{
  assert.ok(sumo.indexOf('assets/credential-icons.js')>-1&&sumo.indexOf('assets/credential-icons.js')<sumo.indexOf('src="assets/sumo.js'));
  const sumoJs=fs.readFileSync(path.join(root,'assets/sumo.js'),'utf8');
  assert.match(sumoJs,/credIcon\('yusho',\{tag:'i'\}\)/);
+ assert.match(sumoJs,/iconHTML\?\.\(kind,\{coin:true,\.\.\.opts\}\)/);
  assert.match(sumoJs,/careerInfoTile\(k,v,'',credIcon\(k\)\)/);
  const profile=fs.readFileSync(path.join(root,'assets/fighter-profile-a.js'),'utf8');
- assert.match(profile,/CI\.iconHTML\("title"\)/);
+ assert.match(profile,/CI\.iconHTML\("title",\{coin:true\}\)/);
 });
 
 test('the sumo career strip icon is an <i>, so the strip still has one span per label',()=>{
@@ -102,4 +103,16 @@ test('the sumo career strip icon is an <i>, so the strip still has one span per 
  assert.match(html,/^<i class="befn-ci" data-ci="trophy"[^>]*>.*<\/i>$/);
  assert.doesNotMatch(html,/<span/);
  assert.match(CI.iconHTML('yusho'),/^<span class="befn-ci"/);
+});
+
+test('the medallion: rim, dotted ring and the icon struck small in the middle; chips and medal badges stay bare',()=>{
+ const CI=require('../assets/credential-icons.js');
+ const c=CI.iconHTML('boxing',{coin:true});
+ assert.match(c,/^<span class="befn-ci is-coin" data-ci="boxing"/);
+ assert.match(c,/<circle class="ci-rim"[^>]*style="fill:var\(--ci-face,none\)"/);
+ assert.match(c,/<circle class="ci-dots"/);
+ assert.match(c,/<g transform="translate\(6\.5 6\.5\) scale\(\.458\)"/);
+ assert.doesNotMatch(CI.iconHTML('boxing'),/ci-rim|is-coin/);
+ const CR=require('../assets/fighter-credentials.js');
+ assert.doesNotMatch(CR.chipHTML('Golden Gloves',{kind:'boxing'}),/is-coin/);
 });

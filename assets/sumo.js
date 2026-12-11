@@ -860,7 +860,7 @@ function resultDesk(w){
 
 // Credential icons (owner, 11 Dec 2026): assets/credential-icons.js, loaded by sumo.html before this module. Missing
 // (a test, an old cached page): no icon.
-const credIcon=(kind,opts)=>globalThis.BEFNCredIcons?.iconHTML?.(kind,opts)||'';
+const credIcon=(kind,opts)=>globalThis.BEFNCredIcons?.iconHTML?.(kind,{coin:true,...opts})||'';
 function careerInfoTile(label,value,extra='',icon=''){
   return '<div class="sumo-career-data-tile"><small>'+icon+e(label)+'</small><strong>'+
     e(value===null||value===undefined||value===''?'Not available':value)+'</strong>'+

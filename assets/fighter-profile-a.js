@@ -763,7 +763,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
   // Icons (owner, 11 Dec 2026): a world title shows a championship belt in outline (assets/credential-icons.js, not the
   // UFC's belt picture); a current champion's tile carries the number of belts held. Without the icon file: as before.
   const CI=typeof window!=="undefined"&&window.BEFNCredIcons;
-  const beltTile=n=>CI?'<span class="befn-hon-mark is-icon is-title">'+CI.iconHTML("title")+(n?'<span class="befn-hon-count" aria-hidden="true">'+esc(n)+'</span>':'')+'</span>':
+  const beltTile=n=>CI?'<span class="befn-hon-mark is-icon is-title">'+CI.iconHTML("title",{coin:true})+(n?'<span class="befn-hon-count" aria-hidden="true">'+esc(n)+'</span>':'')+'</span>':
    n?'<span class="befn-hon-mark is-rank" aria-hidden="true">'+esc(n)+'</span>':'<span class="befn-hon-mark is-tick" aria-hidden="true"></span>';
   if(b.current.length){
    const held=[...new Set(b.current.map(x=>x.org))],div=b.current[0].division||"";
