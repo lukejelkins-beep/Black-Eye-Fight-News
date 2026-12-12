@@ -1,0 +1,31 @@
+name: Boxing careers from Wikipedia (batches)
+# Owner, 11 Dec 2026: full boxer profiles for all CompuBox boxers. Push a data/boxing-careers-* branch that changes
+# research/boxing-careers/batch.json; the job fetches those boxers' Wikipedia wikitext and commits it back to the
+# branch. Parsing, BoxRec checks and the profile build happen afterwards; nothing reaches main without "Merge N".
+on:
+  push:
+    branches: ['data/boxing-careers-*']
+    paths: ['research/boxing-careers/batch.json']
+permissions:
+  contents: write
+concurrency:
+  group: boxing-careers-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Fetch wikitext
+        run: python scripts/fetch-boxing-wikipedia.py
+      - name: Commit back to this branch
+        run: |
+          git config user.name "befn-bot"; git config user.email "befn-bot@users.noreply.github.com"
+          git add research/boxing-careers/wikitext
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git commit -m "Boxing careers: Wikipedia wikitext $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

@@ -71,6 +71,23 @@ ror = importlib.util.module_from_spec(spec2)
 spec2.loader.exec_module(ror)
 
 
+class OwnerCorrections(unittest.TestCase):
+    def test_correction_replaces_wikipedia_value(self):
+        row = {"name": "A", "page": "https://en.wikipedia.org/wiki/A", "rows": [ROW]}
+        c = bbc.build("a", row, {}, "2026-12-10", {"1": {"date": "2012-10-03", "from": "BoxRec"}})
+        self.assertEqual((c["bouts"][0]["date"], c["bouts"][0]["correctedFrom"]), ("2012-10-03", "BoxRec"))
+
+
+class BoxRecSource(unittest.TestCase):
+    def test_boxrec_certifies_like_an_official_result(self):
+        """Owner, 10 Dec 2026: "one count and use boxrec as a primary source"."""
+        b = bbc.bout_from_row(ROW)
+        page = [{"name": "BoxRec", "url": "https://boxrec.com/x"}]
+        br = {"source": "BoxRec", "kind": "record-keeper", "date": "2012-10-02", "result": "W", "method": "KO", "round": 4}
+        self.assertEqual(bbc.official_match(b, {"pages": page, "checks": [br]})["status"], "certified")
+        self.assertEqual(bbc.official_match(b, {"pages": page, "checks": [{**br, "date": "2012-10-09"}]})["status"], "conflict")
+
+
 class OfficialReader(unittest.TestCase):
     CAREER = {"name": "David Benavidez", "bouts": [
         {"no": 1, "date": "2025-02-01", "opponent": "David Morrell"},
@@ -92,6 +109,32 @@ class OfficialReader(unittest.TestCase):
                            {"david-benavidez": self.CAREER})["david-benavidez"]
         self.assertEqual((got["1"]["result"], got["1"]["opponent"]), ("W", "David Morrell Jr"))
         self.assertEqual(got["2"]["date"], "2024-05-07")
+
+    def test_reads_ibf_result_lines(self):
+        a, b = "Marlon Tapales", "Naoya Inoue"
+        self.assertEqual(ror.parse_ibf("Inoue won 10RD TKO", a, b), (1, {"method": "TKO", "round": 10, "time": None}))
+        self.assertEqual(ror.parse_ibf("INOUE WON KO RD 9", a, b)[1]["round"], 9)
+        self.assertEqual(ror.parse_ibf("Inoue won 12-Round UD", a, b)[1], {"method": "UD", "round": 12, "time": None})
+        self.assertEqual(ror.parse_ibf("Inoue won UD", a, b)[1]["round"], None)
+        self.assertEqual(ror.parse_ibf("Stevenson won by TKO in round 9.", "Adonis Stevenson", "X")[0], 0)
+        for bad in ("Inoue won", "Inoue won TKO KO RD 3", "Draw", "Someone won UD"):
+            with self.assertRaises(ror.ReadError, msg=bad):
+                ror.parse_ibf(bad, a, b)
+
+    def test_reads_boxrec(self):
+        self.assertEqual(ror.parse_boxrec("W-TKO", "8/12"), {"result": "W", "method": "TKO", "round": 8, "time": None})
+        self.assertEqual(ror.parse_boxrec("W-TD-U", "6/6")["method"], "TD")
+        self.assertEqual(ror.parse_boxrec("D-SD", "12/12")["result"], "D")
+        self.assertEqual(ror.parse_boxrec("W-KO", "")["round"], None)  # BoxRec leaves the round blank: not compared
+        self.assertEqual(ror.parse_boxrec("NC-ND", "12/12")["method"], "ND")
+        with self.assertRaises(ror.ReadError):
+            ror.parse_boxrec("W-UD", "12")
+        reading = {"url": "https://boxrec.com/en/box-pro/{id}", "retrieved": "2026-12-10",
+                   "boxers": {"david-benavidez": {"boxrecId": 1, "rows": [["2025-02-01", "David Morell", "W-UD", "12/12"],
+                                                                           ["2024-05-13", "Luis Nery*", "W-KO", "6/12"]]}}}
+        got = ror.read_boxrec(reading, {"david-benavidez": self.CAREER})["david-benavidez"]
+        self.assertEqual(got["1"]["opponentAsListed"], "David Morell")   # spelling differs: kept for review
+        self.assertEqual((got["2"]["kind"], got["2"]["opponent"]), ("record-keeper", "Luis Nery"))  # 7 days off: matched by name
 
     def test_unmatched_row_fails(self):
         with self.assertRaises(ror.ReadError):

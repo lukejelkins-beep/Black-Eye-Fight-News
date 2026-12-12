@@ -26,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "boxing" / "careers"
+FULL_MONTHS = set("January February March April May June July August September October November December".split())
 MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 RESULTS = {"Win": "W", "Loss": "L", "Draw": "D", "NC": "NC", "No contest": "NC"}
 DECISIONS = {"UD", "SD", "MD", "PTS", "TD"}
@@ -58,6 +59,11 @@ def iso_date(text: str) -> str:
     m = re.fullmatch(r"([A-Z][a-z]{2}) (\d{1,2}), (\d{4})", s)
     if m and m[1] in MONTHS:
         return f"{m[3]}-{MONTHS[m[1]]:02d}-{int(m[2]):02d}"
+    m = re.fullmatch(r"(\d{1,2}) ([A-Z][a-z]+) (\d{4})", s) or re.fullmatch(r"([A-Z][a-z]+) (\d{1,2}), (\d{4})", s)
+    if m:
+        d, mon, y = (m[1], m[2], m[3]) if m[1].isdigit() else (m[2], m[1], m[3])
+        if mon[:3] in MONTHS and (len(mon) == 3 or mon in FULL_MONTHS):
+            return f"{y}-{MONTHS[mon[:3]]:02d}-{int(d):02d}"
     raise CareerError(f"unreadable date {text!r}")
 
 
@@ -69,6 +75,8 @@ def result_of(text: str) -> str:
 
 
 def rounds_of(text: str, method: str):
+    if re.fullmatch(r"\?(?: \(\?\))?", text.strip()):  # Wikipedia does not know the round: kept unknown, never guessed
+        return None, None, None
     m = re.fullmatch(r"(\d+)(?: \((\d+)\))?,? ?(\d{1,2}:\d\d)?", text.strip())
     if not m:
         raise CareerError(f"unreadable round {text!r}")
@@ -115,7 +123,7 @@ def bout_from_row(cells: list[str]) -> dict:
     method = method.split("|")[0].strip()
     rnd, scheduled, time = rounds_of(rnds, method)
     return {
-        "no": int(no), "date": iso_date(date), "result": result_of(res), "recordAfter": rec.replace("–", "-").strip(),
+        "no": int(no), "date": iso_date(date), "result": result_of(res), "recordAfter": re.sub(r"^(\d+-\d+(?:-\d+)?) \((\d+)\)$", r"\1 (\2 NC)", rec.replace("–", "-").strip()),
         "opponent": opp.strip(), "method": method, "round": rnd, "scheduledRounds": scheduled, "time": time,
         "venue": venue.strip() or None, "notes": [n.strip() for n in notes.split(";;") if n.strip()],
     }
@@ -127,7 +135,9 @@ def check_progression(bouts: list[dict]) -> None:
         w += b["result"] == "W"; l += b["result"] == "L"; d += b["result"] == "D"; nc += b["result"] == "NC"
         expected = f"{w}-{l}" + (f"-{d}" if d else "") + (f"-{nc}" if nc and not d else "")
         got = re.sub(r"\s*\(.*\)$", "", b["recordAfter"])
-        if got not in (expected, f"{w}-{l}-{d}" + (f" ({nc} NC)" if nc else "")):
+        base = f"{w}-{l}" + (f"-{d}" if d else "")
+        ok = (expected, f"{w}-{l}-{d}" + (f" ({nc} NC)" if nc else ""), f"{base} ({nc})", f"{base} ({nc} NC)", f"{w}-{l}-{d}-{nc}")
+        if got not in ok and b["recordAfter"] not in ok:
             raise CareerError(f"bout {b['no']}: record column {b['recordAfter']!r} does not follow from results ({expected})")
     dates = [b["date"] for b in bouts]
     if dates != sorted(dates):
@@ -143,6 +153,8 @@ def finish(method: str | None) -> str | None:
     """Decision, stoppage or disqualification: the level at which an official page must agree with Wikipedia."""
     if method is None:
         return None
+    if method in ("NC", "ND"):  # BoxRec writes an overturned result as NC-ND ("no decision"), Wikipedia as NC
+        return "no contest"
     return "decision" if method in DECISIONS else "stoppage" if method in STOPPAGES else method
 
 
@@ -174,7 +186,7 @@ def compare(bout: dict, check: dict) -> tuple[list[str], list[str]]:
 
 def surname_words(name: str) -> set[str]:
     import unicodedata
-    w = re.findall(r"[a-z]+", unicodedata.normalize("NFKD", name.replace("ı", "i")).encode("ascii", "ignore").decode().lower())
+    w = re.findall(r"[a-z]+", unicodedata.normalize("NFKD", name.replace("ı", "i").replace("ł", "l").replace("Ł", "L").replace("'", "").replace("’", "")).encode("ascii", "ignore").decode().lower())
     return {x for x in w if len(x) > 2 and x not in {"jr", "sr"}} or set(w)
 
 
@@ -190,12 +202,20 @@ def official_match(bout: dict, off: dict | None) -> dict:
     agreed, differs, notes = [], [], []
     for c in checks:
         hard, soft = compare(bout, c)
-        (differs if hard else agreed).append({"source": c["source"], **({"differs": hard} if hard else {})})
+        (differs if hard else agreed).append({"source": c["source"], "kind": c.get("kind", "official"),
+                                              **({"differs": hard} if hard else {})})
         notes += [f"{c['source']}: {n}" for n in soft]
-    block = {"status": "certified" if agreed and not differs else "conflict", "official": pages,
-             "confirmedBy": [a["source"] for a in agreed]}
+    # Owner, 10 Dec 2026: "one count and use boxrec as a primary source". An official result or a BoxRec record that
+    # agrees certifies the bout; any source that disagrees makes it a conflict.
     if differs:
-        block["differs"] = differs
+        status = "conflict"
+    elif agreed:
+        status = "certified"
+    else:
+        status = "official-unchecked"
+    block = {"status": status, "official": pages, "confirmedBy": [a["source"] for a in agreed]}
+    if differs:
+        block["differs"] = [{k: v for k, v in d.items() if k != "kind"} for d in differs]
     if notes:
         block["notes"] = notes
     return block
@@ -206,8 +226,16 @@ def fold(s: str) -> str:
     return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
 
 
-def build(slug: str, boxer: dict, official: dict, retrieved: str) -> dict:
+def build(slug: str, boxer: dict, official: dict, retrieved: str, corrections: dict | None = None) -> dict:
     bouts = sorted((bout_from_row(c) for c in boxer["rows"]), key=lambda b: b["no"])
+    for b in bouts:
+        fix = (corrections or {}).get(str(b["no"]))
+        if fix:
+            # Owner's ruling replaces the Wikipedia value (e.g. Usyk-Mendoza date from BoxRec); recorded on the bout.
+            for k in ("date", "result", "method", "round"):
+                if k in fix:
+                    b[k] = fix[k]
+            b["correctedFrom"] = fix["from"]
     check_progression(bouts)
     off = official.get(slug, {})
     for b in bouts:
@@ -224,7 +252,7 @@ def build(slug: str, boxer: dict, official: dict, retrieved: str) -> dict:
         "schema": 1, "slug": slug, "name": boxer["name"], "retrieved": retrieved,
         "source": {"name": "Wikipedia", "url": boxer["page"], "licence": "CC BY-SA 4.0"},
         "facts": boxer.get("infobox") or {}, "record": rec,
-        "certification": {"rule": "Wikipedia + an official commission or sanctioning-body result per bout",
+        "certification": {"rule": "Wikipedia + BoxRec or an official commission or sanctioning-body result per bout",
                           "bouts": len(bouts), "certified": certified, "conflicts": conflicts, "officialUnchecked": linked,
                           "status": "certified" if certified == len(bouts) else "partial" if certified else "single-source"},
         "bouts": bouts,
@@ -236,14 +264,16 @@ def main(argv=None) -> int:
     ap.add_argument("extract", type=Path)
     ap.add_argument("--official", type=Path, default=OUT / "official-results.json")
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--corrections", type=Path, default=ROOT / "research" / "boxing-careers" / "owner-corrections.json")
     a = ap.parse_args(argv)
     ext = json.loads(a.extract.read_text())
     official = json.loads(a.official.read_text()).get("boxers", {}) if a.official.exists() else {}
+    corrections = json.loads(a.corrections.read_text()).get("boxers", {}) if a.corrections.exists() else {}
     a.out.mkdir(parents=True, exist_ok=True)
     index, failed = {}, []
     for slug, boxer in sorted(ext["boxers"].items()):
         try:
-            c = build(slug, boxer, official, ext["retrieved"])
+            c = build(slug, boxer, official, ext["retrieved"], corrections.get(slug))
         except CareerError as e:
             failed.append((slug, str(e)))
             continue

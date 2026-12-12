@@ -36,3 +36,16 @@
 .bxh-champ-pic{flex:0 0 96px;height:120px}
 .bxh-champ-pic .fh-face.befn-std,.bxh-champ-pic .fh-face.fh-std-empty{width:96px!important;height:120px!important}
 .bxh-champ{min-height:120px}
+/* Champions open their profile (owner, 11 Dec 2026): the cards and names are links, so no underline. */
+a.bxh-champ,.fh-boxing .fh-champ a,.fh-boxing .bxh-others a{color:inherit;text-decoration:none}
+.fh-boxing .fh-champ a:focus-visible,a.bxh-champ:focus-visible{outline:2px solid var(--fh-red);outline-offset:2px}
+/* Action photo tiles for champions (owner, 11 Dec 2026: "we need action shots"); fh-pt from fighters-hub.css. */
+.bxh-champs>.bxh-pt{aspect-ratio:16/10}
+@media (min-width:600px){.bxh-champs>.bxh-pt{aspect-ratio:4/3}}
+@media (min-width:900px){.bxh-champs>.bxh-pt{aspect-ratio:3/4}}
+.bxh-pt.is-und{box-shadow:inset 0 0 0 2px var(--fh-gold)}
+.bxh-pt .fh-kicker{color:var(--fh-gold)}
+.bxh-pt .bxh-belts{margin-top:2px}
+.fh-champ-pic.bxh-champ-act{flex:0 0 52%;align-self:stretch;position:relative;overflow:hidden}
+.fh-champ-pic.bxh-champ-act .fh-act{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.bxh-pt .bxh-belts i{background:var(--fh-gold);color:var(--fh-ink)}

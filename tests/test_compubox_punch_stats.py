@@ -15,6 +15,29 @@ class CompuBoxPunchStats(unittest.TestCase):
         b = cbx.parse("17063", REG["17063"])
         self.assertEqual(b["stats"]["BENAVIDEZ"]["final"]["total"], {"landed": 47, "bodyLanded": 18, "thrown": 134})
 
+    def test_two_digit_years_before_2000(self):
+        b = cbx.parse("bs:aaron-pryor-vs-alexis-arguello-compubox", REG["bs:aaron-pryor-vs-alexis-arguello-compubox"])
+        self.assertEqual(b["date"], "1982-11-12")
+
+    def test_names_keep_mc_capital(self):
+        self.assertEqual(cbx.nice_name("AARON MCKENNA"), "Aaron McKenna")
+        self.assertEqual(cbx.nice_name("JOHN RYDER II"), "John Ryder II")
+
+    def test_dev_site_career_parser(self):
+        spec2 = importlib.util.spec_from_file_location("dev", ROOT / "scripts" / "compubox_dev_career.py")
+        dev = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(dev)
+        home = ('<a href="https://dev.compuboxdata.com/reports/79">CURRENT LB FOR LB (as of 1-2-25)</a>'
+                '<h3>Categorical Leaders</h3><div>PLUS MINUS</div><div>+/-</div><div>NAOYA INOUE</div><div>13.1</div>'
+                '<div>SAUL ALVAREZ</div><div>12.3</div>')
+        report = ('<table><tr><th>Fighter</th><th>+/-</th><th>Punches Lnd/Rd</th></tr>'
+                  '<tr><td>NAOYA INOUE(16)</td><td>+13.1</td><td>16.7</td></tr></table>')
+        d = dev.build(home, {"79": report}, {"naoya inoue": "naoya-inoue"})
+        self.assertEqual(d["reports"][0]["asOf"], "1-2-25")
+        self.assertEqual(d["bySlug"]["naoya-inoue"]["reports"][0]["fightsCounted"], 16)
+        self.assertEqual(d["bySlug"]["naoya-inoue"]["reports"][0]["landedPerRound"], 16.7)
+        self.assertEqual(d["leaders"][0]["rows"][1]["slug"], "canelo-alvarez")
+        self.assertEqual(d["bySlug"]["canelo-alvarez"]["leaderRanks"][0]["rank"], 2)
+
     def test_tampered_round_is_refused(self):
         with self.assertRaises(ValueError):
             cbx.parse("17063", REG["17063"].replace("BENAVIDEZ|9/38", "BENAVIDEZ|10/38", 1))

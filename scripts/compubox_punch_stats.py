@@ -20,6 +20,7 @@ Every bout is checked before it is written and refused if it fails:
   * the round sums equal CompuBox's own Final Punch Stat Report totals;
   * where BEFN has the bout in data/results.json, the winner agrees.
 """
+import datetime
 import argparse, json, re, sys, unicodedata, urllib.request, zlib
 from pathlib import Path
 
@@ -34,17 +35,28 @@ PERMISSION = "Owner holds CompuBox permission (10 Dec 2026)"
 SECTIONS = {"Total Punches Landed / Thrown": "total", "Jab Landed / Thrown": "jabs",
             "Power Punches Landed / Thrown": "power"}
 # BEFN display names for CompuBox spellings, used when the bout is not in BEFN results (profile slugs follow these).
-NAME_ALIASES = {"Saul Alvarez": "Canelo Álvarez"}
+NAME_ALIASES = {"Saul Alvarez": "Canelo Álvarez", "Canelo Alvarez": "Canelo Álvarez"}
 METHODS = "KO|TKO|RTD|UD|MD|SD|D|MDRAW|SDRAW|DQ|NC|TD|PTS"
 
 
 def norm(s):
-    s = unicodedata.normalize("NFKD", s.replace("ł", "l").replace("Ł", "L"))
+    s = unicodedata.normalize("NFKD", s.translate(str.maketrans("łŁıđĐøØ", "lLidDoO")))
     return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+
+def nice_name(name):
+    """CompuBox prints names in capitals: "AARON MCKENNA" -> "Aaron McKenna", "JOHN RYDER II" -> "John Ryder II"."""
+    s = name.title()
+    s = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), s)
+    return re.sub(r"\b(Ii|Iii|Iv)\b", lambda m: m.group(1).upper(), s)
 
 
 def slugify(name):
     return re.sub(r"[^a-z0-9]+", "-", norm(name)).strip("-")
+
+
+def _base(name):  # "JULIO CESAR CHAVEZ JR." -> "julio cesar chavez"
+    return re.sub(r"\s+(jr|jnr|sr)\.?$", "", norm(name).strip())
 
 
 def tokens(name):
@@ -91,7 +103,9 @@ def parse(report_id, text):
     date_m = re.match(r"(\d\d)/(\d\d)/(\d\d) - (.+)", parts[1])
     if not date_m:
         raise ValueError(f"{report_id}: cannot read date line {parts[1]!r}")
-    date = f"20{date_m.group(3)}-{date_m.group(1)}-{date_m.group(2)}"
+    yy = int(date_m.group(3))  # CompuBox prints two-digit years; look-backs reach the 1980s (Pryor-Arguello 11/12/82)
+    century = "19" if yy > (datetime.date.today().year % 100) + 1 else "20"
+    date = f"{century}{date_m.group(3)}-{date_m.group(1)}-{date_m.group(2)}"
     stats, corners, i = {}, [], 2
     while i < len(parts):
         key = SECTIONS.get(parts[i])
@@ -112,9 +126,9 @@ def parse(report_id, text):
                 vals = parts[i + 1:i + 4]; i += 7
                 fin = {}
                 for k, v in zip(("total", "jabs", "power"), vals):
-                    m = re.fullmatch(r"(\d+) \((\d+)\)/(\d+)", v)
+                    m = re.fullmatch(r"(\d+)(?: \((\d+)\))?/(\d+)", v)  # older reports print no body count
                     if not m: raise ValueError(f"{report_id}: cannot read final {v!r}")
-                    fin[k] = {"landed": int(m.group(1)), "bodyLanded": int(m.group(2)), "thrown": int(m.group(3))}
+                    fin[k] = {"landed": int(m.group(1)), "bodyLanded": int(m.group(2)) if m.group(2) else None, "thrown": int(m.group(3))}
                 stats[who]["final"] = fin
             break
         else:
@@ -136,10 +150,11 @@ def parse(report_id, text):
                 raise ValueError(f"{report_id}: {who} round {r+1} jabs+power != total")
     full = {}
     for c, nm in zip(("A", "B"), (head.group(1), head.group(4))):
-        lab = [x for x in corners if norm(nm).endswith(norm(x))]
+        lab = [x for x in corners if _base(nm).endswith(_base(x))]
         if len(lab) != 1: raise ValueError(f"{report_id}: cannot tie {nm!r} to {corners}")
-        full[lab[0]] = NAME_ALIASES.get(nm.title(), nm.title())
-    return {"id": report_id, "winner": [x for x in corners if norm(head.group(1)).endswith(norm(x))][0],
+        full[lab[0]] = NAME_ALIASES.get(nice_name(nm), nice_name(nm))
+    winner = None if head.group(2) in ("D", "MDRAW", "SDRAW", "NC") else [x for x in corners if _base(head.group(1)).endswith(_base(x))][0]
+    return {"id": report_id, "winner": winner,
             "method": head.group(2), "rounds": rounds_fought, "date": date, "location": date_m.group(4),
             "corners": corners, "fullNames": full, "stats": stats}
 
@@ -176,7 +191,7 @@ def boxer_entry(bout, me, opp, names, result):
                 "fight": s["final"]}
     return {"date": bout["date"], "opponent": names[opp], "befnResultId": result["id"] if result else None,
             "compubox": {"method": bout["method"], "roundsFought": bout["rounds"], "location": bout["location"],
-                         "winner": names[bout["winner"]]},
+                         "winner": names[bout["winner"]] if bout["winner"] else None},
             "boxer": side(me), "opponentStats": side(opp),
             "source": source_for(bout["id"])}
 
@@ -199,7 +214,7 @@ def read_register(path):
 
 
 def build(register, out_dir, results):
-    files, refused, unmatched = {}, [], []
+    files, display, refused, unmatched = {}, {}, [], []
     for rid, text in sorted(register.items(), key=lambda kv: (kv[0].startswith("bs:"), kv[0])):
         try:
             bout = parse(rid, text)
@@ -208,15 +223,18 @@ def build(register, out_dir, results):
         result, names = befn_match(bout, results)
         if result is None:
             names = bout["fullNames"]; unmatched.append(rid)
-        elif isinstance(result.get("winner"), int) and result["fighters"][result["winner"]]["name"] != names[bout["winner"]]:
+        elif isinstance(result.get("winner"), int) and bout["winner"] and result["fighters"][result["winner"]]["name"] != names[bout["winner"]]:
             refused.append(f"{rid}: winner differs from BEFN result {result['id']}"); continue
         for me in bout["corners"]:
             opp = [c for c in bout["corners"] if c != me][0]
-            files.setdefault(names[me], []).append(boxer_entry(bout, me, opp, names, result))
+            key = slugify(names[me])  # "Canelo Alvarez" and "Canelo Álvarez" share one file
+            shown = display.get(key)
+            if shown is None or (shown.isascii() and not names[me].isascii()): display[key] = names[me]
+            files.setdefault(key, []).append(boxer_entry(bout, me, opp, names, result))
     out_dir.mkdir(parents=True, exist_ok=True)
-    for name, bouts in sorted(files.items()):
-        doc = {"boxer": name, "source": "CompuBox", "bouts": sorted(bouts, key=lambda b: b["date"], reverse=True)}
-        (out_dir / f"{slugify(name)}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for key, bouts in sorted(files.items()):
+        doc = {"boxer": display[key], "source": "CompuBox", "bouts": sorted(bouts, key=lambda b: b["date"], reverse=True)}
+        (out_dir / f"{key}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return files, refused, unmatched
 
 
