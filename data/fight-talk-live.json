@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-12T05:21:15.502Z",
-  "checkedAt": "2026-12-12T03:46:52.317Z",
-  "updatedAt": "2026-12-12T03:38:00.759497Z",
+  "attemptedAt": "2026-12-12T19:41:53.010Z",
+  "checkedAt": "2026-12-12T19:41:53.010Z",
+  "updatedAt": "2026-12-12T19:38:18.902Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 0,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
-      "state": "not-scheduled",
-      "checked": 0,
+      "state": "connected",
+      "checked": 6,
       "failed": 0,
-      "configured": 0,
-      "message": "0 of 0 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 10,
+      "configured": 27,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 17,
+      "configured": 43,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -54,21 +54,214 @@
   "failures": [],
   "rollingScan": {
     "directoryEntries": 450,
-    "scheduledEntries": 30,
-    "batchIndex": 5,
+    "scheduledEntries": 84,
+    "batchIndex": 0,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "X": 10,
-      "Instagram": 17,
-      "Threads": 3
+      "Instagram": 43,
+      "Bluesky": 6,
+      "X": 27,
+      "Threads": 8
     },
-    "directlyChecked": 0,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n4intpsnhc22",
+      "cid": "bafyreied3v66beh3urilkvsssmkacevwlgmkdszipnln6q2zkzscvykwra",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Jack Wannan",
+      "handle": "@jackwannan.bsky.social",
+      "role": "commentator",
+      "quote": "It's great when people get turned down by WWE or another company and that gives them a hunger to work harder. But also the amount of exploitatioin that exists in wrestling has me thinking. It's totally respectable to go in the opposite direction too. Safe travels to Izzy",
+      "postedAt": "2026-12-12T19:38:18.902Z",
+      "date": "13 Dec 2026",
+      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n4intpsnhc22",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
+      "engagement": {
+        "likes": 2,
+        "comments": 1,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n4intpsil222",
+      "cid": "bafyreibyefxz7coquch5wscjr44dtrczo3zohsg3j7n3bjpdybdthqekmq",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Jack Wannan",
+      "handle": "@jackwannan.bsky.social",
+      "role": "commentator",
+      "quote": "Izzy Moreno dipping on wrestling after finding out WWE wasn't calling is understandable. Wrestling is an industry that pays little and breaks down the body. I'm not going to blame someone for wanting to do something else with their life once they realized the path they wanted wasn't available.",
+      "postedAt": "2026-12-12T19:38:18.901Z",
+      "date": "13 Dec 2026",
+      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n4intpsil222",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
+      "engagement": {
+        "likes": 2,
+        "comments": 1,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4il3j35yc2b",
+      "cid": "bafyreigqrfcvsczl5qwryk54jhknu3c2kxuyaxdth3on3ibbnls5jiitim",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Dmitry Bivol vs Callum Smith Scorecard #boxing #boxingnews",
+      "postedAt": "2026-12-12T18:48:58Z",
+      "date": "13 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n4il3j35yc2b",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n4iiiy754s22",
+      "cid": "bafyreidi43at67ixwf7bki6jifuwkh66zxmcgyguqzx644fpeqswydzcfi",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Jack Wannan",
+      "handle": "@jackwannan.bsky.social",
+      "role": "commentator",
+      "quote": "\"GMC Fight Pass\"",
+      "postedAt": "2026-12-12T18:02:49.891Z",
+      "date": "13 Dec 2026",
+      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n4iiiy754s22",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
+      "engagement": {
+        "likes": 2,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4ib6q5h7n24",
+      "cid": "bafyreigshgiajupzyr7k5v2ji5kckgjm7hoiv2rjkfgcobxtppdrliculq",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Dmitry Bivol vs Callum Smith Live Results #boxing #boxingnews",
+      "postedAt": "2026-12-12T15:51:49Z",
+      "date": "13 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n4ib6q5h7n24",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n4hibdn3vc26",
+      "cid": "bafyreie2lej5ue7itmwuyx7xkxmmhtcb4whu4vkt4aolgchw76kh7um4xy",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Dan Rafael",
+      "handle": "@danrafael1.bsky.social",
+      "role": "commentator",
+      "quote": "Heavyweight contender Martin Bakole blows away Deontay Wilder in brutal 3rd-round KO + more from the #FuryJoshua undercard. Read my story & sign up for my #boxing newsletter: danrafael.substack.com/p/martin-bak... #WilderBakole",
+      "postedAt": "2026-12-12T08:25:53.713Z",
+      "date": "12 Dec 2026",
+      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n4hibdn3vc26",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n4hbll3l6s2r",
+      "cid": "bafyreib2v4woqc42qai2rfnt3zva7gepmliqpejajpsil4rj6zphakbqmy",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Dan Rafael",
+      "handle": "@danrafael1.bsky.social",
+      "role": "commentator",
+      "quote": "#Boxing Notes: Erislandy Lara fine being on road for 160 defense vs. Tim Tszyu; Bam on failure of Inoue deal; #NakataniCardenas, #AdamsHadribeaj for interim belts; Zuffa lays out early '27 sked; Quick hits; Show & tell. Read/sign up for my newsletter danrafael.substack.com/p/notebook-l... #LaraTszyu",
+      "postedAt": "2026-12-12T06:26:20.878Z",
+      "date": "12 Dec 2026",
+      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n4hbll3l6s2r",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4gzm4m3lu2g",
+      "cid": "bafyreifvyv2lmauwbdtzvgcse2kogv3odfdvqu7lvfwjlpxv73zxfttbtu",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Anthony Joshua Calls Max Kellerman a ‘Hater’ Live on Netflix #boxing #boxingnews",
+      "postedAt": "2026-12-12T04:03:29Z",
+      "date": "12 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n4gzm4m3lu2g",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4gy6nk7v22b",
       "cid": "bafyreifs3aee63zzhe2luonnaltj3wgh3d3jlrqh5fvzxdo65wrcbz7enu",
@@ -190,6 +383,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n4gs5ltzss27",
+      "cid": "bafyreiaqiuzf7z42bjkj3gtajvp4ihbxgbivxy62u2o7xdt5n5p3psvm7m",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Dan Rafael",
+      "handle": "@danrafael1.bsky.social",
+      "role": "commentator",
+      "quote": "We will be live on YouTube shortly after #FuryJoshua so make sure to join us! www.youtube.com/watch?v=Sw1g... #boxing",
+      "postedAt": "2026-12-12T01:50:05.790Z",
+      "date": "12 Dec 2026",
+      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n4gs5ltzss27",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
+      "engagement": {
+        "likes": 2,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n4gr73xlzb26",
       "cid": "bafyreiblkolbs72afqudcbfx7kcst6ytixjvqvvoxpk4zp4lnddgwroup4",
       "platform": "Bluesky",
@@ -211,6 +428,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-12T03:46:52.317Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n4glkkorlc2z",
+      "cid": "bafyreifu7g7y2xjsooiwkhyc6coths4ht3ii4rzjajn5hcdtxtseb62ery",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "Jack Wannan",
+      "handle": "@jackwannan.bsky.social",
+      "role": "commentator",
+      "quote": "*watching the worst fight you’ve ever seen*\n\nKellerman: man this is like ali/frazier if you think about it",
+      "postedAt": "2026-12-11T23:52:04.584Z",
+      "date": "12 Dec 2026",
+      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n4glkkorlc2z",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
+      "engagement": {
+        "likes": 4,
+        "comments": 1,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -283,6 +524,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-12T03:46:52.317Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4gfsw2gnr2j",
+      "cid": "bafyreicp3d3ihsmlipsoenwyufunkfirbqzq732ec5qn6zfbn4ymbfrk3a",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Tyson Fury vs Anthony Joshua Live Scorecard #boxing #boxingnews",
+      "postedAt": "2026-12-11T22:09:22Z",
+      "date": "12 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n4gfsw2gnr2j",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -430,6 +695,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n4g4uvyby22g",
+      "cid": "bafyreic44vzm33esk764recxmsarvboxvh4ft5m7ji25nvdj3oixmryynm",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Dan Rafael",
+      "handle": "@danrafael1.bsky.social",
+      "role": "commentator",
+      "quote": "#FuryJoshua is the big fight tonight but there are also 3 quality shows on Saturday on a regular DAZN sub: #BivolSmith for the lineal/unified 175 title & #LaraTszyu 160 title bout & #SoroLiddard event in Monaco. Can subscribe here: dazn.com/danrafael #boxing",
+      "postedAt": "2026-12-11T19:29:25.843Z",
+      "date": "12 Dec 2026",
+      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n4g4uvyby22g",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4g3wjujqp2h",
       "cid": "bafyreiaodugbzo2w4cnijy43upgwjzmr3uytakfo4xqqzfqfhxurmiw7sm",
       "platform": "Bluesky",
@@ -451,6 +740,30 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-12T03:46:52.317Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4g3wjw7kr2f",
+      "cid": "bafyreiaodugbzo2w4cnijy43upgwjzmr3uytakfo4xqqzfqfhxurmiw7sm",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Moses Jolly vs Igor Adiel Macedo Live Scorecard #boxing #boxingnews",
+      "postedAt": "2026-12-11T19:12:26Z",
+      "date": "12 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n4g3wjw7kr2f",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -550,6 +863,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4fs2kv4kp2c",
+      "cid": "bafyreidjp3w4uyuara6rvoau42gcylsolrwrastllhwld6tavtv54xjvny",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Hayato Tsutsumi vs Victor Pasillas Live Scorecard #boxing #boxingnews",
+      "postedAt": "2026-12-11T16:15:44Z",
+      "date": "12 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n4fs2kv4kp2c",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n4fi5l7l4w2f",
       "cid": "bafyreihw6n5btdciuicmfwicxbhgxhdbmzfpo3ibfiao5tndp6ysumvdtu",
       "platform": "Bluesky",
@@ -571,6 +908,54 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-12T03:46:52.317Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4fi5kmkqj2f",
+      "cid": "bafyreihw6n5btdciuicmfwicxbhgxhdbmzfpo3ibfiao5tndp6ysumvdtu",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Cruiserweight Who Dropped Tyson Fury Warns AJ Over Rough Tactics #boxing #boxingnews",
+      "postedAt": "2026-12-11T13:18:27Z",
+      "date": "12 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n4fi5kmkqj2f",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4f6bpc4p62c",
+      "cid": "bafyreiafyr27s6q2kvkxhfokaw2o3ca6glokoeany2xanetw2n6ulpfboi",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Phil Jay [World Boxing News]",
+      "handle": "@philjwbn.bsky.social",
+      "role": "commentator",
+      "quote": "Justis Huni Punishes TKV on Fury vs AJ’s ‘Show Before the Show’ #boxing #boxingnews",
+      "postedAt": "2026-12-11T10:21:48Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n4f6bpc4p62c",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -598,6 +983,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n4f4glbwdc2v",
+      "cid": "bafyreie7d6snyctxauhd2h7m47vo46wj5e2bx3v3mpmosszykgx64lcgbe",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "Dan Rafael",
+      "handle": "@danrafael1.bsky.social",
+      "role": "commentator",
+      "quote": "At long last, heavyweight stars Tyson Fury, Anthony Joshua meet for pride & country; biggest fight in British history, a decade in the making, is finally here & former champions predict KO wins. Read & make sure to sign up for my #boxing newsletter: danrafael.substack.com/p/at-long-la... #FuryJoshua",
+      "postedAt": "2026-12-11T09:48:45.128Z",
+      "date": "11 Dec 2026",
+      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n4f4glbwdc2v",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 1
+      },
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n4eghnly5k2y",
       "cid": "bafyreigkk7xvb6jds4x7qp6jnkk5zzbxocouco2r3o74d2xqgazmseheia",
       "platform": "Bluesky",
@@ -614,11 +1023,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
       "engagement": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -686,11 +1095,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
       "engagement": {
-        "likes": 1,
+        "likes": 3,
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -786,7 +1195,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -906,31 +1315,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4cz2aiqip2b",
-      "cid": "bafyreif7tyjgl6uedp6ltppy24b23py7mcm575rrbfqnwr3lvbgxmbxaoq",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "Hasna Tebsi: From Street Assault to Two Boxing Championships #boxing #boxingnews",
-      "postedAt": "2026-12-10T13:42:50Z",
-      "date": "11 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n4cz2aiqip2b",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -982,30 +1367,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4cp5zvlff2z",
-      "cid": "bafyreiahpabmeswum6bsr4bxsefzqobdxexf23uvrqoaztgqi43ticn7lm",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "Ryan Garcia vs Teofimo Lopez Is On, but Unification Is a Mess #boxing #boxingnews",
-      "postedAt": "2026-12-10T10:46:00Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n4cp5zvlff2z",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n4c3kgrbmk2o",
       "cid": "bafyreighug5hwxisltg75rwtdedgg4fdp7zv2nsnxgeu365c3qsifuxpjm",
       "platform": "Bluesky",
@@ -1026,7 +1387,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1050,7 +1411,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1074,31 +1435,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4b5q7clnc2o",
-      "cid": "bafyreicgaf546aa3flbruwlurwvvxy6e6febzbunif7mvjp7yxmdaoqwgm",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "If Fury vs Joshua Being Gifted a World Title Wasn’t Bad Enough… #boxing #boxingnews",
-      "postedAt": "2026-12-09T20:01:22Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n4b5q7clnc2o",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1122,7 +1459,7 @@
         "comments": 1,
         "shares": 1
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1170,55 +1507,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4attvdnbh2k",
-      "cid": "bafyreid34ytfwsalhoz66nuxfycwcbg536olgtgoldutqmykyrv3ab74kq",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "Deontay Wilder Staring at Fourth KO Loss Against Man Mountain #boxing #boxingnews",
-      "postedAt": "2026-12-09T17:04:29Z",
-      "date": "10 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n4attvdnbh2k",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n4aa2csvrv25",
-      "cid": "bafyreieupumxcduti3jo4ewkwd5rqcqubvyz6mgqxwxzecdcttleuojnr4",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "Floyd Mayweather Instagram Hack: Posts Wiped, Everyone Unfollowed #boxing #boxingnews",
-      "postedAt": "2026-12-09T11:10:09Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n4aa2csvrv25",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1242,31 +1531,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n47bqddcnc2z",
-      "cid": "bafyreiccm4ojqvjjluiyf6djqaz6hqc4t5ybjavrh2j4bi6aa2dsg32t3i",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Dan Rafael",
-      "handle": "@danrafael1.bsky.social",
-      "role": "commentator",
-      "quote": "THE free #boxing schedule is updated as it is daily. Check it out & also take a few seconds & sign up for my newsletter & a new sked will hit your inbox each Tuesday: danrafael.substack.com/p/the-update...\n#FuryJoshua #WilderBakole #LaraTszyu #BivolSmith #HaneyParo #CacaceBall #MillerYoka",
-      "postedAt": "2026-12-09T02:07:42.609Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n47bqddcnc2z",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1342,150 +1607,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n46sxarkr22f",
-      "cid": "bafyreiamumgtcizmuodq5kal2vq4pqoxflzogpjr5v2citonc4bagdgd4y",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Dan Rafael",
-      "handle": "@danrafael1.bsky.social",
-      "role": "commentator",
-      "quote": "BREAKING: It is official and as expected: Eddie Hearn announces that Shakur Stevenson has signed a multi-fight deal with Matchroom Boxing. HUGE signing. #boxing",
-      "postedAt": "2026-12-08T21:43:08.684Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n46sxarkr22f",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
-      "engagement": {
-        "likes": 7,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n46onziodw2i",
-      "cid": "bafyreigh5dv7csec3pqwv7736lafxikfi3bn4f75ngnxhp5ikuyziqob3u",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "45-0: Mayweather Did it vs Canelo, No. 78 Boxer Beats 16-Loss Foe #boxing #boxingnews",
-      "postedAt": "2026-12-08T20:26:24Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n46onziodw2i",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n46hdh65ds2f",
-      "cid": "bafyreiewsvdrmfuisvghndxtxr2zknocwzm7q4gm7zscwrprutd6yzleq4",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Dan Rafael",
-      "handle": "@danrafael1.bsky.social",
-      "role": "commentator",
-      "quote": "Class of 2027 Part 2: How I voted for the International Boxing Hall of Fame in the categories for modern men & women, who else I considered & photos of my final ballots. Read & sign up for my #boxing newsletter: danrafael.substack.com/p/class-of-2...",
-      "postedAt": "2026-12-08T18:15:13.139Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n46hdh65ds2f",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n46erfzch32j",
-      "cid": "bafyreifnefbd7dcpzjd23pc2nuuxyatqeeywnhgspeyak6advexjtuw3da",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "Tyson Fury vs Anthony Joshua: The Inevitable 20th Knockdown #boxing #boxingnews",
-      "postedAt": "2026-12-08T17:29:20Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n46erfzch32j",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:awkln6xh4u5zzpsjngsu6xrr/app.bsky.feed.post/3n462vhd7zd2k",
-      "cid": "bafyreifybefobjtfk4hgyzszpdwjchabxsmjr2arbeeh422vas5c6tcpui",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Phil Jay [World Boxing News]",
-      "handle": "@philjwbn.bsky.social",
-      "role": "commentator",
-      "quote": "13-0 KO Artist Takes Aim at Conor Benn Over His Father’s Name #boxing #boxingnews",
-      "postedAt": "2026-12-08T14:32:38Z",
-      "date": "9 Dec 2026",
-      "url": "https://bsky.app/profile/philjwbn.bsky.social/post/3n462vhd7zd2k",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:awkln6xh4u5zzpsjngsu6xrr/bafkreibkfgej7hithfc3tqdfjpvj6vorttlbjmhtnvh2h3btmrx3ktw3m4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:awkln6xh4u5zzpsjngsu6xrr",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n443bm3pss2w",
-      "cid": "bafyreidwkybgxl6bvy3r676ykxstiff62cszjbxrv6cnnbkzgq2vvzawiq",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Dan Rafael",
-      "handle": "@danrafael1.bsky.social",
-      "role": "commentator",
-      "quote": "Class of 2027 Part 1: How I voted for the International Boxing HOF. Read about my picks & see my ballots in 3 of the 5 categories I voted in -- non-participants, observers, old-timers -- and sign up for my #boxing newsletter: danrafael.substack.com/p/class-of-2...",
-      "postedAt": "2026-12-07T19:34:06.813Z",
-      "date": "8 Dec 2026",
-      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n443bm3pss2w",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
-      "engagement": {
-        "likes": 2,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:xnqusxspoktnv66raetv2vl2/app.bsky.feed.post/3n43uiskxrf2s",
       "cid": "bafyreigz4fo47mfxudeolcnlw6reycxhhav3fm5zoncgag65z5rzlmu3ba",
       "platform": "Bluesky",
@@ -1510,54 +1631,6 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
-      "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n42elsoiwk24",
-      "cid": "bafyreibai4hy6vmyjs7eulqk46nyozp6gu53wh7ax2ixvorklyfyfekjy4",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "Dan Rafael",
-      "handle": "@danrafael1.bsky.social",
-      "role": "commentator",
-      "quote": "New podcast! Plenty of throughts and recaps of #BenavidezCieslak PPV, #WalkerRocha, #AzimValenzuela, #McKennaAleksejevs + news of the week! www.spreaker.com/episode/davi... #boxing",
-      "postedAt": "2026-12-07T03:15:33.465Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/danrafael1.bsky.social/post/3n42elsoiwk24",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:ukajoiyhrbbiiu7qpcz43aha/bafkreifun33dacusv726vgtqm3jhyo44mqkzgax2esadqlh67jcvwz5hga",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:ukajoiyhrbbiiu7qpcz43aha",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n3zde4bkr22i",
-      "cid": "bafyreidvzns5fsdyzgpf4j7ll7exx6cqiclsikrx7kyiankxtoxkzzqff4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Jack Wannan",
-      "handle": "@jackwannan.bsky.social",
-      "role": "commentator",
-      "quote": "do i really want to watch this israel adesanya fight which ended the exact same dreadful way pretty much anyone couldve predicted it would?",
-      "postedAt": "2026-12-06T17:20:41.611Z",
-      "date": "7 Dec 2026",
-      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n3zde4bkr22i",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
-      "engagement": {
-        "likes": 0,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
       "id": "at://did:plc:hcmbgghovywmodgfcjdfc36s/app.bsky.feed.post/3n3x6iwhhx32w",
       "cid": "bafyreiczvknhxf2fehswx4i4udwigbx3gr45rsam2adpv67ckgqw72sjvu",
       "platform": "Bluesky",
@@ -1578,7 +1651,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1602,7 +1675,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1626,7 +1699,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1650,31 +1723,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n3wyamhkhs2w",
-      "cid": "bafyreifhimo5clmksncvio7ozvckodxiis2zqg63pigdzaykdy2jxdjkoy",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Jack Wannan",
-      "handle": "@jackwannan.bsky.social",
-      "role": "commentator",
-      "quote": "ufc running a show in active warzone saudi arabia wasnt a problem… until a tape delay meant that people couldnt gamble on the show. you find yourself with strange bedfellows when opposing things like blood money sometimes",
-      "postedAt": "2026-12-05T18:56:33.730Z",
-      "date": "6 Dec 2026",
-      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n3wyamhkhs2w",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
-      "engagement": {
-        "likes": 5,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1698,7 +1747,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1722,7 +1771,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1746,7 +1795,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1770,31 +1819,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n3vi23hjgk26",
-      "cid": "bafyreiezpw7s7hbfz6cb6i4n5u67c44by7rjxymo2rakgwbrehrxdnvpkm",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Jack Wannan",
-      "handle": "@jackwannan.bsky.social",
-      "role": "commentator",
-      "quote": "RIP to Triller. At one point a connector and even promoter for a deep bag of alternative wrestling, and to a lesser extent boxing and MMA. Died a slow death everyone saw coming via court battles and missed payments. Your structure was too good to be true after all 🕊️",
-      "postedAt": "2026-12-05T04:33:54.968Z",
-      "date": "5 Dec 2026",
-      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n3vi23hjgk26",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
-      "engagement": {
-        "likes": 3,
-        "comments": 1,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-09T01:03:54.251Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1818,7 +1843,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1843,30 +1868,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-11T10:38:48.889Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n3p5226bf22i",
-      "cid": "bafyreid3ay3zvcrkgsblmxxt7kesae6m3ym6n7q7gulcwdmggqhlyrnugq",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "Jack Wannan",
-      "handle": "@jackwannan.bsky.social",
-      "role": "commentator",
-      "quote": "Rumor mill saying something might happen to the Adesanya/Magomedov fight set for this Saturday. Seems like we'll know by EOD....",
-      "postedAt": "2026-12-02T16:01:04.028Z",
-      "date": "3 Dec 2026",
-      "url": "https://bsky.app/profile/jackwannan.bsky.social/post/3n3p5226bf22i",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:u6b6v2jhqpe6hfezjffq7zrh/bafkreieqcjv6rcvaozy2eikgm52rql3rmtpyj4w5l7r3hhbvmm65zyiks4",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:u6b6v2jhqpe6hfezjffq7zrh",
-      "engagement": {
-        "likes": 1,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-03T20:20:52.837Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1914,7 +1915,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-11T05:12:02.705Z",
+      "engagementCheckedAt": "2026-12-12T19:41:53.010Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
