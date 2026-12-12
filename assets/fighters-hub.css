@@ -395,7 +395,9 @@ html:has(.sh:not(.is-away)) .fh-jump{top:52px}
 .fh-fbrail{gap:10px}
 .fh-fbcard{position:relative;flex:0 0 140px;height:252px;border-radius:12px;overflow:hidden;background:#14181c;color:#fff!important;display:flex;flex-direction:column;scroll-snap-align:start}
 .fh-fbpic{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-end;background:linear-gradient(180deg,#303437 0%,#14181c 100%)}
-.fh-fbpic .fh-fb{height:100%;width:auto;max-width:none;display:block}
+/* Full-body cut-outs are cropped tight at the head, so leave headroom above them (owner, 11 Dec 2026: heads sat
+   "close to the top"). */
+.fh-fbpic .fh-fb{height:calc(100% - 20px);width:auto;max-width:none;display:block}
 .fh-fbpic .fh-fb-head{width:132px;height:150px}
 .fh-fbnum{position:absolute;top:8px;right:10px;display:flex;flex-direction:column;align-items:flex-end;line-height:1}
 .fh-fbnum b{font:700 26px/1 Oswald,sans-serif;color:#fff}
@@ -417,6 +419,7 @@ html:has(.sh:not(.is-away)) .fh-jump{top:52px}
  .fh-rail.fh-fbrail{overflow-x:auto;flex-wrap:nowrap;padding:0 0 6px;scroll-snap-type:x proximity}
  .fh-fbcard{flex-basis:160px;height:280px}
  .fh-fbcard.is-champ{flex-basis:170px;height:320px}
+ .fh-fbpic .fh-fb,.fh-pt-pic .fh-fb{height:calc(100% - 24px)}
  [id^="fh-s-"]{scroll-margin-top:130px}
 }
 @media (max-width:899px){.fh-pulse:has(>.fh-more[hidden])>.fh-tile:nth-child(n+3){display:none}}
@@ -433,7 +436,7 @@ html:has(.sh:not(.is-away)) .fh-jump{top:52px}
 .fh-pt-pic{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
 .fh-pt-pic .fh-act{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 .fh-pt.is-cut .fh-pt-pic{background:linear-gradient(180deg,#303437 0%,#14181c 100%)}
-.fh-pt-pic .fh-fb{height:100%;width:auto;max-width:none;display:block}
+.fh-pt-pic .fh-fb{height:calc(100% - 20px);width:auto;max-width:none;display:block}
 .fh-pt-pic img.fh-pt-head{width:100%!important;height:auto!important}
 .fh-pt-top{position:absolute;top:8px;right:10px;text-align:right;line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .fh-pt-top b{display:block;font:700 26px/1 Oswald,sans-serif;color:#fff}
