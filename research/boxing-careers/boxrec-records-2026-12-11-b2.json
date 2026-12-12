@@ -1,0 +1,4958 @@
+{
+ "source": "BoxRec (boxrec.com), box-pro record per boxer",
+ "format": "boxrec",
+ "kind": "record-keeper",
+ "url": "https://boxrec.com/en/box-pro/{id}",
+ "retrieved": "2026-12-11",
+ "permission": "Owner says (10 Dec 2026) he has BoxRec's permission to use its data. Read signed in to the owner's account in his Chrome.",
+ "columns": [
+  "date",
+  "opponent",
+  "result-method",
+  "round reached / scheduled"
+ ],
+ "how": "Why compact: BoxRec is read in the owner's own signed-in Chrome (owner's permission, 10 Dec 2026), and only a little text can leave the browser per step. So the browser compares each BoxRec row with the boxer's Wikipedia row and sends back, per boxer, \"#slug|boxrecId|height|reach|stance|BoxRec bouts|Wikipedia bouts|=<Wikipedia bout numbers where BoxRec agreed on date, opponent, result-method and round/scheduled>\" then \"~<bout number>:<BoxRec's opponent name>\" for rows that agree on everything but the opponent's spelling, then every other BoxRec row that did not agree, in full (\"date|opponent|W-UD|12/12\"). Agreeing rows are rebuilt here from the Wikipedia row (same normalisation as the browser), so the output holds every BoxRec row; opponents in agreeing rows are in the spelling both sources share. ",
+ "tape": {
+  "adam-kownacki": {
+   "height": "6′ 3″ / 191cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "adrien-broner": {
+   "height": "5′ 6″ / 168cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "alberto-puello": {
+   "height": "5′ 9½″ / 177cm",
+   "reach": "",
+   "stance": "southpaw"
+  },
+  "alexander-povetkin": {
+   "height": "6′ 2″ / 188cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "amanda-serrano": {
+   "height": "5′ 5½″ / 166cm",
+   "reach": "",
+   "stance": "southpaw"
+  },
+  "andy-cruz": {
+   "height": "5′ 9″ / 175cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "anthony-yarde": {
+   "height": "6′ 0″ / 183cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "artur-beterbiev": {
+   "height": "5′ 11½″ / 182cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "badou-jack": {
+   "height": "6′ 1″ / 185cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "billy-joe-saunders": {
+   "height": "5′ 11″ / 180cm",
+   "reach": "",
+   "stance": "southpaw"
+  },
+  "brandon-figueroa": {
+   "height": "5′ 9″ / 175cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "caleb-plant": {
+   "height": "6′ 1″ / 185cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "chantelle-cameron": {
+   "height": "5′ 8″ / 173cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "charles-martin": {
+   "height": "6′ 5″ / 196cm",
+   "reach": "",
+   "stance": "southpaw"
+  },
+  "claressa-shields": {
+   "height": "5′ 9″ / 175cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "danny-garcia": {
+   "height": "",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "david-avanesyan": {
+   "height": "5′ 8″ / 173cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "david-haye": {
+   "height": "6′ 3″ / 191cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "david-lemieux": {
+   "height": "5′ 9½″ / 177cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "demetrius-andrade": {
+   "height": "6′ 0″ / 183cm",
+   "reach": "",
+   "stance": "southpaw"
+  },
+  "derek-chisora": {
+   "height": "6′ 1½″ / 187cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "diego-pacheco": {
+   "height": "6′ 4″ / 193cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "dillian-whyte": {
+   "height": "6′ 4″ / 193cm",
+   "reach": "",
+   "stance": "orthodox"
+  },
+  "dominic-breazeale": {
+   "height": "6′ 7″ / 201cm",
+   "reach": "",
+   "stance": "orthodox"
+  }
+ },
+ "problems": {},
+ "boxers": {
+  "adam-kownacki": {
+   "boxrecId": 512994,
+   "rows": [
+    [
+     "2026-11-21",
+     "Ezequiel Osvaldo Maderna",
+     "W-RTD",
+     "5/12"
+    ],
+    [
+     "2024-03-02",
+     "Kacper Meyna",
+     "L-TKO",
+     "1/10"
+    ],
+    [
+     "2023-06-24",
+     "Joe Cusumano",
+     "NC-ND",
+     "8/10"
+    ],
+    [
+     "2022-07-30",
+     "Ali Eren Demirezen",
+     "L-UD",
+     "10/10"
+    ],
+    [
+     "2021-10-09",
+     "Robert Helenius",
+     "L-TKO",
+     "6/12"
+    ],
+    [
+     "2020-03-07",
+     "Robert Helenius",
+     "L-TKO",
+     "4/12"
+    ],
+    [
+     "2019-08-03",
+     "Chris Arreola",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2019-01-26",
+     "Gerald Washington",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2018-09-08",
+     "Charles Martin",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2018-01-20",
+     "Iago Kiladze",
+     "W-KO",
+     "6/10"
+    ],
+    [
+     "2017-07-15",
+     "Artur Szpilka",
+     "W-TKO",
+     "4/10"
+    ],
+    [
+     "2017-01-14",
+     "Joshua Tufte",
+     "W-TKO",
+     "2/8"
+    ],
+    [
+     "2016-06-25",
+     "Jesse Barboza",
+     "W-TKO",
+     "3/6"
+    ],
+    [
+     "2016-01-16",
+     "Danny Kelly",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2015-10-10",
+     "Rodney Hernandez",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2015-08-01",
+     "Maurenzo Smith",
+     "W-KO",
+     "2/8"
+    ],
+    [
+     "2015-05-29",
+     "Ytalo Perea",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2015-04-25",
+     "Randy Easton",
+     "W-KO",
+     "1/6"
+    ],
+    [
+     "2014-11-01",
+     "Terrell Jamal Woods",
+     "W-TKO",
+     "4/8"
+    ],
+    [
+     "2014-08-02",
+     "Charles Ellis",
+     "W-TKO",
+     "5/6"
+    ],
+    [
+     "2014-03-29",
+     "Excell Holmes",
+     "W-TKO",
+     "2/4"
+    ],
+    [
+     "2013-04-20",
+     "Calbert Lewis",
+     "W-TKO",
+     "2/4"
+    ],
+    [
+     "2010-07-16",
+     "Damon Clement",
+     "W-KO",
+     "2/4"
+    ],
+    [
+     "2010-05-22",
+     "Yohan Banks",
+     "W-KO",
+     "4/4"
+    ],
+    [
+     "2010-04-02",
+     "Tyyab Beale",
+     "W-TKO",
+     "2/4"
+    ],
+    [
+     "2009-10-30",
+     "Carossee Auponte",
+     "W-TKO",
+     "1/4"
+    ]
+   ]
+  },
+  "adrien-broner": {
+   "boxrecId": 455859,
+   "rows": [
+    [
+     "2024-06-07",
+     "Blair Cobbs",
+     "L-UD",
+     "10/10"
+    ],
+    [
+     "2023-06-09",
+     "Bill Hutchinson",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2021-02-20",
+     "Jovanie Santiago",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2019-01-19",
+     "Manny Pacquiao",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2018-04-21",
+     "Jessie Vargas",
+     "D-MD",
+     "12/12"
+    ],
+    [
+     "2017-07-29",
+     "Mikey Garcia",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2017-02-18",
+     "Adrian Granados",
+     "W-SD",
+     "10/10"
+    ],
+    [
+     "2016-04-01",
+     "Ashley Theophane",
+     "W-TKO",
+     "9/12"
+    ],
+    [
+     "2015-10-03",
+     "Khabib Allakhverdiev",
+     "W-TKO",
+     "12/12"
+    ],
+    [
+     "2015-06-20",
+     "Shawn Porter",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2015-03-07",
+     "John Molina Jr",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2014-09-06",
+     "Emanuel Taylor",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2014-05-03",
+     "Carlos Molina",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2013-12-14",
+     "Marcos Maidana",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2013-06-22",
+     "Paul Malignaggi",
+     "W-SD",
+     "12/12"
+    ],
+    [
+     "2013-02-16",
+     "Gavin Rees",
+     "W-TKO",
+     "5/12"
+    ],
+    [
+     "2012-11-17",
+     "Antonio DeMarco",
+     "W-TKO",
+     "8/12"
+    ],
+    [
+     "2012-07-21",
+     "Vicente Escobedo",
+     "W-TKO",
+     "5/12"
+    ],
+    [
+     "2012-02-25",
+     "Eloy Perez",
+     "W-TKO",
+     "4/12"
+    ],
+    [
+     "2011-11-26",
+     "Vicente Martin Rodriguez",
+     "W-KO",
+     "3/12"
+    ],
+    [
+     "2011-06-18",
+     "Jason Litzau",
+     "W-TKO",
+     "1/10"
+    ],
+    [
+     "2011-03-05",
+     "Daniel Ponce De Leon",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2011-01-15",
+     "John Revish",
+     "W-RTD",
+     "1/8"
+    ],
+    [
+     "2010-11-06",
+     "Ilido Julio",
+     "W-TKO",
+     "1/8"
+    ],
+    [
+     "2010-09-04",
+     "Guillermo Sanchez",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2010-06-19",
+     "Carlos Claudio",
+     "W-RTD",
+     "6/10"
+    ],
+    [
+     "2010-05-14",
+     "Rafael Lora",
+     "W-TKO",
+     "1/10"
+    ],
+    [
+     "2010-01-23",
+     "Roberto Acevedo-Santiago",
+     "W-TKO",
+     "4/6"
+    ],
+    [
+     "2009-11-28",
+     "Tommy Atencio",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2009-09-05",
+     "Henry White Jr",
+     "W-KO",
+     "3/6"
+    ],
+    [
+     "2009-08-22",
+     "Edgar Portillo",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2009-06-27",
+     "William Kickett",
+     "W-KO",
+     "6/8"
+    ],
+    [
+     "2009-05-08",
+     "Fernando Quintero",
+     "W-MD",
+     "8/8"
+    ],
+    [
+     "2009-04-04",
+     "Angel Rodriguez",
+     "W-TKO",
+     "4/6"
+    ],
+    [
+     "2009-03-14",
+     "Eric Ricker",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2009-01-24",
+     "Luis Alfredo Lugo",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2008-12-27",
+     "Eric Ricker",
+     "NC-NC",
+     "2/4"
+    ],
+    [
+     "2008-12-06",
+     "Scott Furney",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2008-11-22",
+     "Terrance Jett",
+     "W-TKO",
+     "6/6"
+    ],
+    [
+     "2008-09-27",
+     "Ramon Flores",
+     "W-TKO",
+     "1/4"
+    ],
+    [
+     "2008-08-30",
+     "David Warren Huffman",
+     "W-TKO",
+     "1/4"
+    ],
+    [
+     "2008-05-31",
+     "Allante Davis",
+     "W-KO",
+     "1/4"
+    ]
+   ]
+  },
+  "alberto-puello": {
+   "boxrecId": 713680,
+   "rows": [
+    [
+     "2026-10-24",
+     "Dalton Smith",
+     "L-SD",
+     "12/12"
+    ],
+    [
+     "2026-07-18",
+     "Miguel Angel Bolano",
+     "W-TKO",
+     "4/10"
+    ],
+    [
+     "2025-07-12",
+     "Subriel Matias",
+     "L-MD",
+     "12/12"
+    ],
+    [
+     "2025-03-01",
+     "Sandor Martin",
+     "W-SD",
+     "12/12"
+    ],
+    [
+     "2024-06-15",
+     "Gary Antuanne Russell",
+     "W-SD",
+     "12/12"
+    ],
+    [
+     "2023-12-16",
+     "Ector Madera",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2022-08-20",
+     "Botirzhon Akhmedov",
+     "W-SD",
+     "12/12"
+    ],
+    [
+     "2021-12-18",
+     "Ve Shawn Owens",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2021-07-21",
+     "Jesus Antonio Rubio",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2020-12-17",
+     "Cristian Rafael Coria",
+     "W-KO",
+     "6/12"
+    ],
+    [
+     "2019-07-27",
+     "Jonathan Alonso",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2018-11-10",
+     "David Bency",
+     "W-TKO",
+     "3/10"
+    ],
+    [
+     "2018-03-17",
+     "Erick Lopez",
+     "W-UD",
+     "11/11"
+    ],
+    [
+     "2017-12-22",
+     "Francisco Contreras Lopez",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2017-11-18",
+     "Ricardo Gutierrez",
+     "W-KO",
+     "1/11"
+    ],
+    [
+     "2017-06-24",
+     "Patrick Lopez",
+     "W-TKO",
+     "7/8"
+    ],
+    [
+     "2017-02-24",
+     "Abrahan Peralta",
+     "W-RTD",
+     "8/11"
+    ],
+    [
+     "2016-12-16",
+     "Kelvin Toribio",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2016-09-16",
+     "Edward Ulloa Diaz",
+     "W-KO",
+     "4/10"
+    ],
+    [
+     "2016-07-16",
+     "Kelly Figueroa",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2016-02-06",
+     "Pedro Verdu",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2015-11-19",
+     "Ramon De la Cruz",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2015-10-22",
+     "Luis Ernesto Jose",
+     "W-TKO",
+     "4/8"
+    ],
+    [
+     "2015-08-29",
+     "Jose Vidal Soto",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2015-06-05",
+     "Isidro Acosta",
+     "W-KO",
+     "1/6"
+    ],
+    [
+     "2015-04-18",
+     "Juan Carlos Santos Guillen",
+     "W-RTD",
+     "4/6"
+    ],
+    [
+     "2015-03-07",
+     "Marcos Hernandez",
+     "W-TKO",
+     "1/6"
+    ]
+   ]
+  },
+  "alexander-povetkin": {
+   "boxrecId": 318081,
+   "rows": [
+    [
+     "2021-03-27",
+     "Dillian Whyte",
+     "L-TKO",
+     "4/12"
+    ],
+    [
+     "2020-08-22",
+     "Dillian Whyte",
+     "W-KO",
+     "5/12"
+    ],
+    [
+     "2019-12-07",
+     "Michael Hunter",
+     "D-SD",
+     "12/12"
+    ],
+    [
+     "2019-08-31",
+     "Hughie Fury",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2018-09-22",
+     "Anthony Joshua",
+     "L-TKO",
+     "7/12"
+    ],
+    [
+     "2018-03-31",
+     "David Price",
+     "W-TKO",
+     "5/12"
+    ],
+    [
+     "2017-12-15",
+     "Christian Hammer",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2017-07-01",
+     "Andrii Rudenko",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2016-12-17",
+     "Johann Duhaupas",
+     "W-KO",
+     "6/12"
+    ],
+    [
+     "2015-11-04",
+     "Mariusz Wach",
+     "W-TKO",
+     "12/12"
+    ],
+    [
+     "2015-05-22",
+     "Mike Perez",
+     "W-TKO",
+     "1/12"
+    ],
+    [
+     "2014-10-24",
+     "Carlos Takam",
+     "W-KO",
+     "10/12"
+    ],
+    [
+     "2014-05-30",
+     "Mahmoud Charr",
+     "W-KO",
+     "7/12"
+    ],
+    [
+     "2013-10-05",
+     "Wladimir Klitschko",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2013-05-17",
+     "Andrzej Wawrzyk",
+     "W-TKO",
+     "3/12"
+    ],
+    [
+     "2012-09-29",
+     "Hasim Rahman",
+     "W-TKO",
+     "2/12"
+    ],
+    [
+     "2012-02-25",
+     "Marco Huck",
+     "W-MD",
+     "12/12"
+    ],
+    [
+     "2011-12-03",
+     "Cedric Boswell",
+     "W-KO",
+     "8/12"
+    ],
+    [
+     "2011-08-27",
+     "Ruslan Chagaev",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2010-12-18",
+     "Nicolai Firtha",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2010-10-16",
+     "Teke Oruh",
+     "W-KO",
+     "5/10"
+    ],
+    [
+     "2010-03-13",
+     "Javier Mora",
+     "W-TKO",
+     "5/10"
+    ],
+    [
+     "2009-12-05",
+     "Leo Nolan",
+     "W-KO",
+     "3/10"
+    ],
+    [
+     "2009-04-04",
+     "Jason Estrada",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2008-07-19",
+     "Taurus Sykes",
+     "W-KO",
+     "4/10"
+    ],
+    [
+     "2008-01-26",
+     "Eddie Chambers",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2007-10-27",
+     "Chris Byrd",
+     "W-TKO",
+     "11/12"
+    ],
+    [
+     "2007-06-30",
+     "Larry Donald",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2007-05-26",
+     "Patrice L'Heureux",
+     "W-KO",
+     "2/10"
+    ],
+    [
+     "2007-03-03",
+     "David Bostice",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2006-12-10",
+     "Imamu Mayfield",
+     "W-TKO",
+     "3/10"
+    ],
+    [
+     "2006-09-23",
+     "Ed Mahone",
+     "W-TKO",
+     "5/8"
+    ],
+    [
+     "2006-06-03",
+     "Livin Castillo",
+     "W-TKO",
+     "4/8"
+    ],
+    [
+     "2006-04-22",
+     "Friday Ahunanya",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2006-03-04",
+     "Richard Bango",
+     "W-KO",
+     "2/6"
+    ],
+    [
+     "2005-12-17",
+     "Willie Chapman",
+     "W-TKO",
+     "5/6"
+    ],
+    [
+     "2005-11-12",
+     "Stephane Tessier",
+     "W-UD",
+     "4/4"
+    ],
+    [
+     "2005-10-01",
+     "John Castle",
+     "W-RTD",
+     "1/4"
+    ],
+    [
+     "2005-09-03",
+     "Cerrone Fox",
+     "W-TKO",
+     "4/4"
+    ],
+    [
+     "2005-06-11",
+     "Muhammed Ali Durmaz",
+     "W-TKO",
+     "2/4"
+    ]
+   ]
+  },
+  "amanda-serrano": {
+   "boxrecId": 488530,
+   "rows": [
+    [
+     "2026-08-21",
+     "Lucrecia Anabella Manzur",
+     "W-MD",
+     "12/12"
+    ],
+    [
+     "2026-05-30",
+     "Cheyenne Hanson",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2026-01-03",
+     "Reina Tellez",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2025-07-11",
+     "Katie Taylor",
+     "L-MD",
+     "10/10"
+    ],
+    [
+     "2024-11-15",
+     "Katie Taylor",
+     "L-UD",
+     "10/10"
+    ],
+    [
+     "2024-07-20",
+     "Stevie Morgan",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2023-10-27",
+     "Danila Ramos",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2023-08-05",
+     "Heather Hardy",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2023-02-04",
+     "Erika Cruz Hernandez",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2022-09-24",
+     "Sarah Mahfoud",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2022-04-30",
+     "Katie Taylor",
+     "L-SD",
+     "10/10"
+    ],
+    [
+     "2021-12-18",
+     "Miriam Gutierrez",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2021-08-29",
+     "Yamileth Mercado",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2021-03-25",
+     "Daniela Romina Bermudez",
+     "W-KO",
+     "9/10"
+    ],
+    [
+     "2020-12-16",
+     "Dahianna Santana",
+     "W-TKO",
+     "1/8"
+    ],
+    [
+     "2020-01-30",
+     "Simone Aparecida da Silva",
+     "W-TKO",
+     "3/8"
+    ],
+    [
+     "2019-09-13",
+     "Heather Hardy",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2019-01-18",
+     "Eva Voraberger",
+     "W-KO",
+     "1/10"
+    ],
+    [
+     "2018-09-08",
+     "Yamila Reynoso",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2017-11-04",
+     "Marilyn Hernandez",
+     "W-TKO",
+     "1/10"
+    ],
+    [
+     "2017-07-21",
+     "Edina Kiss",
+     "W-TKO",
+     "3/10"
+    ],
+    [
+     "2017-04-22",
+     "Dahianna Santana",
+     "W-TKO",
+     "8/10"
+    ],
+    [
+     "2017-01-14",
+     "Yazmin Rivas",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2016-10-18",
+     "Alexandra Lazar",
+     "W-TKO",
+     "1/10"
+    ],
+    [
+     "2016-07-30",
+     "Calista Silgado",
+     "W-TKO",
+     "1/10"
+    ],
+    [
+     "2016-04-22",
+     "Edina Kiss",
+     "W-TKO",
+     "4/8"
+    ],
+    [
+     "2016-02-17",
+     "Olivia Gerula",
+     "W-TKO",
+     "1/10"
+    ],
+    [
+     "2015-11-20",
+     "Djemilla Gontaruk",
+     "W-TKO",
+     "3/8"
+    ],
+    [
+     "2015-09-10",
+     "Fatuma Zarika",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2015-05-29",
+     "Fatuma Zarika",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2015-02-21",
+     "Marisol Reyes",
+     "W-TKO",
+     "3/8"
+    ],
+    [
+     "2014-11-13",
+     "Carla Torres",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2014-08-15",
+     "Maria Elena Maderna",
+     "W-KO",
+     "6/10"
+    ],
+    [
+     "2013-09-29",
+     "Diana Collado",
+     "W-TKO",
+     "1/8"
+    ],
+    [
+     "2013-09-21",
+     "Kerri Hill",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2013-06-29",
+     "Dominga Olivo",
+     "W-TKO",
+     "3/6"
+    ],
+    [
+     "2013-02-16",
+     "Wanda Pena Ozuna",
+     "W-TKO",
+     "1/10"
+    ],
+    [
+     "2012-12-15",
+     "Lina Tejada",
+     "W-TKO",
+     "1/8"
+    ],
+    [
+     "2012-09-16",
+     "Grecia Novas Mateo*",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2012-04-27",
+     "Frida Wallberg",
+     "L-UD",
+     "10/10"
+    ],
+    [
+     "2012-02-17",
+     "Ela Nunez",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2011-11-18",
+     "Grecia Novas Mateo*",
+     "W-TKO",
+     "5/8"
+    ],
+    [
+     "2011-09-10",
+     "Kimberly Connor-Hamby",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2011-08-06",
+     "Diana Collado",
+     "W-RTD",
+     "1/8"
+    ],
+    [
+     "2011-06-11",
+     "Jennifer Scott",
+     "W-TKO",
+     "1/8"
+    ],
+    [
+     "2011-04-22",
+     "Ela Nunez",
+     "W-TKO",
+     "4/6"
+    ],
+    [
+     "2011-01-29",
+     "Ela Nunez",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2010-09-18",
+     "Jennifer Encarnacion",
+     "W-RTD",
+     "4/6"
+    ],
+    [
+     "2010-06-04",
+     "Nydia Feliciano",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2010-02-26",
+     "Lucia Larcinese",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2009-11-20",
+     "Ela Nunez",
+     "D-SD",
+     "4/4"
+    ],
+    [
+     "2009-07-31",
+     "Christina Ruiz",
+     "W-TKO",
+     "2/4"
+    ],
+    [
+     "2009-06-29",
+     "Carolina Martinez de Moreta",
+     "W-TKO",
+     "1/4"
+    ],
+    [
+     "2009-05-09",
+     "Brittany Cruz",
+     "W-KO",
+     "1/4"
+    ],
+    [
+     "2009-03-20",
+     "Jackie Trivilino",
+     "W-MD",
+     "4/4"
+    ]
+   ]
+  },
+  "andy-cruz": {
+   "boxrecId": 850276,
+   "rows": [
+    [
+     "2026-11-27",
+     "Artur Subkhankulov",
+     "W-SD",
+     "12/12"
+    ],
+    [
+     "2026-07-18",
+     "Abraham Montoya",
+     "W-TKO",
+     "3/10"
+    ],
+    [
+     "2026-01-24",
+     "Raymond Muratalla",
+     "L-MD",
+     "12/12"
+    ],
+    [
+     "2025-06-14",
+     "Hironori Mishiro",
+     "W-TKO",
+     "5/12"
+    ],
+    [
+     "2025-01-25",
+     "Omar Salcido Gamez",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2024-08-03",
+     "Antonio Moran",
+     "W-KO",
+     "7/10"
+    ],
+    [
+     "2024-02-24",
+     "Brayan Zamarripa Rodriguez",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2023-12-09",
+     "Jovanni Straffon",
+     "W-KO",
+     "3/10"
+    ],
+    [
+     "2023-07-15",
+     "Juan Carlos Burgos",
+     "W-UD",
+     "10/10"
+    ]
+   ]
+  },
+  "anthony-yarde": {
+   "boxrecId": 716443,
+   "rows": [
+    [
+     "2025-11-22",
+     "David Benavidez",
+     "L-TKO",
+     "7/12"
+    ],
+    [
+     "2025-04-26",
+     "Lyndon Arthur",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2024-10-19",
+     "Ralfs Vilcans",
+     "W-PTS",
+     "10/10"
+    ],
+    [
+     "2024-02-10",
+     "Marko Nikolic",
+     "W-TKO",
+     "3/10"
+    ],
+    [
+     "2023-09-23",
+     "Jorge Silva",
+     "W-KO",
+     "2/10"
+    ],
+    [
+     "2023-01-28",
+     "Artur Beterbiev",
+     "L-TKO",
+     "8/12"
+    ],
+    [
+     "2022-11-19",
+     "Stefani Koykov",
+     "W-KO",
+     "3/10"
+    ],
+    [
+     "2021-12-04",
+     "Lyndon Arthur",
+     "W-KO",
+     "4/12"
+    ],
+    [
+     "2021-08-28",
+     "Alex Theran",
+     "W-KO",
+     "1/10"
+    ],
+    [
+     "2020-12-05",
+     "Lyndon Arthur",
+     "L-SD",
+     "12/12"
+    ],
+    [
+     "2020-09-12",
+     "Dec Spelman",
+     "W-TKO",
+     "6/10"
+    ],
+    [
+     "2020-02-08",
+     "Diego Jair Ramirez",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2019-08-24",
+     "Sergey Kovalev",
+     "L-TKO",
+     "11/12"
+    ],
+    [
+     "2019-03-08",
+     "Travis Reeves",
+     "W-TKO",
+     "5/10"
+    ],
+    [
+     "2018-10-20",
+     "Walter Gabriel Sequeira",
+     "W-TKO",
+     "4/10"
+    ],
+    [
+     "2018-06-23",
+     "Dariusz Sek",
+     "W-TKO",
+     "7/10"
+    ],
+    [
+     "2018-02-24",
+     "Tony Averlant",
+     "W-RTD",
+     "7/10"
+    ],
+    [
+     "2017-12-09",
+     "Nikola Sjekloca",
+     "W-TKO",
+     "4/10"
+    ],
+    [
+     "2017-09-16",
+     "Norbert Nemesapati",
+     "W-RTD",
+     "3/12"
+    ],
+    [
+     "2017-07-08",
+     "Richard Baranyi",
+     "W-TKO",
+     "1/10"
+    ],
+    [
+     "2017-05-20",
+     "Chris Hobbs",
+     "W-TKO",
+     "4/10"
+    ],
+    [
+     "2017-04-22",
+     "Darren Snow",
+     "W-KO",
+     "1/6"
+    ],
+    [
+     "2016-11-25",
+     "Ferenc Albert",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2016-09-17",
+     "Rayford Johnson",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2016-06-10",
+     "Grzegorz Semik",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2016-04-30",
+     "Tsvetozar Iliev",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2016-03-25",
+     "David Sipos",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2015-12-19",
+     "Curtis Gargano",
+     "W-TKO",
+     "1/4"
+    ],
+    [
+     "2015-10-30",
+     "Tamas Danko",
+     "W-TKO",
+     "1/4"
+    ],
+    [
+     "2015-06-12",
+     "Stanislavs Makarenko",
+     "W-PTS",
+     "4/4"
+    ],
+    [
+     "2015-05-09",
+     "Mitch Mitchell",
+     "W-KO",
+     "2/4"
+    ]
+   ]
+  },
+  "artur-beterbiev": {
+   "boxrecId": 646981,
+   "rows": [
+    [
+     "2025-02-22",
+     "Dmitrii Bivol*",
+     "L-MD",
+     "12/12"
+    ],
+    [
+     "2024-10-12",
+     "Dmitrii Bivol*",
+     "W-MD",
+     "12/12"
+    ],
+    [
+     "2024-01-13",
+     "Callum Smith",
+     "W-TKO",
+     "7/12"
+    ],
+    [
+     "2023-01-28",
+     "Anthony Yarde",
+     "W-TKO",
+     "8/12"
+    ],
+    [
+     "2022-06-18",
+     "Joe Smith Jr",
+     "W-TKO",
+     "2/12"
+    ],
+    [
+     "2021-12-17",
+     "Marcus Browne",
+     "W-KO",
+     "9/12"
+    ],
+    [
+     "2021-03-20",
+     "Adam Deines",
+     "W-TKO",
+     "10/12"
+    ],
+    [
+     "2019-10-18",
+     "Oleksandr Gvozdyk",
+     "W-TKO",
+     "10/12"
+    ],
+    [
+     "2019-05-04",
+     "Radivoje Kalajdzic",
+     "W-KO",
+     "5/12"
+    ],
+    [
+     "2018-10-06",
+     "Callum Johnson",
+     "W-KO",
+     "4/12"
+    ],
+    [
+     "2017-11-11",
+     "Enrico Koelling",
+     "W-KO",
+     "12/12"
+    ],
+    [
+     "2016-12-23",
+     "Isidro Ranoni Prieto",
+     "W-TKO",
+     "1/12"
+    ],
+    [
+     "2016-06-04",
+     "Ezequiel Osvaldo Maderna",
+     "W-TKO",
+     "4/12"
+    ],
+    [
+     "2015-06-12",
+     "Alexander Johnson",
+     "W-TKO",
+     "7/10"
+    ],
+    [
+     "2015-04-04",
+     "Gabriel Campillo",
+     "W-KO",
+     "4/12"
+    ],
+    [
+     "2014-12-19",
+     "Jeff Page Jr*",
+     "W-KO",
+     "2/10"
+    ],
+    [
+     "2014-09-27",
+     "Tavoris Cloud",
+     "W-KO",
+     "2/12"
+    ],
+    [
+     "2014-08-22",
+     "Alvaro Enriquez Olvera",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2014-01-18",
+     "Gabriel Lecrosnier",
+     "W-TKO",
+     "4/6"
+    ],
+    [
+     "2013-11-30",
+     "Billy Bailey",
+     "W-KO",
+     "1/6"
+    ],
+    [
+     "2013-09-28",
+     "Rayco Saunders",
+     "W-RTD",
+     "3/6"
+    ],
+    [
+     "2013-06-08",
+     "Christian Cruz",
+     "W-TKO",
+     "2/4"
+    ]
+   ]
+  },
+  "badou-jack": {
+   "boxrecId": 497268,
+   "rows": [
+    [
+     "2025-12-13",
+     "Norair Mikaeljan",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2025-05-03",
+     "Norair Mikaeljan",
+     "W-MD",
+     "12/12"
+    ],
+    [
+     "2023-02-26",
+     "Ilunga Junior Makabu",
+     "W-TKO",
+     "12/12"
+    ],
+    [
+     "2022-08-20",
+     "Richard Rivera",
+     "W-SD",
+     "10/10"
+    ],
+    [
+     "2022-05-21",
+     "Hany Atiyo",
+     "W-KO",
+     "1/12"
+    ],
+    [
+     "2021-11-26",
+     "Samuel Crossed",
+     "W-KO",
+     "2/10"
+    ],
+    [
+     "2021-06-06",
+     "Dervin Colina",
+     "W-TKO",
+     "4/10"
+    ],
+    [
+     "2020-11-28",
+     "Blake McKernan",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2019-12-28",
+     "Jean Pascal",
+     "L-SD",
+     "12/12"
+    ],
+    [
+     "2019-01-19",
+     "Marcus Browne",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2018-05-19",
+     "Adonis Stevenson",
+     "D-MD",
+     "12/12"
+    ],
+    [
+     "2017-08-26",
+     "Nathan Cleverly",
+     "W-TKO",
+     "5/12"
+    ],
+    [
+     "2017-01-14",
+     "James DeGale",
+     "D-MD",
+     "12/12"
+    ],
+    [
+     "2016-04-30",
+     "Lucian Bute",
+     "W-DQ",
+     "12/12"
+    ],
+    [
+     "2015-09-12",
+     "George Groves",
+     "W-SD",
+     "12/12"
+    ],
+    [
+     "2015-04-24",
+     "Anthony Dirrell",
+     "W-MD",
+     "12/12"
+    ],
+    [
+     "2014-12-12",
+     "Francisco Sierra",
+     "W-TKO",
+     "6/10"
+    ],
+    [
+     "2014-08-30",
+     "Jason Escalera",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2014-02-28",
+     "Derek Edwards",
+     "L-TKO",
+     "1/10"
+    ],
+    [
+     "2013-12-06",
+     "Rogelio Medina Luna*",
+     "W-TKO",
+     "6/10"
+    ],
+    [
+     "2013-09-12",
+     "Marco Antonio Periban",
+     "D-MD",
+     "10/10"
+    ],
+    [
+     "2013-07-19",
+     "Farah Ennis",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2013-05-04",
+     "Michael Gbenga",
+     "W-KO",
+     "3/8"
+    ],
+    [
+     "2013-02-23",
+     "Don Mouton",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2013-02-02",
+     "Jonel Tapia",
+     "W-KO",
+     "1/8"
+    ],
+    [
+     "2012-05-11",
+     "Alexander Brand",
+     "W-SD",
+     "8/8"
+    ],
+    [
+     "2012-03-07",
+     "Grover Young",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2011-12-16",
+     "Adam Collins",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2011-10-21",
+     "Eddie Caminero",
+     "W-TKO",
+     "5/6"
+    ],
+    [
+     "2011-07-29",
+     "Timothy Hall Jr",
+     "W-TKO",
+     "2/4"
+    ],
+    [
+     "2011-06-04",
+     "Hajro Sujak",
+     "W-TKO",
+     "5/6"
+    ],
+    [
+     "2010-09-10",
+     "Aliaksandr Paluyanau",
+     "W-TKO",
+     "3/4"
+    ],
+    [
+     "2009-11-14",
+     "Aleksandrs Taputs",
+     "W-TKO",
+     "1/4"
+    ],
+    [
+     "2009-09-04",
+     "Vadim Chromych",
+     "W-TKO",
+     "3/4"
+    ],
+    [
+     "2009-08-08",
+     "Dmitry Gavrilov",
+     "W-KO",
+     "1/4"
+    ],
+    [
+     "2009-06-06",
+     "Maxim Nikonorov",
+     "W-UD",
+     "4/4"
+    ]
+   ]
+  },
+  "billy-joe-saunders": {
+   "boxrecId": 482499,
+   "rows": [
+    [
+     "2021-05-08",
+     "Saul Alvarez",
+     "L-RTD",
+     "8/12"
+    ],
+    [
+     "2020-12-04",
+     "Martin Murray",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2019-11-09",
+     "Marcelo Esteban Coceres*",
+     "W-KO",
+     "11/12"
+    ],
+    [
+     "2019-05-18",
+     "Shefat Isufi",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2018-12-22",
+     "Charles Adamu",
+     "W-RTD",
+     "4/8"
+    ],
+    [
+     "2017-12-16",
+     "David Lemieux",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2017-09-16",
+     "Willie Monroe Jr",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2016-12-03",
+     "Artur Akavov",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2015-12-19",
+     "Andy Lee",
+     "W-MD",
+     "12/12"
+    ],
+    [
+     "2015-07-24",
+     "Yoann Bloyer",
+     "W-TKO",
+     "4/10"
+    ],
+    [
+     "2014-11-29",
+     "Chris Eubank Jr",
+     "W-SD",
+     "12/12"
+    ],
+    [
+     "2014-07-26",
+     "Emanuele Blandamura",
+     "W-KO",
+     "8/12"
+    ],
+    [
+     "2013-09-21",
+     "John Ryder",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2013-07-20",
+     "Gary O'Sullivan",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2013-03-21",
+     "Matthew Hall",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2012-12-15",
+     "Nick Blackwell",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2012-09-14",
+     "Jarrod Fletcher",
+     "W-TKO",
+     "2/12"
+    ],
+    [
+     "2012-06-01",
+     "Bradley Pryce",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2012-04-28",
+     "Tony Hill",
+     "W-TKO",
+     "1/12"
+    ],
+    [
+     "2011-12-14",
+     "Tommy Tolan",
+     "W-TKO",
+     "1/8"
+    ],
+    [
+     "2011-11-05",
+     "Gary Boulden",
+     "W-PTS",
+     "10/10"
+    ],
+    [
+     "2011-10-15",
+     "Norbert Szekeres",
+     "W-TKO",
+     "1/8"
+    ],
+    [
+     "2011-05-21",
+     "Kevin Hammond",
+     "W-TKO",
+     "2/8"
+    ],
+    [
+     "2011-04-02",
+     "Turgay Uzun",
+     "W-RTD",
+     "2/8"
+    ],
+    [
+     "2010-12-11",
+     "Tony Randell",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2010-05-15",
+     "Andy Butlin",
+     "W-PTS",
+     "6/6"
+    ],
+    [
+     "2009-12-05",
+     "Lee Noble",
+     "W-PTS",
+     "6/6"
+    ],
+    [
+     "2009-10-09",
+     "Alex Spitko",
+     "W-PTS",
+     "4/4"
+    ],
+    [
+     "2009-07-18",
+     "Matt Scriven",
+     "W-TKO",
+     "2/4"
+    ],
+    [
+     "2009-05-15",
+     "Ronny Gabel",
+     "W-TKO",
+     "2/4"
+    ],
+    [
+     "2009-02-28",
+     "Attila Molnar",
+     "W-TKO",
+     "2/4"
+    ]
+   ]
+  },
+  "brandon-figueroa": {
+   "boxrecId": 718399,
+   "rows": [
+    [
+     "2026-02-07",
+     "Nick Ball",
+     "W-TKO",
+     "12/12"
+    ],
+    [
+     "2025-07-19",
+     "Joet Gonzalez",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2025-02-01",
+     "Stephen Fulton",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2024-05-04",
+     "Jessie Magdaleno",
+     "W-KO",
+     "9/12"
+    ],
+    [
+     "2023-03-04",
+     "Mark Magsayo",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2022-07-09",
+     "Carlos Castro",
+     "W-TKO",
+     "6/12"
+    ],
+    [
+     "2021-11-27",
+     "Stephen Fulton",
+     "L-MD",
+     "12/12"
+    ],
+    [
+     "2021-05-15",
+     "Luis Esteban Nery Hernandez",
+     "W-KO",
+     "7/12"
+    ],
+    [
+     "2020-09-26",
+     "Damien Vazquez",
+     "W-TKO",
+     "10/12"
+    ],
+    [
+     "2019-11-23",
+     "Julio Ceja",
+     "D-SD",
+     "12/12"
+    ],
+    [
+     "2019-08-24",
+     "Javier Nicolas Chacon",
+     "W-KO",
+     "4/12"
+    ],
+    [
+     "2019-04-20",
+     "Yonfrez Parejo",
+     "W-RTD",
+     "8/12"
+    ],
+    [
+     "2019-01-13",
+     "Moises Flores Barba",
+     "W-KO",
+     "3/12"
+    ],
+    [
+     "2018-09-30",
+     "Oscar Escandon",
+     "W-KO",
+     "10/10"
+    ],
+    [
+     "2018-08-04",
+     "Luis Roy Suarez Cruz",
+     "W-TKO",
+     "1/8"
+    ],
+    [
+     "2018-03-10",
+     "Giovanni Delgado Morales",
+     "W-TKO",
+     "7/8"
+    ],
+    [
+     "2017-10-14",
+     "Victor Proa",
+     "W-TKO",
+     "4/8"
+    ],
+    [
+     "2017-07-15",
+     "Fatiou Fassinou",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2017-05-02",
+     "Luis Fernando Saavedra",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2017-02-21",
+     "Raul Chirino",
+     "W-TKO",
+     "4/6"
+    ],
+    [
+     "2016-10-08",
+     "Raymond Chacon",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2016-07-23",
+     "Adalberto Zorrilla DelRosa",
+     "W-KO",
+     "3/6"
+    ],
+    [
+     "2016-06-25",
+     "Oldier Landin",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2016-05-28",
+     "Jonell Nieves",
+     "W-TKO",
+     "5/6"
+    ],
+    [
+     "2016-04-23",
+     "Jahaziel Vazquez",
+     "W-TKO",
+     "2/4"
+    ],
+    [
+     "2016-01-12",
+     "Harold Reyes",
+     "W-TKO",
+     "6/6"
+    ],
+    [
+     "2015-12-12",
+     "Francisco Muro",
+     "W-UD",
+     "4/4"
+    ],
+    [
+     "2015-10-10",
+     "Ramiro Ruiz",
+     "W-TKO",
+     "4/4"
+    ],
+    [
+     "2015-06-26",
+     "Ricardo Mena",
+     "W-TKO",
+     "1/4"
+    ],
+    [
+     "2015-05-09",
+     "Hector Gutierrez",
+     "W-UD",
+     "4/4"
+    ]
+   ]
+  },
+  "caleb-plant": {
+   "boxrecId": 684493,
+   "rows": [
+    [
+     "2025-05-31",
+     "Armando Resendiz",
+     "L-SD",
+     "12/12"
+    ],
+    [
+     "2024-09-14",
+     "Trevor McCumby",
+     "W-TKO",
+     "9/12"
+    ],
+    [
+     "2023-03-25",
+     "David Benavidez",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2022-10-15",
+     "Anthony Dirrell",
+     "W-KO",
+     "9/12"
+    ],
+    [
+     "2021-11-06",
+     "Saul Alvarez",
+     "L-TKO",
+     "11/12"
+    ],
+    [
+     "2021-01-30",
+     "Caleb Truax",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2020-02-15",
+     "Vincent Feigenbutz",
+     "W-TKO",
+     "10/12"
+    ],
+    [
+     "2019-07-20",
+     "Mike Lee",
+     "W-TKO",
+     "3/12"
+    ],
+    [
+     "2019-01-13",
+     "Jose Uzcategui",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2018-02-17",
+     "Rogelio Medina Luna*",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2017-09-08",
+     "Andrew Hernandez",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2017-02-25",
+     "Thomas Awimbono",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2016-08-23",
+     "Juan De Angel",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2016-06-03",
+     "Carlos Galvan",
+     "W-KO",
+     "4/8"
+    ],
+    [
+     "2016-01-19",
+     "Adasat Rodriguez",
+     "W-TKO",
+     "6/8"
+    ],
+    [
+     "2015-10-31",
+     "Tyrone Brunson",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2015-09-22",
+     "Jamar Freeman",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2015-08-15",
+     "Zoltan Sera",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2015-06-27",
+     "Juan Carlos Rojas Sanchez",
+     "W-TKO",
+     "4/6"
+    ],
+    [
+     "2015-05-29",
+     "Jason Zabokrtsky",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2015-03-06",
+     "Daniel Henry",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2014-12-05",
+     "Daryl Gardner",
+     "W-KO",
+     "1/4"
+    ],
+    [
+     "2014-11-01",
+     "Jovan Ramirez",
+     "W-KO",
+     "1/4"
+    ],
+    [
+     "2014-07-25",
+     "Brian True",
+     "W-KO",
+     "3/4"
+    ],
+    [
+     "2014-06-27",
+     "Mike Noriega",
+     "W-UD",
+     "4/4"
+    ],
+    [
+     "2014-05-10",
+     "Travis Davidson",
+     "W-KO",
+     "1/4"
+    ]
+   ]
+  },
+  "chantelle-cameron": {
+   "boxrecId": 799973,
+   "rows": [
+    [
+     "2026-08-29",
+     "Mikaela Mayer",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2026-04-05",
+     "Michaela Kotaskova",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2025-07-11",
+     "Jessica Camara",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2024-11-02",
+     "Patricia Berghult",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2024-07-20",
+     "Elhem Mekhaled",
+     "W-MD",
+     "10/10"
+    ],
+    [
+     "2023-11-25",
+     "Katie Taylor",
+     "L-MD",
+     "10/10"
+    ],
+    [
+     "2023-05-20",
+     "Katie Taylor",
+     "W-MD",
+     "10/10"
+    ],
+    [
+     "2022-11-05",
+     "Jessica McCaskill",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2022-05-21",
+     "Victoria Noelia Bustos",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2021-10-30",
+     "Mary McGee",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2021-05-29",
+     "Melissa Hernandez",
+     "W-TKO",
+     "5/10"
+    ],
+    [
+     "2020-10-04",
+     "Adriana Dos Santos Araujo",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2019-11-09",
+     "Anahi Ester Sanchez",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2019-07-20",
+     "Anisha Basheel",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2019-05-18",
+     "Vaida Masiokaite",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2019-04-26",
+     "Feriche Mashaury",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2018-10-13",
+     "Jessica Gonzalez",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2018-06-23",
+     "Natalia Vanesa del Valle Aguirre",
+     "W-TKO",
+     "6/10"
+    ],
+    [
+     "2018-03-03",
+     "Myriam Dellal",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2017-12-02",
+     "Viviane Obenauf",
+     "W-RTD",
+     "6/10"
+    ],
+    [
+     "2017-11-11",
+     "Edith Ramos",
+     "W-TKO",
+     "3/10"
+    ],
+    [
+     "2017-10-07",
+     "Bilitis Gaucher",
+     "W-TKO",
+     "1/8"
+    ],
+    [
+     "2017-07-08",
+     "Bojana Libiszewska",
+     "W-TKO",
+     "4/6"
+    ],
+    [
+     "2017-05-26",
+     "Karina Szmalenberg",
+     "W-PTS",
+     "6/6"
+    ]
+   ]
+  },
+  "charles-martin": {
+   "boxrecId": 631078,
+   "rows": [
+    [
+     "2026-12-04",
+     "Vladyslav Sirenko",
+     "L-UD",
+     "10/10"
+    ],
+    [
+     "2026-02-15",
+     "Efe Ajagba",
+     "L-TKO",
+     "4/10"
+    ],
+    [
+     "2024-11-16",
+     "Matthew McKinney",
+     "W-KO",
+     "1/8"
+    ],
+    [
+     "2023-07-01",
+     "Jared Anderson",
+     "L-UD",
+     "10/10"
+    ],
+    [
+     "2022-09-04",
+     "Devin Vargas",
+     "W-KO",
+     "4/8"
+    ],
+    [
+     "2022-01-01",
+     "Luis Ortiz",
+     "L-TKO",
+     "6/12"
+    ],
+    [
+     "2020-02-22",
+     "Gerald Washington",
+     "W-TKO",
+     "6/12"
+    ],
+    [
+     "2019-07-13",
+     "Daniel Martz",
+     "W-TKO",
+     "4/10"
+    ],
+    [
+     "2019-03-16",
+     "Gregory Corbin",
+     "W-DQ",
+     "8/10"
+    ],
+    [
+     "2018-09-08",
+     "Adam Kownacki",
+     "L-UD",
+     "10/10"
+    ],
+    [
+     "2017-07-18",
+     "Michael Marrone",
+     "W-TKO",
+     "1/10"
+    ],
+    [
+     "2017-04-25",
+     "Byron Polley",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2016-04-09",
+     "Anthony Joshua",
+     "L-KO",
+     "2/12"
+    ],
+    [
+     "2016-01-16",
+     "Vyacheslav Glazkov",
+     "W-TKO",
+     "3/12"
+    ],
+    [
+     "2015-09-26",
+     "Vicente Sandez",
+     "W-TKO",
+     "3/10"
+    ],
+    [
+     "2015-04-25",
+     "Tom Dallas",
+     "W-TKO",
+     "1/10"
+    ],
+    [
+     "2015-02-28",
+     "Raphael Zumbano",
+     "W-KO",
+     "10/10"
+    ],
+    [
+     "2015-01-09",
+     "Damon McCreary",
+     "W-KO",
+     "1/6"
+    ],
+    [
+     "2014-07-23",
+     "Kertson Manswell",
+     "W-TKO",
+     "3/10"
+    ],
+    [
+     "2014-05-20",
+     "Rafael Garcia",
+     "W-KO",
+     "1/10"
+    ],
+    [
+     "2014-04-16",
+     "Alexander Flores",
+     "W-KO",
+     "4/10"
+    ],
+    [
+     "2014-03-01",
+     "Tyyab Beale",
+     "W-KO",
+     "2/8"
+    ],
+    [
+     "2014-02-06",
+     "Maurenzo Smith",
+     "W-RTD",
+     "3/8"
+    ],
+    [
+     "2013-12-21",
+     "Glendy Hernandez",
+     "W-RTD",
+     "4/6"
+    ],
+    [
+     "2013-11-14",
+     "Joey Dawejko",
+     "W-RTD",
+     "4/6"
+    ],
+    [
+     "2013-10-25",
+     "Dieuly Aristilde",
+     "W-KO",
+     "1/6"
+    ],
+    [
+     "2013-09-21",
+     "Vincent Thompson",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2013-07-19",
+     "Aaron Kinch",
+     "W-TKO",
+     "4/6"
+    ],
+    [
+     "2013-06-06",
+     "Joshua Clark",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2013-05-22",
+     "Sylvester Barron",
+     "W-KO",
+     "2/6"
+    ],
+    [
+     "2013-03-30",
+     "Alvaro Morales",
+     "D-MD",
+     "4/4"
+    ],
+    [
+     "2013-03-14",
+     "Phillip Triantafillo",
+     "W-KO",
+     "2/4"
+    ],
+    [
+     "2013-02-23",
+     "Anthony Hinson",
+     "W-KO",
+     "1/4"
+    ],
+    [
+     "2013-02-01",
+     "Kosetatino Sinoti",
+     "W-KO",
+     "1/4"
+    ],
+    [
+     "2012-12-21",
+     "Terrance Perro",
+     "W-KO",
+     "4/4"
+    ],
+    [
+     "2012-11-17",
+     "Larry Ward",
+     "W-KO",
+     "1/4"
+    ],
+    [
+     "2012-10-27",
+     "Vashawn Tomlin",
+     "W-KO",
+     "1/4"
+    ]
+   ]
+  },
+  "claressa-shields": {
+   "boxrecId": 777865,
+   "rows": [
+    [
+     "2026-08-15",
+     "Kaye Scott",
+     "W-TKO",
+     "6/10"
+    ],
+    [
+     "2026-02-22",
+     "Franchon Crews Dezurn",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2025-07-26",
+     "Lani Daniels",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2025-02-02",
+     "Danielle Perkins",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2024-07-27",
+     "Vanessa Lepage-Joanisse",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2023-06-03",
+     "Maricela Cornejo",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2022-10-15",
+     "Savannah Marshall",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2022-02-05",
+     "Ema Kozin",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2021-03-05",
+     "Marie Eve Dicaire",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2020-01-10",
+     "Ivana Habazin",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2019-04-13",
+     "Christina Hammer",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2018-12-08",
+     "Femke Hermans",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2018-11-17",
+     "Hannah Rankin",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2018-06-22",
+     "Hanna Gabriels",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2018-01-12",
+     "Tori Nelson",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2017-08-04",
+     "Nikki Adler",
+     "W-TKO",
+     "5/10"
+    ],
+    [
+     "2017-06-16",
+     "Sydney LeBlanc",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2017-03-10",
+     "Szilvia Szabados",
+     "W-TKO",
+     "4/6"
+    ],
+    [
+     "2016-11-19",
+     "Franchon Crews Dezurn",
+     "W-UD",
+     "4/4"
+    ]
+   ]
+  },
+  "danny-garcia": {
+   "boxrecId": 429442,
+   "rows": [
+    [
+     "2025-10-18",
+     "Daniel Gonzalez",
+     "W-KO",
+     "4/10"
+    ],
+    [
+     "2024-09-14",
+     "Erislandy Lara",
+     "L-RTD",
+     "9/12"
+    ],
+    [
+     "2022-07-30",
+     "Jose Benavidez Jr",
+     "W-MD",
+     "12/12"
+    ],
+    [
+     "2020-12-05",
+     "Errol Spence Jr",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2020-01-25",
+     "Ivan Redkach",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2019-04-20",
+     "Adrian Granados",
+     "W-KO",
+     "7/12"
+    ],
+    [
+     "2018-09-08",
+     "Shawn Porter",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2018-02-17",
+     "Brandon Rios",
+     "W-TKO",
+     "9/12"
+    ],
+    [
+     "2017-03-04",
+     "Keith Thurman",
+     "L-SD",
+     "12/12"
+    ],
+    [
+     "2016-11-12",
+     "Samuel Vargas",
+     "W-TKO",
+     "7/10"
+    ],
+    [
+     "2016-01-23",
+     "Robert Guerrero",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2015-08-01",
+     "Paul Malignaggi",
+     "W-TKO",
+     "9/12"
+    ],
+    [
+     "2015-04-11",
+     "Lamont Peterson",
+     "W-MD",
+     "12/12"
+    ],
+    [
+     "2014-08-09",
+     "Rod Salka",
+     "W-KO",
+     "2/10"
+    ],
+    [
+     "2014-03-15",
+     "Mauricio Herrera",
+     "W-MD",
+     "12/12"
+    ],
+    [
+     "2013-09-14",
+     "Lucas Martin Matthysse",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2013-04-27",
+     "Zab Judah",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2012-10-20",
+     "Erik Morales",
+     "W-KO",
+     "4/12"
+    ],
+    [
+     "2012-07-14",
+     "Amir Khan",
+     "W-TKO",
+     "4/12"
+    ],
+    [
+     "2012-03-24",
+     "Erik Morales",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2011-10-15",
+     "Kendall Holt",
+     "W-SD",
+     "12/12"
+    ],
+    [
+     "2011-04-09",
+     "Nate Campbell",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2011-02-25",
+     "John Figueroa",
+     "W-TKO",
+     "2/8"
+    ],
+    [
+     "2010-10-08",
+     "Mike Arnaoutis",
+     "W-KO",
+     "4/10"
+    ],
+    [
+     "2010-07-30",
+     "Jorge Romero",
+     "W-TKO",
+     "9/10"
+    ],
+    [
+     "2010-05-07",
+     "Christopher Fernandez",
+     "W-TKO",
+     "7/10"
+    ],
+    [
+     "2010-02-26",
+     "Ashley Theophane",
+     "W-SD",
+     "10/10"
+    ],
+    [
+     "2009-12-02",
+     "Enrique Colin",
+     "W-KO",
+     "2/10"
+    ],
+    [
+     "2009-08-22",
+     "Oscar Leon",
+     "W-TKO",
+     "3/6"
+    ],
+    [
+     "2009-06-12",
+     "Pavel Miranda",
+     "W-TKO",
+     "2/8"
+    ],
+    [
+     "2009-04-11",
+     "Humberto Tapia",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2009-02-28",
+     "Cristian Favela",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2008-12-06",
+     "Luis Alfredo Lugo",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2008-11-22",
+     "Adan Hernandez",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2008-10-18",
+     "Deon Nash",
+     "W-TKO",
+     "3/6"
+    ],
+    [
+     "2008-09-13",
+     "Tyrone Wiggins",
+     "W-TKO",
+     "1/4"
+    ],
+    [
+     "2008-05-03",
+     "Julio Gamboa",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2008-04-19",
+     "Guadalupe Diaz",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2008-03-15",
+     "Charles Wade",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2008-01-11",
+     "Marlo Cortez",
+     "W-KO",
+     "2/4"
+    ],
+    [
+     "2007-12-08",
+     "Jesus Villareal",
+     "W-TKO",
+     "2/4"
+    ],
+    [
+     "2007-11-17",
+     "Mike Denby",
+     "W-KO",
+     "1/4"
+    ]
+   ]
+  },
+  "david-avanesyan": {
+   "boxrecId": 499476,
+   "rows": [
+    [
+     "2024-12-29",
+     "Sadudee Srimueang",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2024-07-13",
+     "Jaron Ennis",
+     "L-RTD",
+     "5/12"
+    ],
+    [
+     "2023-12-20",
+     "Serge Ambomo",
+     "W-RTD",
+     "4/6"
+    ],
+    [
+     "2022-12-10",
+     "Terence Crawford",
+     "L-KO",
+     "6/12"
+    ],
+    [
+     "2022-03-19",
+     "Oskari Metz",
+     "W-TKO",
+     "1/12"
+    ],
+    [
+     "2021-10-02",
+     "Liam Taylor",
+     "W-TKO",
+     "2/12"
+    ],
+    [
+     "2021-02-20",
+     "Josh Kelly",
+     "W-TKO",
+     "6/12"
+    ],
+    [
+     "2019-12-12",
+     "Jose del Rio",
+     "W-KO",
+     "1/12"
+    ],
+    [
+     "2019-09-28",
+     "Kerman Lejarraga",
+     "W-TKO",
+     "1/12"
+    ],
+    [
+     "2019-03-30",
+     "Kerman Lejarraga",
+     "W-TKO",
+     "9/12"
+    ],
+    [
+     "2018-02-16",
+     "Egidijus Kavaliauskas",
+     "L-TKO",
+     "6/10"
+    ],
+    [
+     "2017-12-09",
+     "Serge Ambomo",
+     "W-PTS",
+     "8/8"
+    ],
+    [
+     "2017-02-18",
+     "Lamont Peterson",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2016-05-28",
+     "Shane Mosley",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2015-11-07",
+     "Charlie Navarro",
+     "W-TKO",
+     "9/12"
+    ],
+    [
+     "2015-06-27",
+     "Dean Byrne",
+     "W-TKO",
+     "6/8"
+    ],
+    [
+     "2014-12-07",
+     "Laszlo Fazekas",
+     "W-PTS",
+     "10/10"
+    ],
+    [
+     "2014-09-26",
+     "Ramon De La Cruz Sena",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2014-04-18",
+     "Kaizer Mabuza",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2013-11-04",
+     "Carlos Leonardo Herrera",
+     "W-KO",
+     "2/10"
+    ],
+    [
+     "2013-08-30",
+     "Fariz Kazimov",
+     "W-RTD",
+     "5/8"
+    ],
+    [
+     "2013-05-15",
+     "Bogdan Protsyshyn",
+     "W-TKO",
+     "3/8"
+    ],
+    [
+     "2013-03-16",
+     "Aslanbek Kozaev",
+     "D-SD",
+     "12/12"
+    ],
+    [
+     "2013-02-16",
+     "Mykola Korenev",
+     "W-TKO",
+     "6/8"
+    ],
+    [
+     "2012-10-13",
+     "Roman Seliverstov",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2012-03-16",
+     "James Onyango",
+     "W-KO",
+     "3/12"
+    ],
+    [
+     "2011-11-19",
+     "Bogdan Bondarenko",
+     "W-KO",
+     "3/6"
+    ],
+    [
+     "2011-07-30",
+     "Samuel Kamau",
+     "W-TKO",
+     "3/10"
+    ],
+    [
+     "2011-05-28",
+     "Ruslan Khayrtdinov",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2011-03-26",
+     "Movsar Kotiev",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2010-11-27",
+     "Lochinbek Khusanov",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2010-08-24",
+     "Ivan Kaberkon",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2010-05-27",
+     "Armen Israelyan",
+     "W-UD",
+     "4/4"
+    ],
+    [
+     "2010-03-17",
+     "Rustam Shidginov",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2009-08-21",
+     "Dmytro Luganskyy",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2009-07-11",
+     "Andrey Klimov",
+     "L-UD",
+     "6/6"
+    ],
+    [
+     "2009-06-12",
+     "Vazgen Agadzhanyan",
+     "W-UD",
+     "4/4"
+    ]
+   ]
+  },
+  "david-haye": {
+   "boxrecId": 155774,
+   "rows": [
+    [
+     "2018-05-05",
+     "Tony Bellew",
+     "L-TKO",
+     "5/12"
+    ],
+    [
+     "2017-03-04",
+     "Tony Bellew",
+     "L-TKO",
+     "11/12"
+    ],
+    [
+     "2016-05-21",
+     "Arnold Gjergjaj",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2016-01-16",
+     "Mark De Mori",
+     "W-TKO",
+     "1/10"
+    ],
+    [
+     "2012-07-14",
+     "Derek Chisora",
+     "W-TKO",
+     "5/10"
+    ],
+    [
+     "2011-07-02",
+     "Wladimir Klitschko",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2010-11-13",
+     "Audley Harrison",
+     "W-TKO",
+     "3/12"
+    ],
+    [
+     "2010-04-03",
+     "John Ruiz",
+     "W-TKO",
+     "9/12"
+    ],
+    [
+     "2009-11-07",
+     "Nikolai Valuev",
+     "W-MD",
+     "12/12"
+    ],
+    [
+     "2008-11-15",
+     "Monte Barrett",
+     "W-TKO",
+     "5/10"
+    ],
+    [
+     "2008-03-08",
+     "Enzo Maccarinelli",
+     "W-TKO",
+     "2/12"
+    ],
+    [
+     "2007-11-10",
+     "Jean Marc Mormeck",
+     "W-TKO",
+     "7/12"
+    ],
+    [
+     "2007-04-27",
+     "Tomasz Bonin",
+     "W-TKO",
+     "1/12"
+    ],
+    [
+     "2006-11-17",
+     "Giacobbe Fragomeni",
+     "W-TKO",
+     "9/12"
+    ],
+    [
+     "2006-07-21",
+     "Ismail Abdoul",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2006-03-24",
+     "Lasse Johansen",
+     "W-TKO",
+     "8/12"
+    ],
+    [
+     "2005-12-16",
+     "Alexander Gurov",
+     "W-KO",
+     "1/12"
+    ],
+    [
+     "2005-10-14",
+     "Vincenzo Rossitto",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2005-03-04",
+     "Glen Kelly",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2005-01-21",
+     "Garry Delaney",
+     "W-RTD",
+     "3/6"
+    ],
+    [
+     "2004-12-10",
+     "Valeri Semiskur",
+     "W-KO",
+     "1/6"
+    ],
+    [
+     "2004-09-10",
+     "Carl Thompson",
+     "L-TKO",
+     "5/12"
+    ],
+    [
+     "2004-05-12",
+     "Arthur Williams",
+     "W-TKO",
+     "3/8"
+    ],
+    [
+     "2004-03-20",
+     "Hastings Rasani",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2003-11-14",
+     "Tony Dowling",
+     "W-TKO",
+     "1/10"
+    ],
+    [
+     "2003-09-26",
+     "Lolenga Mock",
+     "W-TKO",
+     "4/6"
+    ],
+    [
+     "2003-08-01",
+     "Greg Scott Briggs",
+     "W-KO",
+     "1/6"
+    ],
+    [
+     "2003-07-15",
+     "Vance Winn",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2003-03-18",
+     "Phill Day",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2003-03-04",
+     "Roger Bowden",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2003-01-24",
+     "Saber Zairi",
+     "W-TKO",
+     "4/4"
+    ],
+    [
+     "2002-12-08",
+     "Tony Booth",
+     "W-RTD",
+     "2/4"
+    ]
+   ]
+  },
+  "david-lemieux": {
+   "boxrecId": 389447,
+   "rows": [
+    [
+     "2022-05-21",
+     "David Benavidez",
+     "L-TKO",
+     "3/12"
+    ],
+    [
+     "2021-06-04",
+     "David Zegarra",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2020-10-10",
+     "Francy Ntetu",
+     "W-KO",
+     "5/10"
+    ],
+    [
+     "2019-12-07",
+     "Maksym Bursak",
+     "W-SD",
+     "10/10"
+    ],
+    [
+     "2018-09-15",
+     "Gary O'Sullivan",
+     "W-KO",
+     "1/12"
+    ],
+    [
+     "2018-05-26",
+     "Karim Achour",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2017-12-16",
+     "Billy Joe Saunders",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2017-05-06",
+     "Marco Antonio Reyes Navarez",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2017-03-11",
+     "Curtis Stevens",
+     "W-KO",
+     "3/12"
+    ],
+    [
+     "2016-10-22",
+     "Cristian Fabian Rios",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2016-05-07",
+     "Glen Tapia",
+     "W-TKO",
+     "4/10"
+    ],
+    [
+     "2015-10-17",
+     "Gennadiy Golovkin",
+     "L-TKO",
+     "8/12"
+    ],
+    [
+     "2015-06-20",
+     "Hassan N'Dam N'Jikam",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2014-12-06",
+     "Gabriel Rosado",
+     "W-TKO",
+     "10/12"
+    ],
+    [
+     "2014-05-24",
+     "Fernando Guerrero",
+     "W-KO",
+     "3/12"
+    ],
+    [
+     "2013-11-30",
+     "Jose Miguel Torres Tafur",
+     "W-TKO",
+     "7/10"
+    ],
+    [
+     "2013-09-28",
+     "Marcus Upshaw",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2013-06-08",
+     "Robert Swierzbinski",
+     "W-KO",
+     "1/10"
+    ],
+    [
+     "2012-12-14",
+     "Albert Ayrapetyan",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2012-10-12",
+     "Jose Alvaro Gaona",
+     "W-KO",
+     "1/10"
+    ],
+    [
+     "2012-06-08",
+     "Jaudiel Zepeda",
+     "W-KO",
+     "2/8"
+    ],
+    [
+     "2011-12-10",
+     "Joachim Alcine",
+     "L-MD",
+     "12/12"
+    ],
+    [
+     "2011-04-08",
+     "Marco Antonio Rubio",
+     "L-TKO",
+     "7/12"
+    ],
+    [
+     "2010-12-03",
+     "Purnell Gates",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2010-10-29",
+     "Hector Camacho Jr",
+     "W-KO",
+     "1/12"
+    ],
+    [
+     "2010-06-11",
+     "Elvin Ayala",
+     "W-KO",
+     "1/12"
+    ],
+    [
+     "2010-04-03",
+     "Walid Smichet",
+     "W-KO",
+     "2/10"
+    ],
+    [
+     "2010-02-06",
+     "Jason Naugler",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2009-12-11",
+     "Delray Raines",
+     "W-KO",
+     "2/10"
+    ],
+    [
+     "2009-11-07",
+     "Alfredo Contreras",
+     "W-KO",
+     "2/8"
+    ],
+    [
+     "2009-10-03",
+     "Donny McCrary",
+     "W-KO",
+     "1/8"
+    ],
+    [
+     "2009-08-28",
+     "Bladimir Hernandez",
+     "W-KO",
+     "5/8"
+    ],
+    [
+     "2009-06-19",
+     "Martin Avila",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2009-04-18",
+     "Thomas Davis",
+     "W-KO",
+     "1/6"
+    ],
+    [
+     "2009-03-07",
+     "Jose Luis Reyes",
+     "W-TKO",
+     "1/8"
+    ],
+    [
+     "2009-01-30",
+     "Rogelio Sanchez",
+     "W-TKO",
+     "3/6"
+    ],
+    [
+     "2008-11-01",
+     "Patrick Tessier",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2008-10-04",
+     "Lance Moody",
+     "W-KO",
+     "1/6"
+    ],
+    [
+     "2008-08-01",
+     "Ulises Duarte",
+     "W-TKO",
+     "1/4"
+    ],
+    [
+     "2008-07-11",
+     "Oswaldo Gonzalez",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2008-06-06",
+     "Julio Gonzalez",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2008-05-03",
+     "Rodney Green",
+     "W-TKO",
+     "4/4"
+    ],
+    [
+     "2008-02-09",
+     "Guillermo Cortez",
+     "W-KO",
+     "1/4"
+    ],
+    [
+     "2007-12-07",
+     "Jesus Ortega",
+     "W-KO",
+     "1/4"
+    ],
+    [
+     "2007-09-15",
+     "Rene Fernandez Lopez",
+     "W-KO",
+     "2/4"
+    ],
+    [
+     "2007-06-08",
+     "Andres Lovera",
+     "W-KO",
+     "2/4"
+    ],
+    [
+     "2007-05-12",
+     "Jose Luis Alvarez",
+     "W-TKO",
+     "2/4"
+    ],
+    [
+     "2007-04-14",
+     "Jose Candelario Torres",
+     "W-TKO",
+     "2/4"
+    ]
+   ]
+  },
+  "demetrius-andrade": {
+   "boxrecId": 468433,
+   "rows": [
+    [
+     "2026-07-24",
+     "Douglas Ataide",
+     "W-KO",
+     "1/10"
+    ],
+    [
+     "2023-11-25",
+     "David Benavidez",
+     "L-RTD",
+     "6/12"
+    ],
+    [
+     "2023-01-07",
+     "Demond Nicholson",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2021-11-19",
+     "Jason Quigley",
+     "W-TKO",
+     "2/12"
+    ],
+    [
+     "2021-04-17",
+     "Liam Williams",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2020-01-30",
+     "Luke Keeler",
+     "W-TKO",
+     "9/12"
+    ],
+    [
+     "2019-06-29",
+     "Maciej Sulecki",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2019-01-18",
+     "Artur Akavov",
+     "W-TKO",
+     "12/12"
+    ],
+    [
+     "2018-10-20",
+     "Walter Kautondokwa",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2017-10-21",
+     "Alantez Fox",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2017-03-11",
+     "Jack Culcay",
+     "W-SD",
+     "12/12"
+    ],
+    [
+     "2016-06-11",
+     "Willie Nelson",
+     "W-TKO",
+     "12/12"
+    ],
+    [
+     "2015-10-17",
+     "Dario Fabian Pucheta",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2014-06-14",
+     "Brian Rose",
+     "W-TKO",
+     "7/12"
+    ],
+    [
+     "2013-11-09",
+     "Vanes Martirosyan",
+     "W-SD",
+     "12/12"
+    ],
+    [
+     "2013-01-25",
+     "Freddy Hernandez",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2012-09-20",
+     "Alexis Hloros",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2012-05-05",
+     "Rudy Cisneros",
+     "W-KO",
+     "1/10"
+    ],
+    [
+     "2012-02-10",
+     "Angel Hernandez",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2011-09-21",
+     "Saul Duran",
+     "W-RTD",
+     "3/10"
+    ],
+    [
+     "2011-08-19",
+     "Grady Brewer",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2011-04-22",
+     "Omar Bell",
+     "W-KO",
+     "2/8"
+    ],
+    [
+     "2011-01-07",
+     "Alberto Herrera",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2010-09-15",
+     "Dave Saunders",
+     "W-KO",
+     "2/8"
+    ],
+    [
+     "2010-04-02",
+     "Geoffrey Spruiell",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2010-01-15",
+     "Bernardo Guereca",
+     "W-KO",
+     "1/6"
+    ],
+    [
+     "2009-10-03",
+     "Chris Chatman",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2009-09-04",
+     "John Williams",
+     "W-TKO",
+     "6/6"
+    ],
+    [
+     "2009-08-01",
+     "Chad Greenleaf",
+     "W-KO",
+     "2/6"
+    ],
+    [
+     "2009-06-19",
+     "Tony Hirsch",
+     "W-UD",
+     "4/4"
+    ],
+    [
+     "2009-03-20",
+     "Arnulfo Javier Romero",
+     "W-KO",
+     "2/4"
+    ],
+    [
+     "2009-03-06",
+     "Tom Joseph",
+     "W-TKO",
+     "1/4"
+    ],
+    [
+     "2008-11-29",
+     "Eric Marriott",
+     "W-TKO",
+     "4/4"
+    ],
+    [
+     "2008-10-23",
+     "Patrick Cape",
+     "W-TKO",
+     "2/4"
+    ]
+   ]
+  },
+  "derek-chisora": {
+   "boxrecId": 381739,
+   "rows": [
+    [
+     "2026-04-04",
+     "Deontay Wilder",
+     "L-SD",
+     "12/12"
+    ],
+    [
+     "2025-02-08",
+     "Otto Wallin",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2024-07-27",
+     "Joe Joyce",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2023-08-12",
+     "Gerald Washington",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2022-12-03",
+     "Tyson Fury",
+     "L-TKO",
+     "10/12"
+    ],
+    [
+     "2022-07-09",
+     "Kubrat Pulev",
+     "W-SD",
+     "12/12"
+    ],
+    [
+     "2021-12-18",
+     "Joseph Parker",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2021-05-01",
+     "Joseph Parker",
+     "L-SD",
+     "12/12"
+    ],
+    [
+     "2020-10-31",
+     "Oleksandr Usyk",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2019-10-26",
+     "David Price",
+     "W-TKO",
+     "4/12"
+    ],
+    [
+     "2019-07-20",
+     "Artur Szpilka",
+     "W-KO",
+     "2/10"
+    ],
+    [
+     "2019-04-20",
+     "Senad Gashi",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2018-12-22",
+     "Dillian Whyte",
+     "L-KO",
+     "11/12"
+    ],
+    [
+     "2018-07-28",
+     "Carlos Takam",
+     "W-TKO",
+     "8/12"
+    ],
+    [
+     "2018-03-24",
+     "Zakaria Azzouzi",
+     "W-TKO",
+     "2/8"
+    ],
+    [
+     "2017-11-04",
+     "Agit Kabayel",
+     "L-MD",
+     "12/12"
+    ],
+    [
+     "2017-09-30",
+     "Robert Filipovic",
+     "W-TKO",
+     "5/6"
+    ],
+    [
+     "2016-12-10",
+     "Dillian Whyte",
+     "L-SD",
+     "12/12"
+    ],
+    [
+     "2016-09-10",
+     "Drazan Janjanin",
+     "W-KO",
+     "2/8"
+    ],
+    [
+     "2016-05-07",
+     "Kubrat Pulev",
+     "L-SD",
+     "12/12"
+    ],
+    [
+     "2016-01-09",
+     "Andras Csomor",
+     "W-TKO",
+     "2/8"
+    ],
+    [
+     "2015-12-12",
+     "Jakov Gospic",
+     "W-TKO",
+     "3/8"
+    ],
+    [
+     "2015-12-05",
+     "Peter Erdos",
+     "W-TKO",
+     "5/8"
+    ],
+    [
+     "2015-09-26",
+     "Marcelo Nascimento",
+     "W-PTS",
+     "10/10"
+    ],
+    [
+     "2015-07-24",
+     "Beka Lobjanidze",
+     "W-KO",
+     "1/10"
+    ],
+    [
+     "2014-11-29",
+     "Tyson Fury",
+     "L-RTD",
+     "10/12"
+    ],
+    [
+     "2014-02-15",
+     "Kevin Johnson",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2013-11-30",
+     "Ondrej Pala",
+     "W-TKO",
+     "3/12"
+    ],
+    [
+     "2013-09-21",
+     "Edmund Gerber",
+     "W-TKO",
+     "5/12"
+    ],
+    [
+     "2013-07-20",
+     "Malik Scott",
+     "W-TKO",
+     "6/10"
+    ],
+    [
+     "2013-04-20",
+     "Hector Alfredo Avila",
+     "W-TKO",
+     "9/10"
+    ],
+    [
+     "2012-07-14",
+     "David Haye",
+     "L-TKO",
+     "5/10"
+    ],
+    [
+     "2012-02-18",
+     "Vitali Klitschko",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2011-12-03",
+     "Robert Helenius",
+     "L-SD",
+     "12/12"
+    ],
+    [
+     "2011-11-11",
+     "Remigijus Ziausys",
+     "W-PTS",
+     "6/6"
+    ],
+    [
+     "2011-07-23",
+     "Tyson Fury",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2010-09-18",
+     "Sam Sexton",
+     "W-TKO",
+     "9/12"
+    ],
+    [
+     "2010-05-15",
+     "Danny Williams",
+     "W-TKO",
+     "2/12"
+    ],
+    [
+     "2010-02-13",
+     "Carl Baker",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2009-10-09",
+     "Zurab Noniashvili",
+     "W-TKO",
+     "3/8"
+    ],
+    [
+     "2009-05-22",
+     "Paul Butlin",
+     "W-PTS",
+     "8/8"
+    ],
+    [
+     "2009-01-30",
+     "Daniil Peretyatko",
+     "W-PTS",
+     "8/8"
+    ],
+    [
+     "2008-12-06",
+     "Neil Simpson",
+     "W-RTD",
+     "2/8"
+    ],
+    [
+     "2008-09-26",
+     "Lee Swaby",
+     "W-TKO",
+     "3/8"
+    ],
+    [
+     "2008-09-12",
+     "Shawn McLean",
+     "W-TKO",
+     "6/8"
+    ],
+    [
+     "2008-06-14",
+     "Sam Sexton",
+     "W-TKO",
+     "6/6"
+    ],
+    [
+     "2008-01-12",
+     "Paul Butlin",
+     "W-PTS",
+     "4/4"
+    ],
+    [
+     "2007-10-13",
+     "Darren Morgan",
+     "W-PTS",
+     "4/4"
+    ],
+    [
+     "2007-04-07",
+     "Tony Booth",
+     "W-PTS",
+     "4/4"
+    ],
+    [
+     "2007-02-17",
+     "Istvan Kecskes",
+     "W-TKO",
+     "2/4"
+    ]
+   ]
+  },
+  "diego-pacheco": {
+   "boxrecId": 865105,
+   "rows": [
+    [
+     "2026-11-14",
+     "Darius Fulghum",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2026-07-18",
+     "Immanuwel Aleem",
+     "W-KO",
+     "11/12"
+    ],
+    [
+     "2025-12-13",
+     "Kevin Lele Sadjo",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2025-07-19",
+     "Trevor McCumby",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2025-01-25",
+     "Steven Nelson",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2024-08-31",
+     "Maciej Sulecki",
+     "W-KO",
+     "6/12"
+    ],
+    [
+     "2024-04-06",
+     "Shawn McCalman",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2023-11-18",
+     "Marcelo Esteban Coceres*",
+     "W-KO",
+     "9/12"
+    ],
+    [
+     "2023-07-07",
+     "Manuel Gallegos",
+     "W-TKO",
+     "4/10"
+    ],
+    [
+     "2023-03-11",
+     "Jack Cullen",
+     "W-TKO",
+     "4/10"
+    ],
+    [
+     "2022-12-03",
+     "Ricardo Adrian Luna",
+     "W-TKO",
+     "2/10"
+    ],
+    [
+     "2022-09-17",
+     "Enrique Collazo",
+     "W-TKO",
+     "5/10"
+    ],
+    [
+     "2022-06-10",
+     "Raul Ortega",
+     "W-RTD",
+     "4/10"
+    ],
+    [
+     "2022-03-05",
+     "Genc Pllana",
+     "W-KO",
+     "2/8"
+    ],
+    [
+     "2021-10-16",
+     "Lucas de Abreu",
+     "W-KO",
+     "8/8"
+    ],
+    [
+     "2021-06-26",
+     "Jesus Francisco Moroyoqui Palomares",
+     "W-TKO",
+     "6/8"
+    ],
+    [
+     "2021-02-27",
+     "Rodolfo Gomez Jr",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2020-10-23",
+     "Juan Antonio Mendez",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2020-02-29",
+     "Oscar Riojas Zoeller",
+     "W-UD",
+     "6/6"
+    ],
+    [
+     "2019-12-07",
+     "Selemani Saidi",
+     "W-KO",
+     "1/4"
+    ],
+    [
+     "2019-11-09",
+     "Aaron Casper",
+     "W-KO",
+     "4/6"
+    ],
+    [
+     "2019-09-14",
+     "Terry Fernandez",
+     "W-KO",
+     "3/4"
+    ],
+    [
+     "2019-08-24",
+     "Jose Alonso Esparza",
+     "W-TKO",
+     "1/4"
+    ],
+    [
+     "2019-06-01",
+     "Jared Chauvin",
+     "W-TKO",
+     "1/4"
+    ],
+    [
+     "2019-04-26",
+     "Guillermo Maldonado",
+     "W-KO",
+     "1/4"
+    ],
+    [
+     "2019-02-23",
+     "Felix Alberto Aguilar",
+     "W-UD",
+     "4/4"
+    ],
+    [
+     "2018-12-22",
+     "Luis Carlos Gonzalez",
+     "W-KO",
+     "1/4"
+    ]
+   ]
+  },
+  "dillian-whyte": {
+   "boxrecId": 569964,
+   "rows": [
+    [
+     "2025-08-16",
+     "Moses Itauma",
+     "L-TKO",
+     "1/10"
+    ],
+    [
+     "2024-12-15",
+     "Ebenezer Tetteh",
+     "W-RTD",
+     "7/10"
+    ],
+    [
+     "2024-03-17",
+     "Christian Hammer",
+     "W-RTD",
+     "3/10"
+    ],
+    [
+     "2022-11-26",
+     "Jermaine Franklin Jr",
+     "W-MD",
+     "12/12"
+    ],
+    [
+     "2022-04-23",
+     "Tyson Fury",
+     "L-TKO",
+     "6/12"
+    ],
+    [
+     "2021-03-27",
+     "Alexander Povetkin",
+     "W-TKO",
+     "4/12"
+    ],
+    [
+     "2020-08-22",
+     "Alexander Povetkin",
+     "L-KO",
+     "5/12"
+    ],
+    [
+     "2019-12-07",
+     "Mariusz Wach",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2019-07-20",
+     "Oscar Rivas",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2018-12-22",
+     "Derek Chisora",
+     "W-KO",
+     "11/12"
+    ],
+    [
+     "2018-07-28",
+     "Joseph Parker",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2018-03-24",
+     "Lucas Browne",
+     "W-KO",
+     "6/12"
+    ],
+    [
+     "2017-10-28",
+     "Robert Helenius",
+     "W-UD",
+     "12/12"
+    ],
+    [
+     "2017-08-19",
+     "Malcolm Tann",
+     "W-TKO",
+     "3/8"
+    ],
+    [
+     "2016-12-10",
+     "Derek Chisora",
+     "W-SD",
+     "12/12"
+    ],
+    [
+     "2016-10-07",
+     "Ian Lewison",
+     "W-RTD",
+     "10/12"
+    ],
+    [
+     "2016-07-30",
+     "David Allen",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2016-06-25",
+     "Ivica Bacurin",
+     "W-KO",
+     "6/8"
+    ],
+    [
+     "2015-12-12",
+     "Anthony Joshua",
+     "L-TKO",
+     "7/12"
+    ],
+    [
+     "2015-09-12",
+     "Brian Minto",
+     "W-TKO",
+     "3/10"
+    ],
+    [
+     "2015-08-01",
+     "Irineu Beato Costa Junior",
+     "W-KO",
+     "1/8"
+    ],
+    [
+     "2015-02-28",
+     "Beka Lobjanidze",
+     "W-KO",
+     "4/10"
+    ],
+    [
+     "2015-02-07",
+     "Marcelo Nascimento",
+     "W-KO",
+     "2/8"
+    ],
+    [
+     "2014-12-20",
+     "Kamil Sokolowski",
+     "W-TKO",
+     "3/6"
+    ],
+    [
+     "2014-11-28",
+     "Tomas Mrazek",
+     "W-TKO",
+     "3/6"
+    ],
+    [
+     "2014-11-21",
+     "Ante Verunica",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2012-10-13",
+     "Sandor Balogh",
+     "W-TKO",
+     "4/6"
+    ],
+    [
+     "2012-09-15",
+     "Mike Holden",
+     "W-TKO",
+     "3/6"
+    ],
+    [
+     "2012-07-07",
+     "Gabor Farkas",
+     "W-KO",
+     "2/6"
+    ],
+    [
+     "2012-05-19",
+     "Zurab Noniashvili",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2012-03-02",
+     "Kristian Kirilov",
+     "W-TKO",
+     "1/6"
+    ],
+    [
+     "2012-01-21",
+     "Hastings Rasani",
+     "W-PTS",
+     "4/4"
+    ],
+    [
+     "2011-12-03",
+     "Toni Visic",
+     "W-TKO",
+     "3/4"
+    ],
+    [
+     "2011-09-16",
+     "Remigijus Ziausys",
+     "W-PTS",
+     "4/4"
+    ],
+    [
+     "2011-05-13",
+     "Tayar Mehmed",
+     "W-PTS",
+     "4/4"
+    ]
+   ]
+  },
+  "dominic-breazeale": {
+   "boxrecId": 629462,
+   "rows": [
+    [
+     "2021-02-20",
+     "Otto Wallin",
+     "L-UD",
+     "12/12"
+    ],
+    [
+     "2019-05-18",
+     "Deontay Wilder",
+     "L-KO",
+     "1/12"
+    ],
+    [
+     "2018-12-22",
+     "Carlos Negron",
+     "W-KO",
+     "9/10"
+    ],
+    [
+     "2017-11-04",
+     "Eric Molina",
+     "W-RTD",
+     "8/12"
+    ],
+    [
+     "2017-02-25",
+     "Izuagbe Ugonoh",
+     "W-KO",
+     "5/10"
+    ],
+    [
+     "2016-06-25",
+     "Anthony Joshua",
+     "L-TKO",
+     "7/12"
+    ],
+    [
+     "2016-01-23",
+     "Amir Mansour",
+     "W-RTD",
+     "5/10"
+    ],
+    [
+     "2015-09-26",
+     "Fred Kassi",
+     "W-UD",
+     "10/10"
+    ],
+    [
+     "2015-06-06",
+     "Yasmany Consuegra",
+     "W-TKO",
+     "3/8"
+    ],
+    [
+     "2015-03-07",
+     "Victor Bisbal",
+     "W-TKO",
+     "4/8"
+    ],
+    [
+     "2014-12-11",
+     "Epifanio Mendoza",
+     "W-KO",
+     "1/8"
+    ],
+    [
+     "2014-08-16",
+     "Billy Zumbrun",
+     "W-KO",
+     "2/8"
+    ],
+    [
+     "2014-06-21",
+     "Devin Vargas",
+     "W-TKO",
+     "3/10"
+    ],
+    [
+     "2014-04-03",
+     "Nagy Aguilera",
+     "W-UD",
+     "8/8"
+    ],
+    [
+     "2014-01-24",
+     "Homero Fonseca",
+     "W-RTD",
+     "3/8"
+    ],
+    [
+     "2013-11-26",
+     "Keith Barr",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2013-09-12",
+     "Jon Hill",
+     "W-TKO",
+     "3/8"
+    ],
+    [
+     "2013-08-24",
+     "Lenroy Thomas",
+     "W-KO",
+     "4/8"
+    ],
+    [
+     "2013-05-03",
+     "Lance Gauch",
+     "W-TKO",
+     "2/6"
+    ],
+    [
+     "2013-03-08",
+     "Deon Ronny Hale",
+     "W-KO",
+     "2/4"
+    ],
+    [
+     "2013-01-11",
+     "Caleb Grummet",
+     "W-KO",
+     "2/4"
+    ],
+    [
+     "2012-11-24",
+     "Mike Bissett",
+     "W-TKO",
+     "2/4"
+    ],
+    [
+     "2012-11-09",
+     "Curtis Lee Tate",
+     "W-TKO",
+     "1/4"
+    ]
+   ]
+  }
+ }
+}

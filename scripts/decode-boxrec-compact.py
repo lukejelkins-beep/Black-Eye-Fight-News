@@ -4,8 +4,9 @@
 Why compact: BoxRec is read in the owner's own signed-in Chrome (owner's permission, 10 Dec 2026), and only a little
 text can leave the browser per step. So the browser compares each BoxRec row with the boxer's Wikipedia row and
 sends back, per boxer, "#slug|boxrecId|height|reach|stance|BoxRec bouts|Wikipedia bouts|=<Wikipedia bout numbers
-where BoxRec agreed on date, opponent, result-method and round/scheduled>" followed by every BoxRec row that did
-not agree exactly, in full ("date|opponent|W-UD|12/12"). Agreeing rows are rebuilt here from the Wikipedia row
+where BoxRec agreed on date, opponent, result-method and round/scheduled>" then "~<bout number>:<BoxRec's opponent name>" for rows that agree on everything but the opponent's spelling,
+then every other BoxRec row that did
+not agree, in full ("date|opponent|W-UD|12/12"). Agreeing rows are rebuilt here from the Wikipedia row
 (same normalisation as the browser), so the output holds every BoxRec row; opponents in agreeing rows are in the
 spelling both sources share.
 """
@@ -69,6 +70,10 @@ def main():
             eq = nums(p[7].lstrip("="))
             cur = boxers[slug] = {"boxrecId": int(p[1]), "rows": [rows_by_no[n] for n in eq], "boxrecBouts": int(p[5])}
             tape[slug] = {"height": p[2], "reach": p[3], "stance": p[4]}
+        elif cur is not None and line.startswith("~"):
+            no, _, opp = line[1:].partition(":")
+            row = list(rows_by_no[int(no)]); row[1] = opp
+            cur["rows"].append(row)
         elif cur is not None:
             cur["rows"].append(line.split("|"))
     for slug, v in boxers.items():
