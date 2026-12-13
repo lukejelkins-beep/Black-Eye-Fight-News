@@ -916,6 +916,17 @@
       }
     },
     "ufc-335-2026-12-12": {
+      "landscape": {
+        "credit": "",
+        "fetchedAt": "2026-12-13T21:55:28+00:00",
+        "file": "/assets/img/posters/ufc-335-2026-12-12-landscape.webp",
+        "height": 512,
+        "imageUrl": "https://ufc.com/images/styles/background_image_sm/s3/2026-11/121226-ufc-335-oliveira-vs-lopes-EVENT-ART.jpg?h=d1cb525d&itok=LbXfZbZO",
+        "rights": "owner-cleared: official promotional poster, republished with the owner's permission",
+        "sha256": "55c5679dd671a335f142bb5b7e93f01ec8f5aa0aa67b69f1b19760e38f25a1c4",
+        "source": "https://www.ufc.com/event/ufc-335",
+        "width": 768
+      },
       "portrait": {
         "credit": "UFC 335 promotional poster via FightTime",
         "fetchedAt": "2026-11-18T21:41:05+00:00",
@@ -1344,6 +1355,12 @@
     }
   },
   "failed": {
+    "https://cdn.onefc.com/wp-content/uploads/2026/09/261211-BKK-OFF182_TIC42-1800x1200px.jpg": {
+      "attempts": 1,
+      "eventId": "one-friday-fights-182-2026-12-11",
+      "lastError": "ValueError: not an image: binary/octet-stream",
+      "lastTriedAt": "2026-12-13T21:55:28+00:00"
+    },
     "https://www.jds.fr/medias/image/594e68b99b5bcca34b86233d8d508431f824c6e2832e3e8e-1053616-1200-0.webp": {
       "attempts": 3,
       "eventId": "ufc-archive-2026-09-05-ufc-fight-night-hooker-vs-pa",
@@ -1447,6 +1464,7 @@
     "https://ufc.com/images/styles/background_image_sm/s3/2026-09/102426-ufc-333-volkanovski-vs-evloev-EVENT-ART.jpg?h=d1cb525d&itok=ceS_oo8W": "2026-11-18T21:41:05+00:00",
     "https://ufc.com/images/styles/background_image_sm/s3/2026-10/111426-ufc-334-gane-vs-hokit-EVENT-ART.jpg?h=d1cb525d&itok=ZjPffQEl": "2026-11-19T19:22:17+00:00",
     "https://ufc.com/images/styles/background_image_sm/s3/2026-11/110726-ufc-fight-night-cortes-acosta-vs-walker-EVENT-ART.jpg?h=d1cb525d&itok=g0LemVXL": "2026-11-18T21:41:05+00:00",
+    "https://ufc.com/images/styles/background_image_sm/s3/2026-11/121226-ufc-335-oliveira-vs-lopes-EVENT-ART.jpg?h=d1cb525d&itok=LbXfZbZO": "2026-12-13T21:55:28+00:00",
     "https://ufc.com/images/styles/background_image_sm/s3/image/2026-12/120526-ufc-fight-night-adesanya-vs-kopylov-EVENT-ART.jpg?h=d1cb525d&itok=VsYRmbN5": "2026-12-09T21:19:39+00:00",
     "https://ufc.com/images/styles/background_image_xl/s3/2026-11/120526-ufc-fight-night-adesanya-vs-magomedov-EVENT-ART.jpg": "2026-11-25T07:46:50+00:00",
     "https://ufc.com/images/styles/card_advance_small_280x356/s3/2026-08/082226-Gregory-Rodrigues-Thumb.jpg?itok=end1e4sJ": "2026-11-18T21:41:05+00:00",
