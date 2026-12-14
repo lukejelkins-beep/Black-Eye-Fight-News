@@ -53,6 +53,15 @@ export function validateExtensionApproval(approval,base){
  return slugs;
 }
 
+/** Loads a fighter's UFCStats profile file by slug. Active fighters live in data/ufc-stats/fighters/; a fighter
+ * past the 36-month activity window moves to data/ufc-stats/departed/ (same shape, "departed": true) when the stats
+ * job refreshes. A certificate covers the fixed cohort whether or not the fighter is still active, so look in both. */
+export function statsLoader(rootDir){
+ const dirs=['fighters','departed'].map(d=>path.join(rootDir,'data/ufc-stats',d));
+ return slug=>{for(const d of dirs){const p=path.join(d,slug+'.json');if(fs.existsSync(p))return JSON.parse(fs.readFileSync(p,'utf8'));}
+  return null;};
+}
+
 export function feederDatesFrom(bouts){
  const titles=new Map();
  for(const b of Object.values(bouts||{})){
@@ -162,7 +171,6 @@ export function auditExtension(inputs){
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const statsDir=path.join(root,'data/ufc-stats/fighters');
  const r=auditExtension({
   approval:read('data/ufc-extension-cohort-approval-20261124.json'),
   base:read('data/ufc-36-month-roster-approval.json'),
@@ -170,7 +178,7 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   progress:read('data/ufcalendar-rich-progress.json'),
   register:read('data/ufc-independent-full-career-verification.json'),
   feeder:read('data/ufc-feeder-bout-evidence.json'),
-  stats:slug=>{const p=path.join(statsDir,slug+'.json');return fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):null;}
+  stats:statsLoader(root)
  });
  const qa=path.join(root,'qa');fs.mkdirSync(qa,{recursive:true});
  fs.writeFileSync(path.join(qa,'ufc-extension-stage3-audit.json'),JSON.stringify(r,null,2)+'\n');

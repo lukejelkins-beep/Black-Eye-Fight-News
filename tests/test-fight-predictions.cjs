@@ -118,3 +118,13 @@ assert(!/Show older cards/.test(ph) && /Show older cards/.test(P.pastHTML(plog, 
 assert.strictEqual(P.pastHTML(null, null), '', 'nothing to show without picks');
 assert(/data-fp-past/.test(P.pageHTML(data, model, now, log, hist)));
 console.log('fight predictions: ok');
+
+/* A card that has a scored result in the log has been fought: it is no longer listed as an upcoming prediction (14 Dec 2026). */
+{
+  const ev = data.events[0];
+  const foughtLog = { since: '2026-11-26', entries: [{ key: 'k', eventId: ev.id, date: ev.date, fighters: ['A', 'B'], winProbability: [0.5, 0.5], result: { winner: 0, method: 'ko' } }] };
+  const html = P.pageHTML(data, model, now, foughtLog);
+  assert(!html.includes('id="fp-ev-' + String(ev.id).replace(/[^a-zA-Z0-9_-]/g, '-') + '"'), 'fought card hidden');
+  assert(P.pageHTML(data, model, now, null).includes('id="fp-ev-' + String(ev.id).replace(/[^a-zA-Z0-9_-]/g, '-') + '"'), 'card shown without a result');
+  console.log('fought cards leave the upcoming list: ok');
+}
