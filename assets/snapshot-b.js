@@ -134,7 +134,17 @@
     if (r.min === 0) return under + ' ' + r.max + unit;
     return r.max - r.min === 1 ? r.min + unit : r.min + '–' + (r.max - 1) + unit;
   }
-  function tapeEdges(a, b, edges) {
+  // Similar matchups by age (owner, 14 Dec 2026): bouts where the older fighter was within a year of this older
+  // fighter's age and the younger within a year of the younger's. Null under MIN_EDGE_BOUTS.
+  function agePairEdge(pairs, older, younger) {
+    if (!Array.isArray(pairs) || !isNum(older) || !isNum(younger)) return null;
+    let won = 0, bouts = 0;
+    for (const p of pairs) {
+      if (Array.isArray(p) && Math.abs(p[0] - older) <= 1 && Math.abs(p[1] - younger) <= 1 && isNum(p[2]) && isNum(p[3])) { won += p[2]; bouts += p[3]; }
+    }
+    return bouts >= MIN_EDGE_BOUTS ? { won, bouts } : null;
+  }
+  function tapeEdges(a, b, edges, today) {
     const ta = (a && a.tape) || {}, tb = (b && b.tape) || {}, out = { age: null, reach: null };
     if (!edges || edges.schema !== 1) return out;
     const make = (table, row, side, gap, caption) => {
@@ -144,16 +154,25 @@
       const chart = table.filter(r => r && isNum(r.won) && isNum(r.bouts) && r.bouts >= MIN_EDGE_BOUTS)
         .map(r => ({ label: r.max == null ? r.min + '+' : String(r.min), pct: Math.round(r.won / r.bouts * 100), on: r === row }));
       return { side, gap, pct: p, share, won: row.won, bouts: row.bouts, chart,
-        caption: caption + ' won ' + p + '% of ' + row.bouts.toLocaleString('en-US') + ' UFC bouts' };
+        caption: 'In ' + row.bouts.toLocaleString('en-US') + ' UFC fights ' + caption + ' ' + p + '%' };
     };
     const ba = bornMs(ta.born), bb = bornMs(tb.born);
     if (ba != null && bb != null && ba !== bb) {
       const years = Math.abs(bb - ba) / DAY_MS / 365.25, row = edgeRow(edges.age, years);
-      if (row) out.age = make(edges.age, row, ba < bb ? 0 : 1, Math.floor(years), 'Older by ' + gapText(row, ' yrs', 'under').replace(/^1 yrs$/, '1 yr'));
+      if (row) out.age = make(edges.age, row, ba < bb ? 0 : 1, Math.floor(years), 'with an age gap of ' + gapText(row, ' years', 'under').replace(/^1 years$/, '1 year') + ', the older fighter won');
+      // Both ages known: the headline number comes from similar matchups when there are enough of them.
+      const ages = [ageOn(ta.born, today || new Date()), ageOn(tb.born, today || new Date())];
+      const older = ba < bb ? ages[0] : ages[1], younger = ba < bb ? ages[1] : ages[0];
+      const pair = out.age && agePairEdge(edges.agePairs, older, younger);
+      if (pair) {
+        const p = Math.round(pair.won / pair.bouts * 100);
+        Object.assign(out.age, { pct: p, won: pair.won, bouts: pair.bouts, ages: [older, younger], share: out.age.side === 0 ? [p, 100 - p] : [100 - p, p],
+          caption: 'In ' + pair.bouts.toLocaleString('en-US') + ' UFC fights between fighters about ' + older + ' and ' + younger + ', the older one won ' + p + '%' });
+      }
     }
     if (isNum(ta.reachIn) && isNum(tb.reachIn) && ta.reachIn !== tb.reachIn) {
       const row = edgeRow(edges.reach, Math.abs(ta.reachIn - tb.reachIn));
-      if (row) out.reach = make(edges.reach, row, ta.reachIn > tb.reachIn ? 0 : 1, Math.abs(ta.reachIn - tb.reachIn), 'Longer reach by ' + gapText(row, '″', 'under'));
+      if (row) out.reach = make(edges.reach, row, ta.reachIn > tb.reachIn ? 0 : 1, Math.abs(ta.reachIn - tb.reachIn), 'with a reach gap of ' + gapText(row, '″', 'under') + ', the longer reach won');
     }
     return out;
   }
@@ -176,8 +195,9 @@
         '<span class="sb-hist-axis" aria-hidden="true">' + esc(unit) + '</span></div>';
     };
     return '<div class="sb-hist" role="note" aria-label="What history says"><p class="sb-hist-title">History says</p><div class="sb-hist-grid">' +
-      tile(edges.age, 'Age gap', g => g < 1 ? 'is a few months older' : 'is ' + plural(g, 'year') + ' older', 'Win % of the older fighter, by years apart') +
-      tile(edges.reach, 'Reach gap', g => 'has ' + g + '″ more reach', 'Win % of the longer reach, by inches apart') +
+      tile(edges.age, 'Age gap', g => (g < 1 ? 'is a few months older' : 'is ' + plural(g, 'year') + ' older') + (edges.age.ages ? ' (' + edges.age.ages.join(' v ') + ')' : ''),
+        'How often the older fighter wins, by age gap') +
+      tile(edges.reach, 'Reach gap', g => 'has ' + g + '″ more reach', 'How often the longer reach wins, by inches') +
       '</div></div>';
   }
 
@@ -205,7 +225,7 @@
     const today = (h && h.today) || new Date();
     const rows = tapeRows(a, b, today);
     // History edges on upcoming UFC cards only (h.edges is passed there); finished bouts and boxing have none.
-    const edges = h && h.edges ? tapeEdges(a, b, h.edges) : null;
+    const edges = h && h.edges ? tapeEdges(a, b, h.edges, today) : null;
     const won = h && (h.winner === 0 || h.winner === 1) ? h.winner : null;
     // When either side has a tag (rank, tier, "Won"), both get the tag line, so the records stay level.
     const tagLine = sides.some(s => s && s.tags && s.tags.length);

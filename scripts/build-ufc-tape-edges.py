@@ -15,6 +15,9 @@ Rules
     left out, never guessed.
   * Age gap: the exact gap between the two birth dates in years (days / 365.25), in two-year buckets, 10+ last.
     Same birth date: left out. Missing birth date: left out of the age table.
+  * Age pairs (owner, 14 Dec 2026: "include info about the age of the respective fighters"): each bout also counts
+    under the two fighters' whole ages on the night, [older, younger, older won, bouts], so the page can look up
+    matchups like the one on the card (each age within a year). Bouts without an event date are left out of it.
   * Reach gap: whole inches from the listed reach, in two-inch buckets, 7+ last. Level reach is counted but has no
     favourite. Missing reach: left out of the reach table. UFCStats lists today's reach, which does not change in an
     adult's career, so it stands for reach on fight night.
@@ -84,6 +87,10 @@ def index_fighters(tott_text: str) -> dict:
     return out
 
 
+def whole_age(born: dt.date, day: dt.date) -> int:
+    return day.year - born.year - ((day.month, day.day) < (born.month, born.day))
+
+
 def bucket_of(gap: float, buckets) -> int | None:
     for i, (lo, hi) in enumerate(buckets):
         if gap >= lo and (hi is None or gap < hi):
@@ -99,6 +106,7 @@ def build(results_text: str, events_text: str, tott_text: str) -> dict:
             dates[str(r.get("EVENT") or "").strip()] = d
     people = index_fighters(tott_text)
     age = [[0, 0] for _ in AGE_BUCKETS]      # [older won, bouts]
+    pairs = defaultdict(lambda: [0, 0])      # (older age, younger age) -> [older won, bouts]
     reach = [[0, 0] for _ in REACH_BUCKETS]  # [longer reach won, bouts]
     skipped = {"noWinner": 0, "ambiguousName": 0, "unknownName": 0}
     counted = {"age": 0, "reach": 0, "levelReach": 0}
@@ -130,6 +138,12 @@ def build(results_text: str, events_text: str, tott_text: str) -> dict:
                 age[i][1] += 1
                 counted["age"] += 1
                 used = True
+            night = dates.get(str(r.get("EVENT") or "").strip())
+            if night:
+                ages = sorted((whole_age(a["born"], night), whole_age(b["born"], night)), reverse=True)
+                if 16 <= ages[1] and ages[0] <= 60:
+                    pairs[tuple(ages)][0] += older_won
+                    pairs[tuple(ages)][1] += 1
         if a["reach"] and b["reach"]:
             gap = a["reach"] - b["reach"]
             if gap == 0:
@@ -149,11 +163,12 @@ def build(results_text: str, events_text: str, tott_text: str) -> dict:
         "schema": 1,
         "source": SOURCE_LABEL,
         "note": ("Finished UFC bouts with a winner. age: how often the older fighter won, by the gap between birth dates "
-                 "in years; reach: how often the fighter with the longer listed reach won, by the gap in inches. "
+                 "in years; agePairs: [older age, younger age, older won, bouts] by whole ages on the night; reach: how often the fighter with the longer listed reach won, by the gap in inches. "
                  "min is inclusive, max exclusive, null open ended. Ambiguous names and missing values are left out."),
         "from": min(days).isoformat() if days else None,
         "to": max(days).isoformat() if days else None,
         "age": table(AGE_BUCKETS, age),
+        "agePairs": [[o, y, w, n] for (o, y), (w, n) in sorted(pairs.items())],
         "reach": table(REACH_BUCKETS, reach),
         "counted": counted,
         "skipped": skipped,

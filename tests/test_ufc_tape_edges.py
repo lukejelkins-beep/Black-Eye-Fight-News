@@ -43,6 +43,11 @@ class Build(unittest.TestCase):
         self.assertEqual(row("reach", 5), {"min": 5, "max": 7, "won": 1, "bouts": 2})
         self.assertEqual(OUT["counted"], {"age": 3, "reach": 2, "levelReach": 1})
 
+    def test_age_pairs_use_whole_ages_on_the_night(self):
+        # Old Man (1980-01-01) v Young Gun (1989-01-01) on 2020-01-02: 40 v 31, younger won; Young Gun v Mid Card
+        # (1988-07-01): 31 v 31; Old Man v Mid Card on 1993-11-12: 13 v 5, left out (too young to be real).
+        self.assertEqual(OUT["agePairs"], [[31, 31, 0, 1], [40, 31, 0, 1]])
+
     def test_draws_ambiguous_and_unknown_names_are_left_out(self):
         self.assertEqual(OUT["skipped"], {"noWinner": 1, "ambiguousName": 1, "unknownName": 1})
 
