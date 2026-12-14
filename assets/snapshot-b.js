@@ -121,6 +121,7 @@
   // (older, longer), share the two sides' historical win shares in whole percent. Null when a value is missing, the
   // gap is level, or the bucket holds fewer than MIN_EDGE_BOUTS bouts.
   const MIN_EDGE_BOUTS = 100;
+  const SHOW_REACH_EDGE = false;
   const DAY_MS = 86400000;
   function bornMs(born) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(born || ''));
@@ -226,6 +227,8 @@
     const rows = tapeRows(a, b, today);
     // History edges on upcoming UFC cards only (h.edges is passed there); finished bouts and boxing have none.
     const edges = h && h.edges ? tapeEdges(a, b, h.edges, today) : null;
+    // Reach tile off (owner's pick, 14 Dec 2026): a longer reach wins at most 59% of the time, too weak to show.
+    if (edges && !SHOW_REACH_EDGE) edges.reach = null;
     const won = h && (h.winner === 0 || h.winner === 1) ? h.winner : null;
     // When either side has a tag (rank, tier, "Won"), both get the tag line, so the records stay level.
     const tagLine = sides.some(s => s && s.tags && s.tags.length);
@@ -254,7 +257,7 @@
         (rows.some(r => r.key === 'weight') ? '<p class="sb-note">Listed weight is as shown on UFCStats, not fight-day weight.</p>' : '') +
         (edges && (edges.age || edges.reach) ? historyHTML(edges, sides.map(x => x && x.name), esc) +
           '<p class="sb-note">History: UFC bouts with a winner since ' + esc(String(h.edges.from || '').slice(0, 4) || '1993') +
-          ', birth dates and listed reach from UFCStats. Not a prediction.</p>' : '') : '') +
+          ', birth dates from UFCStats. Not a prediction.</p>' : '') : '') +
       '</section>';
   }
 

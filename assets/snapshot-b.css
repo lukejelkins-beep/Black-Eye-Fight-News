@@ -101,7 +101,7 @@
    every gap bucket from zero with this fight's bucket in blood red. */
 #main :is(#upcoming-cards-root,#results-content) .sb-hist{margin:12px 0 0;padding-top:12px;border-top:1px solid #dee4ea}
 #main :is(#upcoming-cards-root,#results-content) .sb-hist-title{margin:0 0 8px;color:#14181c!important;-webkit-text-fill-color:#14181c!important;font-family:Oswald,"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;line-height:1.2}
-#main :is(#upcoming-cards-root,#results-content) .sb-hist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;max-width:560px}
 #main :is(#upcoming-cards-root,#results-content) .sb-hist-tile{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;background:#14181c;color:#eef0f2}
 #main :is(#upcoming-cards-root,#results-content) .sb-hist-who{margin-bottom:8px}
 #main :is(#upcoming-cards-root,#results-content) .sb-hist-lab{color:#c5ccd3!important;-webkit-text-fill-color:#c5ccd3!important;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}

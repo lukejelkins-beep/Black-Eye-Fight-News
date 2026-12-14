@@ -143,11 +143,12 @@ console.log('snapshot-b face-off: ok');
   }
   const sides = [{ name: 'A One', record: '7-0' }, { name: 'B Two', record: '9-1' }];
   const html = B.tapeHTML(sides, a, b, { esc, today, edges });
-  assert.strictEqual((html.match(/class="sb-hist-tile"/g) || []).length, 2, 'an Age gap tile and a Reach gap tile');
+  assert.strictEqual((html.match(/class="sb-hist-tile"/g) || []).length, 1, 'the Age gap tile only: reach is too weak to show (owner, 14 Dec 2026)');
   assert.ok(html.indexOf('sb-hist') > html.indexOf('aria-label="Stance"') || html.indexOf('sb-hist') > html.indexOf('aria-label="Reach"'), 'the panel sits under the tape rows');
-  assert.ok(html.includes('<strong class="sb-hist-big">34%</strong>') && html.includes('<b>One</b> is 8 years older.') && html.includes('<b>One</b> has 5″ more reach.'));
+  assert.ok(html.includes('<strong class="sb-hist-big">34%</strong>') && html.includes('<b>One</b> is 8 years older.') && !html.includes('more reach'));
   assert.ok(html.includes('since 1993') && html.includes('Not a prediction'));
-  assert.strictEqual((html.match(/sb-hist-col is-on/g) || []).length, 2, "this fight's bucket marked once per chart");
+  assert.strictEqual((html.match(/sb-hist-col is-on/g) || []).length, 1, "this fight's bucket marked once");
+  assert.strictEqual((B.historyHTML(e, ['A One', 'B Two'], esc).match(/class="sb-hist-tile"/g) || []).length, 2, 'historyHTML still draws reach when given it');
   assert.deepStrictEqual(e.age.chart.map(c => c.label), ['0', '8', '10+'], 'buckets under 100 bouts are left off the chart');
   assert.ok(!B.tapeHTML(sides, a, b, { esc, today }).includes('sb-hist'), 'no panel without the table (finished bouts, boxing)');
 }
