@@ -174,8 +174,8 @@
       if (out.age) {
         const e = out.age, yp = 100 - e.pct;
         Object.assign(e, { side: 1 - e.side, pct: yp, won: e.bouts - e.won, chart: e.chart.map(c => ({ ...c, pct: 100 - c.pct })),
-          caption: 'In ' + e.bouts.toLocaleString('en-US') + ' UFC fights ' + (e.ages ? 'between fighters about ' + e.ages[0] + ' and ' + e.ages[1]
-            : 'with an age gap of ' + gapText(row, ' years', 'under').replace(/^1 years$/, '1 year')) + ', the younger fighter won ' + yp + '%' });
+          // Owner, 14 Dec 2026: "Fighters with this specific age gap" (the ages within a year when enough such fights, else the gap bucket).
+          caption: 'Fighters with this specific age gap: the younger won ' + yp + '% of ' + e.bouts.toLocaleString('en-US') + ' UFC fights' });
       }
     }
     if (isNum(ta.reachIn) && isNum(tb.reachIn) && ta.reachIn !== tb.reachIn) {
