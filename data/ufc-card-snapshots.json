@@ -1,82 +1,11 @@
 {
  "coverage": {
-  "fighters": 46,
-  "full": 35,
-  "limited": 5,
-  "none": 6
+  "fighters": 30,
+  "full": 25,
+  "limited": 2,
+  "none": 3
  },
  "events": [
-  {
-   "bouts": [
-    {
-     "division": "Lightweight",
-     "fighters": [
-      "charlesoliveira",
-      "diegolopes"
-     ],
-     "id": "b1"
-    },
-    {
-     "division": "Heavyweight",
-     "fighters": [
-      "alexpereira",
-      "sergeipavlovich"
-     ],
-     "id": "b2"
-    },
-    {
-     "division": "Flyweight",
-     "fighters": [
-      "brandonmoreno",
-      "charlesjohnson"
-     ],
-     "id": "b4"
-    },
-    {
-     "division": "Light Heavyweight",
-     "fighters": [
-      "damianpinas",
-      "christopherewert"
-     ],
-     "id": "damian-pinas-2026-12-12"
-    },
-    {
-     "division": "Bantamweight",
-     "fighters": [
-      "kylerphillips",
-      "ethynewing"
-     ],
-     "id": "kyler-phillips-2026-12-12"
-    },
-    {
-     "division": "Women's Bantamweight",
-     "fighters": [
-      "jacquelinecavalcanti",
-      "michellemontague"
-     ],
-     "id": "jacqueline-cavalcanti-2026-12-12"
-    },
-    {
-     "division": "Light Heavyweight",
-     "fighters": [
-      "quentinpasley",
-      "juniortafa"
-     ],
-     "id": "b6"
-    },
-    {
-     "division": "Flyweight",
-     "fighters": [
-      "roqueconceicao",
-      "nilsonrojas"
-     ],
-     "id": "roque-conceicao-2026-12-12"
-    }
-   ],
-   "date": "2026-12-12",
-   "id": "ufc-335-2026-12-12",
-   "title": "UFC 335: Oliveira vs Lopes"
-  },
   {
    "bouts": [
     {
@@ -234,35 +163,6 @@
   }
  ],
  "fighters": {
-  "alexpereira": {
-   "coverage": "full",
-   "division": "Heavyweight",
-   "fights": 5,
-   "name": "Alex Pereira",
-   "record": {
-    "D": 0,
-    "L": 2,
-    "NC": 0,
-    "W": 3
-   },
-   "slug": "alex-pereira",
-   "statFights": 5,
-   "tiles": {
-    "ctrlShare": 0.006,
-    "finishShareOfWins": 1.0,
-    "kd15": 0.782,
-    "koWinsPerFight": 0.6,
-    "sapm": 3.824,
-    "slpm": 4.884,
-    "strAcc": 0.593,
-    "strDef": 0.552,
-    "sub15": 0.0,
-    "subWinsPerFight": 0.0,
-    "td15": 0.0,
-    "tdAcc": null,
-    "tdDef": 1.0
-   }
-  },
   "benoitsaintdenis": {
    "coverage": "full",
    "division": "Lightweight",
@@ -350,35 +250,6 @@
     "tdDef": 1.0
    }
   },
-  "brandonmoreno": {
-   "coverage": "full",
-   "division": "Flyweight",
-   "fights": 5,
-   "name": "Brandon Moreno",
-   "record": {
-    "D": 0,
-    "L": 2,
-    "NC": 0,
-    "W": 3
-   },
-   "slug": "brandon-moreno",
-   "statFights": 5,
-   "tiles": {
-    "ctrlShare": 0.117,
-    "finishShareOfWins": 0.0,
-    "kd15": 0.0,
-    "koWinsPerFight": 0.0,
-    "sapm": 3.85,
-    "slpm": 3.86,
-    "strAcc": 0.438,
-    "strDef": 0.605,
-    "sub15": 0.154,
-    "subWinsPerFight": 0.0,
-    "td15": 0.462,
-    "tdAcc": 0.188,
-    "tdDef": 0.824
-   }
-  },
   "camnelson": {
    "coverage": "none",
    "division": null,
@@ -432,64 +303,6 @@
     "tdDef": 0.771
    }
   },
-  "charlesjohnson": {
-   "coverage": "full",
-   "division": "Flyweight",
-   "fights": 5,
-   "name": "Charles Johnson",
-   "record": {
-    "D": 0,
-    "L": 2,
-    "NC": 0,
-    "W": 3
-   },
-   "slug": "charles-johnson",
-   "statFights": 5,
-   "tiles": {
-    "ctrlShare": 0.016,
-    "finishShareOfWins": 0.6667,
-    "kd15": 0.283,
-    "koWinsPerFight": 0.2,
-    "sapm": 4.792,
-    "slpm": 4.226,
-    "strAcc": 0.492,
-    "strDef": 0.505,
-    "sub15": 0.566,
-    "subWinsPerFight": 0.2,
-    "td15": 0.283,
-    "tdAcc": 0.059,
-    "tdDef": 0.652
-   }
-  },
-  "charlesoliveira": {
-   "coverage": "full",
-   "division": "Lightweight",
-   "fights": 5,
-   "name": "Charles Oliveira",
-   "record": {
-    "D": 0,
-    "L": 2,
-    "NC": 0,
-    "W": 3
-   },
-   "slug": "charles-oliveira",
-   "statFights": 5,
-   "tiles": {
-    "ctrlShare": 0.56,
-    "finishShareOfWins": 0.3333,
-    "kd15": 0.0,
-    "koWinsPerFight": 0.0,
-    "sapm": 2.631,
-    "slpm": 2.352,
-    "strAcc": 0.646,
-    "strDef": 0.365,
-    "sub15": 2.193,
-    "subWinsPerFight": 0.2,
-    "td15": 2.193,
-    "tdAcc": 0.393,
-    "tdDef": 0.5
-   }
-  },
   "chidinjokuani": {
    "coverage": "full",
    "division": "Welterweight",
@@ -519,59 +332,6 @@
     "tdDef": 0.789
    }
   },
-  "christopherewert": {
-   "coverage": "none",
-   "division": null,
-   "fights": 0,
-   "name": "Christopher Ewert",
-   "record": null,
-   "slug": null,
-   "statFights": 0,
-   "tiles": {
-    "ctrlShare": null,
-    "finishShareOfWins": null,
-    "kd15": null,
-    "koWinsPerFight": null,
-    "sapm": null,
-    "slpm": null,
-    "strAcc": null,
-    "strDef": null,
-    "sub15": null,
-    "subWinsPerFight": null,
-    "td15": null,
-    "tdAcc": null,
-    "tdDef": null
-   }
-  },
-  "damianpinas": {
-   "coverage": "full",
-   "division": "Middleweight",
-   "fights": 3,
-   "name": "Damian Pinas",
-   "record": {
-    "D": 0,
-    "L": 0,
-    "NC": 0,
-    "W": 3
-   },
-   "slug": "damian-pinas",
-   "statFights": 3,
-   "tiles": {
-    "ctrlShare": 0.108,
-    "finishShareOfWins": 1.0,
-    "kd15": 7.073,
-    "koWinsPerFight": 1.0,
-    "sapm": 5.187,
-    "slpm": 5.305,
-    "strAcc": 0.714,
-    "strDef": 0.405,
-    "sub15": 0.0,
-    "subWinsPerFight": 0.0,
-    "td15": 0.0,
-    "tdAcc": null,
-    "tdDef": 0.857
-   }
-  },
   "danielrodriguez": {
    "coverage": "full",
    "division": "Welterweight",
@@ -599,64 +359,6 @@
     "td15": 0.265,
     "tdAcc": null,
     "tdDef": 0.647
-   }
-  },
-  "diegolopes": {
-   "coverage": "full",
-   "division": "Featherweight",
-   "fights": 5,
-   "name": "Diego Lopes",
-   "record": {
-    "D": 0,
-    "L": 2,
-    "NC": 0,
-    "W": 3
-   },
-   "slug": "diego-lopes",
-   "statFights": 5,
-   "tiles": {
-    "ctrlShare": 0.09,
-    "finishShareOfWins": 0.6667,
-    "kd15": 0.545,
-    "koWinsPerFight": 0.4,
-    "sapm": 4.958,
-    "slpm": 4.085,
-    "strAcc": 0.444,
-    "strDef": 0.494,
-    "sub15": 0.0,
-    "subWinsPerFight": 0.0,
-    "td15": 1.091,
-    "tdAcc": 0.545,
-    "tdDef": 0.85
-   }
-  },
-  "ethynewing": {
-   "coverage": "limited",
-   "division": "Bantamweight",
-   "fights": 2,
-   "name": "Ethyn Ewing",
-   "record": {
-    "D": 0,
-    "L": 0,
-    "NC": 0,
-    "W": 2
-   },
-   "slug": "ethyn-ewing",
-   "statFights": 2,
-   "tiles": {
-    "ctrlShare": 0.063,
-    "finishShareOfWins": 0.5,
-    "kd15": 0.561,
-    "koWinsPerFight": 0.5,
-    "sapm": 4.526,
-    "slpm": 7.444,
-    "strAcc": 0.553,
-    "strDef": 0.634,
-    "sub15": 0.0,
-    "subWinsPerFight": 0.0,
-    "td15": 1.683,
-    "tdAcc": 0.6,
-    "tdDef": 1.0
    }
   },
   "gabrielbonfim": {
@@ -715,35 +417,6 @@
     "td15": 0.0,
     "tdAcc": 0.0,
     "tdDef": 0.412
-   }
-  },
-  "jacquelinecavalcanti": {
-   "coverage": "full",
-   "division": "Women's Bantamweight",
-   "fights": 5,
-   "name": "Jacqueline Cavalcanti",
-   "record": {
-    "D": 0,
-    "L": 1,
-    "NC": 0,
-    "W": 4
-   },
-   "slug": "jacqueline-cavalcanti",
-   "statFights": 5,
-   "tiles": {
-    "ctrlShare": 0.028,
-    "finishShareOfWins": 0.0,
-    "kd15": 0.0,
-    "koWinsPerFight": 0.0,
-    "sapm": 3.053,
-    "slpm": 4.68,
-    "strAcc": 0.44,
-    "strDef": 0.614,
-    "sub15": 0.0,
-    "subWinsPerFight": 0.0,
-    "td15": 0.0,
-    "tdAcc": null,
-    "tdDef": 0.842
    }
   },
   "joandersonbrito": {
@@ -891,35 +564,6 @@
     "tdDef": 0.689
    }
   },
-  "juniortafa": {
-   "coverage": "full",
-   "division": "Light Heavyweight",
-   "fights": 5,
-   "name": "Junior Tafa",
-   "record": {
-    "D": 0,
-    "L": 3,
-    "NC": 0,
-    "W": 2
-   },
-   "slug": "junior-tafa",
-   "statFights": 5,
-   "tiles": {
-    "ctrlShare": 0.026,
-    "finishShareOfWins": 1.0,
-    "kd15": 0.516,
-    "koWinsPerFight": 0.4,
-    "sapm": 3.679,
-    "slpm": 5.295,
-    "strAcc": 0.56,
-    "strDef": 0.543,
-    "sub15": 0.0,
-    "subWinsPerFight": 0.0,
-    "td15": 0.0,
-    "tdAcc": null,
-    "tdDef": 0.72
-   }
-  },
   "kaanofli": {
    "coverage": "full",
    "division": "Featherweight",
@@ -947,35 +591,6 @@
     "td15": 0.342,
     "tdAcc": 0.071,
     "tdDef": 0.0
-   }
-  },
-  "kylerphillips": {
-   "coverage": "full",
-   "division": "Bantamweight",
-   "fights": 5,
-   "name": "Kyler Phillips",
-   "record": {
-    "D": 0,
-    "L": 3,
-    "NC": 0,
-    "W": 2
-   },
-   "slug": "kyler-phillips",
-   "statFights": 5,
-   "tiles": {
-    "ctrlShare": 0.172,
-    "finishShareOfWins": 0.0,
-    "kd15": 0.2,
-    "koWinsPerFight": 0.0,
-    "sapm": 4.173,
-    "slpm": 4.12,
-    "strAcc": 0.379,
-    "strDef": 0.571,
-    "sub15": 0.0,
-    "subWinsPerFight": 0.0,
-    "td15": 2.4,
-    "tdAcc": 0.444,
-    "tdDef": 0.786
    }
   },
   "lancegibsonjr": {
@@ -1147,88 +762,6 @@
     "tdDef": 0.929
    }
   },
-  "michellemontague": {
-   "coverage": "limited",
-   "division": "Women's Bantamweight",
-   "fights": 2,
-   "name": "Michelle Montague",
-   "record": {
-    "D": 0,
-    "L": 0,
-    "NC": 0,
-    "W": 2
-   },
-   "slug": "michelle-montague",
-   "statFights": 2,
-   "tiles": {
-    "ctrlShare": 0.698,
-    "finishShareOfWins": 0.0,
-    "kd15": 0.0,
-    "koWinsPerFight": 0.0,
-    "sapm": 2.467,
-    "slpm": 2.767,
-    "strAcc": 0.485,
-    "strDef": 0.417,
-    "sub15": 0.0,
-    "subWinsPerFight": 0.0,
-    "td15": 3.5,
-    "tdAcc": 0.538,
-    "tdDef": null
-   }
-  },
-  "nilsonrojas": {
-   "coverage": "limited",
-   "division": "Flyweight",
-   "fights": 1,
-   "name": "Nilson Rojas",
-   "record": {
-    "D": 0,
-    "L": 1,
-    "NC": 0,
-    "W": 0
-   },
-   "slug": "nilson-rojas",
-   "statFights": 1,
-   "tiles": {
-    "ctrlShare": 0.007,
-    "finishShareOfWins": null,
-    "kd15": 0.0,
-    "koWinsPerFight": 0.0,
-    "sapm": 7.098,
-    "slpm": 4.42,
-    "strAcc": 0.5,
-    "strDef": 0.589,
-    "sub15": 0.0,
-    "subWinsPerFight": 0.0,
-    "td15": 0.0,
-    "tdAcc": null,
-    "tdDef": null
-   }
-  },
-  "quentinpasley": {
-   "coverage": "none",
-   "division": null,
-   "fights": 0,
-   "name": "Quentin Pasley",
-   "record": null,
-   "slug": null,
-   "statFights": 0,
-   "tiles": {
-    "ctrlShare": null,
-    "finishShareOfWins": null,
-    "kd15": null,
-    "koWinsPerFight": null,
-    "sapm": null,
-    "slpm": null,
-    "strAcc": null,
-    "strDef": null,
-    "sub15": null,
-    "subWinsPerFight": null,
-    "td15": null,
-    "tdAcc": null,
-    "tdDef": null
-   }
-  },
   "quillansalkilld": {
    "coverage": "full",
    "division": "Lightweight",
@@ -1316,30 +849,6 @@
     "tdDef": 0.72
    }
   },
-  "roqueconceicao": {
-   "coverage": "none",
-   "division": null,
-   "fights": 0,
-   "name": "Roque Conceicao",
-   "record": null,
-   "slug": null,
-   "statFights": 0,
-   "tiles": {
-    "ctrlShare": null,
-    "finishShareOfWins": null,
-    "kd15": null,
-    "koWinsPerFight": null,
-    "sapm": null,
-    "slpm": null,
-    "strAcc": null,
-    "strDef": null,
-    "sub15": null,
-    "subWinsPerFight": null,
-    "td15": null,
-    "tdAcc": null,
-    "tdDef": null
-   }
-  },
   "sampatterson": {
    "coverage": "full",
    "division": "Welterweight",
@@ -1419,35 +928,6 @@
     "subWinsPerFight": null,
     "td15": null,
     "tdAcc": null,
-    "tdDef": null
-   }
-  },
-  "sergeipavlovich": {
-   "coverage": "full",
-   "division": "Heavyweight",
-   "fights": 5,
-   "name": "Sergei Pavlovich",
-   "record": {
-    "D": 0,
-    "L": 2,
-    "NC": 0,
-    "W": 3
-   },
-   "slug": "sergei-pavlovich",
-   "statFights": 5,
-   "tiles": {
-    "ctrlShare": 0.144,
-    "finishShareOfWins": 0.3333,
-    "kd15": 0.321,
-    "koWinsPerFight": 0.2,
-    "sapm": 3.312,
-    "slpm": 2.991,
-    "strAcc": 0.408,
-    "strDef": 0.556,
-    "sub15": 0.0,
-    "subWinsPerFight": 0.0,
-    "td15": 0.641,
-    "tdAcc": 0.333,
     "tdDef": null
    }
   },
@@ -1540,6 +1020,6 @@
   }
  },
  "schema": 1,
- "statsAsOf": "2026-12-05",
+ "statsAsOf": "2026-12-12",
  "window": "last5"
 }
