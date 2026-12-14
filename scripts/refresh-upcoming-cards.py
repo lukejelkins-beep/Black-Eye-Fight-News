@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import one_schedule  # noqa: E402  (sibling module; works when loaded by path in tests)
 import espn_pfl_schedule  # noqa: E402
 import ksw_schedule  # noqa: E402
+import upcoming_two_source_records  # noqa: E402
 
 DATA = Path("data/upcoming-cards.json")
 USER_AGENT = "Mozilla/5.0 (compatible; BlackEyeFightNews/1.0; card-monitor)"
@@ -640,6 +641,12 @@ def main():
               + ("; " + "; ".join(skipped) if skipped else ""))
     except Exception as exc:
         print(f"KSW schedule unavailable ({type(exc).__name__}); existing KSW entries retained")
+    try:
+        counts = upcoming_two_source_records.fill_all(events, USER_AGENT, now)
+        print(f"Two-source MMA records (BEFN saved + ESPN): {counts['filled']} filled, {counts['cleared']} cleared,"
+              f" {counts['kept']} kept while ESPN was unreachable")
+    except Exception as exc:
+        print(f"Two-source MMA record check unavailable ({type(exc).__name__}); existing records retained")
     for event in events:
         participants = {}
         for bout in event.get("bouts", []):

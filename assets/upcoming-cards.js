@@ -62,8 +62,9 @@ window.UpcomingCards=(()=>{
   return {rankLabel,tier,local};
  }
  function contender(name,right,record,labels,e){
-  const detail=record?'<span class="upcoming-fighter-record" aria-label="Professional record '+esc(record)+'">'+esc(record)+'</span>':
-   '<span class="upcoming-fighter-record is-unverified">Record not verified</span>';
+  // No sourced record: no line at all (owner, 14 Dec 2026: "Fill sourced records, else blank"). MMA records come from
+  // scripts/upcoming_two_source_records.py only when BEFN's saved record and ESPN agree.
+  const detail=record?'<span class="upcoming-fighter-record" aria-label="Professional record '+esc(record)+'">'+esc(record)+'</span>':'';
   return '<div class="result-contender result-contender-'+(right?'right':'left')+'">'+(!right?stdSlot(name,e):'')+
    '<div class="result-contender-info"><strong>'+esc(name)+(labels.local?' '+labels.local:'')+(labels.rankLabel?' '+labels.rankLabel:'')+'</strong>'+detail+labels.tier+'</div>'+(right?stdSlot(name,e):'')+'</div>';
  }
