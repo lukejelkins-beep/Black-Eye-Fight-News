@@ -84,7 +84,10 @@ jobs:
             # The UFC history since 2000 keeps its previous file (exit 3) when the export looks truncated.
             rc=0; python scripts/build-ufc-history-fights.py || rc=$?
             if [ "$rc" = 3 ]; then echo '::warning::UFC history kept the previous file (see log above)'; elif [ "$rc" != 0 ]; then exit "$rc"; fi
-            git add -A data/ufc-bout-weight-classes.json data/ufc-fighter-tape.json data/ufc-tape-edges.json data/ufc-free-round-stats.json data/ufc-history-fights.json
+            # "Who wins?" weights read the weight classes and history, and release readiness checks them
+            # (--check), so rebuild them here too or main's readiness goes red until the next stats run (14 Dec 2026).
+            python scripts/build-ufc-who-wins-weights.py
+            git add -A data/ufc-who-wins-weights.json data/ufc-bout-weight-classes.json data/ufc-fighter-tape.json data/ufc-tape-edges.json data/ufc-free-round-stats.json data/ufc-history-fights.json
             if git diff --cached --quiet; then echo 'Nothing changed in the free export'; exit 0; fi
             git commit -q -m 'Refresh UFC weight classes, tale of the tape, free round statistics and UFC history'
             if git push -q origin "HEAD:$branch"; then exit 0; fi
