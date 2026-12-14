@@ -33,7 +33,8 @@ vm.runInNewContext(source,sandbox,{timeout:5000});
  const html=sandbox.window.UpcomingCards.render('boxing');
  assert(html.includes('27-0 (19 KOs)'),'Source record displayed under fighter');
  assert(html.includes('25-0 (23 KOs)'),'Both fighters records displayed');
- assert(html.includes('Record not verified'),'Unknown opponent record cannot be invented');
+ // Owner, 14 Dec 2026: a fighter without a sourced record shows no record line (no "Record not verified" warning).
+ assert(!html.includes('Record not verified')&&!html.includes('is-unverified'),'Unknown record is left blank, never invented');
  assert(html.includes('upcoming-fighter-record'),'Record UI is a distinct line under fighter name');
  assert(html.includes('upcoming-hero-media'),'Event poster thumbnail displayed');
  assert(html.includes('upcoming-schedule-row'),'Compact event row required');
