@@ -4,7 +4,8 @@ import { build } from './build-site.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = fileURLToPath(new URL('../www', import.meta.url));
-const report = build(root, output);
+// No Google Analytics in the app: the web tag is for measuring site visits (config/analytics.json).
+const report = build(root, output, null, { analytics: false });
 if (report.missing.length) {
   console.error('Capacitor build is missing required public files: ' + report.missing.join(', '));
   process.exitCode = 1;

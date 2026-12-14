@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { build, referencedDataFiles, DATA_DIRS, OPTIONAL_DATA, SOURCE_ONLY } from '../scripts/build-site.mjs';
+import { build, referencedDataFiles, analyticsId, DATA_DIRS, OPTIONAL_DATA, SOURCE_ONLY } from '../scripts/build-site.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const out = mkdtempSync(join(tmpdir(), 'befn-dist-'));
@@ -160,4 +160,38 @@ test('the real build bundles the site stylesheets', () => {
   assert.ok(report.styles.length >= 1);
   const html = readFileSync(join(out, 'index.html'), 'utf8');
   assert.ok((html.match(/rel="stylesheet"/g) || []).length < 15, 'far fewer stylesheet requests than the ~40 in the source page');
+});
+
+test('Google Analytics goes into every page head only when config/analytics.json has an ID', () => {
+  const fixture = mkdtempSync(join(tmpdir(), 'befn-ga-'));
+  try {
+    mkdirSync(join(fixture, 'config'));
+    writeFileSync(join(fixture, 'index.html'), '<!doctype html><html><head><title>x</title></head><body><header>h</header></body></html>');
+    writeFileSync(join(fixture, 'sumo.html'), '<html><head lang="en"><title>s</title></head></html>');
+    writeFileSync(join(fixture, 'verify123.html'), 'verify123');
+    writeFileSync(join(fixture, 'config', 'analytics.json'), '{"ga4MeasurementId":""}');
+    let r = build(fixture, join(fixture, 'blank'));
+    assert.deepEqual(r.analyticsPages, []);
+    assert.ok(!readFileSync(join(fixture, 'blank', 'index.html'), 'utf8').includes('gtag'));
+
+    writeFileSync(join(fixture, 'config', 'analytics.json'), '{"ga4MeasurementId":"G-TEST12345"}');
+    r = build(fixture, join(fixture, 'on'));
+    assert.deepEqual(r.analyticsPages.sort(), ['index.html', 'sumo.html']);
+    const page = readFileSync(join(fixture, 'on', 'index.html'), 'utf8');
+    assert.match(page, /^<!doctype html><html><head><script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-TEST12345"><\/script><script>.*gtag\('config','G-TEST12345'\);<\/script><title>/);
+    assert.equal(page.match(/googletagmanager/g).length, 1, 'not inside <header>');
+    assert.equal(readFileSync(join(fixture, 'on', 'verify123.html'), 'utf8'), 'verify123');
+
+    r = build(fixture, join(fixture, 'app'), null, { analytics: false });
+    assert.deepEqual(r.analyticsPages, []);
+
+    writeFileSync(join(fixture, 'config', 'analytics.json'), '{"ga4MeasurementId":"UA-1234-1\'"}');
+    assert.throws(() => analyticsId(fixture), /G-XXXXXXXXXX/);
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
+});
+
+test('the committed analytics config is valid', () => {
+  assert.doesNotThrow(() => analyticsId(ROOT));
 });
