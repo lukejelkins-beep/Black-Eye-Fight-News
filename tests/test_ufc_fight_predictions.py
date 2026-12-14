@@ -134,6 +134,20 @@ class Log(unittest.TestCase):
         for e in log["entries"]:
             self.assertLess(e["loggedOn"], e["date"])                          # always saved before the card's day
 
+    def test_saved_picks_match_the_predictions_page(self):
+        """One fight, one pick (14 Dec 2026): an unscored saved pick on a future card is the one Predictions shows."""
+        log = json.loads((ROOT / "data/ufc-prediction-log.json").read_text())
+        by_key = {e["key"]: e for e in log["entries"]}
+        last = max(e["loggedOn"] for e in log["entries"])
+        for ev in PRED["events"]:
+            if ev["date"] <= last:
+                continue
+            for b in ev["bouts"]:
+                e = by_key.get(self.log.key_of(ev["id"], [f["name"] for f in b["fighters"]])) if b["status"] == "ok" else None
+                if e and e["result"] is None:
+                    self.assertEqual(e["winProbability"], b["winProbability"], e["key"])
+                    self.assertEqual(e.get("finishProbability"), b.get("finishProbability"), e["key"])
+
 
 class Market(unittest.TestCase):
     """The market-odds blend (29 Nov 2026): used only with fitted weights and a recent line, otherwise the rating."""
