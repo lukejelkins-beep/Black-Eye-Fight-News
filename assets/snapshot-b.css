@@ -97,3 +97,24 @@
 /* Standard cut-outs (owner decision 7, 1 Dec 2026): the picture fills its slot (96x120, 192x240 on wider screens); no
    disc, flag disc or greyed loser, and an empty slot when there is none. */
 #main :is(#upcoming-cards-root,#results-content) .sb-fig .sb-cut{position:absolute;inset:0;width:100%!important;height:100%!important}
+/* "History says" panel under the tape (14 Dec 2026): the historical win % big, who has the edge, and a column chart of
+   every gap bucket from zero with this fight's bucket in blood red. */
+#main :is(#upcoming-cards-root,#results-content) .sb-hist{margin:12px 0 0;padding-top:12px;border-top:1px solid #dee4ea}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-title{margin:0 0 8px;color:#14181c!important;-webkit-text-fill-color:#14181c!important;font-family:Oswald,"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;line-height:1.2}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;max-width:560px}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-tile{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;background:#14181c;color:#eef0f2}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-who{margin-bottom:8px}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-lab{color:#c5ccd3!important;-webkit-text-fill-color:#c5ccd3!important;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-big{color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:Oswald,"Barlow Condensed",sans-serif;font-size:44px;font-weight:700;line-height:1}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-who{color:#c5ccd3!important;-webkit-text-fill-color:#c5ccd3!important;font-size:13px;line-height:1.4}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-who b{color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:700}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-chart{box-sizing:border-box;position:relative;display:flex;align-items:flex-end;gap:4px;margin-top:auto;padding:16px 0;height:112px}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-col{position:relative;flex:1;height:100%;display:flex;align-items:flex-end}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-col i{position:relative;display:block;width:100%;border-radius:4px 4px 0 0;background:#303437}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-col.is-on i{background:#b3001b}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-col small{position:absolute;left:0;right:0;bottom:-16px;text-align:center;color:#c5ccd3!important;-webkit-text-fill-color:#c5ccd3!important;font-size:11px;line-height:14px}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-col.is-on small{color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:700}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-axis{color:#c5ccd3!important;-webkit-text-fill-color:#c5ccd3!important;font-size:11px;line-height:1.3}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-col em{position:absolute;left:0;right:0;top:-16px;text-align:center;font-style:normal;font-size:11px;line-height:14px;font-weight:600;color:#c5ccd3!important;-webkit-text-fill-color:#c5ccd3!important}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-col.is-on em{color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:700}
+#main :is(#upcoming-cards-root,#results-content) .sb-hist-col i{background:#303437;box-shadow:inset 0 0 0 1px #64686b}

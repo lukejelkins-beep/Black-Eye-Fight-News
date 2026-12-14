@@ -2,6 +2,18 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-14 — Age and reach win shares on the tale of the tape
+
+Owner, 14 Dec 2026: "can we include some analysis about how often the person who is x amount of years older/younger and or has x amount more reach wins?" Built from data the site already uses (the free UFCStats export), no new source.
+
+- **Data:** `scripts/build-ufc-tape-edges.py` -> `data/ufc-tape-edges.json`, rebuilt daily with the tale of the tape. Every UFC bout with a winner since 1993; draws, no contests and names UFCStats lists twice are left out. Age gap from the two birth dates, in two-year buckets (10+ last); reach gap from listed reach, in two-inch buckets (7+ last); level reach has no line.
+- **Show (first draft replaced the same day, owner: "could be displayed a little more effectively"):** a "History says" panel under the upcoming UFC tape: a dark tile each for Age gap and Reach gap with the historical win % big (Oswald), who has the edge ("Njokuani is 8 years older"), the sentence with the bout count, and a column chart of every bucket drawn from zero with this fight's bucket in blood red. A bucket under 100 bouts is left out. One note says it is history, not a prediction. Not on finished bouts or boxing. Owner's pick on the decision card (History panel).
+- **Both ages (owner, 14 Dec: "include info about the age of the respective fighters", "needs to be easy to understand"):** the Age tile's number comes from similar matchups, each fighter's age within a year ("In 337 UFC fights between fighters about 37 and 29, the older one won 34%"), from `agePairs` in the data file; under 100 such bouts it falls back to the gap alone. One plain sentence per tile.
+- **Reach tile dropped (owner's pick, 14 Dec: "Drop reach, keep age"):** a longer reach wins at most 59% of the time (7+ inches), too weak to show; only the Age tile shows (`SHOW_REACH_EDGE` in `assets/snapshot-b.js`). The reach table stays in the data file.
+- **Told from the younger side (owner, 14 Dec: "the younger fighter wins x%"):** the big number, sentence and chart give the younger fighter's win %, naming them ("Bahamondes is 8 years younger (29 v 37) ... the younger fighter won 66%").
+- **Analysis for the owner (14 Dec):** per-year gaps and age pairs (heatmap and CSVs, project files tape-edges/). The rating model already carries age (5.4 points a year from 31), so no model change.
+- **Colours and fonts:** DIRECTION.md tokens only (Oswald numbers, Inter caption). No animation.
+
 ## 2026-12-11 — Credential icons on fighter profiles
 
 Owner, 11 Dec 2026: "all credentials listed on fighter profiles need a fitting, cool, visual, effective icon". This replaces the 30 Nov rule of one chip design with no icon tiles: every credential now carries a sport or prize icon.
