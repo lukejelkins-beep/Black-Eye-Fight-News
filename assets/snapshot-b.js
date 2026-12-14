@@ -160,15 +160,22 @@
     const ba = bornMs(ta.born), bb = bornMs(tb.born);
     if (ba != null && bb != null && ba !== bb) {
       const years = Math.abs(bb - ba) / DAY_MS / 365.25, row = edgeRow(edges.age, years);
-      if (row) out.age = make(edges.age, row, ba < bb ? 0 : 1, Math.floor(years), 'with an age gap of ' + gapText(row, ' years', 'under').replace(/^1 years$/, '1 year') + ', the older fighter won');
+      if (row) out.age = make(edges.age, row, ba < bb ? 0 : 1, Math.floor(years), '');
       // Both ages known: the headline number comes from similar matchups when there are enough of them.
       const ages = [ageOn(ta.born, today || new Date()), ageOn(tb.born, today || new Date())];
       const older = ba < bb ? ages[0] : ages[1], younger = ba < bb ? ages[1] : ages[0];
       const pair = out.age && agePairEdge(edges.agePairs, older, younger);
       if (pair) {
         const p = Math.round(pair.won / pair.bouts * 100);
-        Object.assign(out.age, { pct: p, won: pair.won, bouts: pair.bouts, ages: [older, younger], share: out.age.side === 0 ? [p, 100 - p] : [100 - p, p],
-          caption: 'In ' + pair.bouts.toLocaleString('en-US') + ' UFC fights between fighters about ' + older + ' and ' + younger + ', the older one won ' + p + '%' });
+        Object.assign(out.age, { pct: p, won: pair.won, bouts: pair.bouts, ages: [younger, older], share: out.age.side === 0 ? [p, 100 - p] : [100 - p, p] });
+      }
+      // Told from the younger fighter's side (owner, 14 Dec 2026: "the younger fighter wins x%"): side is the younger
+      // fighter, pct and the chart their win share.
+      if (out.age) {
+        const e = out.age, yp = 100 - e.pct;
+        Object.assign(e, { side: 1 - e.side, pct: yp, won: e.bouts - e.won, chart: e.chart.map(c => ({ ...c, pct: 100 - c.pct })),
+          caption: 'In ' + e.bouts.toLocaleString('en-US') + ' UFC fights ' + (e.ages ? 'between fighters about ' + e.ages[0] + ' and ' + e.ages[1]
+            : 'with an age gap of ' + gapText(row, ' years', 'under').replace(/^1 years$/, '1 year')) + ', the younger fighter won ' + yp + '%' });
       }
     }
     if (isNum(ta.reachIn) && isNum(tb.reachIn) && ta.reachIn !== tb.reachIn) {
@@ -179,7 +186,7 @@
   }
   // "History says" panel under the tape (recommended option, 14 Dec 2026): per edge, the historical win % big, who has the
   // edge in the numbers, and a small column chart of every gap bucket drawn from zero with this fight's bucket in red.
-  const CHART_TOP = 70;   // the chart's ceiling in percent; no bucket comes near it
+  const CHART_TOP = 80;   // the chart's ceiling in percent; no bucket comes near it
   function historyHTML(edges, names, esc) {
     esc = esc || String;
     if (!edges || (!edges.age && !edges.reach)) return '';
@@ -196,8 +203,8 @@
         '<span class="sb-hist-axis" aria-hidden="true">' + esc(unit) + '</span></div>';
     };
     return '<div class="sb-hist" role="note" aria-label="What history says"><p class="sb-hist-title">History says</p><div class="sb-hist-grid">' +
-      tile(edges.age, 'Age gap', g => (g < 1 ? 'is a few months older' : 'is ' + plural(g, 'year') + ' older') + (edges.age.ages ? ' (' + edges.age.ages.join(' v ') + ')' : ''),
-        'How often the older fighter wins, by age gap') +
+      tile(edges.age, 'Age gap', g => (g < 1 ? 'is a few months younger' : 'is ' + plural(g, 'year') + ' younger') + (edges.age.ages ? ' (' + edges.age.ages.join(' v ') + ')' : ''),
+        'How often the younger fighter wins, by age gap') +
       tile(edges.reach, 'Reach gap', g => 'has ' + g + '″ more reach', 'How often the longer reach wins, by inches') +
       '</div></div>';
   }
