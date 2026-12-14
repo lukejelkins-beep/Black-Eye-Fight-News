@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {auditExtension,validateExtensionApproval,cohortHash} from '../scripts/ufc-extension-stage3-audit.mjs';
+import {auditExtension,validateExtensionApproval,cohortHash,statsLoader} from '../scripts/ufc-extension-stage3-audit.mjs';
+import {fileURLToPath} from 'node:url';
 import {buildExtension} from '../scripts/build-ufc-v4-certified-careers.mjs';
 
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'));
@@ -11,8 +12,7 @@ const research=read('data/ufcalendar-fighter-research.json');
 const progress=read('data/ufcalendar-rich-progress.json');
 const register=read('data/ufc-independent-full-career-verification.json');
 const feeder=read('data/ufc-feeder-bout-evidence.json');
-const stats=slug=>{const u=new URL('../data/ufc-stats/fighters/'+slug+'.json',import.meta.url);
- return fs.existsSync(u)?JSON.parse(fs.readFileSync(u,'utf8')):null;};
+const stats=statsLoader(fileURLToPath(new URL('..',import.meta.url)));
 const inputs=(over={})=>({approval,base,research,progress,register,feeder,stats,...over});
 const withEntry=(slug,change)=>({...register,fighters:{...register.fighters,[slug]:change(structuredClone(register.fighters[slug]))}});
 const lane=(r,slug)=>r.lanes.certified.some(c=>c.slug===slug)?'certified':'exception';
