@@ -63,6 +63,37 @@ export const OPTIONAL_DATA = new Map([
 // Data files the build writes itself from a source file in the repo (so the repo holds no copy of the output).
 // Instagram on profiles (owner, 9 Dec 2026): data/instagram/instagram-embeds.csv -> data/fighter-instagram.json.
 export const GENERATED_DATA = new Map([[INSTAGRAM_JSON, buildInstagramEmbeds]]);
+// Google Analytics 4 (owner, 14 Dec 2026: "Add Google Analytics", to measure a small paid ad test).
+// The Measurement ID lives in config/analytics.json, not a Render env var: the release gate
+// (.github/workflows/befn-render-deploy-recovery.yml) rebuilds dist in CI and compares its file hashes
+// with the live site, so Render and CI must inject the same tag. A blank ID adds nothing.
+export const ANALYTICS_CONFIG = 'config/analytics.json';
+const GA4_ID = /^G-[A-Z0-9]{4,20}$/;
+export function analyticsId(root = ROOT) {
+  const file = join(root, ANALYTICS_CONFIG);
+  if (!existsSync(file)) return '';
+  const id = String(JSON.parse(readFileSync(file, 'utf8')).ga4MeasurementId || '').trim();
+  if (id && !GA4_ID.test(id)) throw new Error(ANALYTICS_CONFIG + ': ga4MeasurementId must look like G-XXXXXXXXXX');
+  return id;
+}
+export function analyticsTag(id) {
+  return '<script async src="https://www.googletagmanager.com/gtag/js?id=' + id + '"></script>' +
+    "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','" + id + "');</script>";
+}
+/* Put the tag first in every published page that has a <head> (a bare verification file has none). Returns the pages. */
+export function injectAnalytics(out, names, id) {
+  if (!id) return [];
+  const tagged = [];
+  for (const name of names.filter(n => n.endsWith('.html'))) {
+    const file = join(out, name), html = readFileSync(file, 'utf8');
+    const head = html.match(/<head(?:\s[^>]*)?>/i);
+    if (!head) continue;
+    const at = head.index + head[0].length;
+    writeFileSync(file, html.slice(0, at) + analyticsTag(id) + html.slice(at));
+    tagged.push(name);
+  }
+  return tagged;
+}
 const DATA_REF = /(?:^|[^A-Za-z0-9_-])\/?(data\/[A-Za-z0-9_./-]+?\.json)/g;
 
 function walk(dir, files = []) {
@@ -128,7 +159,7 @@ export function bundleStyles(out) {
   return names;
 }
 
-export function build(root = ROOT, out = OUT, revision = null) {
+export function build(root = ROOT, out = OUT, revision = null, { analytics = true } = {}) {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
 
@@ -137,6 +168,7 @@ export function build(root = ROOT, out = OUT, revision = null) {
     cpSync(join(root, name), join(out, name));
     copied.push(name);
   }
+  const analyticsPages = analytics ? injectAnalytics(out, copied, analyticsId(root)) : [];
   for (const dir of COPY_DIRS) {
     if (!existsSync(join(root, dir))) continue;
     cpSync(join(root, dir), join(out, dir), {
@@ -183,7 +215,7 @@ export function build(root = ROOT, out = OUT, revision = null) {
     writeFileSync(join(out, MANIFEST_PATH), JSON.stringify(buildReleaseManifest(out, revision)) + '\n');
   }
   const bytes = walk(out).reduce((sum, file) => sum + statSync(file).size, 0);
-  return { out: relative(root, out) || '.', files: copied, data, generated, dataDirs, missing, optionalMissing, styles, megabytes: +(bytes / 1048576).toFixed(1) };
+  return { out: relative(root, out) || '.', files: copied, analyticsPages, data, generated, dataDirs, missing, optionalMissing, styles, megabytes: +(bytes / 1048576).toFixed(1) };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -197,7 +229,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   }
   const report = build(ROOT, OUT, revision);
   console.log(`Built ${report.out}: ${report.files.length} root items, ${report.data.length} data files, ` +
-    `${report.dataDirs.length} data folders, ${report.megabytes} MB` + (report.styles.length ? `, ${report.styles.length} stylesheet bundles` : ''));
+    `${report.dataDirs.length} data folders, ${report.megabytes} MB` + (report.styles.length ? `, ${report.styles.length} stylesheet bundles` : '') +
+    (report.analyticsPages.length ? `, Google Analytics on ${report.analyticsPages.length} pages` : ''));
   for (const [ref, g] of Object.entries(report.generated)) {
     console.log(`Generated ${ref}: ${g.count} fighters` + (g.dropped.length ? `, ${g.dropped.length} rows dropped` : ''));
     for (const d of g.dropped) console.log(`  dropped ${d.slug || '(blank slug)'}: ${d.why}`);
