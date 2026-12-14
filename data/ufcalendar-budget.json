@@ -3,22 +3,32 @@
     "comparisons": [
       "jiri-prochazka:navajo-stirling",
       "jose-delano:murtazali-magomedov",
-      "nina-milosevic:priscila-cachoeira"
+      "nina-milosevic:priscila-cachoeira",
+      "christopher-ewert:damian-pinas",
+      "charles-oliveira:diego-lopes",
+      "israel-adesanya:roman-kopylov"
     ],
     "discovery": [
-      "2026-12-w1"
+      "2026-12-w1",
+      "2026-12-w2"
     ],
     "divisions": [
       "ufc:light-heavyweight",
-      "ufc:flyweight"
+      "ufc:flyweight",
+      "ufc:middleweight",
+      "ufc:womens-strawweight"
     ],
     "events": [
-      "3533"
+      "3533",
+      "2562"
     ],
     "histories": [
       "navajo-stirling",
       "jiri-prochazka",
-      "murtazali-magomedov"
+      "murtazali-magomedov",
+      "damian-pinas",
+      "christopher-ewert",
+      "diego-lopes"
     ],
     "reserve": [],
     "rounds": [
@@ -33,7 +43,19 @@
       "93293",
       "93292",
       "93291",
-      "93258"
+      "93258",
+      "95548",
+      "93366",
+      "95547",
+      "95585",
+      "94735",
+      "93444",
+      "94125",
+      "94124",
+      "93772",
+      "93771",
+      "93770",
+      "93766"
     ]
   },
   "budget": {
@@ -47,27 +69,27 @@
   },
   "cap": 100,
   "failures": [],
-  "lastRun": "2026-12-10",
+  "lastRun": "2026-12-14",
   "month": "2026-12",
   "provider": {
     "befnCap": 100,
-    "limit": 30000,
-    "minimumSecondsBetweenCalls": 2.5,
-    "remainingForEditorialCalls": 0,
+    "limit": 100,
+    "minimumSecondsBetweenCalls": 7.5,
+    "remainingForEditorialCalls": 87,
     "resetAt": "2027-01-01T00:00:00.000Z",
-    "rpmLimit": 60,
-    "tier": "hobby",
-    "used": 506
+    "rpmLimit": 10,
+    "tier": "free",
+    "used": 5
   },
   "schema": 1,
   "spent": {
-    "comparisons": 3,
-    "discovery": 1,
-    "divisions": 2,
-    "events": 1,
-    "histories": 3,
-    "reserve": 3,
-    "rounds": 12
+    "comparisons": 6,
+    "discovery": 2,
+    "divisions": 4,
+    "events": 2,
+    "histories": 6,
+    "reserve": 4,
+    "rounds": 24
   },
-  "status": "budget_exhausted"
+  "status": "connected"
 }
