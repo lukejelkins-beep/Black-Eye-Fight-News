@@ -537,7 +537,14 @@
  }
  // Phase 3 redesign (layout B): tale of the tape from data/ufc-fighter-tape.json and cutouts from data/ufc-cutout-register.json.
  // Both are optional. Without them the snapshot still renders, with dashes and photo discs instead.
- let fighterTape=null,cutoutRegister=null,fighterCountries=null;
+ let fighterTape=null,cutoutRegister=null,fighterCountries=null,tapeEdges=null;
+ // History edges under Age and Reach (owner, 14 Dec 2026): data/ufc-tape-edges.json, optional like the tape.
+ fetch("data/ufc-tape-edges.json").then(r=>r.ok?r.json():null).then(d=>{
+  if(d?.schema!==1)return;
+  tapeEdges=d;
+  for(const el of document.querySelectorAll(".befn-fight-snapshot[data-b]:not([data-edges])"))el.remove();
+  schedule();
+ }).catch(()=>{});
  fetch("data/ufc-fighter-tape.json").then(r=>r.ok?r.json():null).then(d=>{
   if(d?.schema!==1||!d.fighters)return;
   fighterTape=d;
@@ -1922,10 +1929,10 @@
   const division=shared||article.querySelector(".result-bout-division")?.textContent.trim()||"";
   const rounds=article.querySelector(".result-bout-rounds")?.textContent.trim()||"";
   const reported=/reported/i.test(article.querySelector(".upcoming-matchup-status")?.textContent||"")?"Reported":"";
-  const h={esc:escapeHTML,today:new Date(),division,billing,rounds,status:reported};
+  const h={esc:escapeHTML,today:new Date(),division,billing,rounds,status:reported,edges:tapeEdges};
   const buttons=profileLinks(f,names,article);
   return '<details class="befn-fight-snapshot" data-snapshot-key="'+escapeHTML(key)+'" data-b="1" data-tiles="1"'+
-   (fighterTape?' data-tape="1"':'')+(cutoutRegister?' data-cuts="1"':'')+(fighterCountries?' data-flags="1"':'')+(fighterGyms?' data-gyms="1"':'')+(cardScores?' data-scores="1"':'')+(boardData?' data-ratings="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
+   (fighterTape?' data-tape="1"':'')+(tapeEdges?' data-edges="1"':'')+(cutoutRegister?' data-cuts="1"':'')+(fighterCountries?' data-flags="1"':'')+(fighterGyms?' data-gyms="1"':'')+(cardScores?' data-scores="1"':'')+(boardData?' data-ratings="1"':'')+' '+(openSnapshots.has(key)?'open':'')+'>'+
    '<summary>'+SNAP_SUMMARY+'</summary><div class="befn-snapshot-body">'+
    B.tapeHTML(sides,side(0),side(1),h)+
    B.analysisHTML(B.analysisLines(side(0),side(1),names,h.today),h)+

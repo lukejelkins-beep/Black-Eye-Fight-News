@@ -1,0 +1,81 @@
+{
+ "age": [
+  {
+   "bouts": 2530,
+   "max": 2,
+   "min": 0,
+   "won": 1209
+  },
+  {
+   "bouts": 2225,
+   "max": 4,
+   "min": 2,
+   "won": 959
+  },
+  {
+   "bouts": 1643,
+   "max": 6,
+   "min": 4,
+   "won": 721
+  },
+  {
+   "bouts": 1059,
+   "max": 8,
+   "min": 6,
+   "won": 425
+  },
+  {
+   "bouts": 627,
+   "max": 10,
+   "min": 8,
+   "won": 216
+  },
+  {
+   "bouts": 514,
+   "max": null,
+   "min": 10,
+   "won": 157
+  }
+ ],
+ "counted": {
+  "age": 8598,
+  "levelReach": 1001,
+  "reach": 6674
+ },
+ "from": "1993-11-12",
+ "note": "Finished UFC bouts with a winner. age: how often the older fighter won, by the gap between birth dates in years; reach: how often the fighter with the longer listed reach won, by the gap in inches. min is inclusive, max exclusive, null open ended. Ambiguous names and missing values are left out.",
+ "reach": [
+  {
+   "bouts": 3402,
+   "max": 3,
+   "min": 1,
+   "won": 1703
+  },
+  {
+   "bouts": 1997,
+   "max": 5,
+   "min": 3,
+   "won": 1065
+  },
+  {
+   "bouts": 903,
+   "max": 7,
+   "min": 5,
+   "won": 490
+  },
+  {
+   "bouts": 372,
+   "max": null,
+   "min": 7,
+   "won": 221
+  }
+ ],
+ "schema": 1,
+ "skipped": {
+  "ambiguousName": 53,
+  "noWinner": 161,
+  "unknownName": 45
+ },
+ "source": "UFCStats.com via the Greco1899/scrape_ufc_stats CSV export",
+ "to": "2026-12-12"
+}

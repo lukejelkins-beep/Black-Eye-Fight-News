@@ -115,6 +115,55 @@
     return max > 0 ? row.n.map(v => Math.round(v / max * 100)) : null;
   }
 
+  // History edges (owner, 14 Dec 2026): how often the older fighter, and the one with the longer reach, has won a UFC
+  // bout with a gap of this size, from data/ufc-tape-edges.json (scripts/build-ufc-tape-edges.py). Returns
+  // { age, reach }, each { side, share: [a, b], won, bouts, caption } or null. side is who has the edge in the number
+  // (older, longer), share the two sides' historical win shares in whole percent. Null when a value is missing, the
+  // gap is level, or the bucket holds fewer than MIN_EDGE_BOUTS bouts.
+  const MIN_EDGE_BOUTS = 100;
+  const DAY_MS = 86400000;
+  function bornMs(born) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(born || ''));
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function edgeRow(table, gap) {
+    return (Array.isArray(table) ? table : []).find(r => r && isNum(r.min) && gap >= r.min && (r.max == null || gap < r.max)) || null;
+  }
+  function gapText(r, unit, under) {
+    if (r.max == null) return r.min + '+' + unit;
+    if (r.min === 0) return under + ' ' + r.max + unit;
+    return r.max - r.min === 1 ? r.min + unit : r.min + '–' + (r.max - 1) + unit;
+  }
+  function tapeEdges(a, b, edges) {
+    const ta = (a && a.tape) || {}, tb = (b && b.tape) || {}, out = { age: null, reach: null };
+    if (!edges || edges.schema !== 1) return out;
+    const make = (row, side, caption) => {
+      if (!row || !isNum(row.won) || !isNum(row.bouts) || row.bouts < MIN_EDGE_BOUTS || row.won > row.bouts) return null;
+      const p = Math.round(row.won / row.bouts * 100), share = side === 0 ? [p, 100 - p] : [100 - p, p];
+      return { side, share, won: row.won, bouts: row.bouts, caption: caption + ' won ' + p + '% of ' + row.bouts.toLocaleString('en-US') + ' UFC bouts' };
+    };
+    const ba = bornMs(ta.born), bb = bornMs(tb.born);
+    if (ba != null && bb != null && ba !== bb) {
+      const years = Math.abs(bb - ba) / DAY_MS / 365.25, row = edgeRow(edges.age, years);
+      if (row) out.age = make(row, ba < bb ? 0 : 1, 'Older by ' + gapText(row, ' yrs', 'under').replace(/^1 yrs$/, '1 yr'));
+    }
+    if (isNum(ta.reachIn) && isNum(tb.reachIn) && ta.reachIn !== tb.reachIn) {
+      const row = edgeRow(edges.reach, Math.abs(ta.reachIn - tb.reachIn));
+      if (row) out.reach = make(row, ta.reachIn > tb.reachIn ? 0 : 1, 'Longer reach by ' + gapText(row, '″', 'under'));
+    }
+    return out;
+  }
+  // The edge line under its tape row: the two sides' historical win shares, a split bar, and the plain sentence.
+  function edgeHTML(e, esc) {
+    if (!e) return '';
+    const lead = e.share[0] === e.share[1] ? null : e.share[0] > e.share[1] ? 0 : 1;
+    const val = i => '<span class="sb-edge-val sb-edge-' + (i ? 'b' : 'a') + (lead === i ? ' is-lead' : '') + '">' + e.share[i] + '%</span>';
+    return '<div class="sb-edge" role="note">' + val(0) +
+      '<span class="sb-edge-bar" aria-hidden="true"><i class="' + (lead === 0 ? 'is-lead' : '') + '" style="width:' + e.share[0] + '%"></i>' +
+      '<i class="' + (lead === 1 ? 'is-lead' : '') + '" style="width:' + e.share[1] + '%"></i></span>' + val(1) +
+      '<span class="sb-edge-cap">' + esc(e.caption) + '</span></div>';
+  }
+
   // The tale-of-the-tape rows, shared by the upcoming face-off and the finished-bout snapshot (owner, 1 Dec 2026: one
   // look in both places): the label over the two values, bars for height and reach drawn from zero, the leading side's
   // value and bar marked. labels: optional { key: text } overrides (e.g. age: 'Age on fight night'). '' with no rows.
@@ -126,7 +175,8 @@
       return '<div class="sb-row' + (w ? ' has-bars' : '') + '" role="group" aria-label="' + esc(label) + '">' +
         '<span class="sb-val' + (r.lead === 0 ? ' is-lead' : '') + '">' + esc(r.v[0]) + '</span>' + bar(w, 0, r.lead === 0) +
         '<span class="sb-lab">' + esc(label) + '</span>' +
-        bar(w, 1, r.lead === 1) + '<span class="sb-val' + (r.lead === 1 ? ' is-lead' : '') + '">' + esc(r.v[1]) + '</span></div>';
+        bar(w, 1, r.lead === 1) + '<span class="sb-val' + (r.lead === 1 ? ' is-lead' : '') + '">' + esc(r.v[1]) + '</span></div>' +
+        edgeHTML(r.edge, esc);
     }).join('');
     return body ? '<div class="sb-rows">' + body + '</div>' : '';
   }
@@ -138,6 +188,9 @@
     const esc = h && h.esc ? h.esc : String;
     const today = (h && h.today) || new Date();
     const rows = tapeRows(a, b, today);
+    // History edges on upcoming UFC cards only (h.edges is passed there); finished bouts and boxing have none.
+    const edges = h && h.edges ? tapeEdges(a, b, h.edges) : null;
+    if (edges) rows.forEach(r => { if (edges[r.key]) r.edge = edges[r.key]; });
     const won = h && (h.winner === 0 || h.winner === 1) ? h.winner : null;
     // When either side has a tag (rank, tier, "Won"), both get the tag line, so the records stay level.
     const tagLine = sides.some(s => s && s.tags && s.tags.length);
@@ -163,7 +216,9 @@
       '<span class="sb-vs" aria-hidden="true">VS</span>' + figureHTML(sides[1] && sides[1].fig, sides[1] && sides[1].name, esc) + '</div>' +
       '<div class="sb-head">' + sides.map(info).join('') + '</div>' +
       (rowHTML ? rowHTML +
-        (rows.some(r => r.key === 'weight') ? '<p class="sb-note">Listed weight is as shown on UFCStats, not fight-day weight.</p>' : '') : '') +
+        (rows.some(r => r.key === 'weight') ? '<p class="sb-note">Listed weight is as shown on UFCStats, not fight-day weight.</p>' : '') +
+        (rows.some(r => r.edge) ? '<p class="sb-note">Win shares come from UFC bouts with a winner since ' + esc(String(h.edges.from || '').slice(0, 4) || '1993') +
+          ', using birth dates and listed reach from UFCStats. History, not a prediction.</p>' : '') : '') +
       '</section>';
   }
 
@@ -214,7 +269,7 @@
     return ini.startsWith(m[1]) || (m[1].length === 2 && ini.length > 2 && m[1] === ini[0] + ini[ini.length - 1]) ? m[2] : s;
   }
 
-  const api = { GAP, inchesText, ageOn, shortNames, tapeRows, barWidths, tapeRowsHTML, analysisLines, figureHTML, tapeHTML, analysisHTML, tabsHTML, initialsOf,
+  const api = { GAP, inchesText, ageOn, shortNames, tapeRows, tapeEdges, edgeHTML, barWidths, tapeRowsHTML, analysisLines, figureHTML, tapeHTML, analysisHTML, tabsHTML, initialsOf,
     boxingFigure, stanceOf, splitKOs, dropInitials };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.BEFNSnapshotB = api;

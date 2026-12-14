@@ -97,3 +97,15 @@
 /* Standard cut-outs (owner decision 7, 1 Dec 2026): the picture fills its slot (96x120, 192x240 on wider screens); no
    disc, flag disc or greyed loser, and an empty slot when there is none. */
 #main :is(#upcoming-cards-root,#results-content) .sb-fig .sb-cut{position:absolute;inset:0;width:100%!important;height:100%!important}
+/* History edge under the Age and Reach rows (owner, 14 Dec 2026): the two sides' historical win shares and a split bar. */
+#main :is(#upcoming-cards-root,#results-content) .sb-edge{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:8px;row-gap:4px;align-items:center;padding:0 0 10px}
+#main :is(#upcoming-cards-root,#results-content) .sb-edge-val{font-family:Oswald,"Barlow Condensed",sans-serif;font-size:15px;font-weight:600;color:#64686b!important;-webkit-text-fill-color:#64686b!important;min-width:36px}
+#main :is(#upcoming-cards-root,#results-content) .sb-edge-b{text-align:right}
+#main :is(#upcoming-cards-root,#results-content) .sb-edge-val.is-lead{color:#b3001b!important;-webkit-text-fill-color:#b3001b!important}
+#main :is(#upcoming-cards-root,#results-content) .sb-edge-bar{display:flex;gap:2px;height:6px}
+#main :is(#upcoming-cards-root,#results-content) .sb-edge-bar i{display:block;height:6px;background:var(--t-gold,#c5ccd3)}
+#main :is(#upcoming-cards-root,#results-content) .sb-edge-bar i:first-child{border-radius:3px 0 0 3px}
+#main :is(#upcoming-cards-root,#results-content) .sb-edge-bar i:last-child{border-radius:0 3px 3px 0}
+#main :is(#upcoming-cards-root,#results-content) .sb-edge-bar i.is-lead{background:var(--t-red,#b3001b)}
+#main :is(#upcoming-cards-root,#results-content) .sb-edge-cap{grid-column:1/-1;text-align:center;color:#64686b;font-size:12px;line-height:1.35}
+@media (min-width:900px){#main :is(#upcoming-cards-root,#results-content) .sb-edge{grid-template-columns:72px minmax(0,1fr) 72px;padding:0 0 8px}}

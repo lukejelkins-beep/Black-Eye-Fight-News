@@ -2,6 +2,14 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-14 — Age and reach win shares on the tale of the tape
+
+Owner, 14 Dec 2026: "can we include some analysis about how often the person who is x amount of years older/younger and or has x amount more reach wins?" Built from data the site already uses (the free UFCStats export), no new source.
+
+- **Data:** `scripts/build-ufc-tape-edges.py` -> `data/ufc-tape-edges.json`, rebuilt daily with the tale of the tape. Every UFC bout with a winner since 1993; draws, no contests and names UFCStats lists twice are left out. Age gap from the two birth dates, in two-year buckets (10+ last); reach gap from listed reach, in two-inch buckets (7+ last); level reach has no line.
+- **Show:** under the Age and Reach rows of the upcoming UFC face-off, each side's historical win share, a split bar (blood red on the larger share, steel on the other) and one sentence ("Older by 8–9 yrs won 34% of 627 UFC bouts"). A bucket under 100 bouts shows nothing. One note under the tape says it is history, not a prediction. Not on finished bouts or boxing.
+- **Colours and fonts:** DIRECTION.md tokens only (Oswald numbers, Inter caption). No animation.
+
 ## 2026-12-11 — Credential icons on fighter profiles
 
 Owner, 11 Dec 2026: "all credentials listed on fighter profiles need a fitting, cool, visual, effective icon". This replaces the 30 Nov rule of one chip design with no icon tiles: every credential now carries a sport or prize icon.

@@ -111,6 +111,34 @@ console.log('snapshot-b: ok');
 }
 console.log('snapshot-b face-off: ok');
 
+// History edges under Age and Reach (owner, 14 Dec 2026)
+{
+  const edges = { schema: 1, from: '1993-11-12',
+    age: [{ min: 0, max: 2, won: 480, bouts: 1000 }, { min: 2, max: 8, won: 50, bouts: 99 }, { min: 8, max: 10, won: 216, bouts: 627 }, { min: 10, max: null, won: 157, bouts: 514 }],
+    reach: [{ min: 1, max: 3, won: 500, bouts: 1000 }, { min: 5, max: 7, won: 490, bouts: 903 }, { min: 7, max: null, won: 221, bouts: 372 }] };
+  const a = fighter({}, { born: '1989-01-01', reachIn: 80 }), b = fighter({}, { born: '1997-06-01', reachIn: 75 });
+  const e = B.tapeEdges(a, b, edges);
+  assert.deepStrictEqual([e.age.side, e.age.share, e.age.bouts], [0, [34, 66], 627], 'older side 0, 8.4 years: the 8-9 bucket');
+  assert.strictEqual(e.age.caption, 'Older by 8–9 yrs won 34% of 627 UFC bouts');
+  assert.deepStrictEqual([e.reach.side, e.reach.share], [0, [54, 46]]);
+  assert.strictEqual(e.reach.caption, 'Longer reach by 5–6″ won 54% of 903 UFC bouts');
+  const flip = B.tapeEdges(b, a, edges);
+  assert.deepStrictEqual([flip.age.side, flip.age.share, flip.reach.share], [1, [66, 34], [46, 54]], 'the shares follow the sides');
+  assert.strictEqual(B.tapeEdges(fighter({}, { born: '1990-01-01', reachIn: 70 }), fighter({}, { born: '1990-06-01', reachIn: 70 }), edges).age.caption,
+    'Older by under 2 yrs won 48% of 1,000 UFC bouts');
+  const none = B.tapeEdges(fighter({}, { born: '1990-01-01', reachIn: 70 }), fighter({}, { born: '1994-01-01', reachIn: 70 }), edges);
+  assert.deepStrictEqual(none, { age: null, reach: null }, 'level reach and a bucket under 100 bouts say nothing');
+  assert.strictEqual(B.tapeEdges(fighter({}, { born: '1980-01-01', reachIn: 84 }), fighter({}, { born: '1995-01-01', reachIn: 70 }), edges).age.caption.slice(0, 15), 'Older by 10+ yr');
+  assert.deepStrictEqual(B.tapeEdges(a, fighter({}, {}), edges), { age: null, reach: null }, 'a missing value says nothing');
+  assert.deepStrictEqual(B.tapeEdges(a, b, null), { age: null, reach: null });
+  const sides = [{ name: 'A One', record: '7-0' }, { name: 'B Two', record: '9-1' }];
+  const html = B.tapeHTML(sides, a, b, { esc, today, edges });
+  assert.strictEqual((html.match(/class="sb-edge"/g) || []).length, 2, 'one edge line under Age and one under Reach');
+  assert.ok(html.indexOf('sb-edge') > html.indexOf('aria-label="Age"') && html.includes('since 1993') && html.includes('not a prediction'));
+  assert.ok(!B.tapeHTML(sides, a, b, { esc, today }).includes('sb-edge'), 'no edges without the table (finished bouts, boxing)');
+}
+console.log('snapshot-b edges: ok');
+
 // Result face-off (finished bouts on Results, owner 24 Nov 2026)
 {
   const html = B.tapeHTML([{ name: 'Jiri Prochazka', record: '32-7-1', note: 'after the fight', tags: [], fig: { cutout: 'a.webp' } },
