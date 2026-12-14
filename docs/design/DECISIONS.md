@@ -7,7 +7,8 @@ Format: date — decision — who — where it shows up.
 Owner, 14 Dec 2026: "can we include some analysis about how often the person who is x amount of years older/younger and or has x amount more reach wins?" Built from data the site already uses (the free UFCStats export), no new source.
 
 - **Data:** `scripts/build-ufc-tape-edges.py` -> `data/ufc-tape-edges.json`, rebuilt daily with the tale of the tape. Every UFC bout with a winner since 1993; draws, no contests and names UFCStats lists twice are left out. Age gap from the two birth dates, in two-year buckets (10+ last); reach gap from listed reach, in two-inch buckets (7+ last); level reach has no line.
-- **Show:** under the Age and Reach rows of the upcoming UFC face-off, each side's historical win share, a split bar (blood red on the larger share, steel on the other) and one sentence ("Older by 8–9 yrs won 34% of 627 UFC bouts"). A bucket under 100 bouts shows nothing. One note under the tape says it is history, not a prediction. Not on finished bouts or boxing.
+- **Show (first draft replaced the same day, owner: "could be displayed a little more effectively"):** a "History says" panel under the upcoming UFC tape: a dark tile each for Age gap and Reach gap with the historical win % big (Oswald), who has the edge ("Njokuani is 8 years older"), the sentence with the bout count, and a column chart of every bucket drawn from zero with this fight's bucket in blood red. A bucket under 100 bouts is left out. One note says it is history, not a prediction. Not on finished bouts or boxing. Recommended option on a decision card; owner's pick pending.
+- **Analysis for the owner (14 Dec):** per-year gaps and age pairs (heatmap and CSVs, project files tape-edges/). The rating model already carries age (5.4 points a year from 31), so no model change.
 - **Colours and fonts:** DIRECTION.md tokens only (Oswald numbers, Inter caption). No animation.
 
 ## 2026-12-11 — Credential icons on fighter profiles
