@@ -2,10 +2,12 @@
 """Update data/ufc-prediction-log.json: the live, append-only record of fight predictions (26 Nov 2026).
 
 Owner request: "Add a prediction history page". Two steps, run after scripts/build-ufc-fight-predictions.py:
-  1. Log: every predicted bout on a card that has not happened yet is written once, frozen (probabilities, confidence,
-     the stats date they were built on) the first time it is seen. A logged entry is never changed or removed, so the
-     record cannot be improved after the fact. Bouts on cards dated today or earlier are not logged: they might already
-     have been fought.
+  1. Log: every predicted bout on a card that has not happened yet is written (probabilities, confidence, the stats
+     date they were built on). Until the card's day the entry follows the Predictions page, so the pick that is scored
+     is the last one readers saw before the fight (14 Dec 2026: the first-seen pick froze before betting prices moved,
+     and Results showed Pereira 52% while Predictions showed Pavlovich 62%). From the card's day on, an entry is never
+     changed or removed, so the record cannot be improved after the fact. Bouts on cards dated today or earlier are not
+     logged or refreshed: they might already have been fought. `firstLoggedOn` keeps the day a bout was first logged.
   2. Score: when data/results.json has the result (same event id and the same two fighters), the entry gets its result:
      winner and how it ended. Draws and no contests are recorded but not scored.
 
@@ -47,9 +49,26 @@ def key_of(event_id: str, names) -> str:
     return event_id + "|" + "|".join(sorted(fold(n) for n in names))
 
 
+PICK_FIELDS = ("winProbability", "finishProbability", "confidence", "basis", "ratingWinProbability")
+
+
+def refresh(entry: dict, bout: dict, stats_as_of: str, today: str) -> None:
+    """Bring an unscored entry on a future card in line with the current prediction (no-op when nothing changed)."""
+    if entry.get("result") is not None:
+        return
+    pick = {k: bout.get(k) for k in PICK_FIELDS if bout.get(k)}
+    if all(entry.get(k) == pick.get(k) for k in PICK_FIELDS):
+        return
+    entry.setdefault("firstLoggedOn", entry["loggedOn"])
+    for k in PICK_FIELDS:
+        entry.pop(k, None)
+    entry.update(pick, loggedOn=today, statsAsOf=stats_as_of)
+
+
 def update(log: dict, predictions: dict, results: dict, today: str) -> dict:
     entries = log.setdefault("entries", [])
-    seen = {e["key"] for e in entries}
+    by_logged = {e["key"]: e for e in entries}
+    seen = set(by_logged)
     for ev in predictions["events"]:
         if ev["date"] <= today:
             continue
@@ -59,6 +78,8 @@ def update(log: dict, predictions: dict, results: dict, today: str) -> dict:
             names = [f["name"] for f in b["fighters"]]
             key = key_of(ev["id"], names)
             if key in seen:
+                if key in by_logged:
+                    refresh(by_logged[key], b, predictions["statsAsOf"], today)
                 continue
             seen.add(key)
             entry = {"key": key, "eventId": ev["id"], "event": ev["title"], "date": ev["date"], "fighters": names,

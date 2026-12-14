@@ -72,7 +72,7 @@ class Committed(unittest.TestCase):
 
 
 class Log(unittest.TestCase):
-    """scripts/update-ufc-prediction-log.py: frozen before the fight, scored after, never rewritten."""
+    """scripts/update-ufc-prediction-log.py: follows the Predictions page until the card's day, then frozen and scored."""
 
     @classmethod
     def setUpClass(cls):
@@ -96,8 +96,23 @@ class Log(unittest.TestCase):
         self.assertEqual([e["eventId"] for e in log["entries"]], ["ev1"])      # a card dated today is not logged
         again = self.log.update(log, self.preds(0.9), {"results": []}, "2026-11-27")
         self.assertEqual(len(again["entries"]), 1)
-        self.assertEqual(again["entries"][0]["winProbability"][0], 0.35)       # frozen: a later prediction changes nothing
+        e = again["entries"][0]
+        self.assertEqual(e["winProbability"][0], 0.9)                          # before the card: the latest pick, as on Predictions
+        self.assertEqual((e["firstLoggedOn"], e["loggedOn"]), ("2026-11-26", "2026-11-27"))
         self.assertEqual(again["since"], "2026-11-26")
+
+    def test_frozen_from_the_cards_day(self):
+        log = self.log.update({}, self.preds(), {"results": []}, "2026-11-26")
+        log = self.log.update(log, self.preds(0.9), {"results": []}, "2026-12-05")
+        self.assertEqual(log["entries"][0]["winProbability"][0], 0.35)         # fight day: nothing changes any more
+        log = self.log.update(log, self.preds(0.9), self.result(True), "2026-12-06")
+        self.assertEqual(log["entries"][0]["winProbability"][0], 0.35)
+
+    def test_basis_dropped_when_the_market_line_goes(self):
+        log = self.log.update({}, self.preds(), {"results": []}, "2026-11-26")
+        log["entries"][0].update(basis="market+rating", ratingWinProbability=[0.3, 0.7])
+        log = self.log.update(log, self.preds(0.4), {"results": []}, "2026-11-28")
+        self.assertNotIn("basis", log["entries"][0])
 
     def test_scores_by_names_whatever_the_order(self):
         log = self.log.update({}, self.preds(), {"results": []}, "2026-11-26")

@@ -319,7 +319,10 @@
   }
   function pageHTML(data, model, now, log, hist, pastShown) {
     const floor = dayKey(now - 2 * DAY);
-    const events = ((data && data.events) || []).filter(e => e.date >= floor).sort((a, b) => a.date.localeCompare(b.date));
+    /* A card with a scored result in the log has been fought: it leaves the upcoming list (its picks are in the record below),
+     * so a finished fight never sits here as an open prediction while the site waits for the next data build (14 Dec 2026). */
+    const fought = new Set(((log && log.entries) || []).filter(e => e.result).map(e => e.eventId));
+    const events = ((data && data.events) || []).filter(e => e.date >= floor && !fought.has(e.id)).sort((a, b) => a.date.localeCompare(b.date));
     /* Each card shows its first 3 picks, the rest behind "Show all" (assets/jump-row.js); a pinned row jumps to each card. */
     const SHOW = 3, evId = e => 'fp-ev-' + String(e.id || e.date).replace(/[^a-zA-Z0-9_-]/g, '-');
     const body = events.map(e => {
