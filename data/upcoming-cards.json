@@ -26,9 +26,9 @@
         }
       ],
       "sourceAccessible": true,
-      "sourceLastCheckedAt": "2026-12-13T21:43:33+00:00",
-      "sourceDigest": "26aab9a9a6d3fd3b52be6620",
-      "sourceChangedAt": "2026-12-13T21:43:33+00:00"
+      "sourceLastCheckedAt": "2026-12-14T07:45:10+00:00",
+      "sourceDigest": "fffa9e3da09a570e21a5e900",
+      "sourceChangedAt": "2026-12-14T07:45:10+00:00"
     },
     {
       "id": "ksw-123-2026-11-21",
@@ -87,9 +87,9 @@
       ],
       "note": "Announced main and co-main championship bouts verified against official KSW and published complete fight-card reporting; unconfirmed bouts are not inferred.",
       "sourceAccessible": true,
-      "sourceLastCheckedAt": "2026-12-13T21:43:33+00:00",
-      "sourceDigest": "12d9219b3c09cf5d771af783",
-      "sourceChangedAt": "2026-12-13T21:43:33+00:00"
+      "sourceLastCheckedAt": "2026-12-14T07:45:10+00:00",
+      "sourceDigest": "703825578d60c5b2e9675b7b",
+      "sourceChangedAt": "2026-12-14T07:45:10+00:00"
     },
     {
       "id": "cacace-ball-2026-12-19",
@@ -230,9 +230,9 @@
       ],
       "note": "Venue confirms the main event; additional bout sourced from card listings, order subject to change.",
       "sourceAccessible": true,
-      "sourceLastCheckedAt": "2026-12-13T21:43:33+00:00",
-      "sourceDigest": "32086692b1a4485128f8a667",
-      "sourceChangedAt": "2026-12-13T21:43:33+00:00",
+      "sourceLastCheckedAt": "2026-12-14T07:45:10+00:00",
+      "sourceDigest": "b29b0a1bf5357b93345ca0e9",
+      "sourceChangedAt": "2026-12-14T07:45:10+00:00",
       "scheduleLastCheckedAt": "2026-12-13T21:43:33+00:00"
     },
     {
@@ -352,9 +352,9 @@
       ],
       "note": "The arena confirms two fights. Further announced bouts will appear once pairings are verified.",
       "sourceAccessible": true,
-      "sourceLastCheckedAt": "2026-12-13T21:43:33+00:00",
-      "sourceDigest": "85dce9c032586e42b19bd4b0",
-      "sourceChangedAt": "2026-12-13T21:43:33+00:00",
+      "sourceLastCheckedAt": "2026-12-14T07:45:10+00:00",
+      "sourceDigest": "cb344fa22b10114d707ecbc8",
+      "sourceChangedAt": "2026-12-14T07:45:10+00:00",
       "scheduleLastCheckedAt": "2026-12-13T21:43:33+00:00"
     },
     {
@@ -542,9 +542,9 @@
       ],
       "note": "Names, divisions and records cross-checked against KSW's official published main-card announcement. Unannounced prelims are not invented.",
       "sourceAccessible": true,
-      "sourceLastCheckedAt": "2026-12-13T21:43:33+00:00",
-      "sourceDigest": "b434feed1ec7f45193b04ded",
-      "sourceChangedAt": "2026-12-13T21:43:33+00:00"
+      "sourceLastCheckedAt": "2026-12-14T07:45:10+00:00",
+      "sourceDigest": "42516835fb87e55e611ea575",
+      "sourceChangedAt": "2026-12-14T07:45:10+00:00"
     },
     {
       "id": "ufc-dallas-2027-01-16",
@@ -576,7 +576,31 @@
           "note": "",
           "section": "announced",
           "division": "Welterweight",
-          "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027"
+          "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
+          "records": [
+            "20-6-0",
+            "22-4-0"
+          ],
+          "recordSources": [
+            "https://www.espn.com/mma/fighter/_/id/4426312",
+            "https://www.espn.com/mma/fighter/_/id/4274796"
+          ],
+          "recordChecks": [
+            {
+              "rule": "two-source:befn-ufcalendar+espn",
+              "checkedAt": "2026-12-14T07:45:10+00:00",
+              "befnSlug": "daniel-rodriguez",
+              "ufcalendarObservedOn": "2026-11-11",
+              "espnAthleteId": "4426312"
+            },
+            {
+              "rule": "two-source:befn-ufcalendar+espn",
+              "checkedAt": "2026-12-14T07:45:10+00:00",
+              "befnSlug": "roberto-soldic",
+              "ufcalendarObservedOn": "2026-11-11",
+              "espnAthleteId": "4274796"
+            }
+          ]
         },
         {
           "id": "chidi-njokuani-2027-01-16",
@@ -587,14 +611,38 @@
           "note": "",
           "section": "announced",
           "division": "Welterweight",
-          "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027"
+          "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
+          "records": [
+            "26-12-0",
+            "18-7-0"
+          ],
+          "recordSources": [
+            "https://www.espn.com/mma/fighter/_/id/2959422",
+            "https://www.espn.com/mma/fighter/_/id/4038116"
+          ],
+          "recordChecks": [
+            {
+              "rule": "two-source:befn-ufcalendar+espn",
+              "checkedAt": "2026-12-14T07:45:10+00:00",
+              "befnSlug": "chidi-njokuani",
+              "ufcalendarObservedOn": "2026-11-11",
+              "espnAthleteId": "2959422"
+            },
+            {
+              "rule": "two-source:befn-ufcalendar+espn",
+              "checkedAt": "2026-12-14T07:45:10+00:00",
+              "befnSlug": "ignacio-bahamondes",
+              "ufcalendarObservedOn": "2026-11-11",
+              "espnAthleteId": "4038116"
+            }
+          ]
         }
       ],
       "note": "Bouts as listed on the UFC event page; the promoter may change pairings.",
       "sourceAccessible": true,
-      "sourceLastCheckedAt": "2026-12-13T21:43:33+00:00",
-      "sourceDigest": "a55866066be5ebb8564c2d06",
-      "sourceChangedAt": "2026-12-13T21:43:33+00:00"
+      "sourceLastCheckedAt": "2026-12-14T07:45:10+00:00",
+      "sourceDigest": "7b4e4fb42bef8fde2d5b2a05",
+      "sourceChangedAt": "2026-12-14T07:45:10+00:00"
     },
     {
       "id": "ufc-apex-2027-01-23",
@@ -615,14 +663,38 @@
           "note": "",
           "section": "announced",
           "division": "Welterweight",
-          "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027"
+          "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
+          "records": [
+            "19-2-0",
+            "20-1-0"
+          ],
+          "recordSources": [
+            "https://www.espn.com/mma/fighter/_/id/4295192",
+            "https://www.espn.com/mma/fighter/_/id/4921516"
+          ],
+          "recordChecks": [
+            {
+              "rule": "two-source:befn-ufcalendar+espn",
+              "checkedAt": "2026-12-14T07:45:10+00:00",
+              "befnSlug": "sean-brady",
+              "ufcalendarObservedOn": "2026-11-11",
+              "espnAthleteId": "4295192"
+            },
+            {
+              "rule": "two-source:befn-ufcalendar+espn",
+              "checkedAt": "2026-12-14T07:45:10+00:00",
+              "befnSlug": "gabriel-bonfim",
+              "ufcalendarObservedOn": "2026-11-11",
+              "espnAthleteId": "4921516"
+            }
+          ]
         }
       ],
       "note": "Bouts as listed on the UFC event page; the promoter may change pairings.",
       "sourceAccessible": true,
-      "sourceLastCheckedAt": "2026-12-13T21:43:33+00:00",
-      "sourceDigest": "9055047a4b3c532b3154036a",
-      "sourceChangedAt": "2026-12-13T21:43:33+00:00"
+      "sourceLastCheckedAt": "2026-12-14T07:45:10+00:00",
+      "sourceDigest": "330fcf915047a378a85dd893",
+      "sourceChangedAt": "2026-12-14T07:45:10+00:00"
     },
     {
       "id": "ufc-336-2027-01-30",
@@ -681,7 +753,31 @@
           "note": "",
           "section": "announced",
           "division": "Lightweight",
-          "source": "https://www.ufc.com/event/ufc-336"
+          "source": "https://www.ufc.com/event/ufc-336",
+          "records": [
+            "10-2-0",
+            "25-20-0"
+          ],
+          "recordSources": [
+            "https://www.espn.com/mma/fighter/_/id/4687537",
+            "https://www.espn.com/mma/fighter/_/id/2488476"
+          ],
+          "recordChecks": [
+            {
+              "rule": "two-source:befn-ufcalendar+espn",
+              "checkedAt": "2026-12-14T07:45:10+00:00",
+              "befnSlug": "lance-gibson-jr",
+              "ufcalendarObservedOn": "2026-11-11",
+              "espnAthleteId": "4687537"
+            },
+            {
+              "rule": "two-source:befn-ufcalendar+espn",
+              "checkedAt": "2026-12-14T07:45:10+00:00",
+              "befnSlug": "michael-johnson",
+              "ufcalendarObservedOn": "2026-11-11",
+              "espnAthleteId": "2488476"
+            }
+          ]
         },
         {
           "id": "serhiy-sidey-2027-01-30",
@@ -692,7 +788,25 @@
           "note": "",
           "section": "announced",
           "division": "Bantamweight",
-          "source": "https://www.ufc.com/event/ufc-336"
+          "source": "https://www.ufc.com/event/ufc-336",
+          "records": [
+            "12-2-0",
+            null
+          ],
+          "recordSources": [
+            "https://www.espn.com/mma/fighter/_/id/5146229",
+            null
+          ],
+          "recordChecks": [
+            {
+              "rule": "two-source:befn-ufcalendar+espn",
+              "checkedAt": "2026-12-14T07:45:10+00:00",
+              "befnSlug": "serhiy-sidey",
+              "ufcalendarObservedOn": "2026-11-13",
+              "espnAthleteId": "5146229"
+            },
+            null
+          ]
         },
         {
           "id": "cam-nelson-2027-01-30",
@@ -708,9 +822,9 @@
       ],
       "note": "Bouts and card sections as listed on the UFC event page (2026-11-29); the promoter may change pairings.",
       "sourceAccessible": true,
-      "sourceLastCheckedAt": "2026-12-13T21:43:33+00:00",
-      "sourceDigest": "ae2f382328fdeee50deea493",
-      "sourceChangedAt": "2026-12-13T21:43:33+00:00"
+      "sourceLastCheckedAt": "2026-12-14T07:45:10+00:00",
+      "sourceDigest": "fda62ae199e3a2b5d91854c9",
+      "sourceChangedAt": "2026-12-14T07:45:10+00:00"
     },
     {
       "id": "ufc-sydney-2027-02-06",
@@ -769,7 +883,31 @@
           "note": "",
           "section": "announced",
           "division": "Welterweight",
-          "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027"
+          "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
+          "records": [
+            "10-1-0",
+            "15-3-1"
+          ],
+          "recordSources": [
+            "https://www.espn.com/mma/fighter/_/id/5236142",
+            "https://www.espn.com/mma/fighter/_/id/5088916"
+          ],
+          "recordChecks": [
+            {
+              "rule": "two-source:befn-ufcalendar+espn",
+              "checkedAt": "2026-12-14T07:45:10+00:00",
+              "befnSlug": "jonathan-micallef",
+              "ufcalendarObservedOn": "2026-11-11",
+              "espnAthleteId": "5236142"
+            },
+            {
+              "rule": "two-source:befn-ufcalendar+espn",
+              "checkedAt": "2026-12-14T07:45:10+00:00",
+              "befnSlug": "sam-patterson",
+              "ufcalendarObservedOn": "2026-11-11",
+              "espnAthleteId": "5088916"
+            }
+          ]
         },
         {
           "id": "marwan-rahiki-2027-02-07",
@@ -813,9 +951,9 @@
       "note": "Bouts and card sections as listed on the UFC event page (2026-11-29); the promoter may change pairings.",
       "dateNote": "Sunday 7 February 2027 in Sydney (Saturday 6 February in US time zones).",
       "sourceAccessible": true,
-      "sourceLastCheckedAt": "2026-12-13T21:43:33+00:00",
-      "sourceDigest": "7e1cef687d61be4f52fd1050",
-      "sourceChangedAt": "2026-12-13T21:43:33+00:00"
+      "sourceLastCheckedAt": "2026-12-14T07:45:10+00:00",
+      "sourceDigest": "8eaf23401fe8bb14d5f22124",
+      "sourceChangedAt": "2026-12-14T07:45:10+00:00"
     },
     {
       "id": "pfl-lyon-2026-12-19",
@@ -839,7 +977,25 @@
           "source": "https://www.espn.com/mma/fightcenter/_/id/600061422/league/pfl",
           "division": "Bantamweight",
           "section": "main",
-          "note": "Main event, as named by ESPN"
+          "note": "Main event, as named by ESPN",
+          "records": [
+            "25-4-0",
+            null
+          ],
+          "recordSources": [
+            "https://www.espn.com/mma/fighter/_/id/3151934",
+            null
+          ],
+          "recordChecks": [
+            {
+              "rule": "two-source:befn-ufcalendar+espn",
+              "checkedAt": "2026-12-14T07:45:10+00:00",
+              "befnSlug": "taylor-lapilus",
+              "ufcalendarObservedOn": "2026-11-11",
+              "espnAthleteId": "3151934"
+            },
+            null
+          ]
         },
         {
           "id": "espn-401931803",
@@ -980,7 +1136,7 @@
           "note": "Order TBC"
         }
       ],
-      "sourceAccessible": true,
+      "sourceAccessible": false,
       "sourceLastCheckedAt": "2026-12-13T21:43:33+00:00",
       "sourceDigest": "976e4c5f2df668143713328b",
       "sourceChangedAt": "2026-12-13T21:43:33+00:00"
@@ -1013,9 +1169,9 @@
         }
       ],
       "sourceAccessible": true,
-      "sourceLastCheckedAt": "2026-12-13T21:43:33+00:00",
-      "sourceDigest": "65b27aa0f97cb98a3d5117d9",
-      "sourceChangedAt": "2026-12-13T21:43:33+00:00"
+      "sourceLastCheckedAt": "2026-12-14T07:45:10+00:00",
+      "sourceDigest": "6a1f4192ee2836fc35e1a496",
+      "sourceChangedAt": "2026-12-14T07:45:10+00:00"
     },
     {
       "id": "ufc-cleveland-2027-02-13",
@@ -1036,14 +1192,32 @@
           "note": "",
           "section": "announced",
           "division": "Middleweight",
-          "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027"
+          "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+          "records": [
+            null,
+            "9-1-0"
+          ],
+          "recordSources": [
+            null,
+            "https://www.espn.com/mma/fighter/_/id/5061870"
+          ],
+          "recordChecks": [
+            null,
+            {
+              "rule": "two-source:befn-ufcalendar+espn",
+              "checkedAt": "2026-12-14T07:45:10+00:00",
+              "befnSlug": "bo-nickal",
+              "ufcalendarObservedOn": "2026-11-11",
+              "espnAthleteId": "5061870"
+            }
+          ]
         }
       ],
       "note": "Bouts as listed on the UFC event page; the promoter may change pairings.",
       "sourceAccessible": true,
-      "sourceLastCheckedAt": "2026-12-13T21:43:33+00:00",
-      "sourceDigest": "999a2d4cbe9bd3031ee0411d",
-      "sourceChangedAt": "2026-12-13T21:43:33+00:00"
+      "sourceLastCheckedAt": "2026-12-14T07:45:10+00:00",
+      "sourceDigest": "13f9b78c49ba6b22fb7935ea",
+      "sourceChangedAt": "2026-12-14T07:45:10+00:00"
     },
     {
       "id": "onefightnight50-2026-12-19",
@@ -1104,17 +1278,17 @@
         }
       ],
       "sourceAccessible": true,
-      "sourceLastCheckedAt": "2026-12-13T21:43:33+00:00",
-      "sourceDigest": "e8a23c0a22c491db40fe66b0",
-      "sourceChangedAt": "2026-12-13T21:43:33+00:00"
+      "sourceLastCheckedAt": "2026-12-14T07:45:10+00:00",
+      "sourceDigest": "4cd7eef4b7d39a2cea2385cf",
+      "sourceChangedAt": "2026-12-14T07:45:10+00:00"
     }
   ],
-  "lastAttemptAt": "2026-12-13T21:43:33+00:00",
-  "lastCheckedAt": "2026-12-13T21:43:33+00:00",
-  "lastSuccessfulAt": "2026-12-13T21:43:33+00:00",
+  "lastAttemptAt": "2026-12-14T07:45:10+00:00",
+  "lastCheckedAt": "2026-12-14T07:45:10+00:00",
+  "lastSuccessfulAt": "2026-12-14T07:45:10+00:00",
   "sourceChecks": {
-    "accessible": 14,
-    "total": 14
+    "accessible": 12,
+    "total": 13
   },
   "lastRecordReviewAt": "2026-11-08",
   "scheduleSource": "https://danrafael.substack.com/p/the-updated-daily-fight-schedule-49b",
