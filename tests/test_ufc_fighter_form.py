@@ -25,15 +25,18 @@ class Saved(unittest.TestCase):
     def test_section_9_cases(self):
         f = self.F
         self.assertEqual((f["valter-walker"]["form"], f["valter-walker"]["stage"], f["valter-walker"]["formRank"]),
-                         (94.32, "Contender", 2))
-        # 94.32 since the 6 Dec 2026 stats build took in the 5 Dec 2026 card: his own fights and points (76.63) are
+                         (94.15, "Contender", 1))
+        # 94.15 and heavyweight Form rank 1 since the 14 Dec 2026 stats build took in the 12 Dec 2026 card: his own
+        # fights and points (76.63) are unchanged, the pool moved, and Sergei Pavlovich (rank 1, 95.95) lost to Alex
+        # Pereira and fell to 71.31. 94.32 (rank 2) since the 6 Dec 2026 stats build took in the 5 Dec 2026 card: his own fights and points (76.63) are
         # unchanged, but Form is scored against the pool and the pool moved. 94.14 on the 21 Nov data; 93.73 before
         # the 3-fight minimum shrank the pool (3 Dec 2026).
         self.assertIn("On fire", f["valter-walker"]["badges"])
         # 95.46 until #738 (4 Dec 2026) added certified fights to the BEFN score histories: two of his opponents
         # (Davey Grant, Su Young You) now rate slightly lower on the night, so his opposition part and Form dip.
         # 95.77 since the 3-fight minimum (3 Dec 2026) shrank the pool he is ranked against.
-        self.assertEqual((f["elijah-smith"]["stage"], f["elijah-smith"]["form"]), ("Rising star", 95.77))
+        # 95.59 since the 14 Dec 2026 stats build (12 Dec 2026 card moved the pool); 95.77 before.
+        self.assertEqual((f["elijah-smith"]["stage"], f["elijah-smith"]["form"]), ("Rising star", 95.59))
         self.assertIn("On fire", f["elijah-smith"]["badges"])
         self.assertEqual((f["alexandre-pantoja"]["stage"], f["alexandre-pantoja"]["lossCap"]), ("Contender", 65))
         self.assertIn("Cooling", f["alexandre-pantoja"]["badges"])

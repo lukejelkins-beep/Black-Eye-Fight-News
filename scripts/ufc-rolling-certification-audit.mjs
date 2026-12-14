@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {gateContext,judgeCareer,hasWikipedia} from './ufc-extension-stage3-audit.mjs';
+import {gateContext,judgeCareer,hasWikipedia,statsLoader} from './ufc-extension-stage3-audit.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
@@ -108,8 +108,7 @@ export function basesFrom(queue,progress,extAudit){
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const statsDir=path.join(root,'data/ufc-stats/fighters');
- const stats=slug=>{const p=path.join(statsDir,slug+'.json');return fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):null;};
+ const stats=statsLoader(root);
  const {STATS_ALIASES}=await import('./build-ufc-v4-certified-careers.mjs');
  const r=auditRolling({
   standing:read('data/ufc-standing-certification-approval.json'),
