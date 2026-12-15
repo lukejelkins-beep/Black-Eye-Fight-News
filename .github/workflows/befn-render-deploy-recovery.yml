@@ -57,8 +57,10 @@ jobs:
           set -euo pipefail
           sha=$(git rev-parse HEAD)
           runs="repos/$GITHUB_REPOSITORY/actions/workflows/befn-release-readiness.yml/runs"
-          if [[ "$(gh api "$runs?branch=main&head_sha=$sha&status=success&per_page=1" --jq '.total_count')" == 0 ]]; then
-            validated=$(gh api "$runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
+          # 15 Dec 2026: the API's status=success filter missed a finished, successful run for
+          # minutes on end (410e6a79), so read the runs and check the conclusion here instead.
+          if [[ "$(gh api "$runs?branch=main&head_sha=$sha&per_page=20" --jq '[.workflow_runs[] | select(.conclusion == "success")] | length')" == 0 ]]; then
+            validated=$(gh api "$runs?branch=main&per_page=50" --jq '[.workflow_runs[] | select(.conclusion == "success")][0].head_sha // empty')
             if [[ -z "$validated" ]]; then
               echo '::error::Publication blocked. No successful main release-readiness run is available.'
               exit 1
