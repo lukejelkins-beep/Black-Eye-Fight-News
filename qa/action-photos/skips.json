@@ -1,12 +1,107 @@
 {
  "note": "Fighters the action-photo automation leaves out of qa/action-photos/wanted.csv until `until` (YYYY-MM-DD). kinds: which of action/fullbody to skip (default both). Added by the importer when UFC.com has nothing, or by hand when the owner refuses a photo on review.",
  "skips": {
+  "abdul-hussein": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2027-01-13"
+  },
+  "adrian-luna-martinetti": {
+   "kinds": [
+    "action",
+    "fullbody"
+   ],
+   "reason": "2026-12-14 automated run: https://www.ufc.com/athlete/adrian-luna-martinetti: redirected or not this fighter",
+   "until": "2027-01-13"
+  },
+  "aj-cunningham": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2027-01-13"
+  },
+  "angel-pacheco": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2027-01-13"
+  },
+  "ariane-lipski-da-silva": {
+   "kinds": [
+    "action",
+    "fullbody"
+   ],
+   "reason": "2026-12-14 automated run: https://www.ufc.com/athlete/ariane-lipski-da-silva: redirected or not this fighter",
+   "until": "2027-01-13"
+  },
+  "asaf-chopurov": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2027-01-13"
+  },
+  "baergeng-jieleyisi": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2027-01-13"
+  },
+  "borislav-nikolic": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2027-01-13"
+  },
   "cam-nelson": {
    "kinds": [
     "action"
    ],
    "reason": "2026-12-08 automated run: nothing usable for action on the page",
    "until": "2026-12-13"
+  },
+  "cameron-nelson": {
+   "kinds": [
+    "action",
+    "fullbody"
+   ],
+   "reason": "2026-12-14 automated run: https://www.ufc.com/athlete/cameron-nelson: redirected or not this fighter",
+   "until": "2026-12-21"
+  },
+  "caolan-loughran": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2027-01-13"
+  },
+  "carlos-vera": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2027-01-13"
+  },
+  "changho-lee": {
+   "kinds": [
+    "action",
+    "fullbody"
+   ],
+   "reason": "2026-12-14 automated run: https://www.ufc.com/athlete/changho-lee: redirected or not this fighter",
+   "until": "2027-01-13"
+  },
+  "charalampos-grigoriou": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2027-01-13"
   },
   "christopher-ewert": {
    "kinds": [
@@ -21,6 +116,13 @@
    ],
    "reason": "8 Dec 2026 hub run: UFC.com page has no action photo",
    "until": "2027-01-08"
+  },
+  "feng-xiaocan": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2027-01-13"
   },
   "iasmin-lucindo": {
    "kinds": [
@@ -43,12 +145,41 @@
    "reason": "8 Dec 2026 hub run: UFC.com page has no action photo",
    "until": "2027-01-08"
   },
+  "joosang-yoo": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2026-12-21"
+  },
+  "jose-souza": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2027-01-13"
+  },
+  "kiru-sahota": {
+   "kinds": [
+    "action",
+    "fullbody"
+   ],
+   "reason": "2026-12-14 automated run: https://www.ufc.com/athlete/kiru-sahota: redirected or not this fighter",
+   "until": "2027-01-13"
+  },
   "louis-lee-scott": {
    "kinds": [
     "action"
    ],
-   "reason": "2026-12-08 automated run: nothing usable for action on the page",
-   "until": "2026-12-13"
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2026-12-21"
+  },
+  "lucas-fernando": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2027-01-13"
   },
   "marcos-degli": {
    "kinds": [
@@ -56,6 +187,14 @@
    ],
    "reason": "2026-12-08 automated run: nothing usable for action on the page",
    "until": "2027-01-07"
+  },
+  "marcus-almeida": {
+   "kinds": [
+    "action",
+    "fullbody"
+   ],
+   "reason": "2026-12-14 automated run: https://www.ufc.com/athlete/marcus-almeida: redirected or not this fighter",
+   "until": "2027-01-13"
   },
   "quentin-pasley": {
    "kinds": [
@@ -75,8 +214,15 @@
    "kinds": [
     "action"
    ],
-   "reason": "2026-12-08 automated run: nothing usable for action on the page",
-   "until": "2026-12-13"
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2026-12-21"
+  },
+  "sean-king": {
+   "kinds": [
+    "action"
+   ],
+   "reason": "2026-12-14 automated run: nothing usable for action on the page",
+   "until": "2027-01-13"
   },
   "stephanie-luciano": {
    "kinds": [
