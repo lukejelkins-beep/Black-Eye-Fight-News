@@ -1,27 +1,27 @@
 {
   "schema": 1,
   "scope": "ufc",
-  "asOf": "2026-12-15",
-  "activityCutoff": "2025-06-15",
+  "asOf": "2026-12-16",
+  "activityCutoff": "2025-06-16",
   "activityMonths": 18,
   "eligibilityNote": "A qualifying fighter must have an official UFC bout as their latest known completed professional MMA appearance within the rolling period. Later professional MMA elsewhere, documented retirement, and confirmed UFC departure exclude; feeder fights do not qualify. Unknown rulesets or contract status require independent review.",
   "summary": {
-    "recentUfcActivityCandidates": 882,
+    "recentUfcActivityCandidates": 880,
     "excludedWithoutRecentOfficialUfc": 146,
     "excludedLaterNonUfcMma": 20,
     "excludedConfirmedRetired": 0,
     "excludedConfirmedUfcExit": 0,
     "excludedOfficialNotFighting": 0,
     "latestPromotionReviewRequired": 31,
-    "noKnownLaterMmaOrUnknown": 685,
-    "activeFighters": 716,
-    "withFiveKnown": 441,
-    "withFiveLinkedIds": 441,
-    "withThreeMeasured": 541,
+    "noKnownLaterMmaOrUnknown": 683,
+    "activeFighters": 714,
+    "withFiveKnown": 439,
+    "withFiveLinkedIds": 439,
+    "withThreeMeasured": 539,
     "withShortUfcTimelineReconciled": 0,
-    "withUfcHistoryLinkedAndMeasured": 378,
+    "withUfcHistoryLinkedAndMeasured": 376,
     "evidenceStages": {
-      "fiveLinkedMeasured": 378,
+      "fiveLinkedMeasured": 376,
       "fiveLinkedStatsGap": 63,
       "fiveUnlinked": 0,
       "shortLinkedMeasuredDepthConfirmed": 0,
@@ -32,8 +32,8 @@
     },
     "needHistoryCheck": 275,
     "needStats": 104,
-    "shiftedDateAliasesJoined": 336,
-    "uniqueKnownBoutIds": 1728
+    "shiftedDateAliasesJoined": 334,
+    "uniqueKnownBoutIds": 1723
   },
   "eligibilityExcluded": [
     {
@@ -40038,130 +40038,6 @@
           "opponent": "Junior Tafa",
           "boutId": "61280",
           "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Ange Loosa",
-      "slug": "ange-loosa",
-      "lastUfcFight": "2025-06-15",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-06-15",
-          "opponent": "Phil Rowe",
-          "boutId": "60294",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-07-13",
-          "opponent": "Gabriel Bonfim",
-          "boutId": "61068",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-03-16",
-          "opponent": "Bryan Battle",
-          "boutId": "61237",
-          "method": "no_contest",
-          "outcome": "NC",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-09-02",
-          "opponent": "Rhys McKee",
-          "boutId": "60072",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2022-08-20",
-          "opponent": "AJ Fletcher",
-          "boutId": "59847",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Miranda Maverick",
-      "slug": "miranda-maverick",
-      "lastUfcFight": "2025-06-15",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-06-15",
-          "opponent": "Rose Namajunas",
-          "boutId": "60284",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-12-15",
-          "opponent": "Jamey-Lyn Horth",
-          "boutId": "60378",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-07-20",
-          "opponent": "Dione Barbosa",
-          "boutId": "65930",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-02-17",
-          "opponent": "Andrea Lee",
-          "boutId": "59899",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-07-29",
-          "opponent": "Priscila Cachoeira",
-          "boutId": "60099",
-          "method": "submission",
           "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
