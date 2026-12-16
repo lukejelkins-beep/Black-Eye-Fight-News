@@ -1,8 +1,8 @@
 {
   "platform": "X",
-  "status": "connected",
+  "status": "paused",
   "type": "original-source-posts",
-  "attemptedAt": "2026-12-15T12:02:23.446Z",
+  "attemptedAt": "2026-12-16T05:58:40.034Z",
   "checkedAt": "2026-12-15T12:02:23.446Z",
   "updatedAt": "2026-12-15T12:02:23.446Z",
   "trackedAccounts": 141,
@@ -22,9 +22,9 @@
   "returnedCount": 20,
   "matchedOriginalPosts": 20,
   "postCount": 180,
-  "paidXApiCalls": 407,
+  "paidXApiCalls": 408,
   "budgetMonth": "2026-12",
-  "estimatedReservedUsd": 0.4216,
+  "estimatedReservedUsd": 0.425,
   "monthlyBudgetUsd": 2,
   "billingNote": "Pessimistic request reservations, not confirmed provider charges. Provider prepaid balance and disabled auto top-ups remain necessary.",
   "posts": [
@@ -2871,28 +2871,6 @@
       "type": "post",
       "platform": "X",
       "sport": "mma",
-      "name": "Merab Dvalishvili",
-      "handle": "@MerabDvalishvil",
-      "role": "fighter",
-      "quote": "https://t.co/NB63JXgUA6",
-      "postedAt": "2026-11-17T14:36:44.000Z",
-      "url": "https://x.com/MerabDvalishvil/status/2122700469210579231",
-      "id": "2122700469210579231",
-      "engagement": {
-        "likes": 297,
-        "comments": 23,
-        "shares": 40
-      },
-      "nativeEmbed": true,
-      "originalDateUnverified": false,
-      "source": "TwitterAPI.io read-only original post lookup; matched pinned X username",
-      "verifiedHandle": "MerabDvalishvil",
-      "sourceProvider": "twitterapi.io"
-    },
-    {
-      "type": "post",
-      "platform": "X",
-      "sport": "mma",
       "name": "RIZIN Fighting Federation",
       "handle": "@rizin_PR",
       "role": "promoter",
@@ -4055,5 +4033,7 @@
       "verifiedHandle": "KSW_MMA",
       "sourceProvider": "twitterapi.io"
     }
-  ]
+  ],
+  "message": "X provider disabled for protection; inspect GitHub Actions and prepaid balance.",
+  "lastErrorCode": "TwitterAPI.io returned HTTP 402"
 }
