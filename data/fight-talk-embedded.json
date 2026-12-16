@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-16T14:55:45.244Z",
-  "checkedAt": "2026-12-16T14:55:45.244Z",
+  "attemptedAt": "2026-12-16T22:33:28.534Z",
+  "checkedAt": "2026-12-16T22:33:28.534Z",
   "windowDays": 28,
-  "articlesChecked": 22,
+  "articlesChecked": 23,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
   "rssArticleCandidates": 55,
   "publisherSourcesConfigured": 33,
-  "linksFound": 33,
-  "newEmbedsVerified": 17,
+  "linksFound": 7,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -18,6 +18,28 @@
   "curatedRejected": 0,
   "curatedPublisherLinked": 0,
   "posts": [
+    {
+      "type": "post",
+      "platform": "X",
+      "sport": "boxing",
+      "name": "Naoya Inoue",
+      "role": "fighter",
+      "handle": "@naoyainoue_410",
+      "fighterTier": "champion",
+      "nativeEmbed": true,
+      "originalDateUnverified": false,
+      "postedAt": "2026-12-16T07:00:30.184Z",
+      "sourceLinkedAt": "2026-12-16T15:44:43.000Z",
+      "discoveredAt": "2026-12-16T22:33:28.534Z",
+      "sourcePublisher": "Boxing News",
+      "evidenceUrl": "https://boxingnewsonline.net/news/inoue-looks-to-confirm-march-opponent/",
+      "summary": "Original social post linked in Boxing News coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 72,
+      "url": "https://x.com/naoyainoue_410/status/2133094901596467574"
+    },
     {
       "type": "post",
       "platform": "Instagram",
@@ -2334,25 +2356,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/p/DPYpMM_EYJL/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-12-06T17:00:14+00:00",
-      "discoveredAt": "2026-12-06T18:11:31.459Z",
-      "sourcePublisher": "ONE Championship",
-      "evidenceUrl": "https://www.onefc.com/news/i-will-be-the-one-wang-junguang-ready-to-dethrone-jonathan-di-bella-at-the-inner-circle-42/",
-      "summary": "Original social post linked in ONE Championship coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/reel/Dejp09Xk9UR/"
     }
   ],
   "seenOriginals": [
@@ -4795,6 +4798,10 @@
     {
       "url": "https://www.instagram.com/p/DeA6NfQTCtF/",
       "firstSeen": "2026-12-16T14:55:45.244Z"
+    },
+    {
+      "url": "https://x.com/naoyainoue_410/status/2133094901596467574",
+      "firstSeen": "2026-12-16T22:33:28.534Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
