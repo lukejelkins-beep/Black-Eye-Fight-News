@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-17T20:14:36.423Z",
-  "checkedAt": "2026-12-17T20:14:36.423Z",
+  "attemptedAt": "2026-12-17T23:41:18.303Z",
+  "checkedAt": "2026-12-17T23:41:18.303Z",
   "windowDays": 28,
-  "articlesChecked": 25,
+  "articlesChecked": 21,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
   "rssArticleCandidates": 54,
   "publisherSourcesConfigured": 33,
-  "linksFound": 16,
-  "newEmbedsVerified": 0,
+  "linksFound": 18,
+  "newEmbedsVerified": 2,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -18,6 +18,46 @@
   "curatedRejected": 0,
   "curatedPublisherLinked": 0,
   "posts": [
+    {
+      "type": "post",
+      "platform": "X",
+      "sport": "mma",
+      "name": "PFL",
+      "role": "promoter",
+      "handle": "@PFLMMA",
+      "nativeEmbed": true,
+      "originalDateUnverified": false,
+      "postedAt": "2026-12-16T11:39:08.081Z",
+      "sourceLinkedAt": "2026-12-17T20:52:54+00:00",
+      "discoveredAt": "2026-12-17T23:41:18.303Z",
+      "sourcePublisher": "Sherdog",
+      "evidenceUrl": "https://www.sherdog.com/news/news/Boris-Mbarga-Atangana-eyes-finish-as-Bryan-Battle-seeks-a-statement-at-PFL-Lyon-204051",
+      "summary": "Original social post linked in Sherdog coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 55,
+      "url": "https://x.com/PFLMMA/status/2133165021538431403"
+    },
+    {
+      "type": "post",
+      "platform": "Instagram",
+      "sport": "mma",
+      "name": "Original Instagram post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-12-17T21:21:13+00:00",
+      "discoveredAt": "2026-12-17T23:41:18.303Z",
+      "sourcePublisher": "ONE Championship",
+      "evidenceUrl": "https://www.onefc.com/news/one-championship-star-liam-harrisons-life-story-to-hit-the-big-screen-in-the-hitman/",
+      "summary": "Original social post linked in ONE Championship coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://www.instagram.com/p/DgvLf7wDau2/"
+    },
     {
       "type": "post",
       "platform": "Instagram",
@@ -2320,44 +2360,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/p/Dfs-jJqCsPc/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-12-07T01:18:04+00:00",
-      "discoveredAt": "2026-12-07T03:02:12.315Z",
-      "sourcePublisher": "ONE Championship",
-      "evidenceUrl": "https://www.onefc.com/news/ready-for-revenge-johan-ghazali-eager-to-turn-the-tables-on-johan-estupinan-at-the-inner-circle-42/",
-      "summary": "Original social post linked in ONE Championship coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/p/DgMQuqavSCy/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-12-07T00:12:27+00:00",
-      "discoveredAt": "2026-12-07T04:18:25.203Z",
-      "sourcePublisher": "Sherdog",
-      "evidenceUrl": "https://www.sherdog.com/news/news/Islam-Dulatov-battled-severe-blood-infection-before-UFC-return-203884",
-      "summary": "Original social post linked in Sherdog coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/p/DgnG_8HoSWT/"
     }
   ],
   "seenOriginals": [
@@ -4840,6 +4842,14 @@
     {
       "url": "https://www.instagram.com/reel/DYo-R_cD6z7/",
       "firstSeen": "2026-12-17T15:51:34.810Z"
+    },
+    {
+      "url": "https://x.com/PFLMMA/status/2133165021538431403",
+      "firstSeen": "2026-12-17T23:41:18.303Z"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgvLf7wDau2/",
+      "firstSeen": "2026-12-17T23:41:18.303Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
