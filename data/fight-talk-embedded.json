@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-18T20:09:04.993Z",
-  "checkedAt": "2026-12-18T20:09:04.993Z",
+  "attemptedAt": "2026-12-18T23:44:36.697Z",
+  "checkedAt": "2026-12-18T23:44:36.697Z",
   "windowDays": 28,
-  "articlesChecked": 25,
+  "articlesChecked": 23,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
-  "rssArticleCandidates": 46,
+  "rssArticleCandidates": 45,
   "publisherSourcesConfigured": 33,
-  "linksFound": 20,
-  "newEmbedsVerified": 5,
+  "linksFound": 22,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -18,6 +18,27 @@
   "curatedRejected": 0,
   "curatedPublisherLinked": 0,
   "posts": [
+    {
+      "type": "post",
+      "platform": "X",
+      "sport": "boxing",
+      "name": "DAZN Boxing",
+      "role": "media",
+      "handle": "@DAZNBoxing",
+      "nativeEmbed": true,
+      "originalDateUnverified": false,
+      "postedAt": "2026-12-15T00:00:00.438Z",
+      "sourceLinkedAt": "2026-12-18T22:23:08.000Z",
+      "discoveredAt": "2026-12-18T23:44:36.697Z",
+      "sourcePublisher": "Boxing News",
+      "evidenceUrl": "https://boxingnewsonline.net/news/haney-on-one-fighter-better-than-him/",
+      "summary": "Original social post linked in Boxing News coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://x.com/DAZNBoxing/status/2132626692506067344"
+    },
     {
       "type": "post",
       "platform": "Instagram",
@@ -2337,25 +2358,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/DaIPl_hAsMR/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-12-08T01:43:59+00:00",
-      "discoveredAt": "2026-12-08T03:28:55.852Z",
-      "sourcePublisher": "ONE Championship",
-      "evidenceUrl": "https://www.onefc.com/features/3-reasons-why-johan-estupinan-is-one-of-the-most-exciting-strikers-in-the-flyweight-division/",
-      "summary": "Original social post linked in ONE Championship coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/reel/DFNhoNrO7RV/"
     }
   ],
   "seenOriginals": [
@@ -4886,6 +4888,10 @@
     {
       "url": "https://www.instagram.com/reel/DhDprvyuALy/",
       "firstSeen": "2026-12-18T20:09:04.993Z"
+    },
+    {
+      "url": "https://x.com/DAZNBoxing/status/2132626692506067344",
+      "firstSeen": "2026-12-18T23:44:36.697Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
