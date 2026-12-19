@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-19T02:44:36.103Z",
-  "checkedAt": "2026-12-19T02:44:36.103Z",
+  "attemptedAt": "2026-12-19T08:41:55.197Z",
+  "checkedAt": "2026-12-19T08:41:55.197Z",
   "windowDays": 28,
-  "articlesChecked": 25,
+  "articlesChecked": 27,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 1,
   "rssArticleCandidates": 15,
   "publisherSourcesConfigured": 32,
-  "linksFound": 17,
-  "newEmbedsVerified": 2,
+  "linksFound": 21,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -657,6 +657,25 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/DW-j5QeDq8S/"
+    },
+    {
+      "type": "post",
+      "platform": "Instagram",
+      "sport": "mma",
+      "name": "Original Instagram post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-12-16T04:37:39+00:00",
+      "discoveredAt": "2026-12-19T08:41:55.197Z",
+      "sourcePublisher": "Sherdog",
+      "evidenceUrl": "https://www.sherdog.com/news/news/Jon-Jones-labels-Alex-Pereira-a-class-example-for-other-UFC-fighters-204027",
+      "summary": "Original social post linked in Sherdog coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://www.instagram.com/reel/Dg9EmtOteZA/"
     },
     {
       "type": "post",
@@ -2341,27 +2360,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/DgqHymhvTXn/"
-    },
-    {
-      "type": "post",
-      "platform": "X",
-      "sport": "mma",
-      "name": "MMA Junkie",
-      "role": "media",
-      "handle": "@MMAJunkie",
-      "nativeEmbed": true,
-      "originalDateUnverified": false,
-      "postedAt": "2026-12-07T21:39:47.446Z",
-      "sourceLinkedAt": "2026-12-08T04:40:43+00:00",
-      "discoveredAt": "2026-12-08T14:51:51.337Z",
-      "sourcePublisher": "Sherdog",
-      "evidenceUrl": "https://www.sherdog.com/news/news/Diego-Lopes-says-hell-share-BMF-belt-with-Alessandro-Costa-if-he-wins-203907",
-      "summary": "Original social post linked in Sherdog coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://x.com/MMAJunkie/status/2130054690800865584"
     }
   ],
   "seenOriginals": [
@@ -4904,6 +4902,10 @@
     {
       "url": "https://x.com/PFLMMA/status/2133140326571442467",
       "firstSeen": "2026-12-19T02:44:36.103Z"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dg9EmtOteZA/",
+      "firstSeen": "2026-12-19T08:41:55.197Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
