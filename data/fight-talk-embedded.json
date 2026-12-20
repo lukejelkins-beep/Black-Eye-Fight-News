@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-20T16:18:25.435Z",
-  "checkedAt": "2026-12-20T16:18:25.435Z",
+  "attemptedAt": "2026-12-20T20:13:32.214Z",
+  "checkedAt": "2026-12-20T20:13:32.214Z",
   "windowDays": 28,
-  "articlesChecked": 25,
+  "articlesChecked": 24,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
-  "rssArticleCandidates": 41,
+  "rssArticleCandidates": 42,
   "publisherSourcesConfigured": 33,
   "linksFound": 20,
-  "newEmbedsVerified": 7,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -38,6 +38,25 @@
       "embedVerified": true,
       "linkPriority": 60,
       "url": "https://x.com/funkmasterMMA/status/2134609623004893391"
+    },
+    {
+      "type": "post",
+      "platform": "Instagram",
+      "sport": "mma",
+      "name": "Original Instagram post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-12-20T16:00:00+00:00",
+      "discoveredAt": "2026-12-20T20:13:32.214Z",
+      "sourcePublisher": "MMA Fighting",
+      "evidenceUrl": "https://www.mmafighting.com/boxing/527196/video-bodybuilder-breaks-down-in-tears-after-scoring-vicious-knockout",
+      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://www.instagram.com/p/DhHt8xXH2lH/"
     },
     {
       "type": "post",
@@ -2333,25 +2352,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/DR6QGYuDssR/"
-    },
-    {
-      "type": "post",
-      "platform": "Threads",
-      "sport": "mma",
-      "name": "Original Threads post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-12-09T01:07:39.434Z",
-      "discoveredAt": "2026-12-09T01:07:39.434Z",
-      "sourcePublisher": "UFC",
-      "evidenceUrl": "https://www.ufc.com/",
-      "summary": "Original social post linked in UFC coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 12,
-      "url": "https://www.threads.com/t/DgslLTUn64C/"
     }
   ],
   "seenOriginals": [
@@ -4962,6 +4962,10 @@
     {
       "url": "https://www.instagram.com/reel/DhI3lLngKYe/",
       "firstSeen": "2026-12-20T16:18:25.435Z"
+    },
+    {
+      "url": "https://www.instagram.com/p/DhHt8xXH2lH/",
+      "firstSeen": "2026-12-20T20:13:32.214Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
