@@ -3,13 +3,20 @@ name: Sumo banzuke release watch and basho archive
 # then check whether the next basho's banzuke has been published and, if so, save it to
 # data/sumo/banzuke-release. 1-5 Sumo API requests a day. Owner decision 2026-11-24: BEFN has the
 # provider's permission (docs/design/DECISIONS.md).
+# Around a release date in data/sumo/banzuke-release-dates.json (the day before to two days after,
+# Japan time) it also checks every hour until the banzuke is saved: 1 request an hour, a few days a
+# basho. Once saved, it starts the Sumo live refresh so Rankings and profiles move to the new
+# banzuke straight away (owner, 20 Dec 2026).
 on:
   schedule:
     # 22:17 UTC = 07:17 Japan time, after the JSA's morning publication.
     - cron: '17 22 * * *'
+    # Hourly; the gate below skips it unless a banzuke is due and not yet saved.
+    - cron: '47 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: publish-sumo
   cancel-in-progress: false
@@ -26,9 +33,16 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+      - name: Decide whether to run
+        id: gate
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: node scripts/sumo-banzuke-watch-gate.mjs >> "$GITHUB_OUTPUT"
       - name: Check archive and banzuke rules
+        if: steps.gate.outputs.run == 'true'
         run: node --test tests/test-sumo-basho-archive.mjs tests/test-sumo-banzuke-changes.mjs
       - name: Save newly finished basho
+        if: steps.gate.outputs.run == 'true' && steps.gate.outputs.daily == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -37,16 +51,21 @@ jobs:
           next=$(printf '%04d%02d' "$y" "$m")
           node scripts/sumo-collect-basho-archive.mjs --from "$next" --to "$next"
       - name: Check for the next banzuke
+        if: steps.gate.outputs.run == 'true'
         run: node scripts/sumo-check-banzuke-release.mjs
       - name: Re-run archive checks on anything saved
+        if: steps.gate.outputs.run == 'true'
         run: node --test tests/test-sumo-basho-archive.mjs tests/test-sumo-banzuke-changes.mjs
       # The predictor's ratings and saved chances roll forward through any newly saved basho (offline,
       # no requests). The weights are refitted separately, by hand: docs/sumo-predictor.md.
       - name: Roll the bout predictor forward
+        if: steps.gate.outputs.run == 'true'
         run: |
           node scripts/sumo-build-model.mjs --update
           node --test tests/test-sumo-predict.mjs tests/test-sumo-analysis.mjs
       - name: Commit data to main
+        id: publish
+        if: steps.gate.outputs.run == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -56,6 +75,9 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new basho or banzuke"
             exit 0
+          fi
+          if git diff --cached --name-only | grep -qE '^data/sumo/banzuke-release/[0-9]{6}\.json$'; then
+            echo "new_banzuke=true" >> "$GITHUB_OUTPUT"
           fi
           git commit -m "Save new Sumo basho or published banzuke"
           for attempt in 1 2 3; do
@@ -72,3 +94,10 @@ jobs:
           done
           echo "Could not push without overwriting concurrent work" >&2
           exit 1
+      # Pushes made with this job's token start no other workflows, so start the Sumo rebuild here:
+      # it moves the roster, Rankings and profiles onto the new banzuke (sumo-basho-calendar.mjs).
+      - name: Rebuild Sumo on the new banzuke
+        if: steps.publish.outputs.new_banzuke == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/sumo-preview-live-refresh.yml/dispatches" -f ref=main
