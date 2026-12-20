@@ -7,12 +7,12 @@ import { mkdir, writeFile, rename } from 'node:fs/promises';
 import { createSumoClient, collectRoster, buildRikishiIndex, SUMO_API_BASE } from './sumo-api-source.mjs';
 import { readFile } from 'node:fs/promises';
 import { TRACKED_DIVISIONS, trackedBanzukeCohort, announcedTorikumiMatches } from '../assets/sumo-data.mjs';
-import { resolveBasho } from './sumo-basho-calendar.mjs';
+import { resolveBasho, publishedBanzuke } from './sumo-basho-calendar.mjs';
 
 const PICKS = ['Onosato', 'Wakatakakage', 'Nishikigi'];
 // The basho follows the calendar (second Sunday of Jan/Mar/May/Jul/Sep/Nov),
-// so this never needs editing between tournaments.
-const resolved = resolveBasho(new Date());
+// so this never needs editing between tournaments. A saved next banzuke moves it on early.
+const resolved = resolveBasho(new Date(), { published: publishedBanzuke() });
 const CURRENT_BASHO = resolved.id;
 const PREVIOUS_BASHO = resolved.previousBashoId;
 const capturedAt = new Date().toISOString();

@@ -114,11 +114,12 @@ for (const url of ['https://befn.test/data/live-results.json?t=123', 'https://ra
   listeners.fetch({ request: { method: 'GET', url, mode: 'cors' }, respondWith: () => { answered = true; } });
   assert.equal(answered, false, 'service worker leaves ' + url + ' to the network');
 }
-// The front end reads both copies with no-store and a one-minute bucket.
+// Live results keep both copies fresh every minute: a one-minute bucket and fresh (no-store with ?t=), while other
+// feeds revalidate (assets/feed-cache.js, 20 Dec 2026).
 const src = fs.readFileSync(path.join(__dirname, '..', 'assets/live-event.js'), 'utf8');
-assert.match(src, /newest\('data\/live-results\.json', validLive, \{ bucketMs: POLL_MS/);
+assert.match(src, /newest\('data\/live-results\.json', validLive, \{ bucketMs: POLL_MS, timeoutMs: 12000, fresh: true/);
 assert.equal(L.POLL_MS, 60000);
-assert.match(fs.readFileSync(path.join(__dirname, '..', 'assets/feed-cache.js'), 'utf8'), /cache: 'no-store'/);
+assert.match(fs.readFileSync(path.join(__dirname, '..', 'assets/feed-cache.js'), 'utf8'), /cache: fresh \? 'no-store' : 'no-cache'/);
 // Same window on both sides.
 assert.match(fs.readFileSync(path.join(__dirname, '..', 'scripts/refresh-live-results.py'), 'utf8'), /LIVE_AFTER_MAIN = dt\.timedelta\(hours=6\)/);
 assert.equal(L.AFTER_MAIN_MS, 6 * 3600 * 1000);
