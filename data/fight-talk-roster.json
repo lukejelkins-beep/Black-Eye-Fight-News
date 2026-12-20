@@ -1,5 +1,5 @@
 {
-  "revisedAt": "2026-12-19",
+  "revisedAt": "2026-12-20",
   "purpose": "Full combat-sports site champion, contender and prospect roster; null profiles mean no sufficiently supported account was found, not that an account does not exist.",
   "fighters": [
     {
@@ -1372,7 +1372,11 @@
       "sport": "mma",
       "tier": "champion",
       "profiles": {
-        "X": null,
+        "X": {
+          "username": "MAKHACHEVMMA",
+          "url": "https://x.com/MAKHACHEVMMA",
+          "identityBasis": "Wikidata P2002 for Islam Makhachev (Russian mixed martial artist (born 1991))"
+        },
         "Instagram": {
           "username": "islam_makhachev",
           "url": "https://www.instagram.com/islam_makhachev/",
@@ -3299,7 +3303,7 @@
     "total": 215,
     "tracked": 160,
     "missingBoth": 55,
-    "withX": 75,
+    "withX": 76,
     "withInstagram": 158,
     "withThreads": 42
   }
