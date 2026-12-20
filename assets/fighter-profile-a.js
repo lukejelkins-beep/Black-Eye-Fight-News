@@ -820,7 +820,12 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
  function load(){
   if(data.loading||typeof fetch!=="function")return data.loading||Promise.resolve();
   const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-  data.loading=Promise.all([get("data/results.json"),get("data/upcoming-cards.json"),get("data/ufc-cutout-register.json"),
+  // Results and upcoming cards come through the page's shared feed download (assets/feed-cache.js), the same copy the
+  // Results and Fights pages use, instead of a second download of each (results.json is 1.9 MB; speed, 20 Dec 2026).
+  const F=root.BEFNFeed;
+  const feed=(p,ok,o)=>F&&F.newest?F.newest(p,ok,o).catch(()=>null):get(p);
+  data.loading=Promise.all([feed("data/results.json",c=>Array.isArray(c.events)&&Array.isArray(c.results)&&!c.results.some(r=>r.fighters?.length!==2),{bucketMs:30000,timeoutMs:12000,stamp:()=>0}),
+   feed("data/upcoming-cards.json",c=>Array.isArray(c.events),{timeoutMs:14000,stamp:d=>Date.parse(d.lastCheckedAt||d.reviewedAt)||0}),get("data/ufc-cutout-register.json"),
    get("data/boxing-cutout-register.json"),get("data/mma-cutout-register.json"),get("data/ufc-fighter-countries.json"),get("data/ufc-fighter-gyms.json"),root.BEFNCutoutStd?root.BEFNCutoutStd.load():null,get("data/ufc-action-photo-register.json"),get("data/boxing/careers/index.json"),get("data/boxing/punch-stats-index.json")]).then(([r,u,c1,c2,c3,cc,gg,,ap,ci,pi])=>{
    data.careerIndex=ci&&ci.schema===1&&ci.boxers||null;
    data.punchIndex=pi&&pi.schema===1&&pi.boxers||null;

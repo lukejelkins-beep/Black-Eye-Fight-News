@@ -124,6 +124,30 @@ export function referencedDataFiles(root = ROOT) {
   return [...found].sort();
 }
 
+/* Speed (owner, 20 Dec 2026: "lagging when I try to load pages"). Most data files in the repo are pretty-printed
+ * for readable diffs, which makes the biggest ones up to twice the size a phone has to parse (the post-fight totals
+ * are 6.8 MB as stored, 3.9 MB without the indentation). The published copy of every data file of MIN_MINIFY_BYTES
+ * or more is rewritten without whitespace: the same values in the same order, so every reader sees the same data.
+ * A file that does not parse is copied as it is. Returns the number of files rewritten and the bytes saved. */
+export const MIN_MINIFY_BYTES = 64 * 1024;
+export function minifyData(out) {
+  let files = 0, saved = 0;
+  const dir = join(out, 'data');
+  if (!existsSync(dir)) return { files, saved };
+  for (const file of walk(dir)) {
+    if (!file.endsWith('.json')) continue;
+    const size = statSync(file).size;
+    if (size < MIN_MINIFY_BYTES) continue;
+    const text = readFileSync(file, 'utf8');
+    let compact;
+    try { compact = JSON.stringify(JSON.parse(text)); } catch { continue; }
+    if (compact.length >= text.length) continue;
+    writeFileSync(file, compact + '\n');
+    files++; saved += size - statSync(file).size;
+  }
+  return { files, saved };
+}
+
 /* Fewer stylesheet requests (speed, 28 Nov 2026). In the published index.html, each unbroken run of
  * <link rel="stylesheet" href="assets/....css"> (only scripts between them, no inline <style>) is joined, in page
  * order, into one assets/site.<hash>.css that takes the run's first link's place. Inline <style> blocks sit between
@@ -210,12 +234,13 @@ export function build(root = ROOT, out = OUT, revision = null, { analytics = tru
     data.push(ref);
   }
 
+  const minified = minifyData(out);
   const styles = bundleStyles(out);
   if (!missing.length) {
     writeFileSync(join(out, MANIFEST_PATH), JSON.stringify(buildReleaseManifest(out, revision)) + '\n');
   }
   const bytes = walk(out).reduce((sum, file) => sum + statSync(file).size, 0);
-  return { out: relative(root, out) || '.', files: copied, analyticsPages, data, generated, dataDirs, missing, optionalMissing, styles, megabytes: +(bytes / 1048576).toFixed(1) };
+  return { out: relative(root, out) || '.', files: copied, analyticsPages, data, generated, dataDirs, missing, optionalMissing, styles, minified, megabytes: +(bytes / 1048576).toFixed(1) };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -230,6 +255,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const report = build(ROOT, OUT, revision);
   console.log(`Built ${report.out}: ${report.files.length} root items, ${report.data.length} data files, ` +
     `${report.dataDirs.length} data folders, ${report.megabytes} MB` + (report.styles.length ? `, ${report.styles.length} stylesheet bundles` : '') +
+    (report.minified && report.minified.files ? `, ${report.minified.files} data files minified (-${(report.minified.saved / 1048576).toFixed(1)} MB)` : '') +
     (report.analyticsPages.length ? `, Google Analytics on ${report.analyticsPages.length} pages` : ''));
   for (const [ref, g] of Object.entries(report.generated)) {
     console.log(`Generated ${ref}: ${g.count} fighters` + (g.dropped.length ? `, ${g.dropped.length} rows dropped` : ''));

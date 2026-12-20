@@ -2151,9 +2151,21 @@
   node.replaceWith(frag);
   return true;
  }
+ // Speed (20 Dec 2026): linking names needs the basic-profile data (results, cut-out registers, countries, gyms,
+ // action photos: about 200 KB over the wire, 3 MB to parse). It loads once the page has finished loading and the
+ // phone is idle, so it no longer competes with the news and cards on screen. Opening a profile or a snapshot
+ // still loads it straight away (PA.load() elsewhere), and names are linked as soon as it arrives.
+ let profileLinksAsked=false;
+ function loadProfileLinksLater(PA){
+  if(profileLinksAsked)return;
+  profileLinksAsked=true;
+  const go=()=>{const run=()=>PA.load?.()?.then?.(scheduleLinkNames);
+   typeof requestIdleCallback==="function"?requestIdleCallback(run,{timeout:3000}):setTimeout(run,1500);};
+  document.readyState==="complete"?go():window.addEventListener("load",go,{once:true});
+ }
  function linkNames(root){
   const scope=root&&root.querySelectorAll?root:document;
-  const PA=window.BEFNProfileA;if(PA&&!PA._data?.loaded)PA.load?.()?.then?.(scheduleLinkNames);
+  const PA=window.BEFNProfileA;if(PA&&!PA._data?.loaded)loadProfileLinksLater(PA);
   for(const el of scope.querySelectorAll(NAME_SELECTORS)){
    if(el.closest("a,button,[data-fighter]")||el.querySelector(":scope > a.befn-name-link"))continue;
    let ctx=null;
