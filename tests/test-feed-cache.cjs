@@ -25,6 +25,24 @@ const vm = require("node:vm");
   await F.local("data/ufcalendar-card-enhancements.json"); await F.local("data/ufcalendar-card-enhancements.json");
   assert.equal(seen.filter(u => u.includes("card-enhancements")).length, 1, "a site-only file is downloaded once per hour");
 
+  // 1b. Re-opens (20 Dec 2026): feeds are asked for at their plain address with cache 'no-cache' (the server answers
+  // "not modified" when the phone's copy is current); a caller passing fresh keeps the per-minute ?t= and no-store.
+  const asks = [];
+  const ctx2 = { fetch: async (url, opts) => { asks.push([url, opts.cache]); return { ok: true, json: async () => ({ updatedAt: "2026-12-20T00:00:00Z" }) }; },
+    AbortSignal: { timeout: () => undefined }, Date, Promise, Map, Math };
+  ctx2.window = ctx2; ctx2.globalThis = ctx2;
+  vm.createContext(ctx2);
+  vm.runInContext(fs.readFileSync("assets/feed-cache.js", "utf8"), ctx2);
+  await ctx2.BEFNFeed.newest("data/news-live.json");
+  await ctx2.BEFNFeed.local("data/removed-bout-reasons.json");
+  await ctx2.BEFNFeed.newest("data/live-results.json", null, { bucketMs: 60000, fresh: true });
+  const plain = asks.filter(([u]) => !u.includes("live-results"));
+  assert.equal(plain.length, 3);
+  for (const [u, c] of plain) { assert.ok(!u.includes("?"), u + " has no cache-busting query"); assert.equal(c, "no-cache"); }
+  const live = asks.filter(([u]) => u.includes("live-results"));
+  assert.equal(live.length, 2);
+  for (const [u, c] of live) { assert.match(u, /live-results\.json\?t=\d+$/); assert.equal(c, "no-store"); }
+
   // 2. fighter-insights.js on a page with no profile: no request for the two large profile-only files.
   const asked = [];
   const listeners = new Map();

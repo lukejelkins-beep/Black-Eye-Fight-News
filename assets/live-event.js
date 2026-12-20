@@ -214,7 +214,7 @@
   function loadLive() {
     const F = feed();
     if (!F) return Promise.resolve(st.live);
-    return F.newest('data/live-results.json', validLive, { bucketMs: POLL_MS, timeoutMs: 12000, stamp: d => Date.parse(d.updatedAt) || 0 })
+    return F.newest('data/live-results.json', validLive, { bucketMs: POLL_MS, timeoutMs: 12000, fresh: true, stamp: d => Date.parse(d.updatedAt) || 0 })
       .then(d => { if (d && (!st.live || (Date.parse(d.updatedAt) || 0) >= (Date.parse(st.live.updatedAt) || 0))) st.live = d; st.liveAt = Date.now(); return st.live; });
   }
   const liveId = () => { const p = String(location.hash || '').replace(/^#/, '').split('/'); if (p[0] !== 'fights' || p[1] !== 'live') return null; try { return decodeURIComponent(p.slice(2).join('/')); } catch (_) { return p.slice(2).join('/'); } };
