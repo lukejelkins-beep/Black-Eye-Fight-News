@@ -8,6 +8,7 @@ this file only says where each thing is. Last updated 2026-12-05.
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
+| Faster re-opens | Opening the app again reuses the news, results and cards already on the phone when unchanged instead of downloading them again (owner, 20 Dec); feeds can be up to 5 minutes later; live results stay every minute | Timed on a local build; no visual change. |
 | Banzuke release day | When the next banzuke is saved, Rankings and profiles move to it straight away (January's comes ~20 days before day 1, so they stayed on November for a week); hourly checks around each release date until it is saved | Owner decision card 20 Dec. Offline tests only; live run on the Jan 2027 banzuke not yet seen. |
 | Google Analytics | GA4 tag on every web page (not the app), switched on by putting the G- Measurement ID in `config/analytics.json`; privacy policy updated | Owner request 14 Dec, to measure a small paid ad test (return visitors, ad source). Blank ID adds nothing. |
 | Age and reach win shares | "History says" panel under the upcoming UFC tale of the tape: how often the older fighter has won in similar matchups (both ages within a year), big %, bout count and an age-gap chart; reach tile dropped (too weak, max 59%). 8,598 age bouts and 6,674 reach bouts since 1993 from the free UFCStats export (scripts/build-ufc-tape-edges.py, daily with the tape) | Owner request 14 Dec. Buckets under 100 bouts are hidden. Checked at 390 and 1280 px in headless Chrome. |
