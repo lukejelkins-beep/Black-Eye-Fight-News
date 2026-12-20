@@ -1,5 +1,7 @@
 # BEFN original X post alert pilot — staged, not active
 
+**Update (20 December 2026):** TwitterAPI.io stopped its API on 19 December 2026, so this TwitterAPI.io webhook pilot cannot be activated. It was not migrated: xdataapi.io, which the paid polling job now uses, has no webhook filter rules. The code and steps below are kept unchanged for reference.
+
 **Status (13 November 2026):** The initial 20-account webhook pilot is committed and its tests pass. **No TwitterAPI.io webhook rules have been created or activated.** The existing 90-minute paid X poll remains the current source, and the free social-link collectors continue.
 
 ## What it monitors

@@ -5,8 +5,8 @@
  * Exactly one HTTP GET is made, with no retry or pagination. The caller
  * must store the reserved ledger in GitHub before invoking "collect".
  *
- * The API key is read ONLY from GitHub Actions secret
- * TWITTERAPI_IO_API_KEY, never printed or written to the repository.
+ * The xdataapi.io API key is read ONLY from GitHub Actions secret
+ * XDATAAPI_API_KEY, never printed or written to the repository.
  */
 import fs from 'node:fs';
 import {X_POLICY,accountGroups,priorityNames,priorityGroups,buildQuery,reservePlan,
@@ -16,7 +16,7 @@ const feedPath='data/fight-talk-x-api.json';
 const config=JSON.parse(fs.readFileSync('data/fight-talk-sources.json','utf8'));
 const read=(p,fallback)=>{try{return JSON.parse(fs.readFileSync(p,'utf8'))}catch{return fallback}};
 const write=(p,obj)=>fs.writeFileSync(p,JSON.stringify(obj,null,2)+'\n');
-const key=String(process.env.TWITTERAPI_IO_API_KEY||'').trim();
+const key=String(process.env.XDATAAPI_API_KEY||'').trim();
 const cmd=process.argv[2];
 const now=Date.now(),checkedAt=new Date(now).toISOString();
 const budget=read(budgetPath,{});
@@ -54,29 +54,25 @@ if(!group||group.length!==p.handles?.length||
 // Build a multi-author search. This checks up to eight PUBLIC tracked accounts
 // per request, instead of paying for one timeline lookup per account.
 const query=buildQuery(group,now);
-const url='https://api.twitterapi.io/twitter/tweet/advanced_search?'+new URLSearchParams({
- query,queryType:'Latest'
+const url='https://api.xdataapi.io/v1/tweets/search?'+new URLSearchParams({
+ q:query,product:'Latest',count:String(X_POLICY.maxTweetsPerSearchPage)
 });
 let returnedCount=0,parsedPosts=[],apiError=null,pause=false;
 try{
  const response=await fetch(url,{
   method:'GET',
-  headers:{'X-API-Key':key,'Accept':'application/json'},
+  headers:{'x-api-key':key,'Accept':'application/json'},
   signal:AbortSignal.timeout(20000)
  });
  if(!response.ok){
   // Do not print response body or headers. They might contain account details.
   const status=response.status;
   pause=[401,402,403].includes(status);
-  throw Error('TwitterAPI.io returned HTTP '+status);
+  throw Error('xdataapi.io returned HTTP '+status);
  }
  const body=await response.json();
- if(body?.status==='error'){
-  pause=true;
-  throw Error('TwitterAPI.io returned an account or plan error');
- }
- if(!Array.isArray(body?.tweets))throw Error('TwitterAPI.io response lacks tweets array');
- returnedCount=body.tweets.length;
+ if(!Array.isArray(body?.data))throw Error('xdataapi.io response lacks data array');
+ returnedCount=body.data.length;
  parsedPosts=normalizeTweets(body,group,now);
 }catch(e){
  apiError=String(e?.message||e).slice(0,130);
@@ -92,7 +88,7 @@ if(apiError){
   status:pause?'paused':'unavailable',
   message:pause?'X provider disabled for protection; inspect GitHub Actions and prepaid balance.':
    'X API temporarily unavailable; existing public posts retained.',
-  lastErrorCode:apiError.startsWith('TwitterAPI.io returned HTTP ')?apiError:'Provider response unavailable',
+  lastErrorCode:apiError.startsWith('xdataapi.io returned HTTP ')?apiError:'Provider response unavailable',
   paidXApiCalls:(original.paidXApiCalls||0)+1,
   budgetMonth:next.month,estimatedReservedUsd:next.reservedMicroUsd/1e6,
   posts:mergeXFeed(original,[],now)});

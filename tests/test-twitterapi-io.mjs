@@ -42,21 +42,23 @@ assert.equal(reservePlan(ledger,config,Date.parse('2026-12-01T09:00:00Z'),true).
  'Monthly reset preserves the next account group');
 const stamp=now-3600000;
 const snow=((BigInt(stamp)-1288834974657n)<<22n|123n).toString();
-const date=new Date(stamp).toUTCString().replace(' GMT',' +0000');
+const date=new Date(stamp).toISOString().replace('.000Z','Z');
 const author=group[0];
-const sample={id:snow,createdAt:date,author:{userName:author.username},text:'Major UFC title fight confirmed after training camp',likeCount:45,retweetCount:3,replyCount:8};
-const posts=normalizeTweets({tweets:[sample,{...sample,id:((BigInt(stamp+1)-1288834974657n)<<22n|123n).toString(),author:{userName:'ImposterAccount'}},
- {...sample,id:((BigInt(stamp+2)-1288834974657n)<<22n|123n).toString(),retweeted_tweet:{id:'1'}},
- {...sample,id:((BigInt(stamp+3)-1288834974657n)<<22n|123n).toString(),isReply:true}]},group,now);
+const sample={id:snow,created_at:date,author:{handle:author.username},text:'Major UFC title fight confirmed after training camp',likes:45,retweets:3,replies:8};
+const posts=normalizeTweets({data:[sample,{...sample,id:((BigInt(stamp+1)-1288834974657n)<<22n|123n).toString(),author:{handle:'ImposterAccount'}},
+ {...sample,id:((BigInt(stamp+2)-1288834974657n)<<22n|123n).toString(),is_retweet:true,retweeted_tweet:{id:'1'}},
+ {...sample,id:((BigInt(stamp+3)-1288834974657n)<<22n|123n).toString(),is_reply:true}]},group,now);
 assert.equal(posts.length,1,'Only correctly identified original author posts may publish');
 assert.equal(posts[0].role,author.role);
 assert(posts[0].url.startsWith('https://x.com/'+author.username+'/status/'));
 assert.equal(posts[0].engagement.likes,45);
-assert.throws(()=>normalizeTweets({tweets:new Array(21).fill(sample)},group,now),/more than/);
+assert.equal(posts[0].engagement.comments,8);
+assert.equal(posts[0].sourceProvider,'xdataapi.io');
+assert.throws(()=>normalizeTweets({data:new Array(21).fill(sample)},group,now),/more than/);
 assert.equal(mergeXFeed({posts:[]},posts,now).length,1);
 assert.equal(mergeXFeed({posts},posts,now).length,1,'Dedupe canonical X URLs');
 assert.equal(mergeXFeed({posts},[],now+29*86400_000).length,0,'Archive expiration');
 assert.equal(X_POLICY.monthlyUsdLimit,2);
 assert(X_POLICY.internalMonthlyReserveMicroUsd<2_000_000);
 assert(X_POLICY.maxReservedMicroUsdPerRequest>=3000);
-console.log('TwitterAPI.io: tracked original author groups, conservative spend reservations, identity verification, deduplication and expiry passed.');
+console.log('xdataapi.io: tracked original author groups, conservative spend reservations, identity verification, deduplication and expiry passed.');

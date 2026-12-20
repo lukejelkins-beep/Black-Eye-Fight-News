@@ -1,4 +1,4 @@
-name: Collect original X posts with TwitterAPI.io (US$2 budget)
+name: Collect original X posts with xdataapi.io (US$2 budget)
 on:
   # 16 paid searches per day at most: one every 90 minutes.
   # A 31-day month of full 20-post pages costs about US$1.488.
@@ -48,7 +48,7 @@ jobs:
       - name: Reserve budget on GitHub main before any paid call
         id: reserve
         env:
-          TWITTERAPI_IO_API_KEY: ${{ secrets.TWITTERAPI_IO_API_KEY || secrets.WITTERAPI_IO_API_KEY }}
+          XDATAAPI_API_KEY: ${{ secrets.XDATAAPI_API_KEY }}
         run: |
           set -eu
           git config user.name 'github-actions[bot]'
@@ -75,7 +75,7 @@ jobs:
       - name: Collect one original X search page (no retries)
         if: steps.reserve.outputs.go == 'true'
         env:
-          TWITTERAPI_IO_API_KEY: ${{ secrets.TWITTERAPI_IO_API_KEY || secrets.WITTERAPI_IO_API_KEY }}
+          XDATAAPI_API_KEY: ${{ secrets.XDATAAPI_API_KEY }}
         run: |
           set -eu
           node scripts/refresh-twitterapi-io.mjs collect
@@ -91,7 +91,7 @@ jobs:
               echo 'Original X cache already current.'
               exit 0
             fi
-            git commit -m 'Cache verified X originals and record TwitterAPI.io spend reservation'
+            git commit -m 'Cache verified X originals and record xdataapi.io spend reservation'
             if git push origin HEAD:main; then
               exit 0
             fi
