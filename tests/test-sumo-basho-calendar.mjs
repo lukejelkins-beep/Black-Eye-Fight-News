@@ -34,3 +34,15 @@ test('Tokyo date, not UTC, decides the day', () => {
   assert.equal(resolveBasho(new Date('2026-11-07T16:00:00Z')).day, 1);
   assert.equal(resolveBasho(new Date('2026-11-07T14:00:00Z')).phase, 'pre');
 });
+
+test('a saved next banzuke moves the preview on before the 13-day window', () => {
+  const now = new Date('2026-12-21T05:00:00Z');
+  assert.deepEqual([resolveBasho(now).id, resolveBasho(now).phase], ['202611', 'between']);
+  const early = resolveBasho(now, { published: ['202701'] });
+  assert.deepEqual([early.id, early.phase, early.previousBashoId, early.day], ['202701', 'pre', '202611', null]);
+  // An older or unrelated release changes nothing
+  assert.equal(resolveBasho(now, { published: ['202611', '202703'] }).id, '202611');
+  // Inside the usual windows the release list has no effect
+  assert.equal(resolveBasho(new Date('2027-01-01T05:00:00Z'), { published: ['202701'] }).phase, 'pre');
+  assert.equal(resolveBasho(new Date('2026-11-17T05:00:00Z'), { published: ['202701'] }).phase, 'live');
+});
