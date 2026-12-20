@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-20T05:05:00.186Z",
-  "checkedAt": "2026-12-20T05:05:00.186Z",
+  "attemptedAt": "2026-12-20T10:52:11.498Z",
+  "checkedAt": "2026-12-20T10:52:11.498Z",
   "updatedAt": "2026-12-19T17:04:00.928508Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 3,
+  "sourcesChecked": 4,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 3,
+      "checked": 4,
       "failed": 0,
-      "configured": 3,
-      "message": "3 of 3 scheduled sources checked."
+      "configured": 4,
+      "message": "4 of 4 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 18,
+      "configured": 27,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 53,
+      "configured": 41,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 0,
+      "configured": 2,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -53,20 +53,21 @@
   "threadsStatus": "Original public Threads links discovered from trusted fight coverage; no account-level Meta API or OAuth required.",
   "failures": [],
   "rollingScan": {
-    "directoryEntries": 451,
+    "directoryEntries": 452,
     "scheduledEntries": 84,
-    "batchIndex": 1,
+    "batchIndex": 2,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 53,
-      "X": 18,
-      "Bluesky": 3,
-      "Threads": 10
+      "Threads": 10,
+      "Instagram": 41,
+      "X": 27,
+      "Bluesky": 4,
+      "Reddit": 2
     },
-    "directlyChecked": 3,
+    "directlyChecked": 4,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
@@ -903,11 +904,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:f76vbneie4u7bnnaokjno7i2",
       "engagement": {
-        "likes": 16,
+        "likes": 18,
         "comments": 4,
-        "shares": 5
+        "shares": 6
       },
-      "engagementCheckedAt": "2026-12-19T07:01:56.979Z",
+      "engagementCheckedAt": "2026-12-20T10:52:11.498Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -2227,7 +2228,7 @@
         "comments": 5,
         "shares": 10
       },
-      "engagementCheckedAt": "2026-12-19T07:01:56.979Z",
+      "engagementCheckedAt": "2026-12-20T10:52:11.498Z",
       "topic": "Original source post · claims may need confirmation"
     }
   ],
