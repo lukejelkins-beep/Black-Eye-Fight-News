@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { bashoRange, slimBanzuke, checkBasho, DIVISIONS } from '../scripts/sumo-collect-basho-archive.mjs';
+import { novemberDetails } from './sumo-november-fixture.mjs';
 
 const DIR = new URL('../data/sumo/basho-archive/', import.meta.url);
 const read = f => JSON.parse(readFileSync(new URL(f, DIR), 'utf8'));
@@ -51,9 +52,9 @@ test('saved archive: two years of tournaments, each consistent and source-labell
   }
 });
 
-test('November 2026 in the archive matches the saved live snapshot', () => {
+test('November 2026 in the archive matches the saved November live snapshot', () => {
   const a = read('202611.json');
-  const p = JSON.parse(readFileSync(new URL('../data/sumo/preview-details.json', import.meta.url), 'utf8'));
+  const p = novemberDetails();
   const old = new Map();
   for (const div of Object.values(p.banzuke)) for (const s of ['east', 'west']) for (const r of div.data[s]) old.set(r.rikishiID, r.wins + '-' + r.losses);
   let compared = 0;

@@ -58,6 +58,11 @@ jobs:
           python scripts/sumo-portrait-intake.py | tee /tmp/intake.json
           if grep -q '"blocked"' /tmp/intake.json; then echo "::warning::JSA site refused the portrait intake; nothing changed for the remaining wrestlers"; fi
           if grep -q '"review": \[{' /tmp/intake.json; then echo "::warning::Some portraits need a manual identity check; see data/sumo/portrait-intake-status.json"; fi
+          # Head-to-head board crops for any approved portrait that has none yet (the new wrestlers'
+          # portraits from this run). Existing crops are left as they are.
+          python -m pip install --quiet opencv-python-headless==4.10.0.84
+          missing=$(python -c "import json; a=json.load(open('data/sumo/approved-photos.json'))['bySourceId']; h=json.load(open('data/sumo/heads.json')); done=set(h['bySourceId'])|set(h.get('excluded',{})); print(' '.join(k for k,v in a.items() if v.get('approved') and k not in done))")
+          if [ -n "$missing" ]; then python scripts/sumo-build-heads.py $missing; fi
       - name: Commit only portrait files
         id: commit
         if: steps.ready.outputs.run == 'true'
@@ -66,7 +71,7 @@ jobs:
           set -euo pipefail
           git config user.name "BEFN Sumo portrait intake"
           git config user.email "sumo-preview@users.noreply.github.com"
-          git add assets/sumo-photos/ data/sumo/approved-photos.json data/sumo/cutouts.json data/sumo/portrait-intake-status.json
+          git add assets/sumo-photos/ data/sumo/approved-photos.json data/sumo/cutouts.json data/sumo/heads.json data/sumo/portrait-intake-status.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           # Only a status-file change (rotation cursor) is committed quietly, without a redeploy.
           if git diff --cached --name-only | grep -qv 'portrait-intake-status.json'; then echo "photos=true" >> "$GITHUB_OUTPUT"; fi

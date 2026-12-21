@@ -85,3 +85,23 @@ test('readiness follows the roster size instead of a fixed 190', () => {
   t.cohortSize = 190;
   assert.throws(() => validateSumoPreviewReadiness(t, files.roster), /inconsistent or out of date/);
 });
+
+test('a shikona change on the roster carries into the division cache under the same source id', () => {
+  const files = fresh();
+  const w = files.roster.rikishi[0];
+  const stats = JSON.stringify(files.divisions.bySourceId[w.sourceId].stats);
+  files.divisions.bySourceId[w.sourceId].shikonaEn = 'Old Name';
+  applyOnboarding(files, [], files.trusted.rosterSyncedAt);
+  assert.equal(files.divisions.bySourceId[w.sourceId].shikonaEn, w.shikonaEn);
+  assert.equal(JSON.stringify(files.divisions.bySourceId[w.sourceId].stats), stats, 'only the name changes');
+});
+
+test('career point totals are recounted over every graph after onboarding', () => {
+  const files = fresh();
+  files.career.datedWeightPoints = 0;
+  files.career.rankedBashoPoints = 0;
+  applyOnboarding(files, [], files.trusted.rosterSyncedAt);
+  const graphs = Object.values(files.career.bySourceId);
+  assert.equal(files.career.datedWeightPoints, graphs.reduce((n, g) => n + g.weight.length, 0));
+  assert.equal(files.career.rankedBashoPoints, graphs.reduce((n, g) => n + g.rank.length, 0));
+});

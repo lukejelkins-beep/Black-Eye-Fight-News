@@ -16,26 +16,36 @@ const validBasho=v=>{
   ['01','03','05','07','09','11'].includes(s.slice(-2));
 };
 
-test('sumo: 190 API-trusted previews are not falsely called fully certified',()=>{
+// The cohort is the current tracked roster. It began as the 190 of November 2026 and rolls with each
+// banzuke: wrestlers who join are added as pending strict certification (scripts/sumo-onboard-rikishi.mjs).
+test('sumo: API-trusted previews are not falsely called fully certified',()=>{
  assert.equal(validateSumoPreviewReadiness(method,roster),true);
- assert.equal(method.strictCareerResultsCertified,182);
+ const rosterIds=new Set(roster.rikishi.map(w=>w.sourceId));
+ const pendingIds=new Set(method.strictCareerResultsPendingSourceIds.map(Number));
+ assert.ok([...pendingIds].every(id=>rosterIds.has(id)),'pending list holds only current roster wrestlers');
+ assert.equal(method.strictCareerResultsCertified,roster.count-pendingIds.size);
+ const legacy=method.legacyJsaSpotcheckReviewSourceIds.map(Number).sort((a,b)=>a-b);
+ assert.ok(legacy.every(id=>[16,82].includes(id)),'no new legacy spot-check reviews appear on their own');
  const flagged=roster.rikishi.filter(w=>wrestlerQuality(w,method)?.historicalReview).map(w=>w.sourceId).sort((a,b)=>a-b);
- assert.deepEqual(flagged,[16,82]);
+ assert.deepEqual(flagged,legacy);
  const pending=roster.rikishi.filter(w=>wrestlerQuality(w,method)?.careerResultsStatus.includes('incomplete'));
- assert.equal(pending.length,8);
+ assert.equal(pending.length,pendingIds.size);
  assert.equal(method.fullProfilesCertified,0);
  assert.equal(method.productionApproved,false);
 });
-test('sumo: complete source profiles, weight and rank timelines and opponent indices for all 190',()=>{
- assert.equal(roster.count,190);
+test('sumo: complete source profiles, weight and rank timelines and opponent indices for every tracked wrestler',()=>{
+ assert.equal(roster.count,roster.rikishi.length);
  assert.equal(brief.schemaVersion,1);
- assert.equal(brief.profileCount,190);
+ // Wrestlers who leave the roster keep their research entries (opponents still meet them in head to heads).
+ assert.equal(brief.profileCount,Object.keys(brief.profiles).length);
+ assert.ok(brief.profileCount>=roster.count);
  assert.equal(brief.certified,false);
- assert.equal(opponents.profileCount,190);
+ assert.equal(opponents.profileCount,Object.keys(opponents.profiles).length);
+ assert.ok(opponents.profileCount>=roster.count);
  assert.equal(opponents.certified,false);
- assert.equal(detail.cohortSize,190);
+ assert.equal(detail.cohortSize,roster.count);
  assert.equal(detail.certified,false);
- assert.equal(career.cohortSize,190);
+ assert.equal(career.cohortSize,roster.count);
  assert.equal(career.certified,false);
  const ids=new Set();
  for(const w of roster.rikishi){
@@ -62,7 +72,7 @@ test('sumo: complete source profiles, weight and rank timelines and opponent ind
   assert.ok(Number.isSafeInteger(b.careerLosses)&&b.careerLosses>=0,'career losses '+id);
   assert.ok(Array.isArray(o),'missing all-opponent index '+id);
  }
- assert.equal(ids.size,190);
+ assert.equal(ids.size,roster.count);
 });
 test('sumo: no full H2H is misleadingly called a separate JSA verification',()=>{
  assert.equal(detail.schemaVersion,1);
