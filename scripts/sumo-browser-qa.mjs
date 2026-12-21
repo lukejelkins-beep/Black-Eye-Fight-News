@@ -8,6 +8,8 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { recordSummary } from '../assets/sumo-data.mjs';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 
 const BASE = process.env.SUMO_QA_BASE || 'http://127.0.0.1:8765/sumo.html';
 const OUT = 'qa/sumo-previews';
@@ -15,6 +17,13 @@ const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'],
   ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
     ? {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH} : {}) });
 const failures = [];
+// The journeys below check a finished basho (champions, records, replay days). The live snapshot moves to the next
+// basho as soon as its banzuke is saved, so the page is served the frozen November 2026 snapshot (tests/fixtures; the
+// unit tests use the same one) with the live roster and research files. SUMO_QA_LIVE=1 serves the live snapshot.
+const fixture=name=>gunzipSync(readFileSync(new URL('../tests/fixtures/'+name, import.meta.url)));
+const NOVEMBER = process.env.SUMO_QA_LIVE ? null : {
+  'preview-details.json': fixture('sumo-preview-details-202611.json.gz')
+};
 const viewportResults = [];
 let screenshotCount=0;
 
@@ -26,6 +35,12 @@ async function open(page, route, ready) {
   await page.waitForSelector(ready,{timeout:25000});
   await page.waitForTimeout(175);
 }
+// The snapshot the page was served (page.request does not pass through the context route above).
+async function sumoJson(page,file){
+  if(NOVEMBER?.[file])return JSON.parse(NOVEMBER[file].toString('utf8'));
+  return (await page.request.get('http://127.0.0.1:8765/data/sumo/'+file)).json();
+}
+const snapshotDetails=page=>sumoJson(page,'preview-details.json');
 async function snap(page,name,{fullPage=true}={}){
   await page.screenshot({path:OUT+'/'+name+'.png',fullPage,animations:'disabled'});
   screenshotCount++;
@@ -33,6 +48,8 @@ async function snap(page,name,{fullPage=true}={}){
 async function testSite(viewport,isMobile,label,fullCohort=true) {
   const ctx = await browser.newContext({viewport,isMobile,hasTouch:isMobile,deviceScaleFactor:1,
     reducedMotion:'reduce',ignoreHTTPSErrors:true});
+  if(NOVEMBER)await ctx.route(/\/data\/sumo\/(preview-details)\.json(\?.*)?$/,route=>
+    route.fulfill({status:200,contentType:'application/json',body:NOVEMBER[new URL(route.request().url()).pathname.split('/').pop()]}));
   const page=await ctx.newPage();
   page.on('pageerror',err=>failures.push(label+': page JS exception: '+err.message));
 
@@ -40,12 +57,13 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
   const response=await page.request.get('http://127.0.0.1:8765/data/sumo/research-h2h-summary.json');
   assert.ok(response.ok(),'190-rikishi H2H research summary must be cached on preview branch');
   const research=await response.json();
-  const rosterResponse=await page.request.get('http://127.0.0.1:8765/data/sumo/rikishi-index.json');
-  assert.ok(rosterResponse.ok(),'Preview 190-rikishi index must be available');
-  const roster=await rosterResponse.json();
+  const roster=await sumoJson(page,'rikishi-index.json');
+  assert.ok(Array.isArray(roster?.rikishi),'Preview rikishi index must be available');
   assert.equal(roster.count,roster.rikishi.length,'Roster total matches unique cached wrestler entries');
    assert.equal(new Set(roster.rikishi.map(w=>w.sourceId)).size,roster.count,'Stable IDs are unique');
-  assert.equal(research.profileCount,roster.count,'Full tracked roster has corresponding research records');
+  // Former roster members keep their research entries, so the file can hold more profiles than the roster.
+  assert.ok(roster.rikishi.every(w=>research.profiles?.[w.sourceId]),'Full tracked roster has corresponding research records');
+  assert.equal(research.profileCount,Object.keys(research.profiles).length,'Research profile count matches its entries');
   assert.equal(research.certified,false,'Research cache must not imply JSA certification');
   // #home is the Sumo Overview (owner, 24 Nov 2026): the latest basho, "the basho in brief" (champions, gold stars,
   // sanyaku and movers as cards linking into the Basho review, which holds the detail: owner 28 Nov 2026, no repeats),
@@ -199,7 +217,7 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
   assert.equal(poster.country,'Japan','Country is readable plain text');
   assert.equal(poster.emojiInChips,false,'No flag emoji in the poster chips');
   assert.ok(poster.facts.some(f=>/Height\s*190 cm/.test(f)),'Poster shows source centimetres: '+JSON.stringify(poster.facts));
-  assert.ok(/\d+–\d+/.test(poster.stats)&&/CAREER WINS/i.test(poster.stats),'Poster shows a basho record and career wins: '+poster.stats);
+  assert.ok(/\d+–\d+.*BASHO/i.test(poster.stats)&&/\d+–\d+\s*CAREER W–L/i.test(poster.stats),'Poster shows a basho record and the career W–L: '+poster.stats);
   assertContains(profile,'Yokozuna','rank');
   assertContains(profile,'Winning techniques','techniques');
   assertContains(profile,'Results','canonical results');
@@ -547,10 +565,18 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
     'Every wrestler has a rank-change area, even when their prior banzuke rank is unavailable');
   const rankMovementCount=await page.locator('.sumo-rank-card .sumo-move').count();
   assert.equal(rankMovementCount,matchedMakuuchi,'Exactly one banzuke movement label per wrestler');
+  // Lower divisions: one card per banzuke entry whose identity is on the tracked roster, as for Makuuchi.
+  const matchedIn=division=>page.evaluate(async ({ids,division})=>{
+    const snapshot=await (await fetch('data/sumo/preview-details.json')).json();
+    const b=snapshot.banzuke?.[division]?.data,index=new Set(ids);
+    return [...(b?.east||[]),...(b?.west||[])].filter(row=>index.has(Number(row.rikishiID))).length;
+  },{ids:roster.rikishi.map(w=>w.sourceId),division});
   await page.locator('[data-banzuke-division="Juryo"]').click();
-  assert.equal(await page.locator('.sumo-rank-card').count(),28);
+  assert.equal(await page.locator('.sumo-rank-card').count(),await matchedIn('Juryo'));
   await page.locator('[data-banzuke-division="Makushita"]').click();
-  assert.equal(await page.locator('.sumo-rank-card').count(),120);
+  const makushitaCards=await page.locator('.sumo-rank-card').count();
+  assert.equal(makushitaCards,await matchedIn('Makushita'));
+  assert.ok(makushitaCards>=90,'Makushita list is not cut short: '+makushitaCards);
   await snap(page,label+'-banzuke',{fullPage:false});
 
   await open(page,'basho','.sumo-page-head');
@@ -628,7 +654,7 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
 
   // Dedicated daily face-offs use sourced pairings, two complete stat columns,
   // genuine latest-five kimarite and responsive image-first cards.
-  const rankSource=await (await page.request.get('http://127.0.0.1:8765/data/sumo/preview-details.json')).json();
+  const rankSource=await snapshotDetails(page);
   // Matchups are .bout-row items: both wrestlers (rank, country), this basho's record, career record, build
   // (height and weight), the verdict and a head-to-head link. (The old face-off cards with seven comparison rows,
   // flag backdrops and recent-meeting tiles no longer exist.)
@@ -642,7 +668,12 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
       [...new Set([...card.querySelectorAll('a[href^="#profile/"]')]
         .map(a=>Number(a.getAttribute('href').split('/')[1])))]));
     assert.ok(ranks.length>0,'Head-to-head rows exist for '+division);
-    assert.ok(ranks.every(pair=>pair.length===2),'Each row links exactly two wrestlers for '+division+': '+JSON.stringify(ranks.slice(0,3)));
+    // Both wrestlers link to profiles, except one who has since left the tracked roster (the frozen November
+    // snapshot is shown with the live roster): then only the day-1 opponent who is still tracked links.
+    const tracked=new Set(roster.rikishi.map(w=>Number(w.sourceId))),byId=new Map(rows.map(r=>[Number(r.rikishiID),r]));
+    const departedOpponent=id=>{const opp=Number(byId.get(id)?.record?.[0]?.opponentID);return opp>0&&!tracked.has(opp);};
+    assert.ok(ranks.every(pair=>pair.length===2||(pair.length===1&&departedOpponent(pair[0]))),
+      'Each row links both tracked wrestlers for '+division+': '+JSON.stringify(ranks.filter(p=>p.length!==2).slice(0,3)));
     const highs=ranks.map(pair=>Math.min(...pair.map(id=>positions.get(id)??99999)));
     assert.deepEqual(highs,[...highs].sort((a,b)=>a-b),'Matchups descend from top of '+division+' banzuke');
   };
@@ -916,7 +947,7 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
   const pairIds=await fixtureRow.evaluate(row=>[...new Set([...row.querySelectorAll('a[href^="#profile/"]')]
     .map(a=>Number(a.getAttribute('href').split('/')[1])))]);
   assert.equal(pairIds.length,2,'The fixture row links two wrestlers: '+JSON.stringify(pairIds));
-  const sourceDetails=await (await page.request.get('http://127.0.0.1:8765/data/sumo/preview-details.json')).json();
+  const sourceDetails=await snapshotDetails(page);
   const banzuke=[...sourceDetails.banzuke.Makuuchi.data.east,...sourceDetails.banzuke.Makuuchi.data.west];
   const currentFor=id=>{
     const row=banzuke.find(x=>Number(x.rikishiID)===id);
