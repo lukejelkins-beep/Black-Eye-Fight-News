@@ -9,15 +9,16 @@ const roster=load('data/sumo/rikishi-index.json');
 const source=load('data/sumo/division-stats.json');
 const details=load('data/sumo/preview-details.json');
 
-test('all 190 approved Sumo identities have source-listed division records (never fabricated 0-0)',()=>{
+test('every tracked Sumo identity has source-listed division records (never fabricated 0-0)',()=>{
   assert.equal(source.schemaVersion,1);
   assert.equal(source.source,'https://www.sumo-api.com/api');
   assert.equal(source.previewOnly,true);
   assert.equal(source.certified,false);
   assert.equal(source.cohortSize,roster.count);
-  assert.equal(roster.count,190);
-  assert.equal(Object.keys(source.bySourceId).length,190);
-  assert.equal(source.availableCount,190);
+  assert.equal(roster.count,roster.rikishi.length);
+  // Former roster members keep their cache entries; the counts cover the current roster.
+  assert.ok(Object.keys(source.bySourceId).length>=roster.count);
+  assert.equal(source.availableCount,roster.count);
   assert.equal(source.unavailableCount,0);
   for(const w of roster.rikishi){
     const cache=source.bySourceId[String(w.sourceId)];

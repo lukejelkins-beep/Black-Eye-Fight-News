@@ -5,8 +5,9 @@ import { completedDay, through, titleRace, dayHighlights, recap, asOfDay } from 
 import { renderLiveHome, dayByDay } from '../assets/sumo-live.mjs';
 import { asDetails } from '../assets/sumo-review-data.mjs';
 import { position, tierOf } from '../assets/sumo-home-data.mjs';
+import { novemberDetails } from './sumo-november-fixture.mjs';
 
-const details = JSON.parse(readFileSync(new URL('../data/sumo/preview-details.json', import.meta.url), 'utf8'));
+const details = novemberDetails();
 const archive = JSON.parse(readFileSync(new URL('../data/sumo/basho-archive/202611.json', import.meta.url), 'utf8'));
 const h = { e: s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), head: () => '', cutout: () => '', known: () => true };
 

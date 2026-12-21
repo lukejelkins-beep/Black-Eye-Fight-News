@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as H from '../assets/sumo-home-data.mjs';
 import { renderHome } from '../assets/sumo-home.mjs';
+import { novemberDetails } from './sumo-november-fixture.mjs';
 
 const j = f => JSON.parse(readFileSync(new URL('../data/sumo/' + f, import.meta.url), 'utf8'));
-const details = j('preview-details.json'), careerHistory = j('career-history.json'), roster = j('rikishi-index.json'), editorial = j('fun-facts-editorial.json');
+const details = novemberDetails(), careerHistory = j('career-history.json'), roster = j('rikishi-index.json'), editorial = j('fun-facts-editorial.json');
 const home = H.buildHome({ details, careerHistory, roster, editorial, now: new Date('2026-11-24T00:00:00Z') });
 
 test('rank helpers', () => {
