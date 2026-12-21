@@ -1007,7 +1007,7 @@ function posterHero(w,{r,wins,losses,careerPercent}){
       '<h1>'+e(w.shikonaEn)+'</h1>'+(w.shikonaJp?'<div class="jp">'+e(w.shikonaJp)+'</div>':'')+
       '<div class="sumo-poster-chips">'+chip(w.currentRank,'rank')+chip(peakLabel?'Peak · '+peakLabel:'','peak')+chip(country?.name,'country')+'</div>'+
       '<div class="sumo-poster-stats">'+(record?stat(record,bashoLabel(details().bashoId)+' basho'):'')+
-        (wins!==null?stat(String(wins),'Career wins'+(careerPercent!=='Not available'?' · '+careerPercent:'')):'')+'</div>'+
+        (wins!==null?(losses!==null?stat(wins+'–'+losses,'Career W–L'+(careerPercent!=='Not available'?' · '+careerPercent:'')):stat(String(wins),'Career wins')):'')+'</div>'+
     '</div><div>'+bout+(facts?'<div class="sumo-poster-facts">'+facts+'</div>':'')+'</div></div></section>';
 }
 function renderProfile(id) {

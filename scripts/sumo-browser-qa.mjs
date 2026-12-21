@@ -514,12 +514,12 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
   await page.waitForSelector('.sumo-rival',{timeout:25000});
   assert.ok(await page.locator('.sumo-rival').count()>0,'Unfeatured rikishi has complete opponent library');
   assert.equal(await page.locator('.sumo-signature h3').count(),0,'No speculative signature manoeuvres on unsourced profiles');
-  // The profile poster shows career wins and a win percentage (not a W–L pair). Career wins only grow, so
-  // check the totals recorded when these checks were written (206 and 677) as floors, not fixed values.
+  // The profile poster shows the career W–L record and a win percentage (owner, 21 Dec 2026). Career wins only
+  // grow, so check the totals recorded when these checks were written (206 and 677) as floors, not fixed values.
   const posterCareerWins=async()=>{
     const stats=await page.locator('.sumo-poster-stats').innerText();
-    const m=stats.replace(/\s+/g,' ').match(/(\d+) CAREER WINS · (\d+(?:\.\d+)?)%/i);
-    assert.ok(m,'Poster shows career wins and a win percentage: '+stats);
+    const m=stats.replace(/\s+/g,' ').match(/(\d+)–(\d+) CAREER W–L · (\d+(?:\.\d+)?)%/i);
+    assert.ok(m,'Poster shows the career W–L record and a win percentage: '+stats);
     return Number(m[1]);
   };
   await open(page,'profile/82','.sumo-poster');
