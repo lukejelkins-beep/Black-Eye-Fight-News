@@ -1,13 +1,14 @@
 /**
- * BEFN's optional read-only TwitterAPI.io collector.
+ * BEFN's optional read-only xdataapi.io collector (file name kept from the
+ * earlier TwitterAPI.io provider).
  * All paid requests MUST first reserve a pessimistic cost in a committed
  * GitHub budget ledger, and must be performed by one serialized workflow.
- * The provider's prepaid balance with auto-top-up off is the billing hard stop.
+ * The provider's prepaid credit balance is the billing hard stop.
  */
 export const X_POLICY=Object.freeze({
   monthlyUsdLimit:2,
   internalMonthlyReserveMicroUsd:1_800_000,
-  maxReservedMicroUsdPerRequest:3_400, // 20 tweets x 15 credits = US$0.003, plus buffer
+  maxReservedMicroUsdPerRequest:3_400, // 20 tweets x US$0.00015 = US$0.003, plus buffer
   maxTweetsPerSearchPage:20,
   minMinutesBetweenSearches:65,
   groupSize:8,
@@ -136,7 +137,7 @@ export function reservePlan(previous,config,nowMs,hasKey,priority=null){
 export function finalizeLedger(state,{result,at,reason}){
  if(!state?.pending)return state;
  const count=Math.max(0,Math.min(X_POLICY.maxTweetsPerSearchPage,Number(result?.returnedCount)||0));
- const actual= Math.max(150,count*150); // US$ per 1m = credits per tweet x 10 microUSD
+ const actual= Math.max(150,count*150); // conservative estimate: 150 microUSD a tweet, at least one tweet a call
  const completed=result?.ok===true;
  return {...state,pending:null,
   completed:(state.completed||0)+(completed?1:0),
@@ -146,17 +147,17 @@ export function finalizeLedger(state,{result,at,reason}){
   error:completed?null:(reason||'Provider unavailable; no request will be automatically retried')};
 }
 export function normalizeTweets(body,group,nowMs){
- if(!body||!Array.isArray(body.tweets))throw Error('Unexpected X search response structure');
- if(body.tweets.length>X_POLICY.maxTweetsPerSearchPage)throw Error('Provider returned more than the priced 20-post page; pausing integration');
+ if(!body||!Array.isArray(body.data))throw Error('Unexpected X search response structure');
+ if(body.data.length>X_POLICY.maxTweetsPerSearchPage)throw Error('Provider returned more than the priced 20-post page; pausing integration');
  const accounts=new Map(group.map(a=>[a.username.toLowerCase(),a]));
  const seen=new Set(),posts=[];
- for(const t of body.tweets){
-  const username=String(t?.author?.userName||t?.author?.username||'').replace(/^@/,'');
+ for(const t of body.data){
+  const username=String(t?.author?.handle||'').replace(/^@/,'');
   const account=accounts.get(username.toLowerCase());
   const id=String(t?.id||'');
   if(!account||!HANDLE.test(username)||!/^\d{10,25}$/.test(id)||seen.has(id))continue;
-  if(t.isReply||t.retweeted_tweet||t.retweetedTweet)continue;
-  const when=Date.parse(String(t.createdAt||''));
+  if(t.is_reply||t.is_retweet||t.retweeted_tweet)continue;
+  const when=Date.parse(String(t.created_at||''));
   if(!Number.isFinite(when)||when>nowMs+300_000||when<nowMs-X_POLICY.freshnessHours*3600_000)continue;
   const sourceStamp=Number((BigInt(id)>>22n)+1288834974657n);
   if(!Number.isFinite(sourceStamp)||Math.abs(sourceStamp-when)>5*60_000)continue;
@@ -164,7 +165,7 @@ export function normalizeTweets(body,group,nowMs){
   if(!quote||quote.length>15_000)continue;
   seen.add(id);
   const engagement={};
-  for(const [inKey,outKey] of [['likeCount','likes'],['replyCount','comments'],['retweetCount','shares']]){
+  for(const [inKey,outKey] of [['likes','likes'],['replies','comments'],['retweets','shares']]){
    const n=t[inKey];if(Number.isSafeInteger(n)&&n>=0)engagement[outKey]=n;
   }
   posts.push({type:'post',platform:'X',sport:account.sport,
@@ -173,8 +174,8 @@ export function normalizeTweets(body,group,nowMs){
    quote:quote.slice(0,2000),postedAt:new Date(when).toISOString(),
    url:'https://x.com/'+username+'/status/'+id,
    id,engagement,nativeEmbed:true,originalDateUnverified:false,
-   source:'TwitterAPI.io read-only original post lookup; matched pinned X username',
-   verifiedHandle:username,sourceProvider:'twitterapi.io'});
+   source:'xdataapi.io read-only original post lookup; matched pinned X username',
+   verifiedHandle:username,sourceProvider:'xdataapi.io'});
  }
  return posts;
 }

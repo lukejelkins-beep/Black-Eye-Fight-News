@@ -32,22 +32,22 @@ Each post link is normalised to an HTTPS canonical platform permalink and dedupl
 
 Do not use an article timestamp or homepage observation as proof of when the original Instagram/Threads post was published. The public interface says `Discovered in coverage` where the original post time is not available. The current 7-day Latest view and 28-day Highlights window operate on source-linked discovery dates where required. Old homepage links cannot re-enter the feed as newly posted items simply because they were rediscovered. The candidates are capped and rotated: five official homepages, eight recent articles and at most 22 additional articles per ten-minute run, with four page workers. The broader pool is covered over five completed runs, nominally 50 minutes.
 
-## Optional TwitterAPI.io original-post discovery — strict US$2 project limit
+## Optional xdataapi.io original-post discovery — strict US$2 project limit
 
 The existing official X API timeline reader in `scripts/fight-talk-platforms.mjs` remains fully disabled. Public-source X embeds are free and continue updating.
 
-A **separate**, read-only TwitterAPI.io worker is now installed:
-- `.github/workflows/refresh-twitterapi-io.yml`, with the GitHub repository **Actions secret** `TWITTERAPI_IO_API_KEY` (never put the key in website code or a file).
+A **separate**, read-only xdataapi.io worker is now installed. It used TwitterAPI.io until that API stopped on 19 December 2026; the file names are unchanged.
+- `.github/workflows/refresh-twitterapi-io.yml`, with the GitHub repository **Actions secret** `XDATAAPI_API_KEY` (never put the key in website code or a file). Get the key at https://xdataapi.io/dashboard. The old `TWITTERAPI_IO_API_KEY` secret is no longer read.
 - `scripts/twitterapi-io-core.mjs` provides source authentication, group rotation, strict pricing assumptions, deduplication and pure budgeting logic.
 - `scripts/refresh-twitterapi-io.mjs` first reserves the cost on GitHub `main`, then makes **one** API GET without retries or pagination. A reservation must be committed before the API is used.
 - `data/fight-talk-x-budget.json` is the persistent UTC-month request ledger; `data/fight-talk-x-api.json` is the independent public original X post cache. The client compares Render's copy with GitHub's newer copy and keeps original native X embeds.
 - The 140-account source watchlist is partitioned into approximately 18 groups of eight fighters, promoters, managers, media and meme pages. One group is queried every **90 minutes** (16 searches daily), so the full roster is covered on a roughly 27-hour rotation when scheduled jobs and API calls succeed.
-- The worker uses `/twitter/tweet/advanced_search` with a parenthesised OR of exact tracked author usernames and a recent-date filter. It accepts only matching public original-post authors, verified timestamps and original X links. It does not follow users, log into an account, repost or publish.
+- The worker uses `GET /v1/tweets/search` (`product=Latest`, `count=20`) with a parenthesised OR of exact tracked author usernames and a recent-date filter. It accepts only matching public original-post authors, verified timestamps and original X links. It does not follow users, log into an account, repost or publish.
 - Native X widgets render the real post, with a source link fallback. No fabricated captions or display dates.
 
-**Budget:** TwitterAPI.io's published pricing is US$0.00015 per returned tweet, a 15-credit minimum per request, typically 20 posts maximum per first search page. A full response is about US$0.003. The worker pessimistically reserves US$0.0034 before every call and stops reserving at US$1.80 per UTC month. At the scheduled maximum of 16 calls/day over a 31-day month, this reserves US$1.6864 and costs about US$1.488 at the currently published full-page rate. No automatic retries or pagination. Old/empty results can cost less, but all attempts consume a full budget reservation.
+**Budget:** xdataapi.io takes one credit per returned tweet and nothing for an empty page or a failed request. The ledger keeps its earlier, pessimistic estimate of US$0.00015 per returned tweet, at least one tweet per request, 20 posts maximum per search page: about US$0.003 for a full response. The worker pessimistically reserves US$0.0034 before every call and stops reserving at US$1.80 per UTC month. At the scheduled maximum of 16 calls/day over a 31-day month, this reserves US$1.6864 and estimates about US$1.488 for full pages. No automatic retries or pagination. Old/empty results can cost less, but all attempts consume a full budget reservation.
 
-**Critical:** the GitHub ledger is a software guard, **not a guaranteed provider billing cap**. Actual charging rules could change, and separate keys or workflows could spend outside this ledger. Keep only a small **prepaid balance** on TwitterAPI.io with **automatic top-ups disabled**, confirm your account settings yourself, and stop the workflow if prices change.
+**Critical:** the GitHub ledger is a software guard, **not a guaranteed provider billing cap**. Actual charging rules could change, and separate keys or workflows could spend outside this ledger. Keep only a small **prepaid credit balance** on xdataapi.io, confirm your account settings yourself, and stop the workflow if prices change. Search on xdataapi.io has its own rate limit; one call every 90 minutes stays far below it.
 
 **Activation state, 30 Nov 2026:** the public X cache showed connected and the saved ledger recorded completed requests. Check the current source-health summary for the last completed call and for pauses. The publisher-link collector also runs independently.
 
@@ -58,7 +58,7 @@ A **separate**, read-only TwitterAPI.io worker is now installed:
 - **Facebook and Reddit:** the underlying live collector is scheduled every 30 minutes, but automatic account-feed collection requires supported access and configured sources. Unconfigured/unauthorised sources cannot produce new posts simply by polling more often.
 - **Open Fight Talk webpage:** while the view is open, it refreshes every ten minutes and now compares the statically deployed Render JSON with the latest GitHub JSON for direct posts, publisher-linked embeds **and the optional X API feed**. The newer GitHub version wins; new embeds no longer require a manual Render deploy. A viewer can also reload the page.
 - GitHub Actions scheduled runs are **best-effort**, and external platforms may delay, rate-limit or block discovery. Collector cadence, source check time and browser polling are separate. The repository health workflow reports when saved checks or public feeds exceed their freshness targets.
-- The official X paid API remains disabled. Optional TwitterAPI.io read-only searches have separate 90-minute rotation and a conservative US$2 project budget. With no accessible API secret, these searches remain disabled and cost US$0.
+- The official X paid API remains disabled. Optional xdataapi.io read-only searches have separate 90-minute rotation and a conservative US$2 project budget. With no accessible API secret, these searches remain disabled and cost US$0.
 
 ## Source quality and priority
 
