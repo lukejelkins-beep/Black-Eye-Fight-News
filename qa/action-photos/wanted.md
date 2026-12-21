@@ -1,6 +1,6 @@
-# Fighters without an action photo or full-body cut-out (2026-12-14)
+# Fighters without an action photo or full-body cut-out (2026-12-21)
 
-700 fighters: 679 need an action photo, 698 need a full-body cut-out. 25 left out by qa/action-photos/skips.json.
+645 fighters: 627 need an action photo, 643 need a full-body cut-out. 45 left out by qa/action-photos/skips.json.
 
 ## Champions, ranked and on upcoming cards (0)
 
@@ -10,64 +10,9 @@
 
 - none
 
-## Rest of the roster (700)
+## Rest of the roster (645)
 
-- Chris Gutierrez (Bantamweight): needs fullbody
-- Cody Chovancek (Bantamweight): needs action and fullbody
-- Cody Garbrandt (Bantamweight): needs action and fullbody
-- Cody Gibson (Bantamweight): needs action and fullbody
-- Cody Haddon (Bantamweight): needs action and fullbody
-- Cody Stamann (Bantamweight): needs action and fullbody
-- Colby Thicknesse (Bantamweight): needs action and fullbody
-- Cortavious Romious (Bantamweight): needs action and fullbody
-- Cristian Quinonez (Bantamweight): needs action and fullbody
-- Da'Mon Blackshear (Bantamweight): needs action and fullbody
-- Dan Argueta (Bantamweight): needs action and fullbody
-- Daniel Marcos (Bantamweight): needs fullbody
-- Davey Grant (Bantamweight): needs action and fullbody
-- Ethyn Ewing (Bantamweight): needs action and fullbody
-- Farid Basharat (Bantamweight): needs fullbody
-- Fernie Garcia (Bantamweight): needs action and fullbody
-- Francesco Nuzzi (Bantamweight): needs action and fullbody
-- Garrett Armfield (Bantamweight): needs action and fullbody
-- Hecher Sosa (Bantamweight): needs action and fullbody
-- Hector Santiago (Bantamweight): needs action and fullbody
 - Heili Alateng (Bantamweight): needs action and fullbody
-- Henry Cejudo (Bantamweight): needs action and fullbody
-- Ilimbek Akylbek (Bantamweight): needs action and fullbody
-- Ilimbek Akylbek Uulu (Bantamweight): needs action and fullbody
-- Jake Hadley (Bantamweight): needs action and fullbody
-- Jakub Wiklacz (Bantamweight): needs action and fullbody
-- Jamie Siraj (Bantamweight): needs action and fullbody
-- Javid Basharat (Bantamweight): needs action and fullbody
-- Jean Matsumoto (Bantamweight): needs action and fullbody
-- Jesse Butler (Bantamweight): needs action and fullbody
-- John Castaneda (Bantamweight): needs action and fullbody
-- John Garza (Bantamweight): needs action and fullbody
-- John Yannis (Bantamweight): needs action and fullbody
-- Jonathan Martinez (Bantamweight): needs action and fullbody
-- Josias Musasa (Bantamweight): needs action and fullbody
-- Juan Díaz (Bantamweight): needs action and fullbody
-- Kai Asakura (Bantamweight): needs action and fullbody
-- Kleydson Rodrigues (Bantamweight): needs action and fullbody
-- Kris Moutinho (Bantamweight): needs action and fullbody
-- Kyler Phillips (Bantamweight): needs action and fullbody
-- Kyung Ho Kang (Bantamweight): needs action and fullbody
-- Lawrence Lui (Bantamweight): needs action and fullbody
-- Louis Jourdain (Bantamweight): needs action and fullbody
-- Luan Lacerda (Bantamweight): needs action and fullbody
-- Mahammadali Osmanli (Bantamweight): needs action and fullbody
-- Malcolm Wellmaker (Bantamweight): needs action and fullbody
-- Mark Vologdin (Bantamweight): needs action and fullbody
-- Mehemmedeli Osmanli (Bantamweight): needs action and fullbody
-- Montel Jackson (Bantamweight): needs action and fullbody
-- Muin Gafurov (Bantamweight): needs action and fullbody
-- Nathan Fletcher (Bantamweight): needs action and fullbody
-- Otari Tanzilovi (Bantamweight): needs action and fullbody
-- Patchy Mix (Bantamweight): needs action and fullbody
-- Pavel Andrusca (Bantamweight): needs action and fullbody
-- Pedro Falcao (Bantamweight): needs action and fullbody
-- Pedro Munhoz (Bantamweight): needs action and fullbody
 - Quang Le (Bantamweight): needs action and fullbody
 - Rafael Estevam (Bantamweight): needs action and fullbody
 - Rani Yahya (Bantamweight): needs action and fullbody
@@ -723,20 +668,40 @@
 - Asaf Chopurov: 2026-12-14 automated run: nothing usable for action on the page
 - Baergeng Jieleyisi: 2026-12-14 automated run: nothing usable for action on the page
 - Borislav Nikolić: 2026-12-14 automated run: nothing usable for action on the page
-- Cameron Nelson: 2026-12-14 automated run: https://www.ufc.com/athlete/cameron-nelson: redirected or not this fighter
+- Cameron Nelson: 2026-12-21 automated run: https://www.ufc.com/athlete/cameron-nelson: redirected or not this fighter
 - Caolan Loughran: 2026-12-14 automated run: nothing usable for action on the page
 - Carlos Vera: 2026-12-14 automated run: nothing usable for action on the page
 - ChangHo Lee: 2026-12-14 automated run: https://www.ufc.com/athlete/changho-lee: redirected or not this fighter
 - Charalampos Grigoriou: 2026-12-14 automated run: nothing usable for action on the page
 - Feng Xiaocan: 2026-12-14 automated run: nothing usable for action on the page
-- JooSang Yoo: 2026-12-14 automated run: nothing usable for action on the page
+- Francesco Nuzzi: 2026-12-21 automated run: nothing usable for action on the page
+- Hecher Sosa: 2026-12-21 automated run: nothing usable for action on the page
+- Hector Santiago: 2026-12-21 automated run: nothing usable for action on the page
+- Henry Cejudo: 2026-12-21 automated run: nothing usable for action on the page
+- Ilimbek Akylbek: 2026-12-21 automated run: nothing usable for action on the page
+- Ilimbek Akylbek Uulu: 2026-12-21 automated run: nothing usable for action on the page
+- Jakub Wiklacz: 2026-12-21 automated run: nothing usable for action on the page
+- Jean Matsumoto: 2026-12-21 automated run: nothing usable for action on the page
+- Jesse Butler: 2026-12-21 automated run: nothing usable for action on the page
+- John Garza: 2026-12-21 automated run: nothing usable for action on the page
+- John Yannis: 2026-12-21 automated run: nothing usable for action on the page
+- JooSang Yoo: 2026-12-21 automated run: nothing usable for action on the page
+- Josias Musasa: 2026-12-21 automated run: nothing usable for action on the page
 - José Souza: 2026-12-14 automated run: nothing usable for action on the page
 - Kiru Sahota: 2026-12-14 automated run: https://www.ufc.com/athlete/kiru-sahota: redirected or not this fighter
-- Louis Lee Scott: 2026-12-14 automated run: nothing usable for action on the page
+- Louis Lee Scott: 2026-12-21 automated run: nothing usable for action on the page
 - Lucas Fernando: 2026-12-14 automated run: nothing usable for action on the page
+- Mahammadali Osmanli: 2026-12-21 automated run: nothing usable for action on the page
 - Marcos Degli: 2026-12-08 automated run: nothing usable for action on the page
 - Marcus Almeida: 2026-12-14 automated run: https://www.ufc.com/athlete/marcus-almeida: redirected or not this fighter
-- Sean Clancy Jr.: 2026-12-14 automated run: nothing usable for action on the page
+- Mark Vologdin: 2026-12-21 automated run: nothing usable for action on the page
+- Mehemmedeli Osmanli: 2026-12-21 automated run: nothing usable for action on the page
+- Muin Gafurov: 2026-12-21 automated run: nothing usable for action on the page
+- Nathan Fletcher: 2026-12-21 automated run: nothing usable for action on the page
+- Patchy Mix: 2026-12-21 automated run: https://www.ufc.com/athlete/patchy-mix: redirected or not this fighter
+- Pavel Andrusca: 2026-12-21 automated run: nothing usable for action on the page
+- Pedro Falcao: 2026-12-21 automated run: nothing usable for action on the page
+- Sean Clancy Jr.: 2026-12-21 automated run: nothing usable for action on the page
 - Sean King: 2026-12-14 automated run: nothing usable for action on the page
 - Stephanie Luciano: 8 Dec 2026 hub run: no UFC.com athlete page
 - Waldo Cortes Acosta: 2026-12-08 automated run: https://www.ufc.com/athlete/waldo-cortes-acosta-2: redirected or not this fighter
