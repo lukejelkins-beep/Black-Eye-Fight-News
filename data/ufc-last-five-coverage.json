@@ -1,27 +1,27 @@
 {
   "schema": 1,
   "scope": "ufc",
-  "asOf": "2026-12-21",
-  "activityCutoff": "2025-06-21",
+  "asOf": "2026-12-22",
+  "activityCutoff": "2025-06-22",
   "activityMonths": 18,
   "eligibilityNote": "A qualifying fighter must have an official UFC bout as their latest known completed professional MMA appearance within the rolling period. Later professional MMA elsewhere, documented retirement, and confirmed UFC departure exclude; feeder fights do not qualify. Unknown rulesets or contract status require independent review.",
   "summary": {
-    "recentUfcActivityCandidates": 880,
+    "recentUfcActivityCandidates": 878,
     "excludedWithoutRecentOfficialUfc": 146,
     "excludedLaterNonUfcMma": 20,
     "excludedConfirmedRetired": 0,
     "excludedConfirmedUfcExit": 0,
     "excludedOfficialNotFighting": 0,
     "latestPromotionReviewRequired": 31,
-    "noKnownLaterMmaOrUnknown": 683,
-    "activeFighters": 714,
-    "withFiveKnown": 439,
-    "withFiveLinkedIds": 439,
-    "withThreeMeasured": 539,
+    "noKnownLaterMmaOrUnknown": 681,
+    "activeFighters": 712,
+    "withFiveKnown": 437,
+    "withFiveLinkedIds": 437,
+    "withThreeMeasured": 537,
     "withShortUfcTimelineReconciled": 0,
-    "withUfcHistoryLinkedAndMeasured": 376,
+    "withUfcHistoryLinkedAndMeasured": 374,
     "evidenceStages": {
-      "fiveLinkedMeasured": 376,
+      "fiveLinkedMeasured": 374,
       "fiveLinkedStatsGap": 63,
       "fiveUnlinked": 0,
       "shortLinkedMeasuredDepthConfirmed": 0,
@@ -33,7 +33,7 @@
     "needHistoryCheck": 275,
     "needStats": 104,
     "shiftedDateAliasesJoined": 334,
-    "uniqueKnownBoutIds": 1723
+    "uniqueKnownBoutIds": 1716
   },
   "eligibilityExcluded": [
     {
@@ -39913,130 +39913,6 @@
           "date": "2022-03-26",
           "opponent": "Askar Askarov",
           "boutId": "61435",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Jamahal Hill",
-      "slug": "jamahal-hill",
-      "lastUfcFight": "2025-06-21",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-06-21",
-          "opponent": "Khalil Rountree Jr.",
-          "boutId": "60271",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2025-01-18",
-          "opponent": "Jiri Prochazka",
-          "boutId": "60943",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-04-13",
-          "opponent": "Alex Pereira",
-          "boutId": "53787",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-01-21",
-          "opponent": "Glover Teixeira",
-          "boutId": "59715",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2022-08-06",
-          "opponent": "Thiago Santos",
-          "boutId": "59547",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Mohammed Usman",
-      "slug": "mohammed-usman",
-      "lastUfcFight": "2025-06-21",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-06-21",
-          "opponent": "Hamdy Abdelwahab",
-          "boutId": "60282",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-07-20",
-          "opponent": "Thomas Petersen",
-          "boutId": "65933",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-03-23",
-          "opponent": "Mick Parkin",
-          "boutId": "39004",
-          "method": "decision_unanimous",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-09-23",
-          "opponent": "Jake Collier",
-          "boutId": "60039",
-          "method": "decision_unanimous",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-04-22",
-          "opponent": "Junior Tafa",
-          "boutId": "61280",
           "method": "decision_unanimous",
           "outcome": "W",
           "origin": "ufc-bout-index",
