@@ -2,6 +2,16 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-23 — Boxing cards add themselves
+
+Owner, 23 Dec 2026: "Are there really no upcoming boxing fight cards?" The Boxing tab was empty because the refresher could only add bouts to boxing cards typed in by hand, and the last of those finished on 19 Dec.
+
+- **Automatic cards:** `scripts/boxing_schedule.py` lists cards from Dan Rafael's schedule (already read every three hours) up to 60 days out, when a broadcaster is named or a world title is at stake. Club shows and TBA opponents are left out. No start time, venue name or main-event label is claimed for them.
+- **They follow the schedule** until the day before the event (opponent, date, cancellation). A card typed in by hand always wins; delete `addedBy` to take one over.
+- **Typed in by hand, promoter-checked:** Paul v Doumbé, Ioka v Gaballo, Serrano v Falzon, Iwata v Santiago. Garner v Dickens (9 Jan) is off, Garner injured.
+- **Alarm:** the refresh health report flags a feed with no upcoming boxing cards.
+- Boxerbook is not used for this: its terms need an API key and on-screen credit, and rule out bulk copying.
+
 ## 2026-12-14 — Age and reach win shares on the tale of the tape
 
 Owner, 14 Dec 2026: "can we include some analysis about how often the person who is x amount of years older/younger and or has x amount more reach wins?" Built from data the site already uses (the free UFCStats export), no new source.
