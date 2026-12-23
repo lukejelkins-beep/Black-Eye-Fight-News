@@ -1,15 +1,15 @@
 {
-  "attemptedAt": "2026-12-22T21:31:23.603Z",
-  "checkedAt": "2026-12-22T21:31:23.603Z",
+  "attemptedAt": "2026-12-23T01:43:27.202Z",
+  "checkedAt": "2026-12-23T01:43:27.202Z",
   "windowDays": 28,
-  "articlesChecked": 22,
+  "articlesChecked": 28,
   "publisherFeedsChecked": 3,
-  "publisherFeedsFailed": 0,
-  "rssArticleCandidates": 42,
-  "publisherSourcesConfigured": 32,
-  "linksFound": 13,
-  "newEmbedsVerified": 4,
-  "newPublisherLinksDiscovered": 0,
+  "publisherFeedsFailed": 1,
+  "rssArticleCandidates": 15,
+  "publisherSourcesConfigured": 33,
+  "linksFound": 12,
+  "newEmbedsVerified": 0,
+  "newPublisherLinksDiscovered": 1,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
   "xApiEstimatedSpendUsd": 0,
@@ -131,6 +131,25 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/DXg8ux5juUB/"
+    },
+    {
+      "type": "post",
+      "platform": "Instagram",
+      "sport": "mma",
+      "name": "Original Instagram post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-12-22T14:00:00+00:00",
+      "discoveredAt": "2026-12-23T01:43:27.202Z",
+      "sourcePublisher": "MMA Fighting",
+      "evidenceUrl": "https://www.mmafighting.com/ufc/527489/matt-brown-disagrees-with-dana-white-on-conor-mcgregors-future-based-on-1-key-factor",
+      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Trusted publisher permalink (embed unconfirmed)",
+      "verification": "trusted-publisher-link",
+      "embedVerified": false,
+      "linkPriority": 10,
+      "url": "https://www.instagram.com/p/DhOyOrkCApT/"
     },
     {
       "type": "post",
@@ -2331,27 +2350,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://x.com/ringmagazine/status/2131531659933524008"
-    },
-    {
-      "type": "post",
-      "platform": "X",
-      "sport": "boxing",
-      "name": "The Ring",
-      "role": "media",
-      "handle": "@RingMagazine",
-      "nativeEmbed": true,
-      "originalDateUnverified": false,
-      "postedAt": "2026-12-11T22:43:53.588Z",
-      "sourceLinkedAt": "2026-12-12T02:52:47+00:00",
-      "discoveredAt": "2026-12-13T07:30:45.843Z",
-      "sourcePublisher": "MMA Fighting",
-      "evidenceUrl": "https://www.mmafighting.com/boxing/525795/tyson-fury-vs-anthony-joshua-full-fight-video-highlights-boxing",
-      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://x.com/ringmagazine/status/2131520374152007926"
     }
   ],
   "seenOriginals": [
@@ -5022,6 +5020,10 @@
     {
       "url": "https://www.instagram.com/reel/DhHbP4LuMkh/",
       "firstSeen": "2026-12-22T21:31:23.603Z"
+    },
+    {
+      "url": "https://www.instagram.com/p/DhOyOrkCApT/",
+      "firstSeen": "2026-12-23T01:43:27.202Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
