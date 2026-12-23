@@ -84,6 +84,13 @@ def age_results(payload, now):
     return f"{len(events)} enrolled live events, {sum(not x[1] for x in status)} late checks, {delayed} delayed feeds", all(x[1] for x in status) and not delayed
 
 
+def boxing_cards(payload, now):
+    """An empty Boxing tab went unnoticed on 19-23 Dec 2026: the feed itself was fresh."""
+    today = now.date().isoformat()
+    count = sum(e.get("sport") == "boxing" and e.get("date", "") >= today for e in payload.get("events", []))
+    return f"{count} upcoming boxing cards listed", count > 0
+
+
 def get_json(origin, file):
     request = Request(f"{origin}/data/{file}?befn_health={int(datetime.now(timezone.utc).timestamp())}",
                       headers={"Cache-Control": "no-cache", "User-Agent": "BEFN Refresh Health/1.0"})
@@ -134,6 +141,8 @@ def render(data, now, download, run_status=None):
             payload = payloads.get((origin, file))
             if payload is not None:
                 record(label, origin, compare_check(source_stamp, payload.get(field), now, minutes))
+    cards = json.loads((data / "upcoming-cards.json").read_text(encoding="utf8"))
+    record("Upcoming boxing cards", "GitHub source", boxing_cards(cards, now))
     results = json.loads((data / "results.json").read_text(encoding="utf8"))
     record("Event results", "GitHub source", age_results(results, now))
     for origin in ORIGINS:

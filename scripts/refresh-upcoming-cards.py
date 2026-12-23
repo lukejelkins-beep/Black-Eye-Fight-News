@@ -4,7 +4,7 @@ No guesses about opponents, weight divisions, undercard placement, or event date
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from html import unescape
 from html.parser import HTMLParser
 from http.client import IncompleteRead
@@ -15,9 +15,11 @@ import hashlib
 import json
 import re
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import boxing_schedule  # noqa: E402
 import one_schedule  # noqa: E402  (sibling module; works when loaded by path in tests)
 import espn_pfl_schedule  # noqa: E402
 import ksw_schedule  # noqa: E402
@@ -31,7 +33,7 @@ SPORTS = {"boxing"}
 MONTHS = "January February March April May June July August September October November December".split()
 MONTH_NUMBER = {m.lower(): i + 1 for i, m in enumerate(MONTHS)}
 ROUND_BOUT = re.compile(
-    r"^\s*([^,\n]{3,100}?)\s+vs\.?\s+([^,\n]{3,100}?),\s*(\d{1,2})\s+rounds?\b(?:,\s*(.*))?$",
+    r"^\s*([^,\n]{3,100}?)\s+vs\.?\s+([^,\n]{3,100}?),(?:\s*rematch,)?\s*(\d{1,2}(?:\s+or\s+\d{1,2})?)\s+rounds?\b(?:,\s*(.*))?$",
     re.IGNORECASE,
 )
 HEADING = re.compile(r"^(" + "|".join(MONTHS) + r")\s+(\d{1,2}):\s*(.{2,120})$", re.I)
@@ -94,11 +96,21 @@ def latest_schedule():
 
 
 def simplify(s):
-    return re.sub(r"[^a-z0-9]", "", str(s).casefold())
+    """Accents are folded so "Cédric Doumbé" and the schedule's "Cedric Doumbe" are one fighter."""
+    plain = unicodedata.normalize("NFKD", str(s))
+    plain = "".join(c for c in plain if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]", "", plain.casefold())
+
+
+def round_count(text):
+    """12 from "12"; None from "10 or 12", which is still undecided."""
+    return int(text) if text.isdigit() else None
 
 
 def weight_class(detail):
-    text = (detail or "").lower()
+    # The schedule is typed by hand ("junor featherweights"): a misspelt "junior" must not
+    # turn a super bantamweight bout into a featherweight one.
+    text = re.sub(r"\bjun[a-z]{0,4}r\b", "junior", (detail or "").lower())
     for key, output in [
         ("super middleweight", "Super Middleweight"),
         ("super welterweight", "Super Welterweight"),
@@ -111,6 +123,7 @@ def weight_class(detail):
         ("super bantamweight", "Super Bantamweight"),
         ("junior featherweight", "Super Bantamweight"),
         ("light flyweight", "Light Flyweight"),
+        ("junior flyweight", "Light Flyweight"),
         ("super flyweight", "Super Flyweight"),
         ("junior bantamweight", "Super Flyweight"),
         ("heavyweight", "Heavyweight"),
@@ -138,7 +151,7 @@ def parse_bout_lines(page):
     for line in p.lines:
         h = HEADING.match(line)
         if h:
-            current = (MONTH_NUMBER[h.group(1).lower()], int(h.group(2)), h.group(3).lower())
+            current = (MONTH_NUMBER[h.group(1).lower()], int(h.group(2)), h.group(3).strip())
             grouped.setdefault(current, [])
             continue
         if current is None or " vs" not in line.lower():
@@ -154,7 +167,7 @@ def parse_bout_lines(page):
             continue
         if len(left.split()) > 7 or len(right.split()) > 7:
             continue
-        grouped[current].append((left, right, int(rounds), detail or ""))
+        grouped[current].append((left, right, round_count(rounds), detail or ""))
     return grouped
 
 
@@ -162,10 +175,12 @@ def matching_block(event, sections):
     if event.get("sport") not in SPORTS:
         return []
     try:
-        y, month, day = (int(x) for x in event["date"].split("-"))
+        when = date.fromisoformat(event["date"])
     except (ValueError, KeyError):
         return []
-    if y != datetime.now(timezone.utc).year:
+    # The schedule prints no year. Its December page lists January cards, so a card counts as
+    # this one's when it is under a year away; the headline names below must match as well.
+    if abs((when - datetime.now(timezone.utc).date()).days) > 330:
         return []
     existing = event.get("bouts", [])
     if not existing or len(existing[0].get("fighters", [])) < 2:
@@ -176,7 +191,7 @@ def matching_block(event, sections):
         (simplify(event.get("title", "").split(" vs ")[0]), simplify(event.get("title", "").split(" vs ")[-1])),
     ]
     for (mm, dd, location), rows in sections.items():
-        if (mm, dd) != (month, day):
+        if (mm, dd) != (when.month, when.day):
             continue
         if any((simplify(a), simplify(b)) in aliases or (simplify(b), simplify(a)) in aliases for a, b, _, _ in rows):
             return rows
@@ -219,7 +234,7 @@ def merge_bouts(event, rows, source):
                 "section": "announced",
                 "fighters": [first, second],
                 "division": weight_class(detail),
-                "note": f"{rounds} rounds · Named in independent schedule; placement awaiting verification",
+                "note": (f"{rounds} rounds · " if rounds else "") + "Named in independent schedule; placement awaiting verification",
                 "source": source,
             })
         found += 1
@@ -399,7 +414,7 @@ def refresh_fightmag(event, now):
         m = ROUND_BOUT.match(clean)
         if m:
             a, b, rounds, detail = m.groups()
-            candidates.append((a.strip(), b.strip(), int(rounds), detail or ""))
+            candidates.append((a.strip(), b.strip(), round_count(rounds), detail or ""))
     first_pair = {simplify(n) for n in event["bouts"][0]["fighters"]}
     if not any({simplify(a), simplify(b)} == first_pair for a, b, *_ in candidates):
         raise ValueError("Published event headline not confirmed in schedule")
@@ -574,7 +589,9 @@ def main():
     data["lastAttemptAt"] = now
     valid = 0
     with ThreadPoolExecutor(max_workers=6) as pool:
-        for event_id, digest, ok, segments in pool.map(check_event, events):
+        # Automatic boxing cards all share the schedule page, which is read once below.
+        own_page = [e for e in events if not boxing_schedule.is_auto(e)]
+        for event_id, digest, ok, segments in pool.map(check_event, own_page):
             event = next(e for e in events if e["id"] == event_id)
             event["sourceAccessible"] = ok
             if ok:
@@ -593,6 +610,8 @@ def main():
         blocks = parse_bout_lines(webpage(schedule, cap=2_000_000))
         added = 0
         for event in events:
+            if boxing_schedule.is_auto(event):
+                continue
             bouts = matching_block(event, blocks)
             if bouts:
                 added += merge_bouts(event, bouts, schedule)
@@ -600,6 +619,11 @@ def main():
         data["scheduleSource"] = schedule
         data["scheduleLastCheckedAt"] = now
         print(f"Crosschecked schedule: {len(blocks)} venue/date sections, {added} additional named pairings")
+        today = datetime.now(timezone.utc).date()
+        cards = boxing_schedule.build_cards(blocks, schedule, now, today, weight_class)
+        boxing = boxing_schedule.sync(events, cards, today)
+        print(f"Boxing cards from the schedule: {len(cards)} listed, added {boxing['added']}, removed {boxing['removed']}"
+              + ("; far fewer cards than before, so nothing was removed" if boxing["held"] else ""))
     except Exception as exc:
         print(f"Independent schedule check failed ({type(exc).__name__}): retained previously verified bouts")
     for event in events:
@@ -658,12 +682,13 @@ def main():
                         f"(bouts {participants[key]} and {bout.get('id')})"
                     )
                 participants[key] = bout.get("id")
+    checked = [e for e in events if not boxing_schedule.is_auto(e)]
     if valid:
         data["lastCheckedAt"] = now
         data["lastSuccessfulAt"] = now
-    data["sourceChecks"] = {"accessible": valid, "total": len(events)}
+    data["sourceChecks"] = {"accessible": valid, "total": len(checked)}
     DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Upcoming cards checked: {valid}/{len(events)} source pages accessible at {now}")
+    print(f"Upcoming cards checked: {valid}/{len(checked)} source pages accessible at {now}")
 
 
 if __name__ == "__main__":
