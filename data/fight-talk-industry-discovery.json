@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-24T07:53:18.580Z",
+  "checkedAt": "2026-12-24T19:40:29.061Z",
   "sitesConfigured": 34,
-  "sitesChecked": 24,
-  "sitesFailed": 10,
+  "sitesChecked": 25,
+  "sitesFailed": 9,
   "added": 0,
   "discovered": [],
   "failures": [
@@ -12,6 +12,10 @@
     },
     {
       "name": "Invicta FC",
+      "reason": "HTTP 403"
+    },
+    {
+      "name": "BoxingScene",
       "reason": "HTTP 403"
     },
     {
@@ -35,16 +39,8 @@
       "reason": "HTTP 403"
     },
     {
-      "name": "BOXXER",
-      "reason": "HTTP 403"
-    },
-    {
       "name": "First Round Management",
       "reason": "Unexpected redirect"
-    },
-    {
-      "name": "BoxingScene",
-      "reason": "HTTP 403"
     }
   ],
   "conflicts": [
