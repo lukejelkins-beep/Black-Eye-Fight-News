@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-25T16:37:10.483Z",
-  "checkedAt": "2026-12-25T16:37:10.483Z",
+  "attemptedAt": "2026-12-25T21:38:37.706Z",
+  "checkedAt": "2026-12-25T21:38:37.706Z",
   "updatedAt": "2026-12-25T05:31:37.356Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 3,
+  "sourcesChecked": 4,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 3,
+      "checked": 4,
       "failed": 0,
-      "configured": 3,
-      "message": "3 of 3 scheduled sources checked."
+      "configured": 4,
+      "message": "4 of 4 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 19,
+      "configured": 27,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 52,
+      "configured": 41,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 0,
+      "configured": 2,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,18 +55,19 @@
   "rollingScan": {
     "directoryEntries": 455,
     "scheduledEntries": 84,
-    "batchIndex": 1,
+    "batchIndex": 2,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "X": 19,
-      "Instagram": 52,
-      "Bluesky": 3,
-      "Threads": 10
+      "Instagram": 41,
+      "Threads": 10,
+      "X": 27,
+      "Bluesky": 4,
+      "Reddit": 2
     },
-    "directlyChecked": 3,
+    "directlyChecked": 4,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
@@ -1339,7 +1340,7 @@
         "comments": 4,
         "shares": 6
       },
-      "engagementCheckedAt": "2026-12-24T08:53:56.120Z",
+      "engagementCheckedAt": "2026-12-25T21:38:37.706Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
