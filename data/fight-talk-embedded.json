@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-24T20:41:41.215Z",
-  "checkedAt": "2026-12-24T20:41:41.215Z",
+  "attemptedAt": "2026-12-25T00:52:27.394Z",
+  "checkedAt": "2026-12-25T00:52:27.394Z",
   "windowDays": 28,
-  "articlesChecked": 19,
+  "articlesChecked": 23,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
-  "rssArticleCandidates": 41,
+  "rssArticleCandidates": 42,
   "publisherSourcesConfigured": 32,
-  "linksFound": 8,
-  "newEmbedsVerified": 0,
+  "linksFound": 12,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -18,6 +18,25 @@
   "curatedRejected": 0,
   "curatedPublisherLinked": 0,
   "posts": [
+    {
+      "type": "post",
+      "platform": "Instagram",
+      "sport": "mma",
+      "name": "Original Instagram post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-12-23T21:02:00+00:00",
+      "discoveredAt": "2026-12-25T00:52:27.394Z",
+      "sourcePublisher": "MMA Junkie",
+      "evidenceUrl": "https://mmajunkie.usatoday.com/story/sports/boxing/2026/12/24/floyd-mayweather-fight-matty-floyd-bangkok/93371561007/",
+      "summary": "Original social post linked in MMA Junkie coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://www.instagram.com/p/DhOjjj5iMDX/"
+    },
     {
       "type": "post",
       "platform": "Instagram",
@@ -2315,27 +2334,6 @@
       "embedVerified": true,
       "linkPriority": 60,
       "url": "https://x.com/jakepaul/status/2131576544850292899"
-    },
-    {
-      "type": "post",
-      "platform": "X",
-      "sport": "boxing",
-      "name": "Jake Paul",
-      "role": "fighter",
-      "handle": "@jakepaul",
-      "nativeEmbed": true,
-      "originalDateUnverified": false,
-      "postedAt": "2026-12-12T03:23:01.758Z",
-      "sourceLinkedAt": "2026-12-12T03:36:24+00:00",
-      "discoveredAt": "2026-12-13T07:30:45.843Z",
-      "sourcePublisher": "MMA Fighting",
-      "evidenceUrl": "https://www.mmafighting.com/boxing/525887/200-million-hugging-contest-pros-react-to-anthony-joshua-decision-over-tyson-fury",
-      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 60,
-      "url": "https://x.com/jakepaul/status/2131590621068509571"
     }
   ],
   "seenOriginals": [
@@ -5050,6 +5048,10 @@
     {
       "url": "https://www.instagram.com/reel/DaEuteROFNn/",
       "firstSeen": "2026-12-24T01:17:31.272Z"
+    },
+    {
+      "url": "https://www.instagram.com/p/DhOjjj5iMDX/",
+      "firstSeen": "2026-12-25T00:52:27.394Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
