@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-26T13:49:13.397Z",
+  "checkedAt": "2026-12-26T22:29:34.432Z",
   "source": "Wikidata P2002/P2003/P11892 + official athlete structured links",
   "discoveredThisRun": 0,
   "promotersAdded": 0,
   "candidatesChecked": 0,
   "mode": "search",
   "wikiBatches": 0,
-  "searchChecked": 12,
+  "searchChecked": 10,
   "officialChecked": 50,
   "counts": {
     "total": 215,
@@ -16,10 +16,13 @@
     "withInstagram": 158,
     "withThreads": 45
   },
-  "rateLimited": false,
+  "rateLimited": true,
   "conflicts": [],
-  "errors": [],
-  "nextSearchOffset": 14,
-  "nextOfficialOffset": 44,
+  "errors": [
+    "Search Jalil Hackett: HTTP 429 www.wikidata.org",
+    "Wikidata ID lookup: HTTP 429 www.wikidata.org"
+  ],
+  "nextSearchOffset": 24,
+  "nextOfficialOffset": 39,
   "note": "Profile metadata discovery is not a social timeline feed. Original post collection still depends on public publisher-linked posts or permitted platform APIs. Missing names are not guessed."
 }
