@@ -1,13 +1,13 @@
 {
-  "attemptedAt": "2026-12-26T13:43:50.521Z",
-  "checkedAt": "2026-12-26T13:43:50.521Z",
+  "attemptedAt": "2026-12-26T18:28:34.925Z",
+  "checkedAt": "2026-12-26T18:28:34.925Z",
   "windowDays": 28,
-  "articlesChecked": 21,
+  "articlesChecked": 23,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
-  "rssArticleCandidates": 38,
-  "publisherSourcesConfigured": 32,
-  "linksFound": 20,
+  "rssArticleCandidates": 35,
+  "publisherSourcesConfigured": 33,
+  "linksFound": 55,
   "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
@@ -895,6 +895,25 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://x.com/DAZNBoxing/status/2136235138946093261"
+    },
+    {
+      "type": "post",
+      "platform": "Instagram",
+      "sport": "mma",
+      "name": "Original Instagram post",
+      "role": "media",
+      "nativeEmbed": true,
+      "originalDateUnverified": true,
+      "sourceLinkedAt": "2026-12-24T21:03:00+00:00",
+      "discoveredAt": "2026-12-26T18:28:34.925Z",
+      "sourcePublisher": "MMA Junkie",
+      "evidenceUrl": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/25/daniel-cormier-raf-never-had-anyone-like-islam-makhachev/93359128007/",
+      "summary": "Original social post linked in MMA Junkie coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://www.instagram.com/reel/DhG6wWBo2Gm/"
     },
     {
       "type": "post",
@@ -2307,25 +2326,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/DfbC0zhzDi7/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-12-16T10:50:00+00:00",
-      "discoveredAt": "2026-12-18T02:47:05.193Z",
-      "sourcePublisher": "MMA Junkie",
-      "evidenceUrl": "https://mmajunkie.usatoday.com/story/sports/ufc/2026/12/16/ufc-london-return-event-fight-card-announcement/93264420007/",
-      "summary": "Original social post linked in MMA Junkie coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/p/DhAqVl1hDxQ/"
     }
   ],
   "seenOriginals": [
@@ -5228,6 +5228,10 @@
     {
       "url": "https://www.instagram.com/p/DhXpNz7v-Lw/",
       "firstSeen": "2026-12-26T06:35:47.567Z"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DhG6wWBo2Gm/",
+      "firstSeen": "2026-12-26T18:28:34.925Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
