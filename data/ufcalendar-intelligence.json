@@ -543,7 +543,7 @@
       "id": "93366",
       "mainEvent": true,
       "org": "ufc",
-      "priority": 38.71,
+      "priority": 37.71,
       "titleFight": false
     },
     "93367": {
@@ -564,7 +564,7 @@
       "id": "93367",
       "mainEvent": false,
       "org": "ufc",
-      "priority": 3.71,
+      "priority": 2.71,
       "titleFight": false
     },
     "93444": {
@@ -585,7 +585,7 @@
       "id": "93444",
       "mainEvent": false,
       "org": "ufc",
-      "priority": 33.71,
+      "priority": 32.71,
       "titleFight": false
     },
     "93487": {
@@ -606,7 +606,7 @@
       "id": "93487",
       "mainEvent": false,
       "org": "ufc",
-      "priority": 3.71,
+      "priority": 2.71,
       "titleFight": false
     },
     "93557": {
@@ -1068,7 +1068,7 @@
       "id": "93848",
       "mainEvent": false,
       "org": "ufc",
-      "priority": 3.71,
+      "priority": 2.71,
       "titleFight": false
     },
     "93886": {
@@ -1152,7 +1152,7 @@
       "id": "94146",
       "mainEvent": false,
       "org": "ufc",
-      "priority": 3.71,
+      "priority": 2.71,
       "titleFight": false
     },
     "94147": {
@@ -1173,7 +1173,7 @@
       "id": "94147",
       "mainEvent": false,
       "org": "ufc",
-      "priority": 3.71,
+      "priority": 2.71,
       "titleFight": false
     },
     "94735": {
@@ -1194,7 +1194,7 @@
       "id": "94735",
       "mainEvent": false,
       "org": "ufc",
-      "priority": 33.71,
+      "priority": 32.71,
       "titleFight": false
     },
     "95547": {
@@ -1236,7 +1236,7 @@
       "id": "95548",
       "mainEvent": false,
       "org": "ufc",
-      "priority": 53.71,
+      "priority": 52.71,
       "titleFight": false
     },
     "95569": {
@@ -1257,7 +1257,7 @@
       "id": "95569",
       "mainEvent": false,
       "org": "ufc",
-      "priority": 3.71,
+      "priority": 2.71,
       "titleFight": false
     },
     "95584": {
@@ -1278,7 +1278,7 @@
       "id": "95584",
       "mainEvent": false,
       "org": "ufc",
-      "priority": 3.71,
+      "priority": 2.71,
       "titleFight": false
     },
     "95585": {
@@ -1299,11 +1299,65 @@
       "id": "95585",
       "mainEvent": false,
       "org": "ufc",
-      "priority": 33.71,
+      "priority": 32.71,
       "titleFight": false
     }
   },
   "comparisons": {
+    "angela-hill:shanelle-dyer": {
+      "a": {
+        "avg_control_time_sec": 126,
+        "avg_sig_strikes": 79.39,
+        "avg_takedowns": 0.74
+      },
+      "b": {
+        "avg_control_time_sec": 126,
+        "avg_sig_strikes": 81.86,
+        "avg_takedowns": 0.57
+      },
+      "commonOpponents": 0,
+      "fighterA": {
+        "id": 73,
+        "name": "Angela Hill",
+        "slug": "angela-hill"
+      },
+      "fighterB": {
+        "id": 512,
+        "name": "Shanelle Dyer",
+        "slug": "shanelle-dyer"
+      },
+      "headToHeadBouts": 1,
+      "note": "Comparison context; does not predict a winner.",
+      "observedOn": "2026-12-21",
+      "source": "UFCalendar"
+    },
+    "billy-elekana:lucas-fernando": {
+      "a": {
+        "avg_control_time_sec": 158,
+        "avg_sig_strikes": 22.83,
+        "avg_takedowns": 0.5
+      },
+      "b": {
+        "avg_control_time_sec": 175,
+        "avg_sig_strikes": 53.67,
+        "avg_takedowns": 1
+      },
+      "commonOpponents": 0,
+      "fighterA": {
+        "id": 84,
+        "name": "Billy Elekana",
+        "slug": "billy-elekana"
+      },
+      "fighterB": {
+        "id": 32124,
+        "name": "Lucas Fernando",
+        "slug": "lucas-fernando"
+      },
+      "headToHeadBouts": 1,
+      "note": "Comparison context; does not predict a winner.",
+      "observedOn": "2026-12-21",
+      "source": "UFCalendar"
+    },
     "charles-oliveira:diego-lopes": {
       "a": {
         "avg_control_time_sec": 162,
@@ -1329,6 +1383,33 @@
       "headToHeadBouts": 1,
       "note": "Comparison context; does not predict a winner.",
       "observedOn": "2026-12-14",
+      "source": "UFCalendar"
+    },
+    "chris-gutierrez:cody-haddon": {
+      "a": {
+        "avg_control_time_sec": 34,
+        "avg_sig_strikes": 56.56,
+        "avg_takedowns": 0.25
+      },
+      "b": {
+        "avg_control_time_sec": 189,
+        "avg_sig_strikes": 59,
+        "avg_takedowns": 2.25
+      },
+      "commonOpponents": 0,
+      "fighterA": {
+        "id": 191,
+        "name": "Chris Gutierrez",
+        "slug": "chris-gutierrez"
+      },
+      "fighterB": {
+        "id": 70,
+        "name": "Cody Haddon",
+        "slug": "cody-haddon"
+      },
+      "headToHeadBouts": 1,
+      "note": "Comparison context; does not predict a winner.",
+      "observedOn": "2026-12-21",
       "source": "UFCalendar"
     },
     "christopher-ewert:damian-pinas": {
@@ -1549,6 +1630,17 @@
     }
   },
   "divisions": {
+    "ufc:featherweight": {
+      "division": "featherweight",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rankedCount": 16,
+      "rankingDate": "2026-12-15",
+      "recentBouts": 15,
+      "rosterCount": 30,
+      "source": "UFCalendar",
+      "upcomingBouts": 9
+    },
     "ufc:flyweight": {
       "division": "flyweight",
       "observedOn": "2026-12-01",
@@ -1604,6 +1696,17 @@
       "source": "UFCalendar",
       "upcomingBouts": 8
     },
+    "ufc:womens-bantamweight": {
+      "division": "womens-bantamweight",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rankedCount": 16,
+      "rankingDate": "2026-12-15",
+      "recentBouts": 15,
+      "rosterCount": 30,
+      "source": "UFCalendar",
+      "upcomingBouts": 2
+    },
     "ufc:womens-strawweight": {
       "division": "womens-strawweight",
       "observedOn": "2026-12-14",
@@ -1646,6 +1749,16 @@
       "org": "ufc",
       "source": "UFCalendar",
       "totalBouts": 12
+    },
+    "3591": {
+      "completedBouts": 14,
+      "date": "2026-12-05",
+      "id": "3591",
+      "name": "UFC Fight Night: Adesanya vs Kopylov",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "source": "UFCalendar",
+      "totalBouts": 14
     }
   },
   "fights": {
@@ -3617,6 +3730,83 @@
       "roundsAvailable": 1,
       "source": "UFCalendar"
     },
+    "93367": {
+      "date": "2026-12-12",
+      "division": "heavyweight",
+      "event": "UFC 335: Oliveira vs Lopes",
+      "fightId": "93367",
+      "fighterA": {
+        "id": 101,
+        "name": "Alex Pereira",
+        "slug": "alex-pereira"
+      },
+      "fighterB": {
+        "id": 55,
+        "name": "Sergei Pavlovich",
+        "slug": "sergei-pavlovich"
+      },
+      "limitation": "Missing metrics are null; observed strikes do not determine official round winners.",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rounds": [
+        {
+          "a": {
+            "bodyStrikes": 1,
+            "controlSec": 0,
+            "headStrikes": 7,
+            "knockdowns": 0,
+            "legStrikes": 9,
+            "sigAbsorbed": 9,
+            "sigDifferential": 8,
+            "sigLanded": 17,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 1,
+            "controlSec": 0,
+            "headStrikes": 6,
+            "knockdowns": 0,
+            "legStrikes": 2,
+            "sigAbsorbed": 17,
+            "sigDifferential": -8,
+            "sigLanded": 9,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 1
+        },
+        {
+          "a": {
+            "bodyStrikes": 2,
+            "controlSec": 1,
+            "headStrikes": 6,
+            "knockdowns": 1,
+            "legStrikes": 3,
+            "sigAbsorbed": 16,
+            "sigDifferential": -5,
+            "sigLanded": 11,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 0,
+            "controlSec": 63,
+            "headStrikes": 15,
+            "knockdowns": 0,
+            "legStrikes": 1,
+            "sigAbsorbed": 11,
+            "sigDifferential": 5,
+            "sigLanded": 16,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 2
+        }
+      ],
+      "roundsAvailable": 2,
+      "source": "UFCalendar"
+    },
     "93444": {
       "date": "2026-12-12",
       "division": "flyweight",
@@ -3719,6 +3909,56 @@
         }
       ],
       "roundsAvailable": 3,
+      "source": "UFCalendar"
+    },
+    "93487": {
+      "date": "2026-12-12",
+      "division": "catchweight",
+      "event": "UFC 335: Oliveira vs Lopes",
+      "fightId": "93487",
+      "fighterA": {
+        "id": 34008,
+        "name": "Quentin Pasley",
+        "slug": "quentin-pasley"
+      },
+      "fighterB": {
+        "id": 322,
+        "name": "Junior Tafa",
+        "slug": "junior-tafa"
+      },
+      "limitation": "Missing metrics are null; observed strikes do not determine official round winners.",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rounds": [
+        {
+          "a": {
+            "bodyStrikes": 2,
+            "controlSec": 42,
+            "headStrikes": 5,
+            "knockdowns": 0,
+            "legStrikes": 14,
+            "sigAbsorbed": 13,
+            "sigDifferential": 8,
+            "sigLanded": 21,
+            "subAttempts": 0,
+            "takedowns": 2
+          },
+          "b": {
+            "bodyStrikes": 0,
+            "controlSec": 3,
+            "headStrikes": 9,
+            "knockdowns": 1,
+            "legStrikes": 4,
+            "sigAbsorbed": 21,
+            "sigDifferential": -8,
+            "sigLanded": 13,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 1
+        }
+      ],
+      "roundsAvailable": 1,
       "source": "UFCalendar"
     },
     "93557": {
@@ -4368,6 +4608,187 @@
       "roundsAvailable": 1,
       "source": "UFCalendar"
     },
+    "93764": {
+      "date": "2026-12-05",
+      "division": "welterweight",
+      "event": "UFC Fight Night: Adesanya vs Kopylov",
+      "fightId": "93764",
+      "fighterA": {
+        "id": 22100,
+        "name": "Levan Chokheli",
+        "slug": "levan-chokheli"
+      },
+      "fighterB": {
+        "id": 2869,
+        "name": "Islam Dulatov",
+        "slug": "islam-dulatov"
+      },
+      "limitation": "Missing metrics are null; observed strikes do not determine official round winners.",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rounds": [
+        {
+          "a": {
+            "bodyStrikes": 2,
+            "controlSec": 119,
+            "headStrikes": 11,
+            "knockdowns": 1,
+            "legStrikes": 7,
+            "sigAbsorbed": 12,
+            "sigDifferential": 8,
+            "sigLanded": 20,
+            "subAttempts": 0,
+            "takedowns": 1
+          },
+          "b": {
+            "bodyStrikes": 2,
+            "controlSec": 0,
+            "headStrikes": 10,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 20,
+            "sigDifferential": -8,
+            "sigLanded": 12,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 1
+        },
+        {
+          "a": {
+            "bodyStrikes": 2,
+            "controlSec": 56,
+            "headStrikes": 16,
+            "knockdowns": 0,
+            "legStrikes": 2,
+            "sigAbsorbed": 22,
+            "sigDifferential": -2,
+            "sigLanded": 20,
+            "subAttempts": 0,
+            "takedowns": 1
+          },
+          "b": {
+            "bodyStrikes": 4,
+            "controlSec": 0,
+            "headStrikes": 16,
+            "knockdowns": 0,
+            "legStrikes": 2,
+            "sigAbsorbed": 20,
+            "sigDifferential": 2,
+            "sigLanded": 22,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 2
+        },
+        {
+          "a": {
+            "bodyStrikes": 4,
+            "controlSec": 35,
+            "headStrikes": 15,
+            "knockdowns": 0,
+            "legStrikes": 5,
+            "sigAbsorbed": 6,
+            "sigDifferential": 18,
+            "sigLanded": 24,
+            "subAttempts": 0,
+            "takedowns": 1
+          },
+          "b": {
+            "bodyStrikes": 0,
+            "controlSec": 17,
+            "headStrikes": 6,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 24,
+            "sigDifferential": -18,
+            "sigLanded": 6,
+            "subAttempts": 1,
+            "takedowns": 0
+          },
+          "round": 3
+        }
+      ],
+      "roundsAvailable": 3,
+      "source": "UFCalendar"
+    },
+    "93765": {
+      "date": "2026-12-05",
+      "division": "lightweight",
+      "event": "UFC Fight Night: Adesanya vs Kopylov",
+      "fightId": "93765",
+      "fighterA": {
+        "id": 306,
+        "name": "Mairon Santos",
+        "slug": "mairon-santos"
+      },
+      "fighterB": {
+        "id": 7616,
+        "name": "Akbar Abdullaev",
+        "slug": "akbar-abdullaev"
+      },
+      "limitation": "Missing metrics are null; observed strikes do not determine official round winners.",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rounds": [
+        {
+          "a": {
+            "bodyStrikes": 1,
+            "controlSec": 10,
+            "headStrikes": 8,
+            "knockdowns": 0,
+            "legStrikes": 2,
+            "sigAbsorbed": 39,
+            "sigDifferential": -28,
+            "sigLanded": 11,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 12,
+            "controlSec": 45,
+            "headStrikes": 25,
+            "knockdowns": 0,
+            "legStrikes": 2,
+            "sigAbsorbed": 11,
+            "sigDifferential": 28,
+            "sigLanded": 39,
+            "subAttempts": 0,
+            "takedowns": 1
+          },
+          "round": 1
+        },
+        {
+          "a": {
+            "bodyStrikes": 0,
+            "controlSec": 0,
+            "headStrikes": 1,
+            "knockdowns": 1,
+            "legStrikes": 0,
+            "sigAbsorbed": 4,
+            "sigDifferential": -3,
+            "sigLanded": 1,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 1,
+            "controlSec": 0,
+            "headStrikes": 1,
+            "knockdowns": 0,
+            "legStrikes": 2,
+            "sigAbsorbed": 1,
+            "sigDifferential": 3,
+            "sigLanded": 4,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 2
+        }
+      ],
+      "roundsAvailable": 2,
+      "source": "UFCalendar"
+    },
     "93766": {
       "date": "2026-12-05",
       "division": "light-heavyweight",
@@ -4465,6 +4886,237 @@
             "sigLanded": 24,
             "subAttempts": 0,
             "takedowns": 0
+          },
+          "round": 3
+        }
+      ],
+      "roundsAvailable": 3,
+      "source": "UFCalendar"
+    },
+    "93767": {
+      "date": "2026-12-05",
+      "division": "flyweight",
+      "event": "UFC Fight Night: Adesanya vs Kopylov",
+      "fightId": "93767",
+      "fighterA": {
+        "id": 158,
+        "name": "Bruno Silva",
+        "slug": "bruno-silva"
+      },
+      "fighterB": {
+        "id": 170,
+        "name": "Jafel Filho",
+        "slug": "jafel-filho"
+      },
+      "limitation": "Missing metrics are null; observed strikes do not determine official round winners.",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rounds": [
+        {
+          "a": {
+            "bodyStrikes": 2,
+            "controlSec": 101,
+            "headStrikes": 2,
+            "knockdowns": 0,
+            "legStrikes": 1,
+            "sigAbsorbed": 7,
+            "sigDifferential": -2,
+            "sigLanded": 5,
+            "subAttempts": 0,
+            "takedowns": 1
+          },
+          "b": {
+            "bodyStrikes": 4,
+            "controlSec": 0,
+            "headStrikes": 3,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 5,
+            "sigDifferential": 2,
+            "sigLanded": 7,
+            "subAttempts": 2,
+            "takedowns": 0
+          },
+          "round": 1
+        }
+      ],
+      "roundsAvailable": 1,
+      "source": "UFCalendar"
+    },
+    "93768": {
+      "date": "2026-12-05",
+      "division": "light-heavyweight",
+      "event": "UFC Fight Night: Adesanya vs Kopylov",
+      "fightId": "93768",
+      "fighterA": {
+        "id": 143,
+        "name": "Uran Satybaldiev",
+        "slug": "uran-satybaldiev"
+      },
+      "fighterB": {
+        "id": 9454,
+        "name": "Ivan Gnizditskiy",
+        "slug": "ivan-gnizditskiy"
+      },
+      "limitation": "Missing metrics are null; observed strikes do not determine official round winners.",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rounds": [
+        {
+          "a": {
+            "bodyStrikes": 1,
+            "controlSec": 175,
+            "headStrikes": 11,
+            "knockdowns": 0,
+            "legStrikes": 4,
+            "sigAbsorbed": 14,
+            "sigDifferential": 2,
+            "sigLanded": 16,
+            "subAttempts": 0,
+            "takedowns": 2
+          },
+          "b": {
+            "bodyStrikes": 6,
+            "controlSec": 0,
+            "headStrikes": 5,
+            "knockdowns": 0,
+            "legStrikes": 3,
+            "sigAbsorbed": 16,
+            "sigDifferential": -2,
+            "sigLanded": 14,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 1
+        },
+        {
+          "a": {
+            "bodyStrikes": 1,
+            "controlSec": 83,
+            "headStrikes": 16,
+            "knockdowns": 0,
+            "legStrikes": 1,
+            "sigAbsorbed": 8,
+            "sigDifferential": 10,
+            "sigLanded": 18,
+            "subAttempts": 0,
+            "takedowns": 2
+          },
+          "b": {
+            "bodyStrikes": 2,
+            "controlSec": 116,
+            "headStrikes": 6,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 18,
+            "sigDifferential": -10,
+            "sigLanded": 8,
+            "subAttempts": 1,
+            "takedowns": 0
+          },
+          "round": 2
+        }
+      ],
+      "roundsAvailable": 2,
+      "source": "UFCalendar"
+    },
+    "93769": {
+      "date": "2026-12-05",
+      "division": "middleweight",
+      "event": "UFC Fight Night: Adesanya vs Kopylov",
+      "fightId": "93769",
+      "fighterA": {
+        "id": 20,
+        "name": "Marco Tulio",
+        "slug": "marco-tulio"
+      },
+      "fighterB": {
+        "id": 439,
+        "name": "JunYong Park",
+        "slug": "junyong-park"
+      },
+      "limitation": "Missing metrics are null; observed strikes do not determine official round winners.",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rounds": [
+        {
+          "a": {
+            "bodyStrikes": 7,
+            "controlSec": 0,
+            "headStrikes": 5,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 8,
+            "sigDifferential": 4,
+            "sigLanded": 12,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 1,
+            "controlSec": 189,
+            "headStrikes": 7,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 12,
+            "sigDifferential": -4,
+            "sigLanded": 8,
+            "subAttempts": 1,
+            "takedowns": 1
+          },
+          "round": 1
+        },
+        {
+          "a": {
+            "bodyStrikes": 9,
+            "controlSec": 41,
+            "headStrikes": 5,
+            "knockdowns": 0,
+            "legStrikes": 1,
+            "sigAbsorbed": 8,
+            "sigDifferential": 7,
+            "sigLanded": 15,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 0,
+            "controlSec": 149,
+            "headStrikes": 8,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 15,
+            "sigDifferential": -7,
+            "sigLanded": 8,
+            "subAttempts": 0,
+            "takedowns": 4
+          },
+          "round": 2
+        },
+        {
+          "a": {
+            "bodyStrikes": 0,
+            "controlSec": 0,
+            "headStrikes": 0,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 15,
+            "sigDifferential": -15,
+            "sigLanded": 0,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 0,
+            "controlSec": 283,
+            "headStrikes": 15,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 0,
+            "sigDifferential": 15,
+            "sigLanded": 15,
+            "subAttempts": 0,
+            "takedowns": 1
           },
           "round": 3
         }
@@ -4965,6 +5617,110 @@
       "roundsAvailable": 2,
       "source": "UFCalendar"
     },
+    "93848": {
+      "date": "2026-12-12",
+      "division": "bantamweight",
+      "event": "UFC 335: Oliveira vs Lopes",
+      "fightId": "93848",
+      "fighterA": {
+        "id": 570,
+        "name": "Kyler Phillips",
+        "slug": "kyler-phillips"
+      },
+      "fighterB": {
+        "id": 392,
+        "name": "Ethyn Ewing",
+        "slug": "ethyn-ewing"
+      },
+      "limitation": "Missing metrics are null; observed strikes do not determine official round winners.",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rounds": [
+        {
+          "a": {
+            "bodyStrikes": 10,
+            "controlSec": 0,
+            "headStrikes": 16,
+            "knockdowns": 0,
+            "legStrikes": 1,
+            "sigAbsorbed": 25,
+            "sigDifferential": 2,
+            "sigLanded": 27,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 3,
+            "controlSec": 0,
+            "headStrikes": 19,
+            "knockdowns": 0,
+            "legStrikes": 3,
+            "sigAbsorbed": 27,
+            "sigDifferential": -2,
+            "sigLanded": 25,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 1
+        },
+        {
+          "a": {
+            "bodyStrikes": 6,
+            "controlSec": 6,
+            "headStrikes": 18,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 47,
+            "sigDifferential": -23,
+            "sigLanded": 24,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 9,
+            "controlSec": 0,
+            "headStrikes": 35,
+            "knockdowns": 0,
+            "legStrikes": 3,
+            "sigAbsorbed": 24,
+            "sigDifferential": 23,
+            "sigLanded": 47,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 2
+        },
+        {
+          "a": {
+            "bodyStrikes": 12,
+            "controlSec": 4,
+            "headStrikes": 19,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 57,
+            "sigDifferential": -26,
+            "sigLanded": 31,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 17,
+            "controlSec": 7,
+            "headStrikes": 40,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 31,
+            "sigDifferential": 26,
+            "sigLanded": 57,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 3
+        }
+      ],
+      "roundsAvailable": 3,
+      "source": "UFCalendar"
+    },
     "93886": {
       "date": "2026-11-21",
       "division": "lightweight",
@@ -5194,6 +5950,187 @@
         }
       ],
       "roundsAvailable": 2,
+      "source": "UFCalendar"
+    },
+    "94146": {
+      "date": "2026-12-12",
+      "division": "womens-bantamweight",
+      "event": "UFC 335: Oliveira vs Lopes",
+      "fightId": "94146",
+      "fighterA": {
+        "id": 42,
+        "name": "Jacqueline Cavalcanti",
+        "slug": "jacqueline-cavalcanti"
+      },
+      "fighterB": {
+        "id": 218,
+        "name": "Michelle Montague",
+        "slug": "michelle-montague"
+      },
+      "limitation": "Missing metrics are null; observed strikes do not determine official round winners.",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rounds": [
+        {
+          "a": {
+            "bodyStrikes": 5,
+            "controlSec": 0,
+            "headStrikes": 11,
+            "knockdowns": 0,
+            "legStrikes": 8,
+            "sigAbsorbed": 9,
+            "sigDifferential": 15,
+            "sigLanded": 24,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 0,
+            "controlSec": 0,
+            "headStrikes": 9,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 24,
+            "sigDifferential": -15,
+            "sigLanded": 9,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 1
+        },
+        {
+          "a": {
+            "bodyStrikes": 0,
+            "controlSec": 0,
+            "headStrikes": 11,
+            "knockdowns": 0,
+            "legStrikes": 2,
+            "sigAbsorbed": 7,
+            "sigDifferential": 6,
+            "sigLanded": 13,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 0,
+            "controlSec": 42,
+            "headStrikes": 7,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 13,
+            "sigDifferential": -6,
+            "sigLanded": 7,
+            "subAttempts": 1,
+            "takedowns": 1
+          },
+          "round": 2
+        }
+      ],
+      "roundsAvailable": 2,
+      "source": "UFCalendar"
+    },
+    "94147": {
+      "date": "2026-12-12",
+      "division": "flyweight",
+      "event": "UFC 335: Oliveira vs Lopes",
+      "fightId": "94147",
+      "fighterA": {
+        "id": 31848,
+        "name": "Roque Conceição",
+        "slug": "roque-conceicao"
+      },
+      "fighterB": {
+        "id": 11849,
+        "name": "Nilson Rojas",
+        "slug": "nilson-rojas"
+      },
+      "limitation": "Missing metrics are null; observed strikes do not determine official round winners.",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rounds": [
+        {
+          "a": {
+            "bodyStrikes": 8,
+            "controlSec": 10,
+            "headStrikes": 20,
+            "knockdowns": 0,
+            "legStrikes": 3,
+            "sigAbsorbed": 37,
+            "sigDifferential": -6,
+            "sigLanded": 31,
+            "subAttempts": 0,
+            "takedowns": 1
+          },
+          "b": {
+            "bodyStrikes": 17,
+            "controlSec": 22,
+            "headStrikes": 14,
+            "knockdowns": 0,
+            "legStrikes": 6,
+            "sigAbsorbed": 31,
+            "sigDifferential": 6,
+            "sigLanded": 37,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 1
+        },
+        {
+          "a": {
+            "bodyStrikes": 0,
+            "controlSec": 273,
+            "headStrikes": 33,
+            "knockdowns": 1,
+            "legStrikes": 1,
+            "sigAbsorbed": 1,
+            "sigDifferential": 33,
+            "sigLanded": 34,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 0,
+            "controlSec": 0,
+            "headStrikes": 0,
+            "knockdowns": 0,
+            "legStrikes": 1,
+            "sigAbsorbed": 34,
+            "sigDifferential": -33,
+            "sigLanded": 1,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 2
+        },
+        {
+          "a": {
+            "bodyStrikes": 2,
+            "controlSec": 171,
+            "headStrikes": 17,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 15,
+            "sigDifferential": 4,
+            "sigLanded": 19,
+            "subAttempts": 0,
+            "takedowns": 1
+          },
+          "b": {
+            "bodyStrikes": 3,
+            "controlSec": 0,
+            "headStrikes": 6,
+            "knockdowns": 0,
+            "legStrikes": 6,
+            "sigAbsorbed": 19,
+            "sigDifferential": -4,
+            "sigLanded": 15,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 3
+        }
+      ],
+      "roundsAvailable": 3,
       "source": "UFCalendar"
     },
     "94735": {
@@ -5481,6 +6418,214 @@
       "roundsAvailable": 1,
       "source": "UFCalendar"
     },
+    "95569": {
+      "date": "2026-12-12",
+      "division": "featherweight",
+      "event": "UFC 335: Oliveira vs Lopes",
+      "fightId": "95569",
+      "fighterA": {
+        "id": 31,
+        "name": "Malcolm Wellmaker",
+        "slug": "malcolm-wellmaker"
+      },
+      "fighterB": {
+        "id": 543,
+        "name": "John Yannis",
+        "slug": "john-yannis"
+      },
+      "limitation": "Missing metrics are null; observed strikes do not determine official round winners.",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rounds": [
+        {
+          "a": {
+            "bodyStrikes": 4,
+            "controlSec": 0,
+            "headStrikes": 4,
+            "knockdowns": 0,
+            "legStrikes": 5,
+            "sigAbsorbed": 19,
+            "sigDifferential": -6,
+            "sigLanded": 13,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 6,
+            "controlSec": 0,
+            "headStrikes": 1,
+            "knockdowns": 0,
+            "legStrikes": 12,
+            "sigAbsorbed": 13,
+            "sigDifferential": 6,
+            "sigLanded": 19,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 1
+        },
+        {
+          "a": {
+            "bodyStrikes": 16,
+            "controlSec": 15,
+            "headStrikes": 16,
+            "knockdowns": 0,
+            "legStrikes": 2,
+            "sigAbsorbed": 41,
+            "sigDifferential": -7,
+            "sigLanded": 34,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 4,
+            "controlSec": 24,
+            "headStrikes": 32,
+            "knockdowns": 2,
+            "legStrikes": 5,
+            "sigAbsorbed": 34,
+            "sigDifferential": 7,
+            "sigLanded": 41,
+            "subAttempts": 0,
+            "takedowns": 1
+          },
+          "round": 2
+        },
+        {
+          "a": {
+            "bodyStrikes": 17,
+            "controlSec": 0,
+            "headStrikes": 16,
+            "knockdowns": 0,
+            "legStrikes": 3,
+            "sigAbsorbed": 43,
+            "sigDifferential": -7,
+            "sigLanded": 36,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 6,
+            "controlSec": 0,
+            "headStrikes": 32,
+            "knockdowns": 0,
+            "legStrikes": 5,
+            "sigAbsorbed": 36,
+            "sigDifferential": 7,
+            "sigLanded": 43,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 3
+        }
+      ],
+      "roundsAvailable": 3,
+      "source": "UFCalendar"
+    },
+    "95584": {
+      "date": "2026-12-12",
+      "division": "catchweight",
+      "event": "UFC 335: Oliveira vs Lopes",
+      "fightId": "95584",
+      "fighterA": {
+        "id": 9,
+        "name": "King Green",
+        "slug": "king-green"
+      },
+      "fighterB": {
+        "id": 18,
+        "name": "Jared Gordon",
+        "slug": "jared-gordon"
+      },
+      "limitation": "Missing metrics are null; observed strikes do not determine official round winners.",
+      "observedOn": "2026-12-21",
+      "org": "ufc",
+      "rounds": [
+        {
+          "a": {
+            "bodyStrikes": 10,
+            "controlSec": 63,
+            "headStrikes": 8,
+            "knockdowns": 0,
+            "legStrikes": 2,
+            "sigAbsorbed": 16,
+            "sigDifferential": 4,
+            "sigLanded": 20,
+            "subAttempts": 0,
+            "takedowns": 1
+          },
+          "b": {
+            "bodyStrikes": 3,
+            "controlSec": 1,
+            "headStrikes": 10,
+            "knockdowns": 0,
+            "legStrikes": 3,
+            "sigAbsorbed": 20,
+            "sigDifferential": -4,
+            "sigLanded": 16,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "round": 1
+        },
+        {
+          "a": {
+            "bodyStrikes": 6,
+            "controlSec": 48,
+            "headStrikes": 7,
+            "knockdowns": 0,
+            "legStrikes": 2,
+            "sigAbsorbed": 21,
+            "sigDifferential": -6,
+            "sigLanded": 15,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 6,
+            "controlSec": 104,
+            "headStrikes": 13,
+            "knockdowns": 0,
+            "legStrikes": 2,
+            "sigAbsorbed": 15,
+            "sigDifferential": 6,
+            "sigLanded": 21,
+            "subAttempts": 0,
+            "takedowns": 1
+          },
+          "round": 2
+        },
+        {
+          "a": {
+            "bodyStrikes": 3,
+            "controlSec": 12,
+            "headStrikes": 9,
+            "knockdowns": 0,
+            "legStrikes": 0,
+            "sigAbsorbed": 3,
+            "sigDifferential": 9,
+            "sigLanded": 12,
+            "subAttempts": 0,
+            "takedowns": 0
+          },
+          "b": {
+            "bodyStrikes": 0,
+            "controlSec": 236,
+            "headStrikes": 1,
+            "knockdowns": 0,
+            "legStrikes": 2,
+            "sigAbsorbed": 12,
+            "sigDifferential": -9,
+            "sigLanded": 3,
+            "subAttempts": 0,
+            "takedowns": 2
+          },
+          "round": 3
+        }
+      ],
+      "roundsAvailable": 3,
+      "source": "UFCalendar"
+    },
     "95585": {
       "date": "2026-12-12",
       "division": "womens-strawweight",
@@ -5586,7 +6731,7 @@
       "source": "UFCalendar"
     }
   },
-  "generatedOn": "2026-12-14",
+  "generatedOn": "2026-12-21",
   "histories": {
     "christopher-ewert": {
       "fighter": {
@@ -5843,6 +6988,57 @@
       "lastReviewed": "2026-11-11",
       "scope": "Selected published career-history entries, not the complete feed"
     },
+    "lucas-fernando": {
+      "fighter": {
+        "id": 32124,
+        "name": "Lucas Fernando",
+        "slug": "lucas-fernando"
+      },
+      "lastFive": [
+        {
+          "date": "2026-11-07",
+          "isTitle": false,
+          "method": "Decision - Unanimous",
+          "opponent": "Billy Elekana",
+          "org": "ufc",
+          "result": "win"
+        },
+        {
+          "date": "2026-08-15",
+          "isTitle": false,
+          "method": "KO/TKO",
+          "opponent": "Rafael Tobias",
+          "org": "ufc",
+          "result": "win"
+        },
+        {
+          "date": "2026-05-29",
+          "isTitle": false,
+          "method": "TKO · Leg Kick & Punches",
+          "opponent": "Leon Soares",
+          "org": "",
+          "result": "win"
+        },
+        {
+          "date": "2025-08-15",
+          "isTitle": false,
+          "method": "TKO · Punches",
+          "opponent": "Phillip Latu",
+          "org": "",
+          "result": "win"
+        },
+        {
+          "date": "2024-08-30",
+          "isTitle": false,
+          "method": "Decision · Unanimous",
+          "opponent": "Pedro Oliveira",
+          "org": "",
+          "result": "win"
+        }
+      ],
+      "lastReviewed": "2026-12-21",
+      "scope": "Selected published career-history entries, not the complete feed"
+    },
     "mitch-raposo": {
       "fighter": {
         "id": 124,
@@ -5994,6 +7190,108 @@
         }
       ],
       "lastReviewed": "2026-12-01",
+      "scope": "Selected published career-history entries, not the complete feed"
+    },
+    "nina-milosevic": {
+      "fighter": {
+        "id": 33223,
+        "name": "Nina Milošević",
+        "slug": "nina-milosevic"
+      },
+      "lastFive": [
+        {
+          "date": "2026-11-07",
+          "isTitle": false,
+          "method": "KO/TKO",
+          "opponent": "Priscila Cachoeira",
+          "org": "ufc",
+          "result": "win"
+        },
+        {
+          "date": "2026-08-01",
+          "isTitle": false,
+          "method": "KO/TKO",
+          "opponent": "Hailey Cowan",
+          "org": "ufc",
+          "result": "win"
+        },
+        {
+          "date": "2026-02-14",
+          "isTitle": false,
+          "method": "Decision - Unanimous",
+          "opponent": "Dina Osman",
+          "org": "brave-cf",
+          "result": "win"
+        },
+        {
+          "date": "2025-07-05",
+          "isTitle": false,
+          "method": "KO/TKO",
+          "opponent": "Desi Rahayu",
+          "org": "",
+          "result": "win"
+        },
+        {
+          "date": "2025-06-14",
+          "isTitle": false,
+          "method": "TKO · Punches",
+          "opponent": "Sandra Succar",
+          "org": "",
+          "result": "win"
+        }
+      ],
+      "lastReviewed": "2026-12-21",
+      "scope": "Selected published career-history entries, not the complete feed"
+    },
+    "roman-kopylov": {
+      "fighter": {
+        "id": 19,
+        "name": "Roman Kopylov",
+        "slug": "roman-kopylov"
+      },
+      "lastFive": [
+        {
+          "date": "2026-12-05",
+          "isTitle": false,
+          "method": "Decision - Unanimous",
+          "opponent": "Israel Adesanya",
+          "org": "ufc",
+          "result": "win"
+        },
+        {
+          "date": "2026-10-03",
+          "isTitle": false,
+          "method": "KO/TKO",
+          "opponent": "Ateba Gautier",
+          "org": "ufc",
+          "result": "win"
+        },
+        {
+          "date": "2026-05-09",
+          "isTitle": false,
+          "method": "Decision - Unanimous",
+          "opponent": "Marco Tulio",
+          "org": "ufc",
+          "result": "win"
+        },
+        {
+          "date": "2025-11-15",
+          "isTitle": false,
+          "method": "Decision - Unanimous",
+          "opponent": "Gregory Rodrigues",
+          "org": "ufc",
+          "result": "loss"
+        },
+        {
+          "date": "2025-07-19",
+          "isTitle": false,
+          "method": "Decision - Unanimous",
+          "opponent": "Paulo Costa",
+          "org": "ufc",
+          "result": "loss"
+        }
+      ],
+      "lastReviewed": "2026-12-21",
       "scope": "Selected published career-history entries, not the complete feed"
     },
     "tom-nolan": {
