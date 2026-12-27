@@ -3,6 +3,15 @@ on:
   schedule:
     - cron: '31,57 * * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Publish now, whatever scripts/publish-policy.mjs says'
+        type: boolean
+        default: false
+      sumo_final:
+        description: 'Set by the Sumo evening watch when the day is complete'
+        type: boolean
+        default: false
   workflow_run:
     workflows: ["BEFN release readiness"]
     types: [completed]
@@ -50,9 +59,38 @@ jobs:
             exit 0
           fi
           echo 'needed=true' >> "$GITHUB_OUTPUT"
+      # Render's free plan has 500 build minutes a month (owner, 28 Dec 2026), so routine data shares a few builds a day.
+      - name: Decide whether this change is worth a build now
+        id: policy
+        if: steps.drift.outputs.needed == 'true'
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          FORCE: ${{ inputs.force }}
+          SUMO_FINAL: ${{ inputs.sumo_final }}
+        run: |
+          set -euo pipefail
+          previous="$RUNNER_TEMP/previous-release.json"
+          last=''
+          if [[ -n "$RENDER_API_KEY" ]]; then
+            last=$(curl --fail --silent --show-error --max-time 35 --header "Authorization: Bearer $RENDER_API_KEY" \
+              'https://api.render.com/v1/services/srv-dbnftjqjnfac73c9746g/deploys?limit=20' |
+              jq -r '[.[] | (.deploy // .) | select(.status | test("failed|canceled") | not) | .createdAt][0] // empty') || last=''
+          fi
+          if [[ -f "$previous" ]]; then
+            live=$(jq -r .revision "$previous")
+            git fetch --quiet --depth=1 origin "$live" || true
+            # Without the API, the live revision's commit time is the closest record of the last build.
+            if [[ -z "$last" ]]; then
+              last=$(gh api "repos/$GITHUB_REPOSITORY/commits/$live" --jq '.commit.committer.date') || last=''
+            fi
+          fi
+          args=(--manifest dist/release-manifest.json --previous "$previous" --last-build "$last")
+          if [[ "$FORCE" == true ]]; then args+=(--force); fi
+          if [[ "$SUMO_FINAL" == true ]]; then args+=(--sumo-final); fi
+          node scripts/publish-policy.mjs "${args[@]}" | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
       - name: Validate the exact candidate
         id: gate
-        if: steps.drift.outputs.needed == 'true'
+        if: steps.policy.outputs.publish == 'true'
         run: |
           set -euo pipefail
           sha=$(git rev-parse HEAD)
@@ -142,6 +180,8 @@ jobs:
           echo "Deploy requested for `$EXPECTED_SHA`." >> "$GITHUB_STEP_SUMMARY"
       - name: Verify the deployed revision on both public hostnames
         if: steps.deploy.outputs.requested == 'true'
+        env:
+          CODE_CHANGED: ${{ steps.policy.outputs.code }}
         run: |
           set -euo pipefail
           manifest=dist/release-manifest.json
@@ -153,7 +193,10 @@ jobs:
             if node scripts/release-manifest.mjs verify "$manifest" "$ORIGIN_URL" "${previous[@]}" &&
                node scripts/release-manifest.mjs verify "$manifest" "$PUBLIC_URL" "${previous[@]}"; then
               echo 'Published: the candidate and built asset checks passed on both hostnames.' >> "$GITHUB_STEP_SUMMARY"
-              gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/verify-live-ufc-profiles.yml/dispatches" -f ref=main > /dev/null
+              # The browser check downloads about 22 MB from the live site, so it follows code changes and its daily run only.
+              if [[ "$CODE_CHANGED" == true ]]; then
+                gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/verify-live-ufc-profiles.yml/dispatches" -f ref=main > /dev/null
+              fi
               exit 0
             fi
             sleep 20
