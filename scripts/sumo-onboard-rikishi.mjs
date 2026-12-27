@@ -147,8 +147,18 @@ export function applyOnboarding(files, results, nowIso) {
     }
     added.push(id);
   }
+  // A wrestler can change shikona between basho (three did on the January 2027 banzuke); the source id
+  // stays the same, so the division cache follows the roster's current name.
+  for (const w of files.roster.rikishi) {
+    const cached = files.divisions.bySourceId[w.sourceId];
+    if (cached && w.shikonaEn && cached.shikonaEn !== w.shikonaEn) cached.shikonaEn = w.shikonaEn;
+  }
   const size = files.roster.rikishi.length;
   for (const f of [files.career, files.summary, files.opponents, files.history]) f.cohortSize = size;
+  // The career file's point totals cover every graph it holds, the added wrestlers' included.
+  const graphs = Object.values(files.career.bySourceId);
+  files.career.datedWeightPoints = graphs.reduce((n, g) => n + (g.weight?.length || 0), 0);
+  files.career.rankedBashoPoints = graphs.reduce((n, g) => n + (g.rank?.length || 0), 0);
   files.summary.profileCount = Object.keys(files.summary.profiles).length;
   files.opponents.profileCount = Object.keys(files.opponents.profiles).length;
   files.summary.activePairCount = Object.keys(files.summary.activePairs).length;
@@ -187,9 +197,10 @@ async function main() {
   console.log('Roster ' + files.roster.rikishi.length + ', missing research data: ' + missing.length);
   if (!missing.length) {
     // Still drop stale ids from the readiness lists after a roster change.
-    const before = JSON.stringify(files.trusted);
+    const snap = key => JSON.stringify(files[key]);
+    const before = Object.fromEntries(['trusted', 'divisions', 'career'].map(k => [k, snap(k)]));
     applyOnboarding(files, [], files.trusted.rosterSyncedAt);
-    if (JSON.stringify(files.trusted) !== before) await save(FILES.trusted[0], files.trusted, FILES.trusted[1]);
+    for (const key of Object.keys(before)) if (snap(key) !== before[key]) await save(FILES[key][0], files[key], FILES[key][1]);
     return;
   }
   const todo = missing.slice(0, cap);

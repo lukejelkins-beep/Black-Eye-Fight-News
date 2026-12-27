@@ -8,7 +8,7 @@ import { tierOf, isMakuuchi, isSanyaku } from '../assets/sumo-home-data.mjs';
 const J = f => JSON.parse(readFileSync(new URL('../data/sumo/' + f, import.meta.url), 'utf8'));
 const dir = new URL('../data/sumo/basho-archive/', import.meta.url);
 const basho = readdirSync(dir).filter(f => /^\d{6}\.json$/.test(f)).sort().map(f => fromArchive(JSON.parse(readFileSync(new URL(f, dir), 'utf8'))));
-const roster = J('rikishi-index.json'), ch = J('career-history.json'), h2h = J('research-h2h-summary.json'), details = J('preview-details.json');
+const roster = J('rikishi-index.json'), ch = J('career-history.json'), h2h = J('research-h2h-summary.json'), details = novemberDetails();
 const h = { e: s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), head: () => '', cutout: () => '', known: () => true };
 
 test('promotion runs: two straight sanyaku basho, winning record now, wins needed to reach the bar', () => {
@@ -68,6 +68,7 @@ test('page and teaser render with one h1 and escaped names', () => {
 });
 
 import { sizeExtremes, weightAt, GIANT_GAP } from '../assets/sumo-insights-data.mjs';
+import { novemberDetails } from './sumo-november-fixture.mjs';
 test('size: weights come from a weigh-in at or before the basho, at most four basho old', () => {
   const ch2 = { bySourceId: { 1: { weight: [{ basho: '202501', kg: 150 }, { basho: '202509', kg: 160 }] } } };
   assert.equal(weightAt(ch2, 1, '202507'), 150);

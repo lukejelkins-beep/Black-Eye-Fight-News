@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {currentFactRows,assessFactFreshness,currentFactFeed,highWinPercentageRows,HIGH_WIN_PCT_THRESHOLD,rollingWinPercentageRows,ROLLING_BASHO_MAX,risingStarCards} from '../assets/sumo-facts-data.mjs';
 import {historicalBashos,divisionFromRank,buildHistoricalFacts,buildRisers} from '../scripts/sumo-facts-rollup.mjs';
+import { novemberDetails } from './sumo-november-fixture.mjs';
 const roster={rikishi:[
  {sourceId:1,shikonaEn:'Wrestler A',currentRank:'Maegashira 1 East',heya:'Test'},
  {sourceId:2,shikonaEn:'Wrestler B',currentRank:'Makushita 1 East',heya:'Test'},
@@ -175,7 +176,7 @@ test('stablemate playoff fact needs two currently stablemates and winner evidenc
 test('actual cached bout ledger can produce historical rolling summaries without provider calls',()=>{
  const json=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
  const liveRoster=json('data/sumo/rikishi-index.json');
- const liveDetails=json('data/sumo/preview-details.json');
+ const liveDetails=novemberDetails();
  const rankHistory=json('data/sumo/career-history.json');
  const fightHistory=json('data/sumo/research-h2h-history.json');
  const built=buildHistoricalFacts({roster:liveRoster,details:liveDetails,career:rankHistory,history:fightHistory,max:6});
