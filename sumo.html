@@ -9,7 +9,12 @@
   <meta name="description" content="BEFN: Japanese sumo wrestlers, rankings, bout results and winning techniques in the top three divisions.">
   <!-- Start the Sumo data requests now, while assets/sumo.js and its modules are still loading
        (owner, 9 Dec 2026: Sumo loaded slowly on phones). sumo.js uses each response once. -->
-  <script>window.SUMO_EARLY_DATA={};['rikishi-index','preview-details','official-style-evidence','approved-photos','career-history','research-h2h-summary','api-trusted-status','division-stats','kimarite-media','cutouts','heads','arena-cutouts','action-photos','landmarks','fun-facts-editorial','banzuke-release-dates'].forEach(function(n){var u='data/sumo/'+n+'.json';try{var p=fetch(u,{cache:'no-cache'});p.catch(function(){});window.SUMO_EARLY_DATA[u]=p;}catch(e){}});</script>
+  <!-- SUMO_FETCH (28 Dec 2026): the files a basho changes are read from the repository's copy on GitHub, as news and
+       results already are, so new bouts show without a site build. If GitHub is slow or fails, or the page is not on the
+       public site, the site's own copy is used. sumo.js sets SUMO_LIVE_OFF when the live files do not fit together. -->
+  <script>window.SUMO_FETCH=function(u){var site=function(){return fetch(u,{cache:'no-cache'});};if(window.SUMO_LIVE_OFF||!/^data\/sumo\/(rikishi-index|preview-details|career-history|division-stats|api-trusted-status|prediction-log)\.json$/.test(u)||!/(^|\.)blackeyefightnews\.com\.au$|^black-eye-fight-news\.onrender\.com$/.test(location.hostname))return site();var c=new AbortController(),t=setTimeout(function(){c.abort();},5000);return fetch('https://raw.githubusercontent.com/lukejelkins-beep/Black-Eye-Fight-News/main/'+u,{cache:'no-cache',signal:c.signal}).then(function(r){if(!r.ok)throw new Error('GitHub copy HTTP '+r.status);return r.json();}).then(function(d){clearTimeout(t);return {ok:true,status:200,json:function(){return Promise.resolve(d);}};}).catch(function(){clearTimeout(t);return site();});};</script>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <script>window.SUMO_EARLY_DATA={};['rikishi-index','preview-details','official-style-evidence','approved-photos','career-history','research-h2h-summary','api-trusted-status','division-stats','kimarite-media','cutouts','heads','arena-cutouts','action-photos','landmarks','fun-facts-editorial','banzuke-release-dates'].forEach(function(n){var u='data/sumo/'+n+'.json';try{var p=window.SUMO_FETCH(u);p.catch(function(){});window.SUMO_EARLY_DATA[u]=p;}catch(e){}});</script>
   <link rel="icon" href="assets/site-favicon-192.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +31,7 @@
   <link rel="stylesheet" href="assets/sumo-fact-lines.css?v=20261121-phase2">
   <link rel="stylesheet" href="assets/sumo-main-font.css?v=20261124-chart12">
   <script src="assets/credential-icons.js?v=20261211-ci4"></script>
-  <script type="module" src="assets/sumo.js?v=20261221-wl"></script>
+  <script type="module" src="assets/sumo.js?v=20261228-live1"></script>
   <link rel="stylesheet" href="assets/site-header.css?v=20261203-snh2">
   <link rel="stylesheet" href="assets/sumo-home.css?v=20261206-arena2">
   <link rel="stylesheet" href="assets/sumo-area-nav.css?v=20261201-sc1">
