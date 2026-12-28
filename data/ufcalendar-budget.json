@@ -14,7 +14,8 @@
     "discovery": [
       "2026-12-w1",
       "2026-12-w2",
-      "2026-12-w3"
+      "2026-12-w3",
+      "2026-12-w4"
     ],
     "divisions": [
       "ufc:light-heavyweight",
@@ -77,7 +78,11 @@
       "93769",
       "93768",
       "93767",
-      "93765"
+      "93765",
+      "93762",
+      "93257",
+      "93559",
+      "93558"
     ]
   },
   "budget": {
@@ -91,27 +96,27 @@
   },
   "cap": 100,
   "failures": [],
-  "lastRun": "2026-12-21",
+  "lastRun": "2026-12-28",
   "month": "2026-12",
   "provider": {
     "befnCap": 100,
     "limit": 100,
     "minimumSecondsBetweenCalls": 7.5,
-    "remainingForEditorialCalls": 47,
+    "remainingForEditorialCalls": 5,
     "resetAt": "2027-01-01T00:00:00.000Z",
     "rpmLimit": 10,
     "tier": "free",
-    "used": 46
+    "used": 89
   },
   "schema": 1,
   "spent": {
     "comparisons": 9,
-    "discovery": 3,
+    "discovery": 4,
     "divisions": 6,
     "events": 3,
     "histories": 9,
-    "reserve": 5,
-    "rounds": 36
+    "reserve": 6,
+    "rounds": 40
   },
   "status": "connected"
 }
