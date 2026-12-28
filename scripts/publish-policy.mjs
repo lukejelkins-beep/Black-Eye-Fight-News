@@ -4,7 +4,8 @@
  * Render builds the whole site for every deploy, about 3.3 minutes each, so routine data refreshes share a few builds:
  *   - code or page changes, or a forced run: straight away
  *   - Sumo results or the next day's matchups during a basho: at most every SUMO_GAP, and once more when the evening
- *     watch says the day is complete
+ *     watch says the day is complete. Readers do not wait for these builds: sumo.html reads the live files from GitHub
+ *     (SUMO_FETCH), and the build only refreshes the site's backup copy
  *   - results from a fight card in the last few days: at most every FIGHT_GAP
  *   - everything else (news, social, statistics): at most every ROUTINE_GAP
  * Whatever is waiting goes out with the next build. befn-render-deploy-recovery.yml asks this script before it validates
@@ -22,7 +23,7 @@ import { resolveBasho, publishedBanzuke } from './sumo-basho-calendar.mjs';
 
 export const ROUTINE_GAP = 12 * 60;
 export const FIGHT_GAP = 4 * 60;
-export const SUMO_GAP = 120;
+export const SUMO_GAP = 4 * 60;
 export const SUMO_FINAL_GAP = 15;
 const FIGHT_DAYS = 3;
 export const SUMO_FILE = 'data/sumo/preview-details.json';
