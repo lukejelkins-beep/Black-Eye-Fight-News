@@ -1,11 +1,12 @@
 name: Verify live UFC fighter profiles
 # Live QA must NOT be a check on a new source commit before Render deploys it.
 # That causes false failures and deadlocks Render's "After CI Checks Pass" mode.
-# Run periodically or manually after a successful deployment.
+# Run daily, after a code deployment, or manually. Each run downloads about 22 MB from the live site and Render's free
+# plan has 5 GB a month, so it no longer runs hourly (28 Dec 2026).
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17 3 * * *'
 permissions:
   contents: read
 concurrency:

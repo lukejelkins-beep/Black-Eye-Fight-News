@@ -3,6 +3,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+import gzip
 import json
 from pathlib import Path
 import subprocess
@@ -25,7 +26,7 @@ JOBS = (
     ("refresh-grappling-calendar", 36 * 60), ("cache-event-posters", 18 * 60),
     ("source-event-posters", 36 * 60), ("audit-image-urls", 8 * 1440),
     ("build-ufc-stats", 180), ("audit-ufc-research-pipeline", 180),
-    ("verify-live-ufc-profiles", 180), ("sumo-banzuke-release-watch", 36 * 60),
+    ("verify-live-ufc-profiles", 36 * 60), ("sumo-banzuke-release-watch", 36 * 60),
     ("sumo-portrait-intake", 36 * 60), ("photo-runner", 8 * 1440),
     ("refresh-ufc-rankings", 8 * 1440),
 )
@@ -86,9 +87,11 @@ def age_results(payload, now):
 
 def get_json(origin, file):
     request = Request(f"{origin}/data/{file}?befn_health={int(datetime.now(timezone.utc).timestamp())}",
-                      headers={"Cache-Control": "no-cache", "User-Agent": "BEFN Refresh Health/1.0"})
+                      headers={"Cache-Control": "no-cache", "Accept-Encoding": "gzip", "User-Agent": "BEFN Refresh Health/1.0"})
     with urlopen(request, timeout=12) as response:
-        return json.load(response)
+        body = response.read()
+        # Compressed: these feeds are several MB uncompressed, and Render counts every byte (5 GB a month).
+        return json.loads(gzip.decompress(body) if response.headers.get("Content-Encoding") == "gzip" else body)
 
 
 def latest_success(repository, workflow):
