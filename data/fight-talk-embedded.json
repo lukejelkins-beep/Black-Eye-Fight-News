@@ -1,14 +1,14 @@
 {
-  "attemptedAt": "2026-12-29T12:57:39.996Z",
-  "checkedAt": "2026-12-29T12:57:39.996Z",
+  "attemptedAt": "2026-12-29T20:44:50.308Z",
+  "checkedAt": "2026-12-29T20:44:50.308Z",
   "windowDays": 28,
-  "articlesChecked": 24,
+  "articlesChecked": 22,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
   "rssArticleCandidates": 36,
-  "publisherSourcesConfigured": 33,
-  "linksFound": 19,
-  "newEmbedsVerified": 9,
+  "publisherSourcesConfigured": 32,
+  "linksFound": 24,
+  "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
   "xApiBudgetUsd": 2,
@@ -18,6 +18,27 @@
   "curatedRejected": 0,
   "curatedPublisherLinked": 0,
   "posts": [
+    {
+      "type": "post",
+      "platform": "X",
+      "sport": "mma",
+      "name": "Merab Dvalishvili",
+      "role": "fighter",
+      "handle": "@MerabDvalishvil",
+      "nativeEmbed": true,
+      "originalDateUnverified": false,
+      "postedAt": "2026-12-28T23:28:56.810Z",
+      "sourceLinkedAt": "2026-12-29T13:00:00+00:00",
+      "discoveredAt": "2026-12-29T20:44:50.308Z",
+      "sourcePublisher": "MMA Fighting",
+      "evidenceUrl": "https://www.mmafighting.com/ufc/527682/morning-report-daniel-cormier-reacts-to-jake-pauls-knockout-loss-to-cedric-doumbe-its-over",
+      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 60,
+      "url": "https://x.com/MerabDvalishvil/status/2137692306002346086"
+    },
     {
       "type": "post",
       "platform": "Instagram",
@@ -2306,25 +2327,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/p/Dg5Sh3LgByY/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-12-18T13:00:00+00:00",
-      "discoveredAt": "2026-12-18T20:09:04.993Z",
-      "sourcePublisher": "MMA Fighting",
-      "evidenceUrl": "https://www.mmafighting.com/ufc/526834/morning-report-henry-cejudo-argues-diego-lopes-now-front-runner-for-lightweight-ufc-title-fight",
-      "summary": "Original social post linked in MMA Fighting coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/p/DhBrXXFucCC/"
     }
   ],
   "seenOriginals": [
@@ -5327,6 +5329,10 @@
     {
       "url": "https://www.instagram.com/reel/DhGHhgxuLGC/",
       "firstSeen": "2026-12-29T12:57:39.996Z"
+    },
+    {
+      "url": "https://x.com/MerabDvalishvil/status/2137692306002346086",
+      "firstSeen": "2026-12-29T20:44:50.308Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
