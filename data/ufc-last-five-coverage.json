@@ -1,27 +1,27 @@
 {
   "schema": 1,
   "scope": "ufc",
-  "asOf": "2026-12-29",
-  "activityCutoff": "2025-06-29",
+  "asOf": "2026-12-30",
+  "activityCutoff": "2025-06-30",
   "activityMonths": 18,
   "eligibilityNote": "A qualifying fighter must have an official UFC bout as their latest known completed professional MMA appearance within the rolling period. Later professional MMA elsewhere, documented retirement, and confirmed UFC departure exclude; feeder fights do not qualify. Unknown rulesets or contract status require independent review.",
   "summary": {
-    "recentUfcActivityCandidates": 878,
+    "recentUfcActivityCandidates": 876,
     "excludedWithoutRecentOfficialUfc": 146,
-    "excludedLaterNonUfcMma": 20,
+    "excludedLaterNonUfcMma": 19,
     "excludedConfirmedRetired": 0,
     "excludedConfirmedUfcExit": 0,
     "excludedOfficialNotFighting": 0,
     "latestPromotionReviewRequired": 31,
-    "noKnownLaterMmaOrUnknown": 681,
-    "activeFighters": 712,
-    "withFiveKnown": 437,
-    "withFiveLinkedIds": 437,
-    "withThreeMeasured": 537,
+    "noKnownLaterMmaOrUnknown": 680,
+    "activeFighters": 711,
+    "withFiveKnown": 436,
+    "withFiveLinkedIds": 436,
+    "withThreeMeasured": 536,
     "withShortUfcTimelineReconciled": 0,
-    "withUfcHistoryLinkedAndMeasured": 374,
+    "withUfcHistoryLinkedAndMeasured": 373,
     "evidenceStages": {
-      "fiveLinkedMeasured": 374,
+      "fiveLinkedMeasured": 373,
       "fiveLinkedStatsGap": 63,
       "fiveUnlinked": 0,
       "shortLinkedMeasuredDepthConfirmed": 0,
@@ -32,8 +32,8 @@
     },
     "needHistoryCheck": 275,
     "needStats": 104,
-    "shiftedDateAliasesJoined": 334,
-    "uniqueKnownBoutIds": 1716
+    "shiftedDateAliasesJoined": 332,
+    "uniqueKnownBoutIds": 1714
   },
   "eligibilityExcluded": [
     {
@@ -1943,18 +1943,6 @@
         "event": "Dana White's Contender Series 84",
         "source": "ufcalendar-feeder-event"
       }
-    },
-    {
-      "name": "Viviane Araujo",
-      "slug": "viviane-araujo",
-      "lastUfcFight": "2025-06-29",
-      "evidence": {
-        "date": "2026-06-28",
-        "promotion": "pfl",
-        "opponent": "Liz Carmouche",
-        "source": "mma-bout-index"
-      },
-      "reason": "later_professional_mma_outside_official_ufc"
     },
     {
       "name": "William Rentz",
@@ -39852,68 +39840,6 @@
           "opponent": "Joanne Wood",
           "boutId": "61735",
           "method": "decision_split",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        }
-      ]
-    },
-    {
-      "name": "Kai Kara-France",
-      "slug": "kai-kara-france",
-      "lastUfcFight": "2025-06-29",
-      "eligibilityStatus": "latest_observed_mma_ufc",
-      "champion": false,
-      "upcoming": false,
-      "ranked": false,
-      "recentCount": 5,
-      "measuredCount": 5,
-      "evidenceStage": "fiveLinkedMeasured",
-      "ufcTimelineDepthConfirmed": false,
-      "needsHistoryCheck": false,
-      "needsStats": false,
-      "recent": [
-        {
-          "date": "2025-06-29",
-          "opponent": "Alexandre Pantoja",
-          "boutId": "60261",
-          "method": "submission",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2024-08-17",
-          "opponent": "Steve Erceg",
-          "boutId": "65946",
-          "method": "ko_tko",
-          "outcome": "W",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2023-06-03",
-          "opponent": "Amir Albazi",
-          "boutId": "61307",
-          "method": "decision_split",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2022-07-30",
-          "opponent": "Brandon Moreno",
-          "boutId": "59535",
-          "method": "ko_tko",
-          "outcome": "L",
-          "origin": "ufc-bout-index",
-          "hasMeasuredTotals": true
-        },
-        {
-          "date": "2022-03-26",
-          "opponent": "Askar Askarov",
-          "boutId": "61435",
-          "method": "decision_unanimous",
           "outcome": "W",
           "origin": "ufc-bout-index",
           "hasMeasuredTotals": true
