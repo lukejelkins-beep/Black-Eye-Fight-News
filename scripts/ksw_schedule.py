@@ -136,7 +136,8 @@ def parse_wikipedia(wikitext: str, year: int) -> dict[int, dict]:
             if len(f) < 4 or not re.match(r"\s*vs\.?\s*$", f[2] or ""):
                 continue
             (a, ta), (b, tb) = _fighter(f[1]), _fighter(f[3])
-            if not a or not b or fold(a) == fold(b):
+            # "TBA" is not a fighter: such a bout waits until both names are announced.
+            if not a or not b or fold(a) == fold(b) or {fold(a), fold(b)} & {"tba", "tbd", "tbc"}:
                 continue
             card = next((c for p, c in reversed(card_pos) if p < pos), "")
             notes = _unlink(f[7]) if len(f) > 7 else ""

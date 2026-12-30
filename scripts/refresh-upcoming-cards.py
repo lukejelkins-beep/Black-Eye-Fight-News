@@ -679,6 +679,8 @@ def main():
         for bout in event.get("bouts", []):
             for fighter in bout.get("fighters", []):
                 key = simplify(fighter)
+                if key in ("tba", "opponenttba", "fightertbc"):
+                    continue  # several open slots are not one fighter booked twice
                 if key and key in participants:
                     raise ValueError(
                         f"Duplicate fighter in {event['id']}: {fighter} "

@@ -52,6 +52,15 @@ class Wikipedia(unittest.TestCase):
         self.assertEqual(w["bouts"][0]["titles"], ("c", "ic"), "(c)/(ic) markers read, not kept in names")
 
 
+    def test_unnamed_opponents_wait(self):
+        # KSW 126 on 30 Dec 2026: two TBA opponents stopped every sport's card refresh.
+        bout = "{{MMAevent bout\n|Welterweight\n|%s\n|vs.\n|%s\n|\n|\n|\n|\n}}\n"
+        text = ("== KSW 126 ==\n{{Infobox MMA event\n|date = February 20, 2027\n}}\n{{MMAevent card|Main Card}}\n"
+                + bout % ("[[Adrian Bartosiński]] (c)", "Andrzej Łopaczyk") + bout % ("One Fighter", "TBA") + bout % ("TBA", "Two Fighter"))
+        self.assertEqual([b["fighters"] for b in ksw.parse_wikipedia(text, 2027)[126]["bouts"]],
+                         [["Adrian Bartosiński", "Andrzej Łopaczyk"]])
+
+
 class Build(unittest.TestCase):
     def setUp(self):
         self.events, self.skipped = ksw.build_events(OFFICIAL, WIKI, NOW, "2026-11-25")
