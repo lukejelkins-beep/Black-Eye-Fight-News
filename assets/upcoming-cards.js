@@ -354,7 +354,7 @@ window.UpcomingCards=(()=>{
   const n=Math.round((Date.parse(auDay(e)+'T00:00:00Z')-Date.parse(localDate()+'T00:00:00Z'))/86400000);
   const summary='<summary class="upcoming-event-summary upcoming-hero upcoming-schedule-row fxc-head'+(art?' has-poster':' is-artwork-missing')+'">'+media+
    '<span class="fxc-days">'+(n<=0?'Today':n===1?'Tomorrow':n+'d')+'</span>'+(titleFight?'<span class="fxc-belt">Title fight</span>':'')+
-   '<span class="upcoming-hero-content fxc-body"><span class="upcoming-row-kicker">'+esc(day)+' · '+esc(e.promotion)+(window.BEFNSport?.get()==='all'?' · '+esc(e.sport==='mma'?'MMA':'BOXING'):'')+'</span>'+
+   '<span class="upcoming-hero-content fxc-body"><span class="upcoming-row-kicker">'+esc(day)+' · '+esc(e.promotion)+(window.BEFNSport?.get()==='all'&&String(e.promotion).toLowerCase()!==String(e.sport).toLowerCase()?' · '+esc(e.sport==='mma'?'MMA':'BOXING'):'')+'</span>'+
    '<strong class="upcoming-hero-title">'+esc((globalThis.BEFNEventTitle||(x=>x))(e.title))+'</strong>'+
    '<span class="fxc-line">'+esc([main.division,showNote?note:''].filter(Boolean).join(' · '))+'</span>'+
    (records?'<span class="fxc-records">'+esc(records)+'</span>':'')+
