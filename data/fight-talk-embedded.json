@@ -1,13 +1,13 @@
 {
-  "attemptedAt": "2026-12-30T16:38:01.057Z",
-  "checkedAt": "2026-12-30T16:38:01.057Z",
+  "attemptedAt": "2026-12-30T22:32:25.207Z",
+  "checkedAt": "2026-12-30T22:32:25.207Z",
   "windowDays": 28,
-  "articlesChecked": 23,
+  "articlesChecked": 22,
   "publisherFeedsChecked": 3,
   "publisherFeedsFailed": 0,
-  "rssArticleCandidates": 36,
+  "rssArticleCandidates": 35,
   "publisherSourcesConfigured": 33,
-  "linksFound": 14,
+  "linksFound": 9,
   "newEmbedsVerified": 1,
   "newPublisherLinksDiscovered": 0,
   "paidXApiCalls": 0,
@@ -95,6 +95,27 @@
       "embedVerified": false,
       "linkPriority": 10,
       "url": "https://www.instagram.com/p/Dhg4fymjhfr/"
+    },
+    {
+      "type": "post",
+      "platform": "X",
+      "sport": "boxing",
+      "name": "The Ring",
+      "role": "media",
+      "handle": "@RingMagazine",
+      "nativeEmbed": true,
+      "originalDateUnverified": false,
+      "postedAt": "2026-12-27T21:37:46.578Z",
+      "sourceLinkedAt": "2026-12-29T14:52:47.000Z",
+      "discoveredAt": "2026-12-30T22:32:25.207Z",
+      "sourcePublisher": "Boxing News",
+      "evidenceUrl": "https://boxingnewsonline.net/news/canelo-alvarez-called-out-for-rematch/",
+      "summary": "Original social post linked in Boxing News coverage. Its author, caption and publication date appear in the official embed.",
+      "source": "Publisher permalink + official embed verification",
+      "verification": "official-oembed",
+      "embedVerified": true,
+      "linkPriority": 10,
+      "url": "https://x.com/ringmagazine/status/2137301941155963238"
     },
     {
       "type": "post",
@@ -2306,25 +2327,6 @@
       "embedVerified": true,
       "linkPriority": 10,
       "url": "https://www.instagram.com/reel/DhF0zEruc3T/"
-    },
-    {
-      "type": "post",
-      "platform": "Instagram",
-      "sport": "mma",
-      "name": "Original Instagram post",
-      "role": "media",
-      "nativeEmbed": true,
-      "originalDateUnverified": true,
-      "sourceLinkedAt": "2026-12-19T06:33:18+00:00",
-      "discoveredAt": "2026-12-19T14:44:24.819Z",
-      "sourcePublisher": "ONE Championship",
-      "evidenceUrl": "https://www.onefc.com/news/one-fight-night-50-main-event-result-ricardo-bravo-stops-bampara-kouyate-via-third-round-tko/",
-      "summary": "Original social post linked in ONE Championship coverage. Its author, caption and publication date appear in the official embed.",
-      "source": "Publisher permalink + official embed verification",
-      "verification": "official-oembed",
-      "embedVerified": true,
-      "linkPriority": 10,
-      "url": "https://www.instagram.com/reel/DhHlrCgOH_T/"
     }
   ],
   "seenOriginals": [
@@ -5351,6 +5353,10 @@
     {
       "url": "https://www.instagram.com/reel/DhiRoZ2K2R7/",
       "firstSeen": "2026-12-30T16:38:01.057Z"
+    },
+    {
+      "url": "https://x.com/ringmagazine/status/2137301941155963238",
+      "firstSeen": "2026-12-30T22:32:25.207Z"
     }
   ],
   "note": "Only public original-post links found on vetted fight-publisher pages, official sites or curated references are collected. A trusted publisher link proves a link was present, NOT that platform oEmbed confirmed the post; embedVerified tracks this separately. Post dates are NEVER inferred from news article or discovery timestamps. No paid X API calls (US$0 of US$2 cap). Native embeds render client-side with source links as fallback. Discovery is not a complete Instagram/Threads feed."
