@@ -16,11 +16,13 @@ test('the isolated editorial redesign does not edit any frozen Sumo cache or evi
  // Everything else here (photos, style evidence, photo import status) stays frozen.
  const liveFiles=new Set([
    'data/sumo/preview-details.json','data/sumo/rikishi-index.json','data/sumo/research-h2h-history.json',
-   'data/sumo/research-h2h-opponents.json','data/sumo/research-h2h-summary.json','data/sumo/api-trusted-status.json','data/sumo/career-history.json'
+   'data/sumo/research-h2h-opponents.json','data/sumo/research-h2h-summary.json','data/sumo/api-trusted-status.json','data/sumo/career-history.json',
+   // Rewritten by the daily portrait intake (owner approved 2026-11-19); each entry is checked in test-sumo-photo-credits.mjs.
+   'data/sumo/approved-photos.json'
  ]);
  const liveSnapshot='data/sumo/preview-details.json';
  const protectedFiles=baseline.protectedFiles.filter(file=>!liveFiles.has(file.path));
- assert.equal(protectedFiles.length,3);
+ assert.equal(protectedFiles.length,2);
  for(const {path,gitBlobSha:expected,size} of protectedFiles){
    const bytes=readFileSync(new URL('../'+path,import.meta.url));
    assert.equal(bytes.length,size,path+' length changed during UX-only work');
@@ -37,7 +39,7 @@ test('the isolated editorial redesign does not edit any frozen Sumo cache or evi
  }
  const daily=JSON.parse(readFileSync(new URL('../'+liveSnapshot,import.meta.url),'utf8'));
  assert.equal(daily.schemaVersion,1);
- assert.equal(daily.bashoId,'202611');
+ assert.match(daily.bashoId,/^20\d{2}(01|03|05|07|09|11)$/);
  assert.deepEqual(daily.trackedDivisions,['Makuuchi','Juryo','Makushita']);
  for(const division of daily.trackedDivisions){
    assert.equal(daily.banzuke[division]?.status,'available');

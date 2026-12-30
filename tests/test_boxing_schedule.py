@@ -68,8 +68,13 @@ class Build(unittest.TestCase):
                              ("for vacant WBA “regular” flyweight title", "Vacant WBA regular title"),
                              ("for vacant WBC interim junior middleweight title", "Vacant WBC interim title"),
                              ("for Ursu’s British and Commonwealth welterweight titles", "British and Commonwealth titles"),
+                             ("exhibition", "Exhibition"),
                              ("junior lightweights", "")):
             self.assertEqual(boxing.title_note(detail), want)
+
+    def test_nicknames_are_dropped(self):
+        rows = refresh.parse_bout_lines("<p>February 27: Atlanta (DAZN)</p><p>Jaron “Boots” Ennis vs. Josh Kelly, 12 rounds</p>")
+        self.assertEqual(list(rows.values())[0][0][:2], ("Jaron Ennis", "Josh Kelly"))
 
     def test_misspelt_junior_is_not_the_heavier_division(self):
         self.assertEqual(refresh.weight_class("junor featherweights"), "Super Bantamweight")

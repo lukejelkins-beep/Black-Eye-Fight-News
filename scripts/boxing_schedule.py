@@ -64,6 +64,8 @@ def title_note(detail):
     """What the schedule says is at stake, or '' when it names no title."""
     text = detail or ""
     body = "/".join(dict.fromkeys(BODIES.findall(text)))
+    if re.search(r"\bexhibition\b", text, re.I):
+        return "Exhibition"
     if re.search(r"\beliminator\b", text, re.I):
         return f"{body} title eliminator".strip()
     if body and re.search(r"\bunification\b", text, re.I):

@@ -11,7 +11,8 @@ test("recovery is restricted to main and accepts successful release readiness ev
 });
 
 test("collector advances require a trusted ancestor, complete tree diff and exact offline validation", () => {
- assert.match(workflow, /head_sha=\$sha&status=success/);
+ // The conclusion is read in jq since 15 Dec 2026, because the API's status=success filter missed finished runs.
+ assert.match(workflow, /head_sha=\$sha&per_page=20"[^\n]+select\(\.conclusion == "success"\)/);
  assert.match(workflow, /compare\/\$validated\.\.\.\$sha/);
  assert.match(workflow, /git diff --no-renames --name-only -z "\$validated" "\$sha"/);
  assert.match(workflow, /data\/ufc-v4-flags\.json\|data\/ufc-36-month-roster-approval\.json/);
@@ -22,6 +23,7 @@ test("collector advances require a trusted ancestor, complete tree diff and exac
 test("only built output drift triggers recovery and both hostnames gate post-deploy QA", () => {
  assert.match(workflow, /node scripts\/build-site\.mjs/);
  assert.match(workflow, /steps\.drift\.outputs\.needed == 'true'/);
+ assert.match(workflow, /steps\.policy\.outputs\.publish == 'true'/);
  assert.match(workflow, /steps\.gate\.outputs\.sha != ''/);
  assert.match(workflow, /git ls-remote origin refs\/heads\/main/);
  assert.match(workflow, /commitId:\$sha/);

@@ -8,7 +8,8 @@ this file only says where each thing is. Last updated 2026-12-05.
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
-| Boxing cards back | Upcoming boxing cards restored (4 checked with promoters, 16 from Dan Rafael's schedule), and new ones now add themselves every three hours | Owner request 23 Dec. Checked at 390 and 1280 px. |
+| Boxing cards back | Upcoming boxing cards restored (4 checked with promoters, the rest from Dan Rafael's schedule), and new ones now add themselves every three hours | Owner request 23 Dec. Checked at 390 and 1280 px. |
+| Fewer Render builds | Routine data shares a few builds a day (Sumo during a basho first), and our own live checks download far less, to fit Render's free plan | Owner request 28 Dec; #890 and #891 merged 28 Dec. Next: live Sumo data read from GitHub so new bouts need no build (agreed 28 Dec, in review, wanted before the January basho on 10 Jan) |
 | Lighter first load | Faster page loads (owner, 20 Dec): big data files minified when the site is built, fighter-name links load their data after the page is up, one results download instead of three, fonts linked directly | Checked at 390 and 1280 px; timed against the live site. |
 | Faster re-opens | Opening the app again reuses the news, results and cards already on the phone when unchanged instead of downloading them again (owner, 20 Dec); feeds can be up to 5 minutes later; live results stay every minute | Timed on a local build; no visual change. |
 | Banzuke release day | When the next banzuke is saved, Rankings and profiles move to it straight away (January's comes ~20 days before day 1, so they stayed on November for a week); hourly checks around each release date until it is saved | Owner decision card 20 Dec. Offline tests only; live run on the Jan 2027 banzuke not yet seen. |

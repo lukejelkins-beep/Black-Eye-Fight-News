@@ -2087,7 +2087,8 @@ async function loadJson(url){
   // (owner, 9 Dec 2026: Sumo loaded slowly on phones). Each early request is used once.
   const early=window.SUMO_EARLY_DATA?.[url];
   if(early)delete window.SUMO_EARLY_DATA[url];
-  const response=await (early||fetch(url,{cache:'no-cache'}));
+  // SUMO_FETCH (sumo.html) reads the files a basho changes from GitHub first, then from the site.
+  const response=await (early||(window.SUMO_FETCH||(u=>fetch(u,{cache:'no-cache'})))(url));
   if(!response.ok)throw new Error('Cached Sumo data returned HTTP '+response.status);
   return response.json();
 }
@@ -2163,6 +2164,9 @@ async function init(){
     setKimariteMediaManifest(kimariteMedia);
     render();
   } catch(error){
+    // The live files can be newer than the site's (a new roster, for example) and then fail the checks above.
+    // The site's own copies were released together, so use those before showing an error.
+    if(window.SUMO_FETCH&&!window.SUMO_LIVE_OFF){window.SUMO_LIVE_OFF=true;window.SUMO_EARLY_DATA={};return init();}
     STATE.error=error.message || 'Unable to load the sumo data';
     render();
   }

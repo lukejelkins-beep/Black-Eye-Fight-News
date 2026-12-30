@@ -195,9 +195,12 @@ test('live API snapshot contains exactly the current top three divisions',()=>{
     assert.equal(b.status,'available',d+' banzuke not available');
     assert.equal((b.data.east?.length||0)+(b.data.west?.length||0),roster.divisionCounts[d]);
     if(d==='Makushita')for(const entry of [...b.data.east,...b.data.west]){
-      const stat=recordSummary(entry.record,'Makushita');
+      // Before day 1 the banzuke rows carry no record yet (the snapshot moves to the next basho on banzuke day).
+      const record=entry.record??[];
+      assert.ok(Array.isArray(record),'Makushita record must be a list when present');
+      const stat=recordSummary(record,'Makushita');
       assert.equal(stat.absence,null,'lower-division rest day cannot be a certified absence');
-      assert.equal(stat.win+stat.loss+stat.noBout+stat.pending,entry.record.length);
+      assert.equal(stat.win+stat.loss+stat.noBout+stat.pending,record.length);
     }
     for(const entry of [...b.data.east,...b.data.west]){
       assert.ok(!expectedSourceIds.has(entry.rikishiID),'Banzuke duplicate '+entry.rikishiID);
@@ -209,7 +212,9 @@ test('live API snapshot contains exactly the current top three divisions',()=>{
   assert.equal(roster.sourceRosterCount>=roster.count,true);
   assert.equal(roster.preview,true);
   assert.equal(details.preview,true);
-  assert.equal(details.bashoId,'202611');
+  // The live snapshot is the latest basho with a saved banzuke, so it follows the calendar rather than one fixed id.
+  assert.match(details.bashoId,/^20\d{2}(01|03|05|07|09|11)$/);
+  assert.ok(details.previousBashoId<details.bashoId,'previous basho precedes the live one');
 });
 test('JSA style evidence is explicit, source-linked and never applied to another rikishi',()=>{
   const roster=JSON.parse(readFileSync(new URL('../data/sumo/rikishi-index.json',import.meta.url),'utf8'));
@@ -393,17 +398,19 @@ test('the cached upcoming tournament list must contain verified torikumi identit
   }
 });
 
-test('Sumo preview all-190 career dates stay source-labelled and uncertified',()=>{
+test('Sumo preview career dates stay source-labelled and uncertified',()=>{
   const data=JSON.parse(readFileSync(new URL('../data/sumo/career-history.json',import.meta.url),'utf8'));
+  const roster=JSON.parse(readFileSync(new URL('../data/sumo/rikishi-index.json',import.meta.url),'utf8'));
   const ids=Object.keys(data.bySourceId||{});
   assert.equal(data.schemaVersion,1);
-  assert.equal(data.cohortSize,190);
-  assert.equal(ids.length,190);
+  // Every tracked wrestler has a career graph; former roster members keep theirs.
+  assert.equal(data.cohortSize,roster.count);
+  for(const w of roster.rikishi)assert.ok(data.bySourceId[w.sourceId],'missing career graph '+w.shikonaEn);
   assert.equal(data.certified,false);
   assert.equal(data.productionPublished,false);
   assert.equal(data.independentAdditionalDatedWeightPoints>=300,true);
   const idsUnique=new Set(ids);
-  assert.equal(idsUnique.size,190);
+  assert.equal(idsUnique.size,ids.length);
   let plotted=0;
   for(const id of ids){
     const p=data.bySourceId[id];

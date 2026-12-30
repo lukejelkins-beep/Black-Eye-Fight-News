@@ -160,7 +160,10 @@ def parse_bout_lines(page):
         if not m:
             continue
         left, right, rounds, detail = m.groups()
-        left, right = left.strip(), right.strip()
+        # Jaron “Boots” Ennis is Jaron Ennis everywhere else on the site.
+        left, right = (" ".join(re.sub('[“"][^”"]*[”"]', " ", n).split()) for n in (left, right))
+        if not left or not right:
+            continue
         if (not left[0].isupper() or not right[0].isupper() or
                 simplify(right) in ("tba", "opponenttba") or
                 simplify(left) in ("tba", "opponenttba")):

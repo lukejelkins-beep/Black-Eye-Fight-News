@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ageInJapan, japanDate, bashoDayForDate, nextDayForBasho, pairKey, h2hHistory, researchedHeadToHead, techniqueText } from '../assets/sumo-matchup.mjs';
+import { novemberDetails } from './sumo-november-fixture.mjs';
 
-const snapshot=JSON.parse(readFileSync(new URL('../data/sumo/preview-details.json',import.meta.url),'utf8'));
+const snapshot=novemberDetails();
 
 test('2026 November basho shows tomorrow as day 9 in Japan on November 15',()=>{
   const when='2026-11-15T00:25:00Z'; // 09:25 JST (11:25 Melbourne AEDT)

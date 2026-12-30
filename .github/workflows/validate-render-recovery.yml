@@ -5,7 +5,11 @@ on:
     paths:
       - '.github/workflows/befn-render-deploy-recovery.yml'
       - '.github/workflows/validate-render-recovery.yml'
+      - '.github/workflows/sumo-preview-evening-watch.yml'
+      - 'scripts/publish-policy.mjs'
+      - 'scripts/sumo-day-complete.mjs'
       - 'tests/test-render-recovery-contract.mjs'
+      - 'tests/test-publish-policy.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,4 +25,4 @@ jobs:
       - name: Validate workflow YAML and gating assertions
         run: |
           ruby -e "require 'yaml'; YAML.load_file('.github/workflows/befn-render-deploy-recovery.yml')"
-          node --test tests/test-render-recovery-contract.mjs
+          node --test tests/test-render-recovery-contract.mjs tests/test-publish-policy.mjs
