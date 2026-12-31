@@ -12,6 +12,8 @@ on:
       - 'scripts/refresh-upcoming-cards.py'
       - 'scripts/boxing_schedule.py'
       - 'tests/test_boxing_schedule.py'
+      - 'scripts/boxing_second_source.py'
+      - 'tests/test_boxing_second_source.py'
       - 'scripts/upcoming_two_source_records.py'
       - 'tests/test_upcoming_two_source_records.py'
       - '.github/workflows/refresh-upcoming-cards.yml'
@@ -35,7 +37,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate event merging and publisher checks
-        run: python -m unittest discover -s tests -p 'test_upcoming_cards.py' && python -m unittest discover -s tests -p 'test_one_schedule.py' && python -m unittest discover -s tests -p 'test_espn_pfl_schedule.py' && python -m unittest discover -s tests -p 'test_ksw_schedule.py' && python -m unittest discover -s tests -p 'test_boxing_schedule.py' && python -m unittest discover -s tests -p 'test_upcoming_two_source_records.py'
+        run: python -m unittest discover -s tests -p 'test_upcoming_cards.py' && python -m unittest discover -s tests -p 'test_one_schedule.py' && python -m unittest discover -s tests -p 'test_espn_pfl_schedule.py' && python -m unittest discover -s tests -p 'test_ksw_schedule.py' && python -m unittest discover -s tests -p 'test_boxing_schedule.py' && python -m unittest discover -s tests -p 'test_boxing_second_source.py' && python -m unittest discover -s tests -p 'test_upcoming_two_source_records.py'
       - name: Validate browser-side upcoming card JavaScript
         run: |
           node --check assets/upcoming-cards.js
@@ -43,6 +45,8 @@ jobs:
           node tests/test-upcoming-merge.cjs
       - name: Cross-check official sources and publish confirmed fight-card changes
         shell: bash
+        env:
+          BOXERBOOK_API_KEY: ${{ secrets.BOXERBOOK_API_KEY || secrets.BOXERBOOK_KEY || secrets.BOXERBOOK_KEU }}
         run: |
           set -euo pipefail
           git config user.name 'upcoming-card-updater[bot]'

@@ -18,7 +18,7 @@ const document={
  querySelectorAll:()=>[]
 };
 const sandbox={
- window:{},document,
+ window:{},document,location:{hash:''},
  URL,Date,Intl,console,
  AbortSignal:{timeout:()=>undefined},
  requestAnimationFrame:undefined,
@@ -60,5 +60,14 @@ vm.runInNewContext(source,sandbox,{timeout:5000});
  // Owner decision 2, quick win 5 (1 Dec 2026): one quiet source line per card is the only link.
  assert(/<p class="upcoming-source">Card from <a href="https:\/\/example\.org\/event" target="_blank" rel="noopener">example\.org<\/a>/.test(html),'Each card names and links its source');
  assert(!html.replace(/<p class="upcoming-source">[\s\S]*?<\/p>/g,'').includes('<a href='),'Apart from the source line, upcoming card previews stay display-only');
+ // Owner, 31 Dec 2026: warn when neither boxing schedule has been read for three days, and credit Boxerbook.
+ const ago=days=>new Date(Date.now()-days*86400000).toISOString();
+ const listing=async(stamps,sport='boxing')=>{Object.assign(fixture,stamps);await sandbox.window.UpcomingCards.load(true);return sandbox.window.UpcomingCards.render(sport)};
+ assert(!html.includes('Boxing cards last checked'),'No warning without check times');
+ assert((await listing({scheduleLastCheckedAt:ago(5),secondScheduleLastCheckedAt:ago(4)})).includes('Boxing cards last checked'),'Old list warns');
+ assert(!sandbox.window.UpcomingCards.render('mma').includes('Boxing cards last checked'),'Only where boxing is listed');
+ assert(!(await listing({secondScheduleLastCheckedAt:ago(0.1)})).includes('Boxing cards last checked'),'One fresh source is enough');
+ fixture.events[0].bouts[1].source='https://boxerbook.com/bout/1';
+ assert((await listing({})).includes('data from <a href="https://boxerbook.com"'),'Boxerbook data is credited with a link');
  console.log('Upcoming card UI: sourced records, unknown fallbacks, event poster and verified undercard sections passed');
 })().catch(e=>{console.error(e);process.exitCode=1});

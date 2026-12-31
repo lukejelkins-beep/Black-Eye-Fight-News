@@ -2,6 +2,17 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2026-12-31 — A second source for boxing cards, and an old-list warning
+
+Owner, 31 Dec 2026: "Yes" to looking for a second source and adding a warning when the list gets old. Dan Rafael's site let only 10 of 60 refreshes through from 10 to 31 December.
+
+- **Second source: Boxerbook's API**, one request every three hours with the key the results importer already uses. Its terms allow personal, non-commercial sites with a linked credit, which shows on any card using its data.
+- **Dan Rafael's schedule keeps the last word.** Boxerbook acts only when that schedule could not be read, and only on news: a new card, a new opponent on a bout it had confirmed, or a confirmed card missing from two reads in a row. Rules in `docs/boxerbook-source.md`.
+- **Hand-entered cards** are never changed by it.
+- **Warning:** the Boxing and All lists say "Boxing cards last checked 28 Dec. Later changes may be missing." when neither source has been read for three days, in the existing `.upcoming-feed-warning` style. The refresh health report flags it after one day.
+- Regional belts that carry a world body's name ("WBC International") no longer count as world titles.
+- Not used: Fightmag (few events, no API), box.live and Tapology (refuse automatic reads).
+
 ## 2026-12-23 — Boxing cards add themselves
 
 Owner, 23 Dec 2026: "Are there really no upcoming boxing fight cards?" The Boxing tab was empty because the refresher could only add bouts to boxing cards typed in by hand, and the last of those finished on 19 Dec.
@@ -10,7 +21,7 @@ Owner, 23 Dec 2026: "Are there really no upcoming boxing fight cards?" The Boxin
 - **They follow the schedule** until the day before the event (opponent, date, cancellation). A card typed in by hand always wins; delete `addedBy` to take one over.
 - **Typed in by hand, promoter-checked:** Paul v Doumbé, Ioka v Gaballo, Serrano v Falzon, Iwata v Santiago. Garner v Dickens (9 Jan) is off, Garner injured.
 - **Alarm:** the refresh health report flags a feed with no upcoming boxing cards.
-- Boxerbook is not used for this: its terms need an API key and on-screen credit, and rule out bulk copying.
+- Boxerbook was not used for this at first; since 31 Dec 2026 it is the second source (see that entry).
 
 ## 2026-12-14 — Age and reach win shares on the tale of the tape
 

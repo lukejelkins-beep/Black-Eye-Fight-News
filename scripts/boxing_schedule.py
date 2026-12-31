@@ -27,6 +27,8 @@ ADDED_BY = "scripts/boxing_schedule.py"
 HORIZON_DAYS = 60
 # The schedule keeps a card for a few days after it was held; older than this means next year.
 PAST_DAYS = 30
+# "WBA-NABA title", "WBC International title": regional belts that carry a world body's name.
+REGIONAL_BELT = re.compile(r"\b(?:NAB[AFO]|Inter-?Continental|International|Continental|Silver|Youth|Oriental|Asia\w*|Latino)\b", re.I)
 BODIES = re.compile(r"\b(?:WBC|WBA|IBF|WBO)\b")
 NOTE = "From Dan Rafael's fight schedule; bout order and start time not confirmed."
 
@@ -68,10 +70,12 @@ def title_note(detail):
         return "Exhibition"
     if re.search(r"\beliminator\b", text, re.I):
         return f"{body} title eliminator".strip()
+    if body and REGIONAL_BELT.search(text):
+        return "Regional title"
     if body and re.search(r"\bunification\b", text, re.I):
         return f"{body} world title unification"
     if body and re.search(r"\btitles?\b", text, re.I):
-        vacant = "Vacant " if re.search(r"\bfor vacant (?!.*\band\b)", text, re.I) else ""
+        vacant = "Vacant " if re.search(r"(?:\bfor|^) ?vacant (?!.*\band\b)", text, re.I) else ""
         if re.search(r"\binterim\b", text, re.I):
             return f"{vacant}{body} interim title"
         if re.search(r"\bregular\b", text, re.I):

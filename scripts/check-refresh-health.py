@@ -92,6 +92,12 @@ def boxing_cards(payload, now):
     return f"{count} upcoming boxing cards listed", count > 0
 
 
+def boxing_schedule_age(payload, now):
+    """lastCheckedAt says the job ran, not that either boxing schedule could be read."""
+    stamps = [s for s in (as_time(payload.get(k)) for k in ("scheduleLastCheckedAt", "secondScheduleLastCheckedAt")) if s]
+    return check_time(max(stamps).isoformat() if stamps else None, now, 24 * 60)
+
+
 def get_json(origin, file):
     request = Request(f"{origin}/data/{file}?befn_health={int(datetime.now(timezone.utc).timestamp())}",
                       headers={"Cache-Control": "no-cache", "Accept-Encoding": "gzip", "User-Agent": "BEFN Refresh Health/1.0"})
@@ -146,6 +152,7 @@ def render(data, now, download, run_status=None):
                 record(label, origin, compare_check(source_stamp, payload.get(field), now, minutes))
     cards = json.loads((data / "upcoming-cards.json").read_text(encoding="utf8"))
     record("Upcoming boxing cards", "GitHub source", boxing_cards(cards, now))
+    record("Boxing schedule reads", "GitHub source", boxing_schedule_age(cards, now))
     results = json.loads((data / "results.json").read_text(encoding="utf8"))
     record("Event results", "GitHub source", age_results(results, now))
     for origin in ORIGINS:

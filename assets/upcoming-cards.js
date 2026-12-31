@@ -282,7 +282,7 @@ window.UpcomingCards=(()=>{
  const SOURCE_NAMES={'ufc.com':'UFC.com','onefc.com':'ONE Championship','kswmma.com':'KSW','boxxer.com':'BOXXER',
   'matchroomboxing.com':'Matchroom','premierboxingchampions.com':'PBC','salitapromotions.com':'Salita Promotions',
   'netflix.com':'Netflix','boxingscene.com':'BoxingScene','chasecenter.com':'Chase Center','espn.com':'ESPN',
-  'ufcalendar.com':'UFCalendar','en.wikipedia.org':'Wikipedia','pflmma.com':'PFL','danrafael.substack.com':'Dan Rafael'};
+  'ufcalendar.com':'UFCalendar','en.wikipedia.org':'Wikipedia','pflmma.com':'PFL','danrafael.substack.com':'Dan Rafael','boxerbook.com':'Boxerbook'};
  const sourceHost=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.hostname.replace(/^www\./,''):''}catch{return ''}};
  function stampTime(iso){
   const d=new Date(iso);if(!Number.isFinite(d.getTime()))return '';
@@ -295,6 +295,8 @@ window.UpcomingCards=(()=>{
   const verified=!checked&&/^\d{4}-\d\d-\d\d$/.test(e.verifiedAt||'')?new Date(e.verifiedAt+'T12:00:00Z').toLocaleDateString(window.FightTime.locale,{day:'numeric',month:'short',timeZone:'UTC'}):'';
   return '<p class="upcoming-source">Card from <a href="'+href(e.source)+'" target="_blank" rel="noopener">'+esc(SOURCE_NAMES[own]||own)+'</a>'+
    (others?' + '+others+' more source'+(others>1?'s':''):'')+
+   /* Boxerbook's terms: credit with a link wherever its data shows. */
+   (own!=='boxerbook.com'&&e.bouts.some(b=>sourceHost(b.source)==='boxerbook.com')?' · data from <a href="https://boxerbook.com" target="_blank" rel="noopener">Boxerbook</a>':'')+
    (checked?' · checked '+esc(checked):verified?' · verified '+esc(verified):'')+'</p>';
  }
  /* Reasons for fights taken off a card (owner, 1 Dec 2026): an editorial list, data/removed-bout-reasons.json,
@@ -377,6 +379,14 @@ window.UpcomingCards=(()=>{
   return '<details class="result-event upcoming-event" data-upcoming-card="'+esc(e.id)+'" data-befn-sport="'+esc(e.sport)+'" '+(opened.has(e.id)?'open':'')+'>'+summary+
    '<div class="upcoming-expanded">'+watchStrip(e)+sourceLine(e)+'<div class="upcoming-card-bar"><strong>Fight card</strong></div>'+tabs+panels+cancelledHTML(e)+relatedNewsHTML(e)+'</div></details>';
  }
+ /* Warn when neither boxing schedule has been read for three days (owner, 31 Dec 2026). lastCheckedAt only says the job ran. */
+ const BOXING_STALE_MS=3*86400000;
+ function boxingStale(sport){
+  if(sport!=='boxing'&&sport!=='all')return '';
+  const read=Math.max(...[feed.scheduleLastCheckedAt,feed.secondScheduleLastCheckedAt].map(x=>Date.parse(x)||0));
+  if(!read||Date.now()-read<BOXING_STALE_MS)return '';
+  return '<p class="upcoming-feed-warning" role="status">Boxing cards last checked '+esc(new Date(read).toLocaleDateString(window.FightTime.locale,{day:'numeric',month:'short'}))+'. Later changes may be missing.</p>';
+ }
  function listingRaw(sport){
   if(!feed)return '<div class="upcoming-loading" role="status">'+(error?'Upcoming card feed unavailable. Please reload to try again.':'Loading announced fight cards…')+'</div>';
   const today=localDate(),recent=window.FightTime.dayKey(new Date(Date.now()-2*86400000));
@@ -403,7 +413,7 @@ window.UpcomingCards=(()=>{
    return '<section class="upcoming-list-group'+(cls?' '+cls:'')+'"><h3 class="upcoming-list-heading">'+esc(label)+'</h3><div class="fxc-grid">'+items.map(eventCard).join('')+'</div></section>';
   }
   return '<div class="upcoming-schedule" id="fxc-schedule">'+
-   (error?'<p class="upcoming-feed-warning">Latest refresh failed; showing saved listings.</p>':'')+
+   (error?'<p class="upcoming-feed-warning">Latest refresh failed; showing saved listings.</p>':'')+boxingStale(sport)+
    (lead?section('Headline fight',[lead],'fxc-feature'):'')+
    section('This week',rest.filter(e=>daysOut(e)<=7))+
    section('Next week',rest.filter(e=>daysOut(e)>7&&daysOut(e)<=14))+

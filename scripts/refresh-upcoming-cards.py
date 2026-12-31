@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 import hashlib
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -20,6 +21,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import boxing_schedule  # noqa: E402
+import boxing_second_source  # noqa: E402
 import one_schedule  # noqa: E402  (sibling module; works when loaded by path in tests)
 import espn_pfl_schedule  # noqa: E402
 import ksw_schedule  # noqa: E402
@@ -534,6 +536,23 @@ def refresh_kabayel_undercard(event, now):
         event["independentUndercardCheckedAt"] = now
     return added
 
+def refresh_boxing_second_source(data, now, schedule_read):
+    """Boxerbook's list beside Dan Rafael's schedule (scripts/boxing_second_source.py)."""
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    key = os.getenv("BOXERBOOK_API_KEY", "")
+    if key:
+        headers["Authorization"] = "Bearer " + key
+    with urlopen(Request(boxing_second_source.URL, headers=headers), timeout=20) as response:
+        rows = boxing_second_source.read(json.loads(response.read(4_000_000)))
+    log, skipped = boxing_second_source.apply(data["events"], rows, now, datetime.now(timezone.utc).date(),
+                                              schedule_read, data.get("secondScheduleSkipped"))
+    if skipped is not None:
+        data["secondScheduleSkipped"] = skipped
+    data["secondScheduleSource"] = "https://boxerbook.com/schedule"
+    data["secondScheduleLastCheckedAt"] = now
+    return len(rows), log
+
+
 def refresh_one(events, now):
     """Add upcoming ONE Championship cards that have named MMA bouts (scripts/one_schedule.py).
     Existing events are never changed; any fetch or parse problem keeps what is there."""
@@ -608,6 +627,7 @@ def main():
                 event["segments"] = segments
                 event["segmentsSource"] = event.get("source", "")
                 event["segmentsCheckedAt"] = now
+    schedule_read = False
     try:
         schedule = latest_schedule()
         blocks = parse_bout_lines(webpage(schedule, cap=2_000_000))
@@ -627,8 +647,14 @@ def main():
         boxing = boxing_schedule.sync(events, cards, today)
         print(f"Boxing cards from the schedule: {len(cards)} listed, added {boxing['added']}, removed {boxing['removed']}"
               + ("; far fewer cards than before, so nothing was removed" if boxing["held"] else ""))
+        schedule_read = not boxing["held"]
     except Exception as exc:
-        print(f"Independent schedule check failed ({type(exc).__name__}): retained previously verified bouts")
+        print(f"Independent schedule check failed ({type(exc).__name__} {getattr(exc, 'code', '')}): retained previously verified bouts")
+    try:
+        listed, changes = refresh_boxing_second_source(data, now, schedule_read)
+        print(f"Boxerbook second source: {listed} bouts read" + ("; " + "; ".join(changes) if changes else ", no changes"))
+    except Exception as exc:
+        print(f"Boxerbook second source unavailable ({type(exc).__name__} {getattr(exc, 'code', '')}); boxing cards retained")
     for event in events:
         if event.get("id") == "pacheco-fulghum-2026-11-14":
             try:
