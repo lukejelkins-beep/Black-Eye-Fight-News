@@ -9,7 +9,7 @@ this file only says where each thing is. Last updated 2026-12-05.
 | PR | What | Notes |
 | --- | --- | --- |
 | #895 | Photos on upcoming boxing cards: 136 boxers from Muse's folder; cut-out where it is clean, else the photo in the same slot. Still without one: 22 boxers | Owner request 31 Dec. Checked at 390 and 1280 px. |
-| Second boxing source | Boxerbook's list checks boxing cards every three hours when Dan Rafael's site refuses, and the list says so when neither has been read for three days | Owner request 31 Dec. Checked at 390 and 1280 px. |
+| #896 | Second boxing source: Boxerbook's list checks boxing cards every three hours when Dan Rafael's site refuses, and the list says so when neither has been read for three days | Owner request 31 Dec. Checked at 390 and 1280 px. |
 | Boxing cards back | Upcoming boxing cards restored (4 checked with promoters, the rest from Dan Rafael's schedule), and new ones now add themselves, though Dan Rafael's site is only readable from GitHub every few days | Owner request 23 Dec. Checked at 390 and 1280 px. |
 | Fewer Render builds | Routine data shares a few builds a day (Sumo during a basho first), and our own live checks download far less, to fit Render's free plan | Owner request 28 Dec; #890 and #891 merged 28 Dec. Next: live Sumo data read from GitHub so new bouts need no build (agreed 28 Dec, in review, wanted before the January basho on 10 Jan) |
 | Lighter first load | Faster page loads (owner, 20 Dec): big data files minified when the site is built, fighter-name links load their data after the page is up, one results download instead of three, fonts linked directly | Checked at 390 and 1280 px; timed against the live site. |
