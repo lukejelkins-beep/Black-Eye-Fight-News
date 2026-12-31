@@ -35,6 +35,12 @@ class TestRefreshHealth(unittest.TestCase):
         event["status"] = "completed"
         self.assertTrue(HEALTH.age_results(payload, NOW)[1])
 
+    def test_boxing_schedule_age_uses_the_newest_read(self):
+        old, new = "2026-11-25T00:00:00Z", (NOW - timedelta(hours=2)).isoformat()
+        self.assertFalse(HEALTH.boxing_schedule_age({"lastCheckedAt": new, "scheduleLastCheckedAt": old}, NOW)[1])
+        self.assertTrue(HEALTH.boxing_schedule_age({"scheduleLastCheckedAt": old, "secondScheduleLastCheckedAt": new}, NOW)[1])
+        self.assertFalse(HEALTH.boxing_schedule_age({}, NOW)[1])
+
     def test_a_future_first_run_is_distinct_from_missing_a_run(self):
         self.assertTrue(HEALTH.scheduled_status(None, "2026-12-01T04:41:00Z", NOW, 240)[1])
         self.assertFalse(HEALTH.scheduled_status(None, "2026-11-29T04:41:00Z", NOW, 240)[1])

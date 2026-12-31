@@ -1,6 +1,15 @@
 # Boxerbook — supplementary boxing source integration
 
-**Status: QA-only, not deployed or automatically publishing** (12 November 2026).
+## Upcoming cards: second source (31 December 2026)
+
+`scripts/boxing_second_source.py`, called by `scripts/refresh-upcoming-cards.py`, reads `GET /v1/schedule?when=30d` once per refresh (8 requests a day of the free key's 100). It is separate from the QA tool described below.
+
+- Dan Rafael's schedule has the last word. When it was read in the same run, Boxerbook changes nothing: bouts both list get a `secondSource` link, and cards only Boxerbook has are noted in `secondScheduleSkipped` so they are not added later.
+- When it could not be read, Boxerbook may add a card that is new since the last comparison (broadcaster named or world title), change the opponent on a bout it had confirmed, and remove an automatic card it had confirmed after two reads in a row without either main-event fighter.
+- Hand-entered cards never change. Boxerbook start times are not used. Truncated or empty answers are refused.
+- Any card showing its data links to Boxerbook.
+
+**Status of the QA tool below: QA-only, not deployed or automatically publishing** (12 November 2026).
 
 Authoritative references:
 - https://boxerbook.com/developers
