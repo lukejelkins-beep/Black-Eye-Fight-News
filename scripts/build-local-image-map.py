@@ -12,6 +12,10 @@ root = Path(__file__).resolve().parent.parent
 REGISTERS = ["data/ufc-image-register.json", "data/boxing-image-register.json", "data/mma-image-register.json"]
 norm = lambda s: unicodedata.normalize("NFD", s.replace("\u2018", "'").replace("\u2019", "'")).encode("ascii", "ignore").decode().strip().lower()
 
+# One person in two registers, checked by eye: not a clash. The later register's photo is used, so a UFC fighter who
+# turned boxer shows on boxing cards.
+SAME_PERSON = {"molly mccann"}
+
 bases, m, clash = [], {}, set()
 for path in REGISTERS:
     f = root / path
@@ -27,7 +31,7 @@ for path in REGISTERS:
         if not all((root / base / name).exists() for name in r["files"].values()):
             continue  # never point the site at a file that is not there
         k = norm(r["name"])
-        if k in m:
+        if k in m and k not in SAME_PERSON:
             clash.add(k)
         m[k] = [r["id"], b]
         kept += 1

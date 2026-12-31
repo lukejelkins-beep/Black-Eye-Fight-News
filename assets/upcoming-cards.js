@@ -137,7 +137,8 @@ window.UpcomingCards=(()=>{
   const main=e.bouts.find(b=>b.section==='main')||e.bouts[0],S=window.BEFNCutoutStd;
   return (main?.fighters||[]).slice(0,2).map((name,i)=>{
    const k=String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[øØ]/g,'o').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-   const c=cutouts[k],src=c&&c.ok===true&&S?S.url(S.setOf(c.dir),k,'l'):'';
+   const c=cutouts[k],box=/box/i.test(String(e.sport||''))&&S&&S.has('boxing',k);
+   const src=box?S.url('boxing',k,'l'):c&&c.ok===true&&S?S.url(S.setOf(c.dir),k,'l'):'';
    return (i?'<span class="fxc-vs" aria-hidden="true">vs</span>':'')+'<span class="upcoming-hero-fighter-slot fxc-side is-std">'+
     (src?'<img class="befn-std befn-std-m" src="'+esc(src)+'" alt="" width="192" height="240" loading="lazy" decoding="async" onerror="this.remove()">':boxPhoto(name,e,'m'))+
     '<span class="upcoming-hero-fighter-name">'+esc(name)+'</span></span>';
