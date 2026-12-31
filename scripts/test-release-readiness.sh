@@ -48,6 +48,7 @@ node --test tests/test-fighter-profile-a.cjs
 node tests/test-fighter-finish-clips.cjs
 
 node tests/test-upcoming-ui.cjs
+node tests/test-boxing-card-photos.cjs
 node tests/test-upcoming-merge.cjs
 python3 -m unittest discover -s tests -p 'test_results.py'
 python3 -m unittest discover -s tests -p 'test_fighter_records.py'

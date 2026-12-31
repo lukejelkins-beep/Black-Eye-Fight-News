@@ -61,6 +61,11 @@ ALIASES = {
         # profiles themselves are merged by the certification job, not here (AGENTS.md).
         "mahammadali-osmanli": "mehemmedeli-osmanli",
     },
+    # A typographic apostrophe on the card becomes a dash in the page's slug, but is dropped from the photo's.
+    "boxing": {
+        "sa-rai-brown-el": "sarai-brown-el",
+        "louie-o-doherty": "louie-odoherty",
+    },
 }
 
 W, H, TOP, HEAD_W = 400, 500, 14, 200  # canvas, crown row, head width: the 1 Dec mock-ups' normaliser
@@ -96,6 +101,20 @@ BY_EYE = {
     "ufc/colton-smith": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "ufc/john-lineker": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
     "ufc/kurt-pellegrino": "face-only crop: the head is measured on spiky or braided hair, so it is enlarged past the standard size and looks soft (1 Dec 2026)",
+    "boxing/arslanbek-makhmudov": "the source ends in a hard line across the chest (31 Dec 2026)",
+    "boxing/brandon-adams": "the source edge cuts the side of the face straight (31 Dec 2026)",
+    "boxing/cain-sandoval": "the source ends in a hard line under the glove (31 Dec 2026)",
+    "boxing/charly-suarez": "the opponent's glove covers the face and the source edges show (31 Dec 2026)",
+    "boxing/eridson-garcia": "the glove hides the chin and the shoulder is cut (31 Dec 2026)",
+    "boxing/jahyden-britton": "the source ends in a hard line under the chin (31 Dec 2026)",
+    "boxing/jake-goodwin": "the source ends in a hard line under the chin (31 Dec 2026)",
+    "boxing/junior-leandro-zarate": "the glove is cut and the source edge shows (31 Dec 2026)",
+    "boxing/mia-ellis": "the source ends in a hard line across the chest (31 Dec 2026)",
+    "boxing/morten-givskov": "soft, with a hard line under the shoulder (31 Dec 2026)",
+    "boxing/oscar-duarte": "his own glove and the opponent's arm are cut into the figure (31 Dec 2026)",
+    "boxing/quaise-khademi": "the source ends in a hard line across the chest (31 Dec 2026)",
+    "boxing/serhii-bohachuk": "bent forward, with the glove left in pieces (31 Dec 2026)",
+    "boxing/thorbjorn-boudigaard": "a second person behind the shoulder (31 Dec 2026)",
 }
 
 SETS = {

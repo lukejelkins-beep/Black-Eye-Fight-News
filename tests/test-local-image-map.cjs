@@ -35,6 +35,8 @@ assert.strictEqual(api.url('  ' + someBoxer.name.toUpperCase() + ' ', 'thumb'), 
 const names = [...ufc.images, ...boxing.images].map(i => i.name.normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase());
 const seen = new Set(), twice = new Set();
 names.forEach(n => (seen.has(n) ? twice.add(n) : seen.add(n)));
+// Molly McCann (UFC, then boxing) is one person in two registers, so she keeps a photo.
+if (twice.delete('molly mccann')) assert.strictEqual(api.url('Molly McCann', 'portrait'), boxing.basePath + 'molly-mccann-portrait.webp');
 twice.forEach(n => assert.strictEqual(api.url(n, 'thumb'), '', 'ambiguous name should resolve to nothing: ' + n));
 
 // Every file the map can hand out exists.
@@ -68,6 +70,10 @@ for (const r of boxing.images) {
     assert(/^Getty Images/.test(r.credit || ''), 'no Getty credit for ' + r.name);
     assert(/^owner, 2026-12-02: /.test(r.attestation || ''), 'no owner attestation for ' + r.name);
     assert(/^https:\/\/media\.gettyimages\.com\/id\/\d+\//.test(r.sourceUrl), 'no Getty image id for ' + r.name);
+  } else if (r.rights === 'owner-supplied') {
+    // Photographs the owner supplied: the site each came from, and the owner's dated statement.
+    assert(/^via [a-z0-9.-]+\.[a-z]+$/.test(r.credit || ''), 'no source credit for ' + r.name);
+    assert(/^owner, \d{4}-\d\d-\d\d: /.test(r.attestation || ''), 'no owner statement for ' + r.name);
   } else {
     // A Creative Commons photograph is only usable with its photographer and licence named.
     assert.strictEqual(r.rights, 'wikimedia-cc', 'unknown rights for ' + r.name + ': ' + r.rights);

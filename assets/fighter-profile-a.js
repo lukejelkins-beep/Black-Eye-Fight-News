@@ -878,13 +878,16 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
  // sport's own set. A fighter without one leaves the space empty: no photograph, no initials, no "Photo unavailable".
  function pictureFor(f,m){
   const S=root.BEFNCutoutStd,sets=m.kind==="boxing"?["boxing"]:m.ufc?["ufc","champion"]:["mma"],src=S&&m.slug?S.first(sets,m.slug,"l"):"";
-  return src?{src,cut:true}:null;
+  if(src)return {src,cut:true};
+  // Boxers only (owner, 31 Dec 2026): no cut-out, so the registered boxing photo fills the same slot with soft edges.
+  const photo=m.kind==="boxing"&&root.BEFNLocalImages?root.BEFNLocalImages.url(f.name,"portrait"):"";
+  return photo.startsWith("assets/img/boxing/")?{src:photo,cut:true,photo:true}:null;
  }
  function portraitHTML(name,pic){
   if(!pic)return '<div class="befn-pa-portrait is-empty" aria-hidden="true"></div>';
   return '<div class="befn-portrait-slot befn-pa-portrait" data-fighter-portrait="'+esc(name)+'" data-portrait-state="fallback">'+
    '<div class="befn-portrait-fallback" role="img" aria-label="Photograph unavailable for '+esc(name)+'"><strong aria-hidden="true">'+esc(initials(name))+'</strong><span aria-hidden="true">Photo unavailable</span></div>'+
-   (pic?'<img loading="eager" src="'+esc(pic.src)+'" alt="Photograph of '+esc(name)+'"'+(pic.cut?'':' referrerpolicy="no-referrer"')+'>':'')+'</div>';
+   (pic?'<img loading="eager" src="'+esc(pic.src)+'" alt="Photograph of '+esc(name)+'"'+(pic.photo?' class="befn-pa-boxphoto"':'')+(pic.cut?'':' referrerpolicy="no-referrer"')+'>':'')+'</div>';
  }
  // Flag backdrop, option P2 "dark band" (owner, 24 Nov 2026, kept for design A on 25 Nov): a UFC fighter shown as a
  // cut-out stands over a faded half of their flag (data/ufc-fighter-countries.json, as shown on UFC telecasts). No
@@ -1121,7 +1124,7 @@ const winText=(w,again)=>(w.event?(again?"won again ":"won ")+monthOf(w.won)+" Â
    e.preventDefault();select(tab.closest(".befn-pa"),tabs[next].dataset.paTab,true);
   });
  }
- const api={careerFights,careerNumbers,worldTitleDivisions,ageOn,cmOf,careerStatsHTML,punchHTML,boxingStatusHTML,titleLines,titleEvent,statusHTML,slugOf,promoName,sportOfId,parseRecord,dateText,daysBetween,countdownText,dayDateText,nextHTML,dropInitials,fightsFor,nextFightFor,boxingBelts,basicProfile,idFor,model,shellHTML,
+ const api={careerFights,careerNumbers,worldTitleDivisions,ageOn,cmOf,careerStatsHTML,punchHTML,boxingStatusHTML,titleLines,titleEvent,statusHTML,slugOf,promoName,sportOfId,parseRecord,dateText,daysBetween,countdownText,dayDateText,nextHTML,dropInitials,pictureFor,fightsFor,nextFightFor,boxingBelts,basicProfile,idFor,model,shellHTML,
   render,layout,absorb,basicFor,load,select,_data:data};
  root.BEFNProfileA=api;
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
