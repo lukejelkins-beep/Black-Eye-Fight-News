@@ -12,6 +12,11 @@ img.befn-std{display:block!important;flex:none!important;max-width:none!importan
 img.befn-std-s{width:96px!important;height:120px!important}
 img.befn-std-m{width:192px!important;height:240px!important}
 img.befn-std-l{width:224px!important;height:280px!important}
+/* Boxing cards only (owner, 31 Dec 2026): a photo with no cut-out fills the same slot, with the cut-outs' chest fade. */
+img.upcoming-box-photo{display:block!important;flex:none!important;max-width:none!important;object-fit:cover!important;object-position:50% 20%!important;
+ border:0!important;border-radius:0!important;-webkit-mask-image:linear-gradient(#000 76%,transparent)!important;mask-image:linear-gradient(#000 76%,transparent)!important}
+img.upcoming-box-photo-s{width:96px!important;height:120px!important}
+#main #upcoming-cards-root #fxc-schedule .fxc-side.is-std img.upcoming-box-photo-m{position:static!important;width:192px!important;height:240px!important;transform:none!important}
 /* Upcoming bout rows (assets/upcoming-cards.js): the cut-out stands on the row's bottom edge. */
 #main #upcoming-cards-root .upcoming-bout .upcoming-std{align-self:flex-end}
 #main #upcoming-cards-root .upcoming-bout.result-bout-compact .result-matchup{padding-bottom:0!important}

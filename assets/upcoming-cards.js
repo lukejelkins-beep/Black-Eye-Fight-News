@@ -30,13 +30,20 @@ window.UpcomingCards=(()=>{
  }
  /* Bout rows: the fighter's standard cut-out (owner decision 7, 1 Dec 2026; assets/cutout-std.js), 96x120 with no disc,
     frame or flag behind it. A fighter without one leaves the 96x120 space empty: no photo, no initials. UFC cards read
-    the UFC set, other MMA cards the other promotions' set first, boxing cards the boxing set. */
+    the UFC set, other MMA cards the other promotions' set first, boxing cards the boxing set.
+    Boxing only (owner, 31 Dec 2026): a boxer with a registered photo but no standard cut-out shows that photo instead,
+    cropped to the same slot (boxPhoto); one with neither still leaves the space empty. */
+ function boxPhoto(name,e,size){
+  if(!/box/i.test(String(e&&e.sport||'')))return '';
+  const src=window.BEFNLocalImages?window.BEFNLocalImages.url(name,'portrait'):'',wh=size==='m'?[192,240]:[96,120];
+  return src.startsWith('assets/img/boxing/')?'<img class="upcoming-box-photo upcoming-box-photo-'+size+'" src="'+esc(src)+'" alt="" width="'+wh[0]+'" height="'+wh[1]+'" loading="lazy" decoding="async" onerror="this.remove()">':'';
+ }
  function stdSlot(name,e){
   const S=window.BEFNCutoutStd,k=String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[øØ]/g,'o').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const text=[e&&e.sport,e&&e.promotion,e&&e.title,e&&e.name].filter(Boolean).join(' ');
   const sets=/box/i.test(String(e&&e.sport||''))?['boxing']:/\bufc\b/i.test(text)?['ufc']:['mma','ufc'];
   const set=S?sets.find(x=>S.has(x,k)):'';
-  return '<span class="upcoming-std befn-std-slot befn-std-slot-s" data-portrait-ignore>'+(set?S.img(set,k,'s',''):'')+'</span>';
+  return '<span class="upcoming-std befn-std-slot befn-std-slot-s" data-portrait-ignore>'+(set?S.img(set,k,'s',''):boxPhoto(name,e,'s'))+'</span>';
  }
  function fighterRecord(b,index){
   const record=Array.isArray(b.records)?b.records[index]:null;
@@ -132,7 +139,7 @@ window.UpcomingCards=(()=>{
    const k=String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[øØ]/g,'o').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
    const c=cutouts[k],src=c&&c.ok===true&&S?S.url(S.setOf(c.dir),k,'l'):'';
    return (i?'<span class="fxc-vs" aria-hidden="true">vs</span>':'')+'<span class="upcoming-hero-fighter-slot fxc-side is-std">'+
-    (src?'<img class="befn-std befn-std-m" src="'+esc(src)+'" alt="" width="192" height="240" loading="lazy" decoding="async" onerror="this.remove()">':'')+
+    (src?'<img class="befn-std befn-std-m" src="'+esc(src)+'" alt="" width="192" height="240" loading="lazy" decoding="async" onerror="this.remove()">':boxPhoto(name,e,'m'))+
     '<span class="upcoming-hero-fighter-name">'+esc(name)+'</span></span>';
   }).join('');
  }
