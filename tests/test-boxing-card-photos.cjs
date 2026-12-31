@@ -26,6 +26,16 @@ vm.runInNewContext(read('assets/upcoming-cards.js'),sandbox);
  assert(!html.includes('other-sport'),'a photo from another sport never stands in for a boxer');
  assert(/befn-std-slot-s" data-portrait-ignore><\/span>/.test(html),'a boxer with neither leaves the slot empty');
  assert(!window.UpcomingCards.render('mma').includes('upcoming-box-photo'),'other sports are unchanged');
+ // The boxer's profile: cut-out first, then the same registered photo, then nothing. MMA profiles are unchanged.
+ const PA=require('../assets/fighter-profile-a.js');
+ globalThis.BEFNCutoutStd={first:(sets,slug)=>slug==='cut-out'?'std/cut-out.webp':''};
+ globalThis.BEFNLocalImages={url:n=>({'Cut Out':'assets/img/boxing/cut-out.webp','Photo Only':'assets/img/boxing/photo-only.webp','Other Sport':'assets/img/ufc/other-sport.webp'})[n]||''};
+ const pic=(name,slug,kind='boxing')=>PA.pictureFor({name},{kind,slug});
+ assert.equal(pic('Cut Out','cut-out').src,'std/cut-out.webp');
+ assert.equal(pic('Photo Only','photo-only').src,'assets/img/boxing/photo-only.webp');
+ assert.equal(pic('Other Sport','other-sport'),null);
+ assert.equal(pic('Nobody','nobody'),null);
+ assert.equal(pic('Photo Only','photo-only','mma'),null);
  // Two boxers never share one photograph: the same file under two names means at least one is the wrong person.
  const seen=new Map();
  for(const r of JSON.parse(read('data/boxing-image-register.json')).images){
