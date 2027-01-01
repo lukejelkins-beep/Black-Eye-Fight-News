@@ -2,6 +2,10 @@
 
 Format: date — decision — who — where it shows up.
 
+## 2027-01-01 — News first in the phone bottom menu
+
+Owner, 1 Jan 2027: move News "to the far left of the bottom options". Boxing and MMA: News · Fights · Watch · Fighters · Stats. Sumo matches: News · Overview · Fights · Fighters · Analysis. Only the order changed: the site still opens on Fights (Sumo on Overview), and the desktop section rows are as they were.
+
 ## 2026-12-31 — A second source for boxing cards, and an old-list warning
 
 Owner, 31 Dec 2026: "Yes" to looking for a second source and adding a warning when the list gets old. Dan Rafael's site let only 10 of 60 refreshes through from 10 to 31 December.

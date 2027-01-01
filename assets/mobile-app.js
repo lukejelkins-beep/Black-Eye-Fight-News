@@ -8,11 +8,12 @@
  /* The first tab is the sport's Overview (the all-sports front page was retired, owner 2 Dec 2026). */
  /* Menu B (owner, 8 Dec 2026, from the MMA area review): five tabs, Fights · Watch · Fighters · Stats · News. Overview
     is gone (the site opens on Fights), Fight film is the Watch tab, and Fight Talk sits under News. */
- const items=[['fights','Fights','fights'],['watch','Watch','watch'],['fighters','Fighters','fighters'],['analysis','Stats','analysis'],['news','News','news']];
+ /* News comes first, in every sport (owner, 1 Jan 2027); the site still opens on Fights. */
+ const items=[['news','News','news'],['fights','Fights','fights'],['watch','Watch','watch'],['fighters','Fighters','fighters'],['analysis','Stats','analysis']];
  const groupOf={home:'fights',calendar:'fights',results:'fights',predictions:'fights',highlights:'watch',champions:'fighters','hall-of-fame':'fighters',leaderboards:'analysis',social:'news'};
  /* Sumo News (index.html#news/sumo) shows Sumo's five tabs, the same as on the Sumo pages (assets/sumo-site-nav.js),
     with News current (owner, 3 Dec 2026); leaving it brings the sport's six tabs back. */
- const sumoItems=[['overview','Overview','home','sumo.html#home'],['news','News','news','index.html#news/sumo'],['fights','Fights','fights','sumo.html#basho'],['fighters','Fighters','fighters','sumo.html#rikishi'],['analysis','Analysis','analysis','sumo-stories.html']];
+ const sumoItems=[['news','News','news','index.html#news/sumo'],['overview','Overview','home','sumo.html#home'],['fights','Fights','fights','sumo.html#basho'],['fighters','Fighters','fighters','sumo.html#rikishi'],['analysis','Analysis','analysis','sumo-stories.html']];
  const sumoNews=()=>/^#news\/sumo/.test(location.hash);
  function fill(dock){
    const sumo=sumoNews(),want=sumo?'sumo':'main';

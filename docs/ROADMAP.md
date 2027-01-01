@@ -8,6 +8,7 @@ this file only says where each thing is. Last updated 2026-12-05.
 ## 1. Built, waiting for the owner's "Merge N"
 | PR | What | Notes |
 | --- | --- | --- |
+| News first | News is the first tab on the left of the phone bottom menu, in Boxing, MMA and Sumo | Owner request 1 Jan 2027. Checked at 320, 390 and 1280 px. |
 | #895 | Photos on upcoming boxing cards: 136 boxers from Muse's folder; cut-out where it is clean, else the photo in the same slot. Still without one: 22 boxers | Owner request 31 Dec. Checked at 390 and 1280 px. |
 | #896 | Second boxing source: Boxerbook's list checks boxing cards every three hours when Dan Rafael's site refuses, and the list says so when neither has been read for three days | Owner request 31 Dec. Checked at 390 and 1280 px. |
 | Boxing cards back | Upcoming boxing cards restored (4 checked with promoters, the rest from Dan Rafael's schedule), and new ones now add themselves, though Dan Rafael's site is only readable from GitHub every few days | Owner request 23 Dec. Checked at 390 and 1280 px. |

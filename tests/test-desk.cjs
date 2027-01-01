@@ -50,7 +50,7 @@ assert(home.includes('id="news-feed"'),'Featured stories and full news feed are 
 assert((fullSite.match(/data-nav="news"/g)||[]).length===1,'No duplicate desktop News link');
 assert(fullSite.includes('pages={home:renderLanding,news:renderHome,'),'#home is the sport Overview and #news still opens the news page');
 const mobileNav=fs.readFileSync('assets/mobile-app.js','utf8');
-assert(mobileNav.includes("const items=[['fights','Fights','fights'],['watch','Watch','watch'],['fighters','Fighters','fighters'],['analysis','Stats','analysis'],['news','News','news']];"),'Mobile tabs are menu B: Fights, Watch, Fighters, Stats, News (owner, 8 Dec 2026)');
+assert(mobileNav.includes("const items=[['news','News','news'],['fights','Fights','fights'],['watch','Watch','watch'],['fighters','Fighters','fighters'],['analysis','Stats','analysis']];"),'Mobile tabs are menu B with News first: News, Fights, Watch, Fighters, Stats (owner, 1 Jan 2027)');
 assert(!mobileNav.includes("['home','Overview','home']")&&!mobileNav.includes("['social','Fight Talk','social']"),'No Overview tab, and Fight Talk sits under News');
 assert((mobileNav.match(/\['news','News','news'\]/g)||[]).length===1,'Exactly one News tab on mobile');
 assert(home.includes('Important MMA fight announced'),'Significant verified news is prioritised');
