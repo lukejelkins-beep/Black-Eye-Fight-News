@@ -1,15 +1,30 @@
 {
   "schemaVersion": 1,
   "month": "2027-01",
-  "reservedMicroUsd": 17000,
+  "reservedMicroUsd": 20400,
   "verifiedEstimateMicroUsd": 0,
-  "attempts": 5,
+  "attempts": 6,
   "completed": 0,
-  "lastReservedAt": "2027-01-01T21:02:47.030Z",
+  "lastReservedAt": "2027-01-01T23:41:52.306Z",
   "lastCompletedAt": null,
-  "nextGroupIndex": 2,
+  "nextGroupIndex": 3,
   "paused": false,
-  "pending": null,
-  "error": "TwitterAPI.io returned HTTP 410",
+  "pending": {
+    "id": "2027-01-0006",
+    "groupIndex": 2,
+    "handles": [
+      "nataliasilvaufc",
+      "boxing_social",
+      "realdevinhaney",
+      "UFCMayhem_",
+      "takumainoue_122",
+      "GoldenBoyBoxing",
+      "usykaa",
+      "boxing_ts"
+    ],
+    "reservedAt": "2027-01-01T23:41:52.306Z",
+    "maxReservedMicroUsd": 3400
+  },
+  "error": null,
   "nextPriorityIndex": 0
 }
