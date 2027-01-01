@@ -1,15 +1,30 @@
 {
   "schemaVersion": 1,
   "month": "2027-01",
-  "reservedMicroUsd": 10200,
+  "reservedMicroUsd": 13600,
   "verifiedEstimateMicroUsd": 0,
-  "attempts": 3,
+  "attempts": 4,
   "completed": 0,
-  "lastReservedAt": "2027-01-01T13:15:39.863Z",
+  "lastReservedAt": "2027-01-01T17:28:08.894Z",
   "lastCompletedAt": null,
-  "nextGroupIndex": 1,
+  "nextGroupIndex": 2,
   "paused": false,
-  "pending": null,
-  "error": "TwitterAPI.io returned HTTP 410",
+  "pending": {
+    "id": "2027-01-0004",
+    "groupIndex": 1,
+    "handles": [
+      "Laraboxing",
+      "MMARoasted",
+      "MackenzieDern",
+      "CageWarriors",
+      "MAKHACHEVMMA",
+      "bigdaddybunce",
+      "naoyainoue_410",
+      "dominance_mma"
+    ],
+    "reservedAt": "2027-01-01T17:28:08.894Z",
+    "maxReservedMicroUsd": 3400
+  },
+  "error": null,
   "nextPriorityIndex": 0
 }
