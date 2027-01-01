@@ -996,13 +996,13 @@ async function testSite(viewport,isMobile,label,fullCohort=true) {
   assert.equal(sumoNewsHead.area,'sumo','Sumo News is in the Sumo area: '+JSON.stringify(sumoNewsHead));
   assert.ok(sumoNewsHead.top.length>0&&sumoNewsHead.top.every(t=>t==='Sumo'),'Sumo is the current sport on Sumo News: '+JSON.stringify(sumoNewsHead));
   assert.equal(sumoNewsHead.row,'Overview,News*,Fights,Fighters,Analysis','Sumo News shows Sumo’s sections, News current');
-  assert.equal(sumoNewsHead.tabs,'Overview,News*,Fights,Fighters,Analysis','Sumo News shows Sumo’s phone tabs, News current');
+  assert.equal(sumoNewsHead.tabs,'News*,Overview,Fights,Fighters,Analysis','Sumo News shows Sumo’s phone tabs, News current');
   assert.ok(sumoNewsHead.overflow<=6,'Sumo News has no horizontal overflow: '+JSON.stringify(sumoNewsHead));
   await snap(page,label+'-sumo-news',{fullPage:false});
   await page.evaluate(()=>{location.hash='#news';});
   await page.waitForFunction(()=>document.documentElement.dataset.befnArea!=='sumo',null,{timeout:10000});
   const mainNewsHead=await header();
-  assert.ok(!mainNewsHead.top.includes('Sumo')&&mainNewsHead.row==='Fights,Watch,Fighters,Stats,News*'&&mainNewsHead.tabs==='Fights,Watch,Fighters,Stats,News*','Leaving Sumo News brings the Boxing or MMA header back: '+JSON.stringify(mainNewsHead));
+  assert.ok(!mainNewsHead.top.includes('Sumo')&&mainNewsHead.row==='Fights,Watch,Fighters,Stats,News*'&&mainNewsHead.tabs==='News*,Fights,Watch,Fighters,Stats','Leaving Sumo News brings the Boxing or MMA header back: '+JSON.stringify(mainNewsHead));
   viewportResults.push({width:viewport.width,status:'pass',profiles:checkedIds.size});
   } catch(error) {
     await snap(page,label+'-failure',{fullPage:false}).catch(()=>{});
