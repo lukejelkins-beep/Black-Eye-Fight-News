@@ -1,24 +1,24 @@
 {
-  "attemptedAt": "2026-12-31T21:52:50.756Z",
-  "checkedAt": "2026-12-31T21:52:50.756Z",
-  "updatedAt": "2026-12-31T20:07:54Z",
+  "attemptedAt": "2027-01-01T02:45:43.650Z",
+  "checkedAt": "2027-01-01T02:45:43.650Z",
+  "updatedAt": "2027-01-01T00:30:04Z",
   "windowDays": 28,
   "sourcesConfigured": 23,
-  "sourcesChecked": 4,
+  "sourcesChecked": 6,
   "sourcesFailed": 0,
   "platformStatus": [
     {
       "platform": "Bluesky",
       "state": "connected",
-      "checked": 4,
+      "checked": 6,
       "failed": 0,
-      "configured": 4,
-      "message": "4 of 4 scheduled sources checked."
+      "configured": 6,
+      "message": "6 of 6 scheduled sources checked."
     },
     {
       "platform": "X",
       "state": "source-linked",
-      "configured": 26,
+      "configured": 33,
       "paidApiCalls": 0,
       "monthlyUsdCap": 2,
       "estimatedMonthlySpendUsd": 0,
@@ -29,7 +29,7 @@
       "state": "unavailable",
       "checked": 0,
       "failed": 0,
-      "configured": 40,
+      "configured": 36,
       "message": "Instagram Business Discovery not permitted (HTTP 401). Check Meta app permissions and Page-linked professional access."
     },
     {
@@ -41,7 +41,7 @@
     {
       "platform": "Reddit",
       "state": "not-connected",
-      "configured": 2,
+      "configured": 1,
       "message": "Official API credential not supplied; selected original post embeds remain available."
     },
     {
@@ -55,22 +55,166 @@
   "rollingScan": {
     "directoryEntries": 455,
     "scheduledEntries": 84,
-    "batchIndex": 3,
+    "batchIndex": 4,
     "batchCount": 6,
     "batchSize": 84,
     "intervalMinutes": 30,
     "nominalCycleMinutes": 180,
     "scheduledByPlatform": {
-      "Instagram": 40,
-      "Threads": 12,
-      "X": 26,
-      "Bluesky": 4,
-      "Reddit": 2
+      "Threads": 8,
+      "X": 33,
+      "Instagram": 36,
+      "Bluesky": 6,
+      "Reddit": 1
     },
-    "directlyChecked": 4,
+    "directlyChecked": 6,
     "note": "Scheduled directory entries are not synonymous with accessible API feeds; source-linked X and Threads accounts do not receive paid timeline checks."
   },
   "posts": [
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5ywywipdk2o",
+      "cid": "bafyreif23b4c7tro2p76pkzyq4ebnjc5vr7r33iqleyhukkqbdychgakne",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Saba Lazishvili joins Merab Dvalishvili on the #RAF18 card in Fresno as he faces RIZIN champ Danny Sabatello 👀🔥\n\n📰 www.mmafighting.com/raf-wrestlin...",
+      "postedAt": "2027-01-01T00:30:04Z",
+      "date": "1 Jan 2027",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5ywywipdk2o",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5yvhi7mjo2k",
+      "cid": "bafyreigeo7prauunagukemerg4jxk2v5rv6xkj4o5wl2sqpzaifkd65pce",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "RAF officials announced Saba Lazishvili faces Danny Sabatello at RAF 18 in Fresno, Calif.",
+      "postedAt": "2027-01-01T00:02:25Z",
+      "date": "1 Jan 2027",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5yvhi7mjo2k",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5yqcge45k27",
+      "cid": "bafyreigh7le3txdhy2nuqf6d3fe4fc2264bxein3xj4zjlnvu554gxm5zq",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Teddy Atlas says \"only thing that mattered\" in Jake Paul’s knockout loss to Cédric Doumbé\n\n📰  www.mmafighting.com/boxing/52873...",
+      "postedAt": "2026-12-31T22:30:06Z",
+      "date": "1 Jan 2027",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5yqcge45k27",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5ymx6fden2p",
+      "cid": "bafyreihzglkmtlkcjbztyt7nnp4x5gw6rwg6i5akmfojhumonxpquehymu",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Josh Hokit's RAF debut is SET as he faces Corey Anderson at #RAF18 in Fresno \n\n📰 www.mmafighting.com/raf-wrestlin...",
+      "postedAt": "2026-12-31T21:30:08Z",
+      "date": "1 Jan 2027",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5ymx6fden2p",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5ymq7jzvr2k",
+      "cid": "bafyreihxgxznesttqaiwj6rbt4h55sbzvreio4ozswnlbbeomorgwccue4",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Josh Hokit wrestles Corey Anderson at RAF 18",
+      "postedAt": "2026-12-31T21:26:14Z",
+      "date": "1 Jan 2027",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5ymq7jzvr2k",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n5ymipmmqr22",
+      "cid": "bafyreifnv6vymwb7pntm5jrzt2esyptrv5qxwjws7ayqm7iaz54xph3gr4",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Adrien Broner continues to shed weight as the former four-weight world champion steps up his comeback preparations.\n\nAB shared his latest training update with a bold declaration for 2027: “Saving boxing again.”",
+      "postedAt": "2026-12-31T21:22:03Z",
+      "date": "1 Jan 2027",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n5ymipmmqr22",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
     {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n5yie4vnpo2m",
       "cid": "bafyreiddqr7kraxvazkhhjnxelibrvkftt45n26of3k5uhwyxuoytlspcq",
@@ -168,6 +312,102 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5ybbbmubh2p",
+      "cid": "bafyreiad6exakgzx7p5ak7yxawmivo4xsirkq5bicz554ivesanw4d72km",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Anything but fighting: Drew Dober loves Mass Effect, Batman, shares video game picks www.mmafighting.com/ufc/527417/a...",
+      "postedAt": "2026-12-31T18:01:00.596256Z",
+      "date": "1 Jan 2027",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5ybbbmubh2p",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 1,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n5y7i3s3mt2k",
+      "cid": "bafyreihvb5dwtez3vt4747zcjaocr4fmoqpq6wxhavkamofs3xsorc2yqu",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Oscar De La Hoya has given Teofimo Lopez the edge over Ryan Garcia in terms of resume.\n\nThe Golden Boy promoter was comparing their boxing CVs rather than necessarily picking Lopez to defeat his own fighter.",
+      "postedAt": "2026-12-31T17:29:03Z",
+      "date": "1 Jan 2027",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n5y7i3s3mt2k",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5y4aeresq2m",
+      "cid": "bafyreifoqobias6xvcty5vftmasrzjhmnj7peue2qmi52vg36gyi6s3v74",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Between the Links: Looking back on 2026, awards reaction; Plus, RAF exec Chad Bronstein reacts to Islam Makhachev’s debut www.mmafighting.com/ufc/528876/b...",
+      "postedAt": "2026-12-31T16:31:00.693557Z",
+      "date": "1 Jan 2027",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5y4aeresq2m",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 1,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5y2mjw5422k",
+      "cid": "bafyreicwanc3pztsz22bo2wshxoehcloz4eh6efbp7ykhk6a56roblhzfe",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "2026 Best of the Rest Awards: Event of the Year, Retirement of the Year, Bozo of the Year, and more www.mmafighting.com/ufc/527775/2...",
+      "postedAt": "2026-12-31T16:02:00.794336Z",
+      "date": "1 Jan 2027",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5y2mjw5422k",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 1,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:j5jeaecu4fvtqhl2qh37fhau/app.bsky.feed.post/3n5y2jxj27f25",
       "cid": "bafyreifw373kx6i2mo4ekg7fuf3w4kbs2qevbbvb4evmfcafbiv3sfy25m",
       "platform": "Bluesky",
@@ -189,6 +429,78 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-31T21:52:50.756Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5xtvwz2m22g",
+      "cid": "bafyreifqfhfhrr6dtgjncgfeiv4yrc67th5lsep7dhe7fqdbexvzw53edy",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "The Great Divide: Did the UFC hit new highs or reach new lows in 2026? www.mmafighting.com/ufc/528510/t...",
+      "postedAt": "2026-12-31T14:02:00.952775Z",
+      "date": "1 Jan 2027",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5xtvwz2m22g",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n5xstuh66r2e",
+      "cid": "bafyreifpd7xvttm3latmebigw6gb4wfvxder2vy5sgfcxqhyx6fctlwzcq",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Jake Paul's boxing career is more about business than winning fights, according to Oleksandr Usyk's former promoter Alex Krassyuk.\n\nFollowing back-to-back KO defeats, Krassyuk stated: \"Winning hardly seems to be the sole objective of this venture.\"",
+      "postedAt": "2026-12-31T13:42:59Z",
+      "date": "1 Jan 2027",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n5xstuh66r2e",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
+      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5xs4upgyc2l",
+      "cid": "bafyreigw7fkaxb22pbvvloe7go32xj2fkwpg4gpf3jkdbnglp3igvfdmsq",
+      "platform": "Bluesky",
+      "sport": "mma",
+      "type": "post",
+      "name": "MMA Fighting",
+      "handle": "@mmafighting.bsky.social",
+      "role": "media",
+      "quote": "Dominick Cruz wants Carlos Ulberg and Navajo Stirling to decide their fates\n\n📰  www.mmafighting.com/ufc/528772/m...",
+      "postedAt": "2026-12-31T13:30:08Z",
+      "date": "1 Jan 2027",
+      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5xs4upgyc2l",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -288,6 +600,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n5xdfxn7i62n",
+      "cid": "bafyreib3kekznrsbxzgga7e5bmtuhg2lurailuzccun2usmdodoqz7skyi",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "Australian legend Jeff Fenech wants referee Mark Nelson banned for life after letting Tim Tszyu fight on following a heavy knockdown against Erislandy Lara.\n\n\"The referee shouldn't be able to ref again.\"",
+      "postedAt": "2026-12-31T09:06:47Z",
+      "date": "31 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n5xdfxn7i62n",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 2,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:u6b6v2jhqpe6hfezjffq7zrh/app.bsky.feed.post/3n5x64xp2m22k",
       "cid": "bafyreidla45s22ecngmffayly2mwlauuq5bhrincpzgxzz7dkfxphamhiu",
       "platform": "Bluesky",
@@ -384,6 +720,30 @@
       "topic": "Original source post · claims may need confirmation"
     },
     {
+      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n5wwktojpa2g",
+      "cid": "bafyreieotvxzpjx2ec7kdobfgu5yszth7rdjpxmuaktj4wae3lofnjl4yu",
+      "platform": "Bluesky",
+      "sport": "boxing",
+      "type": "post",
+      "name": "World Boxing News",
+      "handle": "@worldboxingnews.com",
+      "role": "media",
+      "quote": "“I favor Teofimo.”\n\nOscar De La Hoya is backing Teofimo Lopez to defeat his own fighter, Ryan Garcia, when the pair clash in Las Vegas on February 6.\n\nIt's the Golden Boy promoter's final fight with Garcia.",
+      "postedAt": "2026-12-31T05:16:52Z",
+      "date": "31 Dec 2026",
+      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n5wwktojpa2g",
+      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
+      "source": "Bluesky public author API",
+      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
+      "engagement": {
+        "likes": 2,
+        "comments": 0,
+        "shares": 0
+      },
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
+      "topic": "Original source post · claims may need confirmation"
+    },
+    {
       "id": "at://did:plc:ukajoiyhrbbiiu7qpcz43aha/app.bsky.feed.post/3n5wtaqcsf22w",
       "cid": "bafyreiakxg2vbunq366fwcrbyg3kyeov4saqek6w7p7hh4kksx3phpydme",
       "platform": "Bluesky",
@@ -448,59 +808,11 @@
       "source": "Bluesky public author API",
       "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
       "engagement": {
-        "likes": 2,
+        "likes": 5,
         "comments": 0,
-        "shares": 0
+        "shares": 1
       },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5w7tkav3x24",
-      "cid": "bafyreieibtd5dzxksda2qeg7x35ul3updziuhqb6jqptsya3hqz25gieda",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Should Dana White be promoting kickboxing instead of boxing? 🤔\n\n📰 www.mmafighting.com/ufc/528815/j...",
-      "postedAt": "2026-12-30T22:30:08Z",
-      "date": "31 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5w7tkav3x24",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5w67m2gt623",
-      "cid": "bafyreif7wqnw22mjlcq3gswiar3e3zslxqmkky75hhg7ea5uuhntr7zwo4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Joe Rogan told Dana White ‘f*ck boxing’ and suggested getting into kickboxing instead www.mmafighting.com/ufc/528815/j...",
-      "postedAt": "2026-12-30T22:01:01.120184Z",
-      "date": "31 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5w67m2gt623",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -548,103 +860,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5vzqiqoae2p",
-      "cid": "bafyreibm7s4tciz3z6sk5nkjlncmc7liavrpjrl4vpdvghmp35bvpkbiua",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Video: Shara Bullet chokes Gegard Mousasi unconscious in Hype Armenia main event www.mmafighting.com/ufc/528802/v...",
-      "postedAt": "2026-12-30T20:41:00.628833Z",
-      "date": "31 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5vzqiqoae2p",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5vydserkz23",
-      "cid": "bafyreig37ut5j4ztbaheh5kpa35ck3yaecnonjm5q6ga37pnfn7jzpdz5q",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Hype Armenia video: Sulambek Aliy Zver sends opponent crashing through ropes with one-punch knockout www.mmafighting.com/latest-news/...",
-      "postedAt": "2026-12-30T20:16:00.931397Z",
-      "date": "31 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5vydserkz23",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5vxjhbtwq2r",
-      "cid": "bafyreif3p76dgfkyderc2cnldq3egyg6cz24cntrk4l7zmn2hqaciv6pqa",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Justin Gaethje coach tells him why he should retire www.mmafighting.com/ufc/528750/j...",
-      "postedAt": "2026-12-30T20:01:17.638188Z",
-      "date": "31 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5vxjhbtwq2r",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5vwx2cva42p",
-      "cid": "bafyreigplli53myzvkapjjcqf6w7d5aadx2v7bbjoy663rfx7hrvbk5cq4",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "LIVE! Hype Armenia Results: Bullet vs. Mousasi www.mmafighting.com/ufc/528584/l...",
-      "postedAt": "2026-12-30T19:51:00.497170Z",
-      "date": "31 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5vwx2cva42p",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -668,79 +884,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5vr3e4zg52l",
-      "cid": "bafyreif4knamhvjshq5zc3dxfdrssubn3s73fnx3cjkbzvsftcrmtogzmu",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Islam Makhachev debut headlines RAF 17, opponent revealed www.mmafighting.com/raf-wrestlin...",
-      "postedAt": "2026-12-30T18:06:00.733362Z",
-      "date": "31 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5vr3e4zg52l",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5vqvr5ylw2g",
-      "cid": "bafyreiclqqb3zsm3cmskhujhpqsmwsmklpldii4hcdvfmusnzfya7j6vai",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Islam Makhachev makes his RAF debut against Jason Jackson in the new MAIN EVENT of #RAF17 in Charlotte! 🤼‍♂️ \n bit.ly/4lCdHpt",
-      "postedAt": "2026-12-30T18:02:56Z",
-      "date": "31 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5vqvr5ylw2g",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5vpfnmbix2s",
-      "cid": "bafyreicjktqw5jn5saj7x77vkyy64b754fnxgx36c5nxrw3lwcppcfdtqq",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Arman Tsarukyan withdraws from RAF 17 citing ‘upcoming UFC commitments’ www.mmafighting.com/ufc/528759/a...",
-      "postedAt": "2026-12-30T17:36:00.710207Z",
-      "date": "31 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5vpfnmbix2s",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -764,31 +908,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:mljgtdz3acgo6ix4j2qegd3f/app.bsky.feed.post/3n5vo6etyvo2l",
-      "cid": "bafyreicas2thmfrnplra5scczjl7vo6rvn52yac7pyswrssohxgoiq3bbm",
-      "platform": "Bluesky",
-      "sport": "mma",
-      "type": "post",
-      "name": "MMA Fighting",
-      "handle": "@mmafighting.bsky.social",
-      "role": "media",
-      "quote": "Arman Tsarukan announces his \"UFC commitments\" have forced him out of #RAF17 match against Henry Cejudo",
-      "postedAt": "2026-12-30T17:14:04Z",
-      "date": "31 Dec 2026",
-      "url": "https://bsky.app/profile/mmafighting.bsky.social/post/3n5vo6etyvo2l",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:mljgtdz3acgo6ix4j2qegd3f/bafkreigbztxtkxtglot5b4mm6dmqg3yd2pa66yrjc6rdaiu5vxlhxb545y",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:mljgtdz3acgo6ix4j2qegd3f",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -812,103 +932,7 @@
         "comments": 0,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n5vbthkfkl2m",
-      "cid": "bafyreigu7bu7uupty2siugghyegkgohr324n2qpk22m5lm4ktvkf4qsfoi",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Artur Beterbiev (21-1) will return to the ring against unbeaten WBC International champion Badien Hasso (24-0) on February 20.\n\nThe former undisputed light heavyweight champion faces the German-Kurdish contender on an RCC Boxing Promotions card in Yekaterinburg, Russia.",
-      "postedAt": "2026-12-30T13:33:13Z",
-      "date": "31 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n5vbthkfkl2m",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n5v3h6dbp72t",
-      "cid": "bafyreial6eucyoouedwboonp2jnzbueaumw64ovvnmfxjlc67gv45aflia",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Oleksandr Usyk has a route to becoming a three-weight world champion before facing David Benavidez.\n\nWBN has approached three potential opponents for his proposed warm-up fight.",
-      "postedAt": "2026-12-30T11:38:58Z",
-      "date": "30 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n5v3h6dbp72t",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n5utujwxkd2g",
-      "cid": "bafyreievx3vqr5as77olgp7jsjg3j2jvpeakuvvx24kbfyjijn3x4ortr4",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Hang it in the Louvre.\n\nCédric Doumbé's spectacular KO of Jake Paul is featuring on Knockout of the Year lists and has already been voted one of the boxing highlights of 2026.\n\nAn unforgettable moment captured in one incredible photograph.",
-      "postedAt": "2026-12-30T09:23:17Z",
-      "date": "30 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n5utujwxkd2g",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n5unizfc3f2j",
-      "cid": "bafyreigiuf7afnjskuj5ruxvztnjsstxrhhfmxeylfr7bn447p2s5p5vwi",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Anthony Joshua wants to become undisputed heavyweight champion in 2027, but there's a major flaw in his plan.\n\nIf AJ doesn't face mandatory challenger Murat Gassiev next, he risks losing his WBA title.\n\nJoshua's undisputed dream may be over before it even begins.",
-      "postedAt": "2026-12-30T07:29:28Z",
-      "date": "30 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n5unizfc3f2j",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -933,30 +957,6 @@
         "shares": 0
       },
       "engagementCheckedAt": "2026-12-31T07:42:22.789Z",
-      "topic": "Original source post · claims may need confirmation"
-    },
-    {
-      "id": "at://did:plc:5kcx5a2jedlsz6n5adrjgy3e/app.bsky.feed.post/3n5ugp2t7xk2j",
-      "cid": "bafyreidwumzf2zmdkasnpmllhhsgx6lwsso47gc5thw7o3ul2swy2yejjq",
-      "platform": "Bluesky",
-      "sport": "boxing",
-      "type": "post",
-      "name": "World Boxing News",
-      "handle": "@worldboxingnews.com",
-      "role": "media",
-      "quote": "Moses Itauma is working on his fitness while tapping into the boxing wisdom of Shakur Stevenson.\n\nThe heavyweight sensation is learning from one of the most technically gifted fighters in the sport as he continues his pursuit of world title glory.\n\nA smart move from Itauma.",
-      "postedAt": "2026-12-30T05:27:34Z",
-      "date": "30 Dec 2026",
-      "url": "https://bsky.app/profile/worldboxingnews.com/post/3n5ugp2t7xk2j",
-      "photo": "https://cdn.bsky.app/img/avatar/plain/did:plc:5kcx5a2jedlsz6n5adrjgy3e/bafkreihi2366xucbh7vttyduehlemgxjvtfers4vkcphzobexaciwvthea",
-      "source": "Bluesky public author API",
-      "verifiedDid": "did:plc:5kcx5a2jedlsz6n5adrjgy3e",
-      "engagement": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0
-      },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1100,7 +1100,7 @@
         "comments": 1,
         "shares": 0
       },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
@@ -1124,7 +1124,7 @@
         "comments": 1,
         "shares": 1
       },
-      "engagementCheckedAt": "2026-12-31T00:41:02.125Z",
+      "engagementCheckedAt": "2027-01-01T02:45:43.650Z",
       "topic": "Original source post · claims may need confirmation"
     },
     {
