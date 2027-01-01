@@ -3,7 +3,7 @@
    - records Sumo as the last sport, and saves the sport when Boxing or MMA is chosen, so the main site opens in that area;
    - marks the current section (Overview, Fights, Fighters, Analysis) and shows only that
      section's sumo pages in the row below it;
-   - builds the phone bottom tab bar, matching the main site and the desktop section row: Overview, News,
+   - builds the phone bottom tab bar: News first, as on the main site (owner, 1 Jan 2027), then Overview,
      Fights, Fighters, Analysis (the top bar is assets/phone-nav.js).
    Sumo has no Fight Talk posts yet, so that section is left out here. */
 (() => {
@@ -13,8 +13,8 @@
      (owner, 2 Dec 2026: the all-sports front page is retired; assets/global-sport-v1.0.3.js). */
   try { localStorage.setItem('befn-last-sport-v1', 'sumo'); } catch (_) { /* private mode */ }
   const SECTIONS = [
-    ['overview', 'Overview', 'sumo.html#home', 'home'],
     ['news', 'News', 'index.html#news/sumo', 'news'],
+    ['overview', 'Overview', 'sumo.html#home', 'home'],
     ['fights', 'Fights', 'sumo.html#basho', 'fights'],
     ['fighters', 'Fighters', 'sumo.html#rikishi', 'fighters'],
     ['analysis', 'Analysis', 'sumo-stories.html', 'analysis']
