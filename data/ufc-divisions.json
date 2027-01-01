@@ -3,6 +3,77 @@
  "source": "ufc.com/rankings",
  "observedOn": "2026-12-30",
  "fetchedDivisions": 11,
+ "diagnostics": {
+  "womens-featherweight": {
+   "reason": "not on the page"
+  }
+ },
+ "rosterSource": "cito",
+ "rosterObservedOn": "2027-01-01",
+ "rosterDiagnostics": {
+  "activeRows": 1009,
+  "matchedWithDivision": 673,
+  "added": 6,
+  "unmatchedToSiteStats": 317,
+  "activeWithoutDivision": 19,
+  "conflicts": [
+   {
+    "slug": "anna-melisano",
+    "saved": "womens-flyweight",
+    "cito": "womens-strawweight"
+   },
+   {
+    "slug": "anthony-romero-3",
+    "saved": "featherweight",
+    "cito": "lightweight"
+   },
+   {
+    "slug": "brian-ortega",
+    "saved": "featherweight",
+    "cito": "lightweight"
+   },
+   {
+    "slug": "damian-pinas",
+    "saved": "middleweight",
+    "cito": "light-heavyweight"
+   },
+   {
+    "slug": "diego-lopes",
+    "saved": "featherweight",
+    "cito": "lightweight"
+   },
+   {
+    "slug": "john-yannis",
+    "saved": "bantamweight",
+    "cito": "featherweight"
+   },
+   {
+    "slug": "luis-hernandez",
+    "saved": "light-heavyweight",
+    "cito": "middleweight"
+   },
+   {
+    "slug": "macy-chiasson",
+    "saved": "womens-featherweight",
+    "cito": "womens-bantamweight"
+   },
+   {
+    "slug": "malcolm-wellmaker",
+    "saved": "bantamweight",
+    "cito": "featherweight"
+   },
+   {
+    "slug": "melquizael-costa",
+    "saved": "lightweight",
+    "cito": "featherweight"
+   },
+   {
+    "slug": "zhang-weili",
+    "saved": "womens-strawweight",
+    "cito": "womens-flyweight"
+   }
+  ]
+ },
  "divisions": {
   "heavyweight": {
    "label": "Heavyweight",
@@ -260,6 +331,7 @@
     "carlos-ulberg",
     "ce-liu",
     "christian-edwards",
+    "christopher-ewert",
     "damian-piwowarczyk",
     "devin-clark",
     "diyar-nurgozhay",
@@ -270,6 +342,7 @@
     "gerald-meerschaert",
     "ibo-aslan",
     "ion-cutelaba",
+    "ivan-gnizditskiy",
     "iwo-baraniewski",
     "jamahal-hill",
     "jan-blachowicz",
@@ -287,6 +360,7 @@
     "magomed-tuchalov",
     "mahamed-aly",
     "modestas-bukauskas",
+    "muhammad-saidov",
     "murtaza-talha",
     "navajo-stirling",
     "nell-ariano",
@@ -405,6 +479,7 @@
     "andre-petroski",
     "andrey-pulyaev",
     "anthony-hernandez",
+    "anvarbek-daniyalbekov",
     "ateba-gautier",
     "azamat-bekoev",
     "baisangur-susurkaev",
@@ -1219,6 +1294,7 @@
     "raoni-barcelos",
     "raul-rosas-jr",
     "ricky-simon",
+    "ricky-turcios",
     "rinya-nakamura",
     "rob-font",
     "ryuho-miyaguchi",
@@ -1334,6 +1410,7 @@
     "alexander-chavez",
     "alexandre-pantoja",
     "alibi-idiris",
+    "allan-nascimento",
     "amir-albazi",
     "andre-lima",
     "asu-almabayev",
@@ -2199,6 +2276,15 @@
    "rank": 6,
    "champion": false
   },
+  "allan-nascimento": {
+   "divisions": [
+    "flyweight"
+   ],
+   "division": "flyweight",
+   "label": "Flyweight",
+   "rank": null,
+   "champion": false
+  },
   "allen-frye-jr": {
    "divisions": [
     "heavyweight"
@@ -2386,6 +2472,15 @@
    ],
    "division": "light-heavyweight",
    "label": "Light Heavyweight",
+   "rank": null,
+   "champion": false
+  },
+  "anvarbek-daniyalbekov": {
+   "divisions": [
+    "middleweight"
+   ],
+   "division": "middleweight",
+   "label": "Middleweight",
    "rank": null,
    "champion": false
   },
@@ -3134,6 +3229,15 @@
    ],
    "division": "welterweight",
    "label": "Welterweight",
+   "rank": null,
+   "champion": false
+  },
+  "christopher-ewert": {
+   "divisions": [
+    "light-heavyweight"
+   ],
+   "division": "light-heavyweight",
+   "label": "Light Heavyweight",
    "rank": null,
    "champion": false
   },
@@ -4513,6 +4617,15 @@
    "division": "middleweight",
    "label": "Middleweight",
    "rank": 13,
+   "champion": false
+  },
+  "ivan-gnizditskiy": {
+   "divisions": [
+    "light-heavyweight"
+   ],
+   "division": "light-heavyweight",
+   "label": "Light Heavyweight",
+   "rank": null,
    "champion": false
   },
   "iwo-baraniewski": {
@@ -6689,6 +6802,15 @@
    "rank": 1,
    "champion": false
   },
+  "muhammad-saidov": {
+   "divisions": [
+    "light-heavyweight"
+   ],
+   "division": "light-heavyweight",
+   "label": "Light Heavyweight",
+   "rank": null,
+   "champion": false
+  },
   "muin-gafurov": {
    "divisions": [
     "bantamweight"
@@ -7439,6 +7561,15 @@
    "champion": false
   },
   "ricky-simon": {
+   "divisions": [
+    "bantamweight"
+   ],
+   "division": "bantamweight",
+   "label": "Bantamweight",
+   "rank": null,
+   "champion": false
+  },
+  "ricky-turcios": {
    "divisions": [
     "bantamweight"
    ],
@@ -8834,51 +8965,5 @@
    "rank": null,
    "champion": false
   }
- },
- "diagnostics": {
-  "womens-featherweight": {
-   "reason": "not on the page"
-  }
- },
- "rosterSource": "cito",
- "rosterObservedOn": "2026-12-01",
- "rosterDiagnostics": {
-  "activeRows": 1140,
-  "matchedWithDivision": 661,
-  "added": 4,
-  "unmatchedToSiteStats": 322,
-  "activeWithoutDivision": 157,
-  "conflicts": [
-   {
-    "slug": "alex-pereira",
-    "saved": "light-heavyweight",
-    "cito": "heavyweight"
-   },
-   {
-    "slug": "anna-melisano",
-    "saved": "womens-flyweight",
-    "cito": "womens-strawweight"
-   },
-   {
-    "slug": "anthony-romero-3",
-    "saved": "featherweight",
-    "cito": "lightweight"
-   },
-   {
-    "slug": "brian-ortega",
-    "saved": "featherweight",
-    "cito": "lightweight"
-   },
-   {
-    "slug": "melquizael-costa",
-    "saved": "lightweight",
-    "cito": "featherweight"
-   },
-   {
-    "slug": "zhang-weili",
-    "saved": "womens-strawweight",
-    "cito": "womens-flyweight"
-   }
-  ]
  }
 }
