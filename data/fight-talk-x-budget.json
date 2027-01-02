@@ -1,15 +1,30 @@
 {
   "schemaVersion": 1,
   "month": "2027-01",
-  "reservedMicroUsd": 34000,
+  "reservedMicroUsd": 37400,
   "verifiedEstimateMicroUsd": 0,
-  "attempts": 10,
+  "attempts": 11,
   "completed": 0,
-  "lastReservedAt": "2027-01-02T16:18:56.145Z",
+  "lastReservedAt": "2027-01-02T19:09:49.894Z",
   "lastCompletedAt": null,
-  "nextGroupIndex": 6,
+  "nextGroupIndex": 7,
   "paused": false,
-  "pending": null,
-  "error": "TwitterAPI.io returned HTTP 410",
+  "pending": {
+    "id": "2027-01-0011",
+    "groupIndex": 6,
+    "handles": [
+      "DAZNBoxing",
+      "movsarufc",
+      "SongYadongLFG",
+      "espnmma",
+      "tatsurotaira",
+      "TeppenTenshin",
+      "MisfitsBoxing",
+      "topuriailia"
+    ],
+    "reservedAt": "2027-01-02T19:09:49.894Z",
+    "maxReservedMicroUsd": 3400
+  },
+  "error": null,
   "nextPriorityIndex": 0
 }
