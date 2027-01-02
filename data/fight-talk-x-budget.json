@@ -1,15 +1,30 @@
 {
   "schemaVersion": 1,
   "month": "2027-01",
-  "reservedMicroUsd": 30600,
+  "reservedMicroUsd": 34000,
   "verifiedEstimateMicroUsd": 0,
-  "attempts": 9,
+  "attempts": 10,
   "completed": 0,
-  "lastReservedAt": "2027-01-02T11:48:19.439Z",
+  "lastReservedAt": "2027-01-02T16:18:56.145Z",
   "lastCompletedAt": null,
-  "nextGroupIndex": 5,
+  "nextGroupIndex": 6,
   "paused": false,
-  "pending": null,
-  "error": "TwitterAPI.io returned HTTP 410",
+  "pending": {
+    "id": "2027-01-0010",
+    "groupIndex": 5,
+    "handles": [
+      "DanRafael1",
+      "jiri_bjp",
+      "joeboxerparker",
+      "davemeltzerWON",
+      "joselyneMma29",
+      "JoshHokit",
+      "MatchroomBoxing",
+      "ManelKape"
+    ],
+    "reservedAt": "2027-01-02T16:18:56.145Z",
+    "maxReservedMicroUsd": 3400
+  },
+  "error": null,
   "nextPriorityIndex": 0
 }
